@@ -1905,7 +1905,8 @@ void main() {
   testWidgets('Shift and Ctrl click select channels for bulk editing', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(1440, 900);
+    // Keep all selected rows visible below the compatibility notice.
+    tester.view.physicalSize = const Size(1440, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
