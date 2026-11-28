@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-11-28 19:38:10",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:UID 1102",
+  "item": "w-20261128-ad06",
+  "occurred_at": "2026-11-28",
+  "summary": "Diagnostics (Android 16, mobile 1.0.28): handshake OK, MTU 158, then operationNotSupported. _connectTdBl1 sets _characteristic = dataWrite (ff02, write-only) and _listenForCommands subscribes notifications on it; must subscribe dataNotify (ff01). Mobile fix pending owner approval."
+}

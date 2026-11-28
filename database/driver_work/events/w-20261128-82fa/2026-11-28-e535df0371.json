@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-11-28 19:38:09",
+  "details": "macOS 1.0.79: writing the 22-channel GMRS Starter Library failed twice. The driver kept CHIRP's default step list, so the template's 2.5 kHz step and then every 6.25/12.5 kHz frequency failed validation. Later write: DFU interface not found (radio left DFU mode / re-enumerated).",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1105",
+  "item": "w-20261128-82fa",
+  "occurred_at": "2026-11-28",
+  "summary": "GMRS starter refused: 'Tuning step 2.50 not supported'; all 6.25/12.5 kHz channels refused"
+}

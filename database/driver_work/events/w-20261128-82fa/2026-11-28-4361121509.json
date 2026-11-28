@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-11-28 19:38:09",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:d9819f0fe",
+  "item": "w-20261128-82fa",
+  "occurred_at": "2026-11-28",
+  "summary": "has_nostep_tuning (10 Hz BCD frequencies); bridge fits unsupported steps; GMRS starter step 12.5 kHz"
+}

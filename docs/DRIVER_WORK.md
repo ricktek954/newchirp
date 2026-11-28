@@ -134,6 +134,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261128-5455 bug | released | normal:** Write stops on one short 4 KiB flash read ("Bad reply reading flash at 020000")
   macOS 1.0.77, firmware DM32.NRF.01.049, CH340-style /dev/cu.usbserial: two full reads succeeded, then during the write one 0x1000-byte flash read returned 4007 of 4102 bytes after 5 s and the stock driver stopped. Reads are idempotent; the block read is now retried up to 3 times.
   Source: `email` mailbox:UID 1087
+- **#w-20261128-569b bug | awaiting_user | normal:** Every PSEARCH answered with a single '-' (0x2D) on Linux 1.0.37
+  Ubuntu, /dev/ttyUSB0, NewChirp 1.0.37 (very old). Radio answers each of 5 PSEARCH probes with one byte 0x2D. OEM CPS v1.60 (0x402aa2) sends PSEARCH, reads 8 bytes in 500 ms, requires byte 0 = 0x06, retries 5 times, so it would also fail: radio-side refusal, not a driver defect. Ask to update to Linux 1.0.81, power-cycle, and try the OEM CPS with the same cable.
+  Source: `email` mailbox:UID 1104
 - **#24 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS. Read: Stock CHIRP driver; receive-only airband accepted. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:48
@@ -1007,6 +1010,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261128-e650 bug | released | high:** Write stops with libusb "Pipe error" (USB stall) before any erase
   macOS 1.0.77: two writes (23 channels, then 1 channel) failed with "Pipe error" ~6 s after the write started (channel preparation), before the erase changed anything; the following read matched the earlier image except the edit. Transport diverged from dmrconfig/QDMR: download/upload-idle treated as ready instead of aborted to dfuIDLE, no programming-mode re-entry before erase, 2 s timeouts, and any status stall after an erase was fatal (QDMR ignores those errors).
   Source: `email` mailbox:UID 1083
+- **#w-20261128-82fa bug | fix_committed | high:** GMRS starter refused: 'Tuning step 2.50 not supported'; all 6.25/12.5 kHz channels refused
+  macOS 1.0.79: writing the 22-channel GMRS Starter Library failed twice. The driver kept CHIRP's default step list, so the template's 2.5 kHz step and then every 6.25/12.5 kHz frequency failed validation. Later write: DFU interface not found (radio left DFU mode / re-enumerated).
+  Source: `email` mailbox:UID 1105
 - **#36 maintenance | experimental | normal:** Current driver status
   Transport: ST DfuSe USB 0483:DF11 + libusb. Read: 3000 channels + zones. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:60
@@ -1069,6 +1075,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261122-cac2 enhancement | released | low:** Owner could not find the KG-UV9GX Plus; it uses the KG-UV9GX profile
   Request to add the KG-UV9GX+ (cable, not Bluetooth). Already supported: CHIRP Wouxun_KG-UV9GX on desktop and the Web Programmer KG-UV9GX serial profile; the website catalog says 'KG-UV9GX Plus (use KG-UV9GX)'. The desktop picker search 'KG-UV9GX Plus' found nothing; a search hint now covers it.
   Source: `email` INBOX:896
+
+### KG-UV9PX
+
+- **#w-20261128-a7f2 enhancement | awaiting_user | normal:** Import CSV with columns Name, RX Freq., TX Freq., Offset, Shift Dir., Op. Mode, Tone Mode, CTCSS
+  Windows 1.0.79: radio read OK (KG-UV9PX image attached); CSV from an unknown program rejected as not CHIRP format. Need the file and its source program to map values.
+  Source: `email` mailbox:UID 1103
 
 ### KG-UVD1P / KG-UV2D
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-11-28 19:38:10",
+  "details": "Windows 1.0.79: radio read OK (KG-UV9PX image attached); CSV from an unknown program rejected as not CHIRP format. Need the file and its source program to map values.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1103",
+  "item": "w-20261128-a7f2",
+  "occurred_at": "2026-11-28",
+  "summary": "Import CSV with columns Name, RX Freq., TX Freq., Offset, Shift Dir., Op. Mode, Tone Mode, CTCSS"
+}
