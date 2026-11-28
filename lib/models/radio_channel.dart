@@ -1018,7 +1018,7 @@ List<RadioChannel> gmrsStarterChannels() {
         duplex: i >= 14 ? '+' : '',
         offset: i >= 14 ? 5.0 : 0,
         mode: i < 7 || i >= 14 ? 'FM' : 'NFM',
-        step: 2.5,
+        step: 12.5,
         comment: i >= 14 ? 'GMRS repeater output' : 'GMRS simplex',
       ),
   ];

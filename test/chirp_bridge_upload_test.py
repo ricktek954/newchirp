@@ -2031,6 +2031,40 @@ class FrequencyPrecisionTest(unittest.TestCase):
         self.assertEqual(memory.duplex, "")
         self.assertEqual(memory.offset, 0)
 
+    def test_unsupported_step_is_fitted_silently_when_radio_has_no_step(self):
+        from chirp import chirp_common
+
+        features = chirp_common.RadioFeatures()
+        features.has_tuning_step = False
+        radio = SimpleNamespace(get_features=lambda: features)
+        memory = chirp_common.Memory()
+        memory.number = 1
+        memory.freq = 462_562_500
+        memory.tuning_step = 2.5
+        self.assertNotIn(2.5, features.valid_tuning_steps)
+        self.assertIsNone(bridge.fit_tuning_step(radio, memory))
+        self.assertIn(memory.tuning_step, features.valid_tuning_steps)
+        self.assertFalse(any(
+            "Tuning step" in str(message)
+            for message in features.validate_memory(memory)))
+
+    def test_unsupported_step_is_fitted_and_reported_when_radio_has_steps(self):
+        from chirp import chirp_common
+
+        features = chirp_common.RadioFeatures()
+        features.has_tuning_step = True
+        features.valid_tuning_steps = [5.0, 12.5, 25.0]
+        radio = SimpleNamespace(get_features=lambda: features)
+        memory = chirp_common.Memory()
+        memory.freq = 462_562_500
+        memory.tuning_step = 2.5
+        note = bridge.fit_tuning_step(radio, memory)
+        self.assertEqual(memory.tuning_step, 12.5)
+        self.assertIn("12.50", note)
+        memory.tuning_step = 5.0
+        self.assertIsNone(bridge.fit_tuning_step(radio, memory))
+        self.assertEqual(memory.tuning_step, 5.0)
+
     def test_gmrs_v2_normalization_does_not_hide_fatal_errors(self):
         radio = bridge.radio_from_image(
             self.directory,

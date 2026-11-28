@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:models"
   - "domain:radio_channel.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:01:42Z"
+timestamp: "2026-11-28T19:28:47Z"
 concept_id: models/radio_channel/restorePlainMidlandRepeater
 language: dart
 ---

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T14:18:15Z"
+timestamp: "2026-11-28T19:28:40Z"
 concept_id: chirp_bridge/normalize_upload_memory
 language: python
 ---
@@ -42,11 +42,12 @@ receive-only GMRS and MURS channels impossible to upload.
 | `memory` | `—` | `—` |
 
 ## Source
-Lines 1862–1901 in `chirp_bridge.py`
+Lines 1899–1943 in `chirp_bridge.py`
 
 ## Relationships
 
 | Type | Target |
 |------|--------|
 | related | [chirp_bridge](/chirp_bridge.md) |
+| calls | [fit_tuning_step](/chirp_bridge/fit_tuning_step.md) |
 | called_by | [prepare_upload_channels](/chirp_bridge/prepare_upload_channels.md) |

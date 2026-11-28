@@ -47,6 +47,7 @@
 - [extra_fields_json](extra_fields_json.md)
 - [features_json](features_json.md)
 - [fetch_repeaterbook_search](fetch_repeaterbook_search.md) — Query NewChirp's relay without exposing RepeaterBook credentials.
+- [fit_tuning_step](fit_tuning_step.md) — Give a channel a tuning step the radio accepts, when one fits.
 - [format](format.md)
 - [has_global_settings](has_global_settings.md)
 - [headless_live_adapter](headless_live_adapter.md) — Give a live radio the file-backed interfaces NewChirp requires.

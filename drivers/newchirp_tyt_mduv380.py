@@ -236,6 +236,7 @@ class TYTMDUV380Radio(
         rf.has_settings = False
         rf.has_bank = True
         rf.has_tuning_step = False
+        rf.has_nostep_tuning = True
         rf.has_cross = False
         rf.can_odd_split = True
         rf.valid_name_length = 16

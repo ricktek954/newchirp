@@ -598,6 +598,10 @@ Last updated: 2026-11-20
 - Implemented: two complete codeplug segments, 3000 conventional channels,
   frequencies, FM/NFM/DMR mode, power, UTF-16LE names, CTCSS/DCS, color code,
   time slot, contact/group indexes, receive-only, talkaround, and 250 zones
+- Frequencies: BCD in 10 Hz units, so the driver declares no tuning-step
+  grid (`has_nostep_tuning`); 6.25/12.5 kHz GMRS and narrow channels are
+  accepted (2026-11-28, mailbox UID 1105: GMRS starter refused with
+  "Tuning step 2.50 not supported")
 - Preserved but not edited: contacts, RX-group members, scan lists, optional
   signalling, APRS, encryption, buttons, and radio-wide settings
 - Evidence: official MD-UV380 CPS 2.42 executable SHA-256

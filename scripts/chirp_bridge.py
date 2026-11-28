@@ -1859,6 +1859,43 @@ def channel_validation_message(memory, errors, steps_khz):
     return message
 
 
+def fit_tuning_step(radio, memory):
+    """Give a channel a tuning step the radio accepts, when one fits.
+
+    2026-11-28 MD-UV380 report (mailbox UID 1105): the GMRS starter's 2.5 kHz
+    step was refused ("Tuning step 2.50 not supported") although the radio
+    stores no step at all. Radios without a step field get any valid step
+    silently; radios with one get the first valid step that fits the
+    frequency and the change is reported.
+    """
+    from chirp import chirp_common
+
+    features = radio.get_features()
+    steps = list(features.valid_tuning_steps or [])
+    step = getattr(memory, "tuning_step", None)
+    if not steps or features.has_nostep_tuning or step in steps:
+        return None
+    freq = int(getattr(memory, "freq", 0) or 0)
+
+    def fits(candidate):
+        return freq > 0 and freq % int(round(candidate * 1000)) == 0
+
+    try:
+        required = chirp_common.required_step(freq) if freq else None
+    except Exception:
+        required = None
+    choice = required if required in steps else next(
+        (candidate for candidate in steps if fits(candidate)), None)
+    if not features.has_tuning_step:
+        memory.tuning_step = choice if choice is not None else steps[0]
+        return None
+    if choice is None:
+        return None
+    memory.tuning_step = choice
+    return "tuning step %.2f kHz is not offered; using %.2f kHz" % (
+        step or 0, choice)
+
+
 def normalize_upload_memory(radio, memory):
     """Apply safe coercions advertised by CHIRP validation warnings.
 
@@ -1868,10 +1905,15 @@ def normalize_upload_memory(radio, memory):
     """
     from chirp import chirp_common
 
-    messages = radio.validate_memory(memory)
-    warnings, errors = chirp_common.split_validation_msgs(messages)
     changed_fields = []
     notes = []
+    step_note = fit_tuning_step(radio, memory)
+    if step_note:
+        changed_fields.append("tuning_step")
+        notes.append(step_note)
+
+    messages = radio.validate_memory(memory)
+    warnings, errors = chirp_common.split_validation_msgs(messages)
 
     for warning in warnings:
         text = str(warning)

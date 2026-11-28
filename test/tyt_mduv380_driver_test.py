@@ -298,6 +298,20 @@ class TYTMDUV380Test(unittest.TestCase):
             self.radio_class.get_prompts().experimental.lower(),
         )
 
+
+    def test_gmrs_and_narrow_channels_pass_validation(self):
+        from chirp import chirp_common
+
+        radio = self.radio_class(None)
+        for freq, step in ((462_562_500, 2.5), (467_712_500, 12.5),
+                           (446_006_250, 6.25), (145_000_000, 5.0)):
+            memory = chirp_common.Memory()
+            memory.number = 1
+            memory.freq = freq
+            memory.tuning_step = step
+            messages = [str(message) for message in radio.validate_memory(memory)
+                        if "step" in str(message).lower()]
+            self.assertEqual(messages, [], freq)
     def test_bridge_selects_usb_dfu_transport(self):
         transport = FakeDfuTransport()
         with mock.patch(

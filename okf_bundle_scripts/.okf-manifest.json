@@ -245,8 +245,8 @@
     },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1795875495587873704,
-      "hash": "adec05cc4996a88e289f392baa1b4de355b65ed1dda22924a182e6f3ee6d37b9",
+      "mtime_ns": 1795894120952233956,
+      "hash": "ed2c738e57db8fd25e1abd7a48d8bb524dd823761aeec382c3a5ecee885f4680",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -306,6 +306,7 @@
         "chirp_bridge/apply_json",
         "chirp_bridge/nearest_programmable_frequency",
         "chirp_bridge/channel_validation_message",
+        "chirp_bridge/fit_tuning_step",
         "chirp_bridge/normalize_upload_memory",
         "chirp_bridge/memory_with_new_extras",
         "chirp_bridge/prepare_upload_channels",
@@ -353,7 +354,7 @@
       "type": "Module",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "20319e814a13a84e6bf9e9f5ae455ab330031f504e9808a73d2a1685026cff5a",
+      "edge_hash": "3eb8da6ad0009d07d4f214f8432a489616cc23873769ec1798adcd08119c3b4f",
       "enriched": false
     },
     "chirp_bridge/emit_progress": {
@@ -1105,7 +1106,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "515eb108cc8e6d749c2ad1b18ad6bfb16befbad669a57ae69644d0d755ccf778",
+      "edge_hash": "b13005a5f3ce41e3b694d294046e4fc46dc129a83a45c8b9bbcf8429784706c0",
       "enriched": false
     },
     "chirp_bridge/readline": {
@@ -2419,7 +2420,15 @@
       "render_hash": "stale",
       "edge_hash": "701a1f015ac3442e0f53135ec4d8f0f84564e1b3d42a3358173a9e790e0b44ea",
       "enriched": false
+    },
+    "chirp_bridge/fit_tuning_step": {
+      "concept_id": "chirp_bridge/fit_tuning_step",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "6fb14fb316949cae958aa0a27626e927d8b86f21a6a81d8795d2bc5d38e837c4",
+      "enriched": false
     }
   },
-  "generated_at": "2026-11-28T14:18:16Z"
+  "generated_at": "2026-11-28T19:28:41Z"
 }
