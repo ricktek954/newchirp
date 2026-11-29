@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-11-29 07:48:22",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mobile:ec59534",
+  "item": "w-20261128-ad06",
+  "occurred_at": "2026-11-29",
+  "summary": "Mobile: TD-BL-1 notifications now subscribed on FF01 (dataNotify); FF02 used only for writes; built-in modules unchanged; findTdBl1Channels tests; flutter analyze clean, 46 tests pass; not released, not hardware-tested"
+}
