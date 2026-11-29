@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-11-29 07:56:36",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "mobile:ec59534",
+  "item": "w-20261128-ad06",
+  "occurred_at": "2026-11-29",
+  "summary": "Android 1.0.29+28 published (APK sha256 5d387787...48b15, same signer c141808d...); /api/releases/mobile/latest reports 1.0.29"
+}

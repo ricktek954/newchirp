@@ -981,7 +981,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261127-31d2 bug | awaiting_user | normal:** Android app does not list the adapter after it was paired in Android settings
   UV-5R owner: Android Bluetooth sees and pairs the Tidradio adapter, but NewChirp's scan never shows it. The app only lists advertising devices (service filter, then unfiltered after 4 s); an adapter already connected by the system usually stops advertising. Workaround: forget it in Android settings and connect from the app. Possible fix: also list system-connected devices (UniversalBle.getSystemDevices).
   Source: `email` mailbox:UID 1053
-- **#w-20261128-ad06 bug | fix_committed | normal:** Mobile connect fails "Operation Not Supported" on Android 8.1, Android 16 and iPadOS 17.7
+- **#w-20261128-ad06 bug | awaiting_user | normal:** Mobile connect fails "Operation Not Supported" on Android 8.1, Android 16 and iPadOS 17.7
   Adapter is found by scan; connect fails with universal_ble operationNotSupported (GATT 0x06 request not supported) on three devices, while ODMaster connects. Which step (subscribe ff21, handshake write ff22, MTU) is unknown; need the Bluetooth diagnostics report.
   Source: `email` mailbox:UID 1078
 
