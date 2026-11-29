@@ -8,10 +8,26 @@ release requirements.
 
 ## Resume here
 
-- macOS `1.0.80` is live from source commit `0244c3e33` (2026-11-29) as a
-  universal, signed, notarized and stapled DMG. New since 1.0.79: FTX-1
-  writes no longer wait for answers to CAT set commands, keep the repeater
-  offset out of the MW clarifier field, and verify each MW by MR read-back
+- Linux `1.0.82` is live from source commit `2b0aafd3`. It fixes FTX-1
+  writes by treating CAT set commands as silent, checking refusals, keeping
+  the repeater offset out of MW P3, and verifying MW by MR read-back; fits
+  unsupported tuning steps for MD-UV380 so GMRS and narrow channels upload;
+  and gives the Wouxun KG-UV9D Plus family the OEM CPS identification
+  timeout. It retains the structural `newchirp_drivers/` layout and bundle
+  gate. Verification: analyzer clean; all 259 Flutter tests with the bundled
+  Python 3.13 runtime; 734 bundled Python tests with two fixture-dependent
+  skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the bundle-driver gate loaded
+  621 models across 64 vendors with zero problems and preserved every
+  NewChirp ID; DEB, RPM, and Pacman metadata plus embedded version `1.0.82`;
+  DEB and AppImage Xvfb smoke tests; AppImage host launches under Wayland and
+  X11; package payloads include the FTX-1, MD-UV380 tuning-step, and Wouxun
+  timeout changes, keep NewChirp drivers in the dedicated folder, and omit
+  GLVND/EGL/GLES loaders; all public downloads returned HTTP 200; and the
+  Linux platform manifest reports `1.0.82`.
+- macOS `1.0.80` is live from source commit `0244c3e33` as a universal,
+  signed, notarized and stapled DMG. New since 1.0.79: FTX-1 writes no
+  longer wait for answers to CAT set commands, keep the repeater offset out
+  of the MW clarifier field, and verify each MW by MR read-back
   (`ce657f579`, item `w-20261129-c92a`); MD-UV380 accepts GMRS and narrow
   channels (`d9819f0fe`); KG-UV9D Plus family gets the OEM read timeout
   (`3c73503ed`). Verification: analyzer clean; 259 Flutter tests; 734
@@ -20,13 +36,11 @@ release requirements.
   NewChirp IDs; 621 models / 64 vendors); Gatekeeper accepted DMG and
   mounted app; mounted-app launch passed; local, server and public SHA-256
   `ae8b32b89764c05478b9888e03e977e7ca7037588c51e6bbf9bfc5e122b10aa9`.
-  Notarization: `d8970e86-7313-4491-9fae-f49ce6607c80`. The Linux machine
-  has set `1.0.82` in `main`; this host does not track its publication.
+  Notarization: `d8970e86-7313-4491-9fae-f49ce6607c80`.
 - 2026-11-29 session: Web Programmer FTX-1 fix live as `index-pG_8LAVk.js`
   (web `4adafae`); Android `1.0.29+28` published with the TD-BL-1 FF01
   notify fix (mobile `ec59534`); the iPad still needs an iOS build. All
   support mail through UID 1112 is answered.
-
 - Linux `1.0.81` is live from source commit `c2a12382`. It is the first
   Linux build with the structural driver layout: NewChirp drivers live in
   `newchirp_drivers/` beside CHIRP and load afterward, so all 75 NewChirp
@@ -1736,6 +1750,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.82` artifact source commit: `2b0aafd3`
 - Linux `1.0.81` artifact source commit: `c2a12382`
 - Linux `1.0.80` artifact source commit: `35d6776a`
 - Linux `1.0.79` artifact source commit: `d1665f13`
@@ -1751,7 +1766,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.79+79` (macOS `1.0.79`; Linux artifact is `1.0.81`)
+- Checked-out source version: `1.0.80+80` (macOS `1.0.80`; Linux artifact is `1.0.82`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -1765,9 +1780,31 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.79 |
+| macOS | 1.0.80 |
 | Windows | 1.0.76 |
-| Linux | 1.0.81 |
+| Linux | 1.0.82 |
+
+Linux `1.0.82` artifacts:
+
+- DEB URL:
+  `https://newchirp.net/downloads/NewChirp-linux-x64-1.0.82.deb`
+- RPM URL:
+  `https://newchirp.net/downloads/NewChirp-linux-x64-1.0.82.rpm`
+- AppImage URL:
+  `https://newchirp.net/downloads/NewChirp-linux-x64-1.0.82.AppImage`
+- Pacman URL:
+  `https://newchirp.net/downloads/NewChirp-linux-x64-1.0.82.pkg.tar.zst`
+- DEB: `49,109,478` bytes, SHA-256
+  `2b804222195ea0854d6b48e6f6e063e3853aa0d23419ace6a44b62912a030768`
+- RPM: `49,192,449` bytes, SHA-256
+  `702706c372eabe41ac9d2871239620cee8d69c55d99be2cf6954a5906987ebcd`
+- AppImage: `49,394,880` bytes, SHA-256
+  `f34674083077c2d488fdba962ed2188516ed77dca8015fc60e1d1cc48a250e60`
+- Pacman: `48,020,106` bytes, SHA-256
+  `c9b541e78de47c03f4c5bd6b346cc165af9081095e2ecf936eaf07cf93b95d3a`
+- Public HTTP checks returned `200 OK`
+- Server checksums, sizes, and permissions matched the local artifacts
+- Linux platform manifest reports `1.0.82`
 
 Linux `1.0.81` artifacts:
 
