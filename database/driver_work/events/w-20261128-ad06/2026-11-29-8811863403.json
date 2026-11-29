@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-11-29 08:49:27",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "mobile:ec59534",
+  "item": "w-20261128-ad06",
+  "occurred_at": "2026-11-29",
+  "summary": "iOS 1.0.18 (build 28, same code as Android 1.0.29) uploaded to App Store Connect with the TD-BL-1 fix; awaiting processing and App Review"
+}
