@@ -729,6 +729,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261128-6ebc release | released | normal:** macOS 1.0.79 published
   Published a universal signed, notarized and stapled DMG from source commit e568a752b. Since 1.0.78: NewChirp drivers bundled in their own newchirp_drivers/ folder and loaded after CHIRP's (structural precedence; chirp/drivers holds no NewChirp files), the app finds that folder, the bridge skips stale newchirp files in chirp/drivers, and user modules load last. Verification: analyzer clean; 259 Flutter tests; 87/87 Python test files; embedded 1.0.79 / 79; arm64 and x86_64; CHIRP f28d9202; release gate check_bundle_drivers.py ok on both runtimes (75 NewChirp driver IDs, none lost; 621 models / 64 vendors); Gatekeeper (Notarized Developer ID) accepted DMG and mounted app; mounted-app launch passed; local/server/public SHA-256 matched. Artifact SHA-256: 6170206440c3c8cf765136fe62188ed659e921e60236b58d8649642a01913d6b. Apple notarization: 1d52c383-e5b5-46c5-b73a-5eb3cb966644. The live manifest reports macOS 1.0.79.
   Source: `release` desktop:e568a752b
+- **#w-20261129-efdb release | released | normal:** macOS 1.0.80 published
+  Published a universal signed, notarized and stapled DMG from source commit 0244c3e33. Since 1.0.79: Yaesu FTX-1 writes send CAT set commands without waiting, keep the repeater offset out of the MW clarifier field and verify by MR read-back (ce657f579); TYT MD-UV380 accepts GMRS and narrow channels and fits unsupported tuning steps (d9819f0fe); Wouxun KG-UV9D Plus family gets the OEM CPS read timeout (3c73503ed). Verification: analyzer clean; 259 Flutter tests; 734 Python tests (2 skipped); embedded 1.0.80 / 80; arm64 and x86_64; CHIRP f28d9202; release gate check_bundle_drivers.py ok on both runtimes (75 NewChirp driver IDs; 621 models / 64 vendors); Gatekeeper (Notarized Developer ID) accepted DMG and mounted app; mounted-app launch passed; local/server/public SHA-256 matched. Artifact SHA-256: ae8b32b89764c05478b9888e03e977e7ca7037588c51e6bbf9bfc5e122b10aa9. Apple notarization: d8970e86-7313-4491-9fae-f49ce6607c80. The live manifest reports macOS 1.0.80.
+  Source: `release` desktop:0244c3e33
 
 ### Upstream CHIRP
 
@@ -1019,7 +1022,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261128-e650 bug | released | high:** Write stops with libusb "Pipe error" (USB stall) before any erase
   macOS 1.0.77: two writes (23 channels, then 1 channel) failed with "Pipe error" ~6 s after the write started (channel preparation), before the erase changed anything; the following read matched the earlier image except the edit. Transport diverged from dmrconfig/QDMR: download/upload-idle treated as ready instead of aborted to dfuIDLE, no programming-mode re-entry before erase, 2 s timeouts, and any status stall after an erase was fatal (QDMR ignores those errors).
   Source: `email` mailbox:UID 1083
-- **#w-20261128-82fa bug | fix_committed | high:** GMRS starter refused: 'Tuning step 2.50 not supported'; all 6.25/12.5 kHz channels refused
+- **#w-20261128-82fa bug | released | high:** GMRS starter refused: 'Tuning step 2.50 not supported'; all 6.25/12.5 kHz channels refused
   macOS 1.0.79: writing the 22-channel GMRS Starter Library failed twice. The driver kept CHIRP's default step list, so the template's 2.5 kHz step and then every 6.25/12.5 kHz frequency failed validation. Later write: DFU interface not found (radio left DFU mode / re-enumerated).
   Source: `email` mailbox:UID 1105
 - **#36 maintenance | experimental | normal:** Current driver status
@@ -1176,7 +1179,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### FTX-1
 
-- **#w-20261129-c92a bug | fix_committed | high:** Write fails: 'No response to FTX-1 CAT command MW...' (set commands are silent)
+- **#w-20261129-c92a bug | released | high:** Write fails: 'No response to FTX-1 CAT command MW...' (set commands are silent)
   macOS 1.0.79: read OK (1 memory); 96-channel write stopped at the first MW. Trace: ID answered 0840, AI0 silent, MW silent. Driver waited for answers to set-only commands; MW P3 also carried the repeater offset.
   Source: `email` mailbox:UID 1107
 - **#3 maintenance | experimental | normal:** Current driver status

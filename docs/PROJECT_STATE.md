@@ -1,12 +1,31 @@
 # NewChirp Project State
 
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
 release requirements.
 
 ## Resume here
+
+- macOS `1.0.80` is live from source commit `0244c3e33` (2026-11-29) as a
+  universal, signed, notarized and stapled DMG. New since 1.0.79: FTX-1
+  writes no longer wait for answers to CAT set commands, keep the repeater
+  offset out of the MW clarifier field, and verify each MW by MR read-back
+  (`ce657f579`, item `w-20261129-c92a`); MD-UV380 accepts GMRS and narrow
+  channels (`d9819f0fe`); KG-UV9D Plus family gets the OEM read timeout
+  (`3c73503ed`). Verification: analyzer clean; 259 Flutter tests; 734
+  Python tests (2 skipped); embedded `1.0.80` / `80`; arm64 and x86_64;
+  CHIRP `f28d9202`; `check_bundle_drivers.py` ok on both runtimes (75
+  NewChirp IDs; 621 models / 64 vendors); Gatekeeper accepted DMG and
+  mounted app; mounted-app launch passed; local, server and public SHA-256
+  `ae8b32b89764c05478b9888e03e977e7ca7037588c51e6bbf9bfc5e122b10aa9`.
+  Notarization: `d8970e86-7313-4491-9fae-f49ce6607c80`. The Linux machine
+  has set `1.0.82` in `main`; this host does not track its publication.
+- 2026-11-29 session: Web Programmer FTX-1 fix live as `index-pG_8LAVk.js`
+  (web `4adafae`); Android `1.0.29+28` published with the TD-BL-1 FF01
+  notify fix (mobile `ec59534`); the iPad still needs an iOS build. All
+  support mail through UID 1112 is answered.
 
 - Linux `1.0.81` is live from source commit `c2a12382`. It is the first
   Linux build with the structural driver layout: NewChirp drivers live in
