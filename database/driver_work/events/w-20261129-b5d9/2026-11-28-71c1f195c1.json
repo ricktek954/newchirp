@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-11-29 07:29:32",
+  "details": "macOS 15.8.1, 1.0.79, /dev/cu.usbserial-14330: ident and blocks to 0x05C0 read, then the USB serial device disappeared. Cable/USB connection, not protocol.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1109",
+  "item": "w-20261129-b5d9",
+  "occurred_at": "2026-11-28",
+  "summary": "macOS read stops at 0x05C0 with [Errno 6] Device not configured (USB cable dropped)"
+}

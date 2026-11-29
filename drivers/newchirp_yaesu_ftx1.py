@@ -60,6 +60,9 @@ DCS_CODES = (
 )
 
 
+SET_SETTLE_SECONDS = 0.05
+
+
 def _read_command(pipe, command, timeout=0.8):
     pipe.reset_input_buffer()
     pipe.write(command.encode("ascii"))
@@ -167,12 +170,8 @@ class YaesuFTX1Radio(
                 "Unsupported Yaesu CAT identity %r; expected FTX-1 (%s)"
                 % (identity, IDENTIFICATION)
             )
-        try:
-            self._command("AI0;")
-        except errors.RadioNoResponse:
-            # Some FTX-1 firmware accepts AI0 without returning an AI0;
-            # acknowledgement. Identification already completed, so proceed.
-            LOG.warning("FTX-1 accepted ID but did not acknowledge AI0")
+        # AI0 is a set command and the FTX-1 does not answer set commands.
+        self._set("AI0;")
 
     def get_features(self):
         rf = chirp_common.RadioFeatures()
@@ -201,6 +200,49 @@ class YaesuFTX1Radio(
     def _send(self, command):
         """Send a CAT set command whose protocol has no response."""
         self.pipe.write(command.encode("ascii"))
+
+    def _set(self, command):
+        """Send a no-answer set command and fail if the radio rejects it.
+
+        The FTX-1 CAT reference lists MW as set-only, and every other set
+        command (AI, MT with a tag, CT, CN, MC) returns nothing on success.
+        A malformed or refused command is answered with "?;".
+        """
+        self.pipe.reset_input_buffer()
+        self.pipe.write(command.encode("ascii"))
+        time.sleep(SET_SETTLE_SECONDS)
+        waiting = getattr(self.pipe, "in_waiting", 0) or 0
+        if waiting:
+            reply = bytes(self.pipe.read(waiting))
+            if b"?;" in reply:
+                raise errors.RadioError(
+                    "FTX-1 rejected CAT command %s" % command
+                )
+
+    def _memory_write(self, number, frequency, mode, tone_mode, shift):
+        # P3 is the clarifier (0-9990 Hz), not the repeater offset. The
+        # repeater offset follows the band plan and only P10 selects it.
+        command = (
+            "MW%05i%09i+000000%s1%s00%s;"
+            % (number, frequency, mode, tone_mode, shift)
+        )
+        self._set(command)
+        stored = self._memory_read(number)
+        if frequency == 0:
+            if stored is None or int(stored[7:16]) == 0:
+                return
+        elif (
+            stored is not None
+            and int(stored[7:16]) == frequency
+            and stored[23] == mode
+            and stored[25] == tone_mode
+            and stored[-1] == shift
+        ):
+            return
+        raise errors.RadioError(
+            "FTX-1 memory %i did not read back as written (sent %s, "
+            "radio has %s)" % (number, command, stored and stored + ";")
+        )
 
     def _memory_read(self, number):
         response = self._command("MR%05i;" % number)
@@ -335,8 +377,8 @@ class YaesuFTX1Radio(
                         "FTX-1 does not support CTCSS %.1f Hz" % memory.rtone
                     )
                 sql_code = 1 if memory.tmode == "Tone" else 2
-                self._command("CT0%i;" % sql_code)
-                self._command("CN00%03i;" % index)
+                self._set("CT0%i;" % sql_code)
+                self._set("CN00%03i;" % index)
             elif memory.tmode == "DTCS":
                 try:
                     index = DCS_CODES.index(int(memory.dtcs))
@@ -344,10 +386,10 @@ class YaesuFTX1Radio(
                     raise errors.RadioError(
                         "FTX-1 does not support DCS %03i" % memory.dtcs
                     ) from exc
-                self._command("CT03;")
-                self._command("CN01%03i;" % index)
+                self._set("CT03;")
+                self._set("CN01%03i;" % index)
             else:
-                self._command("CT00;")
+                self._set("CT00;")
         finally:
             if previous:
                 self._send("MC%s;" % previous)
@@ -363,17 +405,9 @@ class YaesuFTX1Radio(
             if current is not None:
                 frequency = int(current[7:16])
                 if frequency > 0:
-                    blank = (
-                        "MW%05i%09i+%04i00%s1%s00%s;"
-                        % (number, 0, 0, "4", "0", "0")
-                    )
-                    self._command(
-                        blank
-                    )
-                    self._command("MT%05i;" % number)
+                    self._memory_write(number, 0, "4", "0", "0")
             return
 
-        offset = abs(int(memory.offset)) if memory.duplex in ("+", "-") else 0
         shift = "1" if memory.duplex == "+" else (
             "2" if memory.duplex == "-" else "0"
         )
@@ -384,20 +418,9 @@ class YaesuFTX1Radio(
             "TSQL": "2",
             "DTCS": "3",
         }.get(memory.tmode, "0")
-        command = (
-            "MW%05i%09i+%04i00%s1%s00%s;"
-            % (
-                number,
-                int(memory.freq),
-                offset,
-                mode,
-                tone_mode,
-                shift,
-            )
-        )
-        self._command(command)
+        self._memory_write(number, int(memory.freq), mode, tone_mode, shift)
         tag = str(memory.name).encode("ascii", errors="replace")[:12]
-        self._command("MT%05i%s;" % (number, tag.decode("ascii")))
+        self._set("MT%05i%-12s;" % (number, tag.decode("ascii")))
         if tone_mode != "0":
             self._set_memory_tone(number, memory)
 

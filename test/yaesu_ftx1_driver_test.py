@@ -35,6 +35,8 @@ class FakeFTX1Serial:
         self._rx = bytearray()
         self.active = 1
         self.ack_ai = ack_ai
+        self.reject_writes = False
+        self.ignore_writes = False
         self.commands = []
         self.memories = {
             1: {
@@ -106,14 +108,18 @@ class FakeFTX1Serial:
                 % (record["tone_kind"], record["tone_index"])
             )
         elif re.fullmatch(r"CT0[0-5];", command):
+            # Set commands are silent on a real FTX-1 (CAT reference).
             self.memories[self.active]["sql"] = command[3]
-            self._ack(command[:-1])
         elif re.fullmatch(r"CN0[01]\d{3};", command):
             self.memories[self.active]["tone_kind"] = command[3]
             self.memories[self.active]["tone_index"] = int(command[4:7])
-            self._ack(command[:-1])
-        elif re.fullmatch(r"MW\d{5}\d{9}[+-]\d{4}\d{2}[0-9A-F]1[0-5]00[012];", command):
+        elif re.fullmatch(r"MW\d{5}\d{9}[+-]\d{4}[01]{2}[0-9A-F]1[0-5]00[012];", command):
             number = int(command[2:7])
+            if self.reject_writes:
+                self._ack("?")
+                return len(data)
+            if self.ignore_writes:
+                return len(data)
             self.memories[number] = {
                 "freq": int(command[7:16]),
                 "mode": command[23],
@@ -123,15 +129,19 @@ class FakeFTX1Serial:
                 "tone_kind": "0",
                 "tone_index": 0,
             }
-            self._ack(command[:-1])
-        elif re.fullmatch(r"MT\d{5}.*;", command):
+            if int(command[7:16]) == 0:
+                del self.memories[number]
+        elif re.fullmatch(r"MT\d{5}.{12};", command):
             number = int(command[2:7])
             if number in self.memories:
-                self.memories[number]["name"] = command[7:-1]
-            self._ack(command[:-1])
+                self.memories[number]["name"] = command[7:-1].rstrip()
         else:
             self._ack("?")
         return len(data)
+
+    @property
+    def in_waiting(self):
+        return len(self._rx)
 
     def read(self, size=1):
         data = bytes(self._rx[:size])
@@ -206,6 +216,57 @@ class YaesuFTX1Test(unittest.TestCase):
         self.assertEqual(stored["name"], "PMR 06")
         self.assertEqual(stored["sql"], "1")
         self.assertEqual(stored["tone_index"], 18)
+
+    def test_write_does_not_wait_for_set_answers(self):
+        # Field report (1.0.79, mailbox UID 1107): ID answered, AI0 and MW
+        # were silent, and NewChirp gave up on "No response to MW".
+        serial = FakeFTX1Serial(ack_ai=False)
+        radio = self.radio_class(serial)
+        memory = radio.get_memory(2)
+        memory.empty = False
+        memory.freq = 7_000_000
+        memory.mode = "LSB"
+        memory.name = "40M"
+        radio.set_memory(memory)
+        self.assertEqual(serial.memories[2]["freq"], 7_000_000)
+        self.assertEqual(serial.memories[2]["name"], "40M")
+        self.assertIn("MW00002007000000+000000110000;", serial.commands)
+
+    def test_repeater_offset_stays_out_of_clarifier_field(self):
+        serial = FakeFTX1Serial()
+        radio = self.radio_class(serial)
+        memory = radio.get_memory(1)
+        memory.freq = 146_760_000
+        memory.duplex = "-"
+        memory.offset = 600_000
+        radio.set_memory(memory)
+        writes = [c for c in serial.commands if c.startswith("MW")]
+        self.assertEqual(writes, ["MW00001146760000+000000412002;"])
+        again = radio.get_memory(1)
+        self.assertEqual((again.freq, again.duplex, again.offset),
+                         (146_760_000, "-", 600_000))
+
+    def test_rejected_write_is_reported(self):
+        serial = FakeFTX1Serial()
+        radio = self.radio_class(serial)
+        memory = radio.get_memory(37)
+        memory.freq = 446_031_250
+        serial.reject_writes = True
+        with self.assertRaisesRegex(Exception, "rejected CAT command MW"):
+            radio.set_memory(memory)
+        serial.reject_writes = False
+        serial.ignore_writes = True
+        with self.assertRaisesRegex(Exception, "did not read back"):
+            radio.set_memory(memory)
+
+    def test_blanking_memory_verifies_it_is_empty(self):
+        serial = FakeFTX1Serial()
+        radio = self.radio_class(serial)
+        memory = radio.get_memory(37)
+        memory.empty = True
+        radio.set_memory(memory)
+        self.assertNotIn(37, serial.memories)
+        self.assertTrue(radio.get_memory(37).empty)
 
     def test_accepts_silent_ai0_after_valid_identification(self):
         radio = self.radio_class(FakeFTX1Serial(ack_ai=False))

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-11-29 07:29:32",
+  "details": "Windows 1.0.79; notes 'program A BAOFENG AR-5RM' (catalog: use 5RM). COM3 read started and stalled ~50 s at 1% (no error logged); retry on COM4 failed because COM4 does not exist.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1112",
+  "item": "w-20261129-7f0b",
+  "occurred_at": "2026-11-29",
+  "summary": "AR-5RM: COM3 read stalled at 1%, then COM4 not available"
+}

@@ -549,10 +549,21 @@ Last updated: 2026-11-20
 - Evidence: Yaesu FTX-1 CAT reference and public `cat-ftx1` commit
   `e77b599dbb27eff5b4bd49c01a689989cfcc9495`
 - Driver SHA-256:
-  `8fbbb8ab75fff780f5aec34e61fbba07fc8eca737ea3358c0c30bfe6ec3985d5`
+  `c38d0688450117cbddafab42343ac51d5c77c96fdb5a4f3324f2bf4ae1d97227`
 - Hardware validation: none
 - 1.0.48 field correction: active-channel selection now reads with `MC0;`
   and sends `MC0nnnnn;` without waiting for a nonexistent response.
+- 2026-11-29 write fix (field report, macOS 1.0.79, mailbox UID 1107): the
+  radio answered `ID` but was silent for `AI0` and `MW`, and every write
+  failed with "No response to FTX-1 CAT command MW...". The CAT reference
+  lists `MW` as set-only, and all set commands are silent. `AI0`, `MW`,
+  `MT` (tag write), `CT0n` and `CN0...` are now send-only, a `?;` answer
+  fails the write, and every `MW` is verified with an `MR` read-back. `MW`
+  P3 is the 0-9990 Hz clarifier; it was carrying the repeater offset
+  (`+600000` for 2 m), so it is now always `+0000` and P10 alone selects the
+  band-plan shift. `MT` tags are padded to 12 characters. The Web
+  Programmer had the same faults plus the invalid `MC;` query and a
+  one-byte CTCSS image field that clamped tones above 25.5 Hz.
 - Next milestone: physical empty-memory behavior, one controlled memory write,
   read-back, tone comparison, and repeater-shift verification
 - Precedence (2026-11-28): upstream CHIRP after the pin adds a clone-mode
