@@ -80,6 +80,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261122-ae46 bug | awaiting_user | normal:** First connection: PROGRAMBFNOR unanswered on COM3 (cable/port)
   Windows 1.0.66: three reads, each PROGRAMBFNOR with no response in 1.5 s; nothing reached the driver. Same pattern as closed #97 (cable/port). The 5RM now gets the UV-5R Mini port/cable checklist instead of bare 'No response from radio'.
   Source: `email` INBOX:891
+- **#w-20261129-7f0b bug | awaiting_user | normal:** AR-5RM: COM3 read stalled at 1%, then COM4 not available
+  Windows 1.0.79; notes 'program A BAOFENG AR-5RM' (catalog: use 5RM). COM3 read started and stalled ~50 s at 1% (no error logged); retry on COM4 failed because COM4 does not exist.
+  Source: `email` mailbox:UID 1112
 
 ### 5RX
 
@@ -248,6 +251,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261125-6f0d bug | awaiting_user | normal:** Read stops at settings block 0x1EC0 after the channels (radio refuses the jump back)
   1.0.73 macOS. 50 BB FF 20 12 07 25 handshake, ident AA 30 76 04 00 05 20 DD. Version reads and channels 0x0000-0x17C0 answered; 0x1EC0 after the channels got no reply. Same as UV-5R, BF-F8HP, UV-5RX3. UV-5RX CPS never reads the settings block after the channels. Fix: read the settings block before the channels.
   Source: `email` INBOX:985
+- **#w-20261129-06c5 bug | awaiting_user | normal:** 'Mini 5' read as UV-5R: magic answered with 1 byte then nothing (likely wrong model)
+  Windows 1.0.79 COM3; notes 'mini 5'. UV-5R ident got a one-byte answer each try, so the radio is alive; briefly selected UV-5G Mini. Likely a UV-5R Mini or other model; need label.
+  Source: `email` mailbox:UID 1111
+- **#w-20261129-b5d9 bug | awaiting_user | normal:** macOS read stops at 0x05C0 with [Errno 6] Device not configured (USB cable dropped)
+  macOS 15.8.1, 1.0.79, /dev/cu.usbserial-14330: ident and blocks to 0x05C0 read, then the USB serial device disappeared. Cable/USB connection, not protocol.
+  Source: `email` mailbox:UID 1109
 
 ### UV-5R Mini
 
@@ -1167,6 +1176,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### FTX-1
 
+- **#w-20261129-c92a bug | fix_committed | high:** Write fails: 'No response to FTX-1 CAT command MW...' (set commands are silent)
+  macOS 1.0.79: read OK (1 memory); 96-channel write stopped at the first MW. Trace: ID answered 0840, AI0 silent, MW silent. Driver waited for answers to set-only commands; MW P3 also carried the repeater offset.
+  Source: `email` mailbox:UID 1107
 - **#3 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu CAT serial, 4800-115200 auto-baud. Read: 999 live memories. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:27

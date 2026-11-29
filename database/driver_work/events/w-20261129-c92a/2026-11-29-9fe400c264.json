@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-11-29 07:29:54",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:ce657f579",
+  "item": "w-20261129-c92a",
+  "occurred_at": "2026-11-29",
+  "summary": "Desktop: AI0/MW/MT/CT/CN send-only with ?; check; MW verified by MR read-back; P3 +0000; 12-char tags; 8 FTX-1 tests (5 fail on the old driver); 734 Python tests pass"
+}

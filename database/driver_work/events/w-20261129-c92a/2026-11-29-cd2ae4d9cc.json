@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-11-29 07:29:54",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:e13d573cdd16a80ace3beb9e80d406408192b73c4c1942286d843f69fee2659b",
+  "item": "w-20261129-c92a",
+  "occurred_at": "2026-11-29",
+  "summary": "CAT reference (cat-ftx1 docs/CAT-FTX1.pdf): MW is Set-only; set commands are silent and refusals answer '?;'. MW P3 is the 0-9990 Hz clarifier; driver wrote the repeater offset there (+600000 for 2 m). Web Programmer additionally waited on AI0 (identify always failed), used MC;, and clamped CTCSS >25.5 Hz in its image."
+}
