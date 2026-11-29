@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-29T08:29:31Z"
+timestamp: "2026-11-29T08:29:11Z"
 concept_id: main/chooseChannelApplyMode
 language: dart
 ---
