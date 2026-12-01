@@ -27,7 +27,9 @@
 - [_note_serial_activity](note_serial_activity.md) — Bytes moved (or progress was made); record what happens next.
 - [_note_serial_state](note_serial_state.md) — Record what the bridge is doing without counting it as activity.
 - [_prefer_newchirp_drivers](prefer_newchirp_drivers.md)
+- [_selectable_radio](selectable_radio.md)
 - [_upstream_driver_modules](upstream_driver_modules.md)
+- [alias_models](alias_models.md) — Rebadged radios CHIRP lists as aliases, mapped to their driver ID.
 - [apply_json](apply_json.md)
 - [apply_mapping_payload](apply_mapping_payload.md) — Apply bank/zone names and memberships to an already loaded image.
 - [apply_setting_changes](apply_setting_changes.md)
@@ -50,6 +52,7 @@
 - [fetch_repeaterbook_search](fetch_repeaterbook_search.md) — Query NewChirp's relay without exposing RepeaterBook credentials.
 - [fit_tuning_step](fit_tuning_step.md) — Give a channel a tuning step the radio accepts, when one fits.
 - [format](format.md)
+- [get_radio_class](get_radio_class.md) — The driver class for a model ID, including CHIRP alias models.
 - [has_global_settings](has_global_settings.md)
 - [headless_live_adapter](headless_live_adapter.md) — Give a live radio the file-backed interfaces NewChirp requires.
 - [last_reply_was_echo_only](last_reply_was_echo_only.md) — True when the last exchange returned only the command's echo.

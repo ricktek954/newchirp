@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:39:47Z"
+timestamp: "2026-12-01T10:53:56Z"
 concept_id: chirp_bridge/live_models_by_vendor
 language: python
 ---
@@ -29,6 +29,9 @@ def live_models_by_vendor(directory)
 
 Return selectable serial/transport radios, excluding file-only models.
 
+CHIRP alias models are listed under their own vendor and program with
+their driver's class.
+
 ## Parameters
 
 | Name | Type | Default |
@@ -36,11 +39,13 @@ Return selectable serial/transport radios, excluding file-only models.
 | `directory` | `—` | `—` |
 
 ## Source
-Lines 1237–1251 in `chirp_bridge.py`
+Lines 1278–1293 in `chirp_bridge.py`
 
 ## Relationships
 
 | Type | Target |
 |------|--------|
 | related | [chirp_bridge](/chirp_bridge.md) |
+| calls | [_selectable_radio](/chirp_bridge/selectable_radio.md) |
+| calls | [alias_models](/chirp_bridge/alias_models.md) |
 | called_by | [main](/chirp_bridge/main.md) |

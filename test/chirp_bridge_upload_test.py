@@ -1961,6 +1961,42 @@ class UnloadableSettingTest(unittest.TestCase):
         self.assertEqual(len(key_c.value.get_options()), 12)
 
 
+class AliasModelTest(unittest.TestCase):
+    """CHIRP alias models (rebadged radios) are selectable and programmable."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.directory = bridge.load_chirp(str(SOURCE), str(VENDOR))
+
+    def test_alias_models_are_listed_under_their_own_vendor(self):
+        # Mailbox UID 1139: a Radioddity QB25 owner could not find the radio
+        # and chose the DB25-G; CHIRP lists QB25 as a KT7900D alias.
+        models = bridge.live_models_by_vendor(self.directory)
+        self.assertIn("Radioddity_QB25", models["Radioddity"])
+        self.assertIn("Baofeng_UV-82III", models["Baofeng"])
+        self.assertNotIn("Radioddity_QB25", models.get("QYT", []))
+        self.assertNotIn("Radioddity_QB25", self.directory.DRV_TO_RADIO)
+
+    def test_alias_programs_with_its_driver(self):
+        self.assertIs(
+            bridge.get_radio_class(self.directory, "Radioddity_QB25"),
+            self.directory.get_radio("QYT_KT7900D"),
+        )
+        radio = bridge.radio_from_image(
+            self.directory, "Radioddity_QB25",
+            str(SOURCE / "tests/images/QYT_KT7900D.img"),
+        )
+        self.assertEqual(radio.MODEL, "KT7900D")
+        # btech.py sets its POWER_LEVELS global in get_features(), which the
+        # app always calls before reading channels.
+        radio.get_features()
+        self.assertIsNotNone(radio.get_memory(1))
+
+    def test_unknown_model_still_fails(self):
+        with self.assertRaisesRegex(Exception, "Unknown radio type"):
+            bridge.get_radio_class(self.directory, "Nobody_X1")
+
+
 class FrequencyPrecisionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

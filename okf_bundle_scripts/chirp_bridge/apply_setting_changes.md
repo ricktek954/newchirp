@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:39:47Z"
+timestamp: "2026-12-01T10:53:56Z"
 concept_id: chirp_bridge/apply_setting_changes
 language: python
 ---
@@ -31,7 +31,7 @@ def apply_setting_changes(settings, changes)
 | `changes` | `—` | `—` |
 
 ## Source
-Lines 1771–1800 in `chirp_bridge.py`
+Lines 1813–1842 in `chirp_bridge.py`
 
 ## Relationships
 

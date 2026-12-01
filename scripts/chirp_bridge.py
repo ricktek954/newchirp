@@ -1016,7 +1016,7 @@ def manual_send_key_for_model(model):
     try:
         from chirp import directory
 
-        radio_class = directory.get_radio(model)
+        radio_class = get_radio_class(directory, model)
         pre_download = radio_class.get_prompts().pre_download or ""
     except Exception:
         return None
@@ -1234,20 +1234,62 @@ def load_chirp(
     return _finish_loading(directory, module_path)
 
 
-def live_models_by_vendor(directory):
-    """Return selectable serial/transport radios, excluding file-only models."""
+def _selectable_radio(radio_class):
     from chirp import chirp_common
 
+    return not (
+        issubclass(radio_class, chirp_common.FileBackedRadio)
+        and not issubclass(radio_class, chirp_common.CloneModeRadio)
+    )
+
+
+def alias_models(directory):
+    """Rebadged radios CHIRP lists as aliases, mapped to their driver ID.
+
+    CHIRP's own model picker shows a driver's ALIASES (Radioddity QB25 for
+    the QYT KT7900D, Baofeng UV-82III for the BF-A58S, and others), but they
+    are not registered drivers. NewChirp listed only DRV_TO_RADIO, so owners
+    of these radios could not find them (2026-11-30 report, mailbox UID
+    1139: a Radioddity QB25 owner chose the DB25-G instead).
+    Returns {alias ID: (alias vendor, driver ID)}.
+    """
+    aliases = {}
+    for identifier, radio_class in directory.DRV_TO_RADIO.items():
+        if not _selectable_radio(radio_class):
+            continue
+        for alias in getattr(radio_class, "ALIASES", None) or []:
+            alias_id = directory.radio_class_id(alias)
+            if alias_id in directory.DRV_TO_RADIO or alias_id in aliases:
+                continue
+            aliases[alias_id] = (str(alias.VENDOR), identifier)
+    return aliases
+
+
+def get_radio_class(directory, model):
+    """The driver class for a model ID, including CHIRP alias models."""
+    if model in directory.DRV_TO_RADIO:
+        return directory.get_radio(model)
+    alias = alias_models(directory).get(model)
+    if alias is not None:
+        return directory.get_radio(alias[1])
+    return directory.get_radio(model)
+
+
+def live_models_by_vendor(directory):
+    """Return selectable serial/transport radios, excluding file-only models.
+
+    CHIRP alias models are listed under their own vendor and program with
+    their driver's class.
+    """
     models_by_vendor = {}
     for identifier, radio_class in directory.DRV_TO_RADIO.items():
-        if (
-            issubclass(radio_class, chirp_common.FileBackedRadio)
-            and not issubclass(radio_class, chirp_common.CloneModeRadio)
-        ):
+        if not _selectable_radio(radio_class):
             continue
         models_by_vendor.setdefault(
             str(radio_class.VENDOR), []
         ).append(identifier)
+    for alias_id, (vendor, _driver) in alias_models(directory).items():
+        models_by_vendor.setdefault(vendor, []).append(alias_id)
     return models_by_vendor
 
 
@@ -2393,7 +2435,7 @@ def radio_for(
 ):
     from chirp import chirp_common
 
-    radio_class = directory.get_radio(model)
+    radio_class = get_radio_class(directory, model)
     RADIO_TRACE.set_radio_class(radio_class)
     if image is not None and not issubclass(
         radio_class, chirp_common.LiveRadio
@@ -2538,7 +2580,7 @@ def emit_read_ready(radio):
 
 def radio_from_image(directory, model, image):
     """Build a driver instance backed only by a saved radio image."""
-    radio = directory.get_radio(model)(None)
+    radio = get_radio_class(directory, model)(None)
     radio.load_mmap(image)
     return radio
 
@@ -3352,7 +3394,7 @@ def main():
         if args.command == "model-info":
             from chirp import chirp_common
 
-            radio_class = directory.get_radio(args.model)
+            radio_class = get_radio_class(directory, args.model)
             prompts = radio_class.get_prompts()
             print(json.dumps({
                 "info": prompts.info,

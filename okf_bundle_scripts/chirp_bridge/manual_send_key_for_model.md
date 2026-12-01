@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:39:47Z"
+timestamp: "2026-12-01T10:53:56Z"
 concept_id: chirp_bridge/manual_send_key_for_model
 language: python
 ---
@@ -44,4 +44,5 @@ Lines 1014–1025 in `chirp_bridge.py`
 |------|--------|
 | related | [chirp_bridge](/chirp_bridge.md) |
 | calls | [manual_send_key](/chirp_bridge/manual_send_key.md) |
+| calls | [get_radio_class](/chirp_bridge/get_radio_class.md) |
 | called_by | [bridge_error_message](/chirp_bridge/bridge_error_message.md) |

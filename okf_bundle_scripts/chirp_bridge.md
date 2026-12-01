@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:39:47Z"
+timestamp: "2026-12-01T10:53:56Z"
 concept_id: chirp_bridge
 language: python
 ---
@@ -47,6 +47,9 @@ Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 | related | [_upstream_driver_modules](/chirp_bridge/upstream_driver_modules.md) |
 | related | [_finish_loading](/chirp_bridge/finish_loading.md) |
 | related | [load_chirp](/chirp_bridge/load_chirp.md) |
+| related | [_selectable_radio](/chirp_bridge/selectable_radio.md) |
+| related | [alias_models](/chirp_bridge/alias_models.md) |
+| related | [get_radio_class](/chirp_bridge/get_radio_class.md) |
 | related | [live_models_by_vendor](/chirp_bridge/live_models_by_vendor.md) |
 | related | [memory_json](/chirp_bridge/memory_json.md) |
 | related | [external_memory_owner](/chirp_bridge/external_memory_owner.md) |
