@@ -124,7 +124,7 @@ Last updated: 2026-11-20
 - Extracted CPS executable SHA-256:
   `0a455577b791204c42f538b04e23bfd83fef4d509f8826d753a5379d92981300`
 - Driver SHA-256:
-  `db4a69801d758bb2dc318dbea17cecfc2c3846dbbe4e94f1f159ef7bd5aa879c`
+  `06ab53193548e1d09ae1e24553b09b9c5c2012bf012b16316455d077988f3d3a`
 - Transport: 115200 then 19200 baud, 8N1, DTR and RTS asserted
 - Implemented: `A` announce, seeded `PROGRAM` handshake,
   `INFORMATION` model stage, read/write direction, twelve encrypted
@@ -162,6 +162,11 @@ Last updated: 2026-11-20
   removed for this model only. Known limitations: no desktop write yet
   confirmed on this model; zone edits and the settings page untested on it.
   The other family models stay experimental.
+- Short read blocks (2026-12-01, mailbox UID 1166): a 5RH Pro GPS on
+  Windows 1.0.80 returned 4,086 of 4,100 bytes for block 6 after six good
+  blocks. The CPS fails on a short block (4 s, no retry); NewChirp now asks
+  for a short or misaligned read block up to two more times after flushing
+  input. Writes never retry. Offline-tested only.
 - Next milestone: the 2026-11-06 UV-5RH Pro reporter completes a read,
   compares channels with the radio, edits one unused channel, uploads it,
   reads it back, and verifies it on the radio.
@@ -2750,7 +2755,7 @@ Last updated: 2026-11-20
   populated sample ICF SHA-256
   `eb3dd05b5e4add4bcfeeddb6de8e86f1e2c6cdb2785469b71750891d608ddb9a`.
 - Driver SHA-256:
-  `a85b5c30164ee85ab6acae5fd72f0a3845bd568c6a81a450c524998bdc9e9d7b`
+  `cb19754b688a4a125da8a3fd53b19d99c8ff3b8304b0b9a0e9a61729f50a0656`
 - Read/write state: both enabled for this experimental driver.
 - Hardware validation: none. Offline tests cover CPS image parsing, channel
   editing, split operation, empty channels, model matching, and preservation
@@ -2764,6 +2769,13 @@ Last updated: 2026-11-20
   The CS-41S user manual connects the cable to the [SP] jack first and then
   turns the radio on with [VOL]; NewChirp's prompts had the reverse order
   and now follow the manual.
+- Identify framing (2026-12-01, mailbox UIDs 1151, 1159): the same radio
+  stayed silent with the manual's order, but CS-41S reads it through the
+  same interface (owner's CS-41S backup, model `29280000`, dealer-converted
+  from 40 channels). Ghidra on `EX2928E.exe` shows CS-41S sends 12 `FE`
+  bytes and the model words `29 28 00 00` with E0/E2/E3; CHIRP's default
+  identify sends two `FE` and `00 00 00 00`. The driver now sends the CS-41S
+  bytes (see `docs/IC41S_PROTOCOL.md`). Offline-tested only.
 
 ### Midland MXT295
 

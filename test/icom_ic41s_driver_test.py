@@ -77,6 +77,16 @@ def _legacy_data_payload(address, data):
     return raw.hex().upper().encode("ascii")
 
 
+def _commands(writes):
+    """Command bytes of written frames, ignoring the CS-41S FE fill."""
+    commands = []
+    for data in writes:
+        frame = data.lstrip(b"\xfe")
+        if len(frame) > 2:
+            commands.append(frame[2])
+    return commands
+
+
 class FakeLegacyIcomSerial:
     def __init__(self, image):
         self.image = bytes(image)
@@ -88,9 +98,13 @@ class FakeLegacyIcomSerial:
     def write(self, data):
         data = bytes(data)
         self.writes.append(data)
-        if len(data) < 5 or data[:2] != b"\xfe\xfe":
+        # The radio skips extra FE bytes ahead of a frame (CS-41S sends 12).
+        frame = data
+        while frame.startswith(b"\xfe\xfe\xfe"):
+            frame = frame[1:]
+        if len(frame) < 5 or frame[:2] != b"\xfe\xfe":
             return len(data)
-        command = data[4]
+        command = frame[4]
         if command == 0xE0:
             self._rx.extend(_frame(0xEF, 0xEE, 0xE1, _model_payload()))
         elif command == 0xE2:
@@ -304,8 +318,43 @@ class IcomIC41SDriverTest(unittest.TestCase):
         self.assertEqual(memory.freq, 476425000)
         self.assertEqual(memory.offset, 477175000)
         self.assertEqual(memory.name, "CLONE")
-        commands = [frame[4] for frame in serial.writes if len(frame) > 4]
+        commands = _commands(serial.writes)
         self.assertEqual(commands[:2], [0xE0, 0xE2])
+
+    def test_requests_match_cs41s_identify_and_fill(self):
+        # CS-41S Rev. 1.3 (Ghidra 2026-12-01): 12 FE bytes, then
+        # FE FE EE EF E0 29 28 00 00 FD; E2 gets the same fill and model.
+        image = _image([_record(476425000, 476425000, "CLONE")])
+        serial = FakeLegacyIcomSerial(image)
+        radio = self.radio_class(serial)
+        radio.status_fn = None
+
+        radio.sync_in()
+
+        fill = b"\xfe" * 12
+        self.assertEqual(
+            serial.writes[0],
+            fill + bytes.fromhex("fefeeeefe029280000fd"))
+        self.assertTrue(serial.writes[1].startswith(
+            fill + bytes.fromhex("fefeeeefe2")))
+        self.assertTrue(serial.writes[1].endswith(
+            bytes.fromhex("29280000fd")))
+
+    def test_upload_data_frames_have_no_extra_fill(self):
+        from chirp import memmap
+
+        image = _image([_record(476425000, 476425000, "CLONE")])
+        serial = FakeLegacyIcomSerial(image)
+        radio = self.radio_class(serial)
+        radio.status_fn = None
+        radio._mmap = memmap.MemoryMapBytes(image)
+        radio.process_mmap()
+
+        radio.sync_out()
+
+        for data in serial.writes:
+            if len(data) > 4 and data[4] in (0xE4, 0xE5):
+                self.assertTrue(data.startswith(b"\xfe\xfe\xee"))
 
     def test_clone_upload_waits_for_legacy_clone_ok(self):
         from chirp import chirp_common
@@ -327,7 +376,7 @@ class IcomIC41SDriverTest(unittest.TestCase):
         radio.set_memory(memory)
 
         radio.sync_out()
-        commands = [frame[4] for frame in serial.writes if len(frame) > 4]
+        commands = _commands(serial.writes)
         self.assertIn(0xE3, commands)
         self.assertIn(0xE4, commands)
         self.assertEqual(commands[-1], 0xE5)

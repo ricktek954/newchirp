@@ -36,6 +36,32 @@ FEFE EE EF E5 49 63 6F 6D 20 49 6E 63 2E
 and an 8-bit checksum. This is the legacy `IcomCloneModeRadio._raw_frames =
 False` path already implemented by CHIRP's `icf` module.
 
+Request framing (Ghidra 12.1.4 on `EX2928E.exe`, 2026-12-01). Every clone
+starts in `FUN_00433230`, which calls the speed setup `FUN_00432f38`. At
+normal speed that opens the port at 9600 8N1 and sets the session's FE fill
+count (`+0x14`, set by `FUN_00434ac0`) to 12; at 38400 it is 48. The E0,
+E2 and E3 requests (`FUN_00434f34` states 5 onward) are built as that many
+`FE` bytes (`FUN_00432190`) followed by the format string, which
+`FUN_004c8f5c` fills with the session's two model words. Those are set by
+`FUN_00434a9c` from the document's `+0x1C`, which `FUN_00418590` sets to
+`0x2928`, and 0. The hex text is then converted by `FUN_00416f60`, which
+skips non-hex characters. So CS-41S sends, at 9600 baud:
+
+```text
+FE x12  FE FE EE EF E0 29 28 00 00 FD     identify
+FE x12  FE FE EE EF E2 29 28 00 00 FD     clone out (radio to PC)
+FE x12  FE FE EE EF E3 29 28 00 00 FD     clone in (PC to radio)
+```
+
+E4 data frames use other fill counts (`+0x18`, `+0x1C`; the speed setup sets
+`+0x18` to 0) and E5 has none. The `E8` speed-change frames in the same
+function are built into a temporary string and discarded, so normal-speed
+cloning never sends them. NewChirp sends the same E0/E2/E3 bytes (driver
+`_FillPipe`, `_id_query_with_model`) and leaves E4/E5 unchanged. CHIRP's
+default identify (two FE and four zero bytes) went unanswered on a radio
+that CS-41S reads through the same interface (mailbox UIDs 1090, 1151,
+1159).
+
 The CPS serial settings are 9600 8N1 for normal cloning and 38400 8N1 for high
 speed. NewChirp initially uses normal speed only. The initial image reports
 model header `29280000`, map revision `1`, 16-byte ICF records, and a decoded

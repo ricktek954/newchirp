@@ -133,6 +133,34 @@ def _record(image, channel_start, number):
     return offset, bytes(image[offset:offset + CHANNEL_RECORD_SIZE])
 
 
+# CS-41S Rev. 1.3 (EX2928E.exe, Ghidra 2026-12-01): every clone starts with
+# FUN_00433230 -> FUN_00432f38, which at 9600 baud sets the session's FE fill
+# count (+0x14) to 12 (48 at 38400). The E0 identify, E2 clone-out and E3
+# clone-in requests are then sent as that many FE bytes followed by
+# "FEFE EE EF Ex %04X %04X FD" formatted with the model words 0x2928 and 0
+# (FUN_00418590 sets +0x1C = 0x2928). E4 data and E5 end frames use other
+# fill counts and are sent unchanged.
+FE_FILL = 12
+FILLED_COMMANDS = (0xE0, 0xE2, 0xE3)
+
+
+class _FillPipe:
+    """Serial wrapper that adds the CS-41S FE fill before request frames."""
+
+    def __init__(self, pipe):
+        self._pipe = pipe
+
+    def write(self, data):
+        data = bytes(data)
+        if (len(data) > 4 and data[:2] == b"\xfe\xfe"
+                and data[4] in FILLED_COMMANDS):
+            data = b"\xfe" * FE_FILL + data
+        return self._pipe.write(data)
+
+    def __getattr__(self, name):
+        return getattr(self._pipe, name)
+
+
 @directory.register
 class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
     """Icom IC-41S UHF CB transceiver."""
@@ -147,6 +175,10 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
     _can_hispeed = False
     _raw_frames = False
     _highbit_flip = False
+    # CS-41S sends the model words 2928 0000 in the E0 identify request;
+    # an IC-41S that CS-41S reads ignored the all-zero query (UIDs 1090,
+    # 1151, 1159).
+    _id_query_with_model = True
     _num_banks = 8
     _icf_data = {
         "MapRev": 1,
@@ -154,6 +186,9 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
     }
 
     def __init__(self, pipe):
+        if pipe is not None and hasattr(pipe, "write") \
+                and not isinstance(pipe, (str, bytes)):
+            pipe = _FillPipe(pipe)
         super().__init__(pipe)
         self._channel_start = CHANNEL_START_WITHOUT_ZONES
         self._channel_count = 1
