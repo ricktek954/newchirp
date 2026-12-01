@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T19:28:40Z"
+timestamp: "2026-12-01T10:39:47Z"
 concept_id: chirp_bridge/repeaterbook_api_tone
 language: python
 ---
@@ -29,7 +29,7 @@ def repeaterbook_api_tone(tone)
 | `tone` | `—` | `—` |
 
 ## Source
-Lines 2934–2947 in `chirp_bridge.py`
+Lines 2961–2974 in `chirp_bridge.py`
 
 ## Relationships
 

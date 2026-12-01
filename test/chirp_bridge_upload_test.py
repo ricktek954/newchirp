@@ -1932,6 +1932,34 @@ class UnloadableSettingTest(unittest.TestCase):
 
         self.assertEqual(int(radio._memobj.squelch_new.vhf.sql9), 124)
 
+    def test_out_of_range_list_index_does_not_block_other_settings(self):
+        # 2026-11-29 KG-1000G report (mailbox UID 1131): the radio stores
+        # Key C = 13 against CHIRP's 12-entry key list, and turning off the
+        # roger beep failed with "13 is not in list".
+        radio = bridge.radio_from_image(
+            self.directory, "Wouxun_KG-1000G",
+            str(SOURCE / "tests/images/Wouxun_KG-1000G.img"),
+        )
+        radio._memobj.settings.KeyC = 13
+        settings = radio.get_settings()
+        preserved = bridge.preserve_unloadable_settings(settings)
+        self.assertIn("KeyC", preserved)
+
+        roger = next(
+            setting for group in settings for setting in group.walk()
+            if setting.get_name() == "roger"
+        )
+        roger.value = roger.value.get_options()[1]
+        radio.set_settings(settings)
+
+        self.assertEqual(int(radio._memobj.settings.KeyC), 13)
+        self.assertEqual(int(radio._memobj.settings.roger), 1)
+        key_c = next(
+            setting for group in radio.get_settings()
+            for setting in group.walk() if setting.get_name() == "KeyC"
+        )
+        self.assertEqual(len(key_c.value.get_options()), 12)
+
 
 class FrequencyPrecisionTest(unittest.TestCase):
     @classmethod

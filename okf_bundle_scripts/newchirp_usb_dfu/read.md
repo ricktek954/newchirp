@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T07:42:55Z"
+timestamp: "2026-12-01T10:40:38Z"
 concept_id: newchirp_usb_dfu/read
 language: python
 ---
@@ -33,7 +33,7 @@ def read(self, address, length)
 | `length` | `—` | `—` |
 
 ## Source
-Lines 458–465 in `newchirp_usb_dfu.py`
+Lines 492–499 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

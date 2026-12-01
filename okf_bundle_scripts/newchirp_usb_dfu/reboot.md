@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T07:42:55Z"
+timestamp: "2026-12-01T10:40:38Z"
 concept_id: newchirp_usb_dfu/reboot
 language: python
 ---
@@ -29,7 +29,7 @@ def reboot(self)
 | `self` | `—` | `—` |
 
 ## Source
-Lines 484–489 in `newchirp_usb_dfu.py`
+Lines 518–523 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

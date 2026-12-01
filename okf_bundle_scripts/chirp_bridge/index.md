@@ -19,6 +19,7 @@
 - [_finish_loading](finish_loading.md)
 - [_finish_pending](finish_pending.md)
 - [_is_newchirp_driver](is_newchirp_driver.md)
+- [_keep_list_index](keep_list_index.md) — Make a list setting hold an index its option list does not cover.
 - [_load_module](load_module.md)
 - [_mapping_entries_by_index](mapping_entries_by_index.md)
 - [_mapping_index_key](mapping_index_key.md)

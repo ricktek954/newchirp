@@ -1702,6 +1702,30 @@ def coerce_setting_value(element, value):
     return value
 
 
+def _keep_list_index(value, raw):
+    """Make a list setting hold an index its option list does not cover.
+
+    Drivers store a list setting with int(value), which looks the current
+    option up in the list. A raw index such as 13 against a 12-entry key list
+    then fails with "13 is not in list" and blocks every settings write
+    (2026-11-29 KG-1000G Key C, mailbox UID 1131). Give this one value its
+    own option list, padded with placeholders, so int(value) is the radio's
+    own index. The shared module-level list stays unchanged.
+    """
+    options = list(value.get_options())
+    if isinstance(raw, int) and not isinstance(raw, bool) and raw >= 0:
+        while len(options) <= raw:
+            options.append("Radio value %i" % len(options))
+        value._options = options
+        value._current = options[raw]
+    else:
+        label = str(raw)
+        if label not in options:
+            options.append(label)
+        value._options = options
+        value._current = label
+
+
 def preserve_unloadable_settings(settings):
     """Write back settings CHIRP could not load exactly as the radio had them.
 
@@ -1715,7 +1739,7 @@ def preserve_unloadable_settings(settings):
     mutability skip it; either way the radio's bytes stay unchanged.
     Returns the names of preserved settings.
     """
-    from chirp.settings import RadioSetting
+    from chirp.settings import RadioSetting, RadioSettingValueList
 
     preserved = []
     if not settings:
@@ -1730,7 +1754,10 @@ def preserve_unloadable_settings(settings):
                 raw = getattr(value, "_preinit_current", None)
                 if raw is None or isinstance(raw, Exception):
                     continue
-                value._current = raw
+                if isinstance(value, RadioSettingValueList):
+                    _keep_list_index(value, raw)
+                else:
+                    value._current = raw
                 value._preinit_current = None
                 value.set_mutable(False)
                 preserved.append(setting.get_name())

@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T07:42:55Z"
+timestamp: "2026-12-01T10:40:38Z"
 concept_id: newchirp_usb_dfu/wait_idle
 language: python
 ---
@@ -31,7 +31,7 @@ def _wait_idle(self, timeout = 10)
 | `timeout` | `—` | `10` |
 
 ## Source
-Lines 336–361 in `newchirp_usb_dfu.py`
+Lines 370–395 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

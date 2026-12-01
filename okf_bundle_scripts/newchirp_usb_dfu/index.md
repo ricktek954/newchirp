@@ -16,6 +16,7 @@
 - [_erase_page](erase_page.md)
 - [_error_text](error_text.md)
 - [_load_library](load_library.md)
+- [_select_device](select_device.md) — Pick the DFU radio for a saved "usb-dfu:<bus>:<address>" port.
 - [_status](status.md)
 - [_transfer](transfer.md)
 - [_upload](upload.md)

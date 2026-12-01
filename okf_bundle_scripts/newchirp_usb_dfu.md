@@ -10,7 +10,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T07:42:55Z"
+timestamp: "2026-12-01T10:40:38Z"
 concept_id: newchirp_usb_dfu
 language: python
 ---
@@ -40,4 +40,5 @@ by the NewChirp driver.
 | related | [_error_text](/newchirp_usb_dfu/error_text.md) |
 | related | [_devices](/newchirp_usb_dfu/devices.md) |
 | related | [list_devices](/newchirp_usb_dfu/list_devices.md) |
+| related | [_select_device](/newchirp_usb_dfu/select_device.md) |
 | related | [DfuTransport](/newchirp_usb_dfu/DfuTransport.md) |
