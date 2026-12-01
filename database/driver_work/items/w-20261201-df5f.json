@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox:UID 1166",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "Windows 1.0.80 COM5, 5RH Pro GPS: six good blocks then 14 bytes missing. CPS fails here too. Driver and Web Programmer now re-request a short read block up to twice (writes never retry).",
   "title": "Read fails on a short block (4086 of 4100 bytes at block 6)",
   "uid": "w-20261201-df5f"

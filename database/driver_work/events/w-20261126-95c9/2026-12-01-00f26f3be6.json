@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 21:01:28",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:ba3cd52cb",
+  "item": "w-20261126-95c9",
+  "occurred_at": "2026-12-01",
+  "summary": "TK-359 frequency-only write shipped in macOS 1.0.82 (Windows still read-only until its next build)"
+}

@@ -67,7 +67,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### 5RH Pro
 
-- **#w-20261201-df5f bug | fix_committed | normal:** Read fails on a short block (4086 of 4100 bytes at block 6)
+- **#w-20261201-df5f bug | released | normal:** Read fails on a short block (4086 of 4100 bytes at block 6)
   Windows 1.0.80 COM5, 5RH Pro GPS: six good blocks then 14 bytes missing. CPS fails here too. Driver and Web Programmer now re-request a short read block up to twice (writes never retry).
   Source: `email` mailbox:UID 1166
 - **#w-20261201-1d6c bug | awaiting_user | normal:** Settings write: Windows reports COM9 reserved after a completed channel write
@@ -391,7 +391,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-41S
 
-- **#w-20261128-ac5c bug | fix_committed | normal:** First physical read: cable echoes the identify frame, radio silent
+- **#w-20261128-ac5c bug | released | normal:** First physical read: cable echoes the identify frame, radio silent
   Windows 1.0.77 COM3: "Icom identify (10 bytes) | echo only". The attached image is our CS-41S sample (SHA-256 eb3dd05b...), not the radio. CS-41S user manual: connect the cable to [SP] first, then power on with [VOL]; NewChirp prompts said the opposite order. Prompts fixed; ask the owner to retry in that order.
   Source: `email` mailbox:UID 1090
 - **#58 maintenance | experimental | normal:** Current driver status
@@ -782,6 +782,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-6d03 release | released | normal:** macOS 1.0.81 published
   Universal signed, notarized and stapled DMG from source commit c7656ffb8. Since 1.0.80: PL2303G/vendor-named macOS ports (91c29ae8b), out-of-range list settings keep raw index (51fc0d763), MD-UV380 DFU rediscovery (2aacad924), CHIRP alias models in picker (57077570b), whole-MHz frequency filters and table kept visible (a6881862b). Verification: analyzer clean; 266 Flutter tests; 742 Python tests (2 skipped); embedded 1.0.81/81; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok both runtimes (75 IDs; 660 models/74 vendors); Gatekeeper accepted; launch passed; SHA-256 8900f781bb72b83439779b8d8e4900c59fc3957ab1700276f3a38881b54552f1 matched local/server/public. Notarization bec79927-549e-4075-856e-6de10745a49c.
   Source: `release` desktop:c7656ffb8
+- **#w-20261201-9bf6 release | released | normal:** macOS 1.0.82 published
+  Published a universal signed, notarized and stapled DMG from source commit ba3cd52cb. Since 1.0.81: TK-359 frequency-only writes for the controlled owner test (7379b7f49); FT-60 echo-only write explains the [MONI] --RX-- step (3d27a8444); 5RH Pro re-requests short or misaligned read blocks (aae1ca8ba, d10a700db); IC-41S sends the CS-41S identify bytes and FE fill (62cf82ebc). Verification: analyzer clean; 266 Flutter tests; 747 Python tests (2 skipped); embedded 1.0.82/82; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok on both runtimes (75 NewChirp IDs, 660 models/74 vendors); notarization b0b31df0-090b-48e0-ad6e-8bc1dbf4931b; Gatekeeper accepted DMG and mounted app; mounted-app launch passed; local/server SHA-256 43d3dd7fddb9a96e460c93cb2231e4a543f0f22a0b54eaa7a9f3ebda3cf410e9. Public download currently truncated because the server disk is full (all downloads affected).
+  Source: `release` desktop:ba3cd52cb
 
 ### Upstream CHIRP
 
@@ -1237,7 +1240,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-55e8 bug | awaiting_user | normal:** Read gets no response from radio (zero bytes) on Windows COM4
   Windows 11 (build 26200), 1.0.67, COM4: five reads 20-110 s each all end in RadioNoResponse; CHIRP ft60 _download received zero bytes every time, so the radio never sent its header. Points to clone mode not entered (F8 CLONE selected without pressing F/W), the cable, or the port rather than timing.
   Source: `email triage 2026-11-24` INBOX:962
-- **#w-20261201-68e9 bug | fix_committed | normal:** Write gets only the cable echo; radio not in clone receive (--RX--)
+- **#w-20261201-68e9 bug | released | normal:** Write gets only the cable echo; radio not in clone receive (--RX--)
   macOS 1.0.81: reads OK; four writes of a 246-channel RT-950 Pro CSV got only the echo of the 8-byte header. FT-60 needs [MONI] (--RX--) before each write; the error now says so.
   Source: `email` mailbox:UIDs 1176/1179
 

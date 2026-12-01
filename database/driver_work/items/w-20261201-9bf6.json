@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-01 21:01:35",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "macOS desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "desktop:ba3cd52cb",
+  "status": "released",
+  "summary": "Published a universal signed, notarized and stapled DMG from source commit ba3cd52cb. Since 1.0.81: TK-359 frequency-only writes for the controlled owner test (7379b7f49); FT-60 echo-only write explains the [MONI] --RX-- step (3d27a8444); 5RH Pro re-requests short or misaligned read blocks (aae1ca8ba, d10a700db); IC-41S sends the CS-41S identify bytes and FE fill (62cf82ebc). Verification: analyzer clean; 266 Flutter tests; 747 Python tests (2 skipped); embedded 1.0.82/82; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok on both runtimes (75 NewChirp IDs, 660 models/74 vendors); notarization b0b31df0-090b-48e0-ad6e-8bc1dbf4931b; Gatekeeper accepted DMG and mounted app; mounted-app launch passed; local/server SHA-256 43d3dd7fddb9a96e460c93cb2231e4a543f0f22a0b54eaa7a9f3ebda3cf410e9. Public download currently truncated because the server disk is full (all downloads affected).",
+  "title": "macOS 1.0.82 published",
+  "uid": "w-20261201-9bf6"
+}

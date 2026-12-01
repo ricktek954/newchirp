@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox:UIDs 1176/1179",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "macOS 1.0.81: reads OK; four writes of a 246-channel RT-950 Pro CSV got only the echo of the 8-byte header. FT-60 needs [MONI] (--RX--) before each write; the error now says so.",
   "title": "Write gets only the cable echo; radio not in clone receive (--RX--)",
   "uid": "w-20261201-68e9"

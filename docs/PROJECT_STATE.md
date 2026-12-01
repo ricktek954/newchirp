@@ -8,7 +8,23 @@ release requirements.
 
 ## Resume here
 
-- macOS `1.0.81` is live from source commit `c7656ffb8` (merged as
+- macOS `1.0.82` is uploaded from source commit `ba3cd52cb` (the shared
+  version lines then returned to Linux's `1.0.85`) as a universal, signed,
+  notarized and stapled DMG; `/api/releases/latest?platform=macos` reports
+  it. Since 1.0.81: TK-359 frequency-only writes for the controlled owner
+  test, FT-60 echo-only write explains the [MONI] --RX-- step, 5RH Pro
+  re-requests short or misaligned read blocks, IC-41S sends the CS-41S
+  identify bytes and FE fill. Verification: analyzer clean; 266 Flutter
+  tests; 747 Python tests (2 skipped); embedded `1.0.82` / `82`; arm64 and
+  x86_64; CHIRP f28d9202; `check_bundle_drivers.py` ok on both runtimes
+  (75 NewChirp driver IDs, 660 models / 74 vendors); Gatekeeper accepted
+  DMG and mounted app; mounted-app launch passed; local/server SHA-256
+  `43d3dd7fddb9a96e460c93cb2231e4a543f0f22a0b54eaa7a9f3ebda3cf410e9`.
+  Notarization `b0b31df0-090b-48e0-ad6e-8bc1dbf4931b`. The public download
+  check failed: the server root disk was 100% full on 2026-12-01, so nginx
+  truncated every proxied download at about 130 KB. Recheck the public
+  SHA-256 after space is freed.
+- macOS `1.0.81` was live from source commit `c7656ffb8` (merged as
   `3af1bcb4f`; the shared version lines stay at Linux's `1.0.84`) as a
   universal, signed, notarized and stapled DMG. Since 1.0.80: vendor-named
   macOS serial ports (PL2303G), out-of-range list settings kept as raw
