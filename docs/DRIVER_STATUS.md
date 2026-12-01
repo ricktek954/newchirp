@@ -124,7 +124,7 @@ Last updated: 2026-11-20
 - Extracted CPS executable SHA-256:
   `0a455577b791204c42f538b04e23bfd83fef4d509f8826d753a5379d92981300`
 - Driver SHA-256:
-  `06ab53193548e1d09ae1e24553b09b9c5c2012bf012b16316455d077988f3d3a`
+  `5aab499546b406ce01108b82b852f07e46751236fefaac6da709b21053cb1068`
 - Transport: 115200 then 19200 baud, 8N1, DTR and RTS asserted
 - Implemented: `A` announce, seeded `PROGRAM` handshake,
   `INFORMATION` model stage, read/write direction, twelve encrypted
@@ -165,7 +165,7 @@ Last updated: 2026-11-20
 - Short read blocks (2026-12-01, mailbox UID 1166): a 5RH Pro GPS on
   Windows 1.0.80 returned 4,086 of 4,100 bytes for block 6 after six good
   blocks. The CPS fails on a short block (4 s, no retry); NewChirp now asks
-  for a short or misaligned read block up to two more times after flushing
+  for a short read block up to two more times after flushing
   input. Writes never retry. Offline-tested only.
 - Next milestone: the 2026-11-06 UV-5RH Pro reporter completes a read,
   compares channels with the radio, edits one unused channel, uploads it,

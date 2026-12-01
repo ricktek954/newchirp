@@ -372,8 +372,9 @@ def _read_blocks(radio, seed):
                             seed)
         # The CPS fails the read on a short block. A Windows owner lost 14
         # bytes of block 6 at 115200 baud (mailbox UID 1166) after six good
-        # blocks, so a short or misaligned block is asked for again; a read
-        # changes nothing on the radio.
+        # blocks, so a short block is asked for again; a read changes
+        # nothing on the radio. Like the CPS, the 4-byte prefix is not
+        # checked.
         for attempt in range(1 + BLOCK_READ_RETRIES):
             if attempt:
                 LOG.warning('Block %i: short read (%i of %i bytes); '
@@ -385,7 +386,7 @@ def _read_blocks(radio, seed):
             port.write(request)
             # The radio echoes the 4-byte command back ahead of the payload
             resp = port.read(4 + BLOCK_SIZE)
-            if len(resp) == 4 + BLOCK_SIZE and resp[:4] == request:
+            if len(resp) == 4 + BLOCK_SIZE:
                 break
         else:
             raise errors.RadioError(
