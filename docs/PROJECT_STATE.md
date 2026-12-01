@@ -8,6 +8,25 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.85` is live from source commit `8da66a319`. It makes the
+  IC-41S send the CS-41S initialize and model-identify sequence, retries
+  short 5RH Pro read blocks without rejecting the echoed block prefix,
+  enables TK-359 frequency-only writes for the controlled owner test, and
+  explains the FT-60 `[MONI]` / `--RX--` sequence when a write gets only
+  the cable echo. Verification: analyzer clean; all 266 Flutter tests with
+  the bundled Python 3.13 runtime; 747 bundled Python tests with two
+  fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the
+  bundle-driver gate loaded 660 models across 74 vendors with zero problems
+  and preserved all 75 NewChirp IDs; every package embeds version `1.0.85`
+  and CHIRP `f28d9202`, keeps NewChirp drivers in the dedicated folder, and
+  omits GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and
+  AppImage host launches under Wayland and X11 passed; all public downloads
+  returned HTTP 200; server hashes matched the local artifacts; and the
+  Linux platform manifest reports `1.0.85`. Package SHA-256 values:
+  `e46f6e44a4592b597f93a62d019d6b24b94996a5fbd36997b4fce4da11a180b9`,
+  `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
+  `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
+  and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
 - macOS `1.0.82` is uploaded from source commit `ba3cd52cb` (the shared
   version lines then returned to Linux's `1.0.85`) as a universal, signed,
   notarized and stapled DMG; `/api/releases/latest?platform=macos` reports

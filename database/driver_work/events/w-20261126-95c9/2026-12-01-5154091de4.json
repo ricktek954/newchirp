@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 21:11:20",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:8da66a319",
+  "item": "w-20261126-95c9",
+  "occurred_at": "2026-12-01",
+  "summary": "Shipped TK-359 frequency-only writes for the controlled owner test in Linux 1.0.85"
+}
