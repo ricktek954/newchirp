@@ -222,6 +222,7 @@
 - [_writeBlockedByDriver](writeBlockedByDriver.md) — Explains, before any write work starts, that this radio is read-only.
 - [_writeRadioSettings](writeRadioSettings.md) — Writes the changed settings to the radio (blocked for read-only drivers).
 - [adaptRadioPromptButton](adaptRadioPromptButton.md) — Rewrites a CHIRP driver prompt for NewChirp's dialog: strips HTML, turns
+- [be5bc4e4](be5bc4e4.md)
 - [build](build.md)
 - [cell](cell.md) — One chart cell.
 - [choices](choices.md) — Dropdown choices from the radio's list, or [fallback] when it has none.

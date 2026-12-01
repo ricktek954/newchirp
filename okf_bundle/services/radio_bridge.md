@@ -10,7 +10,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T11:31:59Z"
+timestamp: "2026-12-01T10:38:00Z"
 concept_id: services/radio_bridge
 language: dart
 ---
@@ -48,6 +48,7 @@ language: dart
 | related | [loadBundledAsset](/services/radio_bridge/loadBundledAsset.md) |
 | related | [cancelActive](/services/radio_bridge/cancelActive.md) |
 | related | [serialPortDetails](/services/radio_bridge/serialPortDetails.md) |
+| related | [isProgrammingSerialPortPath](/services/radio_bridge/isProgrammingSerialPortPath.md) |
 | related | [_massStoragePortDetails](/services/radio_bridge/massStoragePortDetails.md) |
 | related | [_deduplicatePorts](/services/radio_bridge/deduplicatePorts.md) |
 | related | [serialPorts](/services/radio_bridge/serialPorts.md) |

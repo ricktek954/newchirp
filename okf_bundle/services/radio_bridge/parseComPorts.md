@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T11:31:59Z"
+timestamp: "2026-12-01T10:38:00Z"
 concept_id: services/radio_bridge/parseComPorts
 language: dart
 ---
@@ -31,7 +31,7 @@ List_parseComPorts_parseComPorts
 COM port names (COM1, COM12...) found at the end of each output line.
 
 ## Source
-Lines 665–665 in `services/radio_bridge.dart`
+Lines 695–695 in `services/radio_bridge.dart`
 
 ## Relationships
 

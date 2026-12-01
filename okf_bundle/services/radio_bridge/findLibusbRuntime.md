@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T11:31:59Z"
+timestamp: "2026-12-01T10:38:00Z"
 concept_id: services/radio_bridge/findLibusbRuntime
 language: dart
 ---
@@ -31,7 +31,7 @@ String_findLibusbRuntime_findLibusbRuntime
 The bundled libusb library (for USB radios), if found.
 
 ## Source
-Lines 1338–1338 in `services/radio_bridge.dart`
+Lines 1368–1368 in `services/radio_bridge.dart`
 
 ## Relationships
 

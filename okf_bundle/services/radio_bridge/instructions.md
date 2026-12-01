@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T11:31:59Z"
+timestamp: "2026-12-01T10:38:00Z"
 concept_id: services/radio_bridge/instructions
 language: dart
 ---
@@ -32,7 +32,7 @@ Driver instructions for [model] (info, experimental warning, steps before
 download/upload) from the bridge's model-info command.
 
 ## Source
-Lines 724–724 in `services/radio_bridge.dart`
+Lines 754–754 in `services/radio_bridge.dart`
 
 ## Relationships
 

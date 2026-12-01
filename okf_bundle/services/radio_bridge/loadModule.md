@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T11:31:59Z"
+timestamp: "2026-12-01T10:38:00Z"
 concept_id: services/radio_bridge/loadModule
 language: dart
 ---
@@ -32,7 +32,7 @@ Loads a user-supplied CHIRP driver (.py or .mod); it then runs in the module
 sandbox. Returns the models it adds.
 
 ## Source
-Lines 695–695 in `services/radio_bridge.dart`
+Lines 725–725 in `services/radio_bridge.dart`
 
 ## Relationships
 

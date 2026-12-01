@@ -526,21 +526,51 @@ class RadioBridge {
     }
     final dev = Directory('/dev');
     if (!dev.existsSync()) return interfaces;
-    final patterns = Platform.isMacOS
-        ? ['cu.usb', 'cu.SLAB', 'cu.wch', 'tty.usb']
-        : ['ttyUSB', 'ttyACM'];
     final ports =
         dev
             .listSync()
             .whereType<FileSystemEntity>()
             .map((e) => e.path)
-            .where((path) => patterns.any(path.contains))
+            .where(
+              (path) =>
+                  isProgrammingSerialPortPath(path, macOS: Platform.isMacOS),
+            )
             .toList()
           ..sort();
     return _deduplicatePorts([
       ...ports.map((port) => SerialPortInfo(port: port)),
       ...interfaces,
     ]);
+  }
+
+  /// Whether a /dev entry can be a programming cable.
+  ///
+  /// macOS: every call-out (`cu.*`) device except the built-in Bluetooth and
+  /// debug ports. Vendor drivers pick their own names (Prolific's DriverKit
+  /// driver for the PL2303G creates `cu.PL2303G-USBtoUART210`; forum post
+  /// 220, mailbox UID 1152), so a fixed prefix list hid working cables.
+  /// `tty.usb*` stays listed for owners who saved that spelling.
+  @visibleForTesting
+  static bool isProgrammingSerialPortPath(String path, {required bool macOS}) {
+    final name = path.split('/').last;
+    if (!macOS) {
+      return name.startsWith('ttyUSB') || name.startsWith('ttyACM');
+    }
+    if (name.startsWith('tty.usb')) return true;
+    if (!name.startsWith('cu.')) return false;
+    final lower = name.toLowerCase();
+    const systemPorts = [
+      'cu.bluetooth-incoming-port',
+      'cu.debug-console',
+      'cu.wlan-debug',
+    ];
+    if (systemPorts.contains(lower)) return false;
+    // AirPods, phones and other paired Bluetooth devices also appear as
+    // cu.* entries; they are never a wired programming cable.
+    if (lower.contains('bluetooth') || lower.contains('airpods')) {
+      return false;
+    }
+    return true;
   }
 
   /// Radios that appear as USB mass-storage devices, as reported by the bridge;

@@ -35,4 +35,38 @@ void main() {
       expect(ports.single.label, 'COM3');
     });
   });
+
+  group('Unix serial port names', () {
+    bool mac(String path) =>
+        RadioBridge.isProgrammingSerialPortPath(path, macOS: true);
+
+    test('macOS lists vendor-named cables such as Prolific PL2303G', () {
+      // Forum post 220 (mailbox UID 1152): the cable worked but the list
+      // stayed empty because only cu.usb/cu.SLAB/cu.wch names were shown.
+      expect(mac('/dev/cu.PL2303G-USBtoUART210'), isTrue);
+      expect(mac('/dev/cu.usbserial-A10KJZRQ'), isTrue);
+      expect(mac('/dev/cu.usbmodem1401'), isTrue);
+      expect(mac('/dev/cu.SLAB_USBtoUART'), isTrue);
+      expect(mac('/dev/cu.wchusbserial1420'), isTrue);
+      expect(mac('/dev/tty.usbserial-14340'), isTrue);
+    });
+
+    test('macOS hides built-in Bluetooth and debug ports', () {
+      expect(mac('/dev/cu.Bluetooth-Incoming-Port'), isFalse);
+      expect(mac('/dev/cu.debug-console'), isFalse);
+      expect(mac('/dev/cu.wlan-debug'), isFalse);
+      expect(mac('/dev/cu.AirPods-Pro'), isFalse);
+      expect(mac('/dev/tty.PL2303G-USBtoUART210'), isFalse);
+      expect(mac('/dev/console'), isFalse);
+    });
+
+    test('Linux keeps USB serial and ACM devices only', () {
+      bool linux(String path) =>
+          RadioBridge.isProgrammingSerialPortPath(path, macOS: false);
+      expect(linux('/dev/ttyUSB0'), isTrue);
+      expect(linux('/dev/ttyACM1'), isTrue);
+      expect(linux('/dev/ttyS0'), isFalse);
+      expect(linux('/dev/cu.usbserial'), isFalse);
+    });
+  });
 }

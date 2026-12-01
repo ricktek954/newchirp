@@ -39,6 +39,7 @@
 - [imageInfo](imageInfo.md) — Capabilities, model and zone list of an image without decoding its channels.
 - [instructions](instructions.md) — Driver instructions for [model] (info, experimental warning, steps before
 - [isBenignBridgeStderrLine](isBenignBridgeStderrLine.md) — True for harmless stderr lines (CHIRP's "Replacing existing driver id" notice
+- [isProgrammingSerialPortPath](isProgrammingSerialPortPath.md) — The bundled libusb library (for USB radios), if found.
 - [loadBundledAsset](loadBundledAsset.md) — The bundled libusb library (for USB radios), if found.
 - [loadModule](loadModule.md) — Loads a user-supplied CHIRP driver (.py or .mod); it then runs in the module
 - [modelCatalog](modelCatalog.md) — Model ids plus vendor groups, from the bridge's list-models command.

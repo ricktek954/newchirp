@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T11:31:59Z"
+timestamp: "2026-12-01T10:38:00Z"
 concept_id: services/radio_bridge/unloadModule
 language: dart
 ---
@@ -31,7 +31,7 @@ voidunloadModule()
 Stops using the loaded module and deletes its sandbox work folder.
 
 ## Source
-Lines 717–717 in `services/radio_bridge.dart`
+Lines 747–747 in `services/radio_bridge.dart`
 
 ## Relationships
 
