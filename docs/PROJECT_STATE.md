@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-11-29
+Last updated: 2026-12-01
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,6 +8,22 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.83` is live from source commit `6e147539`. It lists CHIRP
+  alias models such as Radioddity QB25 and Baofeng UV-82III in the picker,
+  finds the MD-UV380 DFU radio after its USB address changes, preserves
+  out-of-range list settings as their raw writable index, lists vendor-named
+  macOS serial ports such as Prolific PL2303G, and updates the AR-8118 CPS
+  session to jump from S to the ID block. The bundled catalog exposes 660
+  models across 74 vendors while keeping all 75 NewChirp driver IDs.
+  Verification: analyzer clean; all 262 Flutter tests with the bundled Python
+  3.13 runtime; 742 bundled Python tests with two fixture-dependent skips;
+  Ubuntu 20.04 ABI maximum GLIBC `2.18`; DEB, RPM, and Pacman metadata plus
+  embedded version `1.0.83`; DEB and AppImage Xvfb smoke tests; AppImage host
+  launches under Wayland and X11; package payloads include the alias, DFU,
+  list-setting, serial-port, and AR-8118 changes, keep NewChirp drivers in
+  the dedicated folder, and omit GLVND/EGL/GLES loaders; all public
+  downloads returned HTTP 200; and the Linux platform manifest reports
+  `1.0.83`.
 - Linux `1.0.82` is live from source commit `2b0aafd3`. It fixes FTX-1
   writes by treating CAT set commands as silent, checking refusals, keeping
   the repeater offset out of MW P3, and verifying MW by MR read-back; fits
@@ -1750,6 +1766,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.83` artifact source commit: `6e147539`
 - Linux `1.0.82` artifact source commit: `2b0aafd3`
 - Linux `1.0.81` artifact source commit: `c2a12382`
 - Linux `1.0.80` artifact source commit: `35d6776a`
@@ -1766,7 +1783,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.80+80` (macOS `1.0.80`; Linux artifact is `1.0.82`)
+- Checked-out source version: `1.0.83+83`
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -1782,7 +1799,29 @@ Latest public artifacts reported by
 |---|---:|
 | macOS | 1.0.80 |
 | Windows | 1.0.76 |
-| Linux | 1.0.82 |
+| Linux | 1.0.83 |
+
+Linux `1.0.83` artifacts:
+
+- DEB URL:
+  `https://newchirp.net/downloads/NewChirp-linux-x64-1.0.83.deb`
+- RPM URL:
+  `https://newchirp.net/downloads/NewChirp-linux-x64-1.0.83.rpm`
+- AppImage URL:
+  `https://newchirp.net/downloads/NewChirp-linux-x64-1.0.83.AppImage`
+- Pacman URL:
+  `https://newchirp.net/downloads/NewChirp-linux-x64-1.0.83.pkg.tar.zst`
+- DEB: `49,114,480` bytes, SHA-256
+  `3f59f343ff4b1a14c3f158d4b99996800d231a1f06754a1a232a59b95a62a0e3`
+- RPM: `49,193,555` bytes, SHA-256
+  `d6953dd5e3de76bac483b17f0435abe8fc2cc5c70b189356e1d4af504c90f78d`
+- AppImage: `49,398,976` bytes, SHA-256
+  `db787f0c52c2c3a5ea3ed8f479b81d888701c81fc70b4f0e5eef668a4bb001dd`
+- Pacman: `48,018,331` bytes, SHA-256
+  `eb3d70e4a5530ca781a3eafb3f07e5c1c7a8ddbc9a5412398810226b1a36698c`
+- Public HTTP checks returned `200 OK`
+- Server checksums, sizes, and permissions matched the local artifacts
+- Linux platform manifest reports `1.0.83`
 
 Linux `1.0.82` artifacts:
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 12:36:56",
+  "details": "Published DEB, RPM, AppImage, and Pacman packages from source commit 6e147539. The release lists CHIRP alias models such as Radioddity QB25 and Baofeng UV-82III in the picker, finds the MD-UV380 DFU radio after its USB address changes, preserves out-of-range list settings as their raw writable index, lists vendor-named macOS serial ports such as Prolific PL2303G, and updates the AR-8118 CPS session to jump from S to the ID block. The bundled catalog now exposes 660 models across 74 vendors while keeping all 75 NewChirp driver IDs. Verification: flutter analyze passed; all 262 Flutter tests passed with the bundled Python 3.13 runtime; 742 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 660 models across 74 vendors with zero problems and preserved every NewChirp ID; DEB, RPM, and Pacman metadata and embedded version 1.0.83 were verified; DEB and AppImage Xvfb smoke tests passed; the AppImage launched under host Wayland and X11; package payloads include the alias, DFU, list-setting, serial-port, and AR-8118 changes, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.83. Package SHA-256 values: 3f59f343ff4b1a14c3f158d4b99996800d231a1f06754a1a232a59b95a62a0e3, d6953dd5e3de76bac483b17f0435abe8fc2cc5c70b189356e1d4af504c90f78d, db787f0c52c2c3a5ea3ed8f479b81d888701c81fc70b4f0e5eef668a4bb001dd, and eb3d70e4a5530ca781a3eafb3f07e5c1c7a8ddbc9a5412398810226b1a36698c.",
+  "event_type": "created",
+  "external_ref": "desktop:6e147539",
+  "item": "w-20261201-ee7d",
+  "occurred_at": "2026-12-01",
+  "summary": "Linux 1.0.83 published"
+}
