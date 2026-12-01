@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 15:19:49",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:793351d6",
+  "item": "w-20261201-a538",
+  "occurred_at": "2026-12-01",
+  "summary": "Linux 1.0.84 ships whole-MHz RX frequency filtering and keeps filter controls visible when nothing matches"
+}
