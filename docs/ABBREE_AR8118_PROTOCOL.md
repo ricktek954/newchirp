@@ -1,7 +1,9 @@
 # Abbree AR-8118 programming protocol
 
-Status: **static analysis only** (no replay, no OEM capture, no radio).
-Nothing here has been checked against a physical AR-8118 yet.
+Status: **static analysis**, plus one physical-radio observation
+(2026-11-29, mailbox UID 1123, Web Programmer on Windows Chrome/Edge): the
+radio enumerates as HID product `ASER-471` and answers "PROGR81\xff" with
+"S" (it beeps), then stays silent when sent `02`. No full read yet.
 
 The AR-8118 is a 25 W VHF/UHF mobile. A third-party manual (PA0SNY, mailbox
 UID 1050) says it is functionally the same as the Hiroyasu IC-980 Pro, the
@@ -49,11 +51,19 @@ all traffic goes through `Agr_HidWrite`, which calls JVCL
 | Step | CPS sends | Radio must answer |
 |---|---|---|
 | 1. Program request | `50 52 4F 47 52 38 31 FF` ("PROGR81\xff") | first byte `53` ("S") |
-| 2. Identity | `02` | at least 8 bytes, starting `50 33 32 30 37` ("P3207") |
-| 3. Acknowledge | `06` | `06` |
-| 4. ID/password block | `52 C0 00 10`, `52 C0 10 10` | each `57 C0 xx 10` + 16 data bytes |
-| 5. Reads or writes | see below | see below |
-| 6. End | `45` ("E") | nothing |
+| 2. ID/password block | `52 C0 00 10`, `52 C0 10 10` | each `57 C0 xx 10` + 16 data bytes |
+| 3. Reads or writes | see below | see below |
+| 4. End | `45` ("E") | nothing |
+
+**No identity step.** `Timer_RxTimer` (0x41FB78) has states for `02` ->
+"P3207" (constant at 0x519CC8, state 1) and `06` -> `06` (0x519CD1, state 2),
+but state 0 moves straight to state 3 (ID block) once the first reply byte
+equals "S" (0x519CC5), or to state 4 for modes 0x0B/0x0C. Nothing sets
+state 1, so read and write sessions never send `02` or `06`. The first
+NewChirp Web Programmer profile sent them and the radio fell silent after
+"S" (2026-11-29, UID 1123); the profile now goes straight to the ID block.
+Replies are appended to one receive buffer (`ShowRead` 0x41FAE4) and each
+state waits for its byte count (state 3: more than 0x13 bytes).
 
 Other magic strings in the same table are used by other modes and must not
 be sent by NewChirp: `PROCODE\xff` (mode 0x0B, "DL") and `SROAPP\x01\xff`
