@@ -20,10 +20,13 @@ release requirements.
   (75 NewChirp driver IDs, 660 models / 74 vendors); Gatekeeper accepted
   DMG and mounted app; mounted-app launch passed; local/server SHA-256
   `43d3dd7fddb9a96e460c93cb2231e4a543f0f22a0b54eaa7a9f3ebda3cf410e9`.
-  Notarization `b0b31df0-090b-48e0-ad6e-8bc1dbf4931b`. The public download
-  check failed: the server root disk was 100% full on 2026-12-01, so nginx
-  truncated every proxied download at about 130 KB. Recheck the public
-  SHA-256 after space is freed.
+  Notarization `b0b31df0-090b-48e0-ad6e-8bc1dbf4931b`; the public SHA-256
+  matched. The server root disk was 100% full on 2026-12-01 (nginx cut
+  every proxied download off at about 130 KB, from at least 12:30 UTC).
+  Two old `/root` backups (the 4.7 GB Nov 12 dist tgz and the 4.1 GB
+  `newchirpweb-dist-before-1144e5f` copy) were deleted with approval,
+  leaving 4.7 GB free (91%). `public/downloads` holds 25 GB; plan pruning
+  of superseded installers before the next disk-full.
 - macOS `1.0.81` was live from source commit `c7656ffb8` (merged as
   `3af1bcb4f`; the shared version lines stay at Linux's `1.0.84`) as a
   universal, signed, notarized and stapled DMG. Since 1.0.80: vendor-named

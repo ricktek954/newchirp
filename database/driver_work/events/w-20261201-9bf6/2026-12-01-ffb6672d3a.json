@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 21:03:35",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "sha256:43d3dd7fddb9a96e460c93cb2231e4a543f0f22a0b54eaa7a9f3ebda3cf410e9",
+  "item": "w-20261201-9bf6",
+  "occurred_at": "2026-12-01",
+  "summary": "Public download verified after freeing server disk (deleted two old /root backups, 0 -> 4.7 GB free): public SHA-256 43d3dd7f... matches; Windows and Linux downloads complete again"
+}
