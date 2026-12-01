@@ -238,21 +238,16 @@ class KenwoodKPG23DriverTest(unittest.TestCase):
         radio.process_mmap()
         return radio
 
-    def test_models_are_registered_and_read_only(self):
+    def test_models_are_registered_and_writable_for_the_owner_test(self):
         for radio_class in (self.tk350, self.tk359):
             prompts = radio_class.get_prompts()
             self.assertIn("experimental", prompts.experimental.lower())
-            radio = radio_class(FakeKpgSerial(_synthetic_image()))
-            if radio_class.MODEL == "TK-359":
-                # Writes stay gated until a physical write/read-back passes.
-                self.assertTrue(radio_class.NEWCHIRP_WRITE_DISABLED)
-                with self.assertRaisesRegex(Exception, "read-only"):
-                    radio.sync_out()
-            else:
-                # TK-350: enabled for the controlled owner test.
-                self.assertFalse(radio_class.NEWCHIRP_WRITE_DISABLED)
-                self.assertIn("backup", prompts.experimental)
-                self.assertIn("off and on", prompts.pre_upload)
+            # Both enabled for a controlled owner write/read-back.
+            self.assertFalse(radio_class.NEWCHIRP_WRITE_DISABLED)
+            self.assertIn("backup", prompts.experimental)
+            self.assertIn("off and on", prompts.pre_upload)
+            self.assertIn("Read this radio first", prompts.pre_upload)
+        self.assertIn("frequencies", self.tk359.get_prompts().experimental)
 
     def test_tk350_channel_layout_and_frequency_decode(self):
         radio = self._radio_from_image(self.tk350, _synthetic_image())

@@ -180,8 +180,13 @@ block, range from two bytes of the CPS's channel table), then 0x5380, then
 - TK-350 writing is enabled (2026-11-26) after the owner's read matched his
   channel plan; it graduates after one controlled write/read-back. The
   write waits for the identity `06` (as KPG-23D does) so a late reply cannot
-  shift the block acknowledgements. `NEWCHIRP_WRITE_DISABLED` stays set on
-  the TK-359 until its TX field is confirmed.
+  shift the block acknowledgements.
+- TK-359 writing is enabled (2026-12-01) for a controlled owner test: the
+  owner confirmed channels with TX flag 0x00 and 0x80 both transmit, so the
+  flag does not mean TX off. The Web Programmer runs the same session and
+  compares with the image last read from the radio in the page (never an
+  imported file); it refuses a change to the partial last block 0x5380
+  because the 0x53FF-byte image cannot hold its last byte.
 
 ## Memory size and records
 
@@ -299,7 +304,7 @@ preserved but not exposed until their UI labels and bit meanings are traced.
   decoding outside 300-600 MHz, as blank. (Before 2026-11-26 the TK-350
   hid everything outside 450-470 MHz, and the TK-359 read 16-byte records
   from offset 0, which is unused.)
-- Reject all uploads and channel mutations.
+- Write only as described under "Write policy for NewChirp" above.
 
 ## Remaining work
 

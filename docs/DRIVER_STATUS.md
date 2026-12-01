@@ -48,7 +48,7 @@ Last updated: 2026-11-20
 | Kenwood TH-D75 | `drivers/newchirp_thd75.py` | Kenwood clone CAT serial, 9600-57,600 baud | Yes, echo-tolerant | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Kenwood TK-3401D | `drivers/newchirp_kenwood_tk3401d.py` | KPG-171D clone serial, 9600 then 19200 baud | Yes, provisional record scan | Disabled | Hidden | Experimental |
 | Kenwood TK-350 | `drivers/newchirp_kenwood_kpg23.py` | KPG-23D clone serial, 4800 8N2, DTR on and RTS only while sending (BIOS INT 14h), 6-byte identity, 28 × 128-byte blocks from 0xF000, no exit command (KPG-23D 1.01 QEMU trace 2026-11-26) | Yes; owner's TK-350 reads 120 channels, 116 matching his UK 70 cm plan exactly (2026-11-26) | Experimental: traced KPG-23D write, existing channels only; owner's 1.0.76 writes completed on the radio (2026-11-27), 5 kHz channel encoding fixed after, awaiting a read-back of the fix | Hidden | Experimental |
-| Kenwood TK-359 | `drivers/newchirp_kenwood_kpg23.py` | KPG-32D clone serial, 9600 8N2, BIOS INT 14h lines, `PROGRAM`, 8-byte identity checked like the CPS, `S`/`X` blocks at 0x03AC00+offset with sum8 and NAK retry, `Z` + one fill byte for uniform blocks, `E` exit (KPG-32D 1.00 QEMU trace 2026-11-26) | Owner's TK-359 handshakes and answers with `Z` fill blocks (2026-11-26); `Z` handling and 32-byte records at 0x3400 added afterwards, not yet confirmed on hardware | Disabled | Hidden | Experimental read-only |
+| Kenwood TK-359 | `drivers/newchirp_kenwood_kpg23.py` | KPG-32D clone serial, 9600 8N2, BIOS INT 14h lines, `PROGRAM`, 8-byte identity checked like the CPS, `S`/`X` blocks at 0x03AC00+offset with sum8 and NAK retry, `Z` + one fill byte for uniform blocks, `E` exit (KPG-32D 1.00 QEMU trace 2026-11-26) | Owner's TK-359s read on hardware (two radios, 20-22 channels, names and frequencies match; TX flags 0x00 and 0x80 both transmit, UIDs 1162/1163); write not yet confirmed on hardware | Experimental (frequency edits of existing channels; changed blocks only) | Hidden | Experimental; first owner write pending |
 | Kenwood TK-863G | `drivers/newchirp_kenwood_tk863g.py` | KPG-76D clone serial, 9600 8N2 with OEM baud fallback | 128 channels + full 32 KiB image, offline-tested | Disabled | Hidden | Experimental read-only |
 | Quansheng TK11 / TK11(8) | Pinned CHIRP `tk11.py` with `drivers/newchirp_tk11_upload.py` | Quansheng framed serial, 38400 8N1 | Stock CHIRP decode; owner read on firmware 5.00.18 | Upload opens its own session like the CPS, checks each block, reboots | Stock CHIRP policy | Stock driver with NewChirp upload fix; write not yet confirmed |
 | Quansheng UV-K5 family | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Yes, firmware-ID retry | Stock CHIRP policy | Stock CHIRP policy | Experimental |
@@ -2066,7 +2066,7 @@ Last updated: 2026-11-20
   - KPG-32D `SAMPLE.FDT`:
     `0107e63b70d156acabb2873b6ab8ddcbb0e291e94b15b0cff95889ae00ba5189`
 - Driver SHA-256:
-  `460b913b5e2c8ff69a41bfeb3e3d82644043c775cf006013605b5ba805401511`
+  `694fee9f466e86c0373ccc7b0ef2e034df8d46c64827dc30f369097cf3fb761c`
 - Ground-truth files saved by the OEM programmers in QEMU with known
   frequencies typed in (2026-11-26; hashes in `docs/KPG23_PROTOCOL.md`):
   `sample.u1f` (TK-350 450-470), `sample.u4f` (TK-350 400-430),
@@ -2137,7 +2137,19 @@ Last updated: 2026-11-20
   or `X` + `03` commit). Offline-tested against simulators of the traced
   behaviour. TK-350 writing enabled 2026-11-26 (desktop and Web
   Programmer) for a controlled owner test: edit one existing channel, write,
-  power-cycle, read back. The TK-359 stays gated.
+  power-cycle, read back.
+- TK-359 writing enabled 2026-12-01 (desktop and Web Programmer) for a
+  controlled owner test, after the owner confirmed channels with TX flag
+  0x00 and 0x80 both transmit (mailbox UIDs 1162/1163) and writing every
+  unchanged channel back left both owner images byte-identical. Edits are
+  RX/TX frequencies of existing channels in 6.25 kHz steps, flag bytes kept;
+  renames, TX off, tones and new channels are refused. Only blocks that
+  differ from the image read from the radio are sent, and the radio's
+  identity must equal the image's copy at 0x0500. The Web Programmer
+  compares with the last read or write in the page, never an imported file,
+  and refuses a change to the partial last block (0x5380). The identity is
+  model and band only, so two TK-359s of the same band are not told apart:
+  write only to the radio just read.
 - Hardware (2026-11-27, desktop 1.0.76, mailbox UIDs 1055/1056): the owner
   wrote his TK-350 about a dozen times; the radio kept working and the other
   channels receive and transmit. His edited channel 114 did not transmit:
@@ -2153,10 +2165,11 @@ Last updated: 2026-11-20
   tone changes, DQT, power (byte 12 bits 7-6), busy lockout (byte 12 bit 4),
   shift (byte 12 bit 5), signalling, scan (bitmap near 0x0D40) and settings
   are not supported; adding channels to empty slots is refused until the
-  CPS's new-channel defaults are traced; TK-359 writing is disabled.
-- Next milestone: the owner reads both radios with the Web Programmer or the
-  next release and compares the channel list with the radio; the saved
-  images confirm the band record and option bytes
+  CPS's new-channel defaults are traced; TK-359 edits are frequency-only
+  (names, TX off, tones and new channels refused).
+- Next milestone: TK-359 owner changes one channel's frequency, writes,
+  power-cycles, reads back and confirms it on the radio (then graduate the
+  core read/write); TK-350 controlled write/read-back
 
 ### Kenwood TK-863G
 

@@ -679,6 +679,7 @@ class _KenwoodKPG23Base(
     _channel_count = MAX_CHANNELS
     _image_name = "KPG-23D"
     _session_open = False
+    _edit_note = "Only existing channels can be edited."
 
     @classmethod
     def get_prompts(cls):
@@ -693,9 +694,8 @@ class _KenwoodKPG23Base(
             prompts.experimental = (
                 "%s support is experimental. Reads are confirmed on an "
                 "owner's radio; writing follows Kenwood's own programmer "
-                "exactly but has not yet been confirmed on a radio. Only "
-                "existing channels can be edited. Save a backup image before "
-                "writing." % cls.MODEL)
+                "exactly but has not yet been confirmed on a radio. %s Save "
+                "a backup image before writing." % (cls.MODEL, cls._edit_note))
             prompts.pre_upload = (
                 "1. Read this radio first and save the image as a backup.\n"
                 "2. Switch the radio off and on (it stays in programming "
@@ -990,9 +990,14 @@ class KenwoodTK359Radio(_KenwoodKPG23Base):
     """Kenwood TK-359 stored by the Kenwood KPG-32D programmer."""
 
     MODEL = "TK-359"
-    # Read-only until a physical write/read-back is validated; the app
-    # explains this before a write starts (see chirp_bridge model-info).
-    NEWCHIRP_WRITE_DISABLED = True
+    # Writing enabled 2026-12-01 for the controlled owner test: the owner
+    # confirmed TX flag 0x00 and 0x80 channels both transmit (mailbox UIDs
+    # 1162/1163), and writing every unchanged channel back leaves both owner
+    # images byte-identical. Only blocks changed since the read are sent.
+    NEWCHIRP_WRITE_DISABLED = False
+    _edit_note = (
+        "Only the receive and transmit frequencies of existing channels can "
+        "be changed; names and TX off stay as read.")
     # KPG-32D 1.00: 9600 8N2 (INT 14h init E7), PROGRAM/06, 02 -> 8-byte
     # identity checked back to front ("P0359" + band + 81), 06/06, then
     # S 03 <hi+AC> <lo> 80 -> X <same> + 128 bytes + sum8, 06/06, E/06.

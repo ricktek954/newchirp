@@ -637,7 +637,7 @@ class UploadHandshakeTest(unittest.TestCase):
             "Icom_ID-50", "Icom_ID-52",
             "KSUN_UV-K60-Plus", "Kenwood_TK-3401D",
             "Quansheng_UV-K5_RO-KO_512K",
-            "Kenwood_TK-359", "Kenwood_TK-863G", "Kenwood_TM-V71_CloneMode",
+            "Kenwood_TK-863G", "Kenwood_TM-V71_CloneMode",
             "Radioddity_DB35-G", "Radtel_RT-860", "Radtel_RT-950",
             "Retevis_RT97L",
         ]))
