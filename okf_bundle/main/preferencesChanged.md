@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:55Z"
+timestamp: "2026-12-01T12:40:52Z"
 concept_id: main/preferencesChanged
 language: dart
 ---
@@ -30,7 +30,7 @@ void_preferencesChanged()
 Saves the search settings 250 ms after the last change.
 
 ## Source
-Lines 9124–9124 in `main.dart`
+Lines 9132–9132 in `main.dart`
 
 ## Relationships
 

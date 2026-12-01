@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:55Z"
+timestamp: "2026-12-01T12:40:52Z"
 concept_id: main/SelectAllChannelsIntent
 language: dart
 ---
@@ -23,7 +23,7 @@ class _SelectAllChannelsIntent
 ```
 
 ## Source
-Lines 10655–10657 in `main.dart`
+Lines 10666–10668 in `main.dart`
 
 ## Relationships
 

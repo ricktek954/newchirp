@@ -1685,6 +1685,29 @@ void main() {
     expect(find.byKey(const ValueKey('channel-search-clear')), findsNothing);
   });
 
+  testWidgets('channel search matches a whole-MHz frequency', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(testApp());
+    await tester.pumpAndSettle();
+    await openGmrsStarter(tester);
+
+    // UID 1153: a frequency search only matched channel numbers.
+    final search = find.byKey(const ValueKey('channel-search-field'));
+    await tester.enterText(search, '462');
+    await tester.pumpAndSettle();
+    expect(find.text('GMRS 1'), findsOneWidget);
+    expect(find.text('GMRS 2'), findsOneWidget);
+
+    await tester.enterText(search, '462.5625');
+    await tester.pumpAndSettle();
+    expect(find.text('GMRS 1'), findsOneWidget);
+    expect(find.text('GMRS 2'), findsNothing);
+  });
+
   testWidgets('frequency filters match the entered decimal exactly', (
     tester,
   ) async {
@@ -1707,6 +1730,18 @@ void main() {
     expect(find.text('GMRS 2'), findsNothing);
 
     await tester.enterText(frequencyFilter, '462.56');
+    await tester.pumpAndSettle();
+    expect(find.text('GMRS 1'), findsNothing);
+    // The filter boxes stay on screen so the filter can be corrected.
+    expect(find.text('No matching channels'), findsOneWidget);
+    expect(frequencyFilter, findsOneWidget);
+
+    // A whole number matches the whole MHz (UID 1153).
+    await tester.enterText(frequencyFilter, '462');
+    await tester.pumpAndSettle();
+    expect(find.text('GMRS 1'), findsOneWidget);
+    expect(find.text('GMRS 2'), findsOneWidget);
+    await tester.enterText(frequencyFilter, '467');
     await tester.pumpAndSettle();
     expect(find.text('GMRS 1'), findsNothing);
 

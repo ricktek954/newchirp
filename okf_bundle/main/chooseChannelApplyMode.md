@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:55Z"
+timestamp: "2026-12-01T12:40:52Z"
 concept_id: main/chooseChannelApplyMode
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_chooseChannelApplyMode_chooseChannelApplyMode
 Asks whether incoming channels replace the list or are added to it.
 
 ## Source
-Lines 2149–2152 in `main.dart`
+Lines 2146–2149 in `main.dart`
 
 ## Relationships
 

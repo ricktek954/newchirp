@@ -261,6 +261,21 @@ bool showsMidlandChannelNumbers(String? model) => model == midlandMxt295Model;
 /// For the MXT295, [location] is still the radio's memory slot. The label
 /// matches the Midland screen: channels 1-99, with RPTR 15-22 between them.
 /// Other radios show the slot number unchanged.
+/// Whether a frequency in MHz matches what someone typed into a frequency
+/// filter. A decimal ("146.52") must match exactly, so it does not also match
+/// 146.525. A whole number ("146", or "146." while typing) matches every
+/// frequency in that MHz.
+/// Returns null when [typed] is not a frequency.
+bool? frequencyFilterMatches(double mhz, String typed) {
+  final text = typed.trim();
+  if (!RegExp(r'^\d+(?:\.\d*)?$').hasMatch(text)) return null;
+  final value = double.parse(text);
+  if (!text.contains('.') || text.endsWith('.')) {
+    return mhz >= value && mhz < value + 1;
+  }
+  return mhz.toStringAsFixed(6) == value.toStringAsFixed(6);
+}
+
 String channelNumberLabel(String? model, int location) {
   if (!showsMidlandChannelNumbers(model)) return '$location';
   if (location < 1 || location > 107) return '$location';

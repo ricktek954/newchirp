@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:55Z"
+timestamp: "2026-12-01T12:40:52Z"
 concept_id: main/walk
 language: dart
 ---
@@ -30,7 +30,7 @@ voidwalk(RadioSettingNode node)
 Collects changed leaf settings, descending into groups.
 
 ## Source
-Lines 3094–3094 in `main.dart`
+Lines 3092–3092 in `main.dart`
 
 ## Relationships
 

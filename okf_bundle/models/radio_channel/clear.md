@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T19:28:47Z"
+timestamp: "2026-12-01T12:39:29Z"
 concept_id: models/radio_channel/clear
 language: dart
 ---
@@ -31,7 +31,7 @@ voidclear()
 Empties this slot: marks it cleared and resets every field to its default.
 
 ## Source
-Lines 611–611 in `models/radio_channel.dart`
+Lines 626–626 in `models/radio_channel.dart`
 
 ## Relationships
 

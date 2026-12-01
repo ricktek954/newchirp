@@ -10,7 +10,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T19:28:47Z"
+timestamp: "2026-12-01T12:39:29Z"
 concept_id: models/radio_channel
 language: dart
 ---
@@ -32,6 +32,7 @@ language: dart
 | related | [compatibleChannelsForUpload](/models/radio_channel/compatibleChannelsForUpload.md) |
 | related | [clearedLocationsAfterEmptySlotRemoval](/models/radio_channel/clearedLocationsAfterEmptySlotRemoval.md) |
 | related | [showsMidlandChannelNumbers](/models/radio_channel/showsMidlandChannelNumbers.md) |
+| related | [frequencyFilterMatches](/models/radio_channel/frequencyFilterMatches.md) |
 | related | [channelNumberLabel](/models/radio_channel/channelNumberLabel.md) |
 | related | [isMidlandRepeaterRow](/models/radio_channel/isMidlandRepeaterRow.md) |
 | related | [_midlandGmrsChannel](/models/radio_channel/midlandGmrsChannel.md) |

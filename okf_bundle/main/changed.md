@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:55Z"
+timestamp: "2026-12-01T12:40:52Z"
 concept_id: main/changed
 language: dart
 ---
@@ -30,7 +30,7 @@ void_changed(String text)
 Validates typed text against the setting's type and range, and stores it if valid.
 
 ## Source
-Lines 7924–7924 in `main.dart`
+Lines 7931–7931 in `main.dart`
 
 ## Relationships
 

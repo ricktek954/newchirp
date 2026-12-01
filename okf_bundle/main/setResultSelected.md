@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:55Z"
+timestamp: "2026-12-01T12:40:52Z"
 concept_id: main/setResultSelected
 language: dart
 ---
@@ -30,7 +30,7 @@ void_setResultSelected(RepeaterSearchResult result, bool selected)
 Ticks or unticks a result for adding.
 
 ## Source
-Lines 9563–9563 in `main.dart`
+Lines 9571–9571 in `main.dart`
 
 ## Relationships
 

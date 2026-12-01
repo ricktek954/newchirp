@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:55Z"
+timestamp: "2026-12-01T12:40:52Z"
 concept_id: main/showUpToDate
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_showUpToDate_showUpToDate
 Dialog saying this is the latest version.
 
 ## Source
-Lines 4900–4900 in `main.dart`
+Lines 4898–4898 in `main.dart`
 
 ## Relationships
 

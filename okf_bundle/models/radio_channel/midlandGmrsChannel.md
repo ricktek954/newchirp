@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T19:28:47Z"
+timestamp: "2026-12-01T12:39:29Z"
 concept_id: models/radio_channel/midlandGmrsChannel
 language: dart
 ---
@@ -31,7 +31,7 @@ int_midlandGmrsChannel_midlandGmrsChannel
 Midland channel 1-22 for a memory slot. Slots 31-107 are not fixed.
 
 ## Source
-Lines 299–299 in `models/radio_channel.dart`
+Lines 314–314 in `models/radio_channel.dart`
 
 ## Relationships
 

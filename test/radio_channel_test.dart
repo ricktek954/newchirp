@@ -498,4 +498,25 @@ void main() {
     expect(missingCrossMode, hasLength(1));
     expect(missingCrossMode.single, 'Cross tone requires a cross mode.');
   });
+
+  group('frequencyFilterMatches', () {
+    test('a decimal matches exactly', () {
+      expect(frequencyFilterMatches(146.52, '146.52'), isTrue);
+      expect(frequencyFilterMatches(146.525, '146.52'), isFalse);
+      expect(frequencyFilterMatches(462.5625, '462.562500'), isTrue);
+    });
+
+    test('a whole number matches the whole MHz', () {
+      expect(frequencyFilterMatches(146.52, '146'), isTrue);
+      expect(frequencyFilterMatches(146.0, '146'), isTrue);
+      expect(frequencyFilterMatches(147.0, '146'), isFalse);
+      expect(frequencyFilterMatches(1462.0, '146'), isFalse);
+      expect(frequencyFilterMatches(146.52, '146.'), isTrue);
+    });
+
+    test('text that is not a frequency returns null', () {
+      expect(frequencyFilterMatches(146.52, 'GMRS'), isNull);
+      expect(frequencyFilterMatches(146.52, ''), isNull);
+    });
+  });
 }

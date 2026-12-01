@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T19:28:47Z"
+timestamp: "2026-12-01T12:39:29Z"
 concept_id: models/radio_channel/isReceiveOnlyChannel
 language: dart
 ---
@@ -34,7 +34,7 @@ owners can mistake for a failed write (RT-950 Pro report, 2026-11-20:
 marine template channels added receive-only beeped on PTT).
 
 ## Source
-Lines 473–473 in `models/radio_channel.dart`
+Lines 488–488 in `models/radio_channel.dart`
 
 ## Relationships
 

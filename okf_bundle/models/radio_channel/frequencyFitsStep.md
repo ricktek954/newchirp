@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T19:28:47Z"
+timestamp: "2026-12-01T12:39:29Z"
 concept_id: models/radio_channel/frequencyFitsStep
 language: dart
 ---
@@ -32,7 +32,7 @@ True when [frequencyHz] lies on the [stepKhz] grid. 8.33 kHz (airband) is
 special: its channels repeat every 25 kHz at offsets 0, 8.33 and 16.67 kHz.
 
 ## Source
-Lines 914–914 in `models/radio_channel.dart`
+Lines 929–929 in `models/radio_channel.dart`
 
 ## Relationships
 

@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T19:28:47Z"
+timestamp: "2026-12-01T12:39:29Z"
 concept_id: models/radio_channel/toJson
 language: dart
 ---
@@ -31,7 +31,7 @@ MaptoJsontoJson
 Serialized form sent to the Python bridge.
 
 ## Source
-Lines 962–962 in `models/radio_channel.dart`
+Lines 977–977 in `models/radio_channel.dart`
 
 ## Relationships
 

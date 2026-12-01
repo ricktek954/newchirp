@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:55Z"
+timestamp: "2026-12-01T12:40:52Z"
 concept_id: main/savePreferencesNow
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_savePreferencesNow_savePreferencesNow
 Saves the search settings now, queued after any save already running.
 
 ## Source
-Lines 9111–9111 in `main.dart`
+Lines 9119–9119 in `main.dart`
 
 ## Relationships
 

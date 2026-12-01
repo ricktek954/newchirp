@@ -8,13 +8,14 @@
 - [_midlandGmrsChannel](midlandGmrsChannel.md) — Midland channel 1-22 for a memory slot. Slots 31-107 are not fixed.
 - [_nearestFrequencyForSteps](nearestFrequencyForSteps.md) — Closest frequency on any of [steps] (8.33 kHz skipped), for "did you mean"
 - [ChannelExtraField](ChannelExtraField.md)
-- [channelNumberLabel](channelNumberLabel.md) — Channel number shown in the list.
+- [channelNumberLabel](channelNumberLabel.md)
 - [clear](clear.md) — Empties this slot: marks it cleared and resets every field to its default.
 - [clearedLocationsAfterEmptySlotRemoval](clearedLocationsAfterEmptySlotRemoval.md) — Cleared-slot set after deleting the empty slot at [location]: later cleared
 - [compatibleChannelsForUpload](compatibleChannelsForUpload.md) — Channels that can safely be passed to a radio upload.
 - [copy](copy.md) — The 22 standard GMRS channels as a starter list (repeater channels 15-22 with +5 MHz).
 - [effectiveReceiveCtcssTone](effectiveReceiveCtcssTone.md) — Effective receive CTCSS value shown to the user.
 - [effectiveTransmitCtcssTone](effectiveTransmitCtcssTone.md) — Effective transmit CTCSS value shown to the user.
+- [frequencyFilterMatches](frequencyFilterMatches.md) — Channel number shown in the list.
 - [gmrsChannelForHz](gmrsChannelForHz.md) — GMRS channel 1-22 for a receive frequency, or null when it is not one.
 - [gmrsChannelMenuLabel](gmrsChannelMenuLabel.md) — Menu line for the receive-channel dropdown.
 - [gmrsStandardRxHz](gmrsStandardRxHz.md) — Official receive frequency in Hz for one of the 22 GMRS channels.

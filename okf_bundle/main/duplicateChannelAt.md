@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:55Z"
+timestamp: "2026-12-01T12:40:52Z"
 concept_id: main/duplicateChannelAt
 language: dart
 ---
@@ -30,7 +30,7 @@ void_duplicateChannelAt(int index)
 Copies the channel at [index] into the next free slot.
 
 ## Source
-Lines 3379–3379 in `main.dart`
+Lines 3377–3377 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:55Z"
+timestamp: "2026-12-01T12:40:52Z"
 concept_id: main/writeRadioSettings
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_writeRadioSettings_writeRadioSettings
 Writes the changed settings to the radio (blocked for read-only drivers).
 
 ## Source
-Lines 3111–3111 in `main.dart`
+Lines 3109–3109 in `main.dart`
 
 ## Relationships
 

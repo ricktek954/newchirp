@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:55Z"
+timestamp: "2026-12-01T12:40:52Z"
 concept_id: main/showErrorReport
 language: dart
 ---
@@ -31,7 +31,7 @@ Opens the bug report dialog, offering to attach a radio image (one named in the
 error, else the stored image).
 
 ## Source
-Lines 1873–1873 in `main.dart`
+Lines 1870–1870 in `main.dart`
 
 ## Relationships
 

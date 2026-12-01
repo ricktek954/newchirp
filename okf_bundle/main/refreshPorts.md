@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:55Z"
+timestamp: "2026-12-01T12:40:52Z"
 concept_id: main/refreshPorts
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_refreshPorts_refreshPorts
 Refreshes the list of serial ports and USB radios.
 
 ## Source
-Lines 1601–1601 in `main.dart`
+Lines 1598–1598 in `main.dart`
 
 ## Relationships
 

@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T19:28:47Z"
+timestamp: "2026-12-01T12:39:29Z"
 concept_id: models/radio_channel/midlandReceiveChannelChoices
 language: dart
 ---
@@ -34,7 +34,7 @@ An unset row starts with a blank line so the box does not show a
 placeholder frequency.
 
 ## Source
-Lines 365–368 in `models/radio_channel.dart`
+Lines 380–383 in `models/radio_channel.dart`
 
 ## Relationships
 

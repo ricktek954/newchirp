@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:55Z"
+timestamp: "2026-12-01T12:40:52Z"
 concept_id: main/setColumnOrder
 language: dart
 ---
@@ -30,7 +30,7 @@ void_setColumnOrder(List<String> order)
 Sets the column order from a drag in the table header (saved for next launch).
 
 ## Source
-Lines 1565–1565 in `main.dart`
+Lines 1562–1562 in `main.dart`
 
 ## Relationships
 

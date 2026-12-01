@@ -1,29 +1,29 @@
 ---
-description: 'Top-level OKF summary: 1171 concepts across 5 domains and 39 modules'
+description: 'Top-level OKF summary: 1172 concepts across 5 domains and 39 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-01T12:25:01Z'
+timestamp: '2026-12-01T12:40:54Z'
 title: okf_bundle — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle — Knowledge Summary
 
-> OKF v0.2 bundle | 1,171 concepts | 5 domains | 39 modules
+> OKF v0.2 bundle | 1,172 concepts | 5 domains | 39 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 1,017 |
+| Function | 1,018 |
 | Class | 106 |
 | Module | 39 |
 | Enum | 9 |
 
 | Language | Concepts |
 |----------|----------|
-| dart | 1,171 |
+| dart | 1,172 |
 
 ## Domain Map
 
@@ -41,9 +41,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 
 - [main](main/index.md) (255 concepts)
 
-### [models](models/index.md) — 113 concepts
+### [models](models/index.md) — 114 concepts
 
-- [models/radio_channel](models/radio_channel/index.md) (45 concepts)
+- [models/radio_channel](models/radio_channel/index.md) (46 concepts)
 - [models/gm32_channel](models/gm32_channel/index.md) (15 concepts)
 - [models/channel_image_baseline](models/channel_image_baseline/index.md) (12 concepts)
 - [models/radio_mapping](models/radio_mapping/index.md) (12 concepts)

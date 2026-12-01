@@ -577,6 +577,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
   /// (index in [_channels], channel) pairs.
   List<MapEntry<int, RadioChannel>> _channelTableRows() {
     final needle = _query.trim().toLowerCase();
+
     /// True when the channel passes every column filter.
     bool matchesColumnFilters(RadioChannel channel) {
       for (final filter in _columnFilters.entries) {
@@ -584,10 +585,10 @@ class _NewChirpHomeState extends State<NewChirpHome> {
         if (value.isEmpty) continue;
         final columnValue = _channelColumnFilterValue(channel, filter.key);
         if (_numericColumnFilter(filter.key)) {
-          final number = double.tryParse(value);
-          if (number != null && number.toStringAsFixed(6) != columnValue) {
-            return false;
-          }
+          final mhz = filter.key == 'RX FREQUENCY'
+              ? channel.frequency
+              : channel.offset;
+          if (frequencyFilterMatches(mhz, value) == false) return false;
         } else if (!columnValue.toLowerCase().contains(value.toLowerCase())) {
           return false;
         }
@@ -602,15 +603,11 @@ class _NewChirpHomeState extends State<NewChirpHome> {
           channel.comment.toLowerCase().contains(needle)) {
         return true;
       }
-      final numeric = double.tryParse(needle);
-      if (numeric != null && RegExp(r'^\d+(?:\.\d+)?$').hasMatch(needle)) {
-        final exact = numeric.toStringAsFixed(6);
-        if (channel.frequency.toStringAsFixed(6) == exact ||
-            channel.offset.toStringAsFixed(6) == exact ||
-            channel.location.toString().contains(needle)) {
-          return true;
-        }
-        return false;
+      final frequencyMatch = frequencyFilterMatches(channel.frequency, needle);
+      if (frequencyMatch != null) {
+        return frequencyMatch ||
+            frequencyFilterMatches(channel.offset, needle) == true ||
+            channel.location.toString().contains(needle);
       }
       return channel.frequency.toString().contains(needle) ||
           channel.location.toString().contains(needle);
@@ -3090,6 +3087,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
   /// The changed settings as {name, value} entries for the bridge.
   List<Map<String, Object?>> _radioSettingChanges() {
     final changes = <Map<String, Object?>>[];
+
     /// Collects changed leaf settings, descending into groups.
     void walk(RadioSettingNode node) {
       if (node.isGroup) {
@@ -5872,7 +5870,14 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                     ),
                   ),
                   Expanded(
-                    child: visible.isEmpty
+                    // Keep the table (and its filter boxes) while a column
+                    // filter is set, so a filter that matches nothing can
+                    // still be edited.
+                    child:
+                        visible.isEmpty &&
+                            !_columnFilters.values.any(
+                              (value) => value.trim().isNotEmpty,
+                            )
                         ? const _EmptyLibrary()
                         : _ChannelTable(
                             key: _channelTableKey,
@@ -7621,6 +7626,7 @@ class _ProgrammerCredit extends StatelessWidget {
 
 class _Logo extends StatelessWidget {
   const _Logo();
+
   /// App logo tile.
   @override
   Widget build(BuildContext context) => Container(
@@ -7645,6 +7651,7 @@ class _NavItem extends StatelessWidget {
   final IconData icon;
   final bool selected;
   final VoidCallback onTap;
+
   /// One sidebar page button (highlighted when selected).
   @override
   Widget build(BuildContext context) => Material(
@@ -8201,6 +8208,7 @@ class _TopBar extends StatelessWidget {
   final String minimalSubtitle;
   final bool showPrint;
   final VoidCallback onPrint;
+
   /// Top toolbar: file, radio and help menus; buttons collapse to icons on narrow windows.
   @override
   Widget build(BuildContext context) {
@@ -9608,6 +9616,7 @@ class _RepeaterBookDialogState extends State<RepeaterBookDialog> {
           ),
     ];
     final fallback = points.isEmpty ? const LatLng(39.5, -98.35) : points.first;
+
     /// Zooms the map to show every result, after the frame is drawn.
     void fitAllPoints() {
       if (!mounted || points.isEmpty) return;
@@ -9732,6 +9741,7 @@ class _RepeaterBookDialogState extends State<RepeaterBookDialog> {
         .clamp(minHeight, maxHeight)
         .toDouble();
     final resultsHeight = dialogHeight > 480 ? dialogHeight - 300 : 180.0;
+
     /// Resizes the dialog by a drag, within the screen-based limits.
     void resizeBy(double dx, double dy) {
       setState(() {
@@ -10605,6 +10615,7 @@ class _Metric extends StatelessWidget {
   final String label;
   final String value;
   final IconData icon;
+
   /// One number-and-label card in the library metrics row.
   @override
   Widget build(BuildContext context) => Expanded(
@@ -11567,40 +11578,42 @@ class _ChannelTableState extends State<_ChannelTable> {
                     ),
                   ),
                   Expanded(
-                    child: ListView.builder(
-                      controller: _verticalController,
-                      itemExtent: 45,
-                      itemCount: widget.entries.length,
-                      itemBuilder: (context, index) {
-                        final entry = widget.entries[index];
-                        final previous = index > 0
-                            ? widget.entries[index - 1].value
-                            : null;
-                        final next = index + 1 < widget.entries.length
-                            ? widget.entries[index + 1].value
-                            : null;
-                        final bank = widget.bankLabels[entry.key];
-                        final previousBank = previous == null
-                            ? null
-                            : widget.bankLabels[previous.location];
-                        return _channelRow(
-                          context,
-                          entry,
-                          columns,
-                          dragHandleWidth,
-                          startsEmptyGroup:
-                              entry.value.cleared &&
-                              (previous == null || !previous.cleared),
-                          endsEmptyGroup:
-                              entry.value.cleared &&
-                              (next == null || !next.cleared),
-                          startsBank:
-                              bank != null &&
-                              !entry.value.cleared &&
-                              bank != previousBank,
-                        );
-                      },
-                    ),
+                    child: widget.entries.isEmpty
+                        ? const _EmptyLibrary()
+                        : ListView.builder(
+                            controller: _verticalController,
+                            itemExtent: 45,
+                            itemCount: widget.entries.length,
+                            itemBuilder: (context, index) {
+                              final entry = widget.entries[index];
+                              final previous = index > 0
+                                  ? widget.entries[index - 1].value
+                                  : null;
+                              final next = index + 1 < widget.entries.length
+                                  ? widget.entries[index + 1].value
+                                  : null;
+                              final bank = widget.bankLabels[entry.key];
+                              final previousBank = previous == null
+                                  ? null
+                                  : widget.bankLabels[previous.location];
+                              return _channelRow(
+                                context,
+                                entry,
+                                columns,
+                                dragHandleWidth,
+                                startsEmptyGroup:
+                                    entry.value.cleared &&
+                                    (previous == null || !previous.cleared),
+                                endsEmptyGroup:
+                                    entry.value.cleared &&
+                                    (next == null || !next.cleared),
+                                startsBank:
+                                    bank != null &&
+                                    !entry.value.cleared &&
+                                    bank != previousBank,
+                              );
+                            },
+                          ),
                   ),
                   const SizedBox(height: 10),
                 ],
@@ -11691,6 +11704,7 @@ class _ChannelEditor extends StatelessWidget {
       if (midland) ...midlandGmrsIssues(radioModel, channel),
       if (gm32) ...gm32ChannelIssues(radioModel, channel),
     ];
+
     /// Dropdown choices from the radio's list, or [fallback] when it has none.
     Map<String, String> choices(
       List<String>? values,
@@ -12221,6 +12235,7 @@ class _TextField extends StatefulWidget {
 
 class _TextFieldState extends State<_TextField> {
   late final TextEditingController controller;
+
   /// Creates the controller with the starting text.
   @override
   void initState() {
@@ -12449,6 +12464,7 @@ class _ChoiceField extends StatelessWidget {
   final Map<String, String> choices;
   final ValueChanged<String> onValue;
   final bool enabled;
+
   /// Dropdown; an unknown value falls back to the first choice.
   @override
   Widget build(BuildContext context) {
@@ -12481,6 +12497,7 @@ class _ChoiceField extends StatelessWidget {
 
 class _EmptyLibrary extends StatelessWidget {
   const _EmptyLibrary();
+
   /// Placeholder shown when the channel list is empty.
   @override
   Widget build(BuildContext context) => Center(
@@ -12503,6 +12520,7 @@ class _StepTitle extends StatelessWidget {
   final String number;
   final String title;
   final String? help;
+
   /// Numbered step heading.
   @override
   Widget build(BuildContext context) => Row(

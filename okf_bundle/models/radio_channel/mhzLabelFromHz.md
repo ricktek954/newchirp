@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T19:28:47Z"
+timestamp: "2026-12-01T12:39:29Z"
 concept_id: models/radio_channel/mhzLabelFromHz
 language: dart
 ---
@@ -31,7 +31,7 @@ StringmhzLabelFromHz(int hz)
 "462.562500"-style MHz text from Hz, with exact integer math (no float rounding).
 
 ## Source
-Lines 409–409 in `models/radio_channel.dart`
+Lines 424–424 in `models/radio_channel.dart`
 
 ## Relationships
 

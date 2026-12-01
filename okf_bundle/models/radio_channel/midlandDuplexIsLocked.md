@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T19:28:47Z"
+timestamp: "2026-12-01T12:39:29Z"
 concept_id: models/radio_channel/midlandDuplexIsLocked
 language: dart
 ---
@@ -32,7 +32,7 @@ Channels 1-14, a GMRS 1-14 receive channel, and the repeater rows
 cannot change duplex.
 
 ## Source
-Lines 451–451 in `models/radio_channel.dart`
+Lines 466–466 in `models/radio_channel.dart`
 
 ## Relationships
 

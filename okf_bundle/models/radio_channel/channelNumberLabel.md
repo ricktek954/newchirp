@@ -2,7 +2,6 @@
 okf_version: "0.2"
 type: Function
 title: channelNumberLabel
-description: Channel number shown in the list.
 resource: models/radio_channel.dart
 tags:
   - "lang:dart"
@@ -11,14 +10,12 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T19:28:47Z"
+timestamp: "2026-12-01T12:39:29Z"
 concept_id: models/radio_channel/channelNumberLabel
 language: dart
 ---
 
 # channelNumberLabel
-
-Channel number shown in the list.
 
 ## Signature
 
@@ -26,16 +23,8 @@ Channel number shown in the list.
 StringchannelNumberLabel(String? model, int location)
 ```
 
-## Docstring
-
-Channel number shown in the list.
-
-For the MXT295, [location] is still the radio's memory slot. The label
-matches the Midland screen: channels 1-99, with RPTR 15-22 between them.
-Other radios show the slot number unchanged.
-
 ## Source
-Lines 264–264 in `models/radio_channel.dart`
+Lines 279–279 in `models/radio_channel.dart`
 
 ## Relationships
 
