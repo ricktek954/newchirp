@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 16:01:47",
+  "details": "Windows 1.0.80 COM5, 5RH Pro GPS: six good blocks then 14 bytes missing. CPS fails here too. Driver and Web Programmer now re-request a short read block up to twice (writes never retry).",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1166",
+  "item": "w-20261201-df5f",
+  "occurred_at": "2026-12-01",
+  "summary": "Read fails on a short block (4086 of 4100 bytes at block 6)"
+}

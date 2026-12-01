@@ -12,6 +12,14 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Requested via a Baofeng 5RM bug report (no other details). Not in CHIRP (Abbree AR-518/AR-63/AR-730/AR-869 are) and no public CPS found. Asked for label photo/FCC ID, firmware, and the programming software that came with it.
   Source: `email` mailbox:UID 1035
 
+## Ailunce
+
+### HD2
+
+- **#w-20261201-d219 new_driver | awaiting_user | normal:** Ailunce HD2 stock-firmware driver from contributor's MIT open-source CPS
+  Contributor's TypeScript CPS (MIT) reads/writes the full HD2 codeplug on stock V3.1.9 with power-cycle read-back. Protocol documented in PROTOCOL.md (CRC-16/ARC byte-swapped). Plan: protocol layer read-only first, then capture-documented field map.
+  Source: `email` mailbox:UID 1160
+
 ## Alinco
 
 ### DR-735
@@ -56,6 +64,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `forum` forum:878UVII-feature-request-2026-11-21
 
 ## Baofeng
+
+### 5RH Pro
+
+- **#w-20261201-df5f bug | fix_committed | normal:** Read fails on a short block (4086 of 4100 bytes at block 6)
+  Windows 1.0.80 COM5, 5RH Pro GPS: six good blocks then 14 bytes missing. CPS fails here too. Driver and Web Programmer now re-request a short read block up to twice (writes never retry).
+  Source: `email` mailbox:UID 1166
 
 ### 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2
 
@@ -368,7 +382,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-41S
 
-- **#w-20261128-ac5c bug | awaiting_user | normal:** First physical read: cable echoes the identify frame, radio silent
+- **#w-20261128-ac5c bug | fix_committed | normal:** First physical read: cable echoes the identify frame, radio silent
   Windows 1.0.77 COM3: "Icom identify (10 bytes) | echo only". The attached image is our CS-41S sample (SHA-256 eb3dd05b...), not the radio. CS-41S user manual: connect the cable to [SP] first, then power on with [VOL]; NewChirp prompts said the opposite order. Prompts fixed; ask the owner to retry in that order.
   Source: `email` mailbox:UID 1090
 - **#58 maintenance | experimental | normal:** Current driver status

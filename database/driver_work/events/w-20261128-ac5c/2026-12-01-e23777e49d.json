@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 16:01:46",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/IC41S_PROTOCOL.md",
+  "item": "w-20261128-ac5c",
+  "occurred_at": "2026-12-01",
+  "summary": "Ghidra on EX2928E.exe: CS-41S sends 12 FE fill (FUN_00432f38 at 9600) then FE FE EE EF E0/E2/E3 29 28 00 00 FD; NewChirp sent 2 FE + 00 00 00 00. E4/E5 unchanged."
+}

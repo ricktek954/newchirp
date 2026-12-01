@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 16:01:47",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UIDs 1162/1163",
+  "item": "w-20261126-95c9",
+  "occurred_at": "2026-12-01",
+  "summary": "Owner confirms TK-359 channels 1, 4 and 5 all transmit; TX flag 0x00 and 0x80 both transmit (matches 6.25 kHz decode 467.050/467.050/460.700)"
+}

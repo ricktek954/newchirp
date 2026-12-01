@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-01 16:01:48",
+  "kind": "new_driver",
+  "manufacturer": "Ailunce",
+  "model": "HD2",
+  "occurred_at": "2026-12-01",
+  "priority": "normal",
+  "reporter": "contributor",
+  "source": "email",
+  "source_ref": "mailbox:UID 1160",
+  "status": "awaiting_user",
+  "summary": "Contributor's TypeScript CPS (MIT) reads/writes the full HD2 codeplug on stock V3.1.9 with power-cycle read-back. Protocol documented in PROTOCOL.md (CRC-16/ARC byte-swapped). Plan: protocol layer read-only first, then capture-documented field map.",
+  "title": "Ailunce HD2 stock-firmware driver from contributor's MIT open-source CPS",
+  "uid": "w-20261201-d219"
+}

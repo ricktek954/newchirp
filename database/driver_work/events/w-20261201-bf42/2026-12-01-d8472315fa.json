@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 16:01:47",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1167",
+  "item": "w-20261201-bf42",
+  "occurred_at": "2026-12-01",
+  "summary": "UV-5R Plus (firmware N5R2407 / BFB297) reads perfectly on desktop over USB as UV-5R; failure is TD-BL-1 Bluetooth only (mobile ACK-delay hypothesis remains)"
+}

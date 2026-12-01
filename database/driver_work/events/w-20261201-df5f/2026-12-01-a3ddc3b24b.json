@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 16:01:48",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:d10a700db",
+  "item": "w-20261201-df5f",
+  "occurred_at": "2026-12-01",
+  "summary": "Short read block requested again (desktop aae1ca8ba, d10a700db)"
+}
