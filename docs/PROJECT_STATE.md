@@ -8,6 +8,23 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.84` is live from source commit `793351d6`. It makes
+  whole-number RX frequency filters match the entire MHz while decimal
+  filters remain exact, and keeps the channel table and filter controls
+  visible when no channels match. It carries the cumulative 1.0.83
+  improvements: CHIRP alias models in the picker, MD-UV380 DFU
+  rediscovery, raw-index preservation for out-of-range list settings,
+  vendor-named macOS serial ports, and the AR-8118 S-to-ID session flow.
+  Verification: analyzer clean; all 266 Flutter tests with the bundled
+  Python 3.13 runtime; 742 bundled Python tests with two fixture-dependent
+  skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the bundle-driver gate
+  loaded 660 models across 74 vendors with zero problems and preserved every
+  NewChirp ID; DEB, RPM, and Pacman metadata plus embedded version `1.0.84`;
+  DEB and AppImage Xvfb smoke tests; AppImage host launches under Wayland and
+  X11; package payloads include the filter fix and cumulative 1.0.83
+  changes, keep NewChirp drivers in the dedicated folder, and omit
+  GLVND/EGL/GLES loaders; all public downloads returned HTTP 200; and the
+  Linux platform manifest reports `1.0.84`.
 - Linux `1.0.83` is live from source commit `6e147539`. It lists CHIRP
   alias models such as Radioddity QB25 and Baofeng UV-82III in the picker,
   finds the MD-UV380 DFU radio after its USB address changes, preserves
@@ -1766,6 +1783,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.84` artifact source commit: `793351d6`
 - Linux `1.0.83` artifact source commit: `6e147539`
 - Linux `1.0.82` artifact source commit: `2b0aafd3`
 - Linux `1.0.81` artifact source commit: `c2a12382`
@@ -1783,7 +1801,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.83+83`
+- Checked-out source version: `1.0.84+84`
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -1799,7 +1817,29 @@ Latest public artifacts reported by
 |---|---:|
 | macOS | 1.0.80 |
 | Windows | 1.0.76 |
-| Linux | 1.0.83 |
+| Linux | 1.0.84 |
+
+Linux `1.0.84` artifacts:
+
+- DEB URL:
+  `https://newchirp.net/downloads/NewChirp-linux-x64-1.0.84.deb`
+- RPM URL:
+  `https://newchirp.net/downloads/NewChirp-linux-x64-1.0.84.rpm`
+- AppImage URL:
+  `https://newchirp.net/downloads/NewChirp-linux-x64-1.0.84.AppImage`
+- Pacman URL:
+  `https://newchirp.net/downloads/NewChirp-linux-x64-1.0.84.pkg.tar.zst`
+- DEB: `49,116,710` bytes, SHA-256
+  `0c8d1320c559d2107ce670c5bb2a515c160b4347cfd439088f78a9bacffd52ba`
+- RPM: `49,193,792` bytes, SHA-256
+  `cc4f9f1f161979c3f881ef87a5178f7b052dd08bedfc3e5f8494a1a158bd82d2`
+- AppImage: `49,398,976` bytes, SHA-256
+  `5dffbce3b08b7350ce1380c5dccf68974f1f998ded013c6fd5563ed5e3b0566b`
+- Pacman: `48,017,711` bytes, SHA-256
+  `fd1e05940cb4d860696950d32b70c2c9b4eca181c7db6f7ce0a240934a86c622`
+- Public HTTP checks returned `200 OK`
+- Server checksums, sizes, and permissions matched the local artifacts
+- Linux platform manifest reports `1.0.84`
 
 Linux `1.0.83` artifacts:
 

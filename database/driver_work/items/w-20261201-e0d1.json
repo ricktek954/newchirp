@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-01 15:19:44",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "Linux desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "desktop:793351d6",
+  "status": "released",
+  "summary": "Published DEB, RPM, AppImage, and Pacman packages from source commit 793351d6. The release makes whole-number RX frequency filters match the entire MHz while decimal filters remain exact, and keeps the channel table and filter controls visible when no channels match. It carries the cumulative 1.0.83 improvements: CHIRP alias models in the picker, MD-UV380 DFU rediscovery, raw-index preservation for out-of-range list settings, vendor-named macOS serial ports, and the AR-8118 S-to-ID session flow. Verification: flutter analyze passed; all 266 Flutter tests passed with the bundled Python 3.13 runtime; 742 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 660 models across 74 vendors with zero problems and preserved all 75 NewChirp IDs; DEB, RPM, and Pacman metadata and embedded version 1.0.84 were verified; DEB and AppImage Xvfb smoke tests passed; the AppImage launched under host Wayland and X11; package payloads include the filter fix and cumulative 1.0.83 changes, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.84. Package SHA-256 values: 0c8d1320c559d2107ce670c5bb2a515c160b4347cfd439088f78a9bacffd52ba, cc4f9f1f161979c3f881ef87a5178f7b052dd08bedfc3e5f8494a1a158bd82d2, 5dffbce3b08b7350ce1380c5dccf68974f1f998ded013c6fd5563ed5e3b0566b, and fd1e05940cb4d860696950d32b70c2c9b4eca181c7db6f7ce0a240934a86c622.",
+  "title": "Linux 1.0.84 published",
+  "uid": "w-20261201-e0d1"
+}
