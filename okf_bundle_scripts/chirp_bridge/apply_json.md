@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:53:56Z"
+timestamp: "2026-12-01T19:12:50Z"
 concept_id: chirp_bridge/apply_json
 language: python
 ---
@@ -33,7 +33,7 @@ def apply_json(radio, mem, item)
 | `item` | `—` | `—` |
 
 ## Source
-Lines 1845–1897 in `chirp_bridge.py`
+Lines 1866–1918 in `chirp_bridge.py`
 
 ## Relationships
 

@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:53:56Z"
+timestamp: "2026-12-01T19:12:50Z"
 concept_id: chirp_bridge/has_global_settings
 language: python
 ---
@@ -29,7 +29,7 @@ def has_global_settings(radio)
 | `radio` | `—` | `—` |
 
 ## Source
-Lines 3284–3285 in `chirp_bridge.py`
+Lines 3305–3306 in `chirp_bridge.py`
 
 ## Relationships
 

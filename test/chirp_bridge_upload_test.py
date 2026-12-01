@@ -900,6 +900,32 @@ class UploadHandshakeTest(unittest.TestCase):
         self.assertIn("echo of the command only, no radio reply (8 bytes)",
                       message)
 
+    def test_ft60_write_echo_explains_moni_rx(self):
+        # 2026-12-01 report (mailbox UIDs 1176/1179): FT-60 reads worked,
+        # writes got only the cable echo of the 8-byte header.
+        header = bytes(range(8))
+        bridge.RADIO_TRACE.__init__()
+        self.addCleanup(bridge.RADIO_TRACE.__init__)
+        bridge.RADIO_TRACE.begin(header)
+        bridge.RADIO_TRACE.received(header)
+
+        message = bridge.bridge_error_message(
+            self.errors.RadioError("No response from radio"),
+            command="upload",
+            model="Yaesu_FT-60",
+        )
+
+        self.assertTrue(message.startswith("The FT-60 did not accept the write"))
+        self.assertIn("--RX--", message)
+        self.assertNotIn(bridge.ECHO_ONLY_GUIDANCE, message)
+        self.assertIn("echo of the command only", message)
+        read = bridge.bridge_error_message(
+            self.errors.RadioError("No response from radio"),
+            command="download",
+            model="Yaesu_FT-60",
+        )
+        self.assertNotIn("--RX--", read)
+
     def test_echo_followed_by_a_reply_is_not_echo_only(self):
         trace = bridge.RadioCommunicationTrace()
         trace.begin(b"PROGRAM")

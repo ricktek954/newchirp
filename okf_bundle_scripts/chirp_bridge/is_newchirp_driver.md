@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:53:56Z"
+timestamp: "2026-12-01T19:12:50Z"
 concept_id: chirp_bridge/is_newchirp_driver
 language: python
 ---
@@ -29,7 +29,7 @@ def _is_newchirp_driver(radio_class)
 | `radio_class` | `—` | `—` |
 
 ## Source
-Lines 1114–1119 in `chirp_bridge.py`
+Lines 1135–1140 in `chirp_bridge.py`
 
 ## Relationships
 

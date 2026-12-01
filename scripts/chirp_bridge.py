@@ -715,6 +715,27 @@ def bridge_error_message(exc, command=None, model=None, port=None):
             "Device Manager when the cable is plugged in."
             % (MANUAL_READ_READY_MESSAGE, port or "the selected port")
         )
+    ft60_write_hint = (
+        command == "upload"
+        and model == "Yaesu_FT-60"
+        and (
+            "no response from radio" in message.lower()
+            or RADIO_TRACE.last_reply_was_echo_only()
+        )
+    )
+    if ft60_write_hint:
+        # 2026-12-01 report (mailbox UIDs 1176/1179): reads worked, then
+        # four writes got only the cable's echo of the 8-byte header. The
+        # FT-60 accepts a write only after [MONI] puts it in clone receive.
+        message = (
+            "The FT-60 did not accept the write; it was not waiting to "
+            "receive. Turn the radio off, hold [MONI] while turning it on, "
+            "select F8 CLONE with the dial and press [F/W] so the display "
+            "reads CLONE. Then press [MONI] once so the display shows "
+            "--RX--, and only then start the write in NewChirp. Do this "
+            "again before every write: after a read or a failed write the "
+            "radio is no longer waiting."
+        )
     if (
         command == "download"
         and model == "Yaesu_FT5D_R"
@@ -1003,7 +1024,7 @@ def bridge_error_message(exc, command=None, model=None, port=None):
             "Choose %s %s in the radio list and read again."
             % (vendor, reported, model.split("_", 1)[-1], vendor, reported)
         )
-    if RADIO_TRACE.last_reply_was_echo_only():
+    if RADIO_TRACE.last_reply_was_echo_only() and not ft60_write_hint:
         message = "%s\n\n%s" % (ECHO_ONLY_GUIDANCE, message)
     trace = RADIO_TRACE.format()
     if trace:
