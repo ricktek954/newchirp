@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 19:00:50",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:a2df2db",
+  "item": "w-20261126-95c9",
+  "occurred_at": "2026-12-01",
+  "summary": "Web Programmer KPG-32D write session matching desktop; compares with the last radio read in the page, never an imported file (not yet deployed)"
+}
