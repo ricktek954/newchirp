@@ -623,7 +623,12 @@ Last updated: 2026-11-20
 - Driver SHA-256:
   `37626dfbf0a556cd9f02bc7712c5581e805e7e39d1debe6fda4e9b1d87121f81`
 - USB transport SHA-256:
-  `7c220107a7e2e2410425a189a3e04c9c5870bda2eb7c74c3734aa02240a3742a`
+  `b1580f7f518810e959c653ddd517c929caad1e25392820052b5430dca47b6b15`
+- Saved interface: the port is `usb-dfu:<bus>:<address>`, and the address
+  changes whenever the radio re-enumerates. When the saved address is gone,
+  the transport uses the only DFU radio connected, and asks for a refresh
+  when there are several (2026-11-29 macOS 1.0.80 report, mailbox UID 1122:
+  read worked, a write minutes later said "interface was not found").
 - Hardware validation: full read on macOS 1.0.77 (2026-11-27, mailbox UIDs
   1083/1085; two reads of the same radio match byte for byte apart from one
   edit). Write not yet working: both writes stopped with libusb "Pipe

@@ -232,6 +232,39 @@ def list_devices():
         return []
 
 
+_AMBIGUOUS = object()
+
+
+def _select_device(lib, devices, wanted):
+    """Pick the DFU radio for a saved "usb-dfu:<bus>:<address>" port.
+
+    The USB address changes whenever the radio re-enumerates (power cycle,
+    replug, or the reboot after a transfer), so a port picked before that no
+    longer matches. 2026-11-29 macOS 1.0.80 report (mailbox UID 1122): read
+    on usb-dfu:2:21 worked, the write minutes later failed with "interface
+    was not found" while the radio was still connected. Use the exact match
+    when present; otherwise the only DFU radio connected. Returns a
+    referenced device, None when there is none, or _AMBIGUOUS when several
+    radios are connected and none is the saved one.
+    """
+    # Reference candidates inside the loop: _devices frees the libusb list
+    # (and unreferences its devices) once iteration ends.
+    candidates = []
+    try:
+        for device, descriptor, bus, address in devices:
+            if descriptor.idVendor != VID or descriptor.idProduct != PID:
+                continue
+            if wanted is None or wanted == (bus, address):
+                return lib.libusb_ref_device(device)
+            candidates.append(lib.libusb_ref_device(device))
+        if len(candidates) == 1:
+            return candidates.pop()
+        return _AMBIGUOUS if candidates else None
+    finally:
+        for device in candidates:
+            lib.libusb_unref_device(device)
+
+
 class DfuTransport:
     """ST DfuSe control-transfer transport for the MD-UV380 family."""
 
@@ -250,19 +283,20 @@ class DfuTransport:
             (int(match.group(1)), int(match.group(2)))
             if match else None
         )
-        selected = None
-        for device, descriptor, bus, address in _devices(
-                self.lib, self.context):
-            if descriptor.idVendor != VID or descriptor.idProduct != PID:
-                continue
-            if wanted and wanted != (bus, address):
-                continue
-            selected = self.lib.libusb_ref_device(device)
-            break
+        selected = _select_device(
+            self.lib, _devices(self.lib, self.context), wanted
+        )
         if selected is None:
             self.libusb_exit()
             raise DfuError(
                 "The TYT USB DFU interface (0483:df11) was not found"
+            )
+        if selected is _AMBIGUOUS:
+            self.libusb_exit()
+            raise DfuError(
+                "The saved TYT USB DFU interface is gone and more than one "
+                "TYT radio is connected. Refresh the interface list and "
+                "choose the radio again."
             )
 
         result = self.lib.libusb_open(

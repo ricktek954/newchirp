@@ -273,6 +273,66 @@ class DfuEraseTest(unittest.TestCase):
                 transport.write(0x2000, bytes(1024))
 
 
+class DfuDeviceSelectionTest(unittest.TestCase):
+    """A saved usb-dfu:<bus>:<address> port survives re-enumeration."""
+
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location(
+            "newchirp_usb_dfu_select_test",
+            ROOT / "scripts/newchirp_usb_dfu.py")
+        cls.dfu = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.dfu)
+
+    class Lib:
+        def __init__(self):
+            self.refs = {}
+
+        def libusb_ref_device(self, device):
+            self.refs[device] = self.refs.get(device, 0) + 1
+            return device
+
+        def libusb_unref_device(self, device):
+            self.refs[device] -= 1
+
+    def _device(self, name, bus, address, pid=None):
+        descriptor = mock.Mock(
+            idVendor=self.dfu.VID,
+            idProduct=self.dfu.PID if pid is None else pid,
+        )
+        return (name, descriptor, bus, address)
+
+    def test_moved_radio_is_found_at_its_new_address(self):
+        # Mailbox UID 1122: read on usb-dfu:2:21, write minutes later
+        # failed with "interface was not found" (the radio had moved).
+        lib = self.Lib()
+        devices = [
+            self._device("mouse", 2, 3, pid=0x1234),
+            self._device("radio", 2, 24),
+        ]
+        selected = self.dfu._select_device(lib, iter(devices), (2, 21))
+        self.assertEqual(selected, "radio")
+        self.assertEqual(lib.refs, {"radio": 1})
+
+    def test_exact_saved_address_wins(self):
+        lib = self.Lib()
+        devices = [self._device("first", 1, 5), self._device("second", 2, 21)]
+        selected = self.dfu._select_device(lib, iter(devices), (2, 21))
+        self.assertEqual(selected, "second")
+        self.assertEqual(lib.refs, {"first": 0, "second": 1})
+
+    def test_two_other_radios_are_not_guessed(self):
+        lib = self.Lib()
+        devices = [self._device("first", 1, 5), self._device("second", 1, 6)]
+        selected = self.dfu._select_device(lib, iter(devices), (2, 21))
+        self.assertIs(selected, self.dfu._AMBIGUOUS)
+        self.assertEqual(lib.refs, {"first": 0, "second": 0})
+
+    def test_no_radio(self):
+        lib = self.Lib()
+        self.assertIsNone(self.dfu._select_device(lib, iter([]), (2, 21)))
+
+
 class TYTMDUV380Test(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
