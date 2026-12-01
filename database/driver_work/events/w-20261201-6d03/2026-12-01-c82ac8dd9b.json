@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 15:23:57",
+  "details": "Universal signed, notarized and stapled DMG from source commit c7656ffb8. Since 1.0.80: PL2303G/vendor-named macOS ports (91c29ae8b), out-of-range list settings keep raw index (51fc0d763), MD-UV380 DFU rediscovery (2aacad924), CHIRP alias models in picker (57077570b), whole-MHz frequency filters and table kept visible (a6881862b). Verification: analyzer clean; 266 Flutter tests; 742 Python tests (2 skipped); embedded 1.0.81/81; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok both runtimes (75 IDs; 660 models/74 vendors); Gatekeeper accepted; launch passed; SHA-256 8900f781bb72b83439779b8d8e4900c59fc3957ab1700276f3a38881b54552f1 matched local/server/public. Notarization bec79927-549e-4075-856e-6de10745a49c.",
+  "event_type": "created",
+  "external_ref": "desktop:c7656ffb8",
+  "item": "w-20261201-6d03",
+  "occurred_at": "2026-12-01",
+  "summary": "macOS 1.0.81 published"
+}

@@ -317,13 +317,13 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261126-7f13 bug | awaiting_user | normal:** Writing an older saved image: 'Image not supported by radio' gives no way forward
   Win 1.0.73: read radio (21 ch), then opened a saved .img (86 ch) and wrote it; stock uv5r refuses because the image's aux area differs from this dropped-byte radio. Correct safety behavior; message now explains the CSV route. FAQ #image-from-another-radio.
   Source: `email` INBOX:991
-- **#w-20261201-8ea2 bug | fix_committed | normal:** macOS: Prolific PL2303G cable (cu.PL2303G-USBtoUART*) missing from the port list
+- **#w-20261201-8ea2 bug | released | normal:** macOS: Prolific PL2303G cable (cu.PL2303G-USBtoUART*) missing from the port list
   macOS 27.3, 1.0.80, PL2303G (067B:23A3) with Prolific's DriverKit driver: the port list stayed empty because only cu.usb/cu.SLAB/cu.wch names were shown.
   Source: `forum` forum topic 56 post 220; mailbox:UID 1152
 
 ### UV-82HP
 
-- **#w-20261201-a538 bug | fix_committed | normal:** Channel search/RX FREQUENCY filter ignores whole-MHz input; filter boxes vanish when nothing matches
+- **#w-20261201-a538 bug | released | normal:** Channel search/RX FREQUENCY filter ignores whole-MHz input; filter boxes vanish when nothing matches
   Owner filtered by RX frequency and only channel numbers matched. Whole numbers now match the whole MHz; table stays when a filter matches nothing.
   Source: `email` mailbox:UID 1153
 
@@ -756,6 +756,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261129-efdb release | released | normal:** macOS 1.0.80 published
   Published a universal signed, notarized and stapled DMG from source commit 0244c3e33. Since 1.0.79: Yaesu FTX-1 writes send CAT set commands without waiting, keep the repeater offset out of the MW clarifier field and verify by MR read-back (ce657f579); TYT MD-UV380 accepts GMRS and narrow channels and fits unsupported tuning steps (d9819f0fe); Wouxun KG-UV9D Plus family gets the OEM CPS read timeout (3c73503ed). Verification: analyzer clean; 259 Flutter tests; 734 Python tests (2 skipped); embedded 1.0.80 / 80; arm64 and x86_64; CHIRP f28d9202; release gate check_bundle_drivers.py ok on both runtimes (75 NewChirp driver IDs; 621 models / 64 vendors); Gatekeeper (Notarized Developer ID) accepted DMG and mounted app; mounted-app launch passed; local/server/public SHA-256 matched. Artifact SHA-256: ae8b32b89764c05478b9888e03e977e7ca7037588c51e6bbf9bfc5e122b10aa9. Apple notarization: d8970e86-7313-4491-9fae-f49ce6607c80. The live manifest reports macOS 1.0.80.
   Source: `release` desktop:0244c3e33
+- **#w-20261201-6d03 release | released | normal:** macOS 1.0.81 published
+  Universal signed, notarized and stapled DMG from source commit c7656ffb8. Since 1.0.80: PL2303G/vendor-named macOS ports (91c29ae8b), out-of-range list settings keep raw index (51fc0d763), MD-UV380 DFU rediscovery (2aacad924), CHIRP alias models in picker (57077570b), whole-MHz frequency filters and table kept visible (a6881862b). Verification: analyzer clean; 266 Flutter tests; 742 Python tests (2 skipped); embedded 1.0.81/81; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok both runtimes (75 IDs; 660 models/74 vendors); Gatekeeper accepted; launch passed; SHA-256 8900f781bb72b83439779b8d8e4900c59fc3957ab1700276f3a38881b54552f1 matched local/server/public. Notarization bec79927-549e-4075-856e-6de10745a49c.
+  Source: `release` desktop:c7656ffb8
 
 ### Upstream CHIRP
 
@@ -896,7 +899,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### QB25
 
-- **#w-20261201-aa0f bug | fix_committed | normal:** CHIRP alias models (QB25 and 38 others) missing from the desktop picker
+- **#w-20261201-aa0f bug | released | normal:** CHIRP alias models (QB25 and 38 others) missing from the desktop picker
   Linux 1.0.82: QB25 owner could not find the radio and chose DB25-G. Desktop listed only DRV_TO_RADIO; CHIRP ALIASES (39) were not selectable.
   Source: `email` mailbox:UID 1139
 
@@ -1075,7 +1078,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261128-82fa bug | released | high:** GMRS starter refused: 'Tuning step 2.50 not supported'; all 6.25/12.5 kHz channels refused
   macOS 1.0.79: writing the 22-channel GMRS Starter Library failed twice. The driver kept CHIRP's default step list, so the template's 2.5 kHz step and then every 6.25/12.5 kHz frequency failed validation. Later write: DFU interface not found (radio left DFU mode / re-enumerated).
   Source: `email` mailbox:UID 1105
-- **#w-20261201-58ae bug | fix_committed | normal:** Write: 'TYT USB DFU interface (0483:df11) was not found' after the radio re-enumerated
+- **#w-20261201-58ae bug | released | normal:** Write: 'TYT USB DFU interface (0483:df11) was not found' after the radio re-enumerated
   macOS 1.0.80: read on usb-dfu:2:21 worked; a write minutes later could not find the saved bus:address. Same owner as UIDs 1083/1105.
   Source: `email` mailbox:UID 1122
 - **#36 maintenance | experimental | normal:** Current driver status
@@ -1104,7 +1107,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### KG-1000G
 
-- **#w-20261201-5d19 bug | fix_committed | normal:** Settings write fails: 'Failed to load KeyC value 0: Value for 13 is out of range / 13 is not in list'
+- **#w-20261201-5d19 bug | released | normal:** Settings write fails: 'Failed to load KeyC value 0: Value for 13 is out of range / 13 is not in list'
   macOS 1.0.80: radio stores Key C = 13 against CHIRP's 12-entry KEY_LIST; preserved value broke int(value) in set_settings, so the roger-beep change could not be written.
   Source: `email` mailbox:UID 1131
 

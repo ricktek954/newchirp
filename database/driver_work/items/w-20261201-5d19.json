@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox:UID 1131",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "macOS 1.0.80: radio stores Key C = 13 against CHIRP's 12-entry KEY_LIST; preserved value broke int(value) in set_settings, so the roger-beep change could not be written.",
   "title": "Settings write fails: 'Failed to load KeyC value 0: Value for 13 is out of range / 13 is not in list'",
   "uid": "w-20261201-5d19"

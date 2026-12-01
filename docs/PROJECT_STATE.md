@@ -8,6 +8,19 @@ release requirements.
 
 ## Resume here
 
+- macOS `1.0.81` is live from source commit `c7656ffb8` (merged as
+  `3af1bcb4f`; the shared version lines stay at Linux's `1.0.84`) as a
+  universal, signed, notarized and stapled DMG. Since 1.0.80: vendor-named
+  macOS serial ports (PL2303G), out-of-range list settings kept as raw
+  index (KG-1000G Key C), MD-UV380 DFU rediscovery, CHIRP alias models in
+  the picker (660 models / 74 vendors), whole-MHz frequency filters with
+  the table kept visible. Verification: analyzer clean; 266 Flutter tests;
+  742 Python tests (2 skipped); embedded `1.0.81` / `81`; arm64 and
+  x86_64; CHIRP f28d9202; `check_bundle_drivers.py` ok on both runtimes
+  (75 NewChirp driver IDs); Gatekeeper accepted DMG and mounted app;
+  mounted-app launch passed; local/server/public SHA-256
+  `8900f781bb72b83439779b8d8e4900c59fc3957ab1700276f3a38881b54552f1`
+  matched. Notarization `bec79927-549e-4075-856e-6de10745a49c`.
 - Linux `1.0.84` is live from source commit `793351d6`. It makes
   whole-number RX frequency filters match the entire MHz while decimal
   filters remain exact, and keeps the channel table and filter controls

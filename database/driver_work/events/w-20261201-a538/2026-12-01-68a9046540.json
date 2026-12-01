@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 15:23:59",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:c7656ffb8",
+  "item": "w-20261201-a538",
+  "occurred_at": "2026-12-01",
+  "summary": "Shipped in macOS 1.0.81"
+}
