@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-01 10:50:11",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-5R Plus",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UIDs 1117/1124/1128",
+  "status": "awaiting_user",
+  "summary": "Android 1.0.29 via TD-BL-1: radio ACKs S 00C0 then sends nothing ('did not respond within 4 seconds'); USB on Android and desktop also fail; legacy CHIRP reads it over USB. Mobile sends the next request 8 ms after the ACK where CHIRP waits 50 ms. Need the CHIRP model used and a desktop report.",
+  "title": "UV-5R Plus: NewChirp read stops (BT at block 0x00C0; USB desktop and Android) while legacy CHIRP reads it",
+  "uid": "w-20261201-bf42"
+}

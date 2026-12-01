@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-01 10:50:10",
+  "kind": "bug",
+  "manufacturer": "TYT",
+  "model": "MD-UV380",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1122",
+  "status": "fix_committed",
+  "summary": "macOS 1.0.80: read on usb-dfu:2:21 worked; a write minutes later could not find the saved bus:address. Same owner as UIDs 1083/1105.",
+  "title": "Write: 'TYT USB DFU interface (0483:df11) was not found' after the radio re-enumerated",
+  "uid": "w-20261201-58ae"
+}

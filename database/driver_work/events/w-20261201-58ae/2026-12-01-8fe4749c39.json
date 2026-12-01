@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 10:50:10",
+  "details": "macOS 1.0.80: read on usb-dfu:2:21 worked; a write minutes later could not find the saved bus:address. Same owner as UIDs 1083/1105.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1122",
+  "item": "w-20261201-58ae",
+  "occurred_at": "2026-12-01",
+  "summary": "Write: 'TYT USB DFU interface (0483:df11) was not found' after the radio re-enumerated"
+}

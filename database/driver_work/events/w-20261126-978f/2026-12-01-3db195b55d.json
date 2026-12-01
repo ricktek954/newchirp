@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 10:50:28",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UIDs 1121/1133/1150",
+  "item": "w-20261126-978f",
+  "occurred_at": "2026-12-01",
+  "summary": "More UV-5RM Plus no-response reports: Linux 1.0.82 /dev/ttyUSB0 (stock and v2 profiles, UID 1133); Windows COM4 got e0 00 e0 then nothing (UID 1150); NL owner says K1 plug fails in CHIRP too (UID 1121)"
+}

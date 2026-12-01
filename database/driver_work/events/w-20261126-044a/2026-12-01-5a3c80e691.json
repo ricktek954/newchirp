@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 10:50:27",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:07bc8ec",
+  "item": "w-20261126-044a",
+  "occurred_at": "2026-12-01",
+  "summary": "Web Programmer AR-8118 read skips 02/06; simulated radio ignores them like the real one; not deployed yet"
+}

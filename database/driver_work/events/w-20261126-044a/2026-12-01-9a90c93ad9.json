@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 10:50:27",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "desktop:1f67c75f1",
+  "item": "w-20261126-044a",
+  "occurred_at": "2026-12-01",
+  "summary": "Ghidra on clean 8118.exe: Timer_RxTimer state 0 jumps to state 3 (C000 ID block) after S; 02/P3207 and 06 states never reached in read/write sessions"
+}

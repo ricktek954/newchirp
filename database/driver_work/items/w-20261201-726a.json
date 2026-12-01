@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-01 10:50:10",
+  "kind": "enhancement",
+  "manufacturer": "Quansheng",
+  "model": "UV-K5 (F4HWN 4.x)",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1145",
+  "status": "open",
+  "summary": "Windows 1.0.80: firmware F4HWN v4.3; stock and unsupported profiles make the image read-only, egzumer refuses the firmware. Needs an F4HWN 4.x profile from F4HWN's own CHIRP module (static REA).",
+  "title": "F4HWN v4.3 on UV-K5 is read-only (no profile); egzumer profile refuses it",
+  "uid": "w-20261201-726a"
+}

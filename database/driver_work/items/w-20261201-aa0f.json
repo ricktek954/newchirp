@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-01 10:56:07",
+  "kind": "bug",
+  "manufacturer": "Radioddity",
+  "model": "QB25",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1139",
+  "status": "fix_committed",
+  "summary": "Linux 1.0.82: QB25 owner could not find the radio and chose DB25-G. Desktop listed only DRV_TO_RADIO; CHIRP ALIASES (39) were not selectable.",
+  "title": "CHIRP alias models (QB25 and 38 others) missing from the desktop picker",
+  "uid": "w-20261201-aa0f"
+}

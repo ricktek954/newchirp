@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 10:50:28",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1115",
+  "item": "w-20261124-dfcb",
+  "occurred_at": "2026-12-01",
+  "summary": "Owner of a TD-H9 flashed with h9toolbox.com custom firmware: written channels went in above the old ones and reads do not show them (custom firmware layout?)"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 10:50:10",
+  "details": "macOS 1.0.80: radio stores Key C = 13 against CHIRP's 12-entry KEY_LIST; preserved value broke int(value) in set_settings, so the roger-beep change could not be written.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1131",
+  "item": "w-20261201-5d19",
+  "occurred_at": "2026-12-01",
+  "summary": "Settings write fails: 'Failed to load KeyC value 0: Value for 13 is out of range / 13 is not in list'"
+}

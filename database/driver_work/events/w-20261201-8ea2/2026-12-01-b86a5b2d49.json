@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 10:50:10",
+  "details": "macOS 27.3, 1.0.80, PL2303G (067B:23A3) with Prolific's DriverKit driver: the port list stayed empty because only cu.usb/cu.SLAB/cu.wch names were shown.",
+  "event_type": "created",
+  "external_ref": "forum topic 56 post 220; mailbox:UID 1152",
+  "item": "w-20261201-8ea2",
+  "occurred_at": "2026-12-01",
+  "summary": "macOS: Prolific PL2303G cable (cu.PL2303G-USBtoUART*) missing from the port list"
+}

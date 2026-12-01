@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 10:50:11",
+  "details": "Android 1.0.29: TD-BL-1 handshake OK, notifications on FF01, three program requests got no reply. Adapter may not carry this family's baud rate; asked for a USB-cable test.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1124",
+  "item": "w-20261201-329d",
+  "occurred_at": "2026-12-01",
+  "summary": "GM-30 Plus over TD-BL-1 Bluetooth: no reply to PROGRAMCOLORPROU"
+}

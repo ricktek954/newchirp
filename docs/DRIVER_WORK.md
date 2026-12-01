@@ -267,6 +267,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Windows 1.0.70 COM5 (same cable/port read a UV-5RM fine) and macOS 1.0.70: the first handshake byte was 0x50, the start of the echoed PROGRAMCOLORPROU. CPS v1.0.7 HandShake reads byte by byte, ignores non-ACK bytes and resends every 1 s up to 5 times; stock CHIRP reads one byte and aborts. Likely plug not fully seated on the Mini.
   Source: `email INBOX:948/950` 
 
+### UV-5R Plus
+
+- **#w-20261201-bf42 bug | awaiting_user | normal:** UV-5R Plus: NewChirp read stops (BT at block 0x00C0; USB desktop and Android) while legacy CHIRP reads it
+  Android 1.0.29 via TD-BL-1: radio ACKs S 00C0 then sends nothing ('did not respond within 4 seconds'); USB on Android and desktop also fail; legacy CHIRP reads it over USB. Mobile sends the next request 8 ms after the ACK where CHIRP waits 50 ms. Need the CHIRP model used and a desktop report.
+  Source: `email` mailbox:UIDs 1117/1124/1128
+
 ### UV-5R8W
 
 - **#102 bug | pending_validation | normal:** Web Programmer read times out on UV-5R8W (BF-F8HP magic)
@@ -311,6 +317,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261126-7f13 bug | awaiting_user | normal:** Writing an older saved image: 'Image not supported by radio' gives no way forward
   Win 1.0.73: read radio (21 ch), then opened a saved .img (86 ch) and wrote it; stock uv5r refuses because the image's aux area differs from this dropped-byte radio. Correct safety behavior; message now explains the CSV route. FAQ #image-from-another-radio.
   Source: `email` INBOX:991
+- **#w-20261201-8ea2 bug | fix_committed | normal:** macOS: Prolific PL2303G cable (cu.PL2303G-USBtoUART*) missing from the port list
+  macOS 27.3, 1.0.80, PL2303G (067B:23A3) with Prolific's DriverKit driver: the port list stayed empty because only cu.usb/cu.SLAB/cu.wch names were shown.
+  Source: `forum` forum topic 56 post 220; mailbox:UID 1152
 
 ### UV-82WP
 
@@ -783,6 +792,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: UV-K5 framed serial, 38400 8N1. Read: 1,024 channels + 14 VFOs, offline-tested. Write: Program/configuration region only, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:43
 
+### UV-K5 (F4HWN 4.x)
+
+- **#w-20261201-726a enhancement | open | normal:** F4HWN v4.3 on UV-K5 is read-only (no profile); egzumer profile refuses it
+  Windows 1.0.80: firmware F4HWN v4.3; stock and unsupported profiles make the image read-only, egzumer refuses the firmware. Needs an F4HWN 4.x profile from F4HWN's own CHIRP module (static REA).
+  Source: `email` mailbox:UID 1145
+
 ### UV-K5 family
 
 - **#w-20261128-260c bug | awaiting_user | normal:** Firmware V-N3.40 not recognized; unsupported fallback decode fails (list index out of range)
@@ -841,6 +856,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Two GM-30 radios program successfully, but the third returns an empty response to PSEARCH and programming entry on COM7. Compare the same cable and OEM CPS against the failing radio.
   Source: `email` INBOX:734
 
+### GM-30 Plus
+
+- **#w-20261201-329d bug | awaiting_user | normal:** GM-30 Plus over TD-BL-1 Bluetooth: no reply to PROGRAMCOLORPROU
+  Android 1.0.29: TD-BL-1 handshake OK, notifications on FF01, three program requests got no reply. Adapter may not carry this family's baud rate; asked for a USB-cable test.
+  Source: `email` mailbox:UID 1124
+
 ### GS-10B
 
 - **#w-20261121-c071 bug | awaiting_user | normal:** No response from radio on first read (Windows 1.0.65)
@@ -852,6 +873,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#45 maintenance | experimental | normal:** Current driver status
   Transport: OEM GS-5B Pro CPS v1.1.3 serial, 115200 8N1, DTR/RTS on. Read: 512 channels, offline-tested. Write: All mapped pages, offline-tested. Settings: Preserved, hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:69
+
+### QB25
+
+- **#w-20261201-aa0f bug | fix_committed | normal:** CHIRP alias models (QB25 and 38 others) missing from the desktop picker
+  Linux 1.0.82: QB25 owner could not find the radio and chose DB25-G. Desktop listed only DRV_TO_RADIO; CHIRP ALIASES (39) were not selectable.
+  Source: `email` mailbox:UID 1139
 
 ### UV-5G Plus
 
@@ -1028,6 +1055,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261128-82fa bug | released | high:** GMRS starter refused: 'Tuning step 2.50 not supported'; all 6.25/12.5 kHz channels refused
   macOS 1.0.79: writing the 22-channel GMRS Starter Library failed twice. The driver kept CHIRP's default step list, so the template's 2.5 kHz step and then every 6.25/12.5 kHz frequency failed validation. Later write: DFU interface not found (radio left DFU mode / re-enumerated).
   Source: `email` mailbox:UID 1105
+- **#w-20261201-58ae bug | fix_committed | normal:** Write: 'TYT USB DFU interface (0483:df11) was not found' after the radio re-enumerated
+  macOS 1.0.80: read on usb-dfu:2:21 worked; a write minutes later could not find the saved bus:address. Same owner as UIDs 1083/1105.
+  Source: `email` mailbox:UID 1122
 - **#36 maintenance | experimental | normal:** Current driver status
   Transport: ST DfuSe USB 0483:DF11 + libusb. Read: 3000 channels + zones. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:60
@@ -1051,6 +1081,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:89
 
 ## Wouxun
+
+### KG-1000G
+
+- **#w-20261201-5d19 bug | fix_committed | normal:** Settings write fails: 'Failed to load KeyC value 0: Value for 13 is out of range / 13 is not in list'
+  macOS 1.0.80: radio stores Key C = 13 against CHIRP's 12-entry KEY_LIST; preserved value broke int(value) in set_settings, so the roger-beep change could not be written.
+  Source: `email` mailbox:UID 1131
 
 ### KG-689
 
