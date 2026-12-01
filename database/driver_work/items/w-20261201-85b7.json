@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-01 19:18:15",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-5G Mini",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1178",
+  "status": "awaiting_user",
+  "summary": "iOS app 1.0.18: BLE connected on FFE1 (module also offers AE30/AE3A), three PROGRAMCOLORPROU requests got nothing. The UV-5G Mini profile tries PROGRAMGMRS5RMIU first; asked to select it and enable Wireless CPS.",
+  "title": "iOS: no reply to PROGRAMCOLORPROU with UV-5R Mini / Mini 5 profiles selected",
+  "uid": "w-20261201-85b7"
+}

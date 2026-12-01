@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-01 19:18:15",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "FT-1500M",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1171",
+  "status": "awaiting_user",
+  "summary": "Linux 1.0.84 /dev/ttyUSB0: ~80 of 3979 bytes trickle in, then 06 gets 00 after 15 s and the radio shows error. Asked for exact key timing, cable details and a CHIRP comparison.",
+  "title": "Clone read falls out of step after the first bytes; radio shows error",
+  "uid": "w-20261201-534d"
+}

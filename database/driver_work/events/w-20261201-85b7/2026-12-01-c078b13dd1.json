@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 19:18:15",
+  "details": "iOS app 1.0.18: BLE connected on FFE1 (module also offers AE30/AE3A), three PROGRAMCOLORPROU requests got nothing. The UV-5G Mini profile tries PROGRAMGMRS5RMIU first; asked to select it and enable Wireless CPS.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1178",
+  "item": "w-20261201-85b7",
+  "occurred_at": "2026-12-01",
+  "summary": "iOS: no reply to PROGRAMCOLORPROU with UV-5R Mini / Mini 5 profiles selected"
+}

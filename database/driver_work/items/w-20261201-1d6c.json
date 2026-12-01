@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-01 19:18:15",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "5RH Pro",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1174",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.80: 63-channel write OK, settings write 6 min later failed opening COM9 (in use). Stale port after the radio restarts suspected; underscore in radio name is valid.",
+  "title": "Settings write: Windows reports COM9 reserved after a completed channel write",
+  "uid": "w-20261201-1d6c"
+}

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-01 19:18:14",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "BF-F8HP-PRO",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1169",
+  "status": "awaiting_user",
+  "summary": "macOS 1.0.80: reads and a 34-channel write OK; 90-channel write ~2 min later got no reply to the start command. Likely radio not ready; asked to power-cycle and retry.",
+  "title": "Second write right after a completed write: no answer to PROGRAMBF",
+  "uid": "w-20261201-97fd"
+}

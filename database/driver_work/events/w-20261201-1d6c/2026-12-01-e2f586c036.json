@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 19:18:15",
+  "details": "Windows 1.0.80: 63-channel write OK, settings write 6 min later failed opening COM9 (in use). Stale port after the radio restarts suspected; underscore in radio name is valid.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1174",
+  "item": "w-20261201-1d6c",
+  "occurred_at": "2026-12-01",
+  "summary": "Settings write: Windows reports COM9 reserved after a completed channel write"
+}

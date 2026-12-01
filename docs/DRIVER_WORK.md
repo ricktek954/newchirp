@@ -70,6 +70,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-df5f bug | fix_committed | normal:** Read fails on a short block (4086 of 4100 bytes at block 6)
   Windows 1.0.80 COM5, 5RH Pro GPS: six good blocks then 14 bytes missing. CPS fails here too. Driver and Web Programmer now re-request a short read block up to twice (writes never retry).
   Source: `email` mailbox:UID 1166
+- **#w-20261201-1d6c bug | awaiting_user | normal:** Settings write: Windows reports COM9 reserved after a completed channel write
+  Windows 1.0.80: 63-channel write OK, settings write 6 min later failed opening COM9 (in use). Stale port after the radio restarts suspected; underscore in radio name is valid.
+  Source: `email` mailbox:UID 1174
 
 ### 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2
 
@@ -124,6 +127,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#100 bug | fix_committed | normal:** Zones not shown; radio scans all channels as one zone
   Forum topic 95 (1.0.58): zones (fixed 100-channel blocks) could not be seen or chosen, and the radio scanned every channel together. Stock CHIRP StaticBankModel sized banks with '/', raising TypeError, so the bridge dropped the zone model for 13 fixed-zone radios. Scanning across zones is controlled by the radio's Scan Zone Linking / Scan Link Zone 1-10 settings, which NewChirp exposes.
   Source: `forum` newchirp.net forum topic 95
+- **#w-20261201-97fd bug | awaiting_user | normal:** Second write right after a completed write: no answer to PROGRAMBF
+  macOS 1.0.80: reads and a 34-channel write OK; 90-channel write ~2 min later got no reply to the start command. Likely radio not ready; asked to power-cycle and retry.
+  Source: `email` mailbox:UID 1169
 
 ### BF-V12D
 
@@ -241,6 +247,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-5G Mini
 
+- **#w-20261201-85b7 bug | awaiting_user | normal:** iOS: no reply to PROGRAMCOLORPROU with UV-5R Mini / Mini 5 profiles selected
+  iOS app 1.0.18: BLE connected on FFE1 (module also offers AE30/AE3A), three PROGRAMCOLORPROU requests got nothing. The UV-5G Mini profile tries PROGRAMGMRS5RMIU first; asked to select it and enable Wireless CPS.
+  Source: `email` mailbox:UID 1178
 - **#32 maintenance | experimental | normal:** Current driver status
   Transport: UV-17-family serial, 115200 8N1. Read: Fixed GMRS frequencies; channels 15-22 retain stored duplex. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:56
@@ -1178,6 +1187,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ## Yaesu
 
+### FT-1500M
+
+- **#w-20261201-534d bug | awaiting_user | normal:** Clone read falls out of step after the first bytes; radio shows error
+  Linux 1.0.84 /dev/ttyUSB0: ~80 of 3979 bytes trickle in, then 06 gets 00 after 15 s and the radio shows error. Asked for exact key timing, cable details and a CHIRP comparison.
+  Source: `email` mailbox:UID 1171
+
 ### FT-1900R
 
 - **#w-20261121-fd47 bug | awaiting_user | normal:** Read fails: 'Failed to read header' (macOS 1.0.61)
@@ -1202,6 +1217,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Forum topic 56 post 218: FT-2900 read reaches the 'press SET MHz' step then fails with a header error. Stock ft2900 requires the 10-byte ID to equal one IDBLOCK; FT-2900E (41 02) and TX-modified (C7 01) radios send others, and CHIRP keeps the E class unregistered. Need the received header (in-app report) and the radio's label variant.
   Source: `forum` forum:topic/56#post-218
 
+### FT-4XR
+
+- **#w-20261201-50d3 bug | awaiting_user | normal:** Read: cable echoes PROGRAM, radio never answers
+  Windows 1.0.81 COM13, Amazon cable: 7-byte echo only (normal for the two-wire FT-4 cable). Plug seating or a non-FT-4 cable suspected; asked for cable name and ADMS/CHIRP comparison.
+  Source: `email` mailbox:UID 1170
+
 ### FT-50
 
 - **#69 bug | hardware_tested | high:** Two-stop-bit transport and odd-split write
@@ -1216,6 +1237,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-55e8 bug | awaiting_user | normal:** Read gets no response from radio (zero bytes) on Windows COM4
   Windows 11 (build 26200), 1.0.67, COM4: five reads 20-110 s each all end in RadioNoResponse; CHIRP ft60 _download received zero bytes every time, so the radio never sent its header. Points to clone mode not entered (F8 CLONE selected without pressing F/W), the cable, or the port rather than timing.
   Source: `email triage 2026-11-24` INBOX:962
+- **#w-20261201-68e9 bug | fix_committed | normal:** Write gets only the cable echo; radio not in clone receive (--RX--)
+  macOS 1.0.81: reads OK; four writes of a 246-channel RT-950 Pro CSV got only the echo of the 8-byte header. FT-60 needs [MONI] (--RX--) before each write; the error now says so.
+  Source: `email` mailbox:UIDs 1176/1179
 
 ### FT-70D
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 19:18:15",
+  "details": "Linux 1.0.84 /dev/ttyUSB0: ~80 of 3979 bytes trickle in, then 06 gets 00 after 15 s and the radio shows error. Asked for exact key timing, cable details and a CHIRP comparison.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1171",
+  "item": "w-20261201-534d",
+  "occurred_at": "2026-12-01",
+  "summary": "Clone read falls out of step after the first bytes; radio shows error"
+}
