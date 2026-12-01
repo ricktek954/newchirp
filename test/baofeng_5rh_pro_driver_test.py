@@ -5,6 +5,7 @@ import importlib
 import importlib.util
 from pathlib import Path
 import sys
+import time
 import unittest
 
 
@@ -304,6 +305,54 @@ class Baofeng5RHProDriverTest(unittest.TestCase):
             self.driver._xor_seed(b"END\x00", serial.seed),
         )
         self.assertEqual(len(serial.writes), 13)
+
+    def test_short_read_block_is_requested_again(self):
+        # UID 1166: block 6 arrived 14 bytes short at 115200 baud.
+        serial = FakeSessionSerial(announce_baud=115200)
+        radio = self.radio_class(serial)
+        serial.seed = 0x33
+        original = serial.write
+        state = {"dropped": False}
+
+        def dropping_write(data):
+            original(data)
+            if (len(data) == 4 and data[0] ^ serial.seed == 0x52
+                    and (data[1] ^ serial.seed) == 0x60
+                    and not state["dropped"]):
+                state["dropped"] = True
+                serial.responses[-1] = serial.responses[-1][:-14]
+
+        serial.write = dropping_write
+        self.driver.time.sleep = lambda seconds: None
+        try:
+            data = self.driver._read_blocks(radio, serial.seed)
+        finally:
+            self.driver.time.sleep = time.sleep
+        self.assertEqual(len(data), 49152)
+        self.assertEqual(data[0x6000:0x6004], b"\x00\x01\x02\x03")
+        self.assertEqual(len(serial.writes), 14)
+        self.assertGreaterEqual(serial.resets, 1)
+
+    def test_short_read_block_fails_after_retries(self):
+        from chirp import errors
+        serial = FakeSessionSerial(announce_baud=115200)
+        radio = self.radio_class(serial)
+        serial.seed = 0x33
+        original = serial.write
+
+        def always_short(data):
+            original(data)
+            if len(data) == 4 and data[0] ^ serial.seed == 0x52:
+                serial.responses[-1] = serial.responses[-1][:-14]
+
+        serial.write = always_short
+        self.driver.time.sleep = lambda seconds: None
+        try:
+            with self.assertRaisesRegex(errors.RadioError,
+                                        "Block 0: short read .* 3 tries"):
+                self.driver._read_blocks(radio, serial.seed)
+        finally:
+            self.driver.time.sleep = time.sleep
 
     def test_write_uses_twelve_encrypted_4096_byte_blocks(self):
         serial = FakeSessionSerial(announce_baud=115200)

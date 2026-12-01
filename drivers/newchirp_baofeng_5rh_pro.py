@@ -52,6 +52,8 @@ for _i in range(12, 16):
 
 DATA_LEN = 49152
 BLOCK_SIZE = 4096
+# Extra requests for a short read block (reads only; writes never retry).
+BLOCK_READ_RETRIES = 2
 CHN_SIZE = 48
 CHN_MAX = 640
 
@@ -366,17 +368,32 @@ def _read_blocks(radio, seed):
     radio.status_fn(status)
 
     for block_num in range(DATA_LEN // BLOCK_SIZE):
-        port.write(_xor_seed(bytes([0x52,
-                                   offset >> 8,
-                                   offset & 0xFF,
-                                   0]), seed))
-
-        # The radio echoes the 4-byte command back ahead of the payload
-        resp = port.read(4 + BLOCK_SIZE)
-        if len(resp) != 4 + BLOCK_SIZE:
+        request = _xor_seed(bytes([0x52, offset >> 8, offset & 0xFF, 0]),
+                            seed)
+        # The CPS fails the read on a short block. A Windows owner lost 14
+        # bytes of block 6 at 115200 baud (mailbox UID 1166) after six good
+        # blocks, so a short or misaligned block is asked for again; a read
+        # changes nothing on the radio.
+        for attempt in range(1 + BLOCK_READ_RETRIES):
+            if attempt:
+                LOG.warning('Block %i: short read (%i of %i bytes); '
+                            'asking again', block_num, len(resp),
+                            4 + BLOCK_SIZE)
+                time.sleep(0.5)
+                if hasattr(port, 'reset_input_buffer'):
+                    port.reset_input_buffer()
+            port.write(request)
+            # The radio echoes the 4-byte command back ahead of the payload
+            resp = port.read(4 + BLOCK_SIZE)
+            if len(resp) == 4 + BLOCK_SIZE and resp[:4] == request:
+                break
+        else:
             raise errors.RadioError(
-                'Block %i: short read (%i of %i bytes)' % (
-                    block_num, len(resp), 4 + BLOCK_SIZE))
+                'Block %i: short read (%i of %i bytes) after %i tries. '
+                'Try another USB port without a hub, and keep the cable '
+                'still during the read.' % (
+                    block_num, len(resp), 4 + BLOCK_SIZE,
+                    1 + BLOCK_READ_RETRIES))
 
         full[offset:offset + BLOCK_SIZE] = bytes(
             b ^ seed for b in resp[4:])
