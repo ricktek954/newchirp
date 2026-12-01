@@ -1188,8 +1188,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1796137697059604480,
-      "hash": "089aa8596b2da5928c4357ebf45133bb7017c1dc94768bf19f0dd394780f6e42",
+      "mtime_ns": 1796158442217685868,
+      "hash": "9c6b09fc76268ab634e176b9c4b873a3031965e4236d0310bdd43771bf8cfaba",
       "concept_ids": [
         "main",
         "main/WindowStateManager",
@@ -11275,5 +11275,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-01T15:08:22Z"
+  "generated_at": "2026-12-01T20:54:08Z"
 }
