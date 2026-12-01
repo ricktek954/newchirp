@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 19:02:41",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mobile:dee36a6",
+  "item": "w-20261201-bf42",
+  "occurred_at": "2026-12-01",
+  "summary": "Mobile native UV-5R read now pauses 50 ms after each block ACK, as CHIRP's uv5r driver does (offline-tested; not released)"
+}

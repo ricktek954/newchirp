@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 19:02:41",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mobile:dee36a6",
+  "item": "w-20261201-329d",
+  "occurred_at": "2026-12-01",
+  "summary": "The UV-5R ACK pause does not cover this: the GM-30 Plus gets no reply to its PROGRAMCOLORPROU handshake over TD-BL-1, before any block is read; USB works"
+}
