@@ -586,7 +586,7 @@
     },
     "models/radio_channel.dart": {
       "path": "models/radio_channel.dart",
-      "mtime_ns": 1796128827912668289,
+      "mtime_ns": 1796128963081324791,
       "hash": "e9ce2cd129e99a0e43691cb0355d68645bd2e25fb27f7614dbcca03a45537a60",
       "concept_ids": [
         "models/radio_channel/ChannelExtraField",
@@ -1188,8 +1188,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1796128852039523090,
-      "hash": "e7a86e3511ee863f16aaa2bd952ebc11f57b4a131315670467be8fa297973552",
+      "mtime_ns": 1796137244981132815,
+      "hash": "298bbb18cf83c0c9787b9451abd4f5667a5af4c08b1991c5b67b7e4c7140b05b",
       "concept_ids": [
         "main",
         "main/WindowStateManager",
@@ -11275,5 +11275,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-01T12:40:54Z"
+  "generated_at": "2026-12-01T15:00:47Z"
 }
