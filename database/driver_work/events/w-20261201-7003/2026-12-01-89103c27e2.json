@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 12:42:26",
+  "details": "Owner tried W31D/W31E and ~45 other models (no response). BF-T20FRS and BTECH FRS-B1 reads completed with 22 channels; full fingerprint matches BF-T20FRS. No write tried yet.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1155",
+  "item": "w-20261201-7003",
+  "occurred_at": "2026-12-01",
+  "summary": "Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed"
+}

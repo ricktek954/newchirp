@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 12:42:25",
+  "details": "Owner filtered by RX frequency and only channel numbers matched. Whole numbers now match the whole MHz; table stays when a filter matches nothing.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1153",
+  "item": "w-20261201-a538",
+  "occurred_at": "2026-12-01",
+  "summary": "Channel search/RX FREQUENCY filter ignores whole-MHz input; filter boxes vanish when nothing matches"
+}

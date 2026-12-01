@@ -321,6 +321,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   macOS 27.3, 1.0.80, PL2303G (067B:23A3) with Prolific's DriverKit driver: the port list stayed empty because only cu.usb/cu.SLAB/cu.wch names were shown.
   Source: `forum` forum topic 56 post 220; mailbox:UID 1152
 
+### UV-82HP
+
+- **#w-20261201-a538 bug | fix_committed | normal:** Channel search/RX FREQUENCY filter ignores whole-MHz input; filter boxes vanish when nothing matches
+  Owner filtered by RX frequency and only channel numbers matched. Whole numbers now match the whole MHz; table stays when a filter matches nothing.
+  Source: `email` mailbox:UID 1153
+
 ### UV-82WP
 
 - **#78 bug | awaiting_user | normal:** COM port unavailable
@@ -759,6 +765,14 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261125-daa3 bug | fix_committed | high:** myGMRS sign-in returns 503: server credentials missing
   Desktop 1.0.72 report: Sign in to myGMRS shows 503 'not configured'. Live /api/mygmrs/oauth/start answers 503. /opt/newchirp/.env.mygmrs is missing and the running process (restarted 2026-11-20 15:29 EST) has empty MYGMRS_CLIENT_ID/SECRET. Newest backup holding the file: /root/newchirp-before-shirt-20261112111101.tgz.
   Source: `email triage 2026-11-25` INBOX:983
+
+## Pxton
+
+### PX-999S
+
+- **#w-20261201-7003 enhancement | awaiting_user | normal:** Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed
+  Owner tried W31D/W31E and ~45 other models (no response). BF-T20FRS and BTECH FRS-B1 reads completed with 22 channels; full fingerprint matches BF-T20FRS. No write tried yet.
+  Source: `email` mailbox:UID 1155
 
 ## Quansheng
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-01 12:42:25",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:a6881862b",
+  "item": "w-20261201-a538",
+  "occurred_at": "2026-12-01",
+  "summary": "frequencyFilterMatches: decimal exact, whole number = whole MHz; ChannelTable shows its own empty message"
+}
