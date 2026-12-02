@@ -864,7 +864,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-K10 Pro
 
-- **#w-20261202-d1b5 new_driver | investigating | normal:** UV-K10 Pro support request; owner sent CPS 0.57, .dat backup and CSV export
+- **#w-20261202-d1b5 new_driver | awaiting_user | normal:** UV-K10 Pro support request; owner sent CPS 0.57, .dat backup and CSV export
   Zip: UV-K10 Pro 0.57.exe, UV-K10 Pro.dat (880640 bytes), channel CSV export, Bluetooth app doc (CN). Not yet analysed; CPS runs only in a VM.
   Source: `email` mailbox:UID 1202
 
