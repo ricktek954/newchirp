@@ -11,7 +11,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:16:17Z"
+timestamp: "2026-12-02T20:44:52Z"
 concept_id: widgets/radio_model_picker/submitSearch
 language: dart
 ---
@@ -31,7 +31,7 @@ void_submitSearch()
 Enter in the search box picks the first matching model.
 
 ## Source
-Lines 359–359 in `widgets/radio_model_picker.dart`
+Lines 360–360 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

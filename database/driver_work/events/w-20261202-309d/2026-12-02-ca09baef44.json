@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 20:35:52",
+  "details": "CHIRP retevis_rt22 TD-M8 profile; every handshake byte unanswered. Same cable/port read the owner's TD-UV68, so the cable works. Need radio label/photo and whether CHIRP reads it.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1199",
+  "item": "w-20261202-309d",
+  "occurred_at": "2026-12-02",
+  "summary": "TD-M8 read: no response to PROGRGS handshake (Windows 1.0.82, COM5)"
+}

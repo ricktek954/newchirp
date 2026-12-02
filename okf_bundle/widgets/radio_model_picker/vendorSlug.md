@@ -10,7 +10,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:16:17Z"
+timestamp: "2026-12-02T20:44:52Z"
 concept_id: widgets/radio_model_picker/vendorSlug
 language: dart
 ---
@@ -24,7 +24,7 @@ String_vendorSlug(String vendor)
 ```
 
 ## Source
-Lines 57–57 in `widgets/radio_model_picker.dart`
+Lines 58–58 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

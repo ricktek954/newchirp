@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-02 20:35:53",
+  "kind": "new_driver",
+  "manufacturer": "Quansheng",
+  "model": "UV-K10 Pro",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1202",
+  "status": "investigating",
+  "summary": "Zip: UV-K10 Pro 0.57.exe, UV-K10 Pro.dat (880640 bytes), channel CSV export, Bluetooth app doc (CN). Not yet analysed; CPS runs only in a VM.",
+  "title": "UV-K10 Pro support request; owner sent CPS 0.57, .dat backup and CSV export",
+  "uid": "w-20261202-d1b5"
+}

@@ -862,6 +862,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: UV-K5 framed serial, 38400 8N1. Read: 1,024 channels + 14 VFOs, offline-tested. Write: Program/configuration region only, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:43
 
+### UV-K10 Pro
+
+- **#w-20261202-d1b5 new_driver | investigating | normal:** UV-K10 Pro support request; owner sent CPS 0.57, .dat backup and CSV export
+  Zip: UV-K10 Pro 0.57.exe, UV-K10 Pro.dat (880640 bytes), channel CSV export, Bluetooth app doc (CN). Not yet analysed; CPS runs only in a VM.
+  Source: `email` mailbox:UID 1202
+
 ### UV-K5 (F4HWN 4.x)
 
 - **#w-20261201-726a enhancement | open | normal:** F4HWN v4.3 on UV-K5 is read-only (no profile); egzumer profile refuses it
@@ -1088,6 +1094,20 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#99 new_driver | investigating | high:** RT97L GMRS needs its own programming protocol
   Windows 1.0.58: RT97L driver gets no ACK even after STX wake-up. Reporter says the GMRS RT97L uses different OEM software and the standard RT97L Custom software cannot connect either. Reporter uploaded the GMRS programming software and a 2048-byte data file through the site file drop.
   Source: `email` INBOX:786; file drops 9-11
+
+## TID
+
+### TD-M8
+
+- **#w-20261202-309d bug | awaiting_user | normal:** TD-M8 read: no response to PROGRGS handshake (Windows 1.0.82, COM5)
+  CHIRP retevis_rt22 TD-M8 profile; every handshake byte unanswered. Same cable/port read the owner's TD-UV68, so the cable works. Need radio label/photo and whether CHIRP reads it.
+  Source: `email` mailbox:UID 1199
+
+### TD-UV68
+
+- **#w-20261202-19fd bug | awaiting_user | normal:** TD-UV68 settings page fails ('Setting Failed!') after a good 114-channel read
+  Windows 1.0.82: channel read completed; tdh8 get_settings wraps a decode exception as 'Setting Failed!' (underlying error not in report). Need the saved .img to reproduce offline.
+  Source: `email` mailbox:UID 1200
 
 ## TIDRADIO
 

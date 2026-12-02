@@ -18,6 +18,7 @@ const Map<String, String> _modelPickerHints = {
       'For IJV custom firmware VN3.x (radio reports V-N3.xx); read-only',
   'QYT_KT-780_Plus_VHF': '256-channel VHF model; read-only for now',
   'QYT_KT-780_Plus_UHF': '200-channel UHF model; read-only for now',
+  'Quansheng_UV-K10_Pro': '999-channel APRS model; read-only for now',
 };
 
 /// Manufacturer model names for CHIRP driver IDs whose model part differs.

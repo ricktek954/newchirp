@@ -10,7 +10,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:16:17Z"
+timestamp: "2026-12-02T20:44:52Z"
 concept_id: widgets/radio_model_picker/RadioModelPickerState
 language: dart
 ---
@@ -32,7 +32,7 @@ class _RadioModelPickerState
 - `build`
 
 ## Source
-Lines 140–234 in `widgets/radio_model_picker.dart`
+Lines 141–235 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

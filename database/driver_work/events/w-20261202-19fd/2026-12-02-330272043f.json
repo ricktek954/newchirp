@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 20:35:52",
+  "details": "Windows 1.0.82: channel read completed; tdh8 get_settings wraps a decode exception as 'Setting Failed!' (underlying error not in report). Need the saved .img to reproduce offline.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1200",
+  "item": "w-20261202-19fd",
+  "occurred_at": "2026-12-02",
+  "summary": "TD-UV68 settings page fails ('Setting Failed!') after a good 114-channel read"
+}

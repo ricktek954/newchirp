@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 20:50:00",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/QUANSHENG_UVK10PRO_PROTOCOL.md",
+  "item": "w-20261202-d1b5",
+  "occurred_at": "2026-12-02",
+  "summary": "CPS 0.57 is Setup Factory + .NET; unpacked statically (XOR-0x07 irsetup, PKWARE DCL) and decompiled with ILSpy. Protocol: 38400 8N1, UV-K5 XOR key, AB CD/DC BA frames, CRC-16/X-25; connect 700/701, read 707/708 (<=128 B), write 709/710, reboot 1501; 999x64-byte channels at 0, in-use table 0x11000. Owner .dat (c66e35d7...) decodes to 16 channels matching his CSV"
+}

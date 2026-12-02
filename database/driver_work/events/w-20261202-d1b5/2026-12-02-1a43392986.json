@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 20:50:00",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "drivers/newchirp_quansheng_uvk10pro.py",
+  "item": "w-20261202-d1b5",
+  "occurred_at": "2026-12-02",
+  "summary": "Read-only driver Quansheng_UV-K10_Pro and Web Programmer profile quansheng-uv-k10-pro (uncommitted); offline tests only"
+}
