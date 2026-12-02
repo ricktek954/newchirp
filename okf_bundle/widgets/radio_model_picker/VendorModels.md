@@ -8,9 +8,9 @@ tags:
   - "type:Class"
   - "module:widgets"
   - "domain:radio_model_picker.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:02:23Z"
+timestamp: "2026-12-02T00:33:43Z"
 concept_id: widgets/radio_model_picker/VendorModels
 language: dart
 ---
@@ -24,7 +24,7 @@ class _VendorModels
 ```
 
 ## Source
-Lines 67–72 in `widgets/radio_model_picker.dart`
+Lines 69–74 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

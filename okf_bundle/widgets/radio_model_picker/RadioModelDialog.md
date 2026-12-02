@@ -8,9 +8,9 @@ tags:
   - "type:Class"
   - "module:widgets"
   - "domain:radio_model_picker.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:02:23Z"
+timestamp: "2026-12-02T00:33:43Z"
 concept_id: widgets/radio_model_picker/RadioModelDialog
 language: dart
 ---
@@ -28,7 +28,7 @@ class _RadioModelDialog
 - `createState`
 
 ## Source
-Lines 232–247 in `widgets/radio_model_picker.dart`
+Lines 234–249 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

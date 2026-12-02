@@ -14,6 +14,8 @@ const Map<String, String> _modelPickerHints = {
   'Wouxun_KG-UV9GX': 'Also for the KG-UV9GX Plus (KG-UV9GX+); USB cable',
   'Quansheng_UV-K1_F4HWN_6.3':
       'Also for F4HWN 7.0 firmware (same memory layout)',
+  'Quansheng_UV-K5_IJV_N3':
+      'For IJV custom firmware VN3.x (radio reports V-N3.xx); read-only',
 };
 
 /// Manufacturer model names for CHIRP driver IDs whose model part differs.

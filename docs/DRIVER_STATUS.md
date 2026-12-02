@@ -35,6 +35,7 @@ Last updated: 2026-11-20
 | Baofeng UV-3R | `drivers/newchirp_uv3r_compat.py` | Stock CHIRP serial | Stock | Stock | Stock | Compatibility fix: after ten failed handshakes the real error is reported (stock raised a Python "cannot access local variable 'e'" error) |
 | Baofeng 5RX, UV-S9X3, BF-A58S and other `BaofengCommonHT` radios | `drivers/newchirp_baofeng_common_power.py` | Stock CHIRP serial | 5RX/UV-S9X3: power read from byte 14 bit 0 (set = Low), as the official Baofeng UV-5RX CPS 20231124 does (ZIP SHA-256 `4848128a68dcb0d2ddfa54c65ad43591718d8e9e3b62112691ff6cd60926590a`); other radios: an unrecognised value shows as High instead of failing the read (stock crashed logging a nonexistent `_mem.power`); a corrupt tone word (CTCSS not in the standard list, or a DCS index past the table, e.g. 5RX rxtone `0xFF30`) shows as no tone instead of failing the read | 5RX/UV-S9X3 write Low as 1 and High as 0 like the CPS (stock wrote Low as 2, which the CPS reads as High); a channel whose power or tones are not edited keeps its raw power and tone words | Stock CHIRP driver | Experimental compatibility override; CPS-derived, not hardware-confirmed |
 | AnyTone AT-D878UVII Plus | `drivers/newchirp_anytone_d878uvii.py` | AnyTone D578UV/D878UV serial protocol, 115200 8N1 | Conventional channels and zones, offline-tested | Disabled | Hidden | Experimental read-only |
+| Quansheng UV-K5 with IJV firmware VN3.x | `drivers/newchirp_uvk5_ijv.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read), 38400 8N1 | 200 channels from IJV's own CHIRP module layout, offline-tested and decoded from an owner's V-N3.60 read; refuses VX3/VS3 and other firmware | Disabled | Hidden | Experimental read-only |
 | Quansheng UV-K5 (V1) with Robzyl RO-KO 512K firmware | `drivers/newchirp_uvk5_roko512k.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read), 38400 8N1 | 999 channels from the firmware layout, offline-tested; refuses other firmware and 8 KB EEPROMs | Disabled | Hidden | Experimental read-only |
 | Yaesu FT-1D/2D/3D/5D clone family | `drivers/newchirp_yaesu_clone.py` | CHIRP Yaesu clone serial, 38400 8N1 | Completion-safe timeout; multi-bank mappings | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Yaesu FT-50 | Pinned CHIRP `ft50.py` with `drivers/newchirp_ft50_compat.py` | Yaesu clone serial, 9600 8N2 | Odd-split channels decode; reporter image verified | Hardware-tested name write and restore; channel clear fixed in both flag tables; odd-split channel write (all hardware-confirmed 2026-11-19) | Stock FT-50 settings | Supported; read and write hardware-confirmed 2026-11-19 |
@@ -439,6 +440,48 @@ Last updated: 2026-11-20
 - NewChirp hardware validation: none
 - Next milestone: Frank Lopez Sr. selects `Binqi BQ-889 Analog Probe`, runs
   Download From Radio, and sends the generated read-only transcript
+
+### Quansheng UV-K5 with IJV firmware VN3.x
+
+- Maintained driver: `drivers/newchirp_uvk5_ijv.py`
+  (`Quansheng_UV-K5_IJV_N3`), model "UV-K5 (IJV N3)"
+- Layout source: IJV's own CHIRP module `IJV N3_60.py` from
+  `firmware_IJV_V3.60.zip` (module SHA-256
+  `36181f9f7de643c112255d900d07c324e1f356781a9a3ad66b157b8fd0e2bbef`, GPLv2+,
+  based on the sq5bpf UV-K5 driver), variant `IJV_VAR = 0`: 200 channels of
+  32 bytes at `0x0500` (10-character name, ten selective-call nibbles,
+  group/band, freq/offset in 10 Hz units, code bytes, flags), calibration
+  from `0x1E00`, image `0x2000`. A slot is empty when freq is 0/0xFFFFFFFF or
+  band is `0xF`. TX off is stored as a minus offset equal to the frequency.
+  The firmware binary is not analysed (its license forbids it).
+- Transport: stock UV-K5 hello and 0x80-byte 0x051B reads of `0x0000-0x1FFF`,
+  38400 8N1. Accepted identity: firmware starting `V-N3.` (an IJV owner
+  reports `V-N3.60`; a `V-N3.40` report, UID 1081, is likely IJV but
+  unconfirmed). IJV's changelog: VN3 is the build for the
+  original 8 KB 24C64; VS3 (slow 24M02) and VX3 (EEPROM > 64 KB, 999
+  channels at `0x2000`) are refused. Selecting the stock UV-K5 routes a
+  V-N3 radio here; images saved by CHIRP with IJV's module (variant
+  `IJV_V3`) open read-only.
+- Implemented: frequency, offset/direction, TX off, FM/NFM (FM with an
+  N/U bandwidth), AM, USB, CW, WFM, DIG, Low/Med/High power, 10-character
+  name, CTCSS/DCS with polarity and cross modes, step, scan skip;
+  read-only extras for modulation, bandwidth, group number, squelch,
+  compander, AGC, PTT ID and its code, digital code, scrambler, busy lock,
+  reverse, TX lock and write protect. Group names at `0x0300` are not shown:
+  an owner's V-N3.60 read holds no text there.
+- Read/write policy: read-only (`NEWCHIRP_WRITE_DISABLED`); `sync_out`,
+  `set_memory` and `set_settings` refuse before any radio I/O. Web
+  Programmer profile `quansheng-uv-k5-ijv-n3` is read-only too.
+- Driver SHA-256: `56ddb4dc521fac8da7bf2865d80b525dbe15a66999c97ca02c51ec3332743dee`
+- Evidence: owner's NewChirp read with the unsupported profile (V-N3.60,
+  8413-byte image, SHA-256 `3a87dfd7aea166355529175727c08f01773d5a410f2bd9af81e33d51c6b0cfc2`,
+  mailbox UID 1187) decodes to 175 named repeater/simplex channels with
+  consistent offsets and tones. Offline decode only; not committed.
+  Ledger `w-20261128-260c`.
+- Hardware validation: none (offline decode of a real read only)
+- Next milestone: an owner reads with this profile and confirms channels
+  against the radio; then a controlled single-channel write and read-back
+  before enabling writes
 
 ### Quansheng UV-K5 (V1) with Robzyl RO-KO 512K firmware
 
