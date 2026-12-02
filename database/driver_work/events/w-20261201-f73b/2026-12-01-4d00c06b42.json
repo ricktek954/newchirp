@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 00:20:26",
+  "details": "Windows 1.0.82: one 7-byte command, no reply; same COM12 cable the owner uses for a UV-K5, so it cannot reach the TH-9800's programming jack",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1189",
+  "item": "w-20261201-f73b",
+  "occurred_at": "2026-12-01",
+  "summary": "No response on COM12 with a handheld K-plug cable"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 00:20:26",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:2041afe2b14883ea1411d139227bb6c19ff4292c909c89599a812c475bafcfde",
+  "item": "w-20261124-dbed",
+  "occurred_at": "2026-12-01",
+  "summary": "KPG-76D 0x402580 (block read): on a checksum mismatch sends 0x15 (PUSH 0x15 at 0x402695), returns error 0xD if the reply is anything but 06, retries the R request only after 06 or no reply (three attempts); non-W status reads one fill byte. So the driver's handling matches; the OEM would also stop on this reply. Need the owner's KPG-76D DAT to see what 0x0A00-0x0D00 holds"
+}

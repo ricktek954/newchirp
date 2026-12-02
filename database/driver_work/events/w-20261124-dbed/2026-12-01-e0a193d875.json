@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 00:20:26",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1190",
+  "item": "w-20261124-dbed",
+  "occurred_at": "2026-12-01",
+  "summary": "Linux 1.0.85: 0x7C retry worked (attempt 1 got 15, then OK); blocks 0x0000-0x0B00 read, 0x0C00 fill (5A 00), 0x0D00 W block checksum mismatch on two runs (3c vs 5c, 28 vs f0); the radio answered our 0x15 with 15. OEM DAT has FF at 0x0A00-0x0E00, so this radio's data differs there"
+}

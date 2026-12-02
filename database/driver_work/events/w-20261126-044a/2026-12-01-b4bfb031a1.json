@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 00:20:25",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1184",
+  "item": "w-20261126-044a",
+  "occurred_at": "2026-12-01",
+  "summary": "Owner: Web Programmer AR-8118 read succeeded on hardware (37 populated channels, GMRS plan shown correctly); backup and exported images identical (sha256 dd10279c...); attached CPS _config.ini band limits U 400-470 MHz, V 136-174 MHz"
+}

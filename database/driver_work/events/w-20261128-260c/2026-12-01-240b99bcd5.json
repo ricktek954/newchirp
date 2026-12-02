@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 00:20:25",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:UIDs 1187/1188",
+  "item": "w-20261128-260c",
+  "occurred_at": "2026-12-01",
+  "summary": "V-N3.60 is IJV custom firmware V3.60, not stock (owner sent the IJV zip; CHIRP worked with IJV's own GPLv2 module 'IJV N3_60.py', sha256 36181f9f..., V3 variant MEM_SIZE 0x2000). Unsupported-profile read attached (8413 bytes, sha256 3a87dfd7...); decode errors at channels 3/81/83/85/87 match a different layout. Next: IJV N3.x read-only profile from IJV's module (static review only; never the firmware)"
+}

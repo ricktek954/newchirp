@@ -1128,6 +1128,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261126-f3d3 bug | awaiting_user | normal:** No response from radio (triage)
   macOS 1.0.73: no reply on usbserial-RTADM13B after a BF-F8HP read on another cable; cable and clone setup needed
   Source: `email` INBOX:1005
+- **#w-20261201-f73b bug | awaiting_user | normal:** No response on COM12 with a handheld K-plug cable
+  Windows 1.0.82: one 7-byte command, no reply; same COM12 cable the owner uses for a UV-K5, so it cannot reach the TH-9800's programming jack
+  Source: `email` mailbox:UID 1189
 - **#65 maintenance | experimental | normal:** Current driver status
   Transport: TYT clone serial, 38400 8N1. Read: Reserved tone values no longer abort the read. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:89

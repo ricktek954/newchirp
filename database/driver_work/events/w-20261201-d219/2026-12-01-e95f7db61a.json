@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 00:20:25",
+  "details": "",
+  "event_type": "evidence",
+  "external_ref": "artifact:sha256:ccef031229261b28510039efe8f46af4b9964be0a1c8010013077595a27ec4f3",
+  "item": "w-20261201-d219",
+  "occurred_at": "2026-12-01",
+  "summary": "Contributor pinned reference commit 735391d (PROTOCOL.md, hd2.ts, layout.ts) and sent a stock HD2 V3 read (1,065,300 bytes, sha256 ccef0312...) with a decoded reference JSON (199 channels, 17 zones; sha256 7b96fee3...); kept local, not committed"
+}
