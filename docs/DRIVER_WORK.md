@@ -621,6 +621,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ## NewChirp
 
+### Android mobile
+
+- **#w-20261202-1326 release | released | normal:** Android 1.0.30 published (iOS 1.0.19 build 29 built)
+  NewChirp Mobile Android 1.0.30+29 (APK sha256 41408310...915dd5) on newchirp.net; /api/releases/mobile/latest reports 1.0.30. Same code signed as iOS 1.0.19 (29) IPA, uploaded to App Store Connect by the owner. Syncs desktop overrides through 2026-12-01 (5RH Pro, IC-41S, TK-359 writes, FTX-1, MD-UV380), lists the 39 CHIRP alias models (catalog 595), and adds the native UV-5R 50 ms post-ACK pause.
+  Source: `release` mobile:fab1337
+
 ### Desktop
 
 - **#w-20261128-2bb1 bug | released | normal:** CSV with every line wrapped in quotes rejected as having no Frequency column

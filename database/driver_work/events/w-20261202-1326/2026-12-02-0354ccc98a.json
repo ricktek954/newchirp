@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 11:34:43",
+  "details": "NewChirp Mobile Android 1.0.30+29 (APK sha256 41408310...915dd5) on newchirp.net; /api/releases/mobile/latest reports 1.0.30. Same code signed as iOS 1.0.19 (29) IPA, uploaded to App Store Connect by the owner. Syncs desktop overrides through 2026-12-01 (5RH Pro, IC-41S, TK-359 writes, FTX-1, MD-UV380), lists the 39 CHIRP alias models (catalog 595), and adds the native UV-5R 50 ms post-ACK pause.",
+  "event_type": "created",
+  "external_ref": "mobile:fab1337",
+  "item": "w-20261202-1326",
+  "occurred_at": "2026-12-02",
+  "summary": "Android 1.0.30 published (iOS 1.0.19 build 29 built)"
+}
