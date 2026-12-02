@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-02 12:45:12",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "Android mobile",
+  "occurred_at": "2026-12-02",
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "mobile:6e61481",
+  "status": "released",
+  "summary": "NewChirp Mobile Android 1.0.31+30 (APK sha256 91347fc2...44e1fb, signer c141808d...) on newchirp.net; /api/releases/mobile/latest reports 1.0.31. Adds Ferrite RT-950 Pro reads and writes over the built-in Bluetooth (FFE0/FFE1). Same code as iOS 1.0.20 (30), uploaded by the owner.",
+  "title": "Android 1.0.31 published (iOS 1.0.20 build 30 built)",
+  "uid": "w-20261202-cfe9"
+}

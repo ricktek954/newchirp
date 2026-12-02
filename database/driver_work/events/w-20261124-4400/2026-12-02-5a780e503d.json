@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 12:45:12",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "mobile:6e61481",
+  "item": "w-20261124-4400",
+  "occurred_at": "2026-12-02",
+  "summary": "Android 1.0.31 / iOS 1.0.20: Ferrite over the built-in Bluetooth (FFE0/FFE1, MENU 0 9 2 1) from the published link spec; 20-byte chunks 25 ms apart, 6 s answer timeout; PIN-locked radios refused with guidance (AUTH not sent). Mobile-only driver change; cable path unchanged. Untested on a radio"
+}

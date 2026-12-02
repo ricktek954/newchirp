@@ -629,6 +629,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261202-1326 release | released | normal:** Android 1.0.30 published (iOS 1.0.19 build 29 built)
   NewChirp Mobile Android 1.0.30+29 (APK sha256 41408310...915dd5) on newchirp.net; /api/releases/mobile/latest reports 1.0.30. Same code signed as iOS 1.0.19 (29) IPA, uploaded to App Store Connect by the owner. Syncs desktop overrides through 2026-12-01 (5RH Pro, IC-41S, TK-359 writes, FTX-1, MD-UV380), lists the 39 CHIRP alias models (catalog 595), and adds the native UV-5R 50 ms post-ACK pause.
   Source: `release` mobile:fab1337
+- **#w-20261202-cfe9 release | released | normal:** Android 1.0.31 published (iOS 1.0.20 build 30 built)
+  NewChirp Mobile Android 1.0.31+30 (APK sha256 91347fc2...44e1fb, signer c141808d...) on newchirp.net; /api/releases/mobile/latest reports 1.0.31. Adds Ferrite RT-950 Pro reads and writes over the built-in Bluetooth (FFE0/FFE1). Same code as iOS 1.0.20 (30), uploaded by the owner.
+  Source: `release` mobile:6e61481
 
 ### Desktop
 
