@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:02Z"
+timestamp: "2026-12-02T13:50:17Z"
 concept_id: services/radio_bridge/download
 language: dart
 ---
@@ -32,7 +32,7 @@ Reads the radio on [port] and saves its image; returns the channels and the
 image path. Progress comes through [onProgress].
 
 ## Source
-Lines 854–870 in `services/radio_bridge.dart`
+Lines 854–871 in `services/radio_bridge.dart`
 
 ## Relationships
 

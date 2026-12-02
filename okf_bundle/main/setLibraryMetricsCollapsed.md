@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:02Z"
+timestamp: "2026-12-02T13:50:17Z"
 concept_id: main/setLibraryMetricsCollapsed
 language: dart
 ---
@@ -30,7 +30,7 @@ void_setLibraryMetricsCollapsed(bool collapsed)
 Collapses or expands the library metrics panel and remembers it.
 
 ## Source
-Lines 5417–5417 in `main.dart`
+Lines 5444–5444 in `main.dart`
 
 ## Relationships
 

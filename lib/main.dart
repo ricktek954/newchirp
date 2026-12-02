@@ -3802,6 +3802,33 @@ class _NewChirpHomeState extends State<NewChirpHome> {
         zone: liveZone ?? _selectedZone,
         onProgress: _reportTransferProgress,
       );
+      final switchedModel = result.switchedModel;
+      if (switchedModel != null && switchedModel != _model) {
+        // The radio answered as newer firmware and was read as that model;
+        // select it so later writes use the matching driver.
+        _diagnosticLog.record(
+          'radio',
+          'Radio model switched after read',
+          context: {'from': _model!, 'to': switchedModel, 'port': _port!},
+        );
+        setState(() => _model = switchedModel);
+        unawaited(_saveRadioSelection());
+        if (mounted) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(
+              SnackBar(
+                content: Text(
+                  context.l10n.uiRadioReadAsNewerFirmwareModel(
+                    displayRadioModelName(switchedModel),
+                  ),
+                ),
+                behavior: SnackBarBehavior.floating,
+                duration: const Duration(seconds: 8),
+              ),
+            );
+        }
+      }
       final storedImage = await _imageStore.saveForModel(
         _model!,
         result.imagePath,

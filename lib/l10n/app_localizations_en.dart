@@ -1654,6 +1654,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Restoring channels from the stored radio image…';
 
   @override
+  String uiRadioReadAsNewerFirmwareModel(String model) {
+    return 'This radio has newer firmware, so NewChirp read it as $model and selected that model.';
+  }
+
+  @override
   String get uiNothingWasWrittenToTheRadio =>
       'Nothing was written to the radio';
 

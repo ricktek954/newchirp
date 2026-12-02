@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:17Z"
+timestamp: "2026-12-02T13:50:18Z"
 concept_id: l10n/app_localizations/uiUseAtMostCharacters
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Use at most {p0} characters'**
 
 ## Source
-Lines 3243–3243 in `l10n/app_localizations.dart`
+Lines 3249–3249 in `l10n/app_localizations.dart`
 
 ## Relationships
 

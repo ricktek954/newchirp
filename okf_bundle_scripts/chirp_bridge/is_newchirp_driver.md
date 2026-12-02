@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:35:30Z"
+timestamp: "2026-12-02T13:49:48Z"
 concept_id: chirp_bridge/is_newchirp_driver
 language: python
 ---

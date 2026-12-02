@@ -1676,6 +1676,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Restauration des canaux depuis l\'image enregistrée de la radio…';
 
   @override
+  String uiRadioReadAsNewerFirmwareModel(String model) {
+    return 'Cette radio a un micrologiciel plus récent : NewChirp l\'a lue comme $model et a sélectionné ce modèle.';
+  }
+
+  @override
   String get uiNothingWasWrittenToTheRadio =>
       'Rien n\'a été écrit dans la radio';
 

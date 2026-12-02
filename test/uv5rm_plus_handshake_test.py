@@ -207,6 +207,67 @@ class UV5RMPlusHandshakeTest(unittest.TestCase):
         self.assertNotEqual(self.radio_module._sendmagic.__name__,
                             "recording_sendmagic")
 
+    def test_v2_error_names_the_driver_to_switch_to(self):
+        serial = _SequenceSerial([b"\x41", b"\x03", b"\x41", b"\x03"])
+        radio = self.radio_module.BaofengUV5RMPlus(serial)
+        with mock.patch.object(self.compat.time, "sleep"):
+            with self.assertRaises(self.compat.V2FirmwareDetected) as caught:
+                self.radio_module._do_ident(radio)
+        self.assertEqual(caught.exception.newchirp_switch_model,
+                         "Baofeng_UV-5RM_Plus_v2")
+        self.directory.get_radio("Baofeng_UV-5RM_Plus_v2")
+        # A UV-5RH could be a Pro or a Plus: no automatic switch.
+        radio = self.radio_module.UV5RH(_SequenceSerial([b"\x41"]))
+        with mock.patch.object(self.compat.time, "sleep"):
+            with self.assertRaises(self.compat.V2FirmwareDetected) as caught:
+                self.radio_module._do_ident(radio)
+        self.assertIsNone(caught.exception.newchirp_switch_model)
+
+    def test_bridge_reads_again_as_v2_and_reports_the_switch(self):
+        """2026-12-02: a v2 UV-5RM Plus read as UV-5RM Plus switched to v2."""
+        from contextlib import redirect_stdout
+        import io
+        import json
+        image = SOURCE / "tests/images/Baofeng_UV-5RM_Plus.img"
+        calls = []
+
+        class _Pipe:
+            def close(self):
+                pass
+
+        def fake_radio_for(directory, model, port, **_kwargs):
+            radio = directory.get_radio_by_image(str(image))
+            radio.pipe = _Pipe()
+            calls.append(model)
+            if model == "Baofeng_UV-5RM_Plus":
+                def fail():
+                    raise self.compat.V2FirmwareDetected(
+                        "v2 reply", "Baofeng_UV-5RM_Plus_v2")
+                radio.sync_in = fail
+            else:
+                radio.sync_in = lambda: None
+            return radio
+
+        argv = [
+            "chirp_bridge.py", "--source", str(SOURCE),
+            "--vendor", str(PYTHON_VENDOR),
+            "--newchirp-driver-dir", str(ROOT / "drivers"),
+            "download", "--model", "Baofeng_UV-5RM_Plus",
+            "--port", "COM_TEST",
+        ]
+        with (
+            mock.patch.object(sys, "argv", argv),
+            mock.patch.object(self.bridge, "radio_for", fake_radio_for),
+            redirect_stdout(io.StringIO()) as output,
+        ):
+            self.bridge.main()
+        result = json.loads(output.getvalue().strip().splitlines()[-1])
+        self.assertEqual(calls, ["Baofeng_UV-5RM_Plus",
+                                 "Baofeng_UV-5RM_Plus_v2"])
+        self.assertEqual(result["switchedModel"], "Baofeng_UV-5RM_Plus_v2")
+        self.assertEqual(result["switchedFrom"], "Baofeng_UV-5RM_Plus")
+        self.assertTrue(result["channels"])
+
     def test_v2_hint_for_uv5rh(self):
         from chirp import errors
         serial = _SequenceSerial([b"\x41"])

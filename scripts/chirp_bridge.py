@@ -3534,7 +3534,37 @@ def main():
         try:
             if args.command == "download":
                 emit_read_ready(radio)
-                radio.sync_in()
+                switched_from = None
+                try:
+                    radio.sync_in()
+                except Exception as exc:
+                    # A driver that recognises another firmware generation
+                    # names the model to read it with (UV-5RM Plus on v2
+                    # firmware). Reading changes nothing, so read again with
+                    # that model and tell the app to switch.
+                    target = getattr(exc, "newchirp_switch_model", None)
+                    if not target or target == args.model:
+                        raise
+                    radio.pipe.close()
+                    target_class = directory.get_radio(target)
+                    emit_progress(
+                        "This radio has newer firmware; reading it as %s %s..."
+                        % (target_class.VENDOR, target_class.MODEL),
+                        0.03,
+                    )
+                    switched_from, args.model = args.model, target
+                    radio = radio_for(
+                        directory,
+                        target,
+                        args.port,
+                        progress_range=progress_range,
+                        detect_serial=True,
+                        channel_zone=(
+                            args.zone if args.zone is not None else 0
+                        ),
+                    )
+                    emit_read_ready(radio)
+                    radio.sync_in()
                 emit_progress("Saving the radio image...", 0.93)
                 fd, image = tempfile.mkstemp(prefix="newchirp-", suffix=".img")
                 os.close(fd)
@@ -3564,6 +3594,9 @@ def main():
                 emit_progress("Read complete.", 1.0)
                 print(json.dumps({
                     "firmware": radio_firmware(radio),
+                    **({"switchedModel": args.model,
+                        "switchedFrom": switched_from}
+                       if switched_from else {}),
                     "channels": channels,
                     "undecodedChannels": undecoded,
                     "imagePath": image,

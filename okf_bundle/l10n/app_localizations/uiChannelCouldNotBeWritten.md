@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:17Z"
+timestamp: "2026-12-02T13:50:18Z"
 concept_id: l10n/app_localizations/uiChannelCouldNotBeWritten
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Channel {p0} {p1} could not be written: {p2}'**
 
 ## Source
-Lines 2931–2931 in `l10n/app_localizations.dart`
+Lines 2937–2937 in `l10n/app_localizations.dart`
 
 ## Relationships
 

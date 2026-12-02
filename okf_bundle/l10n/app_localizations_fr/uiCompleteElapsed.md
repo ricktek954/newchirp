@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:17Z"
+timestamp: "2026-12-02T13:50:18Z"
 concept_id: l10n/app_localizations_fr/uiCompleteElapsed
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiCompleteElapsed(Object p0, Object p1)
 ```
 
 ## Source
-Lines 1886–1886 in `l10n/app_localizations_fr.dart`
+Lines 1891–1891 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

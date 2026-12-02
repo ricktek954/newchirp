@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:02Z"
+timestamp: "2026-12-02T13:50:17Z"
 concept_id: main/selectProvider
 language: dart
 ---
@@ -30,7 +30,7 @@ void_selectProvider(_RepeaterProvider provider)
 Switches between RepeaterBook and myGMRS, cancelling a pending sign-in.
 
 ## Source
-Lines 9181–9181 in `main.dart`
+Lines 9208–9208 in `main.dart`
 
 ## Relationships
 

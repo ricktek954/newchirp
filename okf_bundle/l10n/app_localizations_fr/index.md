@@ -89,6 +89,7 @@
 - [uiOverwriteChannels](uiOverwriteChannels.md)
 - [uiPasteChannels](uiPasteChannels.md)
 - [uiPreviewDiagnosticEvents](uiPreviewDiagnosticEvents.md)
+- [uiRadioReadAsNewerFirmwareModel](uiRadioReadAsNewerFirmwareModel.md)
 - [uiReferenceSourceVerifyCurrentNationalRules](uiReferenceSourceVerifyCurrentNationalRules.md)
 - [uiRemovedEmptySlot](uiRemovedEmptySlot.md)
 - [uiShownOfLoadedDataFrom](uiShownOfLoadedDataFrom.md)

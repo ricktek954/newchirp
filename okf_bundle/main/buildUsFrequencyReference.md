@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:02Z"
+timestamp: "2026-12-02T13:50:17Z"
 concept_id: main/buildUsFrequencyReference
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_buildUsFrequencyReference()
 US GMRS/FRS chart with color bands and a legend.
 
 ## Source
-Lines 6411–6411 in `main.dart`
+Lines 6438–6438 in `main.dart`
 
 ## Relationships
 

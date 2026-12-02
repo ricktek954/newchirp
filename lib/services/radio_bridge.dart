@@ -860,6 +860,7 @@ class RadioBridge {
       List<RadioZone> zones,
       List<RadioMappingModel> mappings,
       int? zone,
+      String? switchedModel,
     })
   >
   download({
@@ -897,6 +898,9 @@ class RadioBridge {
           .toList(),
       mappings: radioMappingsFromJson(data['mappings'] as List? ?? const []),
       zone: (data['zone'] as num?)?.toInt(),
+      // Set when the driver recognised newer firmware and the bridge read
+      // the radio again as that model (UV-5RM Plus -> UV-5RM Plus v2).
+      switchedModel: data['switchedModel'] as String?,
     );
   }
 

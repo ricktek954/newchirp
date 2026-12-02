@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:17Z"
+timestamp: "2026-12-02T13:50:18Z"
 concept_id: l10n/app_localizations_en/uiNewchirpChannelList2
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiNewchirpChannelList2(Object p0)
 ```
 
 ## Source
-Lines 1784–1784 in `l10n/app_localizations_en.dart`
+Lines 1789–1789 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

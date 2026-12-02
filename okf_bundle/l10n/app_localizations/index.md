@@ -98,6 +98,7 @@
 - [uiOverwriteChannels](uiOverwriteChannels.md) — No description provided for @uiOverwriteChannels.
 - [uiPasteChannels](uiPasteChannels.md) — No description provided for @uiPasteChannels.
 - [uiPreviewDiagnosticEvents](uiPreviewDiagnosticEvents.md) — No description provided for @uiPreviewDiagnosticEvents.
+- [uiRadioReadAsNewerFirmwareModel](uiRadioReadAsNewerFirmwareModel.md) — No description provided for @uiRadioReadAsNewerFirmwareModel.
 - [uiReferenceSourceVerifyCurrentNationalRules](uiReferenceSourceVerifyCurrentNationalRules.md) — No description provided for @uiReferenceSourceVerifyCurrentNationalRules.
 - [uiRemovedEmptySlot](uiRemovedEmptySlot.md) — No description provided for @uiRemovedEmptySlot.
 - [uiShownOfLoadedDataFrom](uiShownOfLoadedDataFrom.md) — No description provided for @uiShownOfLoadedDataFrom.

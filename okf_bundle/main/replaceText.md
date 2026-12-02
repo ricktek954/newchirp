@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:02Z"
+timestamp: "2026-12-02T13:50:17Z"
 concept_id: main/replaceText
 language: dart
 ---
@@ -30,7 +30,7 @@ void_replaceText(String text)
 Replaces the text and puts the cursor at the end.
 
 ## Source
-Lines 12436–12436 in `main.dart`
+Lines 12463–12463 in `main.dart`
 
 ## Relationships
 

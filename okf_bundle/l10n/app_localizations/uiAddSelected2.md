@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:17Z"
+timestamp: "2026-12-02T13:50:18Z"
 concept_id: l10n/app_localizations/uiAddSelected2
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Add {p0} selected'**
 
 ## Source
-Lines 3501–3501 in `l10n/app_localizations.dart`
+Lines 3507–3507 in `l10n/app_localizations.dart`
 
 ## Relationships
 

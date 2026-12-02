@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:17Z"
+timestamp: "2026-12-02T13:50:18Z"
 concept_id: l10n/app_localizations/moreValidationIssues
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{count, plural, =1{1 more validation issue.} other{{count} more validation issues.}}'**
 
 ## Source
-Lines 3795–3795 in `l10n/app_localizations.dart`
+Lines 3801–3801 in `l10n/app_localizations.dart`
 
 ## Relationships
 

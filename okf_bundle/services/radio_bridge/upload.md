@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:02Z"
+timestamp: "2026-12-02T13:50:17Z"
 concept_id: services/radio_bridge/upload
 language: dart
 ---
@@ -32,7 +32,7 @@ Writes [channels] (and cleared slots and zone changes) into the image and
 uploads it to the radio. The channel list goes to the bridge in a temp JSON file.
 
 ## Source
-Lines 905–921 in `services/radio_bridge.dart`
+Lines 909–925 in `services/radio_bridge.dart`
 
 ## Relationships
 

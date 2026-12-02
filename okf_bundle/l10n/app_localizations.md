@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:17Z"
+timestamp: "2026-12-02T13:50:18Z"
 concept_id: l10n/app_localizations
 language: dart
 ---
@@ -89,6 +89,7 @@ language: dart
 | related | [uiAndFollowingChannelsMoveDownOne](/l10n/app_localizations/uiAndFollowingChannelsMoveDownOne.md) |
 | related | [uiUseChannelAfterTheFinalChannel](/l10n/app_localizations/uiUseChannelAfterTheFinalChannel.md) |
 | related | [uiContainsDataPastingWillReplaceIt](/l10n/app_localizations/uiContainsDataPastingWillReplaceIt.md) |
+| related | [uiRadioReadAsNewerFirmwareModel](/l10n/app_localizations/uiRadioReadAsNewerFirmwareModel.md) |
 | related | [uiTheWriteFinishedChannelsWereAdjusted](/l10n/app_localizations/uiTheWriteFinishedChannelsWereAdjusted.md) |
 | related | [uiTheCompatibleChannelsWereWrittenBut](/l10n/app_localizations/uiTheCompatibleChannelsWereWrittenBut.md) |
 | related | [uiChannelCouldNotBeWritten](/l10n/app_localizations/uiChannelCouldNotBeWritten.md) |
@@ -206,6 +207,7 @@ language: dart
 | related | [uiAndFollowingChannelsMoveDownOne](/l10n/app_localizations/uiAndFollowingChannelsMoveDownOne.md) |
 | related | [uiUseChannelAfterTheFinalChannel](/l10n/app_localizations/uiUseChannelAfterTheFinalChannel.md) |
 | related | [uiContainsDataPastingWillReplaceIt](/l10n/app_localizations/uiContainsDataPastingWillReplaceIt.md) |
+| related | [uiRadioReadAsNewerFirmwareModel](/l10n/app_localizations/uiRadioReadAsNewerFirmwareModel.md) |
 | related | [uiTheWriteFinishedChannelsWereAdjusted](/l10n/app_localizations/uiTheWriteFinishedChannelsWereAdjusted.md) |
 | related | [uiTheCompatibleChannelsWereWrittenBut](/l10n/app_localizations/uiTheCompatibleChannelsWereWrittenBut.md) |
 | related | [uiChannelCouldNotBeWritten](/l10n/app_localizations/uiChannelCouldNotBeWritten.md) |

@@ -1668,6 +1668,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Restaurando los canales desde la imagen guardada de la radio…';
 
   @override
+  String uiRadioReadAsNewerFirmwareModel(String model) {
+    return 'Esta radio tiene un firmware más reciente, así que NewChirp la leyó como $model y seleccionó ese modelo.';
+  }
+
+  @override
   String get uiNothingWasWrittenToTheRadio => 'No se escribió nada en la radio';
 
   @override

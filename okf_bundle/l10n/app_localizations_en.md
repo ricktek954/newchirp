@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T11:34:17Z"
+timestamp: "2026-12-02T13:50:18Z"
 concept_id: l10n/app_localizations_en
 language: dart
 ---
@@ -88,6 +88,7 @@ language: dart
 | related | [uiAndFollowingChannelsMoveDownOne](/l10n/app_localizations_en/uiAndFollowingChannelsMoveDownOne.md) |
 | related | [uiUseChannelAfterTheFinalChannel](/l10n/app_localizations_en/uiUseChannelAfterTheFinalChannel.md) |
 | related | [uiContainsDataPastingWillReplaceIt](/l10n/app_localizations_en/uiContainsDataPastingWillReplaceIt.md) |
+| related | [uiRadioReadAsNewerFirmwareModel](/l10n/app_localizations_en/uiRadioReadAsNewerFirmwareModel.md) |
 | related | [uiTheWriteFinishedChannelsWereAdjusted](/l10n/app_localizations_en/uiTheWriteFinishedChannelsWereAdjusted.md) |
 | related | [uiTheCompatibleChannelsWereWrittenBut](/l10n/app_localizations_en/uiTheCompatibleChannelsWereWrittenBut.md) |
 | related | [uiChannelCouldNotBeWritten](/l10n/app_localizations_en/uiChannelCouldNotBeWritten.md) |

@@ -52,13 +52,30 @@ V2_MODELS = {
 }
 
 
+# Models with exactly one v2 counterpart. A read that hears the v2 reply is
+# retried with this driver ID by the bridge, and the app switches to it
+# (2026-12-02: a UV-5RM Plus on v2 firmware read fine as v2 straight after
+# the stock handshake failed, without a power cycle). The UV-5RH could be
+# a UV-5RH Pro or Plus, so it keeps the message only.
+V2_DRIVER_IDS = {"UV-5RM Plus": "Baofeng_UV-5RM_Plus_v2"}
+
+
+class V2FirmwareDetected(errors.RadioError):
+    """The radio answered with the v2 firmware reply."""
+
+    def __init__(self, message, switch_model=None):
+        super().__init__(message)
+        self.newchirp_switch_model = switch_model
+
+
 def _v2_firmware_error(radio):
-    return errors.RadioError(
+    return V2FirmwareDetected(
         "The radio answered the programming request with \"A\" (0x41), "
         "which is how Baofeng's v2 firmware replies. This radio needs the "
         "\"%s\" model. Turn the radio off and on, select that model, and "
         "read again; the radio was not changed." %
-        V2_MODELS.get(radio.MODEL, "v2"))
+        V2_MODELS.get(radio.MODEL, "v2"),
+        V2_DRIVER_IDS.get(radio.MODEL))
 
 
 def _echo_error(radio):

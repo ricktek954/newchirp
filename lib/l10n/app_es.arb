@@ -496,6 +496,7 @@
   "uiContainsDataPastingWillReplaceIt": "«{p0}» contiene datos. Al pegar se reemplazarán.",
   "uiLoadingRadioInstructions": "Cargando las instrucciones de la radio…",
   "uiRestoringChannelsFromTheStoredRadio": "Restaurando los canales desde la imagen guardada de la radio…",
+  "uiRadioReadAsNewerFirmwareModel": "Esta radio tiene un firmware más reciente, así que NewChirp la leyó como {model} y seleccionó ese modelo.",
   "uiNothingWasWrittenToTheRadio": "No se escribió nada en la radio",
   "uiNoChangeCouldBeWrittenRadioNotContacted": "Ninguno de sus cambios se puede escribir todavía en esta radio, así que NewChirp no se comunicó con ella. La radio conserva lo que tenía en la última lectura.",
   "uiSomeChannelsWereNotWritten": "Algunos canales no se escribieron",

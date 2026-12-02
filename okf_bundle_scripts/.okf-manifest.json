@@ -246,8 +246,8 @@
     },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1796211330940375545,
-      "hash": "3c1d0a428358f60542f1f6f85eeab82c00ba2111a3235c030996c92de9c203bc",
+      "mtime_ns": 1796219388950149608,
+      "hash": "227386ddc538702b7f935100ceb9e98e5f6b4a1a283ba0c3676f2c0622763516",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -2475,5 +2475,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-02T11:35:31Z"
+  "generated_at": "2026-12-02T13:49:49Z"
 }

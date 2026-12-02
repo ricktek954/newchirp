@@ -2882,6 +2882,12 @@ abstract class AppLocalizations {
   /// **'Restoring channels from the stored radio image…'**
   String get uiRestoringChannelsFromTheStoredRadio;
 
+  /// No description provided for @uiRadioReadAsNewerFirmwareModel.
+  ///
+  /// In en, this message translates to:
+  /// **'This radio has newer firmware, so NewChirp read it as {model} and selected that model.'**
+  String uiRadioReadAsNewerFirmwareModel(String model);
+
   /// No description provided for @uiNothingWasWrittenToTheRadio.
   ///
   /// In en, this message translates to:

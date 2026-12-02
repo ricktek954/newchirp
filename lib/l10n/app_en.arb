@@ -976,6 +976,14 @@
   },
   "uiLoadingRadioInstructions": "Loading radio instructions…",
   "uiRestoringChannelsFromTheStoredRadio": "Restoring channels from the stored radio image…",
+  "uiRadioReadAsNewerFirmwareModel": "This radio has newer firmware, so NewChirp read it as {model} and selected that model.",
+  "@uiRadioReadAsNewerFirmwareModel": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
   "uiNothingWasWrittenToTheRadio": "Nothing was written to the radio",
   "uiNoChangeCouldBeWrittenRadioNotContacted": "None of your changes can be written to this radio yet, so NewChirp did not contact it. The radio still holds what it had at the last read.",
   "uiSomeChannelsWereNotWritten": "Some channels were not written",
