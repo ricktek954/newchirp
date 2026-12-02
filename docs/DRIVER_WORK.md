@@ -852,7 +852,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-K5 family
 
-- **#w-20261128-260c bug | awaiting_user | normal:** Firmware V-N3.40 not recognized; unsupported fallback decode fails (list index out of range)
+- **#w-20261128-260c bug | fix_committed | normal:** Firmware V-N3.40 not recognized; unsupported fallback decode fails (list index out of range)
   Windows 1.0.70: hello reports firmware V-N3.40; stock, OSFW and egzumer profiles refuse it; the read-only unsupported profile downloaded the image but decoding failed with "list index out of range". Need the saved .img and where the firmware came from.
   Source: `email` mailbox:UID 1081
 - **#18 maintenance | experimental | normal:** Current driver status

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 00:37:38",
+  "details": "",
+  "event_type": "note",
+  "external_ref": "web:b12848b",
+  "item": "w-20261128-260c",
+  "occurred_at": "2026-12-01",
+  "summary": "Correction: the Web Programmer IJV N3 profile commit is web:b12848b (the previous event's web hash was wrong); not deployed yet"
+}
