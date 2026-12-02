@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 13:56:28",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:c648cd2e1",
+  "item": "w-20261126-978f",
+  "occurred_at": "2026-12-02",
+  "summary": "Reads that hear the v2 reply switch to UV-5RM Plus v2 automatically (bridge retry + app selects the model); offline-tested, automatic path not yet confirmed on hardware"
+}
