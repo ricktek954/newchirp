@@ -36,6 +36,7 @@ Last updated: 2026-11-20
 | Baofeng 5RX, UV-S9X3, BF-A58S and other `BaofengCommonHT` radios | `drivers/newchirp_baofeng_common_power.py` | Stock CHIRP serial | 5RX/UV-S9X3: power read from byte 14 bit 0 (set = Low), as the official Baofeng UV-5RX CPS 20231124 does (ZIP SHA-256 `4848128a68dcb0d2ddfa54c65ad43591718d8e9e3b62112691ff6cd60926590a`); other radios: an unrecognised value shows as High instead of failing the read (stock crashed logging a nonexistent `_mem.power`); a corrupt tone word (CTCSS not in the standard list, or a DCS index past the table, e.g. 5RX rxtone `0xFF30`) shows as no tone instead of failing the read | 5RX/UV-S9X3 write Low as 1 and High as 0 like the CPS (stock wrote Low as 2, which the CPS reads as High); a channel whose power or tones are not edited keeps its raw power and tone words | Stock CHIRP driver | Experimental compatibility override; CPS-derived, not hardware-confirmed |
 | AnyTone AT-D878UVII Plus | `drivers/newchirp_anytone_d878uvii.py` | AnyTone D578UV/D878UV serial protocol, 115200 8N1 | Conventional channels and zones, offline-tested | Disabled | Hidden | Experimental read-only |
 | Quansheng UV-K5 with IJV firmware VN3.x | `drivers/newchirp_uvk5_ijv.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read), 38400 8N1 | 200 channels from IJV's own CHIRP module layout, offline-tested and decoded from an owner's V-N3.60 read; refuses VX3/VS3 and other firmware | Disabled | Hidden | Experimental read-only |
+| QYT KT-780 Plus VHF / UHF | `drivers/newchirp_qyt_kt780plus.py` | BTECH/QYT family serial from the QYT CPS: 9600 8N1, handshake 55 20 18 04 08 FF DC 02 (VHF) / 55 20 17 05 19 FF DC 02 (UHF), 50-byte ident, `06 53 AH AL 40` reads of 0x0000-0x3FFF | btech GMRS-50X1 channel layout (16-byte BCD records, names at 0x1000, High/Mid/Low), offline-tested only | Disabled | Hidden | Experimental read-only; layout unconfirmed |
 | Quansheng UV-K5 (V1) with Robzyl RO-KO 512K firmware | `drivers/newchirp_uvk5_roko512k.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read), 38400 8N1 | 999 channels from the firmware layout, offline-tested; refuses other firmware and 8 KB EEPROMs | Disabled | Hidden | Experimental read-only |
 | Yaesu FT-1D/2D/3D/5D clone family | `drivers/newchirp_yaesu_clone.py` | CHIRP Yaesu clone serial, 38400 8N1 | Completion-safe timeout; multi-bank mappings | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Yaesu FT-50 | Pinned CHIRP `ft50.py` with `drivers/newchirp_ft50_compat.py` | Yaesu clone serial, 9600 8N2 | Odd-split channels decode; reporter image verified | Hardware-tested name write and restore; channel clear fixed in both flag tables; odd-split channel write (all hardware-confirmed 2026-11-19) | Stock FT-50 settings | Supported; read and write hardware-confirmed 2026-11-19 |
@@ -440,6 +441,28 @@ Last updated: 2026-11-20
 - NewChirp hardware validation: none
 - Next milestone: Frank Lopez Sr. selects `Binqi BQ-889 Analog Probe`, runs
   Download From Radio, and sends the generated read-only transcript
+
+### QYT KT-780 Plus (VHF 256 channels, UHF 200 channels)
+
+- Driver: `drivers/newchirp_qyt_kt780plus.py` (SHA-256 c8aa178d...),
+  IDs `QYT_KT-780_Plus_VHF` and `QYT_KT-780_Plus_UHF`. Read-only
+  (`NEWCHIRP_WRITE_DISABLED`), radio settings hidden. Ledger
+  `w-20261202-fece`; protocol notes in `docs/QYT_KT780PLUS_PROTOCOL.md`.
+- Source: QYT's CPS from qytradio.com (VHF V18.6.18, UHF
+  TK780Plus_UHF_CPS), Wouxun-built VB6 analysed statically with Ghidra.
+  Its handshake, 50-byte identification ending in 0x55, 64-byte `S` reads
+  answered with ACK + `X` header (the CPS waits for 69 bytes), 16-byte `X`
+  writes and dummy first-block read are the BTECH/QYT protocol CHIRP's
+  `btech.py` already uses on hardware for sibling radios.
+- Layout: taken from btech's GMRS-50X1 (256 x 16-byte channels at 0x0000,
+  names at 0x1000 in 16-byte slots, 2-bit power). The CPS's field names
+  match, but no KT-780 Plus image has been seen. The identification
+  fingerprint is unknown, so any well-formed identification is accepted
+  and saved in the image metadata (`kt780plus_ident`).
+- Web Programmer: `qyt-kt-780-plus-vhf` / `-uhf`, same handshakes,
+  read-only, any well-formed identification.
+- Hardware: none. Next milestone: an owner's read; compare channels and
+  names with the radio, record the fingerprint, then decide on writes.
 
 ### Quansheng UV-K5 with IJV firmware VN3.x
 

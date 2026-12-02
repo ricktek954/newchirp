@@ -3,7 +3,7 @@ description: 'Top-level OKF summary: 1172 concepts across 5 domains and 39 modul
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-02T11:34:19Z'
+timestamp: '2026-12-02T13:16:19Z'
 title: okf_bundle — Knowledge Summary
 type: Index
 ---
@@ -33,8 +33,8 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 
 - [l10n/app_localizations](l10n/app_localizations/index.md) (123 concepts)
 - [l10n/app_localizations_en](l10n/app_localizations_en/index.md) (117 concepts)
-- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (117 concepts)
 - [l10n/app_localizations_es](l10n/app_localizations_es/index.md) (117 concepts)
+- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (117 concepts)
 - [l10n/l10n](l10n/l10n/index.md) (1 concepts)
 
 ### [main.dart](main.dart/index.md) — 255 concepts

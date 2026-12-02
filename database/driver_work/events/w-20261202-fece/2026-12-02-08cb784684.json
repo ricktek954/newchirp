@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 13:19:27",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "artifact:sha256:c8aa178dfa8d616544009f245e7e4e8b05953d551cce94f3009823af191d9ef1",
+  "item": "w-20261202-fece",
+  "occurred_at": "2026-12-02",
+  "summary": "Read-only desktop driver (VHF 256 / UHF 200, btech transport, GMRS-50X1 layout, settings hidden) and matching read-only Web Programmer profiles; offline tests only"
+}

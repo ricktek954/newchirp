@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 13:19:18",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:485c7d7ba444814028f38b7f1554e81f152392853de26144e2941d95e4a2bb1d",
+  "item": "w-20261202-fece",
+  "occurred_at": "2026-12-02",
+  "summary": "VHF and UHF CPS match CHIRP btech transport (handshake 55 20 YY MM DD FF DC 02, 50-byte ident, 69-byte S replies, X writes, dummy first read). UHF handshake 55 20 17 05 19 FF DC 02, 200 channels. Windows 7 VM attempt abandoned (disk boot-loops in QEMU)."
+}

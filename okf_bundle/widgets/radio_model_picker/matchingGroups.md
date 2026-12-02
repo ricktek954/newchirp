@@ -11,7 +11,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T00:33:43Z"
+timestamp: "2026-12-02T13:16:17Z"
 concept_id: widgets/radio_model_picker/matchingGroups
 language: dart
 ---
@@ -32,7 +32,7 @@ Groups to show for the current search text and vendor filter (cached while
 neither changes, so typing stays fast on the large catalog).
 
 ## Source
-Lines 283–283 in `widgets/radio_model_picker.dart`
+Lines 285–285 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 
