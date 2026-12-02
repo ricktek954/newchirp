@@ -632,6 +632,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261202-cfe9 release | released | normal:** Android 1.0.31 published (iOS 1.0.20 build 30 built)
   NewChirp Mobile Android 1.0.31+30 (APK sha256 91347fc2...44e1fb, signer c141808d...) on newchirp.net; /api/releases/mobile/latest reports 1.0.31. Adds Ferrite RT-950 Pro reads and writes over the built-in Bluetooth (FFE0/FFE1). Same code as iOS 1.0.20 (30), uploaded by the owner.
   Source: `release` mobile:6e61481
+- **#w-20261202-ffc8 release | released | normal:** Android 1.0.32 published (Ferrite Bluetooth PIN)
+  NewChirp Mobile Android 1.0.32+31 (APK sha256 d2b46c33...baa8e8, signer c141808d...) on newchirp.net; /api/releases/mobile/latest reports 1.0.32. Ferrite over Bluetooth now sends the radio's PIN with AUTH when a PIN-locked radio asks. Android-only; no iOS build (iOS has no CHIRP engine).
+  Source: `release` mobile:73319b1
 
 ### Desktop
 
@@ -881,6 +884,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `forum` file-drop:512k_CHIRP_UV-K5_V1_ROBZYL-KO.py
 
 ## QYT
+
+### KT-780 Plus
+
+- **#w-20261202-fece new_driver | investigating | normal:** New driver for QYT KT-780 Plus (VHF 256ch / UHF 200ch)
+  Forum request (KT-780 Plus VHF and UHF). OEM CPS downloaded from qytradio.com and statically analysed: Wouxun-built VB6, 9600 8N1, handshake 55 20 18 04 08 FF DC 02, 'S' AH AL 40 reads of 0x0000-0x103F plus 0x3DF0. Channel layout not yet recovered. See docs/QYT_KT780PLUS_PROTOCOL.md.
+  Source: `forum` QYT KT-780 Plus VHF and UHF topic (2026-12-01)
 
 ### KT7900D
 

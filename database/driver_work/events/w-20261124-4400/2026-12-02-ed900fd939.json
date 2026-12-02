@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 12:58:48",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "mobile:73319b1",
+  "item": "w-20261124-4400",
+  "occurred_at": "2026-12-02",
+  "summary": "Android 1.0.32: Bluetooth AUTH (0x04, 4-6 ASCII digits) sent once when HELLO says AUTH first; never retried (wrong PINs count toward the 30 s lockout); app asks for the PIN and keeps it in memory for the connection. Untested on a radio"
+}

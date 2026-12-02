@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-02 12:55:12",
+  "kind": "new_driver",
+  "manufacturer": "QYT",
+  "model": "KT-780 Plus",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "forum",
+  "source_ref": "QYT KT-780 Plus VHF and UHF topic (2026-12-01)",
+  "status": "investigating",
+  "summary": "Forum request (KT-780 Plus VHF and UHF). OEM CPS downloaded from qytradio.com and statically analysed: Wouxun-built VB6, 9600 8N1, handshake 55 20 18 04 08 FF DC 02, 'S' AH AL 40 reads of 0x0000-0x103F plus 0x3DF0. Channel layout not yet recovered. See docs/QYT_KT780PLUS_PROTOCOL.md.",
+  "title": "New driver for QYT KT-780 Plus (VHF 256ch / UHF 200ch)",
+  "uid": "w-20261202-fece"
+}

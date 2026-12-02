@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 12:58:49",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mobile:73319b1",
+  "item": "w-20261202-cfe9",
+  "occurred_at": "2026-12-02",
+  "summary": "Correction: the Ferrite Bluetooth change is Android-only; iOS 1.0.20 has no CHIRP engine and does not list Ferrite"
+}

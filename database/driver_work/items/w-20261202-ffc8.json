@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-02 12:58:48",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "Android mobile",
+  "occurred_at": "2026-12-02",
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "mobile:73319b1",
+  "status": "released",
+  "summary": "NewChirp Mobile Android 1.0.32+31 (APK sha256 d2b46c33...baa8e8, signer c141808d...) on newchirp.net; /api/releases/mobile/latest reports 1.0.32. Ferrite over Bluetooth now sends the radio's PIN with AUTH when a PIN-locked radio asks. Android-only; no iOS build (iOS has no CHIRP engine).",
+  "title": "Android 1.0.32 published (Ferrite Bluetooth PIN)",
+  "uid": "w-20261202-ffc8"
+}
