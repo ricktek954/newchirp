@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 11:40:06",
+  "details": "macOS 1.0.82 report with no serial port selected ('it can't read the cable'). Replied with FAQ macos-port and cable-driver links; asked for cable type and a report after plugging it in.",
+  "event_type": "created",
+  "external_ref": "UID 1195",
+  "item": "w-20261202-f10d",
+  "occurred_at": "2026-12-02",
+  "summary": "macOS: no serial port selected; cable not seen"
+}

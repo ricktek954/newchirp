@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-02 11:40:06",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-32",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "mailbox",
+  "source_ref": "UID 1194",
+  "status": "awaiting_user",
+  "summary": "iOS app connected to the UV-32 (firmware 0.29, hardware 1.00) Bluetooth module 'walkie-talkie'; Read radio failed: 'did not respond within 3 seconds'. Asked for app version and whether another app ever read it over Bluetooth.",
+  "title": "iOS Bluetooth: connects as 'walkie-talkie' but radio does not answer the read within 3 s",
+  "uid": "w-20261202-dba0"
+}

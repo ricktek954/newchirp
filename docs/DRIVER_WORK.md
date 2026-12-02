@@ -238,6 +238,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-91a3 bug | awaiting_user | normal:** COM13 replies do not look like a UV-32 (repeating pattern, then '-' bytes)
   Windows 1.0.70 COM13: PROGRAMCOLORPROU got '02 24 00 03 00 10 00 03' x2, then silence; a retry got repeated 0x2D. Likely a Bluetooth serial port or other device, not the programming cable.
   Source: `email INBOX:951/952` 
+- **#w-20261202-dba0 bug | awaiting_user | normal:** iOS Bluetooth: connects as 'walkie-talkie' but radio does not answer the read within 3 s
+  iOS app connected to the UV-32 (firmware 0.29, hardware 1.00) Bluetooth module 'walkie-talkie'; Read radio failed: 'did not respond within 3 seconds'. Asked for app version and whether another app ever read it over Bluetooth.
+  Source: `mailbox` UID 1194
 
 ### UV-3R
 
@@ -1055,6 +1058,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261126-8c7c bug | awaiting_user | normal:** No response from radio (triage)
   Owner selected RA85 (GA-510 family, PROGROMWLTU) for an RT85; CHIRP supports Retevis RT85 (th_uv88)
   Source: `email` INBOX:996
+
+### RT95
+
+- **#w-20261202-f10d bug | awaiting_user | normal:** macOS: no serial port selected; cable not seen
+  macOS 1.0.82 report with no serial port selected ('it can't read the cable'). Replied with FAQ macos-port and cable-driver links; asked for cable type and a report after plugging it in.
+  Source: `mailbox` UID 1195
 
 ### RT97L
 

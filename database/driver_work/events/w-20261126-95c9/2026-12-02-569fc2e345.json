@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 11:38:58",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:d2990abcc",
+  "item": "w-20261126-95c9",
+  "occurred_at": "2026-12-02",
+  "summary": "Desktop: no-op TK-359 write now reported as 'Nothing was written'; refused deletes listed as skipped; band includes 470.000 MHz TX (Web Programmer already matched)"
+}

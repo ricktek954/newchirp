@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 11:40:06",
+  "details": "iOS app connected to the UV-32 (firmware 0.29, hardware 1.00) Bluetooth module 'walkie-talkie'; Read radio failed: 'did not respond within 3 seconds'. Asked for app version and whether another app ever read it over Bluetooth.",
+  "event_type": "created",
+  "external_ref": "UID 1194",
+  "item": "w-20261202-dba0",
+  "occurred_at": "2026-12-02",
+  "summary": "iOS Bluetooth: connects as 'walkie-talkie' but radio does not answer the read within 3 s"
+}
