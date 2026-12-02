@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-02 00:52:30",
+  "kind": "bug",
+  "manufacturer": "Icom",
+  "model": "IC-746PRO",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1191",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.82: frames to 66h (correct PRO address) echoed by the cable at 9600/19200/38400/57600/115200/4800; no radio reply or NG. Owner: address 66h, baud 9600 and Auto, Transceive ON, cable in the rear jack. Points to the radio not being on the CI-V line (jack/plug, cable type) rather than the driver",
+  "title": "Echo only on COM6: radio silent at every CI-V baud",
+  "uid": "w-20261201-df32"
+}

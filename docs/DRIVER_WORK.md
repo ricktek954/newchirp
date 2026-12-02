@@ -421,6 +421,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-746PRO
 
+- **#w-20261201-df32 bug | awaiting_user | normal:** Echo only on COM6: radio silent at every CI-V baud
+  Windows 1.0.82: frames to 66h (correct PRO address) echoed by the cable at 9600/19200/38400/57600/115200/4800; no radio reply or NG. Owner: address 66h, baud 9600 and Auto, Transceive ON, cable in the rear jack. Points to the radio not being on the CI-V line (jack/plug, cable type) rather than the driver
+  Source: `email` mailbox:UID 1191
 - **#55 maintenance | experimental | normal:** Current driver status
   Transport: Icom CI-V serial, 9600 8N1. Read: Stock IC-746 family logic. Write: Stock IC-746 family logic. Settings: Stock IC-746 family logic. Ledger status: Experimental model profile.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:79
