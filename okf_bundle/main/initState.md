@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T21:01:39Z"
+timestamp: "2026-12-02T11:34:02Z"
 concept_id: main/initState
 language: dart
 ---
@@ -23,7 +23,7 @@ voidinitState()
 ```
 
 ## Source
-Lines 12390–12390 in `main.dart`
+Lines 12412–12412 in `main.dart`
 
 ## Relationships
 

@@ -1,9 +1,13 @@
 """Offline tests for the experimental Kenwood TK-350 and TK-359 drivers."""
 
+from contextlib import redirect_stdout
 import importlib.util
+import io
+import json
 from pathlib import Path
 import struct
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
@@ -220,7 +224,8 @@ class FakeKpg32Serial:
 class KenwoodKPG23DriverTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.directory = _load_bridge().load_chirp(
+        cls.bridge = _load_bridge()
+        cls.directory = cls.bridge.load_chirp(
             str(SOURCE),
             str(PYTHON_VENDOR),
             str(ROOT / "drivers"),
@@ -825,6 +830,74 @@ class KenwoodKPG23DriverTest(unittest.TestCase):
         radio = self._writable(self._radio_from_image(self.tk359, image))
         with self.assertRaisesRegex(Exception, "Read the radio"):
             radio.sync_out()
+
+    def test_tk359_write_with_nothing_changed_never_contacts_the_radio(self):
+        # Mailbox UIDs 1196/1197: the app reported finished writes that
+        # never reached the radio; the driver now says nothing was sent.
+        radio, serial = self._tk359_radio_after_read()
+        with mock.patch("time.sleep", return_value=None):
+            radio.sync_out()
+        self.assertEqual(serial.writes, [])
+        self.assertEqual(radio._newchirp_blocks_written, 0)
+        memory = radio.get_memory(2)
+        memory.freq = 456_000_000
+        radio.set_memory(memory)
+        with mock.patch("time.sleep", return_value=None):
+            radio.sync_out()
+        self.assertEqual(radio._newchirp_blocks_written, 1)
+
+    def test_tk359_keeps_the_469_9_470_0_test_pair(self):
+        # A real TK-359 holds 469.900 RX / 470.000 TX (mailbox UID 1196);
+        # CHIRP refused the TX as out of range, so the channel was skipped.
+        radio, _serial = self._tk359_radio_after_read()
+        memory = radio.get_memory(2)
+        memory.freq = 469_900_000
+        memory.duplex = "+"
+        memory.offset = 100_000
+        self.assertEqual(radio.validate_memory(memory), [])
+        radio.set_memory(memory)
+        memory = radio.get_memory(2)
+        self.assertEqual((memory.freq, memory.duplex, memory.offset),
+                         (469_900_000, "+", 100_000))
+
+    def test_bridge_reports_nothing_written_and_a_refused_delete(self):
+        radio, serial = self._tk359_radio_after_read()
+        serial.close = lambda: None
+        keep = self.bridge.memory_json(radio.get_memory(1))
+        with tempfile.TemporaryDirectory() as temp:
+            image = Path(temp) / "radio.img"
+            channels = Path(temp) / "channels.json"
+            radio.save_mmap(str(image))
+            channels.write_text(json.dumps([keep]), encoding="utf-8")
+            arguments = [
+                "chirp_bridge.py",
+                "--source", str(SOURCE),
+                "--vendor", str(PYTHON_VENDOR),
+                "--newchirp-driver-dir", str(ROOT / "drivers"),
+                "upload",
+                "--model", "Kenwood_TK-359",
+                "--port", "COM_TEST",
+                "--image", str(image),
+                "--channels", str(channels),
+                # Channel 2 was deleted in the app; 3-250 are unused slots.
+                "--cleared", ",".join(str(n) for n in range(2, 251)),
+            ]
+            with (
+                mock.patch.object(sys, "argv", arguments),
+                mock.patch.object(
+                    self.bridge, "open_serial", return_value=serial),
+                mock.patch("time.sleep", return_value=None),
+                redirect_stdout(io.StringIO()) as output,
+            ):
+                self.bridge.main()
+        result = json.loads(output.getvalue().strip().splitlines()[-1])
+        self.assertTrue(result["nothingWritten"])
+        self.assertEqual(serial.writes, [])
+        self.assertEqual(
+            [(entry["location"], entry.get("deleteRefused"))
+             for entry in result["skipped"]],
+            [(2, True)])
+        self.assertIn("deleting", result["skipped"][0]["reason"])
 
     def test_tk359_rejects_renames_and_tx_off_until_confirmed(self):
         radio, _serial = self._tk359_radio_after_read()

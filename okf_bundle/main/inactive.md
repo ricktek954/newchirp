@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T21:01:39Z"
+timestamp: "2026-12-02T11:34:02Z"
 concept_id: main/inactive
 language: dart
 ---
@@ -23,7 +23,7 @@ Stringinactive(bool active, Object value)
 ```
 
 ## Source
-Lines 11010–11010 in `main.dart`
+Lines 11032–11032 in `main.dart`
 
 ## Relationships
 

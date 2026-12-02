@@ -2193,6 +2193,19 @@ Last updated: 2026-11-20
   and refuses a change to the partial last block (0x5380). The identity is
   model and band only, so two TK-359s of the same band are not told apart:
   write only to the radio just read.
+- First owner write attempt (2026-12-02, Windows 1.0.82, mailbox UIDs
+  1196/1197): nothing reached the radio. The attached image (sha256
+  c844bc17...) is byte-identical to his 2026-11-28 read (6befe9b4...). None
+  of his edits were writable, so the driver found no changed blocks and
+  returned without contacting the radio, but the app showed "Write
+  completed". His channel 21, the 469.900/470.000 MHz test pair, was skipped
+  because CHIRP's `validate_memory` treats the band top as exclusive for TX,
+  and deleting it was ignored because the bridge swallowed the driver's
+  refusal. Fixed in the desktop app: the TK-359 band now includes
+  470.000 MHz, the bridge reports `nothingWritten` and refused deletes of
+  occupied slots, and the app shows "Nothing was written to the radio".
+  The Web Programmer already stopped with "nothing to write" and accepts
+  470.000 MHz.
 - Hardware (2026-11-27, desktop 1.0.76, mailbox UIDs 1055/1056): the owner
   wrote his TK-350 about a dozen times; the radio kept working and the other
   channels receive and transmit. His edited channel 114 did not transmit:

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T21:01:39Z"
+timestamp: "2026-12-02T11:34:02Z"
 concept_id: main/printFrequencyReference
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_printFrequencyReference_printFrequencyReference
 Prints the selected frequency reference chart (a bundled PDF).
 
 ## Source
-Lines 6006–6006 in `main.dart`
+Lines 6028–6028 in `main.dart`
 
 ## Relationships
 

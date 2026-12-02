@@ -3607,10 +3607,28 @@ def main():
                     int(part) for part in args.cleared.split(",") if part.strip()
                 ]
                 for location in cleared:
+                    # Every unused slot arrives here; only a slot that still
+                    # holds a channel needs the delete to succeed.
+                    try:
+                        current = channel_radio.get_memory(location)
+                    except Exception:
+                        current = None
                     try:
                         erase_memory_with_extras(channel_radio, location)
-                    except Exception:
-                        continue
+                    except Exception as exc:
+                        if current is None or current.empty:
+                            continue
+                        # A driver that refuses deletes used to leave the
+                        # channel in the radio without saying so (TK-359,
+                        # mailbox UIDs 1196/1197).
+                        skipped.append({
+                            "location": location,
+                            "name": str(current.name or "").strip(),
+                            "reason": (str(exc).rstrip(".")
+                                       or "the radio cannot delete it"),
+                            "deleteRefused": True,
+                            "skipped": True,
+                        })
                 mappings = None
                 if args.mappings:
                     with open(args.mappings, encoding="utf-8") as handle:
@@ -3635,12 +3653,19 @@ def main():
                     radio.sync_out()
                 finally:
                     watchdog.set()
+                # Drivers that send only changed blocks set this to 0 when
+                # nothing differed from the read.
+                nothing_written = getattr(
+                    radio, "_newchirp_blocks_written", None) == 0
                 emit_progress("Saving the updated image...", 0.99)
                 radio.save_mmap(args.image)
-                emit_progress("Write complete.", 1.0)
+                emit_progress(
+                    "Nothing to write." if nothing_written
+                    else "Write complete.", 1.0)
                 print(json.dumps({
                     "ok": True,
                     "firmware": radio_firmware(radio),
+                    "nothingWritten": nothing_written,
                     "skipped": skipped,
                     "adjusted": adjusted,
                     "mappings": (

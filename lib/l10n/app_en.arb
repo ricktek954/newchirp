@@ -976,6 +976,8 @@
   },
   "uiLoadingRadioInstructions": "Loading radio instructions…",
   "uiRestoringChannelsFromTheStoredRadio": "Restoring channels from the stored radio image…",
+  "uiNothingWasWrittenToTheRadio": "Nothing was written to the radio",
+  "uiNoChangeCouldBeWrittenRadioNotContacted": "None of your changes can be written to this radio yet, so NewChirp did not contact it. The radio still holds what it had at the last read.",
   "uiSomeChannelsWereNotWritten": "Some channels were not written",
   "uiSomeChannelValuesWereAdjusted": "Some channel values were adjusted",
   "uiTheWriteFinishedChannelsWereAdjusted": "The write finished. {p0} channels were adjusted and {p1} could not be written.",

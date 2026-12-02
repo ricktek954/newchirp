@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T21:01:39Z"
+timestamp: "2026-12-02T11:34:02Z"
 concept_id: main/reportTransferProgress
 language: dart
 ---
@@ -30,7 +30,7 @@ void_reportTransferProgress(RadioProgress progress)
 Shows a progress update from the bridge.
 
 ## Source
-Lines 4300–4300 in `main.dart`
+Lines 4322–4322 in `main.dart`
 
 ## Relationships
 

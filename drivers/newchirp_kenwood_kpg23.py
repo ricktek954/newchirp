@@ -556,6 +556,9 @@ def _kpg32_upload(radio):
     """KPG-32D 1.00 write, limited to blocks changed since the read."""
     image = radio._mmap.get_packed()
     changed = _kpg32_changed_blocks(radio, image)
+    # The bridge reports a write that never contacted the radio as
+    # "nothing written" instead of a finished write (mailbox UIDs 1196/1197).
+    radio._newchirp_blocks_written = 0
     if not changed:
         LOG.info("No %s blocks changed since the read; nothing to write",
                  radio.MODEL)
@@ -572,6 +575,7 @@ def _kpg32_upload(radio):
                 "back." % (identity.hex(" "), image[0x0500:0x0508].hex(" ")))
         for index, (offset, block) in enumerate(changed, 1):
             _kpg32_write_block(radio, offset, block)
+            radio._newchirp_blocks_written = index
             status.cur = index
             if radio.status_fn:
                 radio.status_fn(status)
@@ -1027,7 +1031,9 @@ class KenwoodTK359Radio(_KenwoodKPG23Base):
 
     def get_features(self):
         rf = super().get_features()
-        rf.valid_bands = [(406_000_000, 470_000_000)]
+        # CHIRP treats the upper edge as exclusive for TX, so it refused the
+        # 469.900/470.000 MHz test pair a TK-359 holds (mailbox UID 1196).
+        rf.valid_bands = [(406_000_000, 470_000_001)]
         return rf
 
     def _record(self, number):

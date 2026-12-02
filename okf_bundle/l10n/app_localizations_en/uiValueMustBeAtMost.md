@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations_en.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T10:40:53Z"
+timestamp: "2026-12-02T11:34:17Z"
 concept_id: l10n/app_localizations_en/uiValueMustBeAtMost
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiValueMustBeAtMost(Object p0)
 ```
 
 ## Source
-Lines 1865–1865 in `l10n/app_localizations_en.dart`
+Lines 1873–1873 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

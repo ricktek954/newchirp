@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02 11:38:47",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UIDs 1196/1197",
+  "item": "w-20261126-95c9",
+  "occurred_at": "2026-12-02",
+  "summary": "First owner write attempt on Windows 1.0.82: writes reported complete but nothing reached the radio; image identical to the 11-28 read (sha256 c844bc17... vs 6befe9b4...). No writable change, ch21 (469.900/470.000) skipped as TX out of range, deletion of ch21 silently ignored"
+}

@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:38:00Z"
+timestamp: "2026-12-02T11:34:02Z"
 concept_id: services/radio_bridge/resolvePython
 language: dart
 ---
@@ -32,7 +32,7 @@ The bundled CHIRP tree uses Python 3.10+ syntax, so prefer an interpreter
 that is new enough even when an older system Python is first on PATH.
 
 ## Source
-Lines 1200–1200 in `services/radio_bridge.dart`
+Lines 1207–1207 in `services/radio_bridge.dart`
 
 ## Relationships
 

@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:38:00Z"
+timestamp: "2026-12-02T11:34:02Z"
 concept_id: services/radio_bridge/findChirpSource
 language: dart
 ---
@@ -32,7 +32,7 @@ CHIRP source folder: the configured path or CHIRP_SOURCE, else the copy
 bundled with the app, else a development checkout.
 
 ## Source
-Lines 1301–1301 in `services/radio_bridge.dart`
+Lines 1308–1308 in `services/radio_bridge.dart`
 
 ## Relationships
 

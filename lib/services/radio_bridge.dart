@@ -903,7 +903,11 @@ class RadioBridge {
   /// Writes [channels] (and cleared slots and zone changes) into the image and
   /// uploads it to the radio. The channel list goes to the bridge in a temp JSON file.
   Future<
-    ({List<Map<String, dynamic>> adjustments, List<RadioMappingModel> mappings})
+    ({
+      List<Map<String, dynamic>> adjustments,
+      List<RadioMappingModel> mappings,
+      bool nothingWritten,
+    })
   >
   upload({
     required String model,
@@ -957,6 +961,9 @@ class RadioBridge {
       return (
         adjustments: [...skipped, ...adjusted],
         mappings: radioMappingsFromJson(data['mappings'] as List? ?? const []),
+        // Set when the driver found nothing it could send and never
+        // contacted the radio (TK-359 sends only changed blocks).
+        nothingWritten: data['nothingWritten'] == true,
       );
     } finally {
       if (await temp.exists()) await temp.delete();

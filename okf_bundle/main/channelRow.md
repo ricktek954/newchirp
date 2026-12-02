@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T21:01:39Z"
+timestamp: "2026-12-02T11:34:02Z"
 concept_id: main/channelRow
 language: dart
 ---
@@ -38,7 +38,7 @@ Widget_channelRow(
 One table row: drag handle plus a cell per column, highlighted when selected.
 
 ## Source
-Lines 11313–11321 in `main.dart`
+Lines 11335–11343 in `main.dart`
 
 ## Relationships
 

@@ -2882,6 +2882,18 @@ abstract class AppLocalizations {
   /// **'Restoring channels from the stored radio image…'**
   String get uiRestoringChannelsFromTheStoredRadio;
 
+  /// No description provided for @uiNothingWasWrittenToTheRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was written to the radio'**
+  String get uiNothingWasWrittenToTheRadio;
+
+  /// No description provided for @uiNoChangeCouldBeWrittenRadioNotContacted.
+  ///
+  /// In en, this message translates to:
+  /// **'None of your changes can be written to this radio yet, so NewChirp did not contact it. The radio still holds what it had at the last read.'**
+  String get uiNoChangeCouldBeWrittenRadioNotContacted;
+
   /// No description provided for @uiSomeChannelsWereNotWritten.
   ///
   /// In en, this message translates to:

@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T10:40:53Z"
+timestamp: "2026-12-02T11:34:17Z"
 concept_id: l10n/app_localizations/uiShownOfLoadedDataFrom
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{p0} shown of {p1} loaded • Data from {p2}'**
 
 ## Source
-Lines 3477–3477 in `l10n/app_localizations.dart`
+Lines 3489–3489 in `l10n/app_localizations.dart`
 
 ## Relationships
 

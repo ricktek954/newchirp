@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T10:40:53Z"
+timestamp: "2026-12-02T11:34:17Z"
 concept_id: l10n/app_localizations/uiNewchirpIsAvailableYouAreRunning
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'NewChirp {p0} is available. You are running {p1}.\n\nOpen the download page to get the right installer for your computer.'**
 
 ## Source
-Lines 2955–2955 in `l10n/app_localizations.dart`
+Lines 2967–2967 in `l10n/app_localizations.dart`
 
 ## Relationships
 

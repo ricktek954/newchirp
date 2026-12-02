@@ -4108,6 +4108,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
         },
     ];
     var changes = <Map<String, dynamic>>[];
+    var nothingWritten = false;
     final clearedForUpload = clearedLocationsForUpload(
       channels: _activeChannels,
       existingCleared: _clearedLocations,
@@ -4131,6 +4132,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
         onProgress: _reportTransferProgress,
       );
       changes = [...incompatibleChanges, ...result.adjustments];
+      nothingWritten = result.nothingWritten;
       final nameChanges = changes.where((entry) {
         final from = entry['nameFrom'];
         final to = entry['nameTo'];
@@ -4153,15 +4155,35 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       });
       _diagnosticLog.record(
         'radio',
-        'Radio write completed',
+        nothingWritten
+            ? 'Radio write skipped: nothing the radio can store had changed'
+            : 'Radio write completed',
         context: {
           'model': _model!,
           'port': _port!,
           'adjustments': changes.length,
+          'nothingWritten': nothingWritten,
           'firmware': _radioFirmware ?? '',
         },
       );
     });
+    if (nothingWritten && mounted) {
+      // Without this the write looked finished although the radio was never
+      // contacted (TK-359, mailbox UIDs 1196/1197).
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(context.l10n.uiNothingWasWrittenToTheRadio),
+          content: Text(context.l10n.uiNoChangeCouldBeWrittenRadioNotContacted),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(context.l10n.close),
+            ),
+          ],
+        ),
+      );
+    }
     if (changes.isNotEmpty && mounted) {
       final skippedCount = changes
           .where((entry) => entry['skipped'] == true)

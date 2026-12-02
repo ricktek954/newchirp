@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:38:00Z"
+timestamp: "2026-12-02T11:34:02Z"
 concept_id: services/radio_bridge/materializeBridge
 language: dart
 ---
@@ -31,7 +31,7 @@ Future_materializeBridge_materializeBridge
 Writes chirp_bridge.py and its helper scripts from the app's assets into [runtime].
 
 ## Source
-Lines 1231–1231 in `services/radio_bridge.dart`
+Lines 1238–1238 in `services/radio_bridge.dart`
 
 ## Relationships
 

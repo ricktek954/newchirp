@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations_fr.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T10:40:53Z"
+timestamp: "2026-12-02T11:34:17Z"
 concept_id: l10n/app_localizations_fr/uiClearSelectedChannels
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiClearSelectedChannels(Object p0)
 ```
 
 ## Source
-Lines 2087–2087 in `l10n/app_localizations_fr.dart`
+Lines 2095–2095 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

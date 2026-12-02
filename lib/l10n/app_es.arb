@@ -496,6 +496,8 @@
   "uiContainsDataPastingWillReplaceIt": "«{p0}» contiene datos. Al pegar se reemplazarán.",
   "uiLoadingRadioInstructions": "Cargando las instrucciones de la radio…",
   "uiRestoringChannelsFromTheStoredRadio": "Restaurando los canales desde la imagen guardada de la radio…",
+  "uiNothingWasWrittenToTheRadio": "No se escribió nada en la radio",
+  "uiNoChangeCouldBeWrittenRadioNotContacted": "Ninguno de sus cambios se puede escribir todavía en esta radio, así que NewChirp no se comunicó con ella. La radio conserva lo que tenía en la última lectura.",
   "uiSomeChannelsWereNotWritten": "Algunos canales no se escribieron",
   "uiSomeChannelValuesWereAdjusted": "Se ajustaron algunos valores de canal",
   "uiTheWriteFinishedChannelsWereAdjusted": "La escritura terminó. Se ajustaron {p0} canales y {p1} no se pudieron escribir.",

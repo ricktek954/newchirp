@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T21:01:39Z"
+timestamp: "2026-12-02T11:34:02Z"
 concept_id: main/showRowMenu
 language: dart
 ---
@@ -30,7 +30,7 @@ void_showRowMenu(BuildContext context, int index, Offset position)
 Right-click menu for a row (copy, cut, paste, insert, delete...).
 
 ## Source
-Lines 10891–10891 in `main.dart`
+Lines 10913–10913 in `main.dart`
 
 ## Relationships
 

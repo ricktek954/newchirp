@@ -1668,6 +1668,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Restaurando los canales desde la imagen guardada de la radio…';
 
   @override
+  String get uiNothingWasWrittenToTheRadio => 'No se escribió nada en la radio';
+
+  @override
+  String get uiNoChangeCouldBeWrittenRadioNotContacted =>
+      'Ninguno de sus cambios se puede escribir todavía en esta radio, así que NewChirp no se comunicó con ella. La radio conserva lo que tenía en la última lectura.';
+
+  @override
   String get uiSomeChannelsWereNotWritten =>
       'Algunos canales no se escribieron';
 

@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:38:00Z"
+timestamp: "2026-12-02T11:34:02Z"
 concept_id: services/radio_bridge/readSettings
 language: dart
 ---
@@ -31,7 +31,7 @@ FuturereadSettingsreadSettings
 Reads the radio's settings from an image or a port (exactly one of the two).
 
 ## Source
-Lines 970–975 in `services/radio_bridge.dart`
+Lines 977–982 in `services/radio_bridge.dart`
 
 ## Relationships
 

@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:38:00Z"
+timestamp: "2026-12-02T11:34:02Z"
 concept_id: services/radio_bridge/searchRepeaters
 language: dart
 ---
@@ -31,7 +31,7 @@ FuturesearchRepeaterssearchRepeaters
 RepeaterBook search through the bridge.
 
 ## Source
-Lines 1034–1045 in `services/radio_bridge.dart`
+Lines 1041–1052 in `services/radio_bridge.dart`
 
 ## Relationships
 
