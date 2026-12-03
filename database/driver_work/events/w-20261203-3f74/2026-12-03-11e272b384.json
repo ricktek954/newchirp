@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 18:08:24",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "desktop:scripts/chirp_bridge.py",
+  "item": "w-20261203-3f74",
+  "occurred_at": "2026-12-03",
+  "summary": "chirp_bridge radio_for(detect_serial=not is_write): writes never call detect_from_serial, so FT-991A/FTX-1 _detected_baud is None in the fresh write process and the port stays at BAUD_RATE. Garbled 4 bytes match a baud mismatch"
+}

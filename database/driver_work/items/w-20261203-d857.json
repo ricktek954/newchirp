@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox:UID1204",
-  "status": "fix_committed",
+  "status": "awaiting_user",
   "summary": "Stock CHIRP uvk5 RA79Radio: hello answered, first read block wrong length. Firmware not captured. Retevis CPS is email-gated (download link sent by email), not fetched.",
   "title": "Memory download incomplete after UV-K5 hello (Windows 1.0.82)",
   "uid": "w-20261203-d857"

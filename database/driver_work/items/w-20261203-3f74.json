@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-03 18:08:24",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "FT-991A",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID1219",
+  "status": "fix_committed",
+  "summary": "Windows 1.0.82 COM9: read completed (auto-baud detected), write failed 'Incomplete FT-991A CAT response to ID;' with reply 00 fe 78 7e after 1.09 s. Bridge skips detection on writes, driver used BAUD_RATE 38400; radio's CAT rate differs",
+  "title": "Write fails: ID; answered with 4 garbled bytes (write session opened at 38400)",
+  "uid": "w-20261203-3f74"
+}

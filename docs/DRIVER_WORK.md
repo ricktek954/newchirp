@@ -253,6 +253,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-85b7 bug | awaiting_user | normal:** iOS: no reply to PROGRAMCOLORPROU with UV-5R Mini / Mini 5 profiles selected
   iOS app 1.0.18: BLE connected on FFE1 (module also offers AE30/AE3A), three PROGRAMCOLORPROU requests got nothing. The UV-5G Mini profile tries PROGRAMGMRS5RMIU first; asked to select it and enable Wireless CPS.
   Source: `email` mailbox:UID 1178
+- **#w-20261203-c66e bug | closed | normal:** Second UV-5G Mini did not answer; cable plug molding stopped it seating
+  Owner: same cable worked on one radio, not the second; trimming ~1.5 mm off the plug molding fixed it (jack slightly more recessed). User-side cause; FAQ updated
+  Source: `email` mailbox:UID1220
 - **#32 maintenance | experimental | normal:** Current driver status
   Transport: UV-17-family serial, 115200 8N1. Read: Fixed GMRS frequencies; channels 15-22 retain stored duplex. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:56
@@ -1066,7 +1069,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### RA79
 
-- **#w-20261203-d857 bug | fix_committed | normal:** Memory download incomplete after UV-K5 hello (Windows 1.0.82)
+- **#w-20261203-d857 bug | awaiting_user | normal:** Memory download incomplete after UV-K5 hello (Windows 1.0.82)
   Stock CHIRP uvk5 RA79Radio: hello answered, first read block wrong length. Firmware not captured. Retevis CPS is email-gated (download link sent by email), not fetched.
   Source: `email` mailbox:UID1204
 
@@ -1337,6 +1340,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### FT-991A
 
+- **#w-20261203-3f74 bug | fix_committed | normal:** Write fails: ID; answered with 4 garbled bytes (write session opened at 38400)
+  Windows 1.0.82 COM9: read completed (auto-baud detected), write failed 'Incomplete FT-991A CAT response to ID;' with reply 00 fe 78 7e after 1.09 s. Bridge skips detection on writes, driver used BAUD_RATE 38400; radio's CAT rate differs
+  Source: `email` mailbox:UID1219
 - **#4 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu CAT serial, 4800-38400 auto-baud. Read: 117 live memories. Write: Known channel fields, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:28

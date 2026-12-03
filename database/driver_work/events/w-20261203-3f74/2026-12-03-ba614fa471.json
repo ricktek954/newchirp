@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 18:08:33",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:a405d5bfe",
+  "item": "w-20261203-3f74",
+  "occurred_at": "2026-12-03",
+  "summary": "FT-991A and FTX-1 drivers probe the CAT rate on writes when the bridge did not detect it; new tests fail on old drivers; 774 Python tests pass. Offline only"
+}
