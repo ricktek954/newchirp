@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 12:08:32",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:8a570bb",
+  "item": "w-20261203-d857",
+  "occurred_at": "2026-12-03",
+  "summary": "Web Programmer RA79 matched (refused calibration block kept blank, channel blocks still fail); not deployed"
+}
