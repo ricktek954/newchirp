@@ -1205,6 +1205,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Linux 1.0.68 read of 40 channels: frequencies correct, names start in one channel and continue in the next, some blank. Base TYT_TH-350 reads 5-byte names at 0x0A30; TYT_TH-350_US reads 8-byte names at 0x0930. Layouts are otherwise identical and match_model cannot tell them apart, so a US radio read as base gives exactly this. Reporter is in the US and used RT Systems. Ask them to read with TH-350 US and send the .img.
   Source: `email` INBOX:894 <42a19195-c6bb-739c-d71e-2dba89860053@newchirp.net>
 
+### TH-350 US
+
+- **#w-20261203-7767 bug | fix_committed | normal:** Channel 1 fails to load (00 00 RX tone); PTT-ID refuses callsign letters
+  macOS 1.0.82 read of a TH-350 US: channel 1 (438.525, TX 123.0) has RX tone bytes 00 00, which stock th350.py decodes as 0.0 Hz -> '0.0 is not a valid ctone'. PTT-ID code is DTMF (0-9 A-D * #), so 'WH6FPR' is correctly refused
+  Source: `email` mailbox:UID1225
+
 ### TH-9800
 
 - **#w-20261123-8b91 bug | awaiting_user | normal:** COM3 not available on first read (Windows 11)

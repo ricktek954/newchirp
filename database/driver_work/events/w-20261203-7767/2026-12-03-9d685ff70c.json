@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 21:15:58",
+  "details": "macOS 1.0.82 read of a TH-350 US: channel 1 (438.525, TX 123.0) has RX tone bytes 00 00, which stock th350.py decodes as 0.0 Hz -> '0.0 is not a valid ctone'. PTT-ID code is DTMF (0-9 A-D * #), so 'WH6FPR' is correctly refused",
+  "event_type": "created",
+  "external_ref": "mailbox:UID1225",
+  "item": "w-20261203-7767",
+  "occurred_at": "2026-12-03",
+  "summary": "Channel 1 fails to load (00 00 RX tone); PTT-ID refuses callsign letters"
+}

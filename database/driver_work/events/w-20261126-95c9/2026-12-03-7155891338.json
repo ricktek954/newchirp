@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 21:15:59",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID1227",
+  "item": "w-20261126-95c9",
+  "occurred_at": "2026-12-03",
+  "summary": "Windows 1.0.83: no-op writes now reported as skipped; CSV loads blocked by the rename guard; one write completed (adjustments 1). Attached app image (sha256 34b8aaa7...) shows CH19 TX 458.600 and CH20 TX 448.500 (offsets 1.5/1.6 MHz) vs the UID 1215 read; not yet read back from the radio. Owner says ch21 deleted, but ch21 is still present (deletes unsupported)"
+}

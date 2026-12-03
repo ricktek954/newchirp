@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 21:15:58",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:6d414d38e",
+  "item": "w-20261203-7767",
+  "occurred_at": "2026-12-03",
+  "summary": "Desktop compat: 00 00 tone reads as none (3 tests, fail without it); 777 Python tests pass"
+}

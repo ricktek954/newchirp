@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 21:15:58",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:3f292a4",
+  "item": "w-20261203-7767",
+  "occurred_at": "2026-12-03",
+  "summary": "Web Programmer TH-350 used UV-B5 layout (tones/flags wrong bytes, per-block ACK, NAK at 0x0F10 fatal, scan flag inverted for UV-B5 too); now follows th350.py; new TH-350 (US) profile; checked against CHIRP decode of fixtures and the owner's image (0 mismatches). Not deployed"
+}

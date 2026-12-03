@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-03 21:15:58",
+  "kind": "bug",
+  "manufacturer": "TYT",
+  "model": "TH-350 US",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID1225",
+  "status": "fix_committed",
+  "summary": "macOS 1.0.82 read of a TH-350 US: channel 1 (438.525, TX 123.0) has RX tone bytes 00 00, which stock th350.py decodes as 0.0 Hz -> '0.0 is not a valid ctone'. PTT-ID code is DTMF (0-9 A-D * #), so 'WH6FPR' is correctly refused",
+  "title": "Channel 1 fails to load (00 00 RX tone); PTT-ID refuses callsign letters",
+  "uid": "w-20261203-7767"
+}
