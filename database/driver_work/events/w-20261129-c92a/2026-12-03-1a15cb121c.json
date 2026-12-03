@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 11:54:03",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:4e3675a",
+  "item": "w-20261129-c92a",
+  "occurred_at": "2026-12-03",
+  "summary": "Web Programmer matched (CN00;/CN01; reads, CTCSS as MW P8 2 with CT01); not deployed. Correction to previous event: full suite is 769 Python tests, all pass (2 skipped)"
+}

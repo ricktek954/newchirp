@@ -1050,6 +1050,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: TYT addressed blocks, 9600 then 57600 8N1. Read: 1,000 channels. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:87
 
+### RA79
+
+- **#w-20261203-d857 bug | investigating | normal:** Memory download incomplete after UV-K5 hello (Windows 1.0.82)
+  Stock CHIRP uvk5 RA79Radio: hello answered, first read block wrong length. Firmware not captured. Retevis CPS is email-gated (download link sent by email), not fetched.
+  Source: `email` mailbox:UID1204
+
 ### RA87
 
 - **#w-20261122-8452 bug | released | normal:** Download refuses an RA87 whose 8-byte ident differs from the two captured fingerprints
@@ -1338,7 +1344,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### FTX-1
 
-- **#w-20261129-c92a bug | released | high:** Write fails: 'No response to FTX-1 CAT command MW...' (set commands are silent)
+- **#w-20261129-c92a bug | fix_committed | high:** Write fails: 'No response to FTX-1 CAT command MW...' (set commands are silent)
   macOS 1.0.79: read OK (1 memory); 96-channel write stopped at the first MW. Trace: ID answered 0840, AI0 silent, MW silent. Driver waited for answers to set-only commands; MW P3 also carried the repeater offset.
   Source: `email` mailbox:UID 1107
 - **#3 maintenance | experimental | normal:** Current driver status
@@ -1350,6 +1356,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261122-28ff bug | released | normal:** Read of a 193-channel codeplug from another tool fails to decode: list index out of range
   Linux 1.0.68: clone download completed and saved /tmp/newchirp-5h4w6vr4.img, then channel decoding failed with IndexError. FT-7800-family get_memory indexes TONES (6-bit field, 50 tones), DTCS_CODES (7-bit, 104), TMODES (3-bit, 5), DUPLEX (3-bit, 5) and power levels (2-bit, 3) without bounds checks; a value written by the other tool probably overflows one. The image was not attached (reports cannot carry files) and /tmp may be cleared on reboot. Need the .img to identify the field.
   Source: `email` INBOX:893 <1d1f2c4e-65b8-b971-2ae4-7cb3b6ce4c66@newchirp.net>
+
+### VX-5
+
+- **#w-20261203-1734 bug | awaiting_user | normal:** (22, 'Invalid argument') on macOS write and settings read
+  macOS 26.7.3, 1.0.82, /dev/cu.usbserial-1130 and tty.: every write and settings read fails with errno 22; first write ran 7 h (04:07-11:28) before failing. Likely USB-serial driver/cable; needs cable chip and a read attempt.
+  Source: `email` mailbox:UID1216
 
 ### VX-6
 

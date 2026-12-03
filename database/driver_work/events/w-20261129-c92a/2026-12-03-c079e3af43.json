@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 11:53:21",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:scratchpad/catftx1/docs/CAT-FTX1.pdf",
+  "item": "w-20261129-c92a",
+  "occurred_at": "2026-12-03",
+  "summary": "FTX-1 CAT reference: CN read is CN P1 P2; (CN00; / CN01;), so CN0; is refused; MR/MW P8 is 1 ENC/DEC, 2 ENC (opposite of CT 1 ENC, 2 ENC/DEC), so MW wrote Tone and TSQL swapped"
+}

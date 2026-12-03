@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox:UID 1107",
-  "status": "released",
+  "status": "fix_committed",
   "summary": "macOS 1.0.79: read OK (1 memory); 96-channel write stopped at the first MW. Trace: ID answered 0840, AI0 silent, MW silent. Driver waited for answers to set-only commands; MW P3 also carried the repeater offset.",
   "title": "Write fails: 'No response to FTX-1 CAT command MW...' (set commands are silent)",
   "uid": "w-20261129-c92a"

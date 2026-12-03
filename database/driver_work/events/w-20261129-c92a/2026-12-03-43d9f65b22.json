@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 11:53:21",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID1207",
+  "item": "w-20261129-c92a",
+  "occurred_at": "2026-12-03",
+  "summary": "macOS 1.0.82: 3 TSQL repeaters written; freq/name/shift kept, tones read back as None and the write check failed. Trace: read-back CN0; refused ('?;'). Radio firmware v0.1.8, base v1.0.38 (UID 1210)"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 11:53:28",
+  "details": "macOS 26.7.3, 1.0.82, /dev/cu.usbserial-1130 and tty.: every write and settings read fails with errno 22; first write ran 7 h (04:07-11:28) before failing. Likely USB-serial driver/cable; needs cable chip and a read attempt.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID1216",
+  "item": "w-20261203-1734",
+  "occurred_at": "2026-12-03",
+  "summary": "(22, 'Invalid argument') on macOS write and settings read"
+}

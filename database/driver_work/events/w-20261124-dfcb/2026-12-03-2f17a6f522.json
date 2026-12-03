@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 11:53:22",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID1210",
+  "item": "w-20261124-dfcb",
+  "occurred_at": "2026-12-03",
+  "summary": "h9toolbox firmware v0.1.8 / base v1.0.38 photos; macOS 1.0.82 read of 105 channels (image fad100d3...); owner says old channels moved to 106-188 and do not show in the read"
+}
