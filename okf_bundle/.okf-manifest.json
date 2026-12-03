@@ -645,25 +645,6 @@
         "models/radio_channel"
       ]
     },
-    "models/radio_mapping.dart": {
-      "path": "models/radio_mapping.dart",
-      "mtime_ns": 1795770011869434928,
-      "hash": "7f11119c3a696b48da85414d01aecd183d390ea167ee8c6b2d5a54e1411803b6",
-      "concept_ids": [
-        "models/radio_mapping/RadioMappingEntry",
-        "models/radio_mapping/RadioMappingModel",
-        "models/radio_mapping/copyWith",
-        "models/radio_mapping/mappingRangeAt",
-        "models/radio_mapping/radioMappingsFromJson",
-        "models/radio_mapping/radioMappingsSignature",
-        "models/radio_mapping/radioMappingsToJson",
-        "models/radio_mapping/remapLocations",
-        "models/radio_mapping/remapRadioMappingLocations",
-        "models/radio_mapping/retainingChannels",
-        "models/radio_mapping/toJson",
-        "models/radio_mapping"
-      ]
-    },
     "models/repeater_counties.dart": {
       "path": "models/repeater_counties.dart",
       "mtime_ns": 1795461602946476506,
@@ -1195,10 +1176,29 @@
         "widgets/radio_model_picker"
       ]
     },
+    "models/radio_mapping.dart": {
+      "path": "models/radio_mapping.dart",
+      "mtime_ns": 1796320672375314932,
+      "hash": "48372e68effbbf2ee9607a57a813402c284fd2323b4ced8f00495c44cb185f33",
+      "concept_ids": [
+        "models/radio_mapping",
+        "models/radio_mapping/RadioMappingEntry",
+        "models/radio_mapping/RadioMappingModel",
+        "models/radio_mapping/radioMappingsFromJson",
+        "models/radio_mapping/radioMappingsToJson",
+        "models/radio_mapping/radioMappingsSignature",
+        "models/radio_mapping/mappingRangeAt",
+        "models/radio_mapping/remapRadioMappingLocations",
+        "models/radio_mapping/remapLocations",
+        "models/radio_mapping/copyWith",
+        "models/radio_mapping/toJson",
+        "models/radio_mapping/retainingChannels"
+      ]
+    },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1796304398416533014,
-      "hash": "92a50e59f6702a7688bf6d039416b8c8f9505103993d8afd08501a0746cb765e",
+      "mtime_ns": 1796320672377267257,
+      "hash": "0499381e7e59e453e9599ed6a55edc6c205b914f4affc9b5d258f930014669a1",
       "concept_ids": [
         "main",
         "main/WindowStateManager",
@@ -11449,5 +11449,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-03T13:26:40Z"
+  "generated_at": "2026-12-03T17:57:54Z"
 }

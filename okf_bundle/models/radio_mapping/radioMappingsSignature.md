@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:models"
   - "domain:radio_mapping.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:11Z"
+timestamp: "2026-12-03T17:57:52Z"
 concept_id: models/radio_mapping/radioMappingsSignature
 language: dart
 ---
@@ -32,7 +32,7 @@ Fixed (non-editable) zone models are derived from channel numbers by the
 radio, so they never count as a user change.
 
 ## Source
-Lines 119–119 in `models/radio_mapping.dart`
+Lines 125–125 in `models/radio_mapping.dart`
 
 ## Relationships
 

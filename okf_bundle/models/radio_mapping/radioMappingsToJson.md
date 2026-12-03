@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:models"
   - "domain:radio_mapping.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:11Z"
+timestamp: "2026-12-03T17:57:52Z"
 concept_id: models/radio_mapping/radioMappingsToJson
 language: dart
 ---
@@ -31,7 +31,7 @@ ListradioMappingsToJsonradioMappingsToJson
 Mapping models as JSON for the bridge.
 
 ## Source
-Lines 113–115 in `models/radio_mapping.dart`
+Lines 119–121 in `models/radio_mapping.dart`
 
 ## Relationships
 

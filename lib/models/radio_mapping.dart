@@ -71,6 +71,12 @@ class RadioMappingModel {
             .toList(),
       );
 
+  /// Zones/banks that hold at least one channel. Some drivers offer an empty
+  /// spare entry (the DM-32UV's "New zone") that only becomes a zone once a
+  /// channel is added, so it must not count.
+  int get usedMappingCount =>
+      mappings.where((mapping) => mapping.channelLocations.isNotEmpty).length;
+
   /// Copy with a new list of mappings (zones/banks).
   RadioMappingModel copyWith({List<RadioMappingEntry>? mappings}) =>
       RadioMappingModel(

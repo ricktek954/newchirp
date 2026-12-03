@@ -34,6 +34,44 @@ void main() {
     expect(models.single.mappings[1].name, 'New zone');
   });
 
+  test('counts only zones that hold channels, not the spare New zone', () {
+    const model = RadioMappingModel(
+      index: 0,
+      name: 'Zones',
+      editable: true,
+      multiple: true,
+      mappings: [
+        RadioMappingEntry(
+          index: '1',
+          name: 'Analog',
+          channelLocations: [1, 2, 3],
+          nameEditable: true,
+        ),
+        RadioMappingEntry(
+          index: '2',
+          name: 'Digital',
+          channelLocations: [7, 8, 9],
+          nameEditable: true,
+        ),
+        RadioMappingEntry(
+          index: '3',
+          name: 'New zone',
+          channelLocations: [],
+          nameEditable: true,
+        ),
+      ],
+    );
+    expect(model.usedMappingCount, 2);
+
+    final filled = model.copyWith(
+      mappings: [
+        ...model.mappings.take(2),
+        model.mappings[2].copyWith(name: 'Hiking', channelLocations: [1, 2]),
+      ],
+    );
+    expect(filled.usedMappingCount, 3);
+  });
+
   test('removes memberships for channels no longer in the library', () {
     const model = RadioMappingModel(
       index: 0,

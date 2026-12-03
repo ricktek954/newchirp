@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:models"
   - "domain:radio_mapping.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:11Z"
+timestamp: "2026-12-03T17:57:52Z"
 concept_id: models/radio_mapping/retainingChannels
 language: dart
 ---
@@ -31,7 +31,7 @@ RadioMappingModelretainingChannels(Set<int> activeLocations)
 Copy that keeps only channels still present in [activeLocations].
 
 ## Source
-Lines 85–85 in `models/radio_mapping.dart`
+Lines 91–91 in `models/radio_mapping.dart`
 
 ## Relationships
 

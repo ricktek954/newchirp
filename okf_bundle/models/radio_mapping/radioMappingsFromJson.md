@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:models"
   - "domain:radio_mapping.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:11Z"
+timestamp: "2026-12-03T17:57:52Z"
 concept_id: models/radio_mapping/radioMappingsFromJson
 language: dart
 ---
@@ -31,7 +31,7 @@ ListradioMappingsFromJsonradioMappingsFromJson
 Parses the bridge's mapping list, skipping entries that aren't objects.
 
 ## Source
-Lines 107–107 in `models/radio_mapping.dart`
+Lines 113–113 in `models/radio_mapping.dart`
 
 ## Relationships
 

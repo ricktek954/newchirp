@@ -5897,7 +5897,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                   child: Text(
                     _radioMappings
                         .map(
-                          (model) => '${model.name}: ${model.mappings.length}',
+                          (model) => '${model.name}: ${model.usedMappingCount}',
                         )
                         .join('  •  '),
                     overflow: TextOverflow.ellipsis,

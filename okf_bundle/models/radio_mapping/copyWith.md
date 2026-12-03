@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:models"
   - "domain:radio_mapping.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:11Z"
+timestamp: "2026-12-03T17:57:52Z"
 concept_id: models/radio_mapping/copyWith
 language: dart
 ---
@@ -31,7 +31,7 @@ RadioMappingModelcopyWith({List<RadioMappingEntry>? mappings})
 Copy with a new list of mappings (zones/banks).
 
 ## Source
-Lines 75–75 in `models/radio_mapping.dart`
+Lines 81–81 in `models/radio_mapping.dart`
 
 ## Relationships
 
