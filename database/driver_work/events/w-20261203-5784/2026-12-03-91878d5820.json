@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 19:56:36",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:d5ef1d466",
+  "item": "w-20261203-5784",
+  "occurred_at": "2026-12-03",
+  "summary": "Shipped document tabs and the app-wide Cmd/Ctrl+T shortcut in Linux 1.0.86"
+}

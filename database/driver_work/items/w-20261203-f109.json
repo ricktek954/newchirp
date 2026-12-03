@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-03 19:56:32",
+  "kind": "bug",
+  "manufacturer": "NewChirp",
+  "model": "Desktop app",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "desktop:367bd580f",
+  "status": "released",
+  "summary": "The banks and zones toolbar counted the driver-provided empty New zone entry, so creating the first channel-bearing zone did not change the displayed count. The count now includes only mappings that contain channels.",
+  "title": "Zone count includes the empty spare entry",
+  "uid": "w-20261203-f109"
+}

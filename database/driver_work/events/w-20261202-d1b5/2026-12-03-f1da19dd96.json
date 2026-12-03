@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 19:56:50",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:d5ef1d466",
+  "item": "w-20261202-d1b5",
+  "occurred_at": "2026-12-03",
+  "summary": "Shipped the read-only Quansheng UV-K10 Pro profile in Linux 1.0.86"
+}

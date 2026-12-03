@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-01
+Last updated: 2026-12-03
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,6 +8,28 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.86` is live from source commit `d5ef1d466`. It adds document
+  tabs for several radios or files at once, fixes the app-wide
+  Cmd/Ctrl+T shortcut and the zone count including the empty spare entry,
+  and adds read-only profiles for Moonraker Metis, QYT KT-780 Plus,
+  Quansheng UV-K10 Pro, and UV-K5 IJV VN3.x firmware. It also enables
+  automatic UV-5RM Plus v2 detection, reads Retevis RA79 without optional
+  calibration blocks, fixes FTX-1 tone reads and MW tone codes, probes CAT
+  baud rates for FT-991A/FTX-1 writes, and improves TK-359 no-op write and
+  470.000 MHz test-channel handling. Verification: analyzer clean; all 271
+  Flutter tests with the bundled Python 3.13 runtime; 774 bundled Python
+  tests with two fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC
+  `2.18`; the bundle-driver gate loaded 666 models across 75 vendors with
+  zero problems and preserved all 80 NewChirp IDs; every package embeds
+  version `1.0.86` and CHIRP `f28d9202`, keeps NewChirp drivers in the
+  dedicated folder, and omits GLVND/EGL/GLES loaders; DEB and AppImage
+  Xvfb smoke tests and AppImage host launches under Wayland and X11 passed;
+  local and server hashes matched; all public downloads returned HTTP 200;
+  and the Linux platform manifest reports `1.0.86`. Package SHA-256 values:
+  `a091837a657a17b58bb92657f10cc556443dd80f5d2a66e6afb41c1fff0a03ef`,
+  `b44783bc924681865e3c40b506df51d8074f39f2a753ff8869efbef10e6be27d`,
+  `843bbf3f524022cf3de1f917977a570de5131b03ec023068101920353dd305e2`,
+  and `c63f1a5f314665efb362577d5524e64e343de8f9fd72f1c816738ebd52102ce9`.
 - Linux `1.0.85` is live from source commit `8da66a319`. It makes the
   IC-41S send the CS-41S initialize and model-identify sequence, retries
   short 5RH Pro read blocks without rejecting the echoed block prefix,

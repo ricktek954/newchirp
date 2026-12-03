@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 19:57:04",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:d5ef1d466",
+  "item": "w-20261203-f109",
+  "occurred_at": "2026-12-03",
+  "summary": "Shipped the zone count fix in Linux 1.0.86"
+}

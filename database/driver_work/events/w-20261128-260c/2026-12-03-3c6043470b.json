@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 19:56:58",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:d5ef1d466",
+  "item": "w-20261128-260c",
+  "occurred_at": "2026-12-03",
+  "summary": "Shipped the read-only Quansheng UV-K5 IJV VN3.x profile in Linux 1.0.86"
+}

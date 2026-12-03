@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-03 19:56:29",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "Linux desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "desktop:d5ef1d466",
+  "status": "released",
+  "summary": "Published DEB, RPM, AppImage, and Pacman packages from source commit d5ef1d466. This build adds document tabs for opening several radios or files at once with shared channel copy/paste, fixes the Cmd/Ctrl+T shortcut and the zone count including the empty spare entry, and adds read-only profiles for Moonraker Metis, QYT KT-780 Plus, Quansheng UV-K10 Pro, and UV-K5 IJV VN3 firmware. It also enables automatic UV-5RM Plus v2 detection, reads Retevis RA79 without the optional calibration blocks, adds FTX-1 CN00/CN01 tone reads and correct MW tone codes, probes CAT baud rates for FT-991A/FTX-1 writes, and makes TK-359 no-op writes and 470.000 MHz test channels explicit. Verification: analyzer clean; all 271 Flutter tests passed; 774 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 666 models across 75 vendors with zero problems and preserved all 80 NewChirp IDs; all four packages embed version 1.0.86 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local and server SHA-256 values match; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.86. Package SHA-256 values: a091837a657a17b58bb92657f10cc556443dd80f5d2a66e6afb41c1fff0a03ef, b44783bc924681865e3c40b506df51d8074f39f2a753ff8869efbef10e6be27d, 843bbf3f524022cf3de1f917977a570de5131b03ec023068101920353dd305e2, and c63f1a5f314665efb362577d5524e64e343de8f9fd72f1c816738ebd52102ce9.",
+  "title": "Linux 1.0.86 published",
+  "uid": "w-20261203-5fc4"
+}
