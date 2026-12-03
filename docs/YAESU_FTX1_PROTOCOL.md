@@ -90,6 +90,21 @@ uses `MC0;` for the query and treats `MC0nnnnn;` as send-only.
 and the first `MW` silent; the driver had waited for an answer and stopped.
 `AI0;` is now send-only too.
 
+The 2026-12-02 1.0.82 field trace (mailbox UIDs 1206/1207) wrote three TSQL
+repeaters: frequency, name and shift stuck, but every tone read back as none.
+Two errors against the FTX-1 CAT reference (CAT OM 2507-B):
+
+- `CN` reads take both P1 and P2: `CN00;` (CTCSS) or `CN01;` (DCS), answered
+  `CN0 P2 iii;`. The driver sent `CN0;`, which the radio refuses with `?;`.
+- MR/MW P8 numbers the CTCSS modes the opposite way from `CT`: P8 `1` is
+  CTCSS ENC/DEC and `2` is CTCSS ENC, while `CT0 1` is ENC and `CT0 2` is
+  ENC/DEC. The driver wrote Tone and TSQL swapped in `MW`.
+
+The driver now takes the squelch type from MR P8, reads only the tone number
+with `CN00;`/`CN01;`, and writes P8 with the MR/MW numbering. Whether `CT`/`CN`
+sent to a selected memory are stored in that memory (rather than only in its
+memory-tune state) is still unconfirmed on hardware.
+
 Yaesu's documented 50-entry CTCSS table and 104-entry DCS table are included
 in the driver.
 

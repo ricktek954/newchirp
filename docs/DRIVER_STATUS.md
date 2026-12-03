@@ -659,8 +659,17 @@ Last updated: 2026-11-20
   band-plan shift. `MT` tags are padded to 12 characters. The Web
   Programmer had the same faults plus the invalid `MC;` query and a
   one-byte CTCSS image field that clamped tones above 25.5 Hz.
-- Next milestone: physical empty-memory behavior, one controlled memory write,
-  read-back, tone comparison, and repeater-shift verification
+- 2026-12-03 tone fix (field report, macOS 1.0.82, mailbox UIDs
+  1206/1207/1210, radio firmware v0.1.8 / base v1.0.38): first hardware write
+  of three TSQL repeaters kept frequency, name and shift, but tones read back
+  as none and the write check failed. The read sent `CN0;`, which the radio
+  refuses (`CN` reads are `CN00;`/`CN01;`), and `MW` P8 had Tone and TSQL
+  swapped (P8 1 = ENC/DEC, 2 = ENC; `CT` uses the reverse). Desktop and Web
+  Programmer fixed; tone storage through `MC`+`CT`/`CN` still unconfirmed.
+- Hardware so far: frequency, name and repeater shift written and read back
+  on a real radio (not yet power-cycled); tones not yet confirmed.
+- Next milestone: tone write and read-back on hardware after a power cycle,
+  then empty-memory behavior
 - Precedence (2026-11-28): upstream CHIRP after the pin adds a clone-mode
   `Yaesu_FTX-1` driver with the same ID. NewChirp's live CAT driver keeps
   the ID and replaces it on any pin (`test/newchirp_precedence_test.py`).

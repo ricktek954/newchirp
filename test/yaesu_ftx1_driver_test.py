@@ -28,6 +28,11 @@ def _load_bridge():
     return bridge
 
 
+# FTX-1 CAT reference: MR/MW P8 and CT P2 number the CTCSS modes differently.
+MR_P8 = {"": "0", "TSQL": "1", "Tone": "2", "DTCS": "3"}
+CT_P2 = {"": "0", "Tone": "1", "TSQL": "2", "DTCS": "3"}
+
+
 class FakeFTX1Serial:
     def __init__(self, ack_ai=True):
         self.timeout = 0.35
@@ -44,18 +49,18 @@ class FakeFTX1Serial:
                 "mode": "4",
                 "shift": "2",
                 "name": "146.94 RPT",
-                "sql": "2",
-                "tone_kind": "0",
-                "tone_index": 22,
+                "tmode": "TSQL",
+                "ctcss": 22,
+                "dcs": 0,
             },
             37: {
                 "freq": 446_006_250,
                 "mode": "B",
                 "shift": "0",
                 "name": "PMR 01",
-                "sql": "0",
-                "tone_kind": "0",
-                "tone_index": 0,
+                "tmode": "",
+                "ctcss": 0,
+                "dcs": 0,
             },
         }
 
@@ -73,7 +78,7 @@ class FakeFTX1Serial:
                 number,
                 record["freq"],
                 record["mode"],
-                record["sql"],
+                MR_P8[record["tmode"]],
                 record["shift"],
             )
         )
@@ -100,19 +105,19 @@ class FakeFTX1Serial:
             else:
                 self._ack("MT%05i%s" % (number, record["name"]))
         elif re.fullmatch(r"CT0;", command):
-            self._ack("CT0%s" % self.memories[self.active]["sql"])
-        elif re.fullmatch(r"CN0;", command):
+            self._ack("CT0%s" % CT_P2[self.memories[self.active]["tmode"]])
+        elif re.fullmatch(r"CN0[01];", command):
+            # CN reads take P1 and P2; the bare "CN0;" is refused.
             record = self.memories[self.active]
-            self._ack(
-                "CN0%s%03i"
-                % (record["tone_kind"], record["tone_index"])
-            )
-        elif re.fullmatch(r"CT0[0-5];", command):
+            key = "dcs" if command[3] == "1" else "ctcss"
+            self._ack("CN0%s%03i" % (command[3], record[key]))
+        elif re.fullmatch(r"CT0[0-3];", command):
             # Set commands are silent on a real FTX-1 (CAT reference).
-            self.memories[self.active]["sql"] = command[3]
+            tmode = {v: k for k, v in CT_P2.items()}[command[3]]
+            self.memories[self.active]["tmode"] = tmode
         elif re.fullmatch(r"CN0[01]\d{3};", command):
-            self.memories[self.active]["tone_kind"] = command[3]
-            self.memories[self.active]["tone_index"] = int(command[4:7])
+            key = "dcs" if command[3] == "1" else "ctcss"
+            self.memories[self.active][key] = int(command[4:7])
         elif re.fullmatch(r"MW\d{5}\d{9}[+-]\d{4}[01]{2}[0-9A-F]1[0-5]00[012];", command):
             number = int(command[2:7])
             if self.reject_writes:
@@ -125,9 +130,9 @@ class FakeFTX1Serial:
                 "mode": command[23],
                 "shift": command[28],
                 "name": self.memories.get(number, {}).get("name", ""),
-                "sql": command[25],
-                "tone_kind": "0",
-                "tone_index": 0,
+                "tmode": {v: k for k, v in MR_P8.items()}[command[25]],
+                "ctcss": 0,
+                "dcs": 0,
             }
             if int(command[7:16]) == 0:
                 del self.memories[number]
@@ -214,8 +219,45 @@ class YaesuFTX1Test(unittest.TestCase):
         stored = serial.memories[37]
         self.assertEqual(stored["freq"], 446_031_250)
         self.assertEqual(stored["name"], "PMR 06")
-        self.assertEqual(stored["sql"], "1")
-        self.assertEqual(stored["tone_index"], 18)
+        self.assertEqual(stored["tmode"], "Tone")
+        self.assertEqual(stored["ctcss"], 18)
+        # MW P8 2 is "CTCSS ENC" (encode only); CT 1 is the same mode.
+        self.assertIn("MW00037446031250+000000B12000;", serial.commands)
+        self.assertIn("CT01;", serial.commands)
+
+    def test_repeater_tones_round_trip(self):
+        # Field report (1.0.82, mailbox UID 1206): three TSQL repeaters
+        # read back with no tone. MW P8 had Tone and TSQL swapped, and the
+        # read sent "CN0;", which the radio refuses (CN reads take P1 P2).
+        serial = FakeFTX1Serial()
+        radio = self.radio_class(serial)
+        for number, freq, tmode, value in (
+            (3, 146_940_000, "TSQL", 192.8),
+            (4, 147_180_000, "Tone", 103.5),
+            (5, 440_400_000, "DTCS", 23),
+        ):
+            memory = radio.get_memory(number)
+            memory.empty = False
+            memory.freq = freq
+            memory.mode = "FM"
+            memory.duplex = "+"
+            memory.offset = 600_000
+            memory.tmode = tmode
+            if tmode == "DTCS":
+                memory.dtcs = value
+            else:
+                memory.rtone = memory.ctone = value
+            radio.set_memory(memory)
+            again = radio.get_memory(number)
+            self.assertEqual(again.tmode, tmode)
+            if tmode == "DTCS":
+                self.assertEqual(again.dtcs, value)
+            else:
+                self.assertEqual(again.rtone, value)
+        self.assertIn("MW00003146940000+000000411001;", serial.commands)
+        self.assertNotIn("CN0;", serial.commands)
+        self.assertIn("CN00;", serial.commands)
+        self.assertIn("CN01;", serial.commands)
 
     def test_write_does_not_wait_for_set_answers(self):
         # Field report (1.0.79, mailbox UID 1107): ID answered, AI0 and MW
@@ -241,7 +283,7 @@ class YaesuFTX1Test(unittest.TestCase):
         memory.offset = 600_000
         radio.set_memory(memory)
         writes = [c for c in serial.commands if c.startswith("MW")]
-        self.assertEqual(writes, ["MW00001146760000+000000412002;"])
+        self.assertEqual(writes, ["MW00001146760000+000000411002;"])
         again = radio.get_memory(1)
         self.assertEqual((again.freq, again.duplex, again.offset),
                          (146_760_000, "-", 600_000))

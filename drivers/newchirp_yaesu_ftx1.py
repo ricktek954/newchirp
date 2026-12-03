@@ -62,6 +62,12 @@ DCS_CODES = (
 
 SET_SETTLE_SECONDS = 0.05
 
+# MR/MW P8 and the CT command number the CTCSS modes differently (FTX-1 CAT
+# reference): MR/MW 1 = ENC/DEC, 2 = ENC; CT 1 = ENC, 2 = ENC/DEC.
+TMODE_TO_MEMORY = {"": "0", "TSQL": "1", "Tone": "2", "DTCS": "3"}
+MEMORY_TO_TMODE = {value: key for key, value in TMODE_TO_MEMORY.items()}
+TMODE_TO_CT = {"": "0", "Tone": "1", "TSQL": "2", "DTCS": "3"}
+
 
 def _read_command(pipe, command, timeout=0.8):
     pipe.reset_input_buffer()
@@ -283,32 +289,30 @@ class YaesuFTX1Radio(
             return response[2:8]
         return None
 
-    def _memory_tone(self, number, tone_mode):
+    def _memory_tone(self, number, tmode):
+        """Return the CTCSS tone or DCS code stored in memory @number.
+
+        The squelch type comes from MR P8; only the tone number needs the
+        channel selected. CN reads take P1 (main) and P2 (0 CTCSS, 1 DCS):
+        the 1.0.82 field trace (mailbox UID 1206) shows "CN0;" refused.
+        """
+        kind = "1" if tmode == "DTCS" else "0"
         previous = self._active_channel()
         try:
             self._send("MC0%05i;" % number)
-            sql_type = self._command("CT0;")
-            if not sql_type:
-                return "", None, None, "NN"
-            sql_code = int(sql_type[-1], 16)
-            if sql_code not in (1, 2, 3):
-                return "", None, None, "NN"
-            tone = self._command("CN0;")
-            if not tone.startswith("CN") or len(tone) < 3:
-                return "", None, None, "NN"
-            kind = int(tone[2], 16)
-            index = int(tone[4:7], 10)
-            if sql_code in (1, 2) and kind == 0 and index < len(CTCSS_TONES):
-                value = CTCSS_TONES[index]
-                if sql_code == 1:
-                    return "Tone", value, None, "NN"
-                return "TSQL", value, value, "NN"
-            if sql_code == 3 and kind == 1 and index < len(DCS_CODES):
-                return "DTCS", None, None, "NN", DCS_CODES[index]
+            tone = self._command("CN0%s;" % kind)
         finally:
             if previous:
                 self._send("MC%s;" % previous)
-        return "", None, None, "NN"
+        if (
+            len(tone) != 7
+            or tone[:4] != "CN0" + kind
+            or not tone[4:7].isdigit()
+        ):
+            return None
+        index = int(tone[4:7])
+        table = DCS_CODES if kind == "1" else CTCSS_TONES
+        return table[index] if index < len(table) else None
 
     def get_memory(self, number):
         if not 1 <= number <= 999:
@@ -339,18 +343,16 @@ class YaesuFTX1Radio(
             memory.offset = 0
         memory.name = self._tag_read(number)
 
-        tone_mode = response[25]
-        if tone_mode in ("1", "2", "3"):
-            tone = self._memory_tone(number, tone_mode)
-            if len(tone) == 5:
-                memory.tmode, _tx, _rx, memory.dtcs_polarity, dtcs = tone
-                memory.dtcs = dtcs
-            else:
-                memory.tmode, tx_tone, rx_tone, memory.dtcs_polarity = tone
-                if tx_tone is not None:
-                    memory.rtone = tx_tone
-                if rx_tone is not None:
-                    memory.ctone = rx_tone
+        tmode = MEMORY_TO_TMODE.get(response[25], "")
+        if tmode:
+            value = self._memory_tone(number, tmode)
+            if value is not None:
+                memory.tmode = tmode
+                if tmode == "DTCS":
+                    memory.dtcs = value
+                else:
+                    memory.rtone = value
+                    memory.ctone = value
         return memory
 
     @staticmethod
@@ -376,8 +378,7 @@ class YaesuFTX1Radio(
                     raise errors.RadioError(
                         "FTX-1 does not support CTCSS %.1f Hz" % memory.rtone
                     )
-                sql_code = 1 if memory.tmode == "Tone" else 2
-                self._set("CT0%i;" % sql_code)
+                self._set("CT0%s;" % TMODE_TO_CT[memory.tmode])
                 self._set("CN00%03i;" % index)
             elif memory.tmode == "DTCS":
                 try:
@@ -412,12 +413,7 @@ class YaesuFTX1Radio(
             "2" if memory.duplex == "-" else "0"
         )
         mode = MODE_TO_RADIO.get(memory.mode, "4")
-        tone_mode = {
-            "": "0",
-            "Tone": "1",
-            "TSQL": "2",
-            "DTCS": "3",
-        }.get(memory.tmode, "0")
+        tone_mode = TMODE_TO_MEMORY.get(memory.tmode, "0")
         self._memory_write(number, int(memory.freq), mode, tone_mode, shift)
         tag = str(memory.name).encode("ascii", errors="replace")[:12]
         self._set("MT%05i%-12s;" % (number, tag.decode("ascii")))
