@@ -5,7 +5,7 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1796304148410192585,
+      "mtime_ns": 1796326852214609620,
       "hash": "67110c2f4ac327c3a9cde4c1f8ae5f4b4acf78c0ed8145f89a4b5fb38178027e",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
@@ -137,7 +137,7 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1796304148377564680,
+      "mtime_ns": 1796326852180539007,
       "hash": "d801ed8d82643c751256329113a5f2ca46a723d5c3177e7405147045e0e3a6ff",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
@@ -263,7 +263,7 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1796304148388741258,
+      "mtime_ns": 1796326852190941549,
       "hash": "8a99aca51f9c6fabb7bdcea7e70e561aa90e7b2d585d19be9fe3fb454ddf601e",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
@@ -389,7 +389,7 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1796304148400527750,
+      "mtime_ns": 1796326852203198958,
       "hash": "e3cc9852463622d2dd348e4c979976729a1d4708077925bfa240bd14597f4acb",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
@@ -643,6 +643,25 @@
         "models/radio_channel/useGmrsReceiveChannel",
         "models/radio_channel/validate",
         "models/radio_channel"
+      ]
+    },
+    "models/radio_mapping.dart": {
+      "path": "models/radio_mapping.dart",
+      "mtime_ns": 1796320672375314932,
+      "hash": "48372e68effbbf2ee9607a57a813402c284fd2323b4ced8f00495c44cb185f33",
+      "concept_ids": [
+        "models/radio_mapping/RadioMappingEntry",
+        "models/radio_mapping/RadioMappingModel",
+        "models/radio_mapping/copyWith",
+        "models/radio_mapping/mappingRangeAt",
+        "models/radio_mapping/radioMappingsFromJson",
+        "models/radio_mapping/radioMappingsSignature",
+        "models/radio_mapping/radioMappingsToJson",
+        "models/radio_mapping/remapLocations",
+        "models/radio_mapping/remapRadioMappingLocations",
+        "models/radio_mapping/retainingChannels",
+        "models/radio_mapping/toJson",
+        "models/radio_mapping"
       ]
     },
     "models/repeater_counties.dart": {
@@ -1176,29 +1195,10 @@
         "widgets/radio_model_picker"
       ]
     },
-    "models/radio_mapping.dart": {
-      "path": "models/radio_mapping.dart",
-      "mtime_ns": 1796320672375314932,
-      "hash": "48372e68effbbf2ee9607a57a813402c284fd2323b4ced8f00495c44cb185f33",
-      "concept_ids": [
-        "models/radio_mapping",
-        "models/radio_mapping/RadioMappingEntry",
-        "models/radio_mapping/RadioMappingModel",
-        "models/radio_mapping/radioMappingsFromJson",
-        "models/radio_mapping/radioMappingsToJson",
-        "models/radio_mapping/radioMappingsSignature",
-        "models/radio_mapping/mappingRangeAt",
-        "models/radio_mapping/remapRadioMappingLocations",
-        "models/radio_mapping/remapLocations",
-        "models/radio_mapping/copyWith",
-        "models/radio_mapping/toJson",
-        "models/radio_mapping/retainingChannels"
-      ]
-    },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1796320672377267257,
-      "hash": "0499381e7e59e453e9599ed6a55edc6c205b914f4affc9b5d258f930014669a1",
+      "mtime_ns": 1796326850076137722,
+      "hash": "36e2b6dffb8264585ae0fa83339b3fa78b8bee8810f22c911cef77962d42047e",
       "concept_ids": [
         "main",
         "main/WindowStateManager",
@@ -11449,5 +11449,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-03T17:57:54Z"
+  "generated_at": "2026-12-03T19:40:52Z"
 }
