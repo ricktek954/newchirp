@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 12:07:33",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:06da6e6c6061bf4fbef8b7e8349dd897759f14858fb197f20840334614fd82c1",
+  "item": "w-20261203-d857",
+  "occurred_at": "2026-12-03",
+  "summary": "Retevis RA79 CPS (FCC/CE zips, same Setup Factory 9 installer) unpacked offline: it is Quansheng's PSCPS UV-K5 CPS (sha256 06da6e6c...). Same 0x0514/0x051B protocol as CHIRP; reads channels in 16-byte reads and settings below 0x1D00 only, never 0x1D00-0x1FFF calibration. Failure at ~20 s fits a refused calibration block"
+}

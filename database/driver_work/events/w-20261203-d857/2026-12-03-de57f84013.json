@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 12:07:33",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:7f55f9a66",
+  "item": "w-20261203-d857",
+  "occurred_at": "2026-12-03",
+  "summary": "RA79 read keeps a refused calibration block (>=0x1D00) blank instead of failing; refused blocks below 0x1D00 name their address; 2 new tests fail on the old code; 771 Python tests pass"
+}

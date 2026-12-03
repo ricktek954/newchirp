@@ -1052,7 +1052,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### RA79
 
-- **#w-20261203-d857 bug | investigating | normal:** Memory download incomplete after UV-K5 hello (Windows 1.0.82)
+- **#w-20261203-d857 bug | fix_committed | normal:** Memory download incomplete after UV-K5 hello (Windows 1.0.82)
   Stock CHIRP uvk5 RA79Radio: hello answered, first read block wrong length. Firmware not captured. Retevis CPS is email-gated (download link sent by email), not fetched.
   Source: `email` mailbox:UID1204
 
