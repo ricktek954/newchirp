@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:radio_image_store.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T08:58:48Z"
+timestamp: "2026-12-03T13:15:50Z"
 concept_id: services/radio_image_store/pathForDocument
 language: dart
 ---
@@ -31,7 +31,7 @@ StringpathForDocument(String model, int documentId)
 Where one document's image is kept (model name plus document number).
 
 ## Source
-Lines 37–37 in `services/radio_image_store.dart`
+Lines 53–53 in `services/radio_image_store.dart`
 
 ## Relationships
 

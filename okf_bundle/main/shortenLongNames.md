@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:17Z"
+timestamp: "2026-12-03T13:16:52Z"
 concept_id: main/shortenLongNames
 language: dart
 ---
@@ -31,7 +31,7 @@ Cut every channel name that is longer than the radio allows, after the
 operator confirms a preview. One undo step restores all of them.
 
 ## Source
-Lines 2280–2280 in `main.dart`
+Lines 2469–2469 in `main.dart`
 
 ## Relationships
 

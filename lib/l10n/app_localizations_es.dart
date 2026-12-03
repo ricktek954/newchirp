@@ -2384,4 +2384,29 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get uiIncludeTheRadioImageHelp =>
       'Contiene los canales y ajustes de esta radio, para que el desarrollador vea exactamente lo que leyó NewChirp. Desmárquelo si la radio contiene frecuencias que no puede compartir.';
+
+  @override
+  String get tabNew => 'Nueva pestaña';
+
+  @override
+  String get tabClose => 'Cerrar pestaña';
+
+  @override
+  String get tabKeep => 'Mantener pestaña';
+
+  @override
+  String tabCloseUnsavedTitle(String name) {
+    return '¿Cerrar $name?';
+  }
+
+  @override
+  String get tabCloseUnsavedBody =>
+      'Esta pestaña tiene cambios sin guardar. Al cerrarla se descartan.';
+
+  @override
+  String get tabUnsavedChanges => 'Cambios sin guardar';
+
+  @override
+  String get tabWaitForOperation =>
+      'Espere a que termine la operación en curso';
 }

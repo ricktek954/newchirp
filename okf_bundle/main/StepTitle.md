@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:17Z"
+timestamp: "2026-12-03T13:16:52Z"
 concept_id: main/StepTitle
 language: dart
 ---
@@ -27,7 +27,7 @@ class _StepTitle
 - `build`
 
 ## Source
-Lines 12567–12604 in `main.dart`
+Lines 13048–13085 in `main.dart`
 
 ## Relationships
 

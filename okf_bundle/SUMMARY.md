@@ -1,45 +1,45 @@
 ---
-description: 'Top-level OKF summary: 1176 concepts across 5 domains and 39 modules'
+description: 'Top-level OKF summary: 1193 concepts across 5 domains and 39 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-03T12:46:35Z'
+timestamp: '2026-12-03T13:17:57Z'
 title: okf_bundle — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle — Knowledge Summary
 
-> OKF v0.2 bundle | 1,176 concepts | 5 domains | 39 modules
+> OKF v0.2 bundle | 1,193 concepts | 5 domains | 39 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 1,022 |
-| Class | 106 |
+| Function | 1,037 |
+| Class | 108 |
 | Module | 39 |
 | Enum | 9 |
 
 | Language | Concepts |
 |----------|----------|
-| dart | 1,176 |
+| dart | 1,193 |
 
 ## Domain Map
 
 Use these links to navigate the bundle or prime an AI agent with focused context.
 
-### [l10n](l10n/index.md) — 479 concepts
+### [l10n](l10n/index.md) — 483 concepts
 
-- [l10n/app_localizations](l10n/app_localizations/index.md) (124 concepts)
-- [l10n/app_localizations_en](l10n/app_localizations_en/index.md) (118 concepts)
-- [l10n/app_localizations_es](l10n/app_localizations_es/index.md) (118 concepts)
-- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (118 concepts)
+- [l10n/app_localizations](l10n/app_localizations/index.md) (125 concepts)
+- [l10n/app_localizations_en](l10n/app_localizations_en/index.md) (119 concepts)
+- [l10n/app_localizations_es](l10n/app_localizations_es/index.md) (119 concepts)
+- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (119 concepts)
 - [l10n/l10n](l10n/l10n/index.md) (1 concepts)
 
-### [main.dart](main.dart/index.md) — 255 concepts
+### [main.dart](main.dart/index.md) — 267 concepts
 
-- [main](main/index.md) (255 concepts)
+- [main](main/index.md) (267 concepts)
 
 ### [models](models/index.md) — 114 concepts
 
@@ -53,7 +53,7 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 - [models/repeater_regions](models/repeater_regions/index.md) (5 concepts)
 - *…and 1 more modules*
 
-### [services](services/index.md) — 263 concepts
+### [services](services/index.md) — 264 concepts
 
 - [services/radio_bridge](services/radio_bridge/index.md) (58 concepts)
 - [services/module_sandbox](services/module_sandbox/index.md) (36 concepts)
@@ -80,8 +80,8 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 
 | Concept | Type | Module | Description |
 |---------|------|--------|-------------|
-| [_installLinuxUpdate](/services/update_installer/installLinuxUpdate.md) | Function | `services/update_installer.dart` | Installs the downloaded .deb/.rpm/etc. through a small helpe… |
 | [toString](/services/update_installer/toString.md) | Function | `services/update_installer.dart` | Installs the downloaded .deb/.rpm/etc. through a small helpe… |
+| [_installLinuxUpdate](/services/update_installer/installLinuxUpdate.md) | Function | `services/update_installer.dart` | Installs the downloaded .deb/.rpm/etc. through a small helpe… |
 | [buildReport](/services/diagnostic_log/buildReport.md) | Function | `services/diagnostic_log.dart` | Text of recent entries for a bug report, newest last, cut to… |
 | [_channelFromDefinition](/models/marine_channels/channelFromDefinition.md) | Function | `models/marine_channels.dart` | One marine channel as a radio channel. Receive-only channels… |
 | [submit](/services/diagnostic_log/submit.md) | Function | `services/diagnostic_log.dart` | Sends a bug report (with the diagnostic log and, optionally,… |

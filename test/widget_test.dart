@@ -2659,6 +2659,109 @@ void main() {
     expect(find.text('44'), findsWidgets);
   });
 
+  testWidgets('tabs keep separate channel lists and share the clipboard', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(testApp());
+    await tester.pumpAndSettle();
+    await openGmrsStarter(tester);
+    expect(find.byKey(const ValueKey('document-tab-1')), findsNothing);
+
+    // Copy a channel in the first document.
+    var gesture = await tester.startGesture(
+      tester.getCenter(find.text('GMRS 1')),
+      buttons: kSecondaryMouseButton,
+    );
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Copy'));
+    await tester.pumpAndSettle();
+
+    // A second tab opens empty; the first keeps its list.
+    await tester.tap(find.text('New'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('New tab'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('document-tab-1')), findsOneWidget);
+    expect(find.byKey(const ValueKey('document-tab-2')), findsOneWidget);
+    expect(find.text('GMRS 1'), findsNothing);
+    expect(find.text('What would you like to do?'), findsOneWidget);
+
+    // Paste the channel copied in the first tab over GMRS 2 in the second.
+    await openGmrsStarter(tester);
+    gesture = await tester.startGesture(
+      tester.getCenter(find.text('GMRS 2')),
+      buttons: kSecondaryMouseButton,
+    );
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Paste'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Overwrite channel'));
+    await tester.pumpAndSettle();
+    expect(find.text('GMRS 1'), findsNWidgets(2));
+    expect(find.text('GMRS 2'), findsNothing);
+
+    // Back to the first tab: its own channels are untouched.
+    await tester.tap(find.byKey(const ValueKey('document-tab-1')));
+    await tester.pumpAndSettle();
+    expect(find.text('GMRS 1'), findsOneWidget);
+    expect(find.text('GMRS 2'), findsOneWidget);
+  });
+
+  testWidgets('closing a tab with unsaved changes asks first', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(testApp());
+    await tester.pumpAndSettle();
+    await openGmrsStarter(tester);
+    // An edit leaves the first document with unsaved changes.
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.text('GMRS 1')),
+      buttons: kSecondaryMouseButton,
+    );
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Duplicate').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('New'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('New tab'));
+    await tester.pumpAndSettle();
+
+    final firstTab = find.byKey(const ValueKey('document-tab-1'));
+    await tester.tap(
+      find.descendant(of: firstTab, matching: find.byIcon(Icons.close)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Keep tab'), findsOneWidget);
+    await tester.tap(find.text('Keep tab'));
+    await tester.pumpAndSettle();
+    expect(firstTab, findsOneWidget);
+
+    await tester.tap(
+      find.descendant(of: firstTab, matching: find.byIcon(Icons.close)),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Close tab'));
+    await tester.pumpAndSettle();
+    // One document left: the tab strip goes away.
+    expect(firstTab, findsNothing);
+    expect(find.byKey(const ValueKey('document-tab-2')), findsNothing);
+    expect(find.text('GMRS 1'), findsNothing);
+  });
+
   testWidgets('right-click can copy and paste a channel row', (tester) async {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;

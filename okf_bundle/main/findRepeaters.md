@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:17Z"
+timestamp: "2026-12-03T13:16:52Z"
 concept_id: main/findRepeaters
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_findRepeaters_findRepeaters
 Opens Find Repeaters and adds the chosen repeaters as channels.
 
 ## Source
-Lines 2620–2620 in `main.dart`
+Lines 2809–2809 in `main.dart`
 
 ## Relationships
 

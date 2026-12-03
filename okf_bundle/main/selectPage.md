@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:17Z"
+timestamp: "2026-12-03T13:16:52Z"
 concept_id: main/selectPage
 language: dart
 ---
@@ -30,7 +30,7 @@ void_selectPage(int page)
 Switches sidebar page; the Radio Settings page (4) also loads settings.
 
 ## Source
-Lines 2930–2930 in `main.dart`
+Lines 3119–3119 in `main.dart`
 
 ## Relationships
 

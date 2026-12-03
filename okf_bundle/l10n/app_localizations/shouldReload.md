@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:18Z"
+timestamp: "2026-12-03T13:14:47Z"
 concept_id: l10n/app_localizations/shouldReload
 language: dart
 ---
@@ -24,7 +24,7 @@ boolshouldReload(_AppLocalizationsDelegate old)
 ```
 
 ## Source
-Lines 3890–3890 in `l10n/app_localizations.dart`
+Lines 3932–3932 in `l10n/app_localizations.dart`
 
 ## Relationships
 

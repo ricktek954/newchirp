@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:17Z"
+timestamp: "2026-12-03T13:16:52Z"
 concept_id: main/loadImageCapabilities
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_loadImageCapabilities_loadImageCapabilities
 Loads the stored image's capabilities (limits, zones) without its channels.
 
 ## Source
-Lines 1410–1410 in `main.dart`
+Lines 1604–1604 in `main.dart`
 
 ## Relationships
 

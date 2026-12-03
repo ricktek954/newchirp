@@ -50,6 +50,7 @@
 - [shortenNamesTitle](shortenNamesTitle.md) — No description provided for @shortenNamesTitle.
 - [shouldReload](shouldReload.md)
 - [sidebarVersion](sidebarVersion.md) — No description provided for @sidebarVersion.
+- [tabCloseUnsavedTitle](tabCloseUnsavedTitle.md) — No description provided for @tabCloseUnsavedTitle.
 - [uiAddSelected2](uiAddSelected2.md) — No description provided for @uiAddSelected2.
 - [uiAndFollowingChannelsMoveDownOne](uiAndFollowingChannelsMoveDownOne.md) — No description provided for @uiAndFollowingChannelsMoveDownOne.
 - [uiAndMoreChannels](uiAndMoreChannels.md) — No description provided for @uiAndMoreChannels.

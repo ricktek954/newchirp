@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:17Z"
+timestamp: "2026-12-03T13:16:52Z"
 concept_id: main/rememberChannelImageBaseline
 language: dart
 ---
@@ -31,7 +31,7 @@ Records the current channel list as matching the radio image (after a read,
 write or image import), so later edits can be detected.
 
 ## Source
-Lines 1126–1126 in `main.dart`
+Lines 1132–1132 in `main.dart`
 
 ## Relationships
 

@@ -9,6 +9,8 @@
 - [_ChannelTable](ChannelTable.md)
 - [_ChannelTableState](ChannelTableState.md)
 - [_ChoiceField](ChoiceField.md)
+- [_DocumentTabButton](DocumentTabButton.md)
+- [_DocumentTabs](DocumentTabs.md)
 - [_EmptyLibrary](EmptyLibrary.md)
 - [_ErrorReportDialog](ErrorReportDialog.md)
 - [_ErrorReportDialogState](ErrorReportDialogState.md)
@@ -47,6 +49,7 @@
 ## Functions
 
 - [_actionErrorPresentation](actionErrorPresentation.md)
+- [_activateTab](activateTab.md) — Makes [tab] the active document (caller wraps this in setState).
 - [_addChannel](addChannel.md) — Adds a channel where the user chooses and opens it in the editor.
 - [_apply](apply.md) — Returns the chosen mode (validating the start location when adding).
 - [_applyBulkChannelDraft](applyBulkChannelDraft.md) — Copies only the fields changed in the bulk draft onto [target].
@@ -68,6 +71,7 @@
 - [_bulkChannelDraftChanged](bulkChannelDraftChanged.md) — True when the bulk-edit draft differs from the starting values in any field.
 - [_cancelMyGmrsSignIn](cancelMyGmrsSignIn.md) — Cancels a pending myGMRS sign-in.
 - [_cancelTransfer](cancelTransfer.md) — Cancels a transfer. During a write it asks first, since stopping mid-write can
+- [_captureActiveTab](captureActiveTab.md) — Parks the active document's state in a tab record.
 - [_changed](changed.md) — Validates typed text against the setting's type and range, and stores it if valid.
 - [_ChannelColumn](ChannelColumn.md)
 - [_channelColumnFilterValue](channelColumnFilterValue.md) — The text a column filter compares against for [channel] in column [columnId].
@@ -86,6 +90,7 @@
 - [_chooseCounties](chooseCounties.md) — Lets the user pick counties to filter the results.
 - [_clampWindowState](clampWindowState.md) — Keeps a saved window position on a display that still exists (screens may
 - [_clearChannelsAtLocations](clearChannelsAtLocations.md) — Clears the channels at [locations] in one undo step (Midland repeater rows are reset).
+- [_closeTab](closeTab.md) — Closes tab [id], asking first if it has unsaved changes.
 - [_columns](columns.md) — Column definitions for the channel table, based on what the radio supports.
 - [_confirmDeleteChannel](confirmDeleteChannel.md) — Asks before deleting a channel (Midland repeater rows are reset instead).
 - [_confirmFileSaveDoesNotWriteRadio](confirmFileSaveDoesNotWriteRadio.md) — Warns that saving a file doesn't write the radio (unless hidden); false if cancelled.
@@ -99,6 +104,7 @@
 - [_defaultPrinterName](defaultPrinterName.md) — The default printer from `lpstat -d`, or null.
 - [_deleteChannelAt](deleteChannelAt.md) — Deletes the channel at [index] (Midland repeater rows are reset instead).
 - [_discardChannelLibraryChanges](discardChannelLibraryChanges.md) — Discards edits by reloading the channel list from the stored radio image.
+- [_DocumentTab](DocumentTab.md)
 - [_downloadAndInstallUpdate](downloadAndInstallUpdate.md) — Downloads and installs an update, unless a transfer or save is running.
 - [_downloadRadio](downloadRadio.md) — Reads the radio (optionally one zone of a live radio), asking before replacing
 - [_duplicateChannel](duplicateChannel.md) — Duplicates the selected channel.
@@ -113,6 +119,7 @@
 - [_friendlyActionError](friendlyActionError.md) — Error text with platform advice for common causes: macOS privacy blocks on a
 - [_glossaryTerms](glossaryTerms.md)
 - [_handleFocusChange](handleFocusChange.md) — On leaving the box, puts back the formatted value if the text isn't that number.
+- [_hasTabImage](hasTabImage.md)
 - [_headerCell](headerCell.md) — Header cell: draggable label, filter box and resize handle.
 - [_importChirpImage](importChirpImage.md) — Imports channels from a CHIRP .img file and stores it as the model's radio image.
 - [_insertChannelAt](insertChannelAt.md) — Inserts a new channel at [location], shifting later channels down if needed.
@@ -136,6 +143,7 @@
 - [_moveColumn](moveColumn.md) — Moves a column to where it was dropped and reports the new order.
 - [_newChannelAt](newChannelAt.md) — A blank channel at [location] with the radio's defaults (Midland and GM-32
 - [_newLibrary](newLibrary.md) — Starts a new, empty channel list.
+- [_newTab](newTab.md) — Opens an empty document in a new tab; the cable port carries over.
 - [_nextChannelLocation](nextChannelLocation.md) — First free memory slot within the radio's range, or null when full.
 - [_noteRepeaterRowKept](noteRepeaterRowKept.md) — Explains that a Midland repeater row was kept because the radio needs it.
 - [_numericColumnFilter](numericColumnFilter.md) — Columns whose filter compares numbers (frequency) rather than text.
@@ -143,6 +151,7 @@
 - [_openLibraryFile](openLibraryFile.md) — Open dialog for a CHIRP image, CSV or MOTOTRBO XML file; loads it as the channel list.
 - [_openRadioConnection](openRadioConnection.md) — Opens the Radio Connection page and loads the model catalog if needed.
 - [_openRadioSettings](openRadioSettings.md) — Opens Radio Settings and loads them from the stored image.
+- [_parkActiveTab](parkActiveTab.md) — Stores the active document in [_tabs] (adding the first tab if needed).
 - [_pasteChannelsAtLocation](pasteChannelsAtLocation.md) — Pastes the clipboard starting at [location], asking before overwriting
 - [_preferencesChanged](preferencesChanged.md) — Saves the search settings 250 ms after the last change.
 - [_prepareRestoredRadio](prepareRestoredRadio.md) — After a restored selection: refreshes ports and loads that model's details.
@@ -171,6 +180,7 @@
 - [_saveEditedChannel](saveEditedChannel.md) — Puts an edited channel into the list, applying the chosen location-conflict action.
 - [_savePreferencesNow](savePreferencesNow.md) — Saves the search settings now, queued after any save already running.
 - [_saveRadioSelection](saveRadioSelection.md) — Remembers the chosen radio model and port. Errors are ignored.
+- [_saveTabImage](saveTabImage.md)
 - [_scheduleSave](scheduleSave.md) — Saves the window state 400 ms after the last move/resize, not on every pixel.
 - [_search](search.md) — Runs the search with the chosen provider (a ZIP code in the filter box
 - [_searchAmateurInstead](searchAmateurInstead.md) — Switches the search to RepeaterBook amateur repeaters.
@@ -206,8 +216,10 @@
 - [_stopTransferHeartbeat](stopTransferHeartbeat.md) — Stops the transfer heartbeat.
 - [_submit](submit.md) — Validates the email address, then sends the report.
 - [_switchRadioZone](switchRadioZone.md) — Switches to another zone/band of the radio image, asking first if there are
+- [_switchTab](switchTab.md) — Switches to tab [id].
 - [_syncMenuState](syncMenuState.md) — Tells the native menu whether Undo and Redo are available.
 - [_systemPrinters](systemPrinters.md) — Printer names from `lpstat -p` (macOS/Linux CUPS); empty if none or on error.
+- [_tabImagePath](tabImagePath.md) — The image kept for [model] in the active tab. The first tab keeps the
 - [_task](task.md) — Runs [action] with the busy indicator and [label] as the status; any error
 - [_transferTask](transferTask.md) — Like [_task] for radio transfers: shows progress, allows cancel, starts the
 - [_undo](undo.md) — Undoes the last change.

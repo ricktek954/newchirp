@@ -2355,4 +2355,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get uiIncludeTheRadioImageHelp =>
       'It holds this radio\'s channels and settings, so the developer can see exactly what NewChirp read. Untick it if the radio holds frequencies you can\'t share.';
+
+  @override
+  String get tabNew => 'New tab';
+
+  @override
+  String get tabClose => 'Close tab';
+
+  @override
+  String get tabKeep => 'Keep tab';
+
+  @override
+  String tabCloseUnsavedTitle(String name) {
+    return 'Close $name?';
+  }
+
+  @override
+  String get tabCloseUnsavedBody =>
+      'This tab has unsaved changes. Closing it discards them.';
+
+  @override
+  String get tabUnsavedChanges => 'Unsaved changes';
+
+  @override
+  String get tabWaitForOperation => 'Wait for the current operation to finish';
 }

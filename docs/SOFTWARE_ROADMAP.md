@@ -86,6 +86,16 @@ as a development artifact; the release build is the clean-machine package.
 - [x] Added right-click copy, cut, paste, and duplicate actions in the channel
   table.
 - [x] Added multi-row copy, cut, and contiguous paste for selected channels.
+- [x] Added document tabs (2026-12-03): **New > New tab** or Cmd/Ctrl+T
+  opens another radio or file beside the current one. Tabs appear only when
+  asked for (reading a radio or opening a file still replaces the current
+  tab); each keeps its own channels, radio model, port, image, settings and
+  undo history, and the channel clipboard is shared so channels copy between
+  radios. Tabs other than the first keep their own image file, so two tabs of
+  the same model never share one. Requested by email (mailbox UID 1141) and
+  on the forum ("Managing multiple radios and using tabs?").
+- [ ] Check channels pasted from another radio against the target radio's
+  bands and features when they are pasted, not only at write time.
 - [x] Added right-click **Clear channel**, which marks that memory slot to be
   cleared on the next radio write.
 - [x] Added undo/redo with Cmd/Ctrl+Z / Cmd/Ctrl+Shift+Z keyboard shortcuts and

@@ -2394,4 +2394,28 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get uiIncludeTheRadioImageHelp =>
       'Elle contient les canaux et réglages de cette radio, pour que le développeur voie exactement ce que NewChirp a lu. Décochez-la si la radio contient des fréquences que vous ne pouvez pas partager.';
+
+  @override
+  String get tabNew => 'Nouvel onglet';
+
+  @override
+  String get tabClose => 'Fermer l\'onglet';
+
+  @override
+  String get tabKeep => 'Garder l\'onglet';
+
+  @override
+  String tabCloseUnsavedTitle(String name) {
+    return 'Fermer $name ?';
+  }
+
+  @override
+  String get tabCloseUnsavedBody =>
+      'Cet onglet contient des modifications non enregistrées. Le fermer les supprime.';
+
+  @override
+  String get tabUnsavedChanges => 'Modifications non enregistrées';
+
+  @override
+  String get tabWaitForOperation => 'Attendez la fin de l\'opération en cours';
 }

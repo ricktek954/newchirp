@@ -41,6 +41,7 @@
 - [shortenNamesMore](shortenNamesMore.md)
 - [shortenNamesTitle](shortenNamesTitle.md)
 - [sidebarVersion](sidebarVersion.md)
+- [tabCloseUnsavedTitle](tabCloseUnsavedTitle.md)
 - [uiAddSelected2](uiAddSelected2.md)
 - [uiAndFollowingChannelsMoveDownOne](uiAndFollowingChannelsMoveDownOne.md)
 - [uiAndMoreChannels](uiAndMoreChannels.md)

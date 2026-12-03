@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:17Z"
+timestamp: "2026-12-03T13:16:52Z"
 concept_id: main
 language: dart
 ---
@@ -38,6 +38,9 @@ language: dart
 | related | [_GlossaryDialogState](/main/GlossaryDialogState.md) |
 | related | [_TopBar](/main/TopBar.md) |
 | related | [_ChannelApplyMode](/main/ChannelApplyMode.md) |
+| related | [_DocumentTab](/main/DocumentTab.md) |
+| related | [_DocumentTabs](/main/DocumentTabs.md) |
+| related | [_DocumentTabButton](/main/DocumentTabButton.md) |
 | related | [_LibraryState](/main/LibraryState.md) |
 | related | [_ErrorReportDialog](/main/ErrorReportDialog.md) |
 | related | [_ErrorReportDialogState](/main/ErrorReportDialogState.md) |
@@ -139,6 +142,15 @@ language: dart
 | related | [_saveColumnLayout](/main/saveColumnLayout.md) |
 | related | [_snapshotLibrary](/main/snapshotLibrary.md) |
 | related | [_restoreLibrary](/main/restoreLibrary.md) |
+| related | [_tabImagePath](/main/tabImagePath.md) |
+| related | [_hasTabImage](/main/hasTabImage.md) |
+| related | [_saveTabImage](/main/saveTabImage.md) |
+| related | [_captureActiveTab](/main/captureActiveTab.md) |
+| related | [_activateTab](/main/activateTab.md) |
+| related | [_parkActiveTab](/main/parkActiveTab.md) |
+| related | [_newTab](/main/newTab.md) |
+| related | [_switchTab](/main/switchTab.md) |
+| related | [_closeTab](/main/closeTab.md) |
 | related | [_recordHistory](/main/recordHistory.md) |
 | related | [_undo](/main/undo.md) |
 | related | [_redo](/main/redo.md) |
@@ -287,6 +299,9 @@ language: dart
 | related | [toggle](/main/toggle.md) |
 | related | [_buildHelpMenu](/main/buildHelpMenu.md) |
 | related | [toggle](/main/toggle.md) |
+| related | [_DocumentTab](/main/DocumentTab.md) |
+| related | [build](/main/build.md) |
+| related | [build](/main/build.md) |
 | related | [createState](/main/createState.md) |
 | related | [dispose](/main/dispose.md) |
 | related | [_submit](/main/submit.md) |

@@ -3871,6 +3871,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It holds this radio\'s channels and settings, so the developer can see exactly what NewChirp read. Untick it if the radio holds frequencies you can\'t share.'**
   String get uiIncludeTheRadioImageHelp;
+
+  /// No description provided for @tabNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New tab'**
+  String get tabNew;
+
+  /// No description provided for @tabClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close tab'**
+  String get tabClose;
+
+  /// No description provided for @tabKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep tab'**
+  String get tabKeep;
+
+  /// No description provided for @tabCloseUnsavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close {name}?'**
+  String tabCloseUnsavedTitle(String name);
+
+  /// No description provided for @tabCloseUnsavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This tab has unsaved changes. Closing it discards them.'**
+  String get tabCloseUnsavedBody;
+
+  /// No description provided for @tabUnsavedChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get tabUnsavedChanges;
+
+  /// No description provided for @tabWaitForOperation.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the current operation to finish'**
+  String get tabWaitForOperation;
 }
 
 class _AppLocalizationsDelegate

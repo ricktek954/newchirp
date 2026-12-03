@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:18Z"
+timestamp: "2026-12-03T13:14:47Z"
 concept_id: l10n/app_localizations_fr
 language: dart
 ---
@@ -138,4 +138,5 @@ language: dart
 | related | [shortenNamesAction](/l10n/app_localizations_fr/shortenNamesAction.md) |
 | related | [uiUndecodedChannelsBody](/l10n/app_localizations_fr/uiUndecodedChannelsBody.md) |
 | related | [uiIncludeTheRadioImage](/l10n/app_localizations_fr/uiIncludeTheRadioImage.md) |
+| related | [tabCloseUnsavedTitle](/l10n/app_localizations_fr/tabCloseUnsavedTitle.md) |
 | related | [AppLocalizationsFr](/l10n/app_localizations_fr/AppLocalizationsFr.md) |

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:17Z"
+timestamp: "2026-12-03T13:16:52Z"
 concept_id: main/selectAllChannels
 language: dart
 ---
@@ -30,7 +30,7 @@ void_selectAllChannels()
 Selects every visible (filtered) non-empty channel.
 
 ## Source
-Lines 747–747 in `main.dart`
+Lines 753–753 in `main.dart`
 
 ## Relationships
 

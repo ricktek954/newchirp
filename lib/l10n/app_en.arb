@@ -1556,5 +1556,19 @@
         "type": "Object"
       }
     }
-  }
+  },
+  "tabNew": "New tab",
+  "tabClose": "Close tab",
+  "tabKeep": "Keep tab",
+  "tabCloseUnsavedTitle": "Close {name}?",
+  "@tabCloseUnsavedTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tabCloseUnsavedBody": "This tab has unsaved changes. Closing it discards them.",
+  "tabUnsavedChanges": "Unsaved changes",
+  "tabWaitForOperation": "Wait for the current operation to finish"
 }

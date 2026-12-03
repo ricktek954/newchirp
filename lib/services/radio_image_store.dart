@@ -27,6 +27,22 @@ class RadioImageStore {
 
   bool hasForModel(String model) => File(pathForModel(model)).existsSync();
 
+  /// Deletes every image kept for document (tab) [documentId], any model.
+  void clearDocument(int documentId) {
+    final directory = _imageDirectory();
+    if (!directory.existsSync()) return;
+    final suffix = '-document-$documentId.img';
+    for (final entry in directory.listSync()) {
+      if (entry is File && entry.path.endsWith(suffix)) {
+        try {
+          entry.deleteSync();
+        } on FileSystemException {
+          // A leftover image is harmless; the next read replaces it.
+        }
+      }
+    }
+  }
+
   /// Where the model's latest image is kept. Characters unsafe in file names become "_".
   String pathForModel(String model) {
     final safeModel = model.replaceAll(RegExp(r'[^A-Za-z0-9_.-]'), '_');

@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:17Z"
+timestamp: "2026-12-03T13:16:52Z"
 concept_id: main/NewChirpHomeState
 language: dart
 ---
@@ -50,6 +50,15 @@ class _NewChirpHomeState
 - `_saveColumnLayout`
 - `_snapshotLibrary`
 - `_restoreLibrary`
+- `_tabImagePath`
+- `_hasTabImage`
+- `_saveTabImage`
+- `_captureActiveTab`
+- `_activateTab`
+- `_parkActiveTab`
+- `_newTab`
+- `_switchTab`
+- `_closeTab`
 - `_recordHistory`
 - `_undo`
 - `_redo`
@@ -176,7 +185,7 @@ class _NewChirpHomeState
 - `_buildRadio`
 
 ## Source
-Lines 461–7491 in `main.dart`
+Lines 461–7691 in `main.dart`
 
 ## Relationships
 

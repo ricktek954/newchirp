@@ -627,5 +627,12 @@
   "uiUndecodedChannelsTitle": "No se pudieron decodificar algunos canales",
   "uiUndecodedChannelsBody": "NewChirp no pudo decodificar el/los canal(es) {p0}, por lo que no aparecen en la lista. Se mantienen tal como están en la radio y las escrituras no los modificarán. Envíe un informe para que se pueda corregir el controlador; incluye los datos sin procesar del canal.",
   "uiIncludeTheRadioImage": "Incluir la imagen de la radio ({p0})",
-  "uiIncludeTheRadioImageHelp": "Contiene los canales y ajustes de esta radio, para que el desarrollador vea exactamente lo que leyó NewChirp. Desmárquelo si la radio contiene frecuencias que no puede compartir."
+  "uiIncludeTheRadioImageHelp": "Contiene los canales y ajustes de esta radio, para que el desarrollador vea exactamente lo que leyó NewChirp. Desmárquelo si la radio contiene frecuencias que no puede compartir.",
+  "tabNew": "Nueva pestaña",
+  "tabClose": "Cerrar pestaña",
+  "tabKeep": "Mantener pestaña",
+  "tabCloseUnsavedTitle": "¿Cerrar {name}?",
+  "tabCloseUnsavedBody": "Esta pestaña tiene cambios sin guardar. Al cerrarla se descartan.",
+  "tabUnsavedChanges": "Cambios sin guardar",
+  "tabWaitForOperation": "Espere a que termine la operación en curso"
 }

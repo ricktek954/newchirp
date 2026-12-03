@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:18Z"
+timestamp: "2026-12-03T13:14:47Z"
 concept_id: l10n/app_localizations/load
 language: dart
 ---
@@ -24,7 +24,7 @@ Futureloadload
 ```
 
 ## Source
-Lines 3881–3881 in `l10n/app_localizations.dart`
+Lines 3923–3923 in `l10n/app_localizations.dart`
 
 ## Relationships
 

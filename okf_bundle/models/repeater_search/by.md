@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:models"
   - "domain:repeater_search.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T08:59:31Z"
+timestamp: "2026-12-03T13:17:56Z"
 concept_id: models/repeater_search/by
 language: dart
 ---

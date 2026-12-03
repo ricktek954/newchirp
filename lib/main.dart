@@ -546,6 +546,12 @@ class _NewChirpHomeState extends State<NewChirpHome> {
   final List<_LibraryState> _undoStack = [];
   final List<_LibraryState> _redoStack = [];
 
+  /// Open documents. Empty until the user opens a second tab; the active
+  /// tab's state lives in the fields above, the others are parked here.
+  final List<_DocumentTab> _tabs = [];
+  int _activeTabId = 1;
+  int _nextTabId = 2;
+
   RadioChannel? get _current => _selected >= 0 && _selected < _channels.length
       ? _channels[_selected]
       : null;
@@ -1342,6 +1348,194 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     });
   }
 
+  /// The image kept for [model] in the active tab. The first tab keeps the
+  /// model's shared image (as before tabs); other tabs keep their own, so
+  /// two tabs of the same model never write each other's image.
+  String _tabImagePath(String model) => _activeTabId == 1
+      ? _imageStore.pathForModel(model)
+      : _imageStore.pathForDocument(model, _activeTabId);
+
+  bool _hasTabImage(String model) => File(_tabImagePath(model)).existsSync();
+
+  Future<String> _saveTabImage(String model, String sourcePath) =>
+      _activeTabId == 1
+      ? _imageStore.saveForModel(model, sourcePath)
+      : _imageStore.saveForDocument(model, sourcePath, _activeTabId);
+
+  bool get _tabsLocked => _busy || _transferActive || _settingsLoading;
+
+  /// Parks the active document's state in a tab record.
+  _DocumentTab _captureActiveTab() => _DocumentTab(
+    id: _activeTabId,
+    channels: _channels,
+    selected: _selected,
+    extraSelectedLocations: Set.of(_extraSelectedLocations),
+    selectionAnchorLocation: _selectionAnchorLocation,
+    libraryName: _libraryName,
+    libraryPath: _libraryPath,
+    libraryOpen: _libraryOpen,
+    dirty: _dirty,
+    model: _model,
+    port: _port,
+    radioImage: _radioImage,
+    radioFirmware: _radioFirmware,
+    capabilities: _capabilities,
+    radioZones: _radioZones,
+    radioMappings: _radioMappings,
+    selectedZone: _selectedZone,
+    radioSettings: _radioSettings,
+    settingsError: _settingsError,
+    settingsDirty: _settingsDirty,
+    settingsLoadedFromRadio: _settingsLoadedFromRadio,
+    settingsLoadedModel: _settingsLoadedModel,
+    settingsLoadedImage: _settingsLoadedImage,
+    clearedLocations: Set.of(_clearedLocations),
+    channelImageBaseline: _channelImageBaseline,
+    undoStack: List.of(_undoStack),
+    redoStack: List.of(_redoStack),
+  );
+
+  /// Makes [tab] the active document (caller wraps this in setState).
+  void _activateTab(_DocumentTab tab) {
+    _activeTabId = tab.id;
+    _channels = tab.channels;
+    _selected = tab.selected;
+    _extraSelectedLocations
+      ..clear()
+      ..addAll(tab.extraSelectedLocations);
+    _selectionAnchorLocation = tab.selectionAnchorLocation;
+    _libraryName = tab.libraryName;
+    _libraryPath = tab.libraryPath;
+    _libraryOpen = tab.libraryOpen;
+    _dirty = tab.dirty;
+    _model = tab.model;
+    _port = tab.port;
+    _radioImage = tab.radioImage;
+    _radioFirmware = tab.radioFirmware;
+    _capabilities = tab.capabilities;
+    _radioZones = tab.radioZones;
+    _radioMappings = tab.radioMappings;
+    _selectedZone = tab.selectedZone;
+    _radioSettings = tab.radioSettings;
+    _settingsError = tab.settingsError;
+    _settingsDirty = tab.settingsDirty;
+    _settingsLoadedFromRadio = tab.settingsLoadedFromRadio;
+    _settingsLoadedModel = tab.settingsLoadedModel;
+    _settingsLoadedImage = tab.settingsLoadedImage;
+    _clearedLocations
+      ..clear()
+      ..addAll(tab.clearedLocations);
+    _channelImageBaseline = tab.channelImageBaseline;
+    _undoStack
+      ..clear()
+      ..addAll(tab.undoStack);
+    _redoStack
+      ..clear()
+      ..addAll(tab.redoStack);
+    // Discard any settings answer that belongs to the tab being left.
+    _settingsGeneration++;
+    _markChannelLibraryDirty();
+  }
+
+  /// Stores the active document in [_tabs] (adding the first tab if needed).
+  void _parkActiveTab() {
+    final parked = _captureActiveTab();
+    final index = _tabs.indexWhere((tab) => tab.id == _activeTabId);
+    if (index < 0) {
+      _tabs.add(parked);
+    } else {
+      _tabs[index] = parked;
+    }
+  }
+
+  /// Opens an empty document in a new tab; the cable port carries over.
+  void _newTab() {
+    if (_tabsLocked) return;
+    final id = _nextTabId++;
+    // Never pick up an image an earlier session left for this tab number.
+    _imageStore.clearDocument(id);
+    setState(() {
+      _parkActiveTab();
+      final tab = _DocumentTab.empty(
+        id: id,
+        port: _port,
+        libraryName: context.l10n.tabNew,
+      );
+      _tabs.add(tab);
+      _activateTab(tab);
+      _page = 0;
+    });
+    _syncMenuState();
+  }
+
+  /// Switches to tab [id].
+  void _switchTab(int id) {
+    if (_tabsLocked || id == _activeTabId) return;
+    final target = _tabs.where((tab) => tab.id == id).firstOrNull;
+    if (target == null) return;
+    setState(() {
+      _parkActiveTab();
+      _activateTab(target);
+    });
+    _syncMenuState();
+  }
+
+  /// Closes tab [id], asking first if it has unsaved changes.
+  Future<void> _closeTab(int id) async {
+    if (_tabsLocked || _tabs.length < 2) return;
+    final active = id == _activeTabId;
+    final tab = active
+        ? _captureActiveTab()
+        : _tabs.where((candidate) => candidate.id == id).firstOrNull;
+    if (tab == null) return;
+    if (tab.dirty || tab.settingsDirty) {
+      final close = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          icon: const Icon(
+            Icons.warning_amber_rounded,
+            color: Color(0xFFC46A15),
+          ),
+          title: Text(context.l10n.tabCloseUnsavedTitle(tab.label)),
+          content: Text(context.l10n.tabCloseUnsavedBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(context.l10n.tabKeep),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(context.l10n.tabClose),
+            ),
+          ],
+        ),
+      );
+      if (close != true || !mounted || _tabsLocked) return;
+    }
+    final index = _tabs.indexWhere((candidate) => candidate.id == id);
+    if (index < 0) return;
+    setState(() {
+      if (active) {
+        _tabs.removeAt(index);
+        _activateTab(_tabs[index.clamp(0, _tabs.length - 1)]);
+      } else {
+        _parkActiveTab();
+        _tabs.removeAt(_tabs.indexWhere((candidate) => candidate.id == id));
+      }
+      if (_tabs.length == 1) {
+        // Back to a single document: keep it in the fields only.
+        _tabs.clear();
+      }
+    });
+    if (id != 1) _imageStore.clearDocument(id);
+    _syncMenuState();
+  }
+
+  /// Tab strip entries, with the active tab's live state.
+  List<_DocumentTab> get _tabsForDisplay => [
+    for (final tab in _tabs) tab.id == _activeTabId ? _captureActiveTab() : tab,
+  ];
+
   /// Pushes the current state onto the undo stack (max 200 steps) and clears redo.
   void _recordHistory({bool preserveMultiSelection = false}) {
     if (!preserveMultiSelection) {
@@ -1395,8 +1589,8 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       _radioMappings = [];
       _selectedZone = null;
       final model = selection.model;
-      if (model != null && _imageStore.hasForModel(model)) {
-        _radioImage = _imageStore.pathForModel(model);
+      if (model != null && _hasTabImage(model)) {
+        _radioImage = _tabImagePath(model);
         storedImage = _radioImage;
       }
       _markChannelLibraryDirty();
@@ -1627,8 +1821,8 @@ class _NewChirpHomeState extends State<NewChirpHome> {
         _radioMappings = [];
         _selectedZone = null;
         final model = _model;
-        if (model != null && _imageStore.hasForModel(model)) {
-          _radioImage = _imageStore.pathForModel(model);
+        if (model != null && _hasTabImage(model)) {
+          _radioImage = _tabImagePath(model);
           storedImage = _radioImage;
         }
         _markChannelLibraryDirty();
@@ -1667,9 +1861,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       _radioZones = [];
       _radioMappings = [];
       _selectedZone = null;
-      _radioImage = _imageStore.hasForModel(model)
-          ? _imageStore.pathForModel(model)
-          : null;
+      _radioImage = _hasTabImage(model) ? _tabImagePath(model) : null;
       storedImage = _radioImage;
       _radioSettings = null;
       _settingsDirty = false;
@@ -2104,10 +2296,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     await _task('Opening ${file.name}…', () async {
       String storedImage;
       try {
-        storedImage = await _imageStore.saveForModel(
-          imported.model,
-          imported.imagePath,
-        );
+        storedImage = await _saveTabImage(imported.model, imported.imagePath);
       } catch (error) {
         if (mounted) await _showActionError(error);
         return;
@@ -3056,7 +3245,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
           final sourceImage = settings.imagePath;
           final storedImage = sourceImage == null
               ? null
-              : await _imageStore.saveForModel(model, sourceImage);
+              : await _saveTabImage(model, sourceImage);
           if (!mounted || _model != model || _port != port) return;
           setState(() {
             _radioSettings = settings;
@@ -3829,10 +4018,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
             );
         }
       }
-      final storedImage = await _imageStore.saveForModel(
-        _model!,
-        result.imagePath,
-      );
+      final storedImage = await _saveTabImage(_model!, result.imagePath);
       setState(() {
         _channels = [...result.channels]
           ..sort((left, right) => left.location.compareTo(right.location));
@@ -4430,6 +4616,10 @@ class _NewChirpHomeState extends State<NewChirpHome> {
             ): _redo,
             const SingleActivator(LogicalKeyboardKey.keyY, control: true):
                 _redo,
+            const SingleActivator(LogicalKeyboardKey.keyT, meta: true): () =>
+                _newTab(),
+            const SingleActivator(LogicalKeyboardKey.keyT, control: true): () =>
+                _newTab(),
           },
           child: Focus(
             autofocus: true,
@@ -4491,7 +4681,17 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                                 },
                                 showPrint: _page == 3,
                                 onPrint: _printFrequencyReference,
+                                onNewTab: _tabsLocked ? null : () => _newTab(),
                               ),
+                              if (_tabs.length > 1)
+                                _DocumentTabs(
+                                  tabs: _tabsForDisplay,
+                                  activeId: _activeTabId,
+                                  locked: _tabsLocked,
+                                  onSelect: _switchTab,
+                                  onClose: (id) => unawaited(_closeTab(id)),
+                                  onNew: () => _newTab(),
+                                ),
                               Expanded(
                                 child: switch (_page) {
                                   0 =>
@@ -5456,7 +5656,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     final storedImageReady =
         _model != null &&
         _radioImage != null &&
-        _radioImage == _imageStore.pathForModel(_model!);
+        _radioImage == _tabImagePath(_model!);
     final channelsNeedingAttention = _activeChannels
         .where((channel) => _channelIssues(channel).isNotEmpty)
         .toList();
@@ -7228,7 +7428,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     final storedImageReady =
         _model != null &&
         _radioImage != null &&
-        _radioImage == _imageStore.pathForModel(_model!);
+        _radioImage == _tabImagePath(_model!);
     return SingleChildScrollView(
       padding: const EdgeInsets.all(22),
       child: Align(
@@ -8218,6 +8418,7 @@ class _TopBar extends StatelessWidget {
     required this.onLoadChirpModule,
     required this.onUnloadChirpModule,
     required this.onNew,
+    this.onNewTab,
     required this.onGmrsStarter,
     required this.onMarineTemplate,
     required this.onRestoreStock,
@@ -8244,6 +8445,7 @@ class _TopBar extends StatelessWidget {
   final VoidCallback onLoadChirpModule;
   final VoidCallback onUnloadChirpModule;
   final VoidCallback onNew;
+  final VoidCallback? onNewTab;
   final VoidCallback onGmrsStarter;
   final VoidCallback onMarineTemplate;
   final VoidCallback onRestoreStock;
@@ -8386,6 +8588,18 @@ class _TopBar extends StatelessWidget {
                   );
                 },
                 menuChildren: [
+                  MenuItemButton(
+                    onPressed: onNewTab,
+                    leadingIcon: const Icon(Icons.tab_outlined),
+                    shortcut: SingleActivator(
+                      LogicalKeyboardKey.keyT,
+                      meta: Theme.of(context).platform == TargetPlatform.macOS,
+                      control:
+                          Theme.of(context).platform != TargetPlatform.macOS,
+                    ),
+                    child: Text(context.l10n.tabNew),
+                  ),
+                  const Divider(height: 1),
                   MenuItemButton(
                     onPressed: onNew,
                     leadingIcon: const Icon(Icons.note_add_outlined),
@@ -8564,6 +8778,273 @@ class _ChannelApplyMode {
 
   final bool replaceAll;
   final int startAt;
+}
+
+class _DocumentTab {
+  _DocumentTab({
+    required this.id,
+    required this.channels,
+    required this.selected,
+    required this.extraSelectedLocations,
+    required this.selectionAnchorLocation,
+    required this.libraryName,
+    required this.libraryPath,
+    required this.libraryOpen,
+    required this.dirty,
+    required this.model,
+    required this.port,
+    required this.radioImage,
+    required this.radioFirmware,
+    required this.capabilities,
+    required this.radioZones,
+    required this.radioMappings,
+    required this.selectedZone,
+    required this.radioSettings,
+    required this.settingsError,
+    required this.settingsDirty,
+    required this.settingsLoadedFromRadio,
+    required this.settingsLoadedModel,
+    required this.settingsLoadedImage,
+    required this.clearedLocations,
+    required this.channelImageBaseline,
+    required this.undoStack,
+    required this.redoStack,
+  });
+
+  /// A blank document: no channels and no radio model yet.
+  factory _DocumentTab.empty({
+    required int id,
+    required String? port,
+    required String libraryName,
+  }) => _DocumentTab(
+    id: id,
+    channels: [],
+    selected: -1,
+    extraSelectedLocations: {},
+    selectionAnchorLocation: null,
+    libraryName: libraryName,
+    libraryPath: null,
+    libraryOpen: false,
+    dirty: false,
+    model: null,
+    port: port,
+    radioImage: null,
+    radioFirmware: null,
+    capabilities: null,
+    radioZones: [],
+    radioMappings: [],
+    selectedZone: null,
+    radioSettings: null,
+    settingsError: null,
+    settingsDirty: false,
+    settingsLoadedFromRadio: false,
+    settingsLoadedModel: null,
+    settingsLoadedImage: null,
+    clearedLocations: {},
+    channelImageBaseline: null,
+    undoStack: [],
+    redoStack: [],
+  );
+
+  final int id;
+  final List<RadioChannel> channels;
+  final int selected;
+  final Set<int> extraSelectedLocations;
+  final int? selectionAnchorLocation;
+  final String libraryName;
+  final String? libraryPath;
+  final bool libraryOpen;
+  final bool dirty;
+  final String? model;
+  final String? port;
+  final String? radioImage;
+  final String? radioFirmware;
+  final RadioCapabilities? capabilities;
+  final List<RadioZone> radioZones;
+  final List<RadioMappingModel> radioMappings;
+  final int? selectedZone;
+  final RadioSettings? radioSettings;
+  final String? settingsError;
+  final bool settingsDirty;
+  final bool settingsLoadedFromRadio;
+  final String? settingsLoadedModel;
+  final String? settingsLoadedImage;
+  final Set<int> clearedLocations;
+  final ChannelImageBaseline? channelImageBaseline;
+  final List<_LibraryState> undoStack;
+  final List<_LibraryState> redoStack;
+
+  /// What the tab strip shows: the file or channel-list name, else the radio.
+  String get label => libraryOpen || model == null
+      ? libraryName
+      : displayRadioModelName(model!);
+}
+
+class _DocumentTabs extends StatelessWidget {
+  const _DocumentTabs({
+    required this.tabs,
+    required this.activeId,
+    required this.locked,
+    required this.onSelect,
+    required this.onClose,
+    required this.onNew,
+  });
+
+  final List<_DocumentTab> tabs;
+  final int activeId;
+  final bool locked;
+  final ValueChanged<int> onSelect;
+  final ValueChanged<int> onClose;
+  final VoidCallback onNew;
+
+  @override
+  Widget build(BuildContext context) {
+    final waitMessage = context.l10n.tabWaitForOperation;
+    return Container(
+      height: 40,
+      decoration: const BoxDecoration(
+        color: Color(0xFFF7F9F7),
+        border: Border(bottom: BorderSide(color: Color(0xFFD8DEDA))),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final tab in tabs)
+                    _DocumentTabButton(
+                      key: ValueKey('document-tab-${tab.id}'),
+                      label: tab.label,
+                      dirty: tab.dirty || tab.settingsDirty,
+                      active: tab.id == activeId,
+                      locked: locked,
+                      waitMessage: waitMessage,
+                      onSelect: () => onSelect(tab.id),
+                      onClose: () => onClose(tab.id),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          const VerticalDivider(width: 1, color: Color(0xFFD8DEDA)),
+          Tooltip(
+            message: locked ? waitMessage : context.l10n.tabNew,
+            child: InkWell(
+              onTap: locked ? null : onNew,
+              child: const SizedBox(
+                width: 40,
+                height: 39,
+                child: Icon(Icons.add, size: 19),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DocumentTabButton extends StatelessWidget {
+  const _DocumentTabButton({
+    super.key,
+    required this.label,
+    required this.dirty,
+    required this.active,
+    required this.locked,
+    required this.waitMessage,
+    required this.onSelect,
+    required this.onClose,
+  });
+
+  final String label;
+  final bool dirty;
+  final bool active;
+  final bool locked;
+  final String waitMessage;
+  final VoidCallback onSelect;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    const accent = Color(0xFF1F7455);
+    return Container(
+      constraints: const BoxConstraints(maxWidth: 280),
+      decoration: BoxDecoration(
+        color: active ? Colors.white : Colors.transparent,
+        border: Border(
+          right: const BorderSide(color: Color(0xFFE1E7E3)),
+          bottom: BorderSide(
+            color: active ? accent : Colors.transparent,
+            width: 2,
+          ),
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Tooltip(
+            message: locked && !active ? waitMessage : label,
+            child: InkWell(
+              onTap: locked ? null : onSelect,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 0, 4, 0),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.description_outlined,
+                      size: 15,
+                      color: active ? accent : const Color(0xFF6C7D75),
+                    ),
+                    const SizedBox(width: 7),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 150),
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: active
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                          color: active
+                              ? const Color(0xFF172C24)
+                              : const Color(0xFF52645B),
+                        ),
+                      ),
+                    ),
+                    if (dirty) ...[
+                      const SizedBox(width: 6),
+                      Semantics(
+                        label: context.l10n.tabUnsavedChanges,
+                        child: const Icon(
+                          Icons.circle,
+                          size: 7,
+                          color: Color(0xFFC46A15),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: context.l10n.tabClose,
+            visualDensity: VisualDensity.compact,
+            iconSize: 15,
+            onPressed: locked ? null : onClose,
+            icon: const Icon(Icons.close),
+          ),
+          const SizedBox(width: 4),
+        ],
+      ),
+    );
+  }
 }
 
 class _LibraryState {

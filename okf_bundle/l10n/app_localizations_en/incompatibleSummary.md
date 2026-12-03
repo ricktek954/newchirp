@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:18Z"
+timestamp: "2026-12-03T13:14:47Z"
 concept_id: l10n/app_localizations_en/incompatibleSummary
 language: dart
 ---

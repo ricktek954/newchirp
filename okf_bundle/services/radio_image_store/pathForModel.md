@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:radio_image_store.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T08:58:48Z"
+timestamp: "2026-12-03T13:15:50Z"
 concept_id: services/radio_image_store/pathForModel
 language: dart
 ---
@@ -31,7 +31,7 @@ StringpathForModel(String model)
 Where the model's latest image is kept. Characters unsafe in file names become "_".
 
 ## Source
-Lines 31–31 in `services/radio_image_store.dart`
+Lines 47–47 in `services/radio_image_store.dart`
 
 ## Relationships
 

@@ -5,8 +5,8 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1796219418522503392,
-      "hash": "746ad4ff4334595e145b637a17dcbae6c8abfe88e24bb65a3c4c713181639338",
+      "mtime_ns": 1796303687441987430,
+      "hash": "67110c2f4ac327c3a9cde4c1f8ae5f4b4acf78c0ed8145f89a4b5fb38178027e",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
         "l10n/app_localizations/AppLocalizationsDelegate",
@@ -53,6 +53,7 @@
         "l10n/app_localizations/shortenNamesTitle",
         "l10n/app_localizations/shouldReload",
         "l10n/app_localizations/sidebarVersion",
+        "l10n/app_localizations/tabCloseUnsavedTitle",
         "l10n/app_localizations/uiAddSelected2",
         "l10n/app_localizations/uiAndFollowingChannelsMoveDownOne",
         "l10n/app_localizations/uiAndMoreChannels",
@@ -136,8 +137,8 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1796219418493776172,
-      "hash": "ec2f84636d78650a3cfb2b7651df3243db956b3a093b09495d10b7f559ce5308",
+      "mtime_ns": 1796303687404548046,
+      "hash": "d801ed8d82643c751256329113a5f2ca46a723d5c3177e7405147045e0e3a6ff",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
         "l10n/app_localizations_en/aboutTagline",
@@ -178,6 +179,7 @@
         "l10n/app_localizations_en/shortenNamesMore",
         "l10n/app_localizations_en/shortenNamesTitle",
         "l10n/app_localizations_en/sidebarVersion",
+        "l10n/app_localizations_en/tabCloseUnsavedTitle",
         "l10n/app_localizations_en/uiAddSelected2",
         "l10n/app_localizations_en/uiAndFollowingChannelsMoveDownOne",
         "l10n/app_localizations_en/uiAndMoreChannels",
@@ -261,8 +263,8 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1796219418502722928,
-      "hash": "a477ca71796e9429c5f4e2e2234ca02edb8841155cdb80bdeff68fc00e7ff2f6",
+      "mtime_ns": 1796303687417442450,
+      "hash": "8a99aca51f9c6fabb7bdcea7e70e561aa90e7b2d585d19be9fe3fb454ddf601e",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
         "l10n/app_localizations_es/aboutTagline",
@@ -303,6 +305,7 @@
         "l10n/app_localizations_es/shortenNamesMore",
         "l10n/app_localizations_es/shortenNamesTitle",
         "l10n/app_localizations_es/sidebarVersion",
+        "l10n/app_localizations_es/tabCloseUnsavedTitle",
         "l10n/app_localizations_es/uiAddSelected2",
         "l10n/app_localizations_es/uiAndFollowingChannelsMoveDownOne",
         "l10n/app_localizations_es/uiAndMoreChannels",
@@ -386,8 +389,8 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1796219418511935100,
-      "hash": "7bd44ff595c1777f81d679a2a6b7532b00f2dd0461f294a37da1200d3c601066",
+      "mtime_ns": 1796303687430820394,
+      "hash": "e3cc9852463622d2dd348e4c979976729a1d4708077925bfa240bd14597f4acb",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
         "l10n/app_localizations_fr/aboutTagline",
@@ -428,6 +431,7 @@
         "l10n/app_localizations_fr/shortenNamesMore",
         "l10n/app_localizations_fr/shortenNamesTitle",
         "l10n/app_localizations_fr/sidebarVersion",
+        "l10n/app_localizations_fr/tabCloseUnsavedTitle",
         "l10n/app_localizations_fr/uiAddSelected2",
         "l10n/app_localizations_fr/uiAndFollowingChannelsMoveDownOne",
         "l10n/app_localizations_fr/uiAndMoreChannels",
@@ -519,8 +523,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1796219417991676320,
-      "hash": "7af8a017d392cdc2cd1cd1a726615cd9a4cb73293b832a798e01e060467c504d",
+      "mtime_ns": 1796303812043375835,
+      "hash": "abff90c6dce3f74dedf12fab4b1f8c49d70f12f1ea798126fb9ae448d2f03ea7",
       "concept_ids": [
         "main/AddChannelPlacement",
         "main/ChannelApplyDialog",
@@ -533,6 +537,9 @@
         "main/ChannelTable",
         "main/ChannelTableState",
         "main/ChoiceField",
+        "main/DocumentTab",
+        "main/DocumentTabButton",
+        "main/DocumentTabs",
         "main/EmptyLibrary",
         "main/ErrorReportDialog",
         "main/ErrorReportDialogState",
@@ -571,6 +578,7 @@
         "main/WelcomeAction",
         "main/WindowStateManager",
         "main/actionErrorPresentation",
+        "main/activateTab",
         "main/adaptRadioPromptButton",
         "main/addChannel",
         "main/apply",
@@ -594,6 +602,7 @@
         "main/bulkChannelDraftChanged",
         "main/cancelMyGmrsSignIn",
         "main/cancelTransfer",
+        "main/captureActiveTab",
         "main/cell",
         "main/changed",
         "main/channelColumnFilterValue",
@@ -613,6 +622,7 @@
         "main/chooseCounties",
         "main/clampWindowState",
         "main/clearChannelsAtLocations",
+        "main/closeTab",
         "main/columns",
         "main/confirmDeleteChannel",
         "main/confirmFileSaveDoesNotWriteRadio",
@@ -644,6 +654,7 @@
         "main/friendlyActionError",
         "main/glossaryTerms",
         "main/handleFocusChange",
+        "main/hasTabImage",
         "main/headerCell",
         "main/importChirpImage",
         "main/inactive",
@@ -677,6 +688,7 @@
         "main/moveColumn",
         "main/newChannelAt",
         "main/newLibrary",
+        "main/newTab",
         "main/nextChannelLocation",
         "main/noteRepeaterRowKept",
         "main/numericColumnFilter",
@@ -690,6 +702,7 @@
         "main/openLibraryFile",
         "main/openRadioConnection",
         "main/openRadioSettings",
+        "main/parkActiveTab",
         "main/pasteChannelsAtLocation",
         "main/preferencesChanged",
         "main/prepareRestoredRadio",
@@ -723,6 +736,7 @@
         "main/saveEditedChannel",
         "main/savePreferencesNow",
         "main/saveRadioSelection",
+        "main/saveTabImage",
         "main/scheduleSave",
         "main/search",
         "main/searchAmateurInstead",
@@ -760,8 +774,10 @@
         "main/stopTransferHeartbeat",
         "main/submit",
         "main/switchRadioZone",
+        "main/switchTab",
         "main/syncMenuState",
         "main/systemPrinters",
+        "main/tabImagePath",
         "main/task",
         "main/toggle",
         "main/transferTask",
@@ -942,20 +958,6 @@
         "models/repeater_regions"
       ]
     },
-    "models/repeater_search.dart": {
-      "path": "models/repeater_search.dart",
-      "mtime_ns": 1795769971837340859,
-      "hash": "976e47fe155d5b5f8432829b03d14f3290a429b0f50cbadda98a011c248aa833",
-      "concept_ids": [
-        "models/repeater_search/RepeaterSearchResult",
-        "models/repeater_search/RepeaterSearchResults",
-        "models/repeater_search/RepeaterSortOrder",
-        "models/repeater_search/by",
-        "models/repeater_search/filterRepeaterResults",
-        "models/repeater_search/sortRepeaterResults",
-        "models/repeater_search"
-      ]
-    },
     "services/app_language.dart": {
       "path": "services/app_language.dart",
       "mtime_ns": 1795769928024599011,
@@ -967,27 +969,6 @@
         "services/app_language/localeForLanguageCode",
         "services/app_language/save",
         "services/app_language"
-      ]
-    },
-    "services/channel_list_pdf.dart": {
-      "path": "services/channel_list_pdf.dart",
-      "mtime_ns": 1795770011868885805,
-      "hash": "69d361d6db2f4ac2053594885fe876fac82dd61c5d0899d5b71486cad4881e52",
-      "concept_ids": [
-        "services/channel_list_pdf/ChannelListColumn",
-        "services/channel_list_pdf/buildChannelListPdf",
-        "services/channel_list_pdf/cellOps",
-        "services/channel_list_pdf/channelListRows",
-        "services/channel_list_pdf/channelToneSummary",
-        "services/channel_list_pdf/crossSummary",
-        "services/channel_list_pdf/dcs",
-        "services/channel_list_pdf/fit",
-        "services/channel_list_pdf/mhz",
-        "services/channel_list_pdf/pdfText",
-        "services/channel_list_pdf/side",
-        "services/channel_list_pdf/textWidth",
-        "services/channel_list_pdf/write",
-        "services/channel_list_pdf"
       ]
     },
     "services/chirp_csv.dart": {
@@ -1027,28 +1008,6 @@
         "services/column_layout_store"
       ]
     },
-    "services/diagnostic_log.dart": {
-      "path": "services/diagnostic_log.dart",
-      "mtime_ns": 1795769971862687436,
-      "hash": "573e3ac70c6ebf0f69461a0bda87e51dc2ce5a2028f3cf3ce73bb31e3e702c0a",
-      "concept_ids": [
-        "services/diagnostic_log/DiagnosticEntry",
-        "services/diagnostic_log/DiagnosticLog",
-        "services/diagnostic_log/DiagnosticReportException",
-        "services/diagnostic_log/buildReport",
-        "services/diagnostic_log/flush",
-        "services/diagnostic_log/initialize",
-        "services/diagnostic_log/logDirectory",
-        "services/diagnostic_log/record",
-        "services/diagnostic_log/recordError",
-        "services/diagnostic_log/redact",
-        "services/diagnostic_log/reportImage",
-        "services/diagnostic_log/submit",
-        "services/diagnostic_log/toJson",
-        "services/diagnostic_log/toString",
-        "services/diagnostic_log"
-      ]
-    },
     "services/file_save_warning_store.dart": {
       "path": "services/file_save_warning_store.dart",
       "mtime_ns": 1795769928047820803,
@@ -1082,49 +1041,6 @@
         "services/local_file_opener/localFileOpenCommand",
         "services/local_file_opener/openLocalFile",
         "services/local_file_opener"
-      ]
-    },
-    "services/module_sandbox.dart": {
-      "path": "services/module_sandbox.dart",
-      "mtime_ns": 1795770143769144412,
-      "hash": "b78c122c0c9da9f32898a105b92c71b46bae72887dc6037131f933ce591ab47a",
-      "concept_ids": [
-        "services/module_sandbox/ModuleSandbox",
-        "services/module_sandbox/ModuleSandboxException",
-        "services/module_sandbox/SandboxFiles",
-        "services/module_sandbox/SandboxLaunch",
-        "services/module_sandbox/SandboxPlatform",
-        "services/module_sandbox/acceptedRoots",
-        "services/module_sandbox/add",
-        "services/module_sandbox/addRoot",
-        "services/module_sandbox/bubblewrapParents",
-        "services/module_sandbox/canLoadChirpModules",
-        "services/module_sandbox/copyModule",
-        "services/module_sandbox/currentSandboxPlatform",
-        "services/module_sandbox/dispose",
-        "services/module_sandbox/ensureWork",
-        "services/module_sandbox/findBubblewrap",
-        "services/module_sandbox/isInside",
-        "services/module_sandbox/isSafeAllowRoot",
-        "services/module_sandbox/isSafeSandboxPath",
-        "services/module_sandbox/isSafeSerialPort",
-        "services/module_sandbox/linuxBubblewrapArguments",
-        "services/module_sandbox/macosSeatbeltProfile",
-        "services/module_sandbox/moduleSandboxBlocker",
-        "services/module_sandbox/moduleSandboxEnvironment",
-        "services/module_sandbox/moduleSandboxRefusal",
-        "services/module_sandbox/mount",
-        "services/module_sandbox/prepare",
-        "services/module_sandbox/pythonRoots",
-        "services/module_sandbox/quote",
-        "services/module_sandbox/replaceModuleArgument",
-        "services/module_sandbox/requireFile",
-        "services/module_sandbox/requireRoot",
-        "services/module_sandbox/resolvePython",
-        "services/module_sandbox/sandboxFilesIn",
-        "services/module_sandbox/serialPort",
-        "services/module_sandbox/toString",
-        "services/module_sandbox"
       ]
     },
     "services/mototrbo_cps2_xml.dart": {
@@ -1247,10 +1163,11 @@
     },
     "services/radio_image_store.dart": {
       "path": "services/radio_image_store.dart",
-      "mtime_ns": 1795769928048846133,
-      "hash": "2b6f751e2ec3c30970dee011f130f7c70fe6409c09844a91b01a13d4b2727f78",
+      "mtime_ns": 1796303750791503221,
+      "hash": "c4fbc47f8766ee53e57ed95023d0359ac2f87278d364cd27e2aea66888a6489c",
       "concept_ids": [
         "services/radio_image_store/RadioImageStore",
+        "services/radio_image_store/clearDocument",
         "services/radio_image_store/hasForModel",
         "services/radio_image_store/imageDirectory",
         "services/radio_image_store/pathForDocument",
@@ -1309,24 +1226,6 @@
         "services/update_checker/updateArtifactExtension",
         "services/update_checker/versionParts",
         "services/update_checker"
-      ]
-    },
-    "services/update_installer.dart": {
-      "path": "services/update_installer.dart",
-      "mtime_ns": 1795769971862827602,
-      "hash": "c481fd770871142b526fcff75766f47d217bf2cfb21a38279b60053c8c5fac3f",
-      "concept_ids": [
-        "services/update_installer/DownloadedUpdate",
-        "services/update_installer/UpdateDownloadProgress",
-        "services/update_installer/UpdateInstallException",
-        "services/update_installer/UpdateInstaller",
-        "services/update_installer/download",
-        "services/update_installer/install",
-        "services/update_installer/installLinuxUpdate",
-        "services/update_installer/installMacUpdate",
-        "services/update_installer/installWindowsUpdate",
-        "services/update_installer/toString",
-        "services/update_installer"
       ]
     },
     "services/window_state_store.dart": {
@@ -1421,35 +1320,153 @@
       "mtime_ns": 1796301994140534431,
       "hash": "995d1efb27f7d2a30de0ee077681e95345553e38c3da4eeed3762fbff434250d",
       "concept_ids": [
-        "widgets/radio_model_picker",
-        "widgets/radio_model_picker/VendorModels",
-        "widgets/radio_model_picker/RadioModelPicker",
-        "widgets/radio_model_picker/RadioModelPickerState",
-        "widgets/radio_model_picker/RadioModelDialog",
-        "widgets/radio_model_picker/RadioModelDialogState",
-        "widgets/radio_model_picker/VendorChoice",
+        "widgets/radio_model_picker/ModelChoice",
+        "widgets/radio_model_picker/ModelEntry",
         "widgets/radio_model_picker/ModelResultsList",
         "widgets/radio_model_picker/ModelResultsListState",
-        "widgets/radio_model_picker/VendorHeading",
-        "widgets/radio_model_picker/ModelEntry",
+        "widgets/radio_model_picker/RadioModelDialog",
+        "widgets/radio_model_picker/RadioModelDialogState",
+        "widgets/radio_model_picker/RadioModelPicker",
+        "widgets/radio_model_picker/RadioModelPickerState",
         "widgets/radio_model_picker/SectionHeader",
-        "widgets/radio_model_picker/ModelChoice",
-        "widgets/radio_model_picker/displayRadioModelName",
-        "widgets/radio_model_picker/modelSearchText",
-        "widgets/radio_model_picker/vendorSlug",
-        "widgets/radio_model_picker/modelNameWithinVendor",
-        "widgets/radio_model_picker/groupModels",
-        "widgets/radio_model_picker/createState",
-        "widgets/radio_model_picker/initState",
-        "widgets/radio_model_picker/didUpdateWidget",
-        "widgets/radio_model_picker/remember",
-        "widgets/radio_model_picker/openPicker",
+        "widgets/radio_model_picker/VendorChoice",
+        "widgets/radio_model_picker/VendorHeading",
+        "widgets/radio_model_picker/VendorModels",
         "widgets/radio_model_picker/build",
-        "widgets/radio_model_picker/dispose",
-        "widgets/radio_model_picker/matchingGroups",
         "widgets/radio_model_picker/cacheGroups",
+        "widgets/radio_model_picker/createState",
+        "widgets/radio_model_picker/didUpdateWidget",
+        "widgets/radio_model_picker/displayRadioModelName",
+        "widgets/radio_model_picker/dispose",
+        "widgets/radio_model_picker/groupModels",
+        "widgets/radio_model_picker/initState",
+        "widgets/radio_model_picker/matchingGroups",
+        "widgets/radio_model_picker/modelNameWithinVendor",
+        "widgets/radio_model_picker/modelSearchText",
+        "widgets/radio_model_picker/openPicker",
+        "widgets/radio_model_picker/remember",
         "widgets/radio_model_picker/selectVendor",
-        "widgets/radio_model_picker/submitSearch"
+        "widgets/radio_model_picker/submitSearch",
+        "widgets/radio_model_picker/vendorSlug",
+        "widgets/radio_model_picker"
+      ]
+    },
+    "services/channel_list_pdf.dart": {
+      "path": "services/channel_list_pdf.dart",
+      "mtime_ns": 1796303876235735996,
+      "hash": "69d361d6db2f4ac2053594885fe876fac82dd61c5d0899d5b71486cad4881e52",
+      "concept_ids": [
+        "services/channel_list_pdf",
+        "services/channel_list_pdf/ChannelListColumn",
+        "services/channel_list_pdf/mhz",
+        "services/channel_list_pdf/dcs",
+        "services/channel_list_pdf/channelToneSummary",
+        "services/channel_list_pdf/crossSummary",
+        "services/channel_list_pdf/side",
+        "services/channel_list_pdf/channelListRows",
+        "services/channel_list_pdf/pdfText",
+        "services/channel_list_pdf/textWidth",
+        "services/channel_list_pdf/fit",
+        "services/channel_list_pdf/buildChannelListPdf",
+        "services/channel_list_pdf/cellOps",
+        "services/channel_list_pdf/write"
+      ]
+    },
+    "services/update_installer.dart": {
+      "path": "services/update_installer.dart",
+      "mtime_ns": 1796303876237163615,
+      "hash": "c481fd770871142b526fcff75766f47d217bf2cfb21a38279b60053c8c5fac3f",
+      "concept_ids": [
+        "services/update_installer",
+        "services/update_installer/UpdateDownloadProgress",
+        "services/update_installer/DownloadedUpdate",
+        "services/update_installer/UpdateInstallException",
+        "services/update_installer/UpdateInstaller",
+        "services/update_installer/toString",
+        "services/update_installer/download",
+        "services/update_installer/install",
+        "services/update_installer/installMacUpdate",
+        "services/update_installer/installWindowsUpdate",
+        "services/update_installer/installLinuxUpdate"
+      ]
+    },
+    "services/diagnostic_log.dart": {
+      "path": "services/diagnostic_log.dart",
+      "mtime_ns": 1796303876236169745,
+      "hash": "573e3ac70c6ebf0f69461a0bda87e51dc2ce5a2028f3cf3ce73bb31e3e702c0a",
+      "concept_ids": [
+        "services/diagnostic_log",
+        "services/diagnostic_log/DiagnosticEntry",
+        "services/diagnostic_log/DiagnosticLog",
+        "services/diagnostic_log/DiagnosticReportException",
+        "services/diagnostic_log/toJson",
+        "services/diagnostic_log/flush",
+        "services/diagnostic_log/initialize",
+        "services/diagnostic_log/record",
+        "services/diagnostic_log/recordError",
+        "services/diagnostic_log/buildReport",
+        "services/diagnostic_log/reportImage",
+        "services/diagnostic_log/submit",
+        "services/diagnostic_log/redact",
+        "services/diagnostic_log/logDirectory",
+        "services/diagnostic_log/toString"
+      ]
+    },
+    "services/module_sandbox.dart": {
+      "path": "services/module_sandbox.dart",
+      "mtime_ns": 1796303876236459119,
+      "hash": "b78c122c0c9da9f32898a105b92c71b46bae72887dc6037131f933ce591ab47a",
+      "concept_ids": [
+        "services/module_sandbox",
+        "services/module_sandbox/SandboxPlatform",
+        "services/module_sandbox/ModuleSandboxException",
+        "services/module_sandbox/SandboxLaunch",
+        "services/module_sandbox/SandboxFiles",
+        "services/module_sandbox/ModuleSandbox",
+        "services/module_sandbox/currentSandboxPlatform",
+        "services/module_sandbox/moduleSandboxRefusal",
+        "services/module_sandbox/canLoadChirpModules",
+        "services/module_sandbox/moduleSandboxBlocker",
+        "services/module_sandbox/isSafeSandboxPath",
+        "services/module_sandbox/isSafeAllowRoot",
+        "services/module_sandbox/isSafeSerialPort",
+        "services/module_sandbox/moduleSandboxEnvironment",
+        "services/module_sandbox/replaceModuleArgument",
+        "services/module_sandbox/sandboxFilesIn",
+        "services/module_sandbox/macosSeatbeltProfile",
+        "services/module_sandbox/addRoot",
+        "services/module_sandbox/linuxBubblewrapArguments",
+        "services/module_sandbox/requireRoot",
+        "services/module_sandbox/requireFile",
+        "services/module_sandbox/mount",
+        "services/module_sandbox/add",
+        "services/module_sandbox/acceptedRoots",
+        "services/module_sandbox/quote",
+        "services/module_sandbox/isInside",
+        "services/module_sandbox/bubblewrapParents",
+        "services/module_sandbox/findBubblewrap",
+        "services/module_sandbox/toString",
+        "services/module_sandbox/prepare",
+        "services/module_sandbox/dispose",
+        "services/module_sandbox/ensureWork",
+        "services/module_sandbox/copyModule",
+        "services/module_sandbox/resolvePython",
+        "services/module_sandbox/pythonRoots",
+        "services/module_sandbox/serialPort"
+      ]
+    },
+    "models/repeater_search.dart": {
+      "path": "models/repeater_search.dart",
+      "mtime_ns": 1796303876235131707,
+      "hash": "976e47fe155d5b5f8432829b03d14f3290a429b0f50cbadda98a011c248aa833",
+      "concept_ids": [
+        "models/repeater_search",
+        "models/repeater_search/RepeaterSortOrder",
+        "models/repeater_search/RepeaterSearchResult",
+        "models/repeater_search/RepeaterSearchResults",
+        "models/repeater_search/sortRepeaterResults",
+        "models/repeater_search/by",
+        "models/repeater_search/filterRepeaterResults"
       ]
     }
   },
@@ -1995,7 +2012,7 @@
       "type": "Module",
       "resource": "services/radio_image_store.dart",
       "render_hash": "stale",
-      "edge_hash": "4bd5d5a5509872c14f5593c080a518d28bace2b037d9ca88bba1278faa878700",
+      "edge_hash": "3d388aefba5d66b8e6fae4a952835b4410510b491d979d3096621551b25fbe3f",
       "enriched": false
     },
     "services/radio_image_store/RadioImageStore": {
@@ -2099,7 +2116,7 @@
       "type": "Module",
       "resource": "main.dart",
       "render_hash": "stale",
-      "edge_hash": "f6b741be7f524abbc07930d596d4703f63d4ad6b1133bfb22c29eac43f0b9086",
+      "edge_hash": "e4205a906570f07933ed03845a0f257707880744ea9f0075fc2924784e91a67f",
       "enriched": false
     },
     "main/WindowStateManager": {
@@ -7307,7 +7324,7 @@
       "type": "Module",
       "resource": "l10n/app_localizations.dart",
       "render_hash": "stale",
-      "edge_hash": "c8da33724a1c9ac2c1c85e26c988394f3d863dbb7197ce5d82d0029105b737e3",
+      "edge_hash": "94225c6d29fca95b9cc4f05fe35cc1ecc2900cb859ac287f581c750955b03579",
       "enriched": false
     },
     "l10n/app_localizations/AppLocalizations": {
@@ -7483,7 +7500,7 @@
       "type": "Module",
       "resource": "l10n/app_localizations_es.dart",
       "render_hash": "stale",
-      "edge_hash": "67013e64ed11e230b1dd34accd4e3aaf730c360f7448624f3d468efc9d168036",
+      "edge_hash": "b69ddef0c2f37b39a54090a6bd0fcf806617a115ae13ecf0e26ee5367917561a",
       "enriched": false
     },
     "l10n/app_localizations_es/AppLocalizationsEs": {
@@ -7611,7 +7628,7 @@
       "type": "Module",
       "resource": "l10n/app_localizations_en.dart",
       "render_hash": "stale",
-      "edge_hash": "42cc07c16970d6280f80abaf1cbfb84dc38becdb028d73a2a0b73580821004b3",
+      "edge_hash": "694cd2017aba5f9bc9a56dddb64e9e63f2073a4b3f4abfc15945e10218ef51fc",
       "enriched": false
     },
     "l10n/app_localizations_en/AppLocalizationsEn": {
@@ -7739,7 +7756,7 @@
       "type": "Module",
       "resource": "l10n/app_localizations_fr.dart",
       "render_hash": "stale",
-      "edge_hash": "65e6cadff30ad33a3103b58f23fb8fa45b71db087841d6b65f6f0f316829c2b8",
+      "edge_hash": "ff717c1a140babb4cff816a081467c49add54012ffffd546a70d494947cfcc78",
       "enriched": false
     },
     "l10n/app_localizations_fr/AppLocalizationsFr": {
@@ -11309,7 +11326,119 @@
       "render_hash": "stale",
       "edge_hash": "d897dbebbf2a619454c377a2eebcc9874d160d9497242793e0732d44d6824628",
       "enriched": false
+    },
+    "services/radio_image_store/clearDocument": {
+      "concept_id": "services/radio_image_store/clearDocument",
+      "type": "Function",
+      "resource": "services/radio_image_store.dart",
+      "render_hash": "stale",
+      "edge_hash": "1a2c8aff68c3b8add1420dbcf034db0e265520aeafc89f2a6ba76bf91bff6669",
+      "enriched": false
+    },
+    "l10n/app_localizations_en/tabCloseUnsavedTitle": {
+      "concept_id": "l10n/app_localizations_en/tabCloseUnsavedTitle",
+      "type": "Function",
+      "resource": "l10n/app_localizations_en.dart",
+      "render_hash": "stale",
+      "edge_hash": "f4a032cd6b75912a244dfdcffedbacbbf3f449c501976c61d52aaf27a6194513",
+      "enriched": false
+    },
+    "l10n/app_localizations_fr/tabCloseUnsavedTitle": {
+      "concept_id": "l10n/app_localizations_fr/tabCloseUnsavedTitle",
+      "type": "Function",
+      "resource": "l10n/app_localizations_fr.dart",
+      "render_hash": "stale",
+      "edge_hash": "4ee97c29eb544879b3274832fc86f134c876400fc940430ef27661f3692780cf",
+      "enriched": false
+    },
+    "l10n/app_localizations/tabCloseUnsavedTitle": {
+      "concept_id": "l10n/app_localizations/tabCloseUnsavedTitle",
+      "type": "Function",
+      "resource": "l10n/app_localizations.dart",
+      "render_hash": "stale",
+      "edge_hash": "e2ba1adeb8c808921c5a26de137a17e97c1f4456d46493f6bec3e4b49e11f874",
+      "enriched": false
+    },
+    "l10n/app_localizations_es/tabCloseUnsavedTitle": {
+      "concept_id": "l10n/app_localizations_es/tabCloseUnsavedTitle",
+      "type": "Function",
+      "resource": "l10n/app_localizations_es.dart",
+      "render_hash": "stale",
+      "edge_hash": "d897dbebbf2a619454c377a2eebcc9874d160d9497242793e0732d44d6824628",
+      "enriched": false
+    },
+    "main/tabImagePath": {
+      "concept_id": "main/tabImagePath",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "main/hasTabImage": {
+      "concept_id": "main/hasTabImage",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "main/saveTabImage": {
+      "concept_id": "main/saveTabImage",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "main/captureActiveTab": {
+      "concept_id": "main/captureActiveTab",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "main/activateTab": {
+      "concept_id": "main/activateTab",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "main/parkActiveTab": {
+      "concept_id": "main/parkActiveTab",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "main/newTab": {
+      "concept_id": "main/newTab",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "main/switchTab": {
+      "concept_id": "main/switchTab",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "main/closeTab": {
+      "concept_id": "main/closeTab",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-03T12:46:35Z"
+  "generated_at": "2026-12-03T13:17:57Z"
 }
