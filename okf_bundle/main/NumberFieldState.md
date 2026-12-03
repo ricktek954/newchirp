@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:16:52Z"
+timestamp: "2026-12-03T13:26:38Z"
 concept_id: main/NumberFieldState
 language: dart
 ---
@@ -32,7 +32,7 @@ class _NumberFieldState
 - `build`
 
 ## Source
-Lines 12912–12979 in `main.dart`
+Lines 12932–12999 in `main.dart`
 
 ## Relationships
 

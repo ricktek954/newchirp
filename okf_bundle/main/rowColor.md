@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:16:52Z"
+timestamp: "2026-12-03T13:26:38Z"
 concept_id: main/rowColor
 language: dart
 ---
@@ -30,7 +30,7 @@ ColorrowColor(int channel)
 Row color by channel group: 1-7, 8-14, then 15-22.
 
 ## Source
-Lines 6861–6861 in `main.dart`
+Lines 6881–6881 in `main.dart`
 
 ## Relationships
 

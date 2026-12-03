@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:16:52Z"
+timestamp: "2026-12-03T13:26:38Z"
 concept_id: main/newTab
 language: dart
 ---
@@ -30,7 +30,7 @@ void_newTab()
 Opens an empty document in a new tab; the cable port carries over.
 
 ## Source
-Lines 1452–1452 in `main.dart`
+Lines 1453–1453 in `main.dart`
 
 ## Relationships
 

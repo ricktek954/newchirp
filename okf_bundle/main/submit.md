@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:16:52Z"
+timestamp: "2026-12-03T13:26:38Z"
 concept_id: main/submit
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_submit_submit
 Validates the email address, then sends the report.
 
 ## Source
-Lines 9115–9115 in `main.dart`
+Lines 9135–9135 in `main.dart`
 
 ## Relationships
 

@@ -1170,6 +1170,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
           break;
       }
     });
+    HardwareKeyboard.instance.addHandler(_handleNewTabKey);
     _syncMenuState();
     _loadColumnLayout();
     _fileSaveWarningLoad = _loadFileSaveWarning();
@@ -1466,6 +1467,28 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       _page = 0;
     });
     _syncMenuState();
+  }
+
+  /// Cmd+T (Ctrl+T off macOS) opens a new tab wherever keyboard focus is.
+  /// A focus-scoped shortcut missed it after clicking empty space (seen
+  /// when driving the macOS app, 2026-12-03).
+  bool _handleNewTabKey(KeyEvent event) {
+    if (event is! KeyDownEvent || event.logicalKey != LogicalKeyboardKey.keyT) {
+      return false;
+    }
+    final keyboard = HardwareKeyboard.instance;
+    final macOS = defaultTargetPlatform == TargetPlatform.macOS;
+    final command = macOS ? keyboard.isMetaPressed : keyboard.isControlPressed;
+    final other = macOS ? keyboard.isControlPressed : keyboard.isMetaPressed;
+    if (!command || other || keyboard.isShiftPressed || keyboard.isAltPressed) {
+      return false;
+    }
+    // Leave dialogs and menus alone.
+    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) {
+      return false;
+    }
+    _newTab();
+    return true;
   }
 
   /// Switches to tab [id].
@@ -1782,6 +1805,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
   /// Stops timers and frees controllers when the screen closes.
   @override
   void dispose() {
+    HardwareKeyboard.instance.removeHandler(_handleNewTabKey);
     _stopTransferHeartbeat();
     _searchController.dispose();
     _settingsScrollController.dispose();
@@ -4616,10 +4640,6 @@ class _NewChirpHomeState extends State<NewChirpHome> {
             ): _redo,
             const SingleActivator(LogicalKeyboardKey.keyY, control: true):
                 _redo,
-            const SingleActivator(LogicalKeyboardKey.keyT, meta: true): () =>
-                _newTab(),
-            const SingleActivator(LogicalKeyboardKey.keyT, control: true): () =>
-                _newTab(),
           },
           child: Focus(
             autofocus: true,

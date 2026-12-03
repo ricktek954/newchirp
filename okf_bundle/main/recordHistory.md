@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:16:52Z"
+timestamp: "2026-12-03T13:26:38Z"
 concept_id: main/recordHistory
 language: dart
 ---
@@ -30,7 +30,7 @@ void_recordHistory({bool preserveMultiSelection = false})
 Pushes the current state onto the undo stack (max 200 steps) and clears redo.
 
 ## Source
-Lines 1540–1540 in `main.dart`
+Lines 1563–1563 in `main.dart`
 
 ## Relationships
 

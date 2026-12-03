@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:16:52Z"
+timestamp: "2026-12-03T13:26:38Z"
 concept_id: main/loadFileSaveWarning
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_loadFileSaveWarning_loadFileSaveWarning
 Loads the "don't show again" setting for the file-save warning.
 
 ## Source
-Lines 2848–2848 in `main.dart`
+Lines 2872–2872 in `main.dart`
 
 ## Relationships
 

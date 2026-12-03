@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:16:52Z"
+timestamp: "2026-12-03T13:26:38Z"
 concept_id: main/transferTask
 language: dart
 ---
@@ -31,7 +31,7 @@ Like [_task] for radio transfers: shows progress, allows cancel, starts the
 heartbeat log. Returns true when the transfer succeeded.
 
 ## Source
-Lines 4490–4493 in `main.dart`
+Lines 4514–4517 in `main.dart`
 
 ## Relationships
 

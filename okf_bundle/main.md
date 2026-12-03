@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:16:52Z"
+timestamp: "2026-12-03T13:26:38Z"
 concept_id: main
 language: dart
 ---
@@ -149,6 +149,7 @@ language: dart
 | related | [_activateTab](/main/activateTab.md) |
 | related | [_parkActiveTab](/main/parkActiveTab.md) |
 | related | [_newTab](/main/newTab.md) |
+| related | [_handleNewTabKey](/main/handleNewTabKey.md) |
 | related | [_switchTab](/main/switchTab.md) |
 | related | [_closeTab](/main/closeTab.md) |
 | related | [_recordHistory](/main/recordHistory.md) |

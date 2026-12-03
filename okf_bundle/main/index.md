@@ -119,6 +119,7 @@
 - [_friendlyActionError](friendlyActionError.md) — Error text with platform advice for common causes: macOS privacy blocks on a
 - [_glossaryTerms](glossaryTerms.md)
 - [_handleFocusChange](handleFocusChange.md) — On leaving the box, puts back the formatted value if the text isn't that number.
+- [_handleNewTabKey](handleNewTabKey.md) — Cmd+T (Ctrl+T off macOS) opens a new tab wherever keyboard focus is.
 - [_hasTabImage](hasTabImage.md)
 - [_headerCell](headerCell.md) — Header cell: draggable label, filter box and resize handle.
 - [_importChirpImage](importChirpImage.md) — Imports channels from a CHIRP .img file and stores it as the model's radio image.

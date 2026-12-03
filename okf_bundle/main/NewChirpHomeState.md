@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:16:52Z"
+timestamp: "2026-12-03T13:26:38Z"
 concept_id: main/NewChirpHomeState
 language: dart
 ---
@@ -57,6 +57,7 @@ class _NewChirpHomeState
 - `_activateTab`
 - `_parkActiveTab`
 - `_newTab`
+- `_handleNewTabKey`
 - `_switchTab`
 - `_closeTab`
 - `_recordHistory`
@@ -185,7 +186,7 @@ class _NewChirpHomeState
 - `_buildRadio`
 
 ## Source
-Lines 461–7691 in `main.dart`
+Lines 461–7711 in `main.dart`
 
 ## Relationships
 
