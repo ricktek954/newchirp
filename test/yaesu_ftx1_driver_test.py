@@ -183,6 +183,23 @@ class YaesuFTX1Test(unittest.TestCase):
         self.assertEqual(features.memory_bounds, (1, 999))
         self.assertEqual(features.valid_name_length, 12)
 
+    def test_write_session_finds_the_cat_baud_itself(self):
+        # Writes skip the bridge's detection; the driver probes ID; itself.
+        class SlowCATSerial(FakeFTX1Serial):
+            def write(self, data):
+                if self.baudrate != 38400:
+                    self.commands.append(bytes(data).decode("ascii", "replace"))
+                    self._rx.extend(b"\x00\xfe\x78\x7e")
+                    return len(data)
+                return super().write(data)
+
+        saved = self.radio_class._detected_baud
+        self.addCleanup(setattr, self.radio_class, "_detected_baud", saved)
+        self.radio_class._detected_baud = None
+        serial = SlowCATSerial()
+        self.radio_class(serial)
+        self.assertEqual(serial.baudrate, 38400)
+
     def test_reads_frequencies_names_modes_and_tone(self):
         serial = FakeFTX1Serial()
         radio = self.radio_class(serial)

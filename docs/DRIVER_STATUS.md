@@ -639,13 +639,14 @@ Last updated: 2026-11-20
 - Maintained driver: `drivers/newchirp_yaesu_ftx1.py`
 - Protocol notes: `docs/YAESU_FTX1_PROTOCOL.md`
 - Transport: documented Yaesu CAT serial, auto-baud from 4800 through 115200
+  on reads and writes
 - Implemented: 999 live memories, frequency, 12-character name, FM/NFM/AM/
   USB/LSB/CW mode, standard repeater shift, CTCSS and DCS
 - Not represented: nonstandard repeater splits and optional signalling
 - Evidence: Yaesu FTX-1 CAT reference and public `cat-ftx1` commit
   `e77b599dbb27eff5b4bd49c01a689989cfcc9495`
 - Driver SHA-256:
-  `c38d0688450117cbddafab42343ac51d5c77c96fdb5a4f3324f2bf4ae1d97227`
+  `b9b914f2443ac19d1fe1a73f5825c1ed4bb5916ece446d8118264a5f5679415f`
 - Hardware validation: none
 - 1.0.48 field correction: active-channel selection now reads with `MC0;`
   and sends `MC0nnnnn;` without waiting for a nonexistent response.
@@ -682,7 +683,9 @@ Last updated: 2026-11-20
 - Maintained driver: `drivers/newchirp_yaesu_ft991a.py`
 - Protocol notes: `docs/YAESU_FT991A_PROTOCOL.md`
 - Transport: Yaesu live CAT serial at 38400, 19200, 9600, or 4800 baud;
-  identity `0670`
+  identity `0670`. The driver probes the rate on writes too (the bridge
+  only detects on reads; before 2026-12-03 a write opened at 38400 and
+  failed on a radio set to another CAT rate)
 - Implemented: 117 live memory channels, 12-character tags, frequency,
   repeater shift, FM/NFM, AM, LSB/USB, CW sideband, RTTY sideband, DATA
   sideband/FM, C4FM, CTCSS, and DCS
@@ -700,8 +703,10 @@ Last updated: 2026-11-20
   and CHIRP issue 2531 packet capture SHA-256
   `8ca3fe60db1ad2294c963ecc2db495d647fc32cda2ae6b801d1214935b9949c0`
 - Driver SHA-256:
-  `6c406c883c30a29d4ceed14c7058500c450a1b0f70bcc8bb03faa4316be7cfcb`
-- Hardware validation: none
+  `2596a0de55a88a7d66f9dcd3ebb374cbd54eafba097e7a652a835d1c55443ffc`
+- Hardware validation: Windows 1.0.82 owner report (mailbox UID 1219): a
+  read completed; the write failed on identification at 38400 (4 garbled
+  bytes), fixed by probing the rate on writes. No write confirmed yet
 - Next milestone: physical read-only comparison against the radio and an
   existing programmer, followed by one inactive-channel write and read-back
 

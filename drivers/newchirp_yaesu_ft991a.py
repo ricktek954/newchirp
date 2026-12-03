@@ -255,8 +255,13 @@ class YaesuFT991ARadio(
 
     def __init__(self, pipe):
         super().__init__(pipe)
-        if self._detected_baud:
-            pipe.baudrate = self._detected_baud
+        if not self._detected_baud:
+            # Writes open the port without detection (the bridge only
+            # detects on reads), so find the CAT rate here; ID; is a read
+            # (2026-12-03 FT-991A report: the write opened at 38400 and the
+            # radio's ID reply arrived as 4 garbled bytes).
+            type(self).detect_from_serial(pipe)
+        pipe.baudrate = self._detected_baud
         pipe.timeout = 0.35
         identity = self._command("ID;")
         if not identity.endswith(IDENTIFICATION):

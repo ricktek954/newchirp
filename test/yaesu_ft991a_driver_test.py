@@ -152,6 +152,26 @@ class YaesuFT991ADriverTest(unittest.TestCase):
         self.assertEqual(memory.duplex, "")
         self.assertEqual(memory.tmode, "")
 
+    def test_write_session_finds_the_cat_baud_itself(self):
+        # The bridge detects only on reads; a write opens a fresh session at
+        # 38400. A radio set to 4800 answered ID; with 4 garbled bytes
+        # (2026-12-03 report), so the driver must probe the rates itself.
+        class SlowCATSerial(FakeFT991ASerial):
+            def write(self, data):
+                if self.baudrate != 4800:
+                    self.writes.append(bytes(data))
+                    self.responses.append(b"\x00\xfe\x78\x7e")
+                    return len(data)
+                return super().write(data)
+
+        saved = self.radio_class._detected_baud
+        self.addCleanup(setattr, self.radio_class, "_detected_baud", saved)
+        self.radio_class._detected_baud = None
+        serial = SlowCATSerial(self._pairs())
+        radio = self.radio_class(serial)
+        self.assertEqual(serial.baudrate, 4800)
+        self.assertEqual(radio.get_memory(1).freq, 146_650_000)
+
     def test_edit_preserves_unknown_neighbor_bytes(self):
         serial = FakeFT991ASerial(self._pairs())
         radio = self.radio_class(serial)
