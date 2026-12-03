@@ -28,7 +28,7 @@ release requirements.
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
 - macOS `1.0.83` is uploaded from source commit `adc74b885` (the shared
-  version lines then returned to Linux's `1.0.85`) as a universal, signed,
+  version lines then follow Linux's `1.0.86`) as a universal, signed,
   notarized and stapled DMG; `/api/releases/latest?platform=macos` reports
   it. Since 1.0.82: document tabs (New > New tab, Cmd/Ctrl+T), FT-991A and
   FTX-1 probe the CAT baud rate on writes, FTX-1 tone read/write fix, RA79
