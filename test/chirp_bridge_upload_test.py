@@ -640,6 +640,7 @@ class UploadHandshakeTest(unittest.TestCase):
             "Quansheng_UV-K10_Pro",
             "Quansheng_UV-K5_IJV_N3", "Quansheng_UV-K5_RO-KO_512K",
             "Kenwood_TK-863G", "Kenwood_TM-V71_CloneMode",
+            "Moonraker_Metis",
             "Radioddity_DB35-G", "Radtel_RT-860", "Radtel_RT-950",
             "Retevis_RT97L",
         ]))

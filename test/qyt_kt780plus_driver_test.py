@@ -20,6 +20,9 @@ SOURCE = chirp_source()
 PYTHON_VENDOR = ROOT / "assets/python/pyserial-3.5-py2.py3-none-any.whl"
 VHF_MAGIC = bytes.fromhex("55 20 18 04 08 FF DC 02")
 UHF_MAGIC = bytes.fromhex("55 20 17 05 19 FF DC 02")
+# Moonraker's Metis software is QYT KT5500_CPS V22.08.12; its handshake is
+# CHIRP's MSTRING_KT5000.
+METIS_MAGIC = bytes.fromhex("55 20 21 01 23 FF DC 02")
 
 
 def _bcd_le(value):
@@ -87,6 +90,7 @@ class KT780PlusTest(unittest.TestCase):
             str(SOURCE), str(PYTHON_VENDOR), str(ROOT / "drivers"))
         cls.vhf = cls.directory.get_radio("QYT_KT-780_Plus_VHF")
         cls.uhf = cls.directory.get_radio("QYT_KT-780_Plus_UHF")
+        cls.metis = cls.directory.get_radio("Moonraker_Metis")
 
     def _read(self, radio_class, serial):
         radio = radio_class(serial)
@@ -141,6 +145,35 @@ class KT780PlusTest(unittest.TestCase):
             radio.sync_out()
         with self.assertRaisesRegex(Exception, "read-only"):
             radio.set_memory(radio.get_memory(0))
+
+
+class MoonrakerMetisTest(unittest.TestCase):
+    setUpClass = classmethod(KT780PlusTest.setUpClass.__func__)
+    _read = KT780PlusTest._read
+
+    def test_metis_reads_with_kt5000_handshake_and_layout(self):
+        self.assertTrue(self.metis.NEWCHIRP_WRITE_DISABLED)
+        serial = FakeKT780(METIS_MAGIC)
+        radio = self._read(self.metis, serial)
+        self.assertEqual(serial.writes[0], METIS_MAGIC)
+        self.assertEqual(len([w for w in serial.writes if w[:2] == b"\x06S"]),
+                         0x4000 // 0x40)
+        # The fake's identification has no KT-5000 "WP9114" fingerprint;
+        # the KT5500 CPS does not require one, and neither does NewChirp.
+        self.assertIn("metis_ident", radio.metadata)
+        features = radio.get_features()
+        self.assertEqual(features.memory_bounds, (0, 199))
+        memory = radio.get_memory(0)
+        self.assertEqual((memory.freq, memory.tmode, memory.rtone),
+                         (146520000, "Tone", 100.0))
+        self.assertTrue(memory.name.startswith("SIMPLX"))
+        self.assertTrue(radio.get_memory(1).empty)
+        with self.assertRaisesRegex(Exception, "read-only"):
+            radio.sync_out()
+        with self.assertRaisesRegex(Exception, "read-only"):
+            radio.set_memory(memory)
+        with self.assertRaisesRegex(Exception, "did not answer"):
+            self._read(self.metis, FakeKT780(VHF_MAGIC))
 
 
 if __name__ == "__main__":

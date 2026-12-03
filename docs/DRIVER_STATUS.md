@@ -54,6 +54,7 @@ Last updated: 2026-11-20
 | Kenwood TK-359 | `drivers/newchirp_kenwood_kpg23.py` | KPG-32D clone serial, 9600 8N2, BIOS INT 14h lines, `PROGRAM`, 8-byte identity checked like the CPS, `S`/`X` blocks at 0x03AC00+offset with sum8 and NAK retry, `Z` + one fill byte for uniform blocks, `E` exit (KPG-32D 1.00 QEMU trace 2026-11-26) | Owner's TK-359s read on hardware (two radios, 20-22 channels, names and frequencies match; TX flags 0x00 and 0x80 both transmit, UIDs 1162/1163); write not yet confirmed on hardware | Experimental (frequency edits of existing channels; changed blocks only) | Hidden | Experimental; first owner write pending |
 | Kenwood TK-863G | `drivers/newchirp_kenwood_tk863g.py` | KPG-76D clone serial, 9600 8N2 with OEM baud fallback | 128 channels + full 32 KiB image, offline-tested | Disabled | Hidden | Experimental read-only |
 | Quansheng TK11 / TK11(8) | Pinned CHIRP `tk11.py` with `drivers/newchirp_tk11_upload.py` | Quansheng framed serial, 38400 8N1 | Stock CHIRP decode; owner read on firmware 5.00.18 | Upload opens its own session like the CPS, checks each block, reboots | Stock CHIRP policy | Stock driver with NewChirp upload fix; write not yet confirmed |
+| Moonraker Metis | `drivers/newchirp_qyt_kt780plus.py` | QYT/btech mobile serial, 9600 8N1, KT-5000 handshake | 200 channels via QYT KT-5000 layout, offline-tested | Disabled | Hidden | Experimental (read-only) |
 | Quansheng UV-K5 family | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Yes, firmware-ID retry | Stock CHIRP policy | Stock CHIRP policy | Experimental |
 | Quansheng UV-K1 / UV-K5 V3 (F4HWN 6.3) | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | 1,024 channels + 14 VFOs, offline-tested | Program/configuration region only, offline-tested | Hidden | Experimental |
 | KSUN UV-K60 rebrand | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Stock UV-K5-family profile | Stock UV-K5-family policy | Stock UV-K5-family policy | Experimental |
@@ -1930,6 +1931,21 @@ Last updated: 2026-11-20
 - Known differences from the CPS: CHIRP writes the whole 0x23000 image; the
   CPS writes region by region (channels, VFO, FM, settings, scan, DTMF,
   5-tone, NOAA, password, picture).
+
+### Moonraker Metis
+
+- Maintained driver: `drivers/newchirp_qyt_kt780plus.py` (`MoonrakerMetis`)
+- Protocol notes: `docs/MOONRAKER_METIS_PROTOCOL.md`
+- Evidence: Moonraker's Metis software is QYT KT5500_CPS V22.08.12
+  (sha256 `77e2fa3e...`); its handshake is CHIRP's `MSTRING_KT5000`.
+  Static analysis only.
+- Implemented: read of 0x0000-0x3FFF, channels decoded with CHIRP's QYT
+  KT-5000 layout; identification accepted as the CPS does (no `WP9114`
+  requirement) and kept as `metis_ident`.
+- Read/write policy: read-only (`NEWCHIRP_WRITE_DISABLED`); settings hidden.
+- Hardware validation: none.
+- Next milestone: an owner's read compared with the radio, plus the
+  identification bytes, before considering writes.
 
 ### Quansheng UV-K5 family
 

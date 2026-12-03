@@ -24,6 +24,14 @@ High/Mid/Low, wide/narrow, BCL, scan add, PTT-ID, signalling code,
 speaker mute, scrambler) and its 6-character names. It has not been
 checked against a real radio yet, so the driver stays read-only and hides
 radio settings until an owner's read confirms the layout.
+
+The Moonraker Metis (UK mini mobile, 200 channels) uses the same transport.
+Moonraker's "MOONRAKER_Metis_PC_Software" is QYT's KT5500_CPS V22.08.12
+(Wouxun-built VB6); its handshake 55 20 21 01 23 FF DC 02 is CHIRP's
+MSTRING_KT5000, so the Metis reads with the QYT KT-5000 layout. The CPS
+does not check CHIRP's KT-5000 fingerprint (WP9114), so this profile
+accepts any identification the CPS would and records it
+(docs/MOONRAKER_METIS_PROTOCOL.md).
 """
 
 import struct
@@ -86,8 +94,8 @@ def _identify(radio):
         if reply and reply[0] != btech.ACK_CMD:
             raise errors.RadioError(
                 "The %s answered the programming handshake with %s, which "
-                "is not the QYT identification. Check that the radio model "
-                "(VHF or UHF) is the one selected." % (
+                "is not the QYT identification. Check that the selected "
+                "radio model matches the radio." % (
                     radio.MODEL, reply[:8].hex(" ")))
     detail = ("%i bytes, ending %s" % (len(last), last[-4:].hex(" "))
               if last else "no bytes")
@@ -95,9 +103,9 @@ def _identify(radio):
         "The %s did not answer the programming handshake after %i attempts "
         "(%s). Turn the radio off and on, close the QYT CPS and any other "
         "program using the port, check that the programming cable is pushed "
-        "fully into the microphone jack, and try again. The VHF and UHF "
-        "KT-780 Plus use different handshakes, so choose the matching "
-        "model." % (radio.MODEL, IDENT_ATTEMPTS, detail))
+        "fully into the microphone jack, and try again.%s" % (
+            radio.MODEL, IDENT_ATTEMPTS, detail,
+            getattr(radio, "IDENT_HINT", "")))
 
 
 def _read_block(radio, address, length):
@@ -121,6 +129,26 @@ def _read_block(radio, address, length):
     return response[5:]
 
 
+def _download(radio, ident_key):
+    status = chirp_common.Status()
+    status.msg = "Connecting to %s..." % radio.MODEL
+    status.cur, status.max = 0, btech.MEM_SIZE // btech.BLOCK_SIZE
+    radio.status_fn(status)
+    ident = _identify(radio)
+    radio.metadata = dict(radio.metadata or {}, **{ident_key: ident.hex()})
+    time.sleep(0.1)
+    data = bytearray()
+    for index, address in enumerate(
+            range(0, btech.MEM_SIZE, btech.BLOCK_SIZE), start=1):
+        data.extend(_read_block(radio, address, btech.BLOCK_SIZE))
+        status.cur = index
+        status.msg = "Cloning from %s..." % radio.MODEL
+        radio.status_fn(status)
+    _send(radio, b"\x06")
+    radio._mmap = memmap.MemoryMapBytes(bytes(data))
+    radio.process_mmap()
+
+
 class _KT780PlusBase(btech.BTechGMRS):
     VENDOR = "QYT"
     NEWCHIRP_WRITE_DISABLED = True
@@ -132,6 +160,8 @@ class _KT780PlusBase(btech.BTechGMRS):
                      chirp_common.PowerLevel("Low", watts=10)]
     _fileid = []
     _timeout = 1.5
+    IDENT_HINT = (" The VHF and UHF KT-780 Plus use different handshakes, "
+                  "so choose the matching model.")
     # The CPS leaves MSComm DTREnable and RTSEnable at their defaults.
     WANTS_DTR = False
     WANTS_RTS = False
@@ -179,24 +209,7 @@ class _KT780PlusBase(btech.BTechGMRS):
         self._vhf_range = self._uhf_range = self._band
 
     def sync_in(self):
-        status = chirp_common.Status()
-        status.msg = "Connecting to %s..." % self.MODEL
-        status.cur, status.max = 0, btech.MEM_SIZE // btech.BLOCK_SIZE
-        self.status_fn(status)
-        ident = _identify(self)
-        self.metadata = dict(self.metadata or {},
-                             kt780plus_ident=ident.hex())
-        time.sleep(0.1)
-        data = bytearray()
-        for index, address in enumerate(
-                range(0, btech.MEM_SIZE, btech.BLOCK_SIZE), start=1):
-            data.extend(_read_block(self, address, btech.BLOCK_SIZE))
-            status.cur = index
-            status.msg = "Cloning from %s..." % self.MODEL
-            self.status_fn(status)
-        _send(self, b"\x06")
-        self._mmap = memmap.MemoryMapBytes(bytes(data))
-        self.process_mmap()
+        _download(self, "kt780plus_ident")
 
     def sync_out(self):
         raise errors.RadioError(
@@ -223,3 +236,58 @@ class QYTKT780PlusUHF(_KT780PlusBase):
     _magic = b"\x55\x20\x17\x05\x19\xFF\xDC\x02"
     _upper = 199
     _band = (400000000, 480000000)
+
+
+@directory.register
+class MoonrakerMetis(btech.KT5000):
+    """Moonraker Metis, UK VHF/UHF mini mobile (QYT KT5500 CPS V22.08.12).
+
+    Same handshake and 200-channel color-mobile layout as CHIRP's QYT
+    KT-5000; read-only until an owner's read is compared with the radio.
+    """
+    VENDOR = "Moonraker"
+    MODEL = "Metis"
+    NEWCHIRP_WRITE_DISABLED = True
+    # The KT5500 CPS accepts any identification ending in 0x55; the
+    # Metis's fingerprint is unknown, so do not require KT-5000's WP9114.
+    _fileid = []
+    _timeout = 1.5
+    WANTS_DTR = False
+    WANTS_RTS = False
+    XON_XOFF = False
+    _power_levels = [chirp_common.PowerLevel("High", watts=25),
+                     chirp_common.PowerLevel("Low", watts=5)]
+
+    @classmethod
+    def get_prompts(cls):
+        prompts = super().get_prompts()
+        prompts.experimental = (
+            "NewChirp's Moonraker Metis support is new and read-only. The "
+            "connection sequence comes from Moonraker's own programming "
+            "software (QYT KT5500), and the channel layout follows the QYT "
+            "KT-5000 it matches. Please compare a few channels with the "
+            "radio after reading and send a report.")
+        prompts.pre_download = (
+            "Connect the programming cable to the radio, turn it on, close "
+            "the Moonraker/QYT software and any other program using the "
+            "port, then click OK.")
+        return prompts
+
+    @classmethod
+    def match_model(cls, filedata, filename):
+        return False
+
+    def get_memory(self, number):
+        btech.POWER_LEVELS = self._power_levels
+        return super().get_memory(number)
+
+    def sync_in(self):
+        _download(self, "metis_ident")
+
+    def sync_out(self):
+        raise errors.RadioError(
+            "Moonraker Metis support is read-only until a read has been "
+            "checked against a real radio.")
+
+    def set_memory(self, memory):
+        raise errors.RadioError("Moonraker Metis support is read-only.")
