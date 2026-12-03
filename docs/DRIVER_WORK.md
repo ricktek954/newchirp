@@ -618,7 +618,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### Metis
 
-- **#w-20261203-e693 new_driver | experimental | normal:** Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)
+- **#w-20261203-e693 new_driver | awaiting_user | normal:** Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)
   Forum post 2026-11-30: Moonraker and QYT CPS do not run on Linux (Wine). Moonraker's software is QYT KT5500_CPS V22.08.12; handshake = CHIRP MSTRING_KT5000. Read-only profile; needs an owner read.
   Source: `forum` forum:Programming Moonraker Metis (2026-11-30)
 
