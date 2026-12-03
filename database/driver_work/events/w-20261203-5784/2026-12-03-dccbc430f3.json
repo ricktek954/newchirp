@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 13:28:33",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "desktop:c84faf1d5",
+  "item": "w-20261203-5784",
+  "occurred_at": "2026-12-03",
+  "summary": "Drove the macOS debug app: New tab menu, tab strip, per-tab image (tab 2 shows no stored image), copy in tab 1 / paste in tab 2, tab 1 unchanged, per-tab radio model, close-with-unsaved prompt all work. Cmd+T failed after clicking empty space; fixed with an app-wide key handler"
+}
