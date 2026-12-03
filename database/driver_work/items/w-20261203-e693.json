@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-03 12:49:23",
+  "kind": "new_driver",
+  "manufacturer": "Moonraker",
+  "model": "Metis",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "forum",
+  "source_ref": "forum:Programming Moonraker Metis (2026-11-30)",
+  "status": "experimental",
+  "summary": "Forum post 2026-11-30: Moonraker and QYT CPS do not run on Linux (Wine). Moonraker's software is QYT KT5500_CPS V22.08.12; handshake = CHIRP MSTRING_KT5000. Read-only profile; needs an owner read.",
+  "title": "Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)",
+  "uid": "w-20261203-e693"
+}

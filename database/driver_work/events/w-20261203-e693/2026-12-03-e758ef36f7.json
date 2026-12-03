@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 12:50:56",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:3e33f26",
+  "item": "w-20261203-e693",
+  "occurred_at": "2026-12-03",
+  "summary": "Web Programmer read-only moonraker-metis profile (BTECH/QYT mobile family) and catalog entry; 150 web tests pass; not deployed"
+}

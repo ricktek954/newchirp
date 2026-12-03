@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 12:49:23",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:77e2fa3e6521ae438c71c730a6fcbe05208cce32ead6f19d8e25bcc0d052ae8b",
+  "item": "w-20261203-e693",
+  "occurred_at": "2026-12-03",
+  "summary": "Static REA of KT5500_CPS.exe: handshake 55 20 21 01 23 FF DC 02 (FUN_00464810), ident accepted on byte 0x30/0x31 = 0x55, btech 'S' 64-byte reads; no WP9114 check"
+}
