@@ -1028,6 +1028,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261126-8d5d bug | awaiting_user | normal:** Ferrite read: no answer to wake bytes or HELLO
   1.0.75 Windows 10 (19045), COM15, Radtel_RT-950_Pro_Ferrite: 03, 00 and the 23-byte HELLO all unanswered. Ferrite answers HELLO, so likely stock Radtel firmware, Ferrite Console holding the port, or wrong port.
   Source: `email` mailbox:UID 1045
+- **#w-20261203-d96b bug | awaiting_user | normal:** nicFW950: COM3 reserved; UK CB CSV not in CHIRP format
+  Windows 10, 1.0.82: COM3 held by another program; UK_CB_FM_.csv has no Frequency column (other CSVs opened)
+  Source: `email` mailbox:UID1214
 - **#w-20261120-36d6 enhancement | released | normal:** Stock-firmware RT-950 Pro over Bluetooth
   Add experimental read-only Android Bluetooth support for the stock RT-950 Pro. The stock CPS 1.3.3 exposes a BT Write switch at function-settings byte 29; iOS/Android programming is advertised but the exact BLE wire behavior still requires app or hardware evidence. Bluetooth writes remain disabled.
   Source: `email` INBOX:854
@@ -1201,6 +1204,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#65 maintenance | experimental | normal:** Current driver status
   Transport: TYT clone serial, 38400 8N1. Read: Reserved tone values no longer abort the read. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:89
+
+### TH-UVF8D
+
+- **#w-20261203-8962 bug | awaiting_user | normal:** COM5 not available / no response on Windows 8.1
+  Windows 8.1, 1.0.82: earlier reads got no response to the 8-byte hello; later COM5 not available. Likely cable driver/port setup
+  Source: `email` mailbox:UID1211
 
 ## Wouxun
 

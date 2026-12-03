@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-03 15:45:21",
+  "kind": "bug",
+  "manufacturer": "Radtel",
+  "model": "RT-950 Pro",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID1214",
+  "status": "awaiting_user",
+  "summary": "Windows 10, 1.0.82: COM3 held by another program; UK_CB_FM_.csv has no Frequency column (other CSVs opened)",
+  "title": "nicFW950: COM3 reserved; UK CB CSV not in CHIRP format",
+  "uid": "w-20261203-d96b"
+}

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-03 15:45:21",
+  "kind": "bug",
+  "manufacturer": "TYT",
+  "model": "TH-UVF8D",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID1211",
+  "status": "awaiting_user",
+  "summary": "Windows 8.1, 1.0.82: earlier reads got no response to the 8-byte hello; later COM5 not available. Likely cable driver/port setup",
+  "title": "COM5 not available / no response on Windows 8.1",
+  "uid": "w-20261203-8962"
+}
