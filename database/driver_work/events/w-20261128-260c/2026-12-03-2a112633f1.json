@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-03 17:03:02",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:661d092b3397453010de41a8fe379e07d5706069a04c063afc1d31f504439ca3",
+  "item": "w-20261128-260c",
+  "occurred_at": "2026-12-03",
+  "summary": "UID 1205 CHIRP image (8445 bytes, sha256 661d092b...; metadata: CHIRP stock UVK5RestrictedRadio, variant 'unsupported', not the IJV module) has memory identical to the UID 1187 NewChirp read. IJV N3 profile decodes 175 channels cleanly (repeaters, GMRS, CB 1-40, MURS, 6 m). Raw data: CB channels stored as FM; CB-35 stores +372.67 MHz shift (TX 400.025 MHz)"
+}
