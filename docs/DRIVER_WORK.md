@@ -673,6 +673,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261122-685e enhancement | released | low:** Print the channel list
   5RH Pro owner asked to print channels. The Print button only prints the GMRS/FRS reference; workaround: Save as... CSV and print from a spreadsheet.
   Source: `email` INBOX:889
+- **#w-20261203-5784 enhancement | fix_committed | normal:** Document tabs: several radios or files open at once, copy/paste between them
+  Requested by email (Please add tabs; Joe) and forum (Managing multiple radios and using tabs?), both 2026-11-30. Explicit tabs only (New > New tab, Cmd/Ctrl+T); per-tab state and image files; shared clipboard. Earlier auto-tab version (37989cb42) was removed in a67709205.
+  Source: `email` mailbox:UID1141
 
 ### Linux desktop
 
