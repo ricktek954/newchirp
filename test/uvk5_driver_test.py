@@ -119,6 +119,68 @@ class UVK5DriverTest(unittest.TestCase):
         self.assertEqual(firmware, "XYZ123")
         self.assertEqual(len(serial.writes), 2)
 
+    def _ra79_serial(self, refuse_from):
+        from chirp.drivers import uvk5
+
+        image = bytearray(b"\xff" * 0x2000)
+        # Channel 1: 146.520 MHz FM, named, so the decode is exercised.
+        image[0:16] = bytes.fromhex("60 92 df 00 00 00 00 00"
+                                    "00 00 00 00 00 00 00 00")
+        image[0x0F50:0x0F60] = b"RA79 TEST".ljust(16, b"\0")
+        image[0x0D60] = 0x07
+        image = bytes(image)
+
+        class FakeRA79:
+            def __init__(self):
+                self.rx = bytearray()
+                self.reads = []
+
+            def log(self, _message):
+                pass
+
+            def write(self, data):
+                data = bytes(data)
+                body = uvk5.xorarr(data[4:-4])[:-2]
+                if body[:2] == b"\x14\x05":
+                    self.rx += _reply(b"\x15\x05\x24\x002.01.32\x00")
+                elif body[:2] == b"\x1b\x05":
+                    offset, length = body[4] | body[5] << 8, body[6]
+                    self.reads.append(offset)
+                    if offset >= refuse_from:
+                        return
+                    self.rx += _reply(b"\x1c\x05" + bytes([length + 4, 0])
+                                      + body[4:8]
+                                      + image[offset:offset + length])
+
+            def read(self, size):
+                chunk, self.rx = bytes(self.rx[:size]), self.rx[size:]
+                return chunk
+
+        return FakeRA79(), image
+
+    def test_ra79_read_skips_refused_calibration_like_the_cps(self):
+        # Retevis's RA79 CPS (Quansheng PSCPS) never reads 0x1D00-0x1FFF;
+        # mailbox UID 1204 failed with "Memory download incomplete".
+        radio_class = self.directory.get_radio("Retevis_RA79")
+        serial, image = self._ra79_serial(0x1D00)
+        radio = radio_class(serial)
+        radio.status_fn = lambda _status: None
+        radio.sync_in()
+        data = radio.get_mmap().get_packed()
+        self.assertEqual(data[:0x1D00], image[:0x1D00])
+        self.assertEqual(data[0x1D00:], b"\xff" * 0x300)
+        self.assertTrue(radio.metadata["newchirp_calibration_unread"])
+        self.assertEqual(radio.get_memory(1).freq, 146_520_000)
+        radio.get_settings()
+
+    def test_ra79_read_names_the_refused_address_below_calibration(self):
+        radio_class = self.directory.get_radio("Retevis_RA79")
+        serial, _image = self._ra79_serial(0x0C80)
+        radio = radio_class(serial)
+        radio.status_fn = lambda _status: None
+        with self.assertRaisesRegex(Exception, "memory at 0x0C80"):
+            radio.sync_in()
+
     def test_hello_failure_reports_the_malformed_reply(self):
         bad = _reply(b"\x00\x00\x00\x00")
         serial = _SequenceSerial([bad] * self.retry_driver.HELLO_RETRIES)

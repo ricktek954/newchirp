@@ -1955,6 +1955,17 @@ Last updated: 2026-11-20
 - Next milestone: affected owner retests after restarting the radio in normal
   mode; if it still fails, submit the hexadecimal `UV-K5 hello` reply and the
   firmware string shown by the radio.
+- Retevis RA79 read (2026-12-03, mailbox UID 1204, Windows 1.0.82 "Memory
+  download incomplete" after about 20 s): Retevis ships Quansheng's UV-K5
+  CPS for the RA79 (`RetevisPortableStationCPS_Setup_EN.exe`, PSCPS.exe
+  sha256 `06da6e6c6061bf4fbef8b7e8349dd897759f14858fb197f20840334614fd82c1`;
+  FCC and CE zips carry the same installer). Its protocol matches CHIRP's,
+  but it reads only below 0x1D00 and never 0x1D00-0x1FFF (calibration).
+  The RA79 profile now keeps a refused calibration block blank (0xFF,
+  metadata `newchirp_calibration_unread`) instead of failing; writes never
+  touch calibration. A refused block below 0x1D00 still fails and names its
+  address. Hypothesis from the CPS and timing, not yet confirmed on the
+  reporter's radio.
 
 ### Quansheng UV-K1 / UV-K5 V3 (F4HWN 6.3)
 

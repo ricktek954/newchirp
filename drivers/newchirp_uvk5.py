@@ -892,3 +892,34 @@ class KSUNUVK60(uvk5.UVK5Radio):
             "the original image before writing changes."
         )
         return prompts
+
+
+def _ra79_read_mem_block(self, serport, offset, length):
+    """Read like Retevis's RA79 CPS: calibration is optional.
+
+    Retevis ships Quansheng's UV-K5 CPS for the RA79
+    (RetevisPortableStationCPS_Setup_EN.exe, PSCPS.exe sha256 06da6e6c...).
+    It reads channels, names and settings below 0x1D00 and never reads
+    0x1D00-0x1FFF (calibration), which CHIRP downloads too. A 1.0.82
+    Windows report (mailbox UID 1204) stopped with "Memory download
+    incomplete" after about 20 s, near the end of the 8 KB read. NewChirp
+    never writes calibration for this radio (_upload_calibration is False),
+    so a refused block there is kept blank instead of failing the read.
+    """
+    try:
+        data = uvk5._readmem(serport, offset, length)
+    except errors.RadioError:
+        data = b""
+    if len(data) == length:
+        return data
+    if offset >= self.prog_size:
+        self.metadata = {"newchirp_calibration_unread": True}
+        return b"\xff" * length
+    raise errors.RadioError(
+        "The radio did not return memory at 0x%04X (%i of %i bytes). "
+        "Restart the radio, reconnect the cable and read again."
+        % (offset, len(data), length)
+    )
+
+
+uvk5.RA79Radio._read_mem_block = _ra79_read_mem_block
