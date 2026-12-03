@@ -49,6 +49,16 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.84` is uploaded from source commit `9709c1b95` (shared version
+  lines then follow Linux's `1.0.86`) as a universal, signed, notarized and
+  stapled DMG; `/api/releases/latest?platform=macos` reports it. No app code
+  changes since 1.0.83 (rebuild at the requested version). Verification:
+  analyzer clean; 271 Flutter tests; 774 Python tests (2 skipped); embedded
+  `1.0.84` / `84`; arm64 and x86_64; CHIRP f28d9202; `check_bundle_drivers.py`
+  ok on both runtimes (80 NewChirp driver IDs, 666 models / 75 vendors);
+  Gatekeeper accepted DMG and mounted app; notarization
+  `017e542d-4fdc-4819-a41c-6030805c2110`; local, server and public SHA-256
+  `b6e89ce5f7533077e44b5263c4623b5f58d338666a37251038678e604a718936`.
 - macOS `1.0.83` is uploaded from source commit `adc74b885` (the shared
   version lines then follow Linux's `1.0.86`) as a universal, signed,
   notarized and stapled DMG; `/api/releases/latest?platform=macos` reports
@@ -259,7 +269,7 @@ release requirements.
 
 ### macOS session handoff, 2026-11-27 (before a reboot)
 
-Released: macOS `1.0.83` (2026-12-03), Windows `1.0.76`, Linux `1.0.81`. The website matches
+Released: macOS `1.0.84` (2026-12-03), Windows `1.0.76`, Linux `1.0.81`. The website matches
 `022980f`; the bundle `index-UeTE45j-.js` went live at
 `03:39`. Desktop and web are committed and pushed. All support mail has been
 answered except one forum notification (UID 1048).

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-03 20:42:54",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "macOS desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "desktop:9709c1b95",
+  "status": "released",
+  "summary": "Universal signed, notarized and stapled DMG from source commit 9709c1b95. No app code changes since 1.0.83 (rebuild at the requested version). Verification: analyzer clean; 271 Flutter tests; 774 Python tests (2 skipped); embedded 1.0.84/84; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok on both runtimes (80 NewChirp IDs, 666 models/75 vendors); notarization 017e542d-4fdc-4819-a41c-6030805c2110; Gatekeeper accepted DMG and mounted app; local/server/public SHA-256 b6e89ce5f7533077e44b5263c4623b5f58d338666a37251038678e604a718936; /api/releases/latest?platform=macos reports 1.0.84",
+  "title": "macOS 1.0.84 published",
+  "uid": "w-20261203-9801"
+}

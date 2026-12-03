@@ -829,6 +829,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261203-ecec release | released | normal:** macOS 1.0.83 published
   Universal signed, notarized and stapled DMG from source commit adc74b885. Since 1.0.82: document tabs with Cmd/Ctrl+T (4e90cbf0f, c84faf1d5); FT-991A/FTX-1 probe the CAT baud on writes (a405d5bfe); FTX-1 tone read/write fix (222c843b1); RA79 calibration-optional read (7f55f9a66); read-only Moonraker Metis (53a7f5c2d), Quansheng UV-K10 Pro (79a023d6d), QYT KT-780 Plus VHF/UHF (4176217cf), UV-K5 IJV N3 (612f11140); UV-5RM Plus v2 auto-switch (c648cd2e1); TK-359 no-op write reporting (d2990abcc); zones count ignores the empty spare zone (367bd580f). Verification: analyzer clean; 271 Flutter tests; 774 Python tests (2 skipped); embedded 1.0.83/83; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok on both runtimes (80 NewChirp IDs, 666 models/75 vendors); notarization 9521a4e6-9239-4c8f-8333-73c395c2e60b; Gatekeeper accepted DMG and mounted app; local/server/public SHA-256 adb25ef0662ce9324f31d866920243bbb96ef07672b059f240d3281d2c91adef; /api/releases/latest?platform=macos reports 1.0.83
   Source: `release` desktop:adc74b885
+- **#w-20261203-9801 release | released | normal:** macOS 1.0.84 published
+  Universal signed, notarized and stapled DMG from source commit 9709c1b95. No app code changes since 1.0.83 (rebuild at the requested version). Verification: analyzer clean; 271 Flutter tests; 774 Python tests (2 skipped); embedded 1.0.84/84; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok on both runtimes (80 NewChirp IDs, 666 models/75 vendors); notarization 017e542d-4fdc-4819-a41c-6030805c2110; Gatekeeper accepted DMG and mounted app; local/server/public SHA-256 b6e89ce5f7533077e44b5263c4623b5f58d338666a37251038678e604a718936; /api/releases/latest?platform=macos reports 1.0.84
+  Source: `release` desktop:9709c1b95
 
 ### Upstream CHIRP
 
