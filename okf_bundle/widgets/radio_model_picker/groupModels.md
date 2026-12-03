@@ -9,7 +9,7 @@ tags:
   - "type:Function"
   - "module:widgets"
   - "domain:radio_model_picker.dart"
-  - "git:branch:main"
+  - "git:branch:HEAD"
   - "git:repo:newchirp"
 timestamp: "2026-12-03T12:46:34Z"
 concept_id: widgets/radio_model_picker/groupModels

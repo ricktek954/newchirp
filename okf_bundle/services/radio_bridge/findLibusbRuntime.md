@@ -9,7 +9,7 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:radio_bridge.dart"
-  - "git:branch:main"
+  - "git:branch:HEAD"
   - "git:repo:newchirp"
 timestamp: "2026-12-02T13:50:17Z"
 concept_id: services/radio_bridge/findLibusbRuntime

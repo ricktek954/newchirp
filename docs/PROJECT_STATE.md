@@ -27,6 +27,22 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.83` is uploaded from source commit `adc74b885` (the shared
+  version lines then returned to Linux's `1.0.85`) as a universal, signed,
+  notarized and stapled DMG; `/api/releases/latest?platform=macos` reports
+  it. Since 1.0.82: document tabs (New > New tab, Cmd/Ctrl+T), FT-991A and
+  FTX-1 probe the CAT baud rate on writes, FTX-1 tone read/write fix, RA79
+  calibration-optional read, read-only Moonraker Metis, Quansheng UV-K10
+  Pro, QYT KT-780 Plus VHF/UHF and UV-K5 IJV N3, UV-5RM Plus v2 automatic
+  switch, TK-359 no-op write reporting, zones count ignores the empty spare
+  zone. Verification: analyzer clean; 271 Flutter tests; 774 Python tests
+  (2 skipped); embedded `1.0.83` / `83`; arm64 and x86_64; CHIRP f28d9202;
+  `check_bundle_drivers.py` ok on both runtimes (80 NewChirp driver IDs,
+  666 models / 75 vendors); Gatekeeper accepted DMG and mounted app;
+  notarization `9521a4e6-9239-4c8f-8333-73c395c2e60b`; local, server and
+  public SHA-256
+  `adb25ef0662ce9324f31d866920243bbb96ef07672b059f240d3281d2c91adef`.
+  Ledger `w-20261203-ecec`.
 - macOS `1.0.82` is uploaded from source commit `ba3cd52cb` (the shared
   version lines then returned to Linux's `1.0.85`) as a universal, signed,
   notarized and stapled DMG; `/api/releases/latest?platform=macos` reports
@@ -221,7 +237,7 @@ release requirements.
 
 ### macOS session handoff, 2026-11-27 (before a reboot)
 
-Released: macOS `1.0.79` (2026-11-28), Windows `1.0.76`, Linux `1.0.81`. The website matches
+Released: macOS `1.0.83` (2026-12-03), Windows `1.0.76`, Linux `1.0.81`. The website matches
 `022980f`; the bundle `index-UeTE45j-.js` went live at
 `03:39`. Desktop and web are committed and pushed. All support mail has been
 answered except one forum notification (UID 1048).

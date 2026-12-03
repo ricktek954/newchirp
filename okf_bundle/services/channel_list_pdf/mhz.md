@@ -9,7 +9,7 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:channel_list_pdf.dart"
-  - "git:branch:main"
+  - "git:branch:HEAD"
   - "git:repo:newchirp"
 timestamp: "2026-12-03T13:17:56Z"
 concept_id: services/channel_list_pdf/mhz

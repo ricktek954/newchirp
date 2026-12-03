@@ -676,7 +676,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261122-685e enhancement | released | low:** Print the channel list
   5RH Pro owner asked to print channels. The Print button only prints the GMRS/FRS reference; workaround: Save as... CSV and print from a spreadsheet.
   Source: `email` INBOX:889
-- **#w-20261203-5784 enhancement | fix_committed | normal:** Document tabs: several radios or files open at once, copy/paste between them
+- **#w-20261203-5784 enhancement | released | normal:** Document tabs: several radios or files open at once, copy/paste between them
   Requested by email (Please add tabs; Joe) and forum (Managing multiple radios and using tabs?), both 2026-11-30. Explicit tabs only (New > New tab, Cmd/Ctrl+T); per-tab state and image files; shared clipboard. Earlier auto-tab version (37989cb42) was removed in a67709205.
   Source: `email` mailbox:UID1141
 
@@ -820,6 +820,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-9bf6 release | released | normal:** macOS 1.0.82 published
   Published a universal signed, notarized and stapled DMG from source commit ba3cd52cb. Since 1.0.81: TK-359 frequency-only writes for the controlled owner test (7379b7f49); FT-60 echo-only write explains the [MONI] --RX-- step (3d27a8444); 5RH Pro re-requests short or misaligned read blocks (aae1ca8ba, d10a700db); IC-41S sends the CS-41S identify bytes and FE fill (62cf82ebc). Verification: analyzer clean; 266 Flutter tests; 747 Python tests (2 skipped); embedded 1.0.82/82; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok on both runtimes (75 NewChirp IDs, 660 models/74 vendors); notarization b0b31df0-090b-48e0-ad6e-8bc1dbf4931b; Gatekeeper accepted DMG and mounted app; mounted-app launch passed; local/server SHA-256 43d3dd7fddb9a96e460c93cb2231e4a543f0f22a0b54eaa7a9f3ebda3cf410e9. Public download currently truncated because the server disk is full (all downloads affected).
   Source: `release` desktop:ba3cd52cb
+- **#w-20261203-ecec release | released | normal:** macOS 1.0.83 published
+  Universal signed, notarized and stapled DMG from source commit adc74b885. Since 1.0.82: document tabs with Cmd/Ctrl+T (4e90cbf0f, c84faf1d5); FT-991A/FTX-1 probe the CAT baud on writes (a405d5bfe); FTX-1 tone read/write fix (222c843b1); RA79 calibration-optional read (7f55f9a66); read-only Moonraker Metis (53a7f5c2d), Quansheng UV-K10 Pro (79a023d6d), QYT KT-780 Plus VHF/UHF (4176217cf), UV-K5 IJV N3 (612f11140); UV-5RM Plus v2 auto-switch (c648cd2e1); TK-359 no-op write reporting (d2990abcc); zones count ignores the empty spare zone (367bd580f). Verification: analyzer clean; 271 Flutter tests; 774 Python tests (2 skipped); embedded 1.0.83/83; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok on both runtimes (80 NewChirp IDs, 666 models/75 vendors); notarization 9521a4e6-9239-4c8f-8333-73c395c2e60b; Gatekeeper accepted DMG and mounted app; local/server/public SHA-256 adb25ef0662ce9324f31d866920243bbb96ef07672b059f240d3281d2c91adef; /api/releases/latest?platform=macos reports 1.0.83
+  Source: `release` desktop:adc74b885
 
 ### Upstream CHIRP
 
@@ -1340,7 +1343,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### FT-991A
 
-- **#w-20261203-3f74 bug | fix_committed | normal:** Write fails: ID; answered with 4 garbled bytes (write session opened at 38400)
+- **#w-20261203-3f74 bug | released | normal:** Write fails: ID; answered with 4 garbled bytes (write session opened at 38400)
   Windows 1.0.82 COM9: read completed (auto-baud detected), write failed 'Incomplete FT-991A CAT response to ID;' with reply 00 fe 78 7e after 1.09 s. Bridge skips detection on writes, driver used BAUD_RATE 38400; radio's CAT rate differs
   Source: `email` mailbox:UID1219
 - **#4 maintenance | experimental | normal:** Current driver status
@@ -1370,7 +1373,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### FTX-1
 
-- **#w-20261129-c92a bug | fix_committed | high:** Write fails: 'No response to FTX-1 CAT command MW...' (set commands are silent)
+- **#w-20261129-c92a bug | released | high:** Write fails: 'No response to FTX-1 CAT command MW...' (set commands are silent)
   macOS 1.0.79: read OK (1 memory); 96-channel write stopped at the first MW. Trace: ID answered 0840, AI0 silent, MW silent. Driver waited for answers to set-only commands; MW P3 also carried the repeater offset.
   Source: `email` mailbox:UID 1107
 - **#3 maintenance | experimental | normal:** Current driver status

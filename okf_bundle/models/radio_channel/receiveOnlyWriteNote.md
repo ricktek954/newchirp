@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:models"
   - "domain:radio_channel.dart"
-  - "git:branch:main"
+  - "git:branch:HEAD"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:39:29Z"
+timestamp: "2026-12-01T12:42:43Z"
 concept_id: models/radio_channel/receiveOnlyWriteNote
 language: dart
 ---

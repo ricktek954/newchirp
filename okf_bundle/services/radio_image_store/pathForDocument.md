@@ -9,7 +9,7 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:radio_image_store.dart"
-  - "git:branch:main"
+  - "git:branch:HEAD"
   - "git:repo:newchirp"
 timestamp: "2026-12-03T13:15:50Z"
 concept_id: services/radio_image_store/pathForDocument

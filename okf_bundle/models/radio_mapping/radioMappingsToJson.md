@@ -9,7 +9,7 @@ tags:
   - "type:Function"
   - "module:models"
   - "domain:radio_mapping.dart"
-  - "git:branch:main"
+  - "git:branch:HEAD"
   - "git:repo:newchirp"
 timestamp: "2026-12-03T17:57:52Z"
 concept_id: models/radio_mapping/radioMappingsToJson

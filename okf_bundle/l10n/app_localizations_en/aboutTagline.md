@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations_en.dart"
-  - "git:branch:main"
+  - "git:branch:HEAD"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:14:47Z"
+timestamp: "2026-12-03T19:41:50Z"
 concept_id: l10n/app_localizations_en/aboutTagline
 language: dart
 ---

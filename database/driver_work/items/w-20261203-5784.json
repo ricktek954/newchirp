@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox:UID1141",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "Requested by email (Please add tabs; Joe) and forum (Managing multiple radios and using tabs?), both 2026-11-30. Explicit tabs only (New > New tab, Cmd/Ctrl+T); per-tab state and image files; shared clipboard. Earlier auto-tab version (37989cb42) was removed in a67709205.",
   "title": "Document tabs: several radios or files open at once, copy/paste between them",
   "uid": "w-20261203-5784"

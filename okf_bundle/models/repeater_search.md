@@ -8,7 +8,7 @@ tags:
   - "type:Module"
   - "module:models"
   - "domain:repeater_search.dart"
-  - "git:branch:main"
+  - "git:branch:HEAD"
   - "git:repo:newchirp"
 timestamp: "2026-12-03T13:17:56Z"
 concept_id: models/repeater_search
