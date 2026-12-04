@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-04T18:02:09Z"
+timestamp: "2026-12-04T18:05:54Z"
 concept_id: main/enumByName
 language: dart
 ---
