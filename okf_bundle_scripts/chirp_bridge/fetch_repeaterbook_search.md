@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:49:48Z"
+timestamp: "2026-12-04T10:54:12Z"
 concept_id: chirp_bridge/fetch_repeaterbook_search
 language: python
 ---
@@ -54,7 +54,7 @@ Query NewChirp's relay without exposing RepeaterBook credentials.
 | `limit` | `—` | `200` |
 
 ## Source
-Lines 2887–2955 in `chirp_bridge.py`
+Lines 2916–2984 in `chirp_bridge.py`
 
 ## Relationships
 

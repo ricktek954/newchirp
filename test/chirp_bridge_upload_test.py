@@ -2058,6 +2058,37 @@ class FrequencyPrecisionTest(unittest.TestCase):
         self.assertEqual(memory.rtone, 136.5)
         self.assertIn(memory.cross_mode, ("Tone->Tone", "Tone->"))
 
+    def test_zero_tone_for_an_unused_tone_does_not_stop_the_write(self):
+        # 2026-12-03 AT-778UV report (UIDs 1232/1236): a spreadsheet CSV
+        # with cToneFreq 0.0 on Tone channels stopped every write.
+        radio = bridge.radio_from_image(
+            self.directory, "Talkpod_A36plus", str(A36PLUS_IMAGE)
+        )
+        memory = radio.get_memory(83)
+        item = bridge.memory_json(memory)
+        item.update({"tone": "Tone", "txTone": 91.5, "rxTone": 0.0})
+
+        bridge.apply_json(radio, memory, item)
+
+        self.assertEqual(memory.tmode, "Tone")
+        self.assertEqual(memory.rtone, 91.5)
+        self.assertNotEqual(memory.ctone, 0.0)
+
+        item.update({"tone": "", "txTone": 0.0, "rxTone": 0})
+        bridge.apply_json(radio, memory, item)
+        self.assertEqual(memory.tmode, "")
+
+    def test_zero_tone_the_channel_uses_is_still_refused(self):
+        radio = bridge.radio_from_image(
+            self.directory, "Talkpod_A36plus", str(A36PLUS_IMAGE)
+        )
+        memory = radio.get_memory(83)
+        item = bridge.memory_json(memory)
+        item.update({"tone": "TSQL", "rxTone": 0.0})
+
+        with self.assertRaises(Exception):
+            bridge.apply_json(radio, memory, item)
+
     def test_unsupported_frequency_error_names_nearest_programmable_value(self):
         message = bridge.channel_validation_message(
             SimpleNamespace(freq=462124500),

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:49:48Z"
+timestamp: "2026-12-04T10:54:12Z"
 concept_id: chirp_bridge/display_mapping_name
 language: python
 ---
@@ -36,7 +36,7 @@ Return a safe display name for a CHIRP bank or zone.
 | `value` | `—` | `—` |
 
 ## Source
-Lines 2654–2659 in `chirp_bridge.py`
+Lines 2683–2688 in `chirp_bridge.py`
 
 ## Relationships
 

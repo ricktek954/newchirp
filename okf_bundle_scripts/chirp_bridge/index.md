@@ -28,7 +28,9 @@
 - [_note_serial_state](note_serial_state.md) — Record what the bridge is doing without counting it as activity.
 - [_prefer_newchirp_drivers](prefer_newchirp_drivers.md)
 - [_selectable_radio](selectable_radio.md)
+- [_tone_in_use](tone_in_use.md) — Whether a channel's tone mode uses rtone or ctone (CHIRP rules).
 - [_upstream_driver_modules](upstream_driver_modules.md)
+- [_valid_ctcss](valid_ctcss.md)
 - [alias_models](alias_models.md) — Rebadged radios CHIRP lists as aliases, mapped to their driver ID.
 - [apply_json](apply_json.md)
 - [apply_mapping_payload](apply_mapping_payload.md) — Apply bank/zone names and memberships to an already loaded image.

@@ -1863,6 +1863,27 @@ def apply_setting_changes(settings, changes):
             ) from exc
 
 
+def _valid_ctcss(chirp_common, value):
+    try:
+        return float(value) in chirp_common.TONES
+    except (TypeError, ValueError):
+        return False
+
+
+def _tone_in_use(target, item):
+    """Whether a channel's tone mode uses rtone or ctone (CHIRP rules)."""
+    mode = item.get("tone") or ""
+    if mode == "Tone":
+        return target == "rtone"
+    if mode == "TSQL":
+        return target == "ctone"
+    if mode == "Cross":
+        tx, _, rx = (item.get("crossMode") or "").partition("->")
+        return (target == "rtone" and tx == "Tone") or (
+            target == "ctone" and rx == "Tone")
+    return False
+
+
 def apply_json(radio, mem, item):
     from chirp import chirp_common
 
@@ -1892,6 +1913,14 @@ def apply_json(radio, mem, item):
             # Only Cross channels use the cross mode. A CSV with a blank
             # CrossMode cell must not stop the write of an ordinary channel
             # (2026-11-20 UV-32 report, mailbox INBOX:828).
+            continue
+        if (target in ("rtone", "ctone")
+                and not _valid_ctcss(chirp_common, value)
+                and not _tone_in_use(target, item)):
+            # Spreadsheets write "0" or "0.0" for "no tone". CHIRP rejects
+            # that even for a tone the channel's mode never uses (2026-12-03
+            # AT-778UV report, UIDs 1232/1236: Tone channels with a blank
+            # downlink tone). Keep the driver's own value for an unused tone.
             continue
         set_mem(target, value)
     if item.get("power"):

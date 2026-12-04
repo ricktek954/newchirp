@@ -246,8 +246,8 @@
     },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1796219388950149608,
-      "hash": "227386ddc538702b7f935100ceb9e98e5f6b4a1a283ba0c3676f2c0622763516",
+      "mtime_ns": 1796381652057157936,
+      "hash": "3582572aced7adc7a8c31138cda58f4c90afc8b8bfa511d733d1b69d56774796",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -308,6 +308,8 @@
         "chirp_bridge/keep_list_index",
         "chirp_bridge/preserve_unloadable_settings",
         "chirp_bridge/apply_setting_changes",
+        "chirp_bridge/valid_ctcss",
+        "chirp_bridge/tone_in_use",
         "chirp_bridge/apply_json",
         "chirp_bridge/nearest_programmable_frequency",
         "chirp_bridge/channel_validation_message",
@@ -359,7 +361,7 @@
       "type": "Module",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "e6faaac9597de8642e5aa9aa236636f24eb8b2d7d013c270c1c00b6c781724cb",
+      "edge_hash": "82e4a601cdd4ee84e91b95cfe07ac60d867ca5fc1ae39283dfadb2f57fed3096",
       "enriched": false
     },
     "chirp_bridge/emit_progress": {
@@ -447,7 +449,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "b5a59b65e3fcfc1745ce530b7792be7ef59decb56e71624260e3c3676a72774b",
+      "edge_hash": "9ce5095c07be8e8c0bc4ac8c617d2fe45be2fa87522aefa5d5b033a0784f6b5f",
       "enriched": false
     },
     "chirp_bridge/open_serial": {
@@ -2473,7 +2475,23 @@
       "render_hash": "stale",
       "edge_hash": "c47326599289dd65777b98f2eb85bc1efd79a305336b30905a17e17d84a8c66f",
       "enriched": false
+    },
+    "chirp_bridge/valid_ctcss": {
+      "concept_id": "chirp_bridge/valid_ctcss",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "4a01d065cd323f8f3ffd0f18d133ef03ca139d35093437765bb3a2ff36e198f8",
+      "enriched": false
+    },
+    "chirp_bridge/tone_in_use": {
+      "concept_id": "chirp_bridge/tone_in_use",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "4a01d065cd323f8f3ffd0f18d133ef03ca139d35093437765bb3a2ff36e198f8",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-02T13:49:49Z"
+  "generated_at": "2026-12-04T10:54:12Z"
 }
