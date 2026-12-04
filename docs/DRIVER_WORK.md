@@ -852,7 +852,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### PX-999S
 
-- **#w-20261201-7003 enhancement | awaiting_user | normal:** Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed
+- **#w-20261201-7003 enhancement | experimental | normal:** Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed
   Owner tried W31D/W31E and ~45 other models (no response). BF-T20FRS and BTECH FRS-B1 reads completed with 22 channels; full fingerprint matches BF-T20FRS. No write tried yet.
   Source: `email` mailbox:UID 1155
 
