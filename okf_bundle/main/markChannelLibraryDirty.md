@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T20:42:54Z"
+timestamp: "2026-12-04T17:32:01Z"
 concept_id: main/markChannelLibraryDirty
 language: dart
 ---
@@ -30,7 +30,7 @@ void_markChannelLibraryDirty()
 Forces the channel statistics to be recomputed on the next build.
 
 ## Source
-Lines 1072–1072 in `main.dart`
+Lines 1092–1092 in `main.dart`
 
 ## Relationships
 

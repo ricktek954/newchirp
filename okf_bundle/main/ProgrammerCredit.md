@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T20:42:54Z"
+timestamp: "2026-12-04T17:32:01Z"
 concept_id: main/ProgrammerCredit
 language: dart
 ---
@@ -27,7 +27,7 @@ class _ProgrammerCredit
 - `build`
 
 ## Source
-Lines 7871–7894 in `main.dart`
+Lines 8148–8171 in `main.dart`
 
 ## Relationships
 

@@ -2409,4 +2409,55 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tabWaitForOperation =>
       'Espere a que termine la operación en curso';
+
+  @override
+  String get quickWrite => 'Escritura rápida';
+
+  @override
+  String get quickWriteOnTitle => '¿Activar la escritura rápida?';
+
+  @override
+  String get quickWriteOnBody =>
+      'La escritura en la radio empieza de inmediato, sin el resumen \"¿Escribir estos canales?\". Las instrucciones de conexión de una radio solo aparecen la primera vez que escribe ese modelo.\n\nNewChirp sigue deteniéndose y preguntando cuando se cambiarían u omitirían canales (nombres en mayúsculas, canales solo de recepción, canales con problemas), y antes de cada escritura en una radio cuyo controlador es experimental.\n\nAntes de cada escritura NewChirp guarda una copia de lo que había en la radio, para que pueda deshacer la última escritura.';
+
+  @override
+  String get quickWriteTurnOn => 'Activar';
+
+  @override
+  String get quickWriteOnTooltip =>
+      'La escritura rápida está activada: las escrituras empiezan sin confirmación. Haga clic para desactivarla.';
+
+  @override
+  String get quickWriteOffTooltip =>
+      'Escribir sin los diálogos de confirmación habituales.';
+
+  @override
+  String get writeNow => 'Escribir ahora';
+
+  @override
+  String writeDoneSnack(int count, String model) {
+    return 'Se escribieron $count canales en $model.';
+  }
+
+  @override
+  String get undoLastWrite => 'Deshacer';
+
+  @override
+  String get undoWriteTitle => '¿Deshacer la última escritura?';
+
+  @override
+  String undoWriteBody(String model) {
+    return 'Esto vuelve a escribir lo que había en $model antes de la última escritura. Sus cambios se quedan en la lista de canales.';
+  }
+
+  @override
+  String get undoWriteProgress => 'Restaurando la radio…';
+
+  @override
+  String get undoWriteDone =>
+      'La radio está como antes de la última escritura. Sus cambios siguen en la lista de canales.';
+
+  @override
+  String get undoWriteUnavailable =>
+      'Deshacer necesita el mismo modelo de radio y puerto que la última escritura.';
 }

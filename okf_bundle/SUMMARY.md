@@ -1,45 +1,45 @@
 ---
-description: 'Top-level OKF summary: 1194 concepts across 5 domains and 39 modules'
+description: 'Top-level OKF summary: 1212 concepts across 5 domains and 40 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-03T20:42:57Z'
+timestamp: '2026-12-04T17:32:06Z'
 title: okf_bundle — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle — Knowledge Summary
 
-> OKF v0.2 bundle | 1,194 concepts | 5 domains | 39 modules
+> OKF v0.2 bundle | 1,212 concepts | 5 domains | 40 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 1,038 |
+| Function | 1,055 |
 | Class | 108 |
-| Module | 39 |
+| Module | 40 |
 | Enum | 9 |
 
 | Language | Concepts |
 |----------|----------|
-| dart | 1,194 |
+| dart | 1,212 |
 
 ## Domain Map
 
 Use these links to navigate the bundle or prime an AI agent with focused context.
 
-### [l10n](l10n/index.md) — 483 concepts
+### [l10n](l10n/index.md) — 491 concepts
 
-- [l10n/app_localizations](l10n/app_localizations/index.md) (125 concepts)
-- [l10n/app_localizations_en](l10n/app_localizations_en/index.md) (119 concepts)
-- [l10n/app_localizations_es](l10n/app_localizations_es/index.md) (119 concepts)
-- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (119 concepts)
+- [l10n/app_localizations](l10n/app_localizations/index.md) (127 concepts)
+- [l10n/app_localizations_en](l10n/app_localizations_en/index.md) (121 concepts)
+- [l10n/app_localizations_es](l10n/app_localizations_es/index.md) (121 concepts)
+- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (121 concepts)
 - [l10n/l10n](l10n/l10n/index.md) (1 concepts)
 
-### [main.dart](main.dart/index.md) — 268 concepts
+### [main.dart](main.dart/index.md) — 272 concepts
 
-- [main](main/index.md) (268 concepts)
+- [main](main/index.md) (272 concepts)
 
 ### [models](models/index.md) — 114 concepts
 
@@ -53,7 +53,7 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 - [models/repeater_regions](models/repeater_regions/index.md) (5 concepts)
 - *…and 1 more modules*
 
-### [services](services/index.md) — 264 concepts
+### [services](services/index.md) — 270 concepts
 
 - [services/radio_bridge](services/radio_bridge/index.md) (58 concepts)
 - [services/module_sandbox](services/module_sandbox/index.md) (36 concepts)
@@ -63,7 +63,7 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 - [services/update_checker](services/update_checker/index.md) (17 concepts)
 - [services/diagnostic_log](services/diagnostic_log/index.md) (15 concepts)
 - [services/channel_list_pdf](services/channel_list_pdf/index.md) (14 concepts)
-- *…and 10 more modules*
+- *…and 11 more modules*
 
 ### [widgets](widgets/index.md) — 65 concepts
 

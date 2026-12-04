@@ -128,11 +128,12 @@
 - [_keepMidlandRepeater](keepMidlandRepeater.md) — Resets a Midland repeater row to its plain fixed channel instead of deleting it.
 - [_loadChirpModule](loadChirpModule.md) — Loads a user-supplied CHIRP driver module (after a warning), if this OS can sandbox it.
 - [_loadColumnLayout](loadColumnLayout.md) — Applies the saved column order and widths unless the user already changed them.
-- [_loadFileSaveWarning](loadFileSaveWarning.md) — Loads the "don't show again" setting for the file-save warning.
+- [_loadFileSaveWarning](loadFileSaveWarning.md)
 - [_loadImageCapabilities](loadImageCapabilities.md) — Loads the stored image's capabilities (limits, zones) without its channels.
 - [_loadLibraryMetricsCollapsed](loadLibraryMetricsCollapsed.md) — Restores whether the library metrics panel was collapsed.
 - [_loadModels](loadModels.md) — Loads the radio model catalog from the bridge, after the saved selection is restored.
 - [_loadPreferences](loadPreferences.md) — Applies saved search settings unless the user already changed something.
+- [_loadQuickWrite](loadQuickWrite.md) — Loads the "don't show again" setting for the file-save warning.
 - [_loadRadioInstructions](loadRadioInstructions.md) — Loads the selected driver's instructions, with the busy indicator.
 - [_loadRadioSelection](loadRadioSelection.md) — Restores the last radio model and port, and that model's stored image if any.
 - [_loadRadioSettings](loadRadioSettings.md) — Loads the radio's settings from the stored image (again if [force]).
@@ -180,6 +181,7 @@
 - [_saveCsvNow](saveCsvNow.md) — Asks for a path when needed, writes the CSV and marks the list as saved.
 - [_saveEditedChannel](saveEditedChannel.md) — Puts an edited channel into the list, applying the chosen location-conflict action.
 - [_savePreferencesNow](savePreferencesNow.md) — Saves the search settings now, queued after any save already running.
+- [_saveQuickWrite](saveQuickWrite.md)
 - [_saveRadioSelection](saveRadioSelection.md) — Remembers the chosen radio model and port. Errors are ignored.
 - [_saveTabImage](saveTabImage.md)
 - [_scheduleSave](scheduleSave.md) — Saves the window state 400 ms after the last move/resize, not on every pixel.
@@ -222,8 +224,10 @@
 - [_systemPrinters](systemPrinters.md) — Printer names from `lpstat -p` (macOS/Linux CUPS); empty if none or on error.
 - [_tabImagePath](tabImagePath.md) — The image kept for [model] in the active tab. The first tab keeps the
 - [_task](task.md) — Runs [action] with the busy indicator and [label] as the status; any error
+- [_toggleQuickWrite](toggleQuickWrite.md) — Turns Quick write on (after explaining it) or off.
 - [_transferTask](transferTask.md) — Like [_task] for radio transfers: shows progress, allows cancel, starts the
 - [_undo](undo.md) — Undoes the last change.
+- [_undoLastWrite](undoLastWrite.md) — Writes back what the radio held before the last write (Quick write's
 - [_unloadChirpModule](unloadChirpModule.md) — Unloads the CHIRP module and reloads the normal model catalog.
 - [_uploadRadio](uploadRadio.md) — Writes the channel list to the radio after checks (invalid channels, long
 - [_useGmrsStarter](useGmrsStarter.md) — Loads the 22 GMRS starter channels.

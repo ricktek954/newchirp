@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T20:42:54Z"
+timestamp: "2026-12-04T17:32:01Z"
 concept_id: main/loadPreferences
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_loadPreferences_loadPreferences
 Applies saved search settings unless the user already changed something.
 
 ## Source
-Lines 9591–9591 in `main.dart`
+Lines 9868–9868 in `main.dart`
 
 ## Relationships
 

@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T20:42:54Z"
+timestamp: "2026-12-04T17:32:01Z"
 concept_id: main
 language: dart
 ---
@@ -194,6 +194,9 @@ language: dart
 | related | [_removeEmptySlot](/main/removeEmptySlot.md) |
 | related | [_findRepeaters](/main/findRepeaters.md) |
 | related | [_showNoEmptyChannelSlot](/main/showNoEmptyChannelSlot.md) |
+| related | [_loadQuickWrite](/main/loadQuickWrite.md) |
+| related | [_saveQuickWrite](/main/saveQuickWrite.md) |
+| related | [_toggleQuickWrite](/main/toggleQuickWrite.md) |
 | related | [_loadFileSaveWarning](/main/loadFileSaveWarning.md) |
 | related | [_confirmFileSaveDoesNotWriteRadio](/main/confirmFileSaveDoesNotWriteRadio.md) |
 | related | [_saveCsv](/main/saveCsv.md) |
@@ -231,6 +234,7 @@ language: dart
 | related | [_keepMidlandRepeater](/main/keepMidlandRepeater.md) |
 | related | [_noteRepeaterRowKept](/main/noteRepeaterRowKept.md) |
 | related | [_downloadRadio](/main/downloadRadio.md) |
+| related | [_undoLastWrite](/main/undoLastWrite.md) |
 | related | [_confirmRadioInstructions](/main/confirmRadioInstructions.md) |
 | related | [_loadRadioInstructions](/main/loadRadioInstructions.md) |
 | related | [_discardChannelLibraryChanges](/main/discardChannelLibraryChanges.md) |

@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T19:41:50Z"
+timestamp: "2026-12-04T17:30:23Z"
 concept_id: l10n/app_localizations/isSupported
 language: dart
 ---
@@ -24,7 +24,7 @@ boolisSupported(Locale locale)
 ```
 
 ## Source
-Lines 3928–3928 in `l10n/app_localizations.dart`
+Lines 4012–4012 in `l10n/app_localizations.dart`
 
 ## Relationships
 

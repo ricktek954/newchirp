@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T20:42:54Z"
+timestamp: "2026-12-04T17:32:01Z"
 concept_id: main/channelColumnHelp
 language: dart
 ---
@@ -30,7 +30,7 @@ String_channelColumnHelp_channelColumnHelp
 Translated help text for a column (matched on its English help string).
 
 ## Source
-Lines 11273–11273 in `main.dart`
+Lines 11550–11550 in `main.dart`
 
 ## Relationships
 

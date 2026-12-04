@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T20:42:54Z"
+timestamp: "2026-12-04T17:32:01Z"
 concept_id: main/bankLabelsByLocation
 language: dart
 ---
@@ -30,7 +30,7 @@ Map_bankLabelsByLocation_bankLabelsByLocation
 Zone/bank names per channel location, comma-joined, for the BANK column.
 
 ## Source
-Lines 725–725 in `main.dart`
+Lines 745–745 in `main.dart`
 
 ## Relationships
 

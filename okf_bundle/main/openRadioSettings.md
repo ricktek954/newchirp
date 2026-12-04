@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T20:42:54Z"
+timestamp: "2026-12-04T17:32:01Z"
 concept_id: main/openRadioSettings
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_openRadioSettings_openRadioSettings
 Opens Radio Settings and loads them from the stored image.
 
 ## Source
-Lines 3152–3152 in `main.dart`
+Lines 3221–3221 in `main.dart`
 
 ## Relationships
 

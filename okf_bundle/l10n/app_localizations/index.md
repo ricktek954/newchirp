@@ -123,8 +123,10 @@
 - [uiWillBeRemovedFromTheCurrent](uiWillBeRemovedFromTheCurrent.md) — No description provided for @uiWillBeRemovedFromTheCurrent.
 - [uiYouAreRunningNewchirpCanDownload](uiYouAreRunningNewchirpCanDownload.md) — No description provided for @uiYouAreRunningNewchirpCanDownload.
 - [uiYouCanStillDownloadTheLatest](uiYouCanStillDownloadTheLatest.md) — No description provided for @uiYouCanStillDownloadTheLatest.
+- [undoWriteBody](undoWriteBody.md) — No description provided for @undoWriteBody.
 - [writeConfirmBody](writeConfirmBody.md) — No description provided for @writeConfirmBody.
 - [writeConfirmIncompatible](writeConfirmIncompatible.md) — No description provided for @writeConfirmIncompatible.
+- [writeDoneSnack](writeDoneSnack.md) — No description provided for @writeDoneSnack.
 - [writeSameSettingsBody](writeSameSettingsBody.md) — No description provided for @writeSameSettingsBody.
 - [writeSettingsBody](writeSettingsBody.md) — No description provided for @writeSettingsBody.
 - [writeUnavailableTitle](writeUnavailableTitle.md) — No description provided for @writeUnavailableTitle.

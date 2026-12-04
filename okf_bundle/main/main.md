@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T20:42:54Z"
+timestamp: "2026-12-04T17:32:01Z"
 concept_id: main/main
 language: dart
 ---
@@ -31,7 +31,7 @@ App entry point: starts logging, registers licenses, restores language and
 window position, then runs the app.
 
 ## Source
-Lines 146–146 in `main.dart`
+Lines 147–147 in `main.dart`
 
 ## Relationships
 

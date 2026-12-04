@@ -8,9 +8,9 @@ tags:
   - "type:Module"
   - "module:l10n"
   - "domain:app_localizations.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T19:41:50Z"
+timestamp: "2026-12-04T17:30:23Z"
 concept_id: l10n/app_localizations
 language: dart
 ---
@@ -140,6 +140,8 @@ language: dart
 | related | [uiUndecodedChannelsBody](/l10n/app_localizations/uiUndecodedChannelsBody.md) |
 | related | [uiIncludeTheRadioImage](/l10n/app_localizations/uiIncludeTheRadioImage.md) |
 | related | [tabCloseUnsavedTitle](/l10n/app_localizations/tabCloseUnsavedTitle.md) |
+| related | [writeDoneSnack](/l10n/app_localizations/writeDoneSnack.md) |
+| related | [undoWriteBody](/l10n/app_localizations/undoWriteBody.md) |
 | related | [lookupAppLocalizations](/l10n/app_localizations/lookupAppLocalizations.md) |
 | related | [of](/l10n/app_localizations/of.md) |
 | related | [sidebarVersion](/l10n/app_localizations/sidebarVersion.md) |
@@ -259,6 +261,8 @@ language: dart
 | related | [uiUndecodedChannelsBody](/l10n/app_localizations/uiUndecodedChannelsBody.md) |
 | related | [uiIncludeTheRadioImage](/l10n/app_localizations/uiIncludeTheRadioImage.md) |
 | related | [tabCloseUnsavedTitle](/l10n/app_localizations/tabCloseUnsavedTitle.md) |
+| related | [writeDoneSnack](/l10n/app_localizations/writeDoneSnack.md) |
+| related | [undoWriteBody](/l10n/app_localizations/undoWriteBody.md) |
 | related | [AppLocalizations](/l10n/app_localizations/AppLocalizations.md) |
 | related | [load](/l10n/app_localizations/load.md) |
 | related | [isSupported](/l10n/app_localizations/isSupported.md) |

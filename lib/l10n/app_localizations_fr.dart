@@ -2418,4 +2418,55 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tabWaitForOperation => 'Attendez la fin de l\'opération en cours';
+
+  @override
+  String get quickWrite => 'Écriture rapide';
+
+  @override
+  String get quickWriteOnTitle => 'Activer l\'écriture rapide ?';
+
+  @override
+  String get quickWriteOnBody =>
+      'L\'écriture dans la radio démarre immédiatement, sans le résumé « Écrire ces canaux ? ». Les instructions de connexion d\'une radio n\'apparaissent que la première fois que vous écrivez ce modèle.\n\nNewChirp s\'arrête toujours pour demander quand des canaux seraient modifiés ou ignorés (noms mis en majuscules, canaux en réception seule, canaux avec des problèmes), et avant chaque écriture vers une radio dont le pilote est expérimental.\n\nAvant chaque écriture, NewChirp garde une sauvegarde du contenu de la radio, pour que vous puissiez annuler la dernière écriture.';
+
+  @override
+  String get quickWriteTurnOn => 'Activer';
+
+  @override
+  String get quickWriteOnTooltip =>
+      'L\'écriture rapide est activée : les écritures démarrent sans confirmation. Cliquez pour la désactiver.';
+
+  @override
+  String get quickWriteOffTooltip =>
+      'Écrire sans les fenêtres de confirmation habituelles.';
+
+  @override
+  String get writeNow => 'Écrire maintenant';
+
+  @override
+  String writeDoneSnack(int count, String model) {
+    return '$count canaux écrits dans $model.';
+  }
+
+  @override
+  String get undoLastWrite => 'Annuler';
+
+  @override
+  String get undoWriteTitle => 'Annuler la dernière écriture ?';
+
+  @override
+  String undoWriteBody(String model) {
+    return 'Cela réécrit le contenu de $model d\'avant la dernière écriture. Vos modifications restent dans la liste des canaux.';
+  }
+
+  @override
+  String get undoWriteProgress => 'Restauration de la radio…';
+
+  @override
+  String get undoWriteDone =>
+      'La radio est revenue à son état d\'avant la dernière écriture. Vos modifications sont toujours dans la liste des canaux.';
+
+  @override
+  String get undoWriteUnavailable =>
+      'Annuler nécessite le même modèle de radio et le même port que la dernière écriture.';
 }

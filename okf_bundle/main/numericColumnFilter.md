@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T20:42:54Z"
+timestamp: "2026-12-04T17:32:01Z"
 concept_id: main/numericColumnFilter
 language: dart
 ---
@@ -30,7 +30,7 @@ bool_numericColumnFilter(String columnId)
 Columns whose filter compares numbers (frequency) rather than text.
 
 ## Source
-Lines 683–683 in `main.dart`
+Lines 703–703 in `main.dart`
 
 ## Relationships
 

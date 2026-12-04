@@ -8,6 +8,19 @@ release requirements.
 
 ## Resume here
 
+- Unreleased on `main` (2026-12-04), for the next build on every platform:
+  **Quick write** (mailbox UID 1252, ledger `w-20261204-8025`). An amber
+  chip under Read/Write turns it on after an explanation; Write becomes an
+  amber "Write now" that skips the "Write these channels?" summary and shows
+  a model's write instructions only the first time. It still stops for
+  channels with problems, uppercased names, receive-only notes and every
+  experimental driver. Every write (Quick write or not) first copies the
+  radio image to `write-backups/` in the app data folder (newest 20 kept)
+  and offers Undo, which writes that image back and keeps the edits in the
+  list. Also unreleased: the UV-K5 cable-echo skip (`93045fbc8`), the
+  PX-999S alias (`a7021b592`) and the unused-tone CSV fix (`43cde81e0`).
+  Undo and the skip path are covered by code review and the store/toggle
+  tests only; not yet exercised against a radio.
 - Linux `1.0.86` is live from source commit `d5ef1d466`. It adds document
   tabs for several radios or files at once, fixes the app-wide
   Cmd/Ctrl+T shortcut and the zone count including the empty spare entry,

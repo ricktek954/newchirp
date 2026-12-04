@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T20:42:54Z"
+timestamp: "2026-12-04T17:32:01Z"
 concept_id: main/remapRadioMappingChannels
 language: dart
 ---
@@ -30,7 +30,7 @@ void_remapRadioMappingChannels(Map<int, int?> changes)
 Updates zone/bank membership after channels move ([changes] = old -> new location).
 
 ## Source
-Lines 1077–1077 in `main.dart`
+Lines 1097–1097 in `main.dart`
 
 ## Relationships
 

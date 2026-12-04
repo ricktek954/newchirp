@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T20:42:54Z"
+timestamp: "2026-12-04T17:32:01Z"
 concept_id: main/NewChirpHomeState
 language: dart
 ---
@@ -102,6 +102,9 @@ class _NewChirpHomeState
 - `_removeEmptySlot`
 - `_findRepeaters`
 - `_showNoEmptyChannelSlot`
+- `_loadQuickWrite`
+- `_saveQuickWrite`
+- `_toggleQuickWrite`
 - `_loadFileSaveWarning`
 - `_confirmFileSaveDoesNotWriteRadio`
 - `_saveCsv`
@@ -139,6 +142,7 @@ class _NewChirpHomeState
 - `_keepMidlandRepeater`
 - `_noteRepeaterRowKept`
 - `_downloadRadio`
+- `_undoLastWrite`
 - `_confirmRadioInstructions`
 - `_loadRadioInstructions`
 - `_discardChannelLibraryChanges`
@@ -186,7 +190,7 @@ class _NewChirpHomeState
 - `_buildRadio`
 
 ## Source
-Lines 461–7711 in `main.dart`
+Lines 470–7988 in `main.dart`
 
 ## Relationships
 

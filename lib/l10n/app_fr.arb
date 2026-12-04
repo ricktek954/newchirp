@@ -634,5 +634,19 @@
   "tabCloseUnsavedTitle": "Fermer {name} ?",
   "tabCloseUnsavedBody": "Cet onglet contient des modifications non enregistrées. Le fermer les supprime.",
   "tabUnsavedChanges": "Modifications non enregistrées",
-  "tabWaitForOperation": "Attendez la fin de l'opération en cours"
+  "tabWaitForOperation": "Attendez la fin de l'opération en cours",
+  "quickWrite": "Écriture rapide",
+  "quickWriteOnTitle": "Activer l'écriture rapide ?",
+  "quickWriteOnBody": "L'écriture dans la radio démarre immédiatement, sans le résumé « Écrire ces canaux ? ». Les instructions de connexion d'une radio n'apparaissent que la première fois que vous écrivez ce modèle.\n\nNewChirp s'arrête toujours pour demander quand des canaux seraient modifiés ou ignorés (noms mis en majuscules, canaux en réception seule, canaux avec des problèmes), et avant chaque écriture vers une radio dont le pilote est expérimental.\n\nAvant chaque écriture, NewChirp garde une sauvegarde du contenu de la radio, pour que vous puissiez annuler la dernière écriture.",
+  "quickWriteTurnOn": "Activer",
+  "quickWriteOnTooltip": "L'écriture rapide est activée : les écritures démarrent sans confirmation. Cliquez pour la désactiver.",
+  "quickWriteOffTooltip": "Écrire sans les fenêtres de confirmation habituelles.",
+  "writeNow": "Écrire maintenant",
+  "writeDoneSnack": "{count} canaux écrits dans {model}.",
+  "undoLastWrite": "Annuler",
+  "undoWriteTitle": "Annuler la dernière écriture ?",
+  "undoWriteBody": "Cela réécrit le contenu de {model} d'avant la dernière écriture. Vos modifications restent dans la liste des canaux.",
+  "undoWriteProgress": "Restauration de la radio…",
+  "undoWriteDone": "La radio est revenue à son état d'avant la dernière écriture. Vos modifications sont toujours dans la liste des canaux.",
+  "undoWriteUnavailable": "Annuler nécessite le même modèle de radio et le même port que la dernière écriture."
 }

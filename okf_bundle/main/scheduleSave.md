@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T20:42:54Z"
+timestamp: "2026-12-04T17:32:01Z"
 concept_id: main/scheduleSave
 language: dart
 ---
@@ -30,7 +30,7 @@ void_scheduleSave()
 Saves the window state 400 ms after the last move/resize, not on every pixel.
 
 ## Source
-Lines 297–297 in `main.dart`
+Lines 298–298 in `main.dart`
 
 ## Relationships
 

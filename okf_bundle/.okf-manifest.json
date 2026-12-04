@@ -5,8 +5,8 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1796330342947278625,
-      "hash": "67110c2f4ac327c3a9cde4c1f8ae5f4b4acf78c0ed8145f89a4b5fb38178027e",
+      "mtime_ns": 1796405423820689002,
+      "hash": "a5f29f659bc9193e8a2bdbd214176f6aa91bd50fae674884c6da372f04902ca5",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
         "l10n/app_localizations/AppLocalizationsDelegate",
@@ -126,8 +126,10 @@
         "l10n/app_localizations/uiWillBeRemovedFromTheCurrent",
         "l10n/app_localizations/uiYouAreRunningNewchirpCanDownload",
         "l10n/app_localizations/uiYouCanStillDownloadTheLatest",
+        "l10n/app_localizations/undoWriteBody",
         "l10n/app_localizations/writeConfirmBody",
         "l10n/app_localizations/writeConfirmIncompatible",
+        "l10n/app_localizations/writeDoneSnack",
         "l10n/app_localizations/writeSameSettingsBody",
         "l10n/app_localizations/writeSettingsBody",
         "l10n/app_localizations/writeUnavailableTitle",
@@ -137,8 +139,8 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1796330342912141835,
-      "hash": "d801ed8d82643c751256329113a5f2ca46a723d5c3177e7405147045e0e3a6ff",
+      "mtime_ns": 1796405423771052608,
+      "hash": "cfc520f6f84bb089d35d03de26e9f8fc9d969393c4d6372268f03339600ebcbc",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
         "l10n/app_localizations_en/aboutTagline",
@@ -252,8 +254,10 @@
         "l10n/app_localizations_en/uiWillBeRemovedFromTheCurrent",
         "l10n/app_localizations_en/uiYouAreRunningNewchirpCanDownload",
         "l10n/app_localizations_en/uiYouCanStillDownloadTheLatest",
+        "l10n/app_localizations_en/undoWriteBody",
         "l10n/app_localizations_en/writeConfirmBody",
         "l10n/app_localizations_en/writeConfirmIncompatible",
+        "l10n/app_localizations_en/writeDoneSnack",
         "l10n/app_localizations_en/writeSameSettingsBody",
         "l10n/app_localizations_en/writeSettingsBody",
         "l10n/app_localizations_en/writeUnavailableTitle",
@@ -263,8 +267,8 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1796330342923126379,
-      "hash": "8a99aca51f9c6fabb7bdcea7e70e561aa90e7b2d585d19be9fe3fb454ddf601e",
+      "mtime_ns": 1796405423785705565,
+      "hash": "2965640f1508ad920a788f4d34910bc1967de0bf84a9fd3aa17c1a835dea70e2",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
         "l10n/app_localizations_es/aboutTagline",
@@ -378,8 +382,10 @@
         "l10n/app_localizations_es/uiWillBeRemovedFromTheCurrent",
         "l10n/app_localizations_es/uiYouAreRunningNewchirpCanDownload",
         "l10n/app_localizations_es/uiYouCanStillDownloadTheLatest",
+        "l10n/app_localizations_es/undoWriteBody",
         "l10n/app_localizations_es/writeConfirmBody",
         "l10n/app_localizations_es/writeConfirmIncompatible",
+        "l10n/app_localizations_es/writeDoneSnack",
         "l10n/app_localizations_es/writeSameSettingsBody",
         "l10n/app_localizations_es/writeSettingsBody",
         "l10n/app_localizations_es/writeUnavailableTitle",
@@ -389,8 +395,8 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1796330342934184214,
-      "hash": "e3cc9852463622d2dd348e4c979976729a1d4708077925bfa240bd14597f4acb",
+      "mtime_ns": 1796405423807878624,
+      "hash": "8f0e629ef58df29090a5fd9b7897b62e5ca8c7733832a20f0287186b192ac564",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
         "l10n/app_localizations_fr/aboutTagline",
@@ -504,8 +510,10 @@
         "l10n/app_localizations_fr/uiWillBeRemovedFromTheCurrent",
         "l10n/app_localizations_fr/uiYouAreRunningNewchirpCanDownload",
         "l10n/app_localizations_fr/uiYouCanStillDownloadTheLatest",
+        "l10n/app_localizations_fr/undoWriteBody",
         "l10n/app_localizations_fr/writeConfirmBody",
         "l10n/app_localizations_fr/writeConfirmIncompatible",
+        "l10n/app_localizations_fr/writeDoneSnack",
         "l10n/app_localizations_fr/writeSameSettingsBody",
         "l10n/app_localizations_fr/writeSettingsBody",
         "l10n/app_localizations_fr/writeUnavailableTitle",
@@ -922,6 +930,19 @@
         "services/mygmrs_client"
       ]
     },
+    "services/quick_write_store.dart": {
+      "path": "services/quick_write_store.dart",
+      "mtime_ns": 1796405381183153159,
+      "hash": "364be1918c059deaf5f642c4622192e040b1c0cd88b74c9b49252de39dfeb098",
+      "concept_ids": [
+        "services/quick_write_store/QuickWriteStore",
+        "services/quick_write_store/backupBeforeWrite",
+        "services/quick_write_store/defaultPath",
+        "services/quick_write_store/load",
+        "services/quick_write_store/save",
+        "services/quick_write_store"
+      ]
+    },
     "services/radio_bridge.dart": {
       "path": "services/radio_bridge.dart",
       "mtime_ns": 1796219417990092826,
@@ -1197,8 +1218,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1796330574809137197,
-      "hash": "3363ae262f2b699ebcfd29cfddd88417333ae9e986cfbbdaa6cf2ce1510bc69c",
+      "mtime_ns": 1796405521322509987,
+      "hash": "1a4548a057c91f89a24316b3652d8a5facccea64a4a04cde48e4fd63b85fa7d1",
       "concept_ids": [
         "main",
         "main/WindowStateManager",
@@ -1366,6 +1387,9 @@
         "main/removeEmptySlot",
         "main/findRepeaters",
         "main/showNoEmptyChannelSlot",
+        "main/loadQuickWrite",
+        "main/saveQuickWrite",
+        "main/toggleQuickWrite",
         "main/loadFileSaveWarning",
         "main/confirmFileSaveDoesNotWriteRadio",
         "main/saveCsv",
@@ -1402,6 +1426,7 @@
         "main/keepMidlandRepeater",
         "main/noteRepeaterRowKept",
         "main/downloadRadio",
+        "main/undoLastWrite",
         "main/confirmRadioInstructions",
         "main/loadRadioInstructions",
         "main/discardChannelLibraryChanges",
@@ -2117,7 +2142,7 @@
       "type": "Module",
       "resource": "main.dart",
       "render_hash": "stale",
-      "edge_hash": "9cd8bcf57b49fd1e14224c0995fba5cf4fc89f9fb51433298fedeeedff41b43d",
+      "edge_hash": "f613438b0522692bc377ebb1605d7b58359affe263b08ac5b8a68dbe084a09fe",
       "enriched": false
     },
     "main/WindowStateManager": {
@@ -7325,7 +7350,7 @@
       "type": "Module",
       "resource": "l10n/app_localizations.dart",
       "render_hash": "stale",
-      "edge_hash": "94225c6d29fca95b9cc4f05fe35cc1ecc2900cb859ac287f581c750955b03579",
+      "edge_hash": "8f89098a4c160feb9bd57992dc11997d62b14785605c35fcdd60bf5b30c5e02f",
       "enriched": false
     },
     "l10n/app_localizations/AppLocalizations": {
@@ -7501,7 +7526,7 @@
       "type": "Module",
       "resource": "l10n/app_localizations_es.dart",
       "render_hash": "stale",
-      "edge_hash": "b69ddef0c2f37b39a54090a6bd0fcf806617a115ae13ecf0e26ee5367917561a",
+      "edge_hash": "f45ff72cb2bae41d5e7cc7ca4eda5ac5e4c936e3c47631a562ef2d4c12fab4a8",
       "enriched": false
     },
     "l10n/app_localizations_es/AppLocalizationsEs": {
@@ -7629,7 +7654,7 @@
       "type": "Module",
       "resource": "l10n/app_localizations_en.dart",
       "render_hash": "stale",
-      "edge_hash": "694cd2017aba5f9bc9a56dddb64e9e63f2073a4b3f4abfc15945e10218ef51fc",
+      "edge_hash": "0d2e0c527d40450846c845f1c22f5a1f1012f35004f31ef1e0352fa2c5cc6e9e",
       "enriched": false
     },
     "l10n/app_localizations_en/AppLocalizationsEn": {
@@ -7757,7 +7782,7 @@
       "type": "Module",
       "resource": "l10n/app_localizations_fr.dart",
       "render_hash": "stale",
-      "edge_hash": "ff717c1a140babb4cff816a081467c49add54012ffffd546a70d494947cfcc78",
+      "edge_hash": "b6551621632f18873bcf4b63b1dcf9b3e6ba061c7d47c0ec3e92590002c2e00f",
       "enriched": false
     },
     "l10n/app_localizations_fr/AppLocalizationsFr": {
@@ -11447,7 +11472,151 @@
       "render_hash": "stale",
       "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
       "enriched": false
+    },
+    "l10n/app_localizations_en/writeDoneSnack": {
+      "concept_id": "l10n/app_localizations_en/writeDoneSnack",
+      "type": "Function",
+      "resource": "l10n/app_localizations_en.dart",
+      "render_hash": "stale",
+      "edge_hash": "f4a032cd6b75912a244dfdcffedbacbbf3f449c501976c61d52aaf27a6194513",
+      "enriched": false
+    },
+    "l10n/app_localizations_en/undoWriteBody": {
+      "concept_id": "l10n/app_localizations_en/undoWriteBody",
+      "type": "Function",
+      "resource": "l10n/app_localizations_en.dart",
+      "render_hash": "stale",
+      "edge_hash": "f4a032cd6b75912a244dfdcffedbacbbf3f449c501976c61d52aaf27a6194513",
+      "enriched": false
+    },
+    "services/quick_write_store": {
+      "concept_id": "services/quick_write_store",
+      "type": "Module",
+      "resource": "services/quick_write_store.dart",
+      "render_hash": "stale",
+      "edge_hash": "91765d4c94bc4156185aeeeb77fe48ecde3ae256af13e611e8020e251d514c16",
+      "enriched": false
+    },
+    "services/quick_write_store/QuickWriteStore": {
+      "concept_id": "services/quick_write_store/QuickWriteStore",
+      "type": "Function",
+      "resource": "services/quick_write_store.dart",
+      "render_hash": "stale",
+      "edge_hash": "f8b25f22825160387ee8ec8988441a8aa0932d1191441e1341da48638781b6ac",
+      "enriched": false
+    },
+    "services/quick_write_store/load": {
+      "concept_id": "services/quick_write_store/load",
+      "type": "Function",
+      "resource": "services/quick_write_store.dart",
+      "render_hash": "stale",
+      "edge_hash": "f8b25f22825160387ee8ec8988441a8aa0932d1191441e1341da48638781b6ac",
+      "enriched": false
+    },
+    "services/quick_write_store/save": {
+      "concept_id": "services/quick_write_store/save",
+      "type": "Function",
+      "resource": "services/quick_write_store.dart",
+      "render_hash": "stale",
+      "edge_hash": "f8b25f22825160387ee8ec8988441a8aa0932d1191441e1341da48638781b6ac",
+      "enriched": false
+    },
+    "services/quick_write_store/backupBeforeWrite": {
+      "concept_id": "services/quick_write_store/backupBeforeWrite",
+      "type": "Function",
+      "resource": "services/quick_write_store.dart",
+      "render_hash": "stale",
+      "edge_hash": "f8b25f22825160387ee8ec8988441a8aa0932d1191441e1341da48638781b6ac",
+      "enriched": false
+    },
+    "services/quick_write_store/defaultPath": {
+      "concept_id": "services/quick_write_store/defaultPath",
+      "type": "Function",
+      "resource": "services/quick_write_store.dart",
+      "render_hash": "stale",
+      "edge_hash": "f8b25f22825160387ee8ec8988441a8aa0932d1191441e1341da48638781b6ac",
+      "enriched": false
+    },
+    "l10n/app_localizations_fr/writeDoneSnack": {
+      "concept_id": "l10n/app_localizations_fr/writeDoneSnack",
+      "type": "Function",
+      "resource": "l10n/app_localizations_fr.dart",
+      "render_hash": "stale",
+      "edge_hash": "4ee97c29eb544879b3274832fc86f134c876400fc940430ef27661f3692780cf",
+      "enriched": false
+    },
+    "l10n/app_localizations_fr/undoWriteBody": {
+      "concept_id": "l10n/app_localizations_fr/undoWriteBody",
+      "type": "Function",
+      "resource": "l10n/app_localizations_fr.dart",
+      "render_hash": "stale",
+      "edge_hash": "4ee97c29eb544879b3274832fc86f134c876400fc940430ef27661f3692780cf",
+      "enriched": false
+    },
+    "l10n/app_localizations/writeDoneSnack": {
+      "concept_id": "l10n/app_localizations/writeDoneSnack",
+      "type": "Function",
+      "resource": "l10n/app_localizations.dart",
+      "render_hash": "stale",
+      "edge_hash": "e2ba1adeb8c808921c5a26de137a17e97c1f4456d46493f6bec3e4b49e11f874",
+      "enriched": false
+    },
+    "l10n/app_localizations/undoWriteBody": {
+      "concept_id": "l10n/app_localizations/undoWriteBody",
+      "type": "Function",
+      "resource": "l10n/app_localizations.dart",
+      "render_hash": "stale",
+      "edge_hash": "e2ba1adeb8c808921c5a26de137a17e97c1f4456d46493f6bec3e4b49e11f874",
+      "enriched": false
+    },
+    "l10n/app_localizations_es/writeDoneSnack": {
+      "concept_id": "l10n/app_localizations_es/writeDoneSnack",
+      "type": "Function",
+      "resource": "l10n/app_localizations_es.dart",
+      "render_hash": "stale",
+      "edge_hash": "d897dbebbf2a619454c377a2eebcc9874d160d9497242793e0732d44d6824628",
+      "enriched": false
+    },
+    "l10n/app_localizations_es/undoWriteBody": {
+      "concept_id": "l10n/app_localizations_es/undoWriteBody",
+      "type": "Function",
+      "resource": "l10n/app_localizations_es.dart",
+      "render_hash": "stale",
+      "edge_hash": "d897dbebbf2a619454c377a2eebcc9874d160d9497242793e0732d44d6824628",
+      "enriched": false
+    },
+    "main/loadQuickWrite": {
+      "concept_id": "main/loadQuickWrite",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "main/saveQuickWrite": {
+      "concept_id": "main/saveQuickWrite",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "main/toggleQuickWrite": {
+      "concept_id": "main/toggleQuickWrite",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "main/undoLastWrite": {
+      "concept_id": "main/undoLastWrite",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-03T20:42:57Z"
+  "generated_at": "2026-12-04T17:32:06Z"
 }

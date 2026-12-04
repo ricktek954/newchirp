@@ -634,5 +634,19 @@
   "tabCloseUnsavedTitle": "¿Cerrar {name}?",
   "tabCloseUnsavedBody": "Esta pestaña tiene cambios sin guardar. Al cerrarla se descartan.",
   "tabUnsavedChanges": "Cambios sin guardar",
-  "tabWaitForOperation": "Espere a que termine la operación en curso"
+  "tabWaitForOperation": "Espere a que termine la operación en curso",
+  "quickWrite": "Escritura rápida",
+  "quickWriteOnTitle": "¿Activar la escritura rápida?",
+  "quickWriteOnBody": "La escritura en la radio empieza de inmediato, sin el resumen \"¿Escribir estos canales?\". Las instrucciones de conexión de una radio solo aparecen la primera vez que escribe ese modelo.\n\nNewChirp sigue deteniéndose y preguntando cuando se cambiarían u omitirían canales (nombres en mayúsculas, canales solo de recepción, canales con problemas), y antes de cada escritura en una radio cuyo controlador es experimental.\n\nAntes de cada escritura NewChirp guarda una copia de lo que había en la radio, para que pueda deshacer la última escritura.",
+  "quickWriteTurnOn": "Activar",
+  "quickWriteOnTooltip": "La escritura rápida está activada: las escrituras empiezan sin confirmación. Haga clic para desactivarla.",
+  "quickWriteOffTooltip": "Escribir sin los diálogos de confirmación habituales.",
+  "writeNow": "Escribir ahora",
+  "writeDoneSnack": "Se escribieron {count} canales en {model}.",
+  "undoLastWrite": "Deshacer",
+  "undoWriteTitle": "¿Deshacer la última escritura?",
+  "undoWriteBody": "Esto vuelve a escribir lo que había en {model} antes de la última escritura. Sus cambios se quedan en la lista de canales.",
+  "undoWriteProgress": "Restaurando la radio…",
+  "undoWriteDone": "La radio está como antes de la última escritura. Sus cambios siguen en la lista de canales.",
+  "undoWriteUnavailable": "Deshacer necesita el mismo modelo de radio y puerto que la última escritura."
 }

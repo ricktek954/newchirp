@@ -2379,4 +2379,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tabWaitForOperation => 'Wait for the current operation to finish';
+
+  @override
+  String get quickWrite => 'Quick write';
+
+  @override
+  String get quickWriteOnTitle => 'Turn on Quick write?';
+
+  @override
+  String get quickWriteOnBody =>
+      'Writing to the radio starts straight away, without the \"Write these channels?\" summary. A radio\'s connection instructions appear only the first time you write that model.\n\nNewChirp still stops and asks when channels would be changed or skipped (names made uppercase, receive-only channels, channels with problems), and before every write to a radio whose driver is experimental.\n\nBefore every write NewChirp keeps a backup of what was in the radio, so you can undo the last write.';
+
+  @override
+  String get quickWriteTurnOn => 'Turn on';
+
+  @override
+  String get quickWriteOnTooltip =>
+      'Quick write is on: writes start without the confirmation. Click to turn it off.';
+
+  @override
+  String get quickWriteOffTooltip =>
+      'Write without the routine confirmation dialogs.';
+
+  @override
+  String get writeNow => 'Write now';
+
+  @override
+  String writeDoneSnack(int count, String model) {
+    return 'Wrote $count channels to $model.';
+  }
+
+  @override
+  String get undoLastWrite => 'Undo';
+
+  @override
+  String get undoWriteTitle => 'Undo the last write?';
+
+  @override
+  String undoWriteBody(String model) {
+    return 'This writes back what was in $model before the last write. Your edits stay in the channel list.';
+  }
+
+  @override
+  String get undoWriteProgress => 'Putting the radio back…';
+
+  @override
+  String get undoWriteDone =>
+      'The radio is back as it was before the last write. Your edits are still in the channel list.';
+
+  @override
+  String get undoWriteUnavailable =>
+      'Undo needs the same radio model and port as the last write.';
 }

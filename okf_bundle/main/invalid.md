@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T20:42:54Z"
+timestamp: "2026-12-04T17:32:01Z"
 concept_id: main/invalid
 language: dart
 ---
@@ -30,7 +30,7 @@ boolinvalid(RadioSettingNode node)
 True when this setting (or any setting in this group) has an invalid value.
 
 ## Source
-Lines 1150–1150 in `main.dart`
+Lines 1170–1170 in `main.dart`
 
 ## Relationships
 

@@ -3913,6 +3913,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wait for the current operation to finish'**
   String get tabWaitForOperation;
+
+  /// No description provided for @quickWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick write'**
+  String get quickWrite;
+
+  /// No description provided for @quickWriteOnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Quick write?'**
+  String get quickWriteOnTitle;
+
+  /// No description provided for @quickWriteOnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing to the radio starts straight away, without the \"Write these channels?\" summary. A radio\'s connection instructions appear only the first time you write that model.\n\nNewChirp still stops and asks when channels would be changed or skipped (names made uppercase, receive-only channels, channels with problems), and before every write to a radio whose driver is experimental.\n\nBefore every write NewChirp keeps a backup of what was in the radio, so you can undo the last write.'**
+  String get quickWriteOnBody;
+
+  /// No description provided for @quickWriteTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get quickWriteTurnOn;
+
+  /// No description provided for @quickWriteOnTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick write is on: writes start without the confirmation. Click to turn it off.'**
+  String get quickWriteOnTooltip;
+
+  /// No description provided for @quickWriteOffTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Write without the routine confirmation dialogs.'**
+  String get quickWriteOffTooltip;
+
+  /// No description provided for @writeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Write now'**
+  String get writeNow;
+
+  /// No description provided for @writeDoneSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrote {count} channels to {model}.'**
+  String writeDoneSnack(int count, String model);
+
+  /// No description provided for @undoLastWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undoLastWrite;
+
+  /// No description provided for @undoWriteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the last write?'**
+  String get undoWriteTitle;
+
+  /// No description provided for @undoWriteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This writes back what was in {model} before the last write. Your edits stay in the channel list.'**
+  String undoWriteBody(String model);
+
+  /// No description provided for @undoWriteProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Putting the radio back…'**
+  String get undoWriteProgress;
+
+  /// No description provided for @undoWriteDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The radio is back as it was before the last write. Your edits are still in the channel list.'**
+  String get undoWriteDone;
+
+  /// No description provided for @undoWriteUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo needs the same radio model and port as the last write.'**
+  String get undoWriteUnavailable;
 }
 
 class _AppLocalizationsDelegate

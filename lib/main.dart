@@ -29,6 +29,7 @@ import 'services/chirp_csv.dart';
 import 'services/column_layout_store.dart';
 import 'services/diagnostic_log.dart';
 import 'services/file_save_warning_store.dart';
+import 'services/quick_write_store.dart';
 import 'services/local_file_opener.dart';
 import 'services/radio_image_store.dart';
 import 'services/repeater_search_preferences_store.dart';
@@ -322,12 +323,16 @@ class _WindowStateManager with WindowListener {
   }
 }
 
+/// Amber used for everything Quick write changes, so it is never on unnoticed.
+const _quickWriteColor = Color(0xFFC46A15);
+
 class NewChirpApp extends StatelessWidget {
   const NewChirpApp({
     super.key,
     this.columnLayoutStore,
     this.radioSelectionStore,
     this.fileSaveWarningStore,
+    this.quickWriteStore,
     this.libraryMetricsStore,
     this.repeaterSearchPreferencesStore,
     this.myGmrsService,
@@ -341,6 +346,7 @@ class NewChirpApp extends StatelessWidget {
   final ColumnLayoutStore? columnLayoutStore;
   final RadioSelectionStore? radioSelectionStore;
   final FileSaveWarningStore? fileSaveWarningStore;
+  final QuickWriteStore? quickWriteStore;
   final LibraryMetricsStore? libraryMetricsStore;
   final RepeaterSearchPreferencesStore? repeaterSearchPreferencesStore;
   final MyGmrsService? myGmrsService;
@@ -411,6 +417,7 @@ class NewChirpApp extends StatelessWidget {
         columnLayoutStore: columnLayoutStore,
         radioSelectionStore: radioSelectionStore,
         fileSaveWarningStore: fileSaveWarningStore,
+        quickWriteStore: quickWriteStore,
         libraryMetricsStore: libraryMetricsStore,
         repeaterSearchPreferencesStore: repeaterSearchPreferencesStore,
         myGmrsService: myGmrsService,
@@ -430,6 +437,7 @@ class NewChirpHome extends StatefulWidget {
     this.columnLayoutStore,
     this.radioSelectionStore,
     this.fileSaveWarningStore,
+    this.quickWriteStore,
     this.libraryMetricsStore,
     this.repeaterSearchPreferencesStore,
     this.myGmrsService,
@@ -443,6 +451,7 @@ class NewChirpHome extends StatefulWidget {
   final ColumnLayoutStore? columnLayoutStore;
   final RadioSelectionStore? radioSelectionStore;
   final FileSaveWarningStore? fileSaveWarningStore;
+  final QuickWriteStore? quickWriteStore;
   final LibraryMetricsStore? libraryMetricsStore;
   final RepeaterSearchPreferencesStore? repeaterSearchPreferencesStore;
   final MyGmrsService? myGmrsService;
@@ -466,6 +475,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       widget.radioSelectionStore ?? RadioSelectionStore();
   late final _fileSaveWarningStore =
       widget.fileSaveWarningStore ?? FileSaveWarningStore();
+  late final _quickWriteStore = widget.quickWriteStore ?? QuickWriteStore();
   late final _libraryMetricsStore =
       widget.libraryMetricsStore ?? LibraryMetricsStore();
   bool _libraryMetricsCollapsed = false;
@@ -537,6 +547,16 @@ class _NewChirpHomeState extends State<NewChirpHome> {
   bool _columnLayoutTouched = false;
   Future<void>? _fileSaveWarningLoad;
   bool _hideFileSaveWarning = false;
+
+  /// Quick write (mailbox UID 1252): skip the routine write confirmations.
+  bool _quickWrite = false;
+
+  /// Radio models whose write instructions the person has already seen.
+  Set<String> _instructionsSeen = <String>{};
+
+  /// The radio's contents before the last write, for Undo.
+  ({String backup, String model, String port, Set<int> written, int? zone})?
+  _lastWrite;
   bool _savingLibrary = false;
   List<RadioChannel> _channelClipboard = [];
   List<List<_ChannelMappingMembership>> _channelClipboardMappings = [];
@@ -1174,6 +1194,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     _syncMenuState();
     _loadColumnLayout();
     _fileSaveWarningLoad = _loadFileSaveWarning();
+    unawaited(_loadQuickWrite());
     _radioSelectionLoad = _loadRadioSelection();
     unawaited(_loadLibraryMetricsCollapsed());
     unawaited(_prepareRestoredRadio());
@@ -2869,6 +2890,54 @@ class _NewChirpHomeState extends State<NewChirpHome> {
   }
 
   /// Loads the "don't show again" setting for the file-save warning.
+  Future<void> _loadQuickWrite() async {
+    final loaded = await _quickWriteStore.load();
+    if (!mounted) return;
+    setState(() {
+      _quickWrite = loaded.enabled;
+      _instructionsSeen = loaded.instructionsSeen;
+    });
+  }
+
+  Future<void> _saveQuickWrite() => _quickWriteStore.save(
+    enabled: _quickWrite,
+    instructionsSeen: _instructionsSeen,
+  );
+
+  /// Turns Quick write on (after explaining it) or off.
+  Future<void> _toggleQuickWrite() async {
+    if (_quickWrite) {
+      setState(() => _quickWrite = false);
+      await _saveQuickWrite();
+      return;
+    }
+    final turnOn = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.bolt, color: _quickWriteColor, size: 32),
+        title: Text(context.l10n.quickWriteOnTitle),
+        content: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 520),
+          child: Text(context.l10n.quickWriteOnBody),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(context.l10n.cancel),
+          ),
+          FilledButton(
+            key: const ValueKey('quick-write-turn-on'),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(context.l10n.quickWriteTurnOn),
+          ),
+        ],
+      ),
+    );
+    if (turnOn != true || !mounted) return;
+    setState(() => _quickWrite = true);
+    await _saveQuickWrite();
+  }
+
   Future<void> _loadFileSaveWarning() async {
     final hidden = await _fileSaveWarningStore.isHidden();
     if (!mounted) return;
@@ -4079,11 +4148,105 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     await _reportUndecodedChannels();
   }
 
+  /// Writes back what the radio held before the last write (Quick write's
+  /// safety net). The channel list keeps the person's edits.
+  Future<void> _undoLastWrite() async {
+    final last = _lastWrite;
+    if (last == null || _busy || !mounted) return;
+    final image = _radioImage;
+    if (_model != last.model || _port != last.port || image == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.undoWriteUnavailable)),
+      );
+      return;
+    }
+    if (!_quickWrite) {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(context.l10n.undoWriteTitle),
+          content: Text(
+            context.l10n.undoWriteBody(displayRadioModelName(last.model)),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(context.l10n.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(context.l10n.undoLastWrite),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+    }
+    final instructions = await _loadRadioInstructions();
+    if (instructions == null || !mounted) return;
+    if (!await _confirmRadioInstructions(instructions, writing: true) ||
+        !mounted) {
+      return;
+    }
+    _diagnosticLog.record(
+      'radio',
+      'Undo of the last write started',
+      context: {'model': last.model, 'port': last.port},
+    );
+    // Upload saves its result over the image it is given; keep the backup.
+    final restore = '${last.backup}.restore.img';
+    var succeeded = false;
+    try {
+      await File(last.backup).copy(restore);
+      if (!mounted) return;
+      succeeded = await _transferTask(context.l10n.writingProgress, () async {
+        final previous = await _bridge.readImage(restore, zone: last.zone);
+        final kept = previous.channels.map((c) => c.location).toSet();
+        await _bridge.upload(
+          model: last.model,
+          port: last.port,
+          imagePath: restore,
+          channels: previous.channels,
+          cleared: last.written.difference(kept).toList(),
+          mappings: previous.mappings.isEmpty ? null : previous.mappings,
+          zone: last.zone,
+          onProgress: _reportTransferProgress,
+        );
+        await File(restore).copy(image);
+      });
+    } finally {
+      final leftover = File(restore);
+      if (await leftover.exists()) await leftover.delete();
+    }
+    if (!succeeded || !mounted) return;
+    _diagnosticLog.record(
+      'radio',
+      'Undo of the last write completed',
+      context: {'model': last.model, 'port': last.port},
+    );
+    setState(() {
+      _lastWrite = null;
+      _dirty = true;
+    });
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(context.l10n.undoWriteDone)));
+  }
+
   /// Shows the driver's instructions before a read or write; true when the user continues.
   Future<bool> _confirmRadioInstructions(
     RadioInstructions instructions, {
     required bool writing,
   }) async {
+    final model = _model!;
+    // Quick write shows a model's write instructions once; an experimental
+    // driver's warning is shown before every write.
+    if (writing &&
+        _quickWrite &&
+        instructions.experimental == null &&
+        _instructionsSeen.contains(model)) {
+      return true;
+    }
     final readyLabel = writing
         ? context.l10n.radioReadyToReceive
         : context.l10n.radioReady;
@@ -4127,6 +4290,9 @@ class _NewChirpHomeState extends State<NewChirpHome> {
         ],
       ),
     );
+    if (ready == true && writing && _instructionsSeen.add(model)) {
+      unawaited(_saveQuickWrite());
+    }
     return ready == true && mounted;
   }
 
@@ -4290,51 +4456,84 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       channelsToWrite,
       (location) => channelNumberLabel(_model, location),
     );
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        icon: const Icon(
-          Icons.warning_amber_rounded,
-          color: Color(0xFFC46A15),
-          size: 32,
-        ),
-        title: Text(
-          mappingsChanged
-              ? context.l10n.writeChangesTitle
-              : context.l10n.writeChannelsTitle,
-        ),
-        content: Text(
-          context.l10n.writeConfirmBody(compatibleCount, _model!, _port!) +
-              (mappingsChanged
-                  ? '\n\n${context.l10n.writeConfirmMappings}'
-                  : '') +
-              (invalidChannels.isNotEmpty
-                  ? '\n\n${context.l10n.writeConfirmIncompatible(invalidChannels.length)}'
-                  : '') +
-              (uppercasesNames
-                  ? '\n\n${context.l10n.writeConfirmUppercase}'
-                  : '') +
-              (receiveOnlyNote.isEmpty ? '' : '\n\n$receiveOnlyNote'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(context.l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(context.l10n.writeToRadio),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true) return;
     final instructions = await _loadRadioInstructions();
     if (instructions == null || !mounted) return;
+    // Quick write skips this summary unless the write would change or skip
+    // something the person may not expect, or the driver is experimental.
+    final needsReview =
+        !_quickWrite ||
+        invalidChannels.isNotEmpty ||
+        uppercasesNames ||
+        receiveOnlyNote.isNotEmpty ||
+        instructions.experimental != null;
+    final confirmed =
+        !needsReview ||
+        (await showDialog<bool>(
+              context: context,
+              builder: (context) => AlertDialog(
+                icon: const Icon(
+                  Icons.warning_amber_rounded,
+                  color: Color(0xFFC46A15),
+                  size: 32,
+                ),
+                title: Text(
+                  mappingsChanged
+                      ? context.l10n.writeChangesTitle
+                      : context.l10n.writeChannelsTitle,
+                ),
+                content: Text(
+                  context.l10n.writeConfirmBody(
+                        compatibleCount,
+                        _model!,
+                        _port!,
+                      ) +
+                      (mappingsChanged
+                          ? '\n\n${context.l10n.writeConfirmMappings}'
+                          : '') +
+                      (invalidChannels.isNotEmpty
+                          ? '\n\n${context.l10n.writeConfirmIncompatible(invalidChannels.length)}'
+                          : '') +
+                      (uppercasesNames
+                          ? '\n\n${context.l10n.writeConfirmUppercase}'
+                          : '') +
+                      (receiveOnlyNote.isEmpty ? '' : '\n\n$receiveOnlyNote'),
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: Text(context.l10n.cancel),
+                  ),
+                  FilledButton(
+                    onPressed: () => Navigator.pop(context, true),
+                    child: Text(context.l10n.writeToRadio),
+                  ),
+                ],
+              ),
+            )) ==
+            true;
+    if (!confirmed || !mounted) return;
     if (!await _confirmRadioInstructions(instructions, writing: true) ||
         !mounted) {
       return;
     }
+    // The stored image is what the radio held after the last read or write;
+    // keep a copy so this write can be undone.
+    String? backup;
+    try {
+      backup = await _quickWriteStore.backupBeforeWrite(_radioImage!, _model!);
+    } catch (error) {
+      _diagnosticLog.record(
+        'radio',
+        'Pre-write backup failed',
+        context: {'error': '$error'},
+      );
+    }
+    if (!mounted) return;
+    final writeModel = _model!;
+    final writePort = _port!;
+    final writeZone = _selectedZone;
+    final writtenLocations = channelsToWrite.map((c) => c.location).toSet();
+    var writeSucceeded = false;
     final incompatibleChanges = <Map<String, dynamic>>[
       for (final channel in invalidChannels)
         {
@@ -4370,6 +4569,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       );
       changes = [...incompatibleChanges, ...result.adjustments];
       nothingWritten = result.nothingWritten;
+      writeSucceeded = true;
       final nameChanges = changes.where((entry) {
         final from = entry['nameFrom'];
         final to = entry['nameTo'];
@@ -4404,6 +4604,30 @@ class _NewChirpHomeState extends State<NewChirpHome> {
         },
       );
     });
+    if (writeSucceeded && !nothingWritten && backup != null && mounted) {
+      _lastWrite = (
+        backup: backup,
+        model: writeModel,
+        port: writePort,
+        written: writtenLocations,
+        zone: writeZone,
+      );
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 12),
+          content: Text(
+            context.l10n.writeDoneSnack(
+              channelsToWrite.length,
+              displayRadioModelName(writeModel),
+            ),
+          ),
+          action: SnackBarAction(
+            label: context.l10n.undoLastWrite,
+            onPressed: () => unawaited(_undoLastWrite()),
+          ),
+        ),
+      );
+    }
     if (nothingWritten && mounted) {
       // Without this the write looked finished although the radio was never
       // contacted (TK-359, mailbox UIDs 1196/1197).
@@ -7642,22 +7866,43 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                           ),
                           const SizedBox(width: 12),
                           Expanded(
-                            child: OutlinedButton.icon(
-                              onPressed:
-                                  _busy ||
-                                      _port == null ||
-                                      !_radioModelSelectedForTransfer ||
-                                      _radioImage == null
-                                  ? null
-                                  : _uploadRadio,
-                              icon: const Icon(Icons.north),
-                              label: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 12,
-                                ),
-                                child: Text(context.l10n.writeToRadio),
-                              ),
-                            ),
+                            child: _quickWrite
+                                ? FilledButton.icon(
+                                    key: const ValueKey('write-now'),
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: _quickWriteColor,
+                                    ),
+                                    onPressed:
+                                        _busy ||
+                                            _port == null ||
+                                            !_radioModelSelectedForTransfer ||
+                                            _radioImage == null
+                                        ? null
+                                        : _uploadRadio,
+                                    icon: const Icon(Icons.bolt),
+                                    label: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 12,
+                                      ),
+                                      child: Text(context.l10n.writeNow),
+                                    ),
+                                  )
+                                : OutlinedButton.icon(
+                                    onPressed:
+                                        _busy ||
+                                            _port == null ||
+                                            !_radioModelSelectedForTransfer ||
+                                            _radioImage == null
+                                        ? null
+                                        : _uploadRadio,
+                                    icon: const Icon(Icons.north),
+                                    label: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 12,
+                                      ),
+                                      child: Text(context.l10n.writeToRadio),
+                                    ),
+                                  ),
                           ),
                           const SizedBox(width: 2),
                           _HelpButton(
@@ -7665,6 +7910,38 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                             details: context.l10n.step3Help,
                           ),
                         ],
+                      ),
+                      const SizedBox(height: 8),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: Tooltip(
+                          message: _quickWrite
+                              ? context.l10n.quickWriteOnTooltip
+                              : context.l10n.quickWriteOffTooltip,
+                          child: FilterChip(
+                            key: const ValueKey('quick-write-chip'),
+                            avatar: Icon(
+                              Icons.bolt,
+                              size: 18,
+                              color: _quickWrite
+                                  ? Colors.white
+                                  : _quickWriteColor,
+                            ),
+                            showCheckmark: false,
+                            label: Text(
+                              context.l10n.quickWrite,
+                              style: TextStyle(
+                                color: _quickWrite ? Colors.white : null,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            selected: _quickWrite,
+                            selectedColor: _quickWriteColor,
+                            onSelected: _busy
+                                ? null
+                                : (_) => unawaited(_toggleQuickWrite()),
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 12),
                       DecoratedBox(

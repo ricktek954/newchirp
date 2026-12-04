@@ -15,6 +15,7 @@ import 'package:newchirp/services/column_layout_store.dart';
 import 'package:newchirp/services/file_save_warning_store.dart';
 import 'package:newchirp/services/library_metrics_store.dart';
 import 'package:newchirp/services/mygmrs_client.dart';
+import 'package:newchirp/services/quick_write_store.dart';
 import 'package:newchirp/services/radio_bridge.dart';
 import 'package:newchirp/services/repeater_search_preferences_store.dart';
 import 'package:newchirp/services/update_checker.dart';
@@ -29,6 +30,7 @@ NewChirpApp testApp({
   UpdateInstaller? updateInstaller,
   Future<void> Function()? exitForUpdate,
   bool checkForUpdatesOnStartup = false,
+  QuickWriteStore? quickWriteStore,
 }) {
   final id = _layoutTest++;
   return NewChirpApp(
@@ -43,6 +45,14 @@ NewChirpApp testApp({
       path:
           '${Directory.systemTemp.path}/newchirp-widget-metrics-$pid-$id.json',
     ),
+    quickWriteStore:
+        quickWriteStore ??
+        QuickWriteStore(
+          path:
+              '${Directory.systemTemp.path}/newchirp-widget-quick-$pid-$id.json',
+          backupDirectory:
+              '${Directory.systemTemp.path}/newchirp-widget-backups-$pid-$id',
+        ),
     updateChecker: updateChecker,
     updateInstaller: updateInstaller,
     exitForUpdate: exitForUpdate,
@@ -1634,6 +1644,41 @@ void main() {
       find.textContaining('uses the provided CHIRP driver tree'),
       findsNothing,
     );
+  });
+
+  testWidgets('Quick write is off by default and turns on after explaining', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final path = '${Directory.systemTemp.path}/newchirp-quick-toggle-$pid.json';
+    addTearDown(() {
+      final file = File(path);
+      if (file.existsSync()) file.deleteSync();
+    });
+    final store = QuickWriteStore(path: path);
+
+    await tester.pumpWidget(testApp(quickWriteStore: store));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Radio connection').first);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('write-now')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('quick-write-chip')));
+    await tester.pumpAndSettle();
+    expect(find.text('Turn on Quick write?'), findsOneWidget);
+    expect(find.textContaining('still stops and asks'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('quick-write-turn-on')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('write-now')), findsOneWidget);
+    expect(find.text('Write now'), findsOneWidget);
+
+    // One click turns it off again, without a dialog.
+    await tester.tap(find.byKey(const ValueKey('quick-write-chip')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('write-now')), findsNothing);
   });
 
   testWidgets('channel library shows a locked radio image bar', (tester) async {
