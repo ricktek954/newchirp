@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-04 12:07:03",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UIDs1240,1241",
+  "item": "w-20261125-79f9",
+  "occurred_at": "2026-12-04",
+  "summary": "Another F4HWN v7.0.0 UV-K1 (Windows 10, 1.0.84, COM3): all hellos 0 bytes on settings read and write; owner thinks 1.0.84 dropped Fusion 7.0 (handshake unchanged). Also ran 1.0.76 installed over a newer build: 'cannot import MEM_DEFS from kguv8d' (mixed install)"
+}
