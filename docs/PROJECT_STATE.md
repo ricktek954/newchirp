@@ -8,7 +8,7 @@ release requirements.
 
 ## Resume here
 
-- Unreleased on `main` (2026-12-04), for the next build on every platform:
+- Shipped in macOS 1.0.85; Windows and Linux get it in their next builds:
   **Quick write** (mailbox UID 1252, ledger `w-20261204-8025`). An amber
   chip under Read/Write turns it on after an explanation; Write becomes an
   amber "Write now" that skips the "Write these channels?" summary and shows
@@ -62,6 +62,18 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.85` is uploaded from source commit `05d63b303` (built on top of
+  Linux's `1.0.87` version commit; shared version lines restored to `1.0.87`
+  in `1c0460ce9`) as a universal, signed, notarized and stapled DMG;
+  `/api/releases/latest?platform=macos` reports it. Since 1.0.84: Quick
+  write with pre-write backups and Undo, UV-K5 cable-echo skip, Pxton
+  PX-999S alias, unused 0.0 CSV tone no longer stops a write, TH-350 00 00
+  tone. Verification: analyzer clean; 275 Flutter tests; 783 Python tests
+  (2 skipped); embedded `1.0.85` / `85`; arm64 and x86_64; CHIRP f28d9202;
+  `check_bundle_drivers.py` ok on both runtimes (667 models / 76 vendors);
+  Gatekeeper accepted DMG and mounted app; notarization
+  `98ea79c1-930e-4229-8ac6-9bd4ad8c6507`; local, server and public SHA-256
+  `1cdf4ac6177cad7eed8d1150b869644ba5cf8608673789eb24294ddfc04248aa`.
 - macOS `1.0.84` is uploaded from source commit `9709c1b95` (shared version
   lines then follow Linux's `1.0.86`) as a universal, signed, notarized and
   stapled DMG; `/api/releases/latest?platform=macos` reports it. No app code

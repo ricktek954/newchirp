@@ -835,6 +835,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261203-9801 release | released | normal:** macOS 1.0.84 published
   Universal signed, notarized and stapled DMG from source commit 9709c1b95. No app code changes since 1.0.83 (rebuild at the requested version). Verification: analyzer clean; 271 Flutter tests; 774 Python tests (2 skipped); embedded 1.0.84/84; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok on both runtimes (80 NewChirp IDs, 666 models/75 vendors); notarization 017e542d-4fdc-4819-a41c-6030805c2110; Gatekeeper accepted DMG and mounted app; local/server/public SHA-256 b6e89ce5f7533077e44b5263c4623b5f58d338666a37251038678e604a718936; /api/releases/latest?platform=macos reports 1.0.84
   Source: `release` desktop:9709c1b95
+- **#w-20261204-dc0a release | released | normal:** macOS 1.0.85 published
+  Universal signed, notarized and stapled DMG from source commit 05d63b303 (on top of Linux 1.0.87's version commit; shared lines restored to 1.0.87 in 1c0460ce9). Since 1.0.84: Quick write with pre-write backups and Undo (79709d5ef); UV-K5 family skips a cable's echo (93045fbc8); Pxton PX-999S listed as a BF-T20FRS alias (a7021b592); an unused 0.0 tone in a CSV no longer stops a write (43cde81e0); TH-350 00 00 tone read as none (6d414d38e). Verification: analyzer clean; 275 Flutter tests; 783 Python tests (2 skipped); embedded 1.0.85/85; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok on both runtimes (667 models/76 vendors); notarization 98ea79c1-930e-4229-8ac6-9bd4ad8c6507; Gatekeeper accepted DMG and mounted app; local/server/public SHA-256 1cdf4ac6177cad7eed8d1150b869644ba5cf8608673789eb24294ddfc04248aa.
+  Source: `release` desktop:05d63b303
 
 ### Upstream CHIRP
 
