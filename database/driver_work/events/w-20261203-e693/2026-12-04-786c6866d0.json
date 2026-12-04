@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-04 16:41:00",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID1253",
+  "item": "w-20261203-e693",
+  "occurred_at": "2026-12-04",
+  "summary": "Owner sent a Web Programmer backup (UID 1253): GB3 repeater channels with 82.5 Hz TX tone (byte 10) and no RX tone read as no tone; reports CTCSS not transferred"
+}

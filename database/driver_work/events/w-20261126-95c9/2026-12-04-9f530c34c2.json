@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-04 16:41:01",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID1247",
+  "item": "w-20261126-95c9",
+  "occurred_at": "2026-12-04",
+  "summary": "Windows 1.0.84: read 20 ch, writes of a test CSV reported nothing changed (no writable difference)"
+}

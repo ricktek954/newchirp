@@ -842,6 +842,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   First upstream review (docs/upstream_reviews/2026-11-28-f28d9202f.md): all NewChirp source patches apply; 84/86 Python and 12/12 Dart test files pass. Blockers: DM-32UV _Link.xfer signature changed upstream (our PASSSTA/SYSINFO retry wrapper breaks); upstream added its own Yaesu FTX-1 driver (ours collides; static_bank_zones test fails) and FTM-150E (next to our FTM-150R). 16 changed upstream drivers that our code extends need review; 14 radios would be added.
   Source: `review` docs/upstream_reviews/2026-11-28-f28d9202f.md
 
+### Web Programmer and desktop
+
+- **#w-20261204-8025 enhancement | open | normal:** Expert mode: skip write confirmations, with a visible indicator
+  Joe (tabs requester) asks for an expert mode that writes immediately without the 'Write these channels' and 'Radio is ready' prompts, shown in a different colour
+  Source: `email` INBOX:1252
+
 ### Website
 
 - **#w-20261125-daa3 bug | fix_committed | high:** myGMRS sign-in returns 503: server credentials missing

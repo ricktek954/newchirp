@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-04 16:41:02",
+  "details": "Joe (tabs requester) asks for an expert mode that writes immediately without the 'Write these channels' and 'Radio is ready' prompts, shown in a different colour",
+  "event_type": "created",
+  "external_ref": "INBOX:1252",
+  "item": "w-20261204-8025",
+  "occurred_at": "2026-12-04",
+  "summary": "Expert mode: skip write confirmations, with a visible indicator"
+}
