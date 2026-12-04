@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,19 +8,29 @@ release requirements.
 
 ## Resume here
 
-- Shipped in macOS 1.0.85; Windows and Linux get it in their next builds:
-  **Quick write** (mailbox UID 1252, ledger `w-20261204-8025`). An amber
-  chip under Read/Write turns it on after an explanation; Write becomes an
-  amber "Write now" that skips the "Write these channels?" summary and shows
-  a model's write instructions only the first time. It still stops for
-  channels with problems, uppercased names, receive-only notes and every
-  experimental driver. Every write (Quick write or not) first copies the
-  radio image to `write-backups/` in the app data folder (newest 20 kept)
-  and offers Undo, which writes that image back and keeps the edits in the
-  list. Also unreleased: the UV-K5 cable-echo skip (`93045fbc8`), the
-  PX-999S alias (`a7021b592`) and the unused-tone CSV fix (`43cde81e0`).
-  Undo and the skip path are covered by code review and the store/toggle
-  tests only; not yet exercised against a radio.
+- Linux `1.0.87` is live from source commit `9b42c7d8c`. It adds Quick
+  write, which skips routine summaries and repeat instructions while
+  retaining the safety stops for problematic, receive-only, or experimental
+  channels. Every write now saves a recoverable radio image first, keeps
+  the newest 20, and offers Undo. It also lists the Pxton PX-999S as a
+  BF-T20FRS alias, reads a TH-350 `00 00` receive tone as no tone, skips a
+  UV-K5 programming-cable echo, and accepts spreadsheet CSVs whose unused
+  tone is `0.0`. Verification: analyzer clean; all 275 Flutter tests with
+  the bundled Python 3.13 runtime; 783 bundled Python tests with two
+  fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the
+  bundle-driver gate loaded 667 models across 76 vendors with zero problems
+  and preserved all 80 NewChirp IDs; every package embeds version `1.0.87`
+  and CHIRP `f28d9202`, keeps NewChirp drivers in the dedicated folder, and
+  omits GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and
+  AppImage host launches under Wayland and X11 passed; local and server
+  hashes matched; all public downloads returned HTTP 200; and the Linux
+  platform manifest reports `1.0.87`. Package SHA-256 values:
+  `7eee526a283dd8a71e77d2a841344df5cbc760473cc995d6194d13324c0992e9`,
+  `bf472a46dfb4a60fcb2961f25a5a0946e5dfb8049366c191c30f5bb942a4343a`,
+  `3e76f1c86dfed4191108d0f51e4bd64602fc5a3ffe8c5a94892860b2debc3fb4`,
+  and `d7225e72fc9592b80aeb4829d2b7fca069bda94a9682d82e7c0c78cf1587e8c4`.
+  Quick write, Undo, and the cable-echo path still need a physical-radio
+  exercise beyond the automated store, toggle, and protocol tests.
 - Linux `1.0.86` is live from source commit `d5ef1d466`. It adds document
   tabs for several radios or files at once, fixes the app-wide
   Cmd/Ctrl+T shortcut and the zone count including the empty spare entry,

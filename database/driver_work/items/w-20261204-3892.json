@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-04 18:12:51",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "Linux desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "desktop:9b42c7d8c",
+  "status": "released",
+  "summary": "Published DEB, RPM, AppImage, and Pacman packages from source commit 9b42c7d8c. This build adds Quick write, which skips routine write summaries and repeat instructions while retaining safety stops, creates a write-backup image before every write, and offers Undo from the saved image. It also lists the Pxton PX-999S as a BF-T20FRS alias, reads a TH-350 00 00 receive tone as no tone, skips a UV-K5 programming cable echo, and allows spreadsheet CSVs whose unused tone is 0.0 to write. Verification: analyzer clean; all 275 Flutter tests passed; 783 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 667 models across 76 vendors with zero problems and preserved all 80 NewChirp IDs; all four packages embed version 1.0.87 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local and server SHA-256 values match; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.87. Package SHA-256 values: 7eee526a283dd8a71e77d2a841344df5cbc760473cc995d6194d13324c0992e9, bf472a46dfb4a60fcb2961f25a5a0946e5dfb8049366c191c30f5bb942a4343a, 3e76f1c86dfed4191108d0f51e4bd64602fc5a3ffe8c5a94892860b2debc3fb4, and d7225e72fc9592b80aeb4829d2b7fca069bda94a9682d82e7c0c78cf1587e8c4.",
+  "title": "Linux 1.0.87 published",
+  "uid": "w-20261204-3892"
+}
