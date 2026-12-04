@@ -844,7 +844,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### Web Programmer and desktop
 
-- **#w-20261204-8025 enhancement | open | normal:** Expert mode: skip write confirmations, with a visible indicator
+- **#w-20261204-8025 enhancement | fix_committed | normal:** Expert mode: skip write confirmations, with a visible indicator
   Joe (tabs requester) asks for an expert mode that writes immediately without the 'Write these channels' and 'Radio is ready' prompts, shown in a different colour
   Source: `email` INBOX:1252
 

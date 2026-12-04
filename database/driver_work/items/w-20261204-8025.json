@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "INBOX:1252",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "Joe (tabs requester) asks for an expert mode that writes immediately without the 'Write these channels' and 'Radio is ready' prompts, shown in a different colour",
   "title": "Expert mode: skip write confirmations, with a visible indicator",
   "uid": "w-20261204-8025"
