@@ -119,7 +119,7 @@ class UVK5DriverTest(unittest.TestCase):
         self.assertEqual(firmware, "XYZ123")
         self.assertEqual(len(serial.writes), 2)
 
-    def _ra79_serial(self, refuse_from):
+    def _ra79_serial(self, refuse_from, echo=False, silent=False):
         from chirp.drivers import uvk5
 
         image = bytearray(b"\xff" * 0x2000)
@@ -140,6 +140,10 @@ class UVK5DriverTest(unittest.TestCase):
 
             def write(self, data):
                 data = bytes(data)
+                if echo:
+                    self.rx += data
+                if silent:
+                    return
                 body = uvk5.xorarr(data[4:-4])[:-2]
                 if body[:2] == b"\x14\x05":
                     self.rx += _reply(b"\x15\x05\x24\x002.01.32\x00")
@@ -157,6 +161,29 @@ class UVK5DriverTest(unittest.TestCase):
                 return chunk
 
         return FakeRA79(), image
+
+    def test_cable_echo_is_skipped_before_the_radio_reply(self):
+        # Mailbox UID 1204/1257: the RA79 owner's cable echoes every
+        # command; stock CHIRP decoded the echo as the reply.
+        radio_class = self.directory.get_radio("Retevis_RA79")
+        serial, image = self._ra79_serial(0x1D00, echo=True)
+        radio = radio_class(serial)
+        radio.status_fn = lambda _status: None
+        radio.sync_in()
+        self.assertEqual(radio.get_mmap().get_packed()[:0x1D00], image[:0x1D00])
+        self.assertEqual(radio.get_memory(1).freq, 146_520_000)
+
+    def test_echo_only_cable_fails_as_no_response(self):
+        from chirp import errors
+
+        radio_class = self.directory.get_radio("Retevis_RA79")
+        serial, _image = self._ra79_serial(0x1D00, echo=True, silent=True)
+        radio = radio_class(serial)
+        radio.status_fn = lambda _status: None
+        with self.assertRaises(errors.RadioError) as caught:
+            radio.sync_in()
+        self.assertNotIn("incomplete", str(caught.exception))
+        self.assertEqual(serial.reads, [])
 
     def test_ra79_read_skips_refused_calibration_like_the_cps(self):
         # Retevis's RA79 CPS (Quansheng PSCPS) never reads 0x1D00-0x1FFF;

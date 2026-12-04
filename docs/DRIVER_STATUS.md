@@ -1989,6 +1989,15 @@ Last updated: 2026-11-20
   touch calibration. A refused block below 0x1D00 still fails and names its
   address. Hypothesis from the CPS and timing, not yet confirmed on the
   reporter's radio.
+- Echoing cables (2026-12-04, UIDs 1204/1257): the RA79 owner's trace shows
+  every UV-K5 command echoed by the cable and no radio reply. A command and
+  a reply share the UV-K5 framing, so stock CHIRP decoded the echo as the
+  answer ("Memory download incomplete"; Web Programmer "Unexpected UV-K5
+  response footer"). `drivers/newchirp_uvk5_echo_compat.py` (all UV-K5
+  family drivers) and the Web Programmer drop an exact copy of the last
+  command and read the radio's reply after it; an echo-only cable now fails
+  as no response. The calibration hypothesis above is unconfirmed; the
+  owner's radio has not answered yet (plug seating).
 
 ### Quansheng UV-K1 / UV-K5 V3 (F4HWN 6.3)
 
