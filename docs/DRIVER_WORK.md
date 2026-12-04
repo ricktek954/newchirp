@@ -41,6 +41,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261120-9d64 bug | awaiting_user | normal:** PROGRAM comes back echoed in terminal caret notation on /dev/ttyACM0
   1.0.63 Linux: reply to PROGRAM was 'T^@^@^@^@^@^@^_^ST^PROGRAM' (26 bytes) instead of QX 06. Caret notation is a Linux terminal echo, so ttyACM0 is not answering as the radio (wrong device, a getty/ModemManager on the port, or an echoing cable).
   Source: `email` INBOX:829
+- **#w-20261204-1e3f bug | fix_committed | normal:** CSV with cToneFreq 0.0 on Tone channels stops every write
+  Linux 1.0.86: 'Could not prepare channel 1 (VK4RSC): 0.0 is not a valid value for ctone'. Spreadsheet-edited CHIRP CSV; Tone channels with 91.5 uplink and 0.0 downlink. Bridge passed unused tones to CHIRP, which validates them.
+  Source: `email` INBOX:1232,1233,1236
 
 ### AT-D578UVIII Plus
 

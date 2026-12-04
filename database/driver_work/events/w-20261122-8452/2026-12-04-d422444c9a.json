@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-04 10:57:42",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID1234",
+  "item": "w-20261122-8452",
+  "occurred_at": "2026-12-04",
+  "summary": "Different case, Windows 1.0.84 on COM3: PROGRAM came back as the cable's echo only, no radio ACK (cable-to-radio connection or cable type)"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-04 10:57:41",
+  "details": "Linux 1.0.86: 'Could not prepare channel 1 (VK4RSC): 0.0 is not a valid value for ctone'. Spreadsheet-edited CHIRP CSV; Tone channels with 91.5 uplink and 0.0 downlink. Bridge passed unused tones to CHIRP, which validates them.",
+  "event_type": "created",
+  "external_ref": "INBOX:1232,1233,1236",
+  "item": "w-20261204-1e3f",
+  "occurred_at": "2026-12-04",
+  "summary": "CSV with cToneFreq 0.0 on Tone channels stops every write"
+}
