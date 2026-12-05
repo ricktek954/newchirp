@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox:UID 1264",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "Windows 1.0.85 COM4: PSEARCH -> 06 DMR1702, PASSSTA -> 50 00 00, SYSINFO -> 06, then DMR1702 unanswered (and legacy fallback probes). Stock CHIRP V2 sequence sends memory-info after SYSINFO and DMR1702 only after the FF FF FF FF 0C unlock.",
   "title": "V2 handshake: radio silent to DMR1702 sent right after SYSINFO",
   "uid": "w-20261205-c2c1"

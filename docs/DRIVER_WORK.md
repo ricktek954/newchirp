@@ -862,6 +862,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261204-dc0a release | released | normal:** macOS 1.0.85 published
   Universal signed, notarized and stapled DMG from source commit 05d63b303 (on top of Linux 1.0.87's version commit; shared lines restored to 1.0.87 in 1c0460ce9). Since 1.0.84: Quick write with pre-write backups and Undo (79709d5ef); UV-K5 family skips a cable's echo (93045fbc8); Pxton PX-999S listed as a BF-T20FRS alias (a7021b592); an unused 0.0 tone in a CSV no longer stops a write (43cde81e0); TH-350 00 00 tone read as none (6d414d38e). Verification: analyzer clean; 275 Flutter tests; 783 Python tests (2 skipped); embedded 1.0.85/85; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok on both runtimes (667 models/76 vendors); notarization 98ea79c1-930e-4229-8ac6-9bd4ad8c6507; Gatekeeper accepted DMG and mounted app; local/server/public SHA-256 1cdf4ac6177cad7eed8d1150b869644ba5cf8608673789eb24294ddfc04248aa.
   Source: `release` desktop:05d63b303
+- **#w-20261205-f2b4 release | released | normal:** macOS 1.0.86 published
+  Universal signed, notarized and stapled DMG from source commit fd04e646f (shared lines restored to Linux 1.0.87 in 22370095c). Since 1.0.85: Baofeng K67 Pro channel-table write (fde41e433); AnyTone AT-D168UV read-only driver (fc982bc59); MA1 A9305B skip polarity and scan lists, IC-41S DTR/RTS and 1 s wait, GA-510 V2 handshake order, FT-857/817 US-model hint (1c5b9b0b2). Verification: analyzer clean; 275 Flutter tests; 797 Python tests (2 skipped); embedded 1.0.86/86; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok on both runtimes (668 models/76 vendors); notarization c1074a68-c2ed-4c95-803d-9d54b6732469; Gatekeeper accepted DMG and mounted app; local/server/public SHA-256 e08796b7907ee3e155777f49c9e987824567d98356831ccd1d0190d4c6a1f22d.
+  Source: `release` desktop:fd04e646f
 
 ### Upstream CHIRP
 
@@ -990,7 +993,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### GA-510
 
-- **#w-20261205-c2c1 bug | fix_committed | normal:** V2 handshake: radio silent to DMR1702 sent right after SYSINFO
+- **#w-20261205-c2c1 bug | released | normal:** V2 handshake: radio silent to DMR1702 sent right after SYSINFO
   Windows 1.0.85 COM4: PSEARCH -> 06 DMR1702, PASSSTA -> 50 00 00, SYSINFO -> 06, then DMR1702 unanswered (and legacy fallback probes). Stock CHIRP V2 sequence sends memory-info after SYSINFO and DMR1702 only after the FF FF FF FF 0C unlock.
   Source: `email` mailbox:UID 1264
 
@@ -1117,7 +1120,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### MA1 model A9305B
 
-- **#w-20261205-f0e0 bug | fix_committed | normal:** Every channel shown as Skip; radio scans by OEM scan lists
+- **#w-20261205-f0e0 bug | released | normal:** Every channel shown as Skip; radio scans by OEM scan lists
   Owner compared NewChirp 1.0.84 with the CPS: all channels Skip, CPS ScanList1 holds ch40-45. CPS clears the 0x11A0/0xB680 bit for used channels (set = empty/skip); driver read it inverted. Scan lists at 0xAC00, per-channel u16 mask at 0xB700. CSV showed High power on ch1-22 (likely pre-fix export). Image offered only via Drive link.
   Source: `email` mailbox:UID 1260
 - **#63 maintenance | experimental | normal:** Current driver status
@@ -1403,7 +1406,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### FT-857/897
 
-- **#w-20261205-1b93 bug | fix_committed | normal:** Non-US FT-897 read with the US model: 'No response' after the last block
+- **#w-20261205-1b93 bug | released | normal:** Non-US FT-897 read with the US model: 'No response' after the last block
   Windows 1.0.85 COM3, model Yaesu_FT-857_897_US: all blocks of the 7341-byte non-US image arrived, then the US-only 60 m block timed out. Stock CHIRP only explains a short last block, not silence.
   Source: `email` mailbox:UID 1268
 

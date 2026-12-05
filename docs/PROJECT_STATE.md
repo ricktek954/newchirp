@@ -72,6 +72,18 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.86` is uploaded from source commit `fd04e646f` (shared version
+  lines restored to Linux's `1.0.87` in `22370095c`) as a universal, signed,
+  notarized and stapled DMG; `/api/releases/latest?platform=macos` reports
+  it. Since 1.0.85: Baofeng K67 Pro channel-table write, AnyTone AT-D168UV
+  read-only driver, MA1 A9305B skip polarity and read-only scan lists,
+  IC-41S DTR cleared and 1 s wait, GA-510 V2 handshake order, FT-857/817
+  US-model hint. Verification: analyzer clean; 275 Flutter tests; 797
+  Python tests (2 skipped); embedded `1.0.86` / `86`; arm64 and x86_64;
+  CHIRP f28d9202; `check_bundle_drivers.py` ok on both runtimes (668 models
+  / 76 vendors); Gatekeeper accepted DMG and mounted app; notarization
+  `c1074a68-c2ed-4c95-803d-9d54b6732469`; local, server and public SHA-256
+  `e08796b7907ee3e155777f49c9e987824567d98356831ccd1d0190d4c6a1f22d`.
 - macOS `1.0.85` is uploaded from source commit `05d63b303` (built on top of
   Linux's `1.0.87` version commit; shared version lines restored to `1.0.87`
   in `1c0460ce9`) as a universal, signed, notarized and stapled DMG;
@@ -304,7 +316,7 @@ release requirements.
 
 ### macOS session handoff, 2026-11-27 (before a reboot)
 
-Released: macOS `1.0.84` (2026-12-03), Windows `1.0.76`, Linux `1.0.81`. The website matches
+Released: macOS `1.0.86` (2026-12-05), Windows `1.0.76`, Linux `1.0.81`. The website matches
 `022980f`; the bundle `index-UeTE45j-.js` went live at
 `03:39`. Desktop and web are committed and pushed. All support mail has been
 answered except one forum notification (UID 1048).

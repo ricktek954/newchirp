@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 10:11:40",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:fd04e646f",
+  "item": "w-20261128-ac5c",
+  "occurred_at": "2026-12-05",
+  "summary": "Shipped in macOS 1.0.86 (Windows/Linux follow their own builds)"
+}
