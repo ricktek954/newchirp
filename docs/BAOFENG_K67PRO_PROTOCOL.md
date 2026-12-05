@@ -116,18 +116,37 @@ d000-d03f  engineering or model data
 Unread gaps remain `0xff` in the in-memory image. The logical image size is
 `0xd040` bytes.
 
-## Write operation observed in the CPS
+## Write operation
 
-The CPS constructs a 68-byte write frame:
+Traced from `Communication::Write` in `BF-K6 CPS.exe` (SHA-256
+`a9017b8b...`, CIL, 2026-12-05). The CPS repeats the read's entry and
+identity, then sends one 68-byte frame per 64-byte block:
 
 ```text
 57 | address:u16be | 40 | payload[64]
 ```
 
-It waits for ACK `06`. The desktop and browser drivers do not transmit this
-operation yet. Writes remain disabled until a physical read, an untouched
-backup, one controlled inactive-channel write, and a complete read-back verify
-the field mapping and unaffected regions.
+and waits for one byte, `06`. A 1-second timer resends the same frame up to
+five times (`resetRetryCount`); after that the write fails. There is no exit
+command after a write: the CPS stops after the last ACK and closes the port.
+
+The CPS block order is `0x0000-0x803F` (channels to `0x7CFF`, VFO A/B at
+`0x8000`), then `0x9000-0x907F`, `0xA000-0xA2BF`, `0xC000-0xC03F` and
+`0xD000-0xD03F`. Every block is rebuilt from the CPS's own data model
+(settings, DTMF, FM, `ModuleType` and band limits at `0xD000`), not copied
+from a read.
+
+NewChirp writes the channel table only (`0x0000-0x7CFF`) with the bytes of
+its edited image, in the same framing, ACK and resend policy. It never
+sends the VFO, settings or engineering blocks. Whether the radio keeps a
+write that ends after the channel table is the first thing to confirm on
+hardware.
+
+Channel serialization (`GetChannelInfos`): a 32-byte all-`FF` template;
+for a channel with a receive frequency, bytes 0-15 are filled (byte 14 =
+scramble << 4 | power, byte 15 = wide << 6 | squelch mode << 4 | busy lock
+<< 3 | scan add << 2 | FHSS), bytes 16-19 stay `FF`, and the GB2312 name
+is copied over `FF` padding. An empty channel stays all `FF`.
 
 ## Channel records
 
@@ -209,8 +228,8 @@ busy lock, FHSS, and byte 16-19 semantics are not yet exposed.
 
 ## Validation policy
 
-The maintained desktop driver and browser profile are read-only and
-experimental. Offline tests cover:
+The maintained desktop driver and browser profile are experimental and
+write the channel table only. Offline tests cover:
 
 - raw little-endian BCD frequency vectors;
 - all sparse read ranges and the 68-byte block framing;

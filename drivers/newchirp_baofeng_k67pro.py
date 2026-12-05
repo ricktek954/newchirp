@@ -5,7 +5,7 @@
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 
-"""Read-only Baofeng K67 Pro driver recovered from the official K6 CPS."""
+"""Experimental Baofeng K67 Pro driver recovered from the official K6 CPS."""
 
 import logging
 import struct
@@ -23,7 +23,19 @@ PROGRAM = b"PROGRAMBF-K6PROU"
 IDENTITY_BYTES = (16, 15)
 READ_ACK = 0x06
 READ_COMMAND = b"R"
+WRITE_COMMAND = b"W"
 END_COMMAND = b"E"
+# CPS Communication::Write: one 1 s timer per block and five resends
+# (resetRetryCount) before the write fails.
+WRITE_ACK_TIMEOUT = 1.0
+WRITE_ATTEMPTS = 6
+# NewChirp writes only the channel table. The CPS also rebuilds and writes
+# 0x7D00-0x803F (VFO A/B at 0x8000), 0x9000-0x907F, 0xA000-0xA2BF,
+# 0xC000-0xC03F and 0xD000-0xD03F from its own settings model; those ranges
+# are not exposed here and are never sent.
+WRITE_RANGES = (
+    (0x0000, 0x7D00),
+)
 
 READ_RANGES = (
     (0x0000, 0x7D00),
@@ -124,13 +136,10 @@ def _decode_name(raw):
 @directory.register
 class BaofengK67ProRadio(chirp_common.CloneModeRadio,
                         chirp_common.ExperimentalRadio):
-    """Baofeng K67 Pro, CPS-derived read-only profile."""
+    """Baofeng K67 Pro, CPS-derived experimental profile."""
 
     VENDOR = "Baofeng"
     MODEL = "K67 Pro"
-    # Read-only until a physical write/read-back is validated; the app
-    # explains this before a write starts (see chirp_bridge model-info).
-    NEWCHIRP_WRITE_DISABLED = True
     VARIANT = "CPS V1.1.2"
     BAUD_RATE = 115200
     WANTS_DTR = True
@@ -142,15 +151,23 @@ class BaofengK67ProRadio(chirp_common.CloneModeRadio,
     def get_prompts(cls):
         prompts = chirp_common.RadioPrompts()
         prompts.experimental = (
-            "The Baofeng K67 Pro driver is experimental and read-only. "
-            "It is derived from the official Baofeng K6 CPS V1.1.2. Uploads "
-            "remain disabled until a physical read and controlled write/read-"
-            "back are verified."
+            "The Baofeng K67 Pro driver is experimental. It is derived "
+            "from the official Baofeng K6 CPS V1.1.2 and has not yet been "
+            "confirmed on a physical radio. Writing sends only the channel "
+            "table; radio settings are never changed. Save an unedited read "
+            "as a backup before your first write, change one channel, then "
+            "turn the radio off and on and read it back to check it."
         )
         prompts.pre_download = (
             "Connect the K67 Pro programming cable, turn the radio on to a "
             "normal channel, close Baofeng CPS, and select the cable's COM "
             "port."
+        )
+        prompts.pre_upload = (
+            "Connect the K67 Pro programming cable, turn the radio on to a "
+            "normal channel and close Baofeng CPS. NewChirp writes the "
+            "1,000-channel table only. Do not disconnect the cable until "
+            "the write finishes, then turn the radio off and on."
         )
         return prompts
 
@@ -258,11 +275,55 @@ class BaofengK67ProRadio(chirp_common.CloneModeRadio,
                 "Failed to communicate with the K67 Pro: %s" % exc
             ) from exc
 
-    def sync_out(self):
+    def _write_block(self, address, payload):
+        frame = WRITE_COMMAND + struct.pack(">HB", address, 0x40) + payload
+        for _attempt in range(WRITE_ATTEMPTS):
+            self.pipe.write(frame)
+            deadline = time.monotonic() + WRITE_ACK_TIMEOUT
+            while time.monotonic() < deadline:
+                reply = self.pipe.read(1)
+                if reply == bytes((READ_ACK,)):
+                    return
+                if reply:
+                    # The CPS reads one byte and waits for 06; anything
+                    # else is ignored until the block's timer runs out.
+                    LOG.debug("K67 Pro write %#06x: ignored %s",
+                              address, reply.hex())
         raise errors.RadioError(
-            "K67 Pro uploads are disabled until physical write/read-back "
-            "validation is complete."
+            "The K67 Pro did not acknowledge the write of block %#06x. "
+            "Turn the radio off and on, read it to check its channels, and "
+            "write again." % address
         )
+
+    def _upload(self):
+        image = bytes(self._mmap.get_packed())
+        if len(image) < WRITE_RANGES[-1][1]:
+            raise errors.RadioError("The K67 Pro image is incomplete.")
+        total = sum(end - start for start, end in WRITE_RANGES)
+        current = 0
+        self._identify()
+        for start, end in WRITE_RANGES:
+            for address in range(start, end, 0x40):
+                self._write_block(address, image[address:address + 0x40])
+                current += 0x40
+                if self.status_fn:
+                    status = chirp_common.Status()
+                    status.msg = "Cloning to K67 Pro"
+                    status.cur = current
+                    status.max = total
+                    self.status_fn(status)
+        # The CPS ends a write after the last ACK and closes the port; it
+        # sends no exit command (Communication::Write).
+
+    def sync_out(self):
+        try:
+            self._upload()
+        except errors.RadioError:
+            raise
+        except Exception as exc:
+            raise errors.RadioError(
+                "Failed to communicate with the K67 Pro: %s" % exc
+            ) from exc
 
     def _record(self, number):
         if number < 1 or number > CHANNEL_COUNT:
@@ -348,6 +409,13 @@ class BaofengK67ProRadio(chirp_common.CloneModeRadio,
             return
         if not memory.freq:
             raise errors.InvalidDataError("A receive frequency is required")
+        if raw[0] == 0xFF or raw[1] == 0xFF:
+            # A new channel starts from the CPS's defaults
+            # (Communication::GetChannelInfos): an all-FF template with
+            # signal group, PTT ID, scramble, squelch mode, busy lock and
+            # FHSS zero, and bytes 16-19 left FF.
+            raw = bytearray(b"\xff" * CHANNEL_SIZE)
+            raw[12:16] = b"\x00\x00\x00\x00"
         raw[0:4] = _encode_frequency(memory.freq)
         if memory.duplex == "off":
             raw[4:8] = b"\xff" * 4
@@ -392,9 +460,8 @@ class BaofengK67ProRadio(chirp_common.CloneModeRadio,
             rx = tx = b"\x00\x00"
         raw[8:10] = rx
         raw[10:12] = tx
-        raw[14] = (raw[14] & 0xF0) | (
-            0 if memory.power == POWER_LEVELS[0] else 1
-        )
+        low = memory.power is not None and memory.power != POWER_LEVELS[0]
+        raw[14] = (raw[14] & 0xF0) | (1 if low else 0)
         raw[15] &= ~(0x44)
         raw[15] |= 0x40 if memory.mode == "FM" else 0
         raw[15] |= 0 if memory.skip == "S" else 0x04

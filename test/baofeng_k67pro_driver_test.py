@@ -55,13 +55,16 @@ def _image():
 
 
 class FakeK67Serial:
-    def __init__(self, corrupt_address=None):
+    def __init__(self, corrupt_address=None, silent_writes=0):
         self.image = _image()
         self.queue = bytearray()
         self.writes = []
         self.read_addresses = []
+        self.write_addresses = []
         self.sent_f = False
         self.corrupt_address = corrupt_address
+        # Number of write frames to leave unanswered (CPS resend policy).
+        self.silent_writes = silent_writes
 
     @property
     def in_waiting(self):
@@ -100,6 +103,14 @@ class FakeK67Serial:
                 + struct.pack(">HB", returned_address, length)
                 + payload
             )
+        elif data[:1] == k67.WRITE_COMMAND:
+            address, length = struct.unpack(">HB", data[1:4])
+            if self.silent_writes:
+                self.silent_writes -= 1
+                return len(data)
+            self.write_addresses.append(address)
+            self.image[address:address + length] = data[4:]
+            self.queue.extend(b"\x06")
         return len(data)
 
 
@@ -181,10 +192,89 @@ class BaofengK67ProTest(unittest.TestCase):
         self.assertEqual(memory.dtcs, 23)
         self.assertEqual(memory.rx_dtcs, 23)
 
-    def test_upload_is_disabled(self):
-        radio = self._radio(image=_image())
-        with self.assertRaises(errors.RadioError):
+    def test_upload_writes_the_channel_table_in_cps_frames(self):
+        serial = FakeK67Serial()
+        radio = self._radio(serial)
+        radio.status_fn = lambda _status: None
+        radio.sync_in()
+
+        memory = radio.get_memory(1)
+        memory.freq = 147_000_000
+        memory.name = "EDITED"
+        radio.set_memory(memory)
+        radio.sync_out()
+
+        self.assertFalse(
+            getattr(directory.get_radio(DRIVER_ID),
+                    "NEWCHIRP_WRITE_DISABLED", False)
+        )
+        self.assertEqual(
+            serial.write_addresses, list(range(0x0000, 0x7D00, 0x40))
+        )
+        frames = [w for w in serial.writes if w[:1] == b"W"]
+        self.assertTrue(all(len(frame) == 68 for frame in frames))
+        self.assertEqual(frames[0][:4], b"W\x00\x00\x40")
+        self.assertEqual(serial.writes[-len(frames) - 2], k67.PROGRAM)
+        self.assertEqual(serial.writes[-1][:1], b"W")
+        # Settings, VFO and engineering blocks are never sent.
+        self.assertFalse(any(a >= 0x7D00 for a in serial.write_addresses))
+        written = self._radio(image=serial.image).get_memory(1)
+        self.assertEqual(written.freq, 147_000_000)
+        self.assertEqual(written.name, "EDITED")
+        self.assertEqual(written.ctone, 114.8)
+
+    def test_upload_resends_an_unacknowledged_block_like_the_cps(self):
+        serial = FakeK67Serial(silent_writes=2)
+        radio = self._radio(serial)
+        radio.status_fn = lambda _status: None
+        radio.sync_in()
+        original = k67.WRITE_ACK_TIMEOUT
+        k67.WRITE_ACK_TIMEOUT = 0.01
+        try:
             radio.sync_out()
+        finally:
+            k67.WRITE_ACK_TIMEOUT = original
+        frames = [w for w in serial.writes if w[:1] == b"W"]
+        self.assertEqual(frames[0], frames[1])
+        self.assertEqual(frames[1], frames[2])
+        self.assertEqual(serial.write_addresses[0], 0)
+
+    def test_upload_fails_after_six_unanswered_attempts(self):
+        serial = FakeK67Serial(silent_writes=99)
+        radio = self._radio(serial)
+        radio.status_fn = lambda _status: None
+        radio.sync_in()
+        original = k67.WRITE_ACK_TIMEOUT
+        k67.WRITE_ACK_TIMEOUT = 0.01
+        try:
+            with self.assertRaisesRegex(errors.RadioError, "0x0000"):
+                radio.sync_out()
+        finally:
+            k67.WRITE_ACK_TIMEOUT = original
+        frames = [w for w in serial.writes if w[:1] == b"W"]
+        self.assertEqual(len(frames), k67.WRITE_ATTEMPTS)
+
+    def test_new_channel_starts_from_the_cps_empty_template(self):
+        radio = self._radio(image=_image())
+        memory = radio.get_memory(5)
+        self.assertTrue(memory.empty)
+        memory.empty = False
+        memory.freq = 446_006_250
+        memory.mode = "NFM"
+        memory.name = "NEW"
+        radio.set_memory(memory)
+        raw = bytes.fromhex(radio.get_raw_memory(5))
+        self.assertEqual(raw[12:16], bytes((0, 0, 0, 0x04)))
+        self.assertEqual(raw[16:20], b"\xff" * 4)
+        self.assertEqual(raw[20:32], b"NEW" + b"\xff" * 9)
+        self.assertEqual(radio.get_memory(5).freq, 446_006_200)
+
+    def test_deleted_channel_is_all_ff_like_the_cps(self):
+        radio = self._radio(image=_image())
+        memory = radio.get_memory(1)
+        memory.empty = True
+        radio.set_memory(memory)
+        self.assertEqual(radio.get_raw_memory(1), "ff" * 32)
 
     def test_channel_one_and_one_thousand_use_cps_indexes(self):
         image = _image()

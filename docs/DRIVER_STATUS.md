@@ -63,7 +63,7 @@ Last updated: 2026-11-20
 | Baofeng GM-32 | `drivers/newchirp_gm32.py` | UV-32 clone serial, 115200 8N1 | Yes | Yes | Yes, including bank names | Experimental |
 | Baofeng DM-32UV | `drivers/newchirp_dm32uv.py` | CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS | Stock CHIRP driver; receive-only airband accepted | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Baofeng BF-V12D | `drivers/newchirp_baofeng_bfv12d.py` | CPS-derived P3107 clone serial, 9600 8N1 | Original-firmware sequence traced; hardware pending | Stock image/upload path | Stock channel decoder | Experimental |
-| Baofeng K67 Pro | `drivers/newchirp_baofeng_k67pro.py` | Shared K6/K63 CPS serial, 115200 8N1 + DTR/RTS | 1,000 channels + sparse full image, offline-tested | Disabled | Hidden | Experimental read-only |
+| Baofeng K67 Pro | `drivers/newchirp_baofeng_k67pro.py` | Shared K6/K63 CPS serial, 115200 8N1 + DTR/RTS | 1,000 channels + sparse full image, offline-tested | Channel table only (`0x0000-0x7CFF`), offline-tested | Hidden | Experimental |
 | Baofeng 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2 / UV-5RM Pro | `drivers/newchirp_baofeng_5rh_pro.py` | UV-5RH v2 encrypted clone serial, 115200 then 19200 8N1; XORed (V1.17) then plain (v1.12) `PROGRAM` sync | 640 channels + 10 zones | Full image | Basic settings and zone names | UV-5RM Pro: Supported; core read/write hardware-confirmed 2026-11-27. Others: Experimental |
 | Baofeng UV-5RM Plus | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_uv5rm_plus.py` | UV-17-family serial, 115200 8N1 + DTR/RTS | OEM-style handshake retry; stock channel decode | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Baofeng UV-5RH | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_uv5rm_plus.py` | UV-17-family serial, 115200 8N1 + DTR/RTS | OEM-style handshake retry; stock channel decode | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
@@ -1907,7 +1907,7 @@ Last updated: 2026-11-20
 - Extracted `BF-K6 CPS.exe` SHA-256:
   `a9017b8b840c4e00e9d575077dc2d44f465ccab2f30fba6dbb4c18e58f08e271`
 - Driver SHA-256:
-  `5d1498c497bb7f598dd82046838680ecc679bc3eb6492afed4fdd7481591d0b8`
+  `c6a98d6365c135a56e5054a25311b33a71cfd018195c4bd58a3efdc628563603`
 - Transport: 115200 8N1 with DTR and RTS asserted; entry
   `PROGRAMBF-K6PROU`, ACK `06`, identity request `F`, 31-byte identity response
   containing `K6PROU`, 64-byte addressed reads, and exit `E`
@@ -1917,8 +1917,16 @@ Last updated: 2026-11-20
   channels, independent CTCSS/DCS and polarity, GB2312 names, wide/narrow FM,
   airband AM presentation, High/Low power, and scan skip. All unknown bytes
   remain in the saved image.
-- Read/write policy: complete sparse read; uploads disabled pending physical
-  validation. The CPS write request and ACK are documented but not implemented.
+- Read/write policy: complete sparse read. Write (2026-12-05) sends the
+  1,000-channel table only, in CPS order and framing: entry and identity as
+  for a read, then `57 addr:u16be 40 payload[64]` for `0x0000-0x7CFF`, one
+  `06` ACK per block, a 1 s wait and five resends, and no exit command
+  (CPS `Communication::Write`). The CPS also rebuilds and writes
+  `0x7D00-0x803F` (VFO A/B at `0x8000`), `0x9000-0x907F`, `0xA000-0xA2BF`,
+  `0xC000-0xC03F` and `0xD000` from its own settings model; NewChirp never
+  sends those. New channels start from the CPS template (all `FF`, bytes
+  12-15 zero); deleted channels are all `FF`. Unverified on hardware: that
+  the radio keeps a write that ends after the channel table.
 - Evidence: static IL analysis of the artifact-hashed CPS, covering serial
   setup, handshake, read framing, sparse ranges, channel serialization,
   frequency packing, tone tables, and flags. No CPS executable was run.
@@ -1932,10 +1940,9 @@ Last updated: 2026-11-20
 - Hardware validation: none. No physical read, OEM capture, or reporter image
   has been received.
 - Website catalog: listed as `K67 Pro (experimental)`; the browser Web
-  Programmer exposes a matching read-only K67 Pro profile.
-- Next milestone: obtain a physical read and compare the identity, multiple
-  channels, and saved CPS image before reviewing any separate write
-  implementation.
+  Programmer profile reads and writes the same channel table.
+- Next milestone: a physical read, then one channel edit, write, power
+  cycle and read-back.
 
 ### Quansheng TK11 / TK11(8) upload
 
