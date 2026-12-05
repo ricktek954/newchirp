@@ -415,7 +415,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-41S
 
-- **#w-20261128-ac5c bug | fix_committed | normal:** First physical read: cable echoes the identify frame, radio silent
+- **#w-20261128-ac5c bug | awaiting_user | normal:** First physical read: cable echoes the identify frame, radio silent
   Windows 1.0.77 COM3: "Icom identify (10 bytes) | echo only". The attached image is our CS-41S sample (SHA-256 eb3dd05b...), not the radio. CS-41S user manual: connect the cable to [SP] first, then power on with [VOL]; NewChirp prompts said the opposite order. Prompts fixed; ask the owner to retry in that order.
   Source: `email` mailbox:UID 1090
 - **#58 maintenance | experimental | normal:** Current driver status
