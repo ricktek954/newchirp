@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 09:56:22",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/BAOFENG_K67PRO_PROTOCOL.md",
+  "item": "68",
+  "occurred_at": "2026-12-05",
+  "summary": "CIL of BF-K6 CPS.exe (sha256 a9017b8b...) Communication::Write: entry+identity as read, 57 addr:u16be 40 payload[64], ACK 06 per block, 1 s timer and 5 resends, no exit command; CPS order 0x0000-0x803F, 0x9000, 0xA000-0xA2BF, 0xC000, 0xD000 rebuilt from its model; empty channel = 32x FF, bytes 16-19 FF"
+}

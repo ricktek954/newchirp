@@ -48,6 +48,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Linux X11 1.0.87: layout cut off at the right. Window opened at 1280x720 without a screen clamp, and a restored size stayed as the view's minimum. Also asked how to set scan/skip (Scan column Include/Skip).
   Source: `email` mailbox:UID 1272
 
+### AT-D168UV
+
+- **#w-20261205-b3b9 new_driver | experimental | normal:** Support the AT-D168UV (read-only first)
+  Owner offered to test (UID 1266). Shared AnyTone session over STM32 USB serial; D878UV channel/zone map. Evidence: official D168UV CPS 1.07 (address constants), QDMR fb9c96af D168UVCodeplug/AnytoneSTM32Interface. Read-only until a physical read and write/read-back.
+  Source: `email` mailbox:UID 1266
+
 ### AT-D578UVIII Plus
 
 - **#w-20261123-60bd bug | fix_committed | high:** Channels 129+ used a 1000-per-bank layout; QDMR/CPS layout is 128 per bank
@@ -205,7 +211,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#26 maintenance | experimental | normal:** Current driver status
   Transport: Shared K6/K63 CPS serial, 115200 8N1 + DTR/RTS. Read: 1,000 channels + sparse full image, offline-tested. Write: Disabled. Settings: Hidden. Ledger status: Experimental read-only.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:50
-- **#68 new_driver | pending_validation | high:** CPS-derived read-only driver and Web Programmer profile
+- **#68 new_driver | experimental | high:** CPS-derived read-only driver and Web Programmer profile
   The shared K6/K63 CPS transport, sparse image, 1,000 channels, tones, and read-only browser profile are implemented. Physical validation is pending.
   Source: `email and official CPS` INBOX:692
 

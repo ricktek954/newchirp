@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 09:56:23",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:fde41e433",
+  "item": "68",
+  "occurred_at": "2026-12-05",
+  "summary": "Desktop write enabled (experimental): channel table 0x0000-0x7CFF only, CPS framing/ACK/resends; new channels from CPS template; 12 K67 tests"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 09:56:24",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:fc982bc59",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-05",
+  "summary": "Desktop read-only driver, USB-C/VirtualCOM no-answer hint; 5 driver tests + 1 bridge test"
+}

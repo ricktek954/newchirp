@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 09:56:23",
+  "details": "Owner offered to test (UID 1266). Shared AnyTone session over STM32 USB serial; D878UV channel/zone map. Evidence: official D168UV CPS 1.07 (address constants), QDMR fb9c96af D168UVCodeplug/AnytoneSTM32Interface. Read-only until a physical read and write/read-back.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1266",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-05",
+  "summary": "Support the AT-D168UV (read-only first)"
+}

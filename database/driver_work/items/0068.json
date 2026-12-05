@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email and official CPS",
   "source_ref": "INBOX:692",
-  "status": "pending_validation",
+  "status": "experimental",
   "summary": "The shared K6/K63 CPS transport, sparse image, 1,000 channels, tones, and read-only browser profile are implemented. Physical validation is pending.",
   "title": "CPS-derived read-only driver and Web Programmer profile",
   "uid": "68"
