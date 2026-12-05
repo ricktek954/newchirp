@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,6 +8,25 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.88` is live from source commit `3bfe09b81`. It carries the
+  fixes and report follow-ups since `1.0.87`, including Baofeng K67 Pro
+  table writes, the experimental read-only AnyTone AT-D168UV driver, MA1
+  A9305B skip recovery, IC-41S serial lines, GA-510 V2 ordering, FT-857 US
+  selection, and the Linux window-size clamp. Verification: analyzer clean;
+  all 275 Flutter tests with the bundled Python 3.13 runtime; 797 bundled
+  Python tests with two fixture-dependent skips; Ubuntu 20.04 ABI maximum
+  GLIBC `2.18`; the bundle-driver gate loaded 668 models across 76 vendors
+  with zero problems and preserved all 81 NewChirp IDs; every package
+  embeds version `1.0.88` and CHIRP `f28d9202`, keeps NewChirp drivers in
+  the dedicated folder, and omits GLVND/EGL/GLES loaders; DEB and AppImage
+  Xvfb smoke tests and AppImage host launches under Wayland and X11 passed;
+  local and server hashes matched; production secrets passed before and
+  after upload; all public downloads returned HTTP 200; and the Linux
+  platform manifest reports `1.0.88`. Package SHA-256 values:
+  `6ef51a85a6be7a13e7156d23af2e8b25ac774ba8b2924711ffc15c30320b2ba4`,
+  `a6789776648173ed834b30b0c3dca9da64d51e116d3002cc0d6c45a019de86fd`,
+  `ca343382760e7afaf29f816b5ccfc88d74503a5ea966a6043fa472dd3ba9bd0e`,
+  and `c72384bb5f3023c9cbade9cecc7923a1276672199713e27d6b102651c1b0c894`.
 - Linux `1.0.87` is live from source commit `9b42c7d8c`. It adds Quick
   write, which skips routine summaries and repeat instructions while
   retaining the safety stops for problematic, receive-only, or experimental
@@ -1944,6 +1963,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.88` artifact source commit: `3bfe09b81`
 - Linux `1.0.84` artifact source commit: `793351d6`
 - Linux `1.0.83` artifact source commit: `6e147539`
 - Linux `1.0.82` artifact source commit: `2b0aafd3`
@@ -1962,7 +1982,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.84+84`
+- Checked-out source version: `1.0.88+88`
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`

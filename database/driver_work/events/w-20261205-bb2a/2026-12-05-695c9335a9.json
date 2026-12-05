@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 10:35:30",
+  "details": "Published DEB, RPM, AppImage, and Pacman packages from source commit 3bfe09b81. This release carries the fixes and report follow-ups since 1.0.87, including Baofeng K67 Pro table writes, the experimental read-only AnyTone AT-D168UV driver, MA1 A9305B skip recovery, IC-41S serial lines, GA-510 V2 ordering, FT-857 US selection, and the Linux window-size clamp. Verification: flutter analyze passed; all 275 Flutter tests passed with the bundled Python 3.13 runtime; 797 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 668 models across 76 vendors with zero problems and preserved all 81 NewChirp IDs; all four packages embed version 1.0.88 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local and server SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.88. Package SHA-256 values: 6ef51a85a6be7a13e7156d23af2e8b25ac774ba8b2924711ffc15c30320b2ba4, a6789776648173ed834b30b0c3dca9da64d51e116d3002cc0d6c45a019de86fd, ca343382760e7afaf29f816b5ccfc88d74503a5ea966a6043fa472dd3ba9bd0e, and c72384bb5f3023c9cbade9cecc7923a1276672199713e27d6b102651c1b0c894.",
+  "event_type": "created",
+  "external_ref": "desktop:3bfe09b81",
+  "item": "w-20261205-bb2a",
+  "occurred_at": "2026-12-05",
+  "summary": "Linux 1.0.88 published"
+}
