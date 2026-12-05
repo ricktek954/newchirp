@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 21:05:09",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:UID 1278",
+  "item": "w-20261205-3a96",
+  "occurred_at": "2026-12-05",
+  "summary": "UID 1278 trace: radio answered ID0570 at 38400 after the menu change; it is an FT-991 (non-A), rejected by the 0670-only check; later rates gave the garbled bytes. Follow-up in w-20261205-0adf"
+}

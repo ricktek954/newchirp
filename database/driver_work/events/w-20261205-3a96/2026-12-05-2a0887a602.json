@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 21:05:09",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:8880c2ee4",
+  "item": "w-20261205-3a96",
+  "occurred_at": "2026-12-05",
+  "summary": "FT-991 model added; FT-991A now names FT-991 on ID0570"
+}

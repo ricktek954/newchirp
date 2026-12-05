@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-05 21:05:08",
+  "kind": "new_driver",
+  "manufacturer": "Yaesu",
+  "model": "FT-991",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1276, 1278",
+  "status": "experimental",
+  "summary": "Subclass of the FT-991A driver with CAT ID 0570; same SPR/SPW transport and channel records per the CHIRP 2531 FT-991 capture. Offline-tested only.",
+  "title": "FT-991 (non-A, CAT ID 0570) live CAT driver",
+  "uid": "w-20261205-0adf"
+}

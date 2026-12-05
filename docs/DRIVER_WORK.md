@@ -1425,12 +1425,18 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Windows 1.0.85 COM3, model Yaesu_FT-857_897_US: all blocks of the 7341-byte non-US image arrived, then the US-only 60 m block timed out. Stock CHIRP only explains a short last block, not silence.
   Source: `email` mailbox:UID 1268
 
+### FT-991
+
+- **#w-20261205-0adf new_driver | experimental | normal:** FT-991 (non-A, CAT ID 0570) live CAT driver
+  Subclass of the FT-991A driver with CAT ID 0570; same SPR/SPW transport and channel records per the CHIRP 2531 FT-991 capture. Offline-tested only.
+  Source: `email` mailbox UID 1276, 1278
+
 ### FT-991A
 
 - **#w-20261203-3f74 bug | released | normal:** Write fails: ID; answered with 4 garbled bytes (write session opened at 38400)
   Windows 1.0.82 COM9: read completed (auto-baud detected), write failed 'Incomplete FT-991A CAT response to ID;' with reply 00 fe 78 7e after 1.09 s. Bridge skips detection on writes, driver used BAUD_RATE 38400; radio's CAT rate differs
   Source: `email` mailbox:UID1219
-- **#w-20261205-3a96 bug | awaiting_user | normal:** macOS: ID; answered with garbled bytes at every CAT baud (RT Systems cable)
+- **#w-20261205-3a96 bug | fix_committed | normal:** macOS: ID; answered with garbled bytes at every CAT baud (RT Systems cable)
   macOS 1.0.85, /dev/cu.usbserial-006BE7F50: ID replies f8 80 f8 f8 80 / f8 / none / df ff at 38400/19200/9600/4800. Wrong port of the radio's dual USB port, CAT RTS, or CAT RATE suspected.
   Source: `email` mailbox:UID 1262
 - **#4 maintenance | experimental | normal:** Current driver status
