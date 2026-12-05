@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:chirp_csv.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T07:37:45Z"
+timestamp: "2026-12-05T20:38:11Z"
 concept_id: services/chirp_csv/utf16
 language: dart
 ---
@@ -24,7 +24,7 @@ String_utf16(List<int> bytes, {required bool littleEndian})
 ```
 
 ## Source
-Lines 93–93 in `services/chirp_csv.dart`
+Lines 95–95 in `services/chirp_csv.dart`
 
 ## Relationships
 

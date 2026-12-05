@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:chirp_csv.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T07:37:45Z"
+timestamp: "2026-12-05T20:38:11Z"
 concept_id: services/chirp_csv/dtcsPolarity
 language: dart
 ---
@@ -31,7 +31,7 @@ StringdtcsPolarity(List<String> row)
 DTCS polarity ("NN", "NR", ...); defaults to "NN" (normal both ways).
 
 ## Source
-Lines 168–168 in `services/chirp_csv.dart`
+Lines 173–173 in `services/chirp_csv.dart`
 
 ## Relationships
 

@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:chirp_csv.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T07:37:45Z"
+timestamp: "2026-12-05T20:38:11Z"
 concept_id: services/chirp_csv/integer
 language: dart
 ---
@@ -31,7 +31,7 @@ intinteger(List<String> row, String name, int fallback)
 Cell as an integer, or [fallback] if empty or not an integer.
 
 ## Source
-Lines 160–160 in `services/chirp_csv.dart`
+Lines 165–165 in `services/chirp_csv.dart`
 
 ## Relationships
 

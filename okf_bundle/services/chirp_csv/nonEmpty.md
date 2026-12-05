@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:chirp_csv.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T07:37:45Z"
+timestamp: "2026-12-05T20:38:11Z"
 concept_id: services/chirp_csv/nonEmpty
 language: dart
 ---
@@ -31,7 +31,7 @@ StringnonEmpty(String text, String fallback)
 [text], or [fallback] when it is empty.
 
 ## Source
-Lines 164–164 in `services/chirp_csv.dart`
+Lines 169–169 in `services/chirp_csv.dart`
 
 ## Relationships
 

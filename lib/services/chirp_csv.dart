@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import '../models/radio_channel.dart';
 
+import 'rx_tx_csv.dart';
+
 class ChirpCsv {
   static const headers = [
     'Location',
@@ -136,9 +138,12 @@ class ChirpCsv {
     }
     final names = rows.first.map((e) => e.trim()).toList();
     if (!names.contains('Frequency')) {
+      final rxTx = RxTxCsv.decode(names, rows.skip(1));
+      if (rxTx != null) return rxTx;
       final found = names.where((n) => n.isNotEmpty).take(8).join(', ');
       throw FormatException(
-        'This CSV is not in CHIRP format: it has no "Frequency" column'
+        'This CSV is not in CHIRP format: it has no "Frequency" or '
+        '"RX Frequency" column'
         '${found.isEmpty ? '' : ' (columns found: $found)'}. Export the '
         'channels as a CHIRP or NewChirp CSV, or send the file with a bug '
         'report so its format can be supported.',

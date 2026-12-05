@@ -95,19 +95,31 @@ Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPola
       expect(decoded.single.comment, 'Café 5°');
     });
 
-    test('a non-CHIRP CSV is rejected instead of importing 0 MHz rows', () {
+    test('a CSV with RX/TX frequency columns imports', () {
       const source = 'CH,RX Freq,TX Freq,Name\n1,462.5625,462.5625,GMRS1\n';
-      expect(
-        () => ChirpCsv.decode(source),
-        throwsA(
-          isA<FormatException>().having(
-            (e) => e.message,
-            'message',
-            allOf(contains('not in CHIRP format'), contains('RX Freq')),
-          ),
-        ),
-      );
+      final decoded = ChirpCsv.decode(source).single;
+      expect(decoded.location, 1);
+      expect(decoded.name, 'GMRS1');
+      expect(decoded.frequency, 462.5625);
+      expect(decoded.duplex, '');
     });
+
+    test(
+      'a CSV with neither layout is rejected instead of importing 0 MHz rows',
+      () {
+        const source = 'CH,Freq MHz,Label\n1,462.5625,GMRS1\n';
+        expect(
+          () => ChirpCsv.decode(source),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              allOf(contains('not in CHIRP format'), contains('Freq MHz')),
+            ),
+          ),
+        );
+      },
+    );
   });
 
   test('GMRS starter library contains all 22 channels', () {
@@ -136,5 +148,107 @@ Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPola
     expect(channels.single.tone, 'Tone');
     expect(channels.single.txTone, 136.5);
     expect(channels.single.crossMode, 'Tone->Tone');
+  });
+
+  // 2026-12-05 report (mailbox UID 1273/1274): an RT-950 Pro owner's
+  // listening list with Channel Name/RX Frequency/TX Frequency/Mode/
+  // Bandwidth/RX Tone/TX Tone/Color Code columns was rejected.
+  group('RX/TX frequency CSV layouts', () {
+    const reporterHeader =
+        'Channel Name,RX Frequency,TX Frequency,Mode,Bandwidth,RX Tone,TX Tone,Color Code';
+
+    test('the reported layout imports with numbered rows', () {
+      const source =
+          '$reporterHeader\n'
+          'PMR 1,446.00625,446.00625,FM,Narrow,None,None,\n'
+          'SR Szczecin,439.0750,431.4750,FM,12.5,DCS 023N,D023N,\n'
+          'Port,156.8000,,FM,25,,,\n';
+      final rows = ChirpCsv.decode(source);
+      expect(rows.map((c) => c.location), [1, 2, 3]);
+      expect(rows[0].name, 'PMR 1');
+      expect(rows[0].frequency, 446.00625);
+      expect(rows[0].duplex, '');
+      expect(rows[0].mode, 'NFM');
+      expect(rows[0].tone, '');
+      expect(rows[1].duplex, '-');
+      expect(rows[1].offset, closeTo(7.6, 1e-9));
+      expect(rows[1].tone, 'DTCS');
+      expect(rows[1].dtcs, 23);
+      expect(rows[1].dtcsPolarity, 'NN');
+      expect(rows[2].mode, 'FM');
+      expect(rows[2].duplex, '');
+    });
+
+    test('tone combinations map to CHIRP tone modes', () {
+      RadioChannel row(String tx, String rx) => ChirpCsv.decode(
+        '$reporterHeader\nX,145.5,145.5,FM,Wide,$rx,$tx,\n',
+      ).single;
+      final tone = row('88.5', 'Off');
+      expect((tone.tone, tone.txTone), ('Tone', 88.5));
+      final tsql = row('CTCSS 100.0 Hz', '100');
+      expect((tsql.tone, tsql.rxTone), ('TSQL', 100.0));
+      final crossTones = row('67.0', '71.9');
+      expect(
+        (
+          crossTones.tone,
+          crossTones.crossMode,
+          crossTones.txTone,
+          crossTones.rxTone,
+        ),
+        ('Cross', 'Tone->Tone', 67.0, 71.9),
+      );
+      final toneToDcs = row('T67.0', 'D754I');
+      expect(
+        (toneToDcs.crossMode, toneToDcs.rxDtcs, toneToDcs.dtcsPolarity),
+        ('Tone->DTCS', 754, 'NR'),
+      );
+      final rxOnly = row('', '023');
+      expect((rxOnly.crossMode, rxOnly.rxDtcs), ('->DTCS', 23));
+      final dcsTx = row('D125N', 'None');
+      expect((dcsTx.crossMode, dcsTx.dtcs), ('DTCS->', 125));
+    });
+
+    test('vendor CPS header with units, channel type and band width', () {
+      const source =
+          'No.,Channel Name,Channel Type,RX Frequency[MHz],TX Frequency[MHz],Power,Band Width,Scan List\n'
+          '5,Rep,Analog,146.940,146.340,High,25K,List1\n'
+          '6,Talk,Digital,441.000,446.000,Low,12.5K,None\n'
+          '7,Cross,Analog,145.500,435.500,L,12.5K,\n';
+      final rows = ChirpCsv.decode(source);
+      expect(rows.map((c) => c.location), [5, 6, 7]);
+      expect(
+        (rows[0].duplex, rows[0].offset, rows[0].mode, rows[0].power),
+        ('-', 0.6, 'FM', 'High'),
+      );
+      expect(
+        (rows[1].mode, rows[1].duplex, rows[1].power),
+        ('DMR', '+', 'Low'),
+      );
+      expect(
+        (rows[2].duplex, rows[2].offset, rows[2].mode),
+        ('split', 435.5, 'NFM'),
+      );
+    });
+
+    test('semicolon list with decimal commas, Hz values and TX off', () {
+      const source =
+          'Nr;Nazwa;RX Frequency;TX Frequency;Mode\n'
+          '1;Lotnisko;118,1;Off;AM\n'
+          ';Hz;446006250;446006250;NFM\n';
+      final rows = ChirpCsv.decode(source);
+      expect(rows[0].frequency, 118.1);
+      expect(rows[0].duplex, 'off');
+      expect(rows[0].mode, 'AM');
+      expect(rows[1].location, 2);
+      expect(rows[1].frequency, 446.00625);
+      expect(rows[1].mode, 'NFM');
+    });
+
+    test('rows without a receive frequency are skipped', () {
+      final rows = ChirpCsv.decode(
+        '$reporterHeader\nEmpty,,,FM,,,,\nOK,462.5625,,FM,,,,\n',
+      );
+      expect(rows.single.name, 'OK');
+    });
   });
 }

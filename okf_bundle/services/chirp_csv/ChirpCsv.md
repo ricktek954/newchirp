@@ -8,9 +8,9 @@ tags:
   - "type:Class"
   - "module:services"
   - "domain:chirp_csv.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-28T07:37:45Z"
+timestamp: "2026-12-05T20:38:11Z"
 concept_id: services/chirp_csv/ChirpCsv
 language: dart
 ---
@@ -42,7 +42,7 @@ class ChirpCsv
 - `_parse`
 
 ## Source
-Lines 5–251 in `services/chirp_csv.dart`
+Lines 7–256 in `services/chirp_csv.dart`
 
 ## Relationships
 
