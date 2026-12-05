@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T09:13:31Z"
+timestamp: "2026-12-05T09:50:41Z"
 concept_id: chirp_bridge/live_memory_matches
 language: python
 ---
@@ -38,7 +38,7 @@ Compare fields that every live radio must retain after a write.
 | `actual` | `—` | `—` |
 
 ## Source
-Lines 2401–2433 in `chirp_bridge.py`
+Lines 2420–2452 in `chirp_bridge.py`
 
 ## Relationships
 

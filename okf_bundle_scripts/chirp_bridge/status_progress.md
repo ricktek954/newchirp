@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T09:13:31Z"
+timestamp: "2026-12-05T09:50:41Z"
 concept_id: chirp_bridge/status_progress
 language: python
 ---
@@ -40,7 +40,7 @@ Translate a CHIRP Status message into a structured progress event.
 | `end` | `—` | `1.0` |
 
 ## Source
-Lines 1049–1066 in `chirp_bridge.py`
+Lines 1068–1085 in `chirp_bridge.py`
 
 ## Relationships
 

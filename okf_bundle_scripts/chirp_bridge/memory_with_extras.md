@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T09:13:31Z"
+timestamp: "2026-12-05T09:50:41Z"
 concept_id: chirp_bridge/memory_with_extras
 language: python
 ---
@@ -38,7 +38,7 @@ Load a channel plus CHIRP's metadata-backed fields such as comments.
 | `number` | `—` | `—` |
 
 ## Source
-Lines 1357–1363 in `chirp_bridge.py`
+Lines 1376–1382 in `chirp_bridge.py`
 
 ## Relationships
 

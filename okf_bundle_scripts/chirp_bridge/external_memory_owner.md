@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T09:13:31Z"
+timestamp: "2026-12-05T09:50:41Z"
 concept_id: chirp_bridge/external_memory_owner
 language: python
 ---
@@ -36,7 +36,7 @@ Return the object that owns metadata for a radio or channel subdevice.
 | `radio` | `—` | `—` |
 
 ## Source
-Lines 1340–1354 in `chirp_bridge.py`
+Lines 1359–1373 in `chirp_bridge.py`
 
 ## Relationships
 

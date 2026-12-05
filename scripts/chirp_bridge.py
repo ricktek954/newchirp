@@ -1014,6 +1014,25 @@ def bridge_error_message(exc, command=None, model=None, port=None):
             "warning icon, install the GD virtual COM port driver that comes "
             "with the AnyTone CPS and restart the computer." % selected_port
         )
+    if (
+        model == "AnyTone_AT-D168UV"
+        and "returned 0 of 3 bytes while entering program mode" in message
+    ):
+        # The D168UV is its own USB serial device through its USB-C port;
+        # the official D168UV 1.07 package ships a VirtualCOM driver
+        # ("Driver (not necessary, only install it when CPS can't connect)").
+        selected_port = str(port or "the selected port")
+        message = (
+            "The radio did not answer on %s. The AT-D168UV is its own USB "
+            "serial device, so its port appears only while the radio is "
+            "switched on and connected to the computer by a USB-C data "
+            "cable (a charge-only cable shows no port). Turn the radio on "
+            "to its normal screen, close the AnyTone CPS, then refresh the "
+            "port list and pick the port that appears when you plug the "
+            "cable in. On Windows, if no new port appears, install the "
+            "VirtualCOM driver that comes with the AnyTone D168UV CPS and "
+            "restart the computer." % selected_port
+        )
     other_model = reported_model_choice(message, model)
     if other_model:
         # 2026-11-24 report: a TH-D7G read as TH-D7 stopped at "Radio

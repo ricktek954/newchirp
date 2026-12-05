@@ -34,6 +34,7 @@ Last updated: 2026-11-20
 | Baofeng UV-5R family (`uv5r.py` radios with the settings block: UV-5R, BF-F8HP, UV-82, UV-5RX3 and others) | `drivers/newchirp_uv5r_aux_first.py` | Stock CHIRP UV-5R serial | Download reads the settings block 0x1EC0-0x1FFF right after the firmware-version read, then channels 0x0000-0x17FF; same blocks, block sizes and image layout as stock (a radio on the 50 BB FF 20 12 07 25 handshake refused the jump back to 0x1EC0 after the channels, INBOX:985; the UV-5RX CPS never makes that jump) | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override; offline-tested, not hardware-confirmed |
 | Baofeng UV-3R | `drivers/newchirp_uv3r_compat.py` | Stock CHIRP serial | Stock | Stock | Stock | Compatibility fix: after ten failed handshakes the real error is reported (stock raised a Python "cannot access local variable 'e'" error) |
 | Baofeng 5RX, UV-S9X3, BF-A58S and other `BaofengCommonHT` radios | `drivers/newchirp_baofeng_common_power.py` | Stock CHIRP serial | 5RX/UV-S9X3: power read from byte 14 bit 0 (set = Low), as the official Baofeng UV-5RX CPS 20231124 does (ZIP SHA-256 `4848128a68dcb0d2ddfa54c65ad43591718d8e9e3b62112691ff6cd60926590a`); other radios: an unrecognised value shows as High instead of failing the read (stock crashed logging a nonexistent `_mem.power`); a corrupt tone word (CTCSS not in the standard list, or a DCS index past the table, e.g. 5RX rxtone `0xFF30`) shows as no tone instead of failing the read | 5RX/UV-S9X3 write Low as 1 and High as 0 like the CPS (stock wrote Low as 2, which the CPS reads as High); a channel whose power or tones are not edited keeps its raw power and tone words | Stock CHIRP driver | Experimental compatibility override; CPS-derived, not hardware-confirmed |
+| AnyTone AT-D168UV | `drivers/newchirp_anytone_d168uv.py` | AnyTone D578UV/D878UV serial protocol over STM32 USB serial, 115200 8N1 | Conventional channels and zones, offline-tested | Disabled | Hidden | Experimental read-only |
 | AnyTone AT-D878UVII Plus | `drivers/newchirp_anytone_d878uvii.py` | AnyTone D578UV/D878UV serial protocol, 115200 8N1 | Conventional channels and zones, offline-tested | Disabled | Hidden | Experimental read-only |
 | Quansheng UV-K5 with IJV firmware VN3.x | `drivers/newchirp_uvk5_ijv.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read), 38400 8N1 | 200 channels from IJV's own CHIRP module layout, offline-tested and decoded from an owner's V-N3.60 read; refuses VX3/VS3 and other firmware | Disabled | Hidden | Experimental read-only |
 | QYT KT-780 Plus VHF / UHF | `drivers/newchirp_qyt_kt780plus.py` | BTECH/QYT family serial from the QYT CPS: 9600 8N1, handshake 55 20 18 04 08 FF DC 02 (VHF) / 55 20 17 05 19 FF DC 02 (UHF), 50-byte ident, `06 53 AH AL 40` reads of 0x0000-0x3FFF | btech GMRS-50X1 channel layout (16-byte BCD records, names at 0x1000, High/Mid/Low), offline-tested only | Disabled | Hidden | Experimental read-only; layout unconfirmed |
@@ -568,6 +569,45 @@ Last updated: 2026-11-20
 - Hardware validation: none
 - Next milestone: a physical read from an upgraded radio, then a controlled
   single-channel write and read-back before enabling writes
+
+### AnyTone AT-D168UV
+
+- Maintained driver: `drivers/newchirp_anytone_d168uv.py` (`AnyTone_AT-D168UV`),
+  a read-only subclass of the AT-D878UVII Plus driver
+- Transport: the shared AnyTone session (`PROGRAM` -> `QX 06`, `02` -> `I` +
+  model + bands + version + `06`, 16-byte `R`/`W` frames, `END`) at 115200
+  8N1 over the radio's own STM32 USB serial port (USB-C). Accepted identity:
+  `D168UV`.
+- Official CPS evidence: BridgeCom "D168UV V1.07 official release 250614"
+  (ZIP SHA-256 `a517795a49beead86dea25f16009343e1bf08c6c73ec0a1e59972b7fd9b3f7ef`),
+  `D168UV_Setup_1.07.exe` (SHA-256
+  `68c2a58a6e3e738b993d431a8d99c4261b12fa47ec0b349ad9238885626fcef1`),
+  `D168UV.exe` (VB6, SHA-256
+  `184db500c2c77c82914fdafe3d19bc68a201a6a5ca8d4b0d98278376036ea8c5`):
+  holds the `D168UV` model string and, as little-endian code constants, the
+  channel-bitmap `0x024C1500`, zone-bitmap `0x024C1300` and zone-name
+  `0x02540000` addresses shared with the D878UV, plus the D168-only
+  `0x02504800` (fixed-location names) and `0x025C2000`. Static constant
+  evidence only; the VB6 serial code was not disassembled.
+- Implementation reference: QDMR commit
+  `fb9c96af53f646c0706fa360209b2e0e6cd79a08`: `anytone_interface.cc` maps
+  `D168UV` through `AnytoneSTM32Interface` (USB 2E3C:5740), which uses the
+  shared AnyTone session code; `D168UVCodeplug` inherits `D878UVCodeplug`'s
+  channel banks, bitmap and zones and adds a DMR CRC bit (channel byte 34
+  bit 3), settings differences and two extra blocks.
+- Implemented: 4000 conventional channels (128 per bank), frequency/offset,
+  FM/NFM/DMR, four power levels named as in the user manual (Low, Mid, High,
+  Super High; no wattages published), name, CTCSS/DCS, color code, time slot,
+  TX contact, RX group, receive-only, talkaround, and 250 zones.
+- Read/write policy: read-only (`NEWCHIRP_WRITE_DISABLED`); `sync_out`
+  refuses before any radio I/O. Web Programmer profile `anytone-at-d168uv`
+  is read-only too. "No answer to PROGRAM" explains the USB-C data cable and
+  the VirtualCOM driver shipped with the CPS.
+- Driver SHA-256: `493ec86c406d951e2e6e4d69de72ca0357adf0cc8bc6e2c625ca0c41c0f085f9`
+- Request: owner of an AT-D168UV offered to test (mailbox UID 1266).
+- Hardware validation: none
+- Next milestone: a physical read compared with the official CPS, then a
+  controlled single-channel write and read-back before enabling writes
 
 ### AnyTone AT-D878UVII Plus
 

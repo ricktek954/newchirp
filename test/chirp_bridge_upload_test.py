@@ -484,6 +484,18 @@ class UploadHandshakeTest(unittest.TestCase):
         self.assertIn("did not answer on COM9", message)
         self.assertIn("GD virtual COM port driver", message)
 
+    def test_d168uv_no_answer_explains_usb_c_port(self):
+        message = bridge.bridge_error_message(
+            Exception("Radio returned 0 of 3 bytes while entering program mode"),
+            command="download",
+            model="AnyTone_AT-D168UV",
+            port="COM5",
+        )
+
+        self.assertIn("did not answer on COM5", message)
+        self.assertIn("USB-C data", message)
+        self.assertIn("VirtualCOM driver", message)
+
     def test_reported_sibling_model_names_the_model_to_choose(self):
         message = bridge.bridge_error_message(
             Exception("Radio reports TH-D7G (not TH-D7)"),
@@ -631,8 +643,8 @@ class UploadHandshakeTest(unittest.TestCase):
             if getattr(cls, "NEWCHIRP_WRITE_DISABLED", False)
         )
         self.assertEqual(flagged, sorted([
-            "AnyTone_AT-D878UVII_Plus",
-            "Baofeng_K67_Pro_CPS_V1.1.2", "Binqi_BQ-889_Analog_Probe",
+            "AnyTone_AT-D168UV", "AnyTone_AT-D878UVII_Plus",
+            "Binqi_BQ-889_Analog_Probe",
             "Connect_Systems_CS750", "Icom_IC-F50V_F60V", "Icom_IC-F50V_F60V_Capture",
             "Icom_ID-50", "Icom_ID-52",
             "KSUN_UV-K60-Plus", "Kenwood_TK-3401D",
@@ -646,7 +658,8 @@ class UploadHandshakeTest(unittest.TestCase):
         ]))
         # Writable subclasses must not inherit the flag.
         for model in ("Radtel_RT-950_Pro_nicFW950", "Radtel_RT-950_Pro",
-                      "AnyTone_AT-D578UVIII_Plus"):
+                      "AnyTone_AT-D578UVIII_Plus",
+                      "Baofeng_K67_Pro_CPS_V1.1.2"):
             self.assertFalse(getattr(
                 directory.get_radio(model), "NEWCHIRP_WRITE_DISABLED", False))
 
