@@ -50,7 +50,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### AT-D168UV
 
-- **#w-20261205-b3b9 new_driver | experimental | normal:** Support the AT-D168UV (read-only first)
+- **#w-20261205-b3b9 new_driver | awaiting_user | normal:** Support the AT-D168UV (read-only first)
   Owner offered to test (UID 1266). Shared AnyTone session over STM32 USB serial; D878UV channel/zone map. Evidence: official D168UV CPS 1.07 (address constants), QDMR fb9c96af D168UVCodeplug/AnytoneSTM32Interface. Read-only until a physical read and write/read-back.
   Source: `email` mailbox:UID 1266
 
