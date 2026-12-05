@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 20:40:53",
+  "details": "RT-950 Pro owner's CSV (Channel Name, RX Frequency, TX Frequency, Mode, Bandwidth, RX Tone, TX Tone, Color Code) rejected as not CHIRP format on 1.0.82. New RxTxCsv importer maps RX/TX-frequency layouts to CHIRP duplex/offset/tone modes. The CSV itself was not attached.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1273, 1274",
+  "item": "w-20261205-7813",
+  "occurred_at": "2026-12-05",
+  "summary": "Import CSV with Channel Name/RX Frequency/TX Frequency/RX Tone/TX Tone columns"
+}

@@ -694,9 +694,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-970b enhancement | released | normal:** PMR446 (Europe) table in the Frequency Reference
   16 analogue channels with ECC/DEC/(15)05 licence-free conditions and printable PDF
   Source: `email` INBOX:960
-- **#w-20261125-b6b9 enhancement | awaiting_user | normal:** Import CSV with No./Channel Name/Channel Type/RX Frequency[MHz] columns
+- **#w-20261125-b6b9 enhancement | fix_committed | normal:** Import CSV with No./Channel Name/Channel Type/RX Frequency[MHz] columns
   Windows 11 (26300), 1.0.72, model 5RM: CSV from an associate rejected as not CHIRP format; columns No., Channel Name, Channel Type, RX Frequency[MHz], TX Frequency[MHz], Power, Band Width, Scan List (a vendor CPS export, likely DMR-style 'Channel Type'). Needs the file to identify the CPS and add an importer.
   Source: `email triage 2026-11-25` INBOX:981
+- **#w-20261205-7813 enhancement | fix_committed | normal:** Import CSV with Channel Name/RX Frequency/TX Frequency/RX Tone/TX Tone columns
+  RT-950 Pro owner's CSV (Channel Name, RX Frequency, TX Frequency, Mode, Bandwidth, RX Tone, TX Tone, Color Code) rejected as not CHIRP format on 1.0.82. New RxTxCsv importer maps RX/TX-frequency layouts to CHIRP duplex/offset/tone modes. The CSV itself was not attached.
+  Source: `email` mailbox UID 1273, 1274
 
 ### Desktop app
 
