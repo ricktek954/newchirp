@@ -5,13 +5,17 @@
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 
-"""Experimental Yaesu FT-991A live CAT memory driver.
+"""Experimental Yaesu FT-991 and FT-991A live CAT memory driver.
 
 Yaesu documents the memory format through its CAT command manual. The public
 FT-991A NVRAM work by Gil Kloepfer supplies the undocumented two-byte SPR/SPW
 access contract and the channel-record offsets. This driver treats memory
 channels as live records and preserves every byte outside the fields it
 validates and edits.
+
+The original FT-991 (CAT ID 0570) uses the same SPR/SPW transport and channel
+records: the CHIRP issue 2531 capture, which supplied this driver's record
+fixtures, is RT Systems programming an FT-991 that answers ID0570.
 """
 
 import logging
@@ -24,6 +28,8 @@ from chirp import chirp_common, directory, errors
 LOG = logging.getLogger(__name__)
 
 IDENTIFICATION = "0670"
+# CAT identities of the radios this driver serves, by model.
+CAT_MODELS = {"0570": "FT-991", "0670": "FT-991A"}
 CAT_BAUD_RATES = (38400, 19200, 9600, 4800)
 VISIBLE_BITMAP = 0x3229
 FILLED_BITMAP = 0x3239
@@ -132,11 +138,11 @@ def _command(pipe, command, timeout=1.0):
     response = _read_until_semicolon(pipe, timeout=timeout)
     if not response:
         raise errors.RadioNoResponse(
-            "No response to FT-991A CAT command %s" % command
+            "No response to Yaesu CAT command %s" % command
         )
     if not response.endswith(b";"):
         raise errors.RadioNoResponse(
-            "Incomplete FT-991A CAT response to %s: %s"
+            "Incomplete Yaesu CAT response to %s: %s"
             % (command, response.decode("ascii", errors="replace"))
         )
     text = response.decode("ascii", errors="replace")
@@ -154,7 +160,7 @@ def _read_pair(pipe, address):
         or response[-1:] != b";"
     ):
         raise errors.RadioError(
-            "Invalid FT-991A SPR response at 0x%04X: %s"
+            "Invalid Yaesu SPR response at 0x%04X: %s"
             % (address, response.hex())
         )
     expected = (
@@ -162,7 +168,7 @@ def _read_pair(pipe, address):
     ) & 0xFF
     if response[7] != expected:
         raise errors.RadioError(
-            "FT-991A SPR checksum mismatch at 0x%04X: got %02X, "
+            "Yaesu SPR checksum mismatch at 0x%04X: got %02X, "
             "expected %02X" % (address, response[7], expected)
         )
     return response[5], response[6]
@@ -175,7 +181,7 @@ def _write_pair(pipe, address, first, second):
     response = _read_exact(pipe, 2)
     if response != b"A;":
         raise errors.RadioError(
-            "FT-991A rejected SPW at 0x%04X (response %s)"
+            "The radio rejected SPW at 0x%04X (response %s)"
             % (address, response.hex())
         )
 
@@ -212,6 +218,7 @@ class YaesuFT991ARadio(
 
     VENDOR = "Yaesu"
     MODEL = "FT-991A"
+    CAT_ID = IDENTIFICATION
     BAUD_RATE = 38400
     HARDWARE_FLOW = False
     WANTS_RTS = True
@@ -222,17 +229,18 @@ class YaesuFT991ARadio(
     def get_prompts(cls):
         prompts = chirp_common.RadioPrompts()
         prompts.experimental = (
-            "Yaesu FT-991A support is experimental and uses the radio's "
+            "Yaesu %s support is experimental and uses the radio's "
             "live CAT interface. NewChirp reads and writes only documented "
             "channel fields and preserves unknown channel bytes. Back up "
             "the current channels with RT Systems or another programmer "
-            "before the first write."
+            "before the first write." % cls.MODEL
         )
         prompts.info = (
-            "Use the radio's USB CAT port at 38400, 19200, 9600, or 4800 "
-            "baud. Close other CAT applications and confirm menu 033 CAT RTS "
-            "is enabled. NewChirp identifies the radio as FT-991A (CAT ID "
-            "0670) and disables automatic information output."
+            "Use the radio's USB port or rear CAT jack at 38400, 19200, "
+            "9600, or 4800 baud (menu 031 CAT RATE). Close other CAT applications and confirm menu 033 CAT RTS "
+            "is enabled. NewChirp identifies the radio as %s (CAT ID "
+            "%s) and disables automatic information output."
+            % (cls.MODEL, cls.CAT_ID)
         )
         return prompts
 
@@ -245,12 +253,23 @@ class YaesuFT991ARadio(
                 identity = _command(pipe, "ID;", timeout=0.5)
             except errors.RadioError:
                 continue
-            if identity.endswith(IDENTIFICATION):
+            if identity.endswith(cls.CAT_ID):
                 cls._detected_baud = baud
                 return cls
+            other = CAT_MODELS.get(identity[-4:])
+            if identity.startswith("ID") and other:
+                # A clean ID from the sibling model: the rate is right, so
+                # stop instead of probing other rates and reporting their
+                # garbled bytes (2026-12-05 report: an FT-991 answered
+                # ID0570 at 38400 and NewChirp said no rate worked).
+                raise errors.RadioError(
+                    "This radio identifies as Yaesu %s (CAT ID %s), not "
+                    "%s. Choose Yaesu %s in the radio list and read again."
+                    % (other, identity[-4:], cls.MODEL, other)
+                )
         raise errors.RadioNoResponse(
-            "FT-991A CAT identification was not received at any supported "
-            "baud rate"
+            "%s CAT identification was not received at any supported "
+            "baud rate" % cls.MODEL
         )
 
     def __init__(self, pipe):
@@ -264,15 +283,15 @@ class YaesuFT991ARadio(
         pipe.baudrate = self._detected_baud
         pipe.timeout = 0.35
         identity = self._command("ID;")
-        if not identity.endswith(IDENTIFICATION):
+        if not identity.endswith(self.CAT_ID):
             raise errors.RadioError(
-                "Unsupported Yaesu CAT identity %r; expected FT-991A (%s)"
-                % (identity, IDENTIFICATION)
+                "Unsupported Yaesu CAT identity %r; expected %s (%s)"
+                % (identity, self.MODEL, self.CAT_ID)
             )
         try:
             self._command("AI0;")
         except errors.RadioError:
-            LOG.debug("FT-991A did not acknowledge AI0")
+            LOG.debug("%s did not acknowledge AI0", self.MODEL)
         self._visible = None
         self._dcs_polarity = None
 
@@ -357,8 +376,8 @@ class YaesuFT991ARadio(
     def get_memory(self, number):
         if not 1 <= number <= MEMORY_COUNT:
             raise errors.InvalidMemoryLocation(
-                "FT-991A memory number must be between 1 and %i"
-                % MEMORY_COUNT
+                "%s memory number must be between 1 and %i"
+                % (self.MODEL, MEMORY_COUNT)
             )
         memory = chirp_common.Memory(number)
         if not self._is_visible(number):
@@ -416,8 +435,8 @@ class YaesuFT991ARadio(
         number = int(memory.number)
         if not 1 <= number <= MEMORY_COUNT:
             raise errors.InvalidMemoryLocation(
-                "FT-991A memory number must be between 1 and %i"
-                % MEMORY_COUNT
+                "%s memory number must be between 1 and %i"
+                % (self.MODEL, MEMORY_COUNT)
             )
         if memory.empty:
             self.erase_memory(number)
@@ -454,25 +473,26 @@ class YaesuFT991ARadio(
                 )
             except (TypeError, ValueError) as exc:
                 raise errors.RadioError(
-                    "FT-991A does not support CTCSS %r" % memory.rtone
+                    "%s does not support CTCSS %r" % (self.MODEL, memory.rtone)
                 ) from exc
             if abs(CTCSS_TONES[index] - float(memory.rtone)) > 0.05:
                 raise errors.RadioError(
-                    "FT-991A does not support CTCSS %.1f Hz" % memory.rtone
+                    "%s does not support CTCSS %.1f Hz"
+                    % (self.MODEL, memory.rtone)
                 )
             after[70] = index
         elif memory.tmode == "DTCS":
             if memory.dtcs_polarity != self._ensure_dcs_polarity():
                 raise errors.RadioError(
-                    "FT-991A DCS polarity %s is radio-wide; change it in "
+                    "%s DCS polarity %s is radio-wide; change it in "
                     "the radio menu before writing this channel"
-                    % self._ensure_dcs_polarity()
+                    % (self.MODEL, self._ensure_dcs_polarity())
                 )
             try:
                 after[71] = DCS_CODES.index(int(memory.dtcs))
             except (TypeError, ValueError) as exc:
                 raise errors.RadioError(
-                    "FT-991A does not support DCS %r" % memory.dtcs
+                    "%s does not support DCS %r" % (self.MODEL, memory.dtcs)
                 ) from exc
 
         frequency = int(memory.freq)
@@ -500,9 +520,22 @@ class YaesuFT991ARadio(
     def erase_memory(self, number):
         if not 1 <= number <= MEMORY_COUNT:
             raise errors.InvalidMemoryLocation(
-                "FT-991A memory number must be between 1 and %i"
-                % MEMORY_COUNT
+                "%s memory number must be between 1 and %i"
+                % (self.MODEL, MEMORY_COUNT)
             )
         if not self._is_visible(number):
             return
         self._set_bitmap_bit(VISIBLE_BITMAP, number, False)
+
+
+@directory.register
+class YaesuFT991Radio(YaesuFT991ARadio):
+    """Yaesu FT-991 (non-A) CAT channel programmer.
+
+    Same SPR/SPW transport, bitmaps and 96-byte channel records as the
+    FT-991A; only the CAT identity differs.
+    """
+
+    MODEL = "FT-991"
+    CAT_ID = "0570"
+    _detected_baud = None

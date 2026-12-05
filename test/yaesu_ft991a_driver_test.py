@@ -58,7 +58,8 @@ def _record_pairs(name=b"VK3REG      ", frequency=146_650_000):
 
 
 class FakeFT991ASerial:
-    def __init__(self, pairs=None):
+    def __init__(self, pairs=None, identity=b"ID0670;"):
+        self.identity = identity
         self.pairs = dict(pairs or {})
         self.timeout = 0.35
         self.baudrate = 38400
@@ -68,7 +69,7 @@ class FakeFT991ASerial:
     def write(self, data):
         self.writes.append(bytes(data))
         if data == b"ID;":
-            self.responses.append(b"ID0670;")
+            self.responses.append(self.identity)
             return len(data)
         if data == b"AI0;":
             self.responses.append(b"AI0;")
@@ -252,6 +253,94 @@ class YaesuFT991ADriverTest(unittest.TestCase):
 
         with self.assertRaisesRegex(Exception, "checksum mismatch"):
             radio.get_memory(1)
+
+
+    # 2026-12-05 report (mailbox UID 1276/1278): an original FT-991 answered
+    # ID0570 at 38400, the FT-991A driver ignored it, probed the slower
+    # rates and reported garbled bytes as "not received at any baud rate".
+    def test_ft991a_names_the_ft991_instead_of_probing_on(self):
+        saved = self.radio_class._detected_baud
+        self.addCleanup(setattr, self.radio_class, "_detected_baud", saved)
+        self.radio_class._detected_baud = None
+        serial = FakeFT991ASerial(self._pairs(), identity=b"ID0570;")
+
+        with self.assertRaisesRegex(Exception, "identifies as Yaesu FT-991 ") as caught:
+            self.radio_class(serial)
+
+        self.assertIn("Choose Yaesu FT-991 in the radio list", str(caught.exception))
+        self.assertEqual(serial.baudrate, 38400)
+        self.assertEqual(serial.writes, [b"ID;"])
+        self.assertIsNone(self.radio_class._detected_baud)
+
+
+class YaesuFT991DriverTest(unittest.TestCase):
+    """The non-A FT-991: same records, CAT identity 0570."""
+
+    @classmethod
+    def setUpClass(cls):
+        bridge = _load_bridge()
+        cls.directory = bridge.load_chirp(
+            str(SOURCE),
+            str(VENDOR),
+            str(ROOT / "drivers"),
+        )
+        cls.radio_class = cls.directory.get_radio("Yaesu_FT-991")
+
+    def setUp(self):
+        saved = self.radio_class._detected_baud
+        self.addCleanup(setattr, self.radio_class, "_detected_baud", saved)
+        self.radio_class._detected_baud = None
+
+    def _pairs(self):
+        pairs = {0x3229: 0x0100, 0x3239: 0x0100}
+        pairs.update(_record_pairs())
+        return pairs
+
+    def test_registered_as_its_own_experimental_model(self):
+        from chirp import chirp_common
+
+        self.assertEqual(self.radio_class.MODEL, "FT-991")
+        self.assertEqual(self.radio_class.CAT_ID, "0570")
+        self.assertTrue(
+            issubclass(self.radio_class, chirp_common.ExperimentalRadio)
+        )
+        ft991a = self.directory.get_radio("Yaesu_FT-991A")
+        self.assertIsNot(self.radio_class, ft991a)
+        self.assertIn("FT-991 (CAT ID 0570)", self.radio_class.get_prompts().info)
+
+    def test_reads_the_captured_ft991_channel(self):
+        # The fixture record is from the CHIRP issue 2531 capture, which is
+        # RT Systems programming an FT-991 that answered ID0570.
+        serial = FakeFT991ASerial(self._pairs(), identity=b"ID0570;")
+        radio = self.radio_class(serial)
+
+        memory = radio.get_memory(1)
+
+        self.assertEqual(serial.baudrate, 38400)
+        self.assertEqual(memory.freq, 146_650_000)
+        self.assertEqual(memory.name, "VK3REG")
+
+    def test_write_preserves_unknown_neighbor_bytes(self):
+        serial = FakeFT991ASerial(self._pairs(), identity=b"ID0570;")
+        radio = self.radio_class(serial)
+        memory = radio.get_memory(1)
+        memory.freq = 147_000_000
+        memory.name = "TEST"
+        memory.duplex = "+"
+        memory.offset = 600_000
+
+        radio.set_memory(memory)
+        reread = radio.get_memory(1)
+
+        self.assertEqual((reread.freq, reread.name), (147_000_000, "TEST"))
+        self.assertEqual((reread.duplex, reread.offset), ("+", 600_000))
+        # Offsets 16-17 are not channel fields the driver edits.
+        self.assertEqual(serial.pairs[0x3259], 0x080D)
+
+    def test_ft991_names_the_ft991a_when_the_radio_is_an_a(self):
+        serial = FakeFT991ASerial(self._pairs(), identity=b"ID0670;")
+        with self.assertRaisesRegex(Exception, "Choose Yaesu FT-991A"):
+            self.radio_class(serial)
 
 
 if __name__ == "__main__":

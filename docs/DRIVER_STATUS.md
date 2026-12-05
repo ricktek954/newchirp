@@ -26,6 +26,7 @@ Last updated: 2026-11-20
 | Yaesu FTM-7250D | `drivers/newchirp_ftm7250.py` | CHIRP Yaesu clone serial, 38400 8N1 | Stock CHIRP driver | Corrected Low/Mid/High encoding | Not exposed by stock driver | Experimental compatibility override |
 | Yaesu FTM-150R/E/ASP | `drivers/newchirp_ftm150.py` | CHIRP clone serial, 38400 8N1 | Yes | Yes | Hidden | Experimental |
 | Yaesu FTX-1 | `drivers/newchirp_yaesu_ftx1.py` | Yaesu CAT serial, 4800-115200 auto-baud | 999 live memories | Yes, offline-tested | Hidden | Experimental |
+| Yaesu FT-991 | `drivers/newchirp_yaesu_ft991a.py` | Yaesu CAT serial, 4800-38400 auto-baud, ID 0570 | 117 live memories | Known channel fields, offline-tested | Hidden | Experimental |
 | Yaesu FT-991A | `drivers/newchirp_yaesu_ft991a.py` | Yaesu CAT serial, 4800-38400 auto-baud | 117 live memories | Known channel fields, offline-tested | Hidden | Experimental |
 | Yaesu VX-170 / VX-177 | `drivers/newchirp_yaesu_vx170.py` | Stock CHIRP Yaesu clone serial (FT-7800 family) | Split-tone squelch modes decoded as Cross | Stock path; split modes encoded to raw 5-7, offline-tested | Not exposed by stock driver | Experimental compatibility override |
 | Retevis RT22 | `drivers/newchirp_retevis_rt22.py` | Stock CHIRP clone serial, 9600 | Any complete 8-byte ID accepted for the plain RT22, as Retevis's software does | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
@@ -720,6 +721,27 @@ Last updated: 2026-11-20
   Upstream FTX-1 image files cannot be opened by the CAT driver; opening
   one now explains that instead of failing with a NoneType error.
 
+### Yaesu FT-991
+
+- Maintained driver: `drivers/newchirp_yaesu_ft991a.py` (`YaesuFT991Radio`,
+  a subclass of the FT-991A class)
+- Protocol notes: `docs/YAESU_FT991A_PROTOCOL.md`
+- Transport: the FT-991A's Yaesu live CAT serial, 4800-38400 auto-baud;
+  identity `0570`. Either model stops at its sibling's clean ID reply and
+  names the right model instead of probing other rates (2026-12-05 report:
+  an FT-991 answered `ID0570;` at 38400 and NewChirp reported no rate)
+- Implemented: same channel fields and write policy as the FT-991A
+- Evidence: the CHIRP issue 2531 exchange capture (SHA-256
+  `8ca3fe60db1ad2294c963ecc2db495d647fc32cda2ae6b801d1214935b9949c0`) is RT
+  Systems programming an FT-991 that answers `ID0570`; its SPR/SPW traffic
+  covers the visible/filled bitmaps at `0x3229`/`0x3239` and channel
+  records from `0x3249`, and records 1-29 decode with the FT-991A offsets
+  (frequency at 76, tag at 84, CTCSS index at 70)
+- Hardware validation: none. macOS 1.0.85 owner (mailbox UID 1276/1278) has
+  the radio on the rear CAT jack with an RT Systems cable at 38400
+- Next milestone: owner read on the FT-991 model, then one inactive-channel
+  write and read-back after a power cycle
+
 ### Yaesu FT-991A
 
 - Maintained driver: `drivers/newchirp_yaesu_ft991a.py`
@@ -745,7 +767,7 @@ Last updated: 2026-11-20
   and CHIRP issue 2531 packet capture SHA-256
   `8ca3fe60db1ad2294c963ecc2db495d647fc32cda2ae6b801d1214935b9949c0`
 - Driver SHA-256:
-  `2596a0de55a88a7d66f9dcd3ebb374cbd54eafba097e7a652a835d1c55443ffc`
+  `784440ff17a1023782da6c002398150f89bdcbcc53de4b023b178eba085b5f01`
 - Hardware validation: Windows 1.0.82 owner report (mailbox UID 1219): a
   read completed; the write failed on identification at 38400 (4 garbled
   bytes), fixed by probing the rate on writes. No write confirmed yet

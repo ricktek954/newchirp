@@ -1,6 +1,6 @@
 # Yaesu FT-991A Live CAT Protocol
 
-Last updated: 2026-11-08
+Last updated: 2026-12-05
 
 ## Scope
 
@@ -46,7 +46,7 @@ The driver does not copy or redistribute RT Systems code.
 - CAT serial, 8N1.
 - The driver probes 38,400, 19,200, 9,600, and 4,800 baud.
 - Identity query: ASCII `ID;`.
-- Accepted response: `ID0670;`.
+- Accepted response: `ID0670;` (FT-991A) or `ID0570;` (FT-991).
 - The driver sends `AI0;` to disable automatic information reports.
 
 ## SPR read
@@ -116,8 +116,12 @@ stored-record/unerase model.
 
 ## Safety policy
 
-- The model requires CAT identity `0670`; FT-991 non-A identity `0570` is
-  rejected.
+- The FT-991A model requires CAT identity `0670` and the FT-991 model
+  `0570`. A clean ID reply from the other model stops detection with a
+  message naming it, instead of probing other rates.
+- The FT-991 shares this transport and channel map: the CHIRP issue 2531
+  capture is RT Systems writing an FT-991 that answers `ID0570`, and its
+  SPR/SPW traffic uses the same bitmap and record addresses.
 - Malformed SPR responses, incorrect addresses, bad checksums, and missing
   terminators fail closed.
 - The driver refuses nonstandard split frequencies because the public evidence
