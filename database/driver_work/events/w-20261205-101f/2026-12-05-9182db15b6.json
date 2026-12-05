@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 20:27:54",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "sha256:2987dce620c73404b88e3f9014286259a4a97c79d8561ce617b5a6cb40622c55",
+  "item": "w-20261205-101f",
+  "occurred_at": "2026-12-05",
+  "summary": "Android 1.0.33 (+32) uploaded; /api/releases/mobile/latest returns it"
+}

@@ -659,6 +659,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ## NewChirp
 
+### Android app
+
+- **#w-20261205-101f bug | released | normal:** Prolific PL2303GC (067B:23A3) cable: Not a serial device on Android
+  felHR85 UsbSerial 6.1.0 lacks HXN IDs and init; vendored usb_serial with PL2303HxnSerialDevice for 067B:23A3-23F3. Older PL2303 (067B:2303) worked. Untested on a cable.
+  Source: `email` mailbox UID 1280
+
 ### Android mobile
 
 - **#w-20261202-1326 release | released | normal:** Android 1.0.30 published (iOS 1.0.19 build 29 built)
