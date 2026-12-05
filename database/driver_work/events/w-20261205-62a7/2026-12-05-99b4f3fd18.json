@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 19:56:00",
+  "details": "Opening a saved .img set the change baseline to the file itself, so Upload stayed disabled until a channel was edited. Now compared with the last radio read; no read in session counts as pending with a no-backup warning.",
+  "event_type": "created",
+  "external_ref": "forum topic 'How to Save to Multiple Radios (Web Programmer)?' 2026-12-04",
+  "item": "w-20261205-62a7",
+  "occurred_at": "2026-12-05",
+  "summary": "Open image leaves Upload & verify disabled when cloning to a second radio"
+}

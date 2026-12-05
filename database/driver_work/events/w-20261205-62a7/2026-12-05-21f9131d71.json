@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 19:56:02",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:9984200",
+  "item": "w-20261205-62a7",
+  "occurred_at": "2026-12-05",
+  "summary": "Opened image compared with last radio read; Upload enabled when it differs"
+}

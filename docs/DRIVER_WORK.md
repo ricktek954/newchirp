@@ -872,6 +872,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   First upstream review (docs/upstream_reviews/2026-11-28-f28d9202f.md): all NewChirp source patches apply; 84/86 Python and 12/12 Dart test files pass. Blockers: DM-32UV _Link.xfer signature changed upstream (our PASSSTA/SYSINFO retry wrapper breaks); upstream added its own Yaesu FTX-1 driver (ours collides; static_bank_zones test fails) and FTM-150E (next to our FTM-150R). 16 changed upstream drivers that our code extends need review; 14 radios would be added.
   Source: `review` docs/upstream_reviews/2026-11-28-f28d9202f.md
 
+### Web Programmer
+
+- **#w-20261205-62a7 bug | released | normal:** Open image leaves Upload & verify disabled when cloning to a second radio
+  Opening a saved .img set the change baseline to the file itself, so Upload stayed disabled until a channel was edited. Now compared with the last radio read; no read in session counts as pending with a no-backup warning.
+  Source: `forum` forum topic 'How to Save to Multiple Radios (Web Programmer)?' 2026-12-04
+
 ### Web Programmer and desktop
 
 - **#w-20261204-8025 enhancement | fix_committed | normal:** Expert mode: skip write confirmations, with a visible indicator
