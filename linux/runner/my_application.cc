@@ -72,6 +72,35 @@ static gboolean restored_rect_is_visible(gint x,
   return FALSE;
 }
 
+// Shrinks a width/height pair to fit the primary monitor's work area (the
+// screen minus panels). A 1280x720 default or a size restored from a larger
+// display otherwise leaves the right-hand side off a small screen
+// (mailbox UID 1272, Linux X11).
+static void clamp_to_workarea(gint* width, gint* height) {
+  GdkDisplay* display = gdk_display_get_default();
+  if (display == nullptr) {
+    return;
+  }
+  GdkMonitor* monitor = gdk_display_get_primary_monitor(display);
+  if (monitor == nullptr && gdk_display_get_n_monitors(display) > 0) {
+    monitor = gdk_display_get_monitor(display, 0);
+  }
+  if (monitor == nullptr) {
+    return;
+  }
+  GdkRectangle workarea;
+  gdk_monitor_get_workarea(monitor, &workarea);
+  // Leave room for the title bar and window border.
+  const gint max_width = workarea.width - 16;
+  const gint max_height = workarea.height - 48;
+  if (max_width > 320 && *width > max_width) {
+    *width = max_width;
+  }
+  if (max_height > 240 && *height > max_height) {
+    *height = max_height;
+  }
+}
+
 static void load_window_state(MyApplication* self, GtkWindow* window) {
   g_autofree char* path = window_state_path();
   g_autoptr(GKeyFile) key_file = g_key_file_new();
@@ -112,9 +141,12 @@ static void load_window_state(MyApplication* self, GtkWindow* window) {
     return;
   }
 
+  gint fitted_width = width;
+  gint fitted_height = height;
+  clamp_to_workarea(&fitted_width, &fitted_height);
   self->have_restored_size = TRUE;
-  self->restored_width = width;
-  self->restored_height = height;
+  self->restored_width = fitted_width;
+  self->restored_height = fitted_height;
   gtk_window_move(window, x, y);
 }
 
@@ -175,6 +207,9 @@ static gboolean on_configure_event(GtkWidget* widget, GdkEventConfigure* event,
 static void first_frame_cb(MyApplication* self, FlView* view) {
   GtkWidget* toplevel = gtk_widget_get_toplevel(GTK_WIDGET(view));
   gtk_widget_show(toplevel);
+  // The restored size was applied as the view's minimum size so the first
+  // frame has it; drop that minimum so the window can be made smaller.
+  gtk_widget_set_size_request(GTK_WIDGET(view), -1, -1);
   if (self->start_maximized) {
     gtk_window_maximize(GTK_WINDOW(toplevel));
   }
@@ -219,7 +254,10 @@ static void my_application_activate(GApplication* application) {
     gtk_window_set_title(window, "NewChirp");
   }
 
-  gtk_window_set_default_size(window, 1280, 720);
+  gint default_width = 1280;
+  gint default_height = 720;
+  clamp_to_workarea(&default_width, &default_height);
+  gtk_window_set_default_size(window, default_width, default_height);
   g_signal_connect(window, "delete-event", G_CALLBACK(on_delete_event), nullptr);
   g_signal_connect(window, "configure-event", G_CALLBACK(on_configure_event),
                    self);

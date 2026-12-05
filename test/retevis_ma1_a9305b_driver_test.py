@@ -256,7 +256,10 @@ class RetevisMA1A9305BDriverTest(unittest.TestCase):
         self.assertEqual(second.offset, 600_000)
         self.assertEqual(second.mode, "NFM")
         self.assertEqual(str(second.power), "Low")
-        self.assertEqual(second.skip, "")
+        # The skip bitmap is set for channel 2: the CPS sets that bit only
+        # for slots it skips (empty ones), and clears it for used channels.
+        self.assertEqual(second.skip, "S")
+        self.assertEqual(first.skip, "")
 
         channel_201 = radio.get_memory(201)
         self.assertFalse(channel_201.empty)
@@ -381,6 +384,37 @@ class RetevisMA1A9305BDriverTest(unittest.TestCase):
         empty.empty = True
         radio.set_memory(empty)
         self.assertTrue(radio.get_memory(2).empty)
+
+    def test_skip_bitmap_follows_cps_and_scan_lists_are_shown(self):
+        # CPS (TM-70WPlus.exe, SavOneChgDatPro): a used channel has its skip
+        # bit cleared, an empty slot set; ScanList membership is a u16 per
+        # channel at 0xB700 (UID 1260: ScanList1 held channels 40-45).
+        image = bytearray(_image())
+        image[0xB700:0xB702] = bytes.fromhex("0001")
+        image[0xB702:0xB704] = bytes.fromhex("0205")
+        radio = self._radio(bytes(image))
+
+        first = radio.get_memory(1)
+        self.assertEqual(first.skip, "")
+        self.assertEqual(str(first.extra["scan_lists"].value), "1")
+        self.assertFalse(first.extra["scan_lists"].value.get_mutable())
+        self.assertEqual(
+            str(radio.get_memory(2).extra["scan_lists"].value), "1, 3, 10"
+        )
+
+        first.skip = "S"
+        radio.set_memory(first)
+        self.assertEqual(radio._mmap.get(0x11A0, 1)[0] & 0x01, 0x01)
+        self.assertEqual(radio.get_memory(1).skip, "S")
+        first.skip = ""
+        radio.set_memory(first)
+        self.assertEqual(radio._mmap.get(0x11A0, 1)[0] & 0x01, 0x00)
+
+        empty = radio.get_memory(1)
+        empty.empty = True
+        radio.set_memory(empty)
+        self.assertEqual(radio._mmap.get(0x11A0, 1)[0] & 0x01, 0x01)
+        self.assertEqual(bytes(radio._mmap.get(0xB700, 2)), b"\x00\x01")
 
     def test_power_levels_write_cps_codes_and_round_trip(self):
         radio = self._radio()

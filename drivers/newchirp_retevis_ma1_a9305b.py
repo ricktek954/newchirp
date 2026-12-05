@@ -25,6 +25,7 @@ from chirp.settings import (
     RadioSetting,
     RadioSettingGroup,
     RadioSettingValueBoolean,
+    RadioSettingValueString,
 )
 
 
@@ -83,6 +84,13 @@ CHANNEL_SECTIONS = (
         "names": 0x8200,
     },
 )
+
+# Per-channel scan-list membership: one big-endian u16 per channel (bit n =
+# ScanList n+1), CPS ConCH_ScanlistAddr/ConOneCH_ScanlistDatCt
+# (ChinfDetail::SaveCurrenScanList). The ten lists themselves are 256-byte
+# blocks at 0xAC00 (32-byte name, then u16 channel entries padded with FF).
+SCAN_LIST_MASKS = 0xB700
+SCAN_LIST_COUNT = 10
 
 POWER_LEVELS = [
     chirp_common.PowerLevel("High", watts=50.0),
@@ -685,10 +693,14 @@ class RetevisMA1A9305BRadio(
         extended_name = bytes(self._mmap.get(name_offset, 10))
         mem.name = _decode_name(bytes(raw[15:21]) + extended_name)
 
+        # The CPS clears this bit for every channel in use and sets it for
+        # empty slots (Class1::SavOneChgDatPro / SavMR_OneChgDatPro via
+        # SetSttEn_DisablePro), so a set bit means "skip" (UID 1260: every
+        # channel showed Skip while the OEM CPS scanned them).
         mem.skip = (
-            ""
+            "S"
             if _bit_is_set(self._mmap, section["skip"], index)
-            else "S"
+            else ""
         )
 
         mem.extra = RadioSettingGroup("extra", "Extra")
@@ -706,13 +718,32 @@ class RetevisMA1A9305BRadio(
                 RadioSettingValueBoolean(bool(raw[12] & 0x02)),
             )
         )
+        scan_lists = RadioSettingValueString(
+            0, 40, self._scan_lists_text(number), autopad=False
+        )
+        scan_lists.set_mutable(False)
+        mem.extra.append(
+            RadioSetting("scan_lists", "Scan lists (OEM CPS)", scan_lists)
+        )
         return mem
+
+    def _scan_lists_text(self, number):
+        offset = SCAN_LIST_MASKS + 2 * (number - 1)
+        if offset + 2 > len(self._mmap):
+            return "None"
+        mask = struct.unpack(">H", bytes(self._mmap.get(offset, 2)))[0]
+        if mask == 0xFFFF:
+            return "None"
+        lists = [
+            str(bit + 1) for bit in range(SCAN_LIST_COUNT) if mask & (1 << bit)
+        ]
+        return ", ".join(lists) if lists else "None"
 
     def set_memory(self, memory):
         section, index = _section_for_channel(memory.number)
         if memory.empty:
             _set_bit(self._mmap, section["active"], index, False)
-            _set_bit(self._mmap, section["skip"], index, False)
+            _set_bit(self._mmap, section["skip"], index, True)
             return
 
         _offset, raw = _record(self._mmap, memory.number)
@@ -778,5 +809,5 @@ class RetevisMA1A9305BRadio(
             self._mmap,
             section["skip"],
             index,
-            memory.skip != "S",
+            memory.skip == "S",
         )

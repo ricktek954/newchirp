@@ -52,15 +52,22 @@ frame.
 | Search identity | `50 53 45 41 52 43 48` (`PSEARCH`) | Exactly 8 bytes; first byte `06`; up to 3 attempts with a 500 ms timeout | `PASSSTA` |
 | Programming status | `50 41 53 53 53 54 41` (`PASSSTA`) | Exactly 3 bytes; first byte `50` (`P`) | Optional password, then `SYSINFO` |
 | Optional unlock | `50 41 53 57 4F 52 44` (`PASWORD`) | Exactly 1 byte, `06` | `SYSINFO` |
-| System information | `53 59 53 49 4E 46 4F` (`SYSINFO`) | Exactly 1 byte, `06`; byte `15` means busy | `DMR1702` |
-| DMR identity | `44 4D 52 31 37 30 32` (`DMR1702`) | Exactly 1 byte, `06` | Identity follow-up |
-| Identity follow-up | `02` | Exactly 8 bytes, beginning with `06` | Identity confirm |
-| Identity confirm | `06` | Exactly 1 byte, `06` | Three memory-info queries |
+| System information | `53 59 53 49 4E 46 4F` (`SYSINFO`) | Exactly 1 byte, `06`; byte `15` means busy | Three memory-info queries |
 | Memory-info 0 | `56 00 00 0A 0D` | Three-byte header beginning `56`, returned length at byte 2, payload, then `06` answered by `06` | Next query |
 | Memory-info 0x10 | `56 00 10 0A 0D` | Same framing as memory-info 0 | Next query |
 | Memory-info 0x20 | `56 00 20 0A 0D` | Same framing as memory-info 0 | Memory-size query |
 | Memory size | `56 00 00 00 0A` | Three-byte header beginning `56`, payload, then `06` / `06` | Unlock |
-| Memory unlock | `FF FF FF FF 0C` | No response is expected | DMR identity again |
+| Memory unlock | `FF FF FF FF 0C` | No response is expected | DMR identity |
+| DMR identity | `44 4D 52 31 37 30 32` (`DMR1702`) | Exactly 1 byte, `06` | Identity follow-up |
+| Identity follow-up | `02` | Exactly 8 bytes, beginning with `06` | Identity confirm |
+| Identity confirm | `06` | Exactly 1 byte, `06` | Block reads/writes |
+
+Physical evidence (mailbox UID 1264, 2026-12-04, Windows, COM4): a GA-510
+that answered `PSEARCH` with `06 DMR1702`, `PASSSTA` with `50 00 00` and
+`SYSINFO` with `06` did not answer a `DMR1702` sent straight after
+`SYSINFO`. The earlier reading of the CPS placed a DMR1702 stage there;
+stock CHIRP's V2 sequence (derived from a real radio) has none, and
+NewChirp now follows it.
 
 `PASSSTA` controls the password marker: read mode checks response byte 1 and
 write mode checks response byte 2. A marker of `A5` invokes the static OEM
@@ -104,7 +111,7 @@ is now independently owned and traced from CPS v1.00.36.
 The main differences from the bundled CHIRP transport are:
 
 - NewChirp follows the complete CPS session order and fixed response lengths.
-- The explicit memory unlock and second `DMR1702` identity stage are included.
+- The explicit memory unlock and the `DMR1702` identity stage after it are included.
 - The three memory-info queries and `0x5000`-byte image contract are explicit.
 - Physical 4 KiB page placement comes from the descriptor map.
 - Every read/write payload and completion byte is validated.

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-04T10:54:12Z"
+timestamp: "2026-12-05T09:13:31Z"
 concept_id: chirp_bridge/verify_live_write
 language: python
 ---
@@ -40,7 +40,7 @@ Read back live memories so a rejected write cannot report success.
 | `cleared` | `—` | `—` |
 
 ## Source
-Lines 2431–2448 in `chirp_bridge.py`
+Lines 2436–2453 in `chirp_bridge.py`
 
 ## Relationships
 

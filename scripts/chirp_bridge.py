@@ -2215,6 +2215,11 @@ def prepare_upload_channels(radio, items, progress_callback=None):
 
 
 def serial_read_timeout(radio_class):
+    # A driver may ask for a longer per-read wait (NEWCHIRP_READ_TIMEOUT),
+    # e.g. the IC-41S answers its identify about 320 ms after the request.
+    custom = getattr(radio_class, "NEWCHIRP_READ_TIMEOUT", None)
+    if custom:
+        return float(custom)
     # Legacy Wouxun radios can take longer than CHIRP's 250 ms default to
     # finish the first 64-byte memory page. A one-byte-late response otherwise
     # appears as "Failed to read full block (67!=68)".

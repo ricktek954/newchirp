@@ -127,8 +127,10 @@ def _protocol_handshake(pipe, writing):
             "The GA-510 V2 did not acknowledge SYSINFO (%s)."
             % (response.hex() if response else "no data")
         )
-
-    _dmr_handshake(pipe)
+    # No DMR1702 here: a GA-510 V2 that acknowledged SYSINFO stayed silent
+    # to it (mailbox UID 1264, Windows COM4). Stock CHIRP's working V2
+    # sequence goes straight to the memory-info queries and sends DMR1702
+    # only after the FF FF FF FF 0C unlock (_query_memory_layout).
 
 
 def _dmr_handshake(pipe):

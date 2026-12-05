@@ -179,6 +179,13 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
     # an IC-41S that CS-41S reads ignored the all-zero query (UIDs 1090,
     # 1151, 1159).
     _id_query_with_model = True
+    # Serial monitor capture of CS-41S reading the radio (UIDs 1269, 1271):
+    # the port is opened with RTS set and DTR cleared, and the radio's E1
+    # identify reply starts about 320 ms after the E0 request. NewChirp held
+    # DTR high and waited 250 ms per byte, so it saw only the cable echo.
+    WANTS_DTR = False
+    WANTS_RTS = True
+    NEWCHIRP_READ_TIMEOUT = 1.0
     _num_banks = 8
     _icf_data = {
         "MapRev": 1,

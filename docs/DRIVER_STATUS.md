@@ -1125,7 +1125,7 @@ Last updated: 2026-11-20
 - Maintained A9305B driver:
   `drivers/newchirp_retevis_ma1_a9305b.py`
 - Driver SHA-256:
-  `a3166f66517999e3db2cd015bce69faf3f423c5ccb9446d124b1f9a58356ce03`
+  `f3c50edacd24bd72d72905d4c78ae2ce2bc3fb8a4ccf8f4838fc497b19c4d606`
 - Official CPS evidence:
   `MA1-A9305B Programming Software-V1.0.zip`, downloaded from Retevis'
   official software page. Archive SHA-256:
@@ -1156,6 +1156,18 @@ Last updated: 2026-11-20
   and skip bitmaps at `0x1180`/`0x11A0`, and 6+10-character names at
   `0x000F` and `0x2300`. Channels 201-1000 use records at `0x4000`, bitmaps
   at `0xB600`/`0xB680`, and 6+10-character names at `0x4015` and `0x8200`.
+- A9305B scan (2026-12-05, mailbox UID 1260; CIL of `TM-70WPlus.exe`,
+  `Class1::SavOneChgDatPro`, `SetSttEn_DisablePro`,
+  `ChinfDetail::SaveCurrenScanList`): the bitmaps at `0x11A0`/`0xB680` are
+  set for empty slots and cleared for every channel in use; the CPS has no
+  per-channel skip control. The driver had read a cleared bit as "skip", so
+  every channel showed Skip. It now reads and writes the CPS polarity.
+  Scanning itself uses ten scan lists (`0xAC00`, 256 bytes each: 32-byte
+  name, then u16 channel entries padded with `FF`) and a per-channel
+  big-endian u16 membership mask at `0xB700` (bit n = ScanList n+1). The
+  mask is shown read-only as "Scan lists (OEM CPS)"; both are preserved.
+  Driver SHA-256
+  `f3c50edacd24bd72d72905d4c78ae2ce2bc3fb8a4ccf8f4838fc497b19c4d606`.
 - A9305B implemented fields: receive/transmit frequency, duplex and
   odd-split, FM/NFM/AM/NAM, three power levels, 16-character names,
   CTCSS/DCS with polarity and cross modes, tuning step, scan skip,
@@ -1613,7 +1625,14 @@ Last updated: 2026-11-20
   `ab9848966a53ad26fd065d5d7101e77109120113ba467664b90a4c8c3d64ce4a`;
   static call-path analysis E1 and synthetic replay E2
 - Driver SHA-256:
-  `397dd55f847983c64cfdc91cb5200d00e20e85b49df62beb09d630aed836bc88`
+  `af318529fa02e9d9b2455087530d062ea2edd4c1fcee5f060854a6d339ac8819`
+- 2026-12-05 physical attempt (mailbox UID 1264, Windows COM4): the radio
+  answered `PSEARCH` (`06 DMR1702`), `PASSSTA` (`50 00 00`) and `SYSINFO`
+  (`06`), then stayed silent to a `DMR1702` sent straight after `SYSINFO`.
+  Stock CHIRP's V2 sequence has no DMR1702 there; the driver now goes from
+  `SYSINFO` to the memory-info queries and sends DMR1702 only after the
+  unlock. Driver SHA-256
+  `af318529fa02e9d9b2455087530d062ea2edd4c1fcee5f060854a6d339ac8819`.
 - Hardware validation: none. This replaces the bundled CHIRP transport while
   retaining its pinned channel/settings decoder.
 - Next milestone: Don Huey should test the generic and explicit V2 entries on
@@ -2923,7 +2942,7 @@ Last updated: 2026-11-20
   populated sample ICF SHA-256
   `eb3dd05b5e4add4bcfeeddb6de8e86f1e2c6cdb2785469b71750891d608ddb9a`.
 - Driver SHA-256:
-  `cb19754b688a4a125da8a3fd53b19d99c8ff3b8304b0b9a0e9a61729f50a0656`
+  `4eea212446ffa7a45afb658375f63173244da51d354b9b1c7d4a698669aa82ef`
 - Read/write state: both enabled for this experimental driver.
 - Hardware validation: none. Offline tests cover CPS image parsing, channel
   editing, split operation, empty channels, model matching, and preservation
@@ -2944,6 +2963,16 @@ Last updated: 2026-11-20
   bytes and the model words `29 28 00 00` with E0/E2/E3; CHIRP's default
   identify sends two `FE` and `00 00 00 00`. The driver now sends the CS-41S
   bytes (see `docs/IC41S_PROTOCOL.md`). Offline-tested only.
+- OEM serial capture (2026-12-05, mailbox UIDs 1269, 1271; owner's serial
+  monitor logs of CS-41S and NewChirp on the same port, capture SHA-256
+  `c10361e2...` CS-41S, `4a66a32b...` NewChirp, archive `63e46d9d...`):
+  CS-41S opens the port with RTS set and DTR cleared and receives the E1
+  identify reply (`P\x00IC-41S 15092011 Icom Aust`) about 320 ms after its
+  E0 request. NewChirp sent byte-identical E0 bytes with DTR set and a
+  250 ms read wait, and saw only the echo. The driver now clears DTR, sets
+  RTS, and waits up to 1 s per read (`NEWCHIRP_READ_TIMEOUT`). The capture
+  also shows CS-41S switching to 38400 with `E8` frames and 48 `FE` before
+  E2; NewChirp stays at 9600, which CS-41S also supports. Offline-tested.
 
 ### Midland MXT295
 

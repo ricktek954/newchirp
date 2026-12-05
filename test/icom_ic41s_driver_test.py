@@ -169,6 +169,39 @@ class IcomIC41SDriverTest(unittest.TestCase):
         self.assertIn("Reading and writing are enabled", prompts.experimental)
         self.assertIn("backup", prompts.pre_upload.lower())
 
+    def test_serial_lines_and_wait_match_the_cs41s_capture(self):
+        # CS-41S capture (UIDs 1269, 1271): SET_RTS, CLR_DTR, and the E1
+        # identify reply begins ~320 ms after the E0 request.
+        self.assertFalse(self.radio_class.WANTS_DTR)
+        self.assertTrue(self.radio_class.WANTS_RTS)
+        bridge = _load_bridge()
+        self.assertGreaterEqual(
+            bridge.serial_read_timeout(self.radio_class), 0.5
+        )
+
+        opened = {}
+
+        class FakeSerial:
+            def __init__(self, **kwargs):
+                opened.update(kwargs)
+
+            def open(self):
+                opened["dtr"] = self.dtr
+                opened["rts"] = self.rts
+
+        import serial
+
+        original = serial.Serial
+        serial.Serial = FakeSerial
+        try:
+            bridge.open_serial(self.radio_class, "COM3")
+        finally:
+            serial.Serial = original
+        self.assertIs(opened["dtr"], False)
+        self.assertIs(opened["rts"], True)
+        self.assertEqual(opened["timeout"], 1.0)
+        self.assertEqual(opened["baudrate"], 9600)
+
     def test_reads_cps_channel_records_and_split_frequencies(self):
         radio = self._radio(
             [

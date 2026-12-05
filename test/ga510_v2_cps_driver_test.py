@@ -40,6 +40,7 @@ class FakeGA510V2Serial:
     def __init__(self, logical_image):
         self.timeout = 0.25
         self.writes = []
+        self.unlocked = False
         self.responses = deque()
         self.logical = bytearray(logical_image)
         self.physical = bytearray(0x7000)
@@ -73,14 +74,19 @@ class FakeGA510V2Serial:
             self._queue(b"\x06DMR1702")
         elif data == b"PASSSTA":
             self._queue(b"P\x00\x01")
-        elif data in (b"SYSINFO", b"DMR1702"):
+        elif data == b"SYSINFO":
             self._queue(b"\x06")
+        elif data == b"DMR1702":
+            # A real V2 answers DMR1702 only after the memory unlock
+            # (UID 1264: silent when it followed SYSINFO).
+            if self.unlocked:
+                self._queue(b"\x06")
         elif data == b"\x02":
             self._queue(b"\x06DMR1702")
         elif data == b"\x06":
             self._queue(b"\x06")
         elif data == b"\xFF\xFF\xFF\xFF\x0C":
-            pass
+            self.unlocked = True
         elif data[:1] == b"V":
             self._info_response(data)
         elif data[:1] == b"R":
@@ -175,14 +181,11 @@ class GA510V2CPSDriverTest(unittest.TestCase):
         detected = self.radio_class.detect_from_serial(pipe)
         self.assertIs(detected, self.radio_class)
         self.assertEqual(
-            pipe.writes[:12],
+            pipe.writes[:9],
             [
                 b"PSEARCH",
                 b"PASSSTA",
                 b"SYSINFO",
-                b"DMR1702",
-                b"\x02",
-                b"\x06",
                 b"\x56\x00\x00\x0A\x0D",
                 b"\x06",
                 b"\x56\x00\x10\x0A\x0D",
