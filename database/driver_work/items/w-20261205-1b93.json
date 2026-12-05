@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-05 09:21:43",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "FT-857/897",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1268",
+  "status": "fix_committed",
+  "summary": "Windows 1.0.85 COM3, model Yaesu_FT-857_897_US: all blocks of the 7341-byte non-US image arrived, then the US-only 60 m block timed out. Stock CHIRP only explains a short last block, not silence.",
+  "title": "Non-US FT-897 read with the US model: 'No response' after the last block",
+  "uid": "w-20261205-1b93"
+}

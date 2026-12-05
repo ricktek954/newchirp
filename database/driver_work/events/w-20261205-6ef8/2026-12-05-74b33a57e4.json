@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 09:21:46",
+  "details": "Windows 1.0.85: tried Baofeng 5RM on COM6 (stalled at 1%), then GT-5R on COM4/COM5 (ports absent). Attached image is an older GT-5R file with FRS/MURS channels. Asked for the label model and the cable's COM port.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1270",
+  "item": "w-20261205-6ef8",
+  "occurred_at": "2026-12-05",
+  "summary": "Read on COM6 stalled (5RM model), then COM4/COM5 not available (GT-5R)"
+}

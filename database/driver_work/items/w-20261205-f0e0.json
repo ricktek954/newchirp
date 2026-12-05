@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-05 09:21:42",
+  "kind": "bug",
+  "manufacturer": "Retevis",
+  "model": "MA1 model A9305B",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1260",
+  "status": "fix_committed",
+  "summary": "Owner compared NewChirp 1.0.84 with the CPS: all channels Skip, CPS ScanList1 holds ch40-45. CPS clears the 0x11A0/0xB680 bit for used channels (set = empty/skip); driver read it inverted. Scan lists at 0xAC00, per-channel u16 mask at 0xB700. CSV showed High power on ch1-22 (likely pre-fix export). Image offered only via Drive link.",
+  "title": "Every channel shown as Skip; radio scans by OEM scan lists",
+  "uid": "w-20261205-f0e0"
+}

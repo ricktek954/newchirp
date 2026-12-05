@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 09:21:45",
+  "details": "macOS 1.0.85, /dev/cu.usbserial-006BE7F50: ID replies f8 80 f8 f8 80 / f8 / none / df ff at 38400/19200/9600/4800. Wrong port of the radio's dual USB port, CAT RTS, or CAT RATE suspected.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1262",
+  "item": "w-20261205-3a96",
+  "occurred_at": "2026-12-05",
+  "summary": "macOS: ID; answered with garbled bytes at every CAT baud (RT Systems cable)"
+}

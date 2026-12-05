@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 09:21:42",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/DRIVER_STATUS.md",
+  "item": "w-20261205-f0e0",
+  "occurred_at": "2026-12-05",
+  "summary": "CIL of TM-70WPlus.exe (sha256 d2acb133...): SavOneChgDatPro/SavMR_OneChgDatPro clear the skip-bitmap bit for used channels via SetSttEn_DisablePro; ChinfDetail::SaveCurrenScanList writes a u16 scan-list mask per channel at ConCH_ScanlistAddr 0xB700; lists at ConScanlistAddr 0xAC00 (256 B each)"
+}

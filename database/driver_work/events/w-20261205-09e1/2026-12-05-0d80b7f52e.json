@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 09:21:46",
+  "details": "Windows 1.0.85: uv5r ident on COM7 got nothing at all. Cable/plug seating or Prolific driver.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1267",
+  "item": "w-20261205-09e1",
+  "occurred_at": "2026-12-05",
+  "summary": "Windows COM7: no byte from the radio on any ident attempt"
+}

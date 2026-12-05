@@ -44,6 +44,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261204-1e3f bug | fix_committed | normal:** CSV with cToneFreq 0.0 on Tone channels stops every write
   Linux 1.0.86: 'Could not prepare channel 1 (VK4RSC): 0.0 is not a valid value for ctone'. Spreadsheet-edited CHIRP CSV; Tone channels with 91.5 uplink and 0.0 downlink. Bridge passed unused tones to CHIRP, which validates them.
   Source: `email` INBOX:1232,1233,1236
+- **#w-20261205-886c bug | fix_committed | normal:** Linux: right-hand side of the window off screen
+  Linux X11 1.0.87: layout cut off at the right. Window opened at 1280x720 without a screen clamp, and a restored size stayed as the view's minimum. Also asked how to set scan/skip (Scan column Include/Skip).
+  Source: `email` mailbox:UID 1272
 
 ### AT-D578UVIII Plus
 
@@ -163,6 +166,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261128-569b bug | awaiting_user | normal:** Every PSEARCH answered with a single '-' (0x2D) on Linux 1.0.37
   Ubuntu, /dev/ttyUSB0, NewChirp 1.0.37 (very old). Radio answers each of 5 PSEARCH probes with one byte 0x2D. OEM CPS v1.60 (0x402aa2) sends PSEARCH, reads 8 bytes in 500 ms, requires byte 0 = 0x06, retries 5 times, so it would also fail: radio-side refusal, not a driver defect. Ask to update to Linux 1.0.81, power-cycle, and try the OEM CPS with the same cable.
   Source: `email` mailbox:UID 1104
+- **#w-20261205-00bd bug | awaiting_user | normal:** macOS: Bluetooth port /dev/cu.BLTH selected instead of the cable
+  macOS 15.8.3, 1.0.85: reads on /dev/cu.BLTH failed (no serial device at that path); owner suspected the Bluetooth port. Sent macos-port steps.
+  Source: `email` mailbox:UID 1265
 - **#24 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS. Read: Stock CHIRP driver; receive-only airband accepted. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:48
@@ -187,6 +193,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#23 maintenance | experimental | normal:** Current driver status
   Transport: UV-32 clone serial, 115200 8N1. Read: Yes. Write: Yes. Settings: Yes, including bank names. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:47
+
+### GT-5R
+
+- **#w-20261205-6ef8 bug | awaiting_user | normal:** Read on COM6 stalled (5RM model), then COM4/COM5 not available (GT-5R)
+  Windows 1.0.85: tried Baofeng 5RM on COM6 (stalled at 1%), then GT-5R on COM4/COM5 (ports absent). Attached image is an older GT-5R file with FRS/MURS channels. Asked for the label model and the cable's COM port.
+  Source: `email` mailbox:UID 1270
 
 ### K67 Pro
 
@@ -358,6 +370,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-a538 bug | released | normal:** Channel search/RX FREQUENCY filter ignores whole-MHz input; filter boxes vanish when nothing matches
   Owner filtered by RX frequency and only channel numbers matched. Whole numbers now match the whole MHz; table stays when a filter matches nothing.
   Source: `email` mailbox:UID 1153
+- **#w-20261205-09e1 bug | awaiting_user | normal:** Windows COM7: no byte from the radio on any ident attempt
+  Windows 1.0.85: uv5r ident on COM7 got nothing at all. Cable/plug seating or Prolific driver.
+  Source: `email` mailbox:UID 1267
 
 ### UV-82WP
 
@@ -400,7 +415,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-41S
 
-- **#w-20261128-ac5c bug | released | normal:** First physical read: cable echoes the identify frame, radio silent
+- **#w-20261128-ac5c bug | fix_committed | normal:** First physical read: cable echoes the identify frame, radio silent
   Windows 1.0.77 COM3: "Icom identify (10 bytes) | echo only". The attached image is our CS-41S sample (SHA-256 eb3dd05b...), not the radio. CS-41S user manual: connect the cable to [SP] first, then power on with [VOL]; NewChirp prompts said the opposite order. Prompts fixed; ask the owner to retry in that order.
   Source: `email` mailbox:UID 1090
 - **#58 maintenance | experimental | normal:** Current driver status
@@ -967,6 +982,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: OEM clone serial, 115200 8N1. Read: 80 channels + settings. Write: Disabled pending hardware validation. Settings: Basic radio settings. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:67
 
+### GA-510
+
+- **#w-20261205-c2c1 bug | fix_committed | normal:** V2 handshake: radio silent to DMR1702 sent right after SYSINFO
+  Windows 1.0.85 COM4: PSEARCH -> 06 DMR1702, PASSSTA -> 50 00 00, SYSINFO -> 06, then DMR1702 unanswered (and legacy fallback probes). Stock CHIRP V2 sequence sends memory-info after SYSINFO and DMR1702 only after the FF FF FF FF 0C unlock.
+  Source: `email` mailbox:UID 1264
+
 ### GA-510 V2
 
 - **#41 maintenance | experimental | normal:** Current driver status
@@ -1090,6 +1111,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### MA1 model A9305B
 
+- **#w-20261205-f0e0 bug | fix_committed | normal:** Every channel shown as Skip; radio scans by OEM scan lists
+  Owner compared NewChirp 1.0.84 with the CPS: all channels Skip, CPS ScanList1 holds ch40-45. CPS clears the 0x11A0/0xB680 bit for used channels (set = empty/skip); driver read it inverted. Scan lists at 0xAC00, per-channel u16 mask at 0xB700. CSV showed High power on ch1-22 (likely pre-fix export). Image offered only via Drive link.
+  Source: `email` mailbox:UID 1260
 - **#63 maintenance | experimental | normal:** Current driver status
   Transport: TYT addressed blocks, 9600 then 57600 8N1. Read: 1,000 channels. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:87
@@ -1371,11 +1395,20 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   VX-7 channels (8-char names) imported into an FT-70D (6-char) block writing until ~100 names are edited by hand. Added a 'Shorten N names to X' action on the attention banner with a preview, duplicate warning and one-step undo.
   Source: `email` INBOX:939
 
+### FT-857/897
+
+- **#w-20261205-1b93 bug | fix_committed | normal:** Non-US FT-897 read with the US model: 'No response' after the last block
+  Windows 1.0.85 COM3, model Yaesu_FT-857_897_US: all blocks of the 7341-byte non-US image arrived, then the US-only 60 m block timed out. Stock CHIRP only explains a short last block, not silence.
+  Source: `email` mailbox:UID 1268
+
 ### FT-991A
 
 - **#w-20261203-3f74 bug | released | normal:** Write fails: ID; answered with 4 garbled bytes (write session opened at 38400)
   Windows 1.0.82 COM9: read completed (auto-baud detected), write failed 'Incomplete FT-991A CAT response to ID;' with reply 00 fe 78 7e after 1.09 s. Bridge skips detection on writes, driver used BAUD_RATE 38400; radio's CAT rate differs
   Source: `email` mailbox:UID1219
+- **#w-20261205-3a96 bug | awaiting_user | normal:** macOS: ID; answered with garbled bytes at every CAT baud (RT Systems cable)
+  macOS 1.0.85, /dev/cu.usbserial-006BE7F50: ID replies f8 80 f8 f8 80 / f8 / none / df ff at 38400/19200/9600/4800. Wrong port of the radio's dual USB port, CAT RTS, or CAT RATE suspected.
+  Source: `email` mailbox:UID 1262
 - **#4 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu CAT serial, 4800-38400 auto-baud. Read: 117 live memories. Write: Known channel fields, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:28

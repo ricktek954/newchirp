@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 09:21:44",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1269,1271",
+  "item": "w-20261128-ac5c",
+  "occurred_at": "2026-12-05",
+  "summary": "Owner's serial-monitor captures: CS-41S sets RTS, clears DTR, E1 reply ~320 ms after E0 (IC-41S 15092011 Icom Aust); NewChirp Windows 1.0.84 sent identical E0 with DTR set and a 250 ms read wait, saw only echo. CS-41S also uses E8 to 38400 and 48 FE before E2 (cs41ascii sha256 c10361e2..., newchirpascii 4a66a32b..., cs41files.zip 63e46d9d...)"
+}

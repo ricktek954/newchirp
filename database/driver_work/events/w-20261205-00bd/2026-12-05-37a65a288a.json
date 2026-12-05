@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-05 09:21:45",
+  "details": "macOS 15.8.3, 1.0.85: reads on /dev/cu.BLTH failed (no serial device at that path); owner suspected the Bluetooth port. Sent macos-port steps.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1265",
+  "item": "w-20261205-00bd",
+  "occurred_at": "2026-12-05",
+  "summary": "macOS: Bluetooth port /dev/cu.BLTH selected instead of the cable"
+}
