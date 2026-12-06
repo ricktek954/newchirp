@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T12:28:06Z"
+timestamp: "2026-12-06T12:29:32Z"
 concept_id: main/GlossaryDialogState
 language: dart
 ---
