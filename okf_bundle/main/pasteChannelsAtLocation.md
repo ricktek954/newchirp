@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:33:56Z"
+timestamp: "2026-12-06T19:34:38Z"
 concept_id: main/pasteChannelsAtLocation
 language: dart
 ---
