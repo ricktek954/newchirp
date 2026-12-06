@@ -4,6 +4,7 @@ import 'package:file_selector_platform_interface/file_selector_platform_interfac
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:newchirp/main.dart';
+import 'package:newchirp/services/tab_session_store.dart';
 import 'package:newchirp/services/column_layout_store.dart';
 import 'package:newchirp/services/file_save_warning_store.dart';
 
@@ -120,6 +121,9 @@ Future<_Harness> _pumpLibrary(WidgetTester tester) async {
       columnLayoutStore: ColumnLayoutStore(path: layoutPath),
       fileSaveWarningStore: store,
       checkForUpdatesOnStartup: false,
+      tabSessionStore: TabSessionStore(
+        path: '${Directory.systemTemp.path}/newchirp-save-warning-tabs-$pid.json',
+      ),
     ),
   );
   await tester.pumpAndSettle();

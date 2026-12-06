@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 16:39:44",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:90516a750",
+  "item": "w-20261206-1ef0",
+  "occurred_at": "2026-12-06",
+  "summary": "Implemented; 4 store tests and 6 widget tests (restore, skip missing, off switch, menu, quit saves active tab, unsaved quit prompt); 291 Flutter tests pass. macOS debug app with isolated HOME reopened a CSV tab and a UV-5R image tab and saved the session on quit. Not tested: macOS close button click, Windows and Linux quit prompts."
+}

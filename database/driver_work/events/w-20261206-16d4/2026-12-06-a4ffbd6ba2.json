@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 16:22:41",
+  "details": "macOS 27.2.1, 1.0.86, /dev/cu and /dev/tty.usbserial-110. Three reads (two as UV-5G Mini, one as UV-5G Plus): PROGRAMGMRS got '00 c0 80 00 00 00 00' / '00 80 00', PROGRAMCOLOR '00', PROGRAMBFGMRS05U '00', all within 0.01 s. Zero bytes and framing junk at once, for two different magics, look like the cable's receive line held low (plug not fully seated or radio off), not a radio reply (ack is 06). Setup cause suspected; same family as UV-5G Mini molding case w-20261203-c66e.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1284",
+  "item": "w-20261206-16d4",
+  "occurred_at": "2026-12-06",
+  "summary": "Every handshake answered by a single 00 byte within 10 ms (macOS)"
+}

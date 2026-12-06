@@ -2381,6 +2381,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabWaitForOperation => 'Wait for the current operation to finish';
 
   @override
+  String get tabOptions => 'Tab options';
+
+  @override
+  String get tabsReopenAtStartup => 'Reopen tabs at startup';
+
+  @override
+  String tabsReopened(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Reopened $count tabs from your last session',
+      one: 'Reopened 1 tab from your last session',
+    );
+    return '$_temp0. Read the radio again before writing.';
+  }
+
+  @override
+  String tabsReopenSkipped(String names) {
+    return 'Couldn\'t reopen $names: the file or the saved radio image is no longer there.';
+  }
+
+  @override
+  String get quitTitle => 'Quit NewChirp?';
+
+  @override
+  String quitUnsavedBody(String names) {
+    return 'These tabs have unsaved changes: $names. Quitting discards them. Next time, tabs reopen from their saved file or their last radio read.';
+  }
+
+  @override
+  String get quitTransferBody =>
+      'A radio transfer is still running. Quitting now can leave the radio partly written.';
+
+  @override
+  String get quitKeepWorking => 'Keep working';
+
+  @override
+  String get quitAnyway => 'Quit anyway';
+
+  @override
   String get quickWrite => 'Quick write';
 
   @override

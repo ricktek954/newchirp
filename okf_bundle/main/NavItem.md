@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T12:29:32Z"
+timestamp: "2026-12-06T19:33:56Z"
 concept_id: main/NavItem
 language: dart
 ---
@@ -27,7 +27,7 @@ class _NavItem
 - `build`
 
 ## Source
-Lines 8189–8234 in `main.dart`
+Lines 8573–8618 in `main.dart`
 
 ## Relationships
 

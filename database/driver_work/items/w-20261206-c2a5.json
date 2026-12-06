@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-06 18:59:29",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "DM-32UV",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1293",
+  "status": "awaiting_user",
+  "summary": "1.0.86, firmware DM32.01.L01.048. First read: PSEARCH answered with partial/garbled echoes (50 53 45 41 52 43 48, ff, 50 53 45 41 52 f3) and timed out; a read ~1 min later completed with 32 channels. Note: 'transfer from one radio to another'. Image attached, SHA-256 b94c9224463a3e0afc7d19a2fa5db5b6905d5e47162574f641504a7dcc6d069f.",
+  "title": "PSEARCH replies garbled on the first read (COM3), retry read 32 channels",
+  "uid": "w-20261206-c2a5"
+}

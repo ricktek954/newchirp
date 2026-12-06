@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T12:29:32Z"
+timestamp: "2026-12-06T19:33:56Z"
 concept_id: main/insertEmptySlotBefore
 language: dart
 ---
@@ -31,7 +31,7 @@ Inserts an empty slot at [location], shifting later channels down by one
 (within the bank if the radio has fixed banks). Not for fixed-slot radios.
 
 ## Source
-Lines 2711–2711 in `main.dart`
+Lines 3089–3089 in `main.dart`
 
 ## Relationships
 

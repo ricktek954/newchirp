@@ -107,7 +107,7 @@ Last updated: 2026-11-20
 | Icom IC-746PRO | `drivers/newchirp_icom_ic746pro.py` | Icom CI-V serial, 9600 8N1 | Stock IC-746 family logic | Stock IC-746 family logic | Stock IC-746 family logic | Experimental model profile |
 | Icom ID-50 | `drivers/newchirp_icom_id50_id52.py` | Icom `IcomCloneFormat3` serial, 9600 8N1 | Yes, physical image verified | Disabled | Hidden | Experimental |
 | Icom ID-52 | `drivers/newchirp_icom_id50_id52.py` | Icom `IcomCloneFormat3` serial, 9600 8N1 | Yes, transport verified | Disabled | Hidden | Experimental |
-| Icom IC-41S | `drivers/newchirp_ic41s.py` | Legacy Icom clone serial, 9600 8N1 | Yes, hardware pending | Disabled until a CS-41S write is captured | Hidden | Experimental |
+| Icom IC-41S | `drivers/newchirp_ic41s.py` | Legacy Icom clone serial, 9600 8N1 | Yes, hardware pending | Built from the CS-41S write capture (0x0100-0x197F, FB every 8 records); disabled until a NewChirp read works on hardware | Hidden | Experimental |
 | Kenwood TM-D710P / TM-D710GP | `drivers/newchirp_tmd710.py` | CHIRP TM-D710/TM-D710G clone serial | Hardware-read via rear PC port on one TM-D710A | Hardware write succeeded with 8-character names | Stock driver | Identity compatibility; read-back pending |
 | Kenwood TM-V71A/E (clone mode) | `drivers/newchirp_tmv71.py` | MCP-2A clone serial, 8N1 RTS/CTS, probed baud, `0M PROGRAM` + 256-byte `R` blocks to 0x7EFF | Yes, replay-tested | Disabled | Body settings, Sky Command removed | Experimental read-only |
 | Alinco DR-735 (T/E/R/J) | Pinned CHIRP `alinco_dr735t.py` with `drivers/newchirp_alinco_dr735.py` | DR-735 Memory Editor serial, 38400 8N1, echoed `AL~` lines on the rear LEFT speaker jack | 1000 common + 414 extended channels, VFO/settings/DTMF blocks kept; replay-tested | 1000 common channels with per-model band check; extended channels read-only | Not exposed yet | Experimental; hardware pending |
@@ -117,7 +117,7 @@ Last updated: 2026-11-20
 | Retevis MA1 | Pinned CHIRP `th9800.py` | TYT clone serial, 38400 8N1 | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Retevis MA1 model A9305B | `drivers/newchirp_retevis_ma1_a9305b.py` | TYT addressed blocks, 9600 then 57600 8N1 | 1,000 channels | Yes, offline-tested | Hidden | Experimental |
 | Retevis RA89 | `drivers/newchirp_ra89.py` | OEM addressed blocks, 57,600 8N1, DTR/RTS on | 200 channels + core settings | Yes, offline-tested | Core settings and startup text | Experimental |
-| TYT TH-9800 | Pinned CHIRP `th9800.py` with `drivers/newchirp_th9800_compat.py` | TYT clone serial, 38400 8N1 | Reserved tone values no longer abort the read | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
+| TYT TH-9800 | Pinned CHIRP `th9800.py` with `drivers/newchirp_th9800_compat.py` | TYT clone serial, 38400 8N1 | Reserved tone values no longer abort the read; handshake and block ACK paced and retried as TYT's CPS does | Stock CHIRP block format, CPS retry policy | Stock CHIRP driver (handshake retried) | Experimental compatibility override |
 | Icom ID-4100 / ID-5100 | Pinned CHIRP `id5100.py` with `drivers/newchirp_icom_id5100_tone_compat.py` | Icom clone serial | DTCS(T), pocket-beep TSQL/DTCS and undefined tone values no longer abort the read | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Yaesu FT-70D | Pinned CHIRP `ft70.py` with `drivers/newchirp_ft70_compat.py` | Yaesu clone serial, 38400 8N1 | Read resyncs on the `AH51G` ID block; checksum failures explain recovery | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Yaesu VX-6 | Pinned CHIRP `vx6.py` with `drivers/newchirp_vx6_compat.py` | Yaesu clone serial, 19200 8N1 | Unprogrammable stored slots are treated as empty | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
@@ -373,8 +373,19 @@ Last updated: 2026-11-20
 
 - Maintained compatibility: `drivers/newchirp_th9800_compat.py`
 - Driver SHA-256:
-  `4e472f1b772ebb61ea2ac03886d55d75d5646f57d24e476cd33e5bb1245ad62f`
-- Transport: upstream CHIRP TYT clone serial at 38400 8N1
+  `365a174b491d89ec6baf2146ffe10929606cbd901694afe7956799558b83b231`
+- Transport: TYT clone serial at 38400 8N1. Reads follow TYT's programming
+  software v2.0.8 (Radioddity `TYT_TH-9800_Software_20220829.zip`, SHA-256
+  `c2612848652ad73b1f49e4f34b6cff7f42c9ef1c2170d4c4646a86cc89e23b8a`;
+  `Program.exe` SHA-256
+  `89a82e3311a04d85e246a59a3200daaa729457746002afd8a313c6a833d68b30`;
+  Ghidra `FUN_0043c0d2`): the seven handshake bytes go out 2 ms apart with
+  up to eight attempts of 500 ms each; after each 128-byte block it waits
+  10 ms, clears the input and re-sends `A` up to four times before failing.
+  CHIRP sent `A` once and stopped with "Radio NAKed block" (2026-12-06,
+  mailbox UID 1302, firmware V14x). Blocks `0x0100`-`0xFFFF`, `ENDR`, and
+  the write path are unchanged (the CPS writes `0x0060`-`0xF3FF` and
+  `0xFEE0`/`0xFF00`-`0xFFFF`, ending `ENDW`).
 - Decode policy: preserve active channels when a stored CTCSS or DTCS field
   is outside CHIRP's supported range; use the 88.5 Hz or DTCS 23 default in
   the decoded memory while retaining the original image bytes
@@ -382,8 +393,9 @@ Last updated: 2026-11-20
   showing `1666.5` rejected as an invalid `ctone`; and the 2026-11-06 report
   showing DTCS `1230` rejected as not in CHIRP's valid list
 - Hardware validation: pending
-- Next milestone: the 2026-11-06 reporter retests the download and, if it
-  succeeds, compares one edited channel against the radio display before an
+- Next milestone: the UID 1302 reporter retests the download with the next
+  build; the 2026-11-06 reporter retests the download and, if it succeeds,
+  compares one edited channel against the radio display before an
   upload/re-read cycle
 
 ### Yaesu VX-6
@@ -3090,16 +3102,17 @@ Last updated: 2026-11-20
   populated sample ICF SHA-256
   `eb3dd05b5e4add4bcfeeddb6de8e86f1e2c6cdb2785469b71750891d608ddb9a`.
 - Driver SHA-256:
-  `bfe3e1ff132acfd8423086a089d2681f3a65c9af1e8ab141b9f4e83f95b74336`
-- Read/write state: read enabled; write disabled (`NEWCHIRP_WRITE_DISABLED`,
-  Web Programmer `readOnly`) because no CS-41S write session has been
-  captured.
+  `59374152e2ee4a4bfc67d9a54ca9ffaa81e4fe0f7817b7c67fbbafa52df2e86a`
+- Read/write state: read enabled; write path built from the CS-41S write
+  capture but disabled (`NEWCHIRP_WRITE_DISABLED`, Web Programmer
+  `readOnly`) until a NewChirp read has worked on the radio and the 9600
+  write and `Icom Inc.88` end frame are confirmed.
 - Hardware validation: none. Offline tests cover CPS image parsing, channel
   editing, split operation, empty channels, model matching, and preservation
   of unknown tone bytes.
 - Next milestone: a NewChirp read on the owner's radio compared with a
-  CS-41S read; a serial capture of CS-41S writing the radio; then enable
-  writing and verify one simplex and one split channel after a power cycle.
+  CS-41S read; then enable writing and verify one simplex and one split
+  channel after a power cycle.
 - Website catalog: listed as experimental in New Experimental Radio Support.
 - First physical attempt (2026-11-28, ledger `w-20261128-ac5c`, mailbox
   UID 1090): the cable echoed the identify frame and the radio sent nothing.
@@ -3133,6 +3146,15 @@ Last updated: 2026-11-20
   at the end; it now accepts the radio's size. Write ranges now end at
   `0x1980`, and writing is disabled until a CS-41S write is captured. See
   `docs/IC41S_PROTOCOL.md`. Offline-tested.
+- CS-41S write capture (2026-12-06, mailbox UID 1297, `cs41WRITE.txt`
+  SHA-256 `ec697403af824a398895ee67a89e8555d59a0b4694ea4877564c4c5ceba1aa4d`): CS-41S writes only `0x0100`-`0x197F` (392 records), never
+  the `0x0000`-`0x00FF` alignment block; the radio sends `FB` after E3 and
+  after every eighth E4; E5 `Icom Inc.88` gets `E6 00`. CS-41S wrote at
+  38400 after its E8 switch. The driver's own write path (`_upload`) now
+  follows this, stays at 9600 without E8, stops before sending data if E3
+  gets no `FB`, and stops at the first missing group `FB`. Given the
+  captured data it produces byte-identical E4/E5 frames (local replay).
+  Still disabled; offline-tested only.
 
 ### Midland MXT295
 

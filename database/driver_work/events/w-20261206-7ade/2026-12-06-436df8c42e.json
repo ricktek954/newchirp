@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 18:59:39",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox UID 1298",
+  "item": "w-20261206-7ade",
+  "occurred_at": "2026-12-06",
+  "summary": "Reporter checked channels 2-5 / 562 and the rest: the radio was fine after the earlier write; FT-991 test with 1.0.87 to follow"
+}

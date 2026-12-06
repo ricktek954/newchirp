@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:newchirp/l10n/app_localizations.dart';
 import 'package:newchirp/main.dart';
+import 'package:newchirp/services/tab_session_store.dart';
 import 'package:newchirp/services/app_language.dart';
 import 'package:newchirp/models/radio_channel.dart';
 import 'package:newchirp/models/repeater_search.dart';
@@ -31,9 +33,16 @@ NewChirpApp testApp({
   Future<void> Function()? exitForUpdate,
   bool checkForUpdatesOnStartup = false,
   QuickWriteStore? quickWriteStore,
+  TabSessionStore? tabSessionStore,
 }) {
   final id = _layoutTest++;
   return NewChirpApp(
+    tabSessionStore:
+        tabSessionStore ??
+        TabSessionStore(
+          path:
+              '${Directory.systemTemp.path}/newchirp-widget-tabs-$pid-$id.json',
+        ),
     columnLayoutStore: ColumnLayoutStore(
       path: '${Directory.systemTemp.path}/newchirp-widget-layout-$pid-$id.json',
     ),
@@ -2825,6 +2834,225 @@ void main() {
     expect(firstTab, findsNothing);
     expect(find.byKey(const ValueKey('document-tab-2')), findsNothing);
     expect(find.text('GMRS 1'), findsNothing);
+  });
+
+  group('tab session', () {
+    late Directory temp;
+
+    setUp(() => temp = Directory.systemTemp.createTempSync('newchirp-tabs-'));
+    tearDown(() => temp.deleteSync(recursive: true));
+
+    String csv(String name, List<String> channels) {
+      final file = File('${temp.path}/$name.csv');
+      final rows = [
+        'Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,'
+            'DtcsCode,DtcsPolarity,Mode,TStep,Skip,Comment',
+        for (var i = 0; i < channels.length; i++)
+          '${i + 1},${channels[i]},146.${520 + i * 20}000,,0.000000,,88.5,'
+              '88.5,023,NN,FM,5.00,,',
+      ];
+      file.writeAsStringSync('${rows.join('\n')}\n');
+      return file.path;
+    }
+
+    /// Lets the restore's real file reads finish.
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 40; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 25)),
+        );
+        await tester.pump();
+      }
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> bigWindow(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1440, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+    }
+
+    testWidgets('reopens the last session\'s tabs from their files', (
+      tester,
+    ) async {
+      await bigWindow(tester);
+      final store = TabSessionStore(path: '${temp.path}/tabs.json');
+      final home = csv('Home', ['HOME A', 'HOME B']);
+      final field = csv('Field', ['FIELD 1']);
+      await tester.runAsync(
+        () => store.save(
+          TabSession(
+            activeId: 4,
+            tabs: [
+              SavedTab(id: 2, label: 'Home', libraryPath: home),
+              SavedTab(id: 4, label: 'Field', libraryPath: field),
+            ],
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(testApp(tabSessionStore: store));
+      await settle(tester);
+
+      expect(find.byKey(const ValueKey('document-tab-2')), findsOneWidget);
+      expect(find.byKey(const ValueKey('document-tab-4')), findsOneWidget);
+      // The tab that was active comes back active.
+      expect(find.text('FIELD 1'), findsOneWidget);
+      expect(find.text('HOME A'), findsNothing);
+      expect(
+        find.textContaining('Reopened 2 tabs from your last session'),
+        findsWidgets,
+      );
+
+      await tester.tap(find.byKey(const ValueKey('document-tab-2')));
+      await tester.pumpAndSettle();
+      expect(find.text('HOME A'), findsOneWidget);
+      expect(find.text('HOME B'), findsOneWidget);
+
+      // A new tab never reuses a restored tab's number.
+      await tester.tap(find.byTooltip('New tab'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('document-tab-5')), findsOneWidget);
+    });
+
+    testWidgets('skips a tab whose file is gone and says so', (tester) async {
+      await bigWindow(tester);
+      final store = TabSessionStore(path: '${temp.path}/tabs.json');
+      final home = csv('Home', ['HOME A']);
+      await tester.runAsync(
+        () => store.save(
+          TabSession(
+            activeId: 1,
+            tabs: [
+              SavedTab(id: 1, label: 'Home', libraryPath: home),
+              SavedTab(
+                id: 2,
+                label: 'Old list',
+                libraryPath: '${temp.path}/deleted.csv',
+              ),
+            ],
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(testApp(tabSessionStore: store));
+      await settle(tester);
+
+      expect(find.text('HOME A'), findsOneWidget);
+      // One document left: no tab strip.
+      expect(find.byKey(const ValueKey('document-tab-1')), findsNothing);
+      expect(find.textContaining("Couldn't reopen Old list"), findsOneWidget);
+    });
+
+    testWidgets('does not reopen tabs when that is turned off', (tester) async {
+      await bigWindow(tester);
+      final store = TabSessionStore(path: '${temp.path}/tabs.json');
+      final home = csv('Home', ['HOME A']);
+      await tester.runAsync(
+        () => store.save(
+          TabSession(
+            reopen: false,
+            tabs: [SavedTab(id: 1, label: 'Home', libraryPath: home)],
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(testApp(tabSessionStore: store));
+      await settle(tester);
+
+      expect(find.text('HOME A'), findsNothing);
+      expect(find.text('What would you like to do?'), findsOneWidget);
+    });
+
+    testWidgets('the tab menu turns reopening off', (tester) async {
+      await bigWindow(tester);
+      final store = TabSessionStore(path: '${temp.path}/tabs.json');
+      await tester.pumpWidget(testApp(tabSessionStore: store));
+      await settle(tester);
+      await openGmrsStarter(tester);
+      await tester.tap(find.text('New'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('New tab'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey('tab-options')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.byKey(const ValueKey('reopen-tabs-at-startup')).first,
+      );
+      await settle(tester);
+
+      final session = await tester.runAsync(store.load);
+      expect(session!.reopen, isFalse);
+    });
+
+    testWidgets('quitting saves which tab was active', (tester) async {
+      await bigWindow(tester);
+      final store = TabSessionStore(path: '${temp.path}/tabs.json');
+      final home = csv('Home', ['HOME A']);
+      final field = csv('Field', ['FIELD 1']);
+      await tester.runAsync(
+        () => store.save(
+          TabSession(
+            activeId: 2,
+            tabs: [
+              SavedTab(id: 1, label: 'Home', libraryPath: home),
+              SavedTab(id: 2, label: 'Field', libraryPath: field),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpWidget(testApp(tabSessionStore: store));
+      await settle(tester);
+      await tester.tap(find.byKey(const ValueKey('document-tab-1')));
+      await tester.pumpAndSettle();
+
+      late ui.AppExitResponse response;
+      await tester.runAsync(() async {
+        response = await tester.binding.handleRequestAppExit();
+      });
+      await tester.pumpAndSettle();
+
+      expect(response, ui.AppExitResponse.exit);
+      final session = await tester.runAsync(store.load);
+      expect(session!.activeId, 1);
+      expect(session.tabs.map((tab) => tab.libraryPath), [home, field]);
+    });
+
+    testWidgets('quitting with unsaved changes asks first', (tester) async {
+      await bigWindow(tester);
+      await tester.pumpWidget(
+        testApp(
+          tabSessionStore: TabSessionStore(path: '${temp.path}/tabs.json'),
+        ),
+      );
+      await settle(tester);
+      await openGmrsStarter(tester);
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.text('GMRS 1')),
+        buttons: kSecondaryMouseButton,
+      );
+      await tester.pump();
+      await gesture.up();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Duplicate').last);
+      await tester.pumpAndSettle();
+
+      var exit = tester.binding.handleRequestAppExit();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('quit-confirmation')), findsOneWidget);
+      expect(find.textContaining('unsaved changes'), findsOneWidget);
+      await tester.tap(find.text('Keep working'));
+      await tester.pumpAndSettle();
+      expect(await exit, ui.AppExitResponse.cancel);
+
+      exit = tester.binding.handleRequestAppExit();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Quit anyway'));
+      await settle(tester);
+      expect(await exit, ui.AppExitResponse.exit);
+    });
   });
 
   testWidgets('right-click can copy and paste a channel row', (tester) async {

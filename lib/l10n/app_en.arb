@@ -1571,6 +1571,36 @@
   "tabCloseUnsavedBody": "This tab has unsaved changes. Closing it discards them.",
   "tabUnsavedChanges": "Unsaved changes",
   "tabWaitForOperation": "Wait for the current operation to finish",
+  "tabOptions": "Tab options",
+  "tabsReopenAtStartup": "Reopen tabs at startup",
+  "tabsReopened": "{count, plural, =1{Reopened 1 tab from your last session} other{Reopened {count} tabs from your last session}}. Read the radio again before writing.",
+  "@tabsReopened": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tabsReopenSkipped": "Couldn't reopen {names}: the file or the saved radio image is no longer there.",
+  "@tabsReopenSkipped": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "quitTitle": "Quit NewChirp?",
+  "quitUnsavedBody": "These tabs have unsaved changes: {names}. Quitting discards them. Next time, tabs reopen from their saved file or their last radio read.",
+  "@quitUnsavedBody": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "quitTransferBody": "A radio transfer is still running. Quitting now can leave the radio partly written.",
+  "quitKeepWorking": "Keep working",
+  "quitAnyway": "Quit anyway",
   "quickWrite": "Quick write",
   "quickWriteOnTitle": "Turn on Quick write?",
   "quickWriteOnBody": "Writing to the radio starts straight away, without the \"Write these channels?\" summary. A radio's connection instructions appear only the first time you write that model.\n\nNewChirp still stops and asks when channels would be changed or skipped (names made uppercase, receive-only channels, channels with problems), and before every write to a radio whose driver is experimental.\n\nBefore every write NewChirp keeps a backup of what was in the radio, so you can undo the last write.",

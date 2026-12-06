@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 18:59:38",
+  "details": "",
+  "event_type": "evidence",
+  "external_ref": "mailbox UID 1297",
+  "item": "w-20261128-ac5c",
+  "occurred_at": "2026-12-06",
+  "summary": "Reporter sent the missing serial-monitor capture of CS-41S writing to the radio"
+}

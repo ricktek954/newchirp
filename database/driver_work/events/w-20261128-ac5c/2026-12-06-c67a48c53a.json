@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 19:07:03",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "desktop:fa0c56770",
+  "item": "w-20261128-ac5c",
+  "occurred_at": "2026-12-06",
+  "summary": "CS-41S write capture analysed: writes 0x0100-0x197F only (never the 0x0000-0x00FF alignment block), FB after E3 and every 8 E4, E5 'Icom Inc.88' -> E6 00, at 38400 after E8. Write path built to match (byte-identical E4/E5 frames on local replay), still disabled"
+}

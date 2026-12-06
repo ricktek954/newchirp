@@ -91,6 +91,7 @@
 - [_clampWindowState](clampWindowState.md) — Keeps a saved window position on a display that still exists (screens may
 - [_clearChannelsAtLocations](clearChannelsAtLocations.md) — Clears the channels at [locations] in one undo step (Midland repeater rows are reset).
 - [_closeTab](closeTab.md) — Closes tab [id], asking first if it has unsaved changes.
+- [_closeWindowAfterAsking](closeWindowAfterAsking.md) — macOS close button: ask, then close the window ourselves.
 - [_columns](columns.md) — Column definitions for the channel table, based on what the radio supports.
 - [_confirmDeleteChannel](confirmDeleteChannel.md) — Asks before deleting a channel (Midland repeater rows are reset instead).
 - [_confirmFileSaveDoesNotWriteRadio](confirmFileSaveDoesNotWriteRadio.md) — Warns that saving a file doesn't write the radio (unless hidden); false if cancelled.
@@ -100,6 +101,7 @@
 - [_confirmReplaceLibrary](confirmReplaceLibrary.md) — Asks before replacing an edited channel list; true when it may be replaced.
 - [_copyChannelsAtLocations](copyChannelsAtLocations.md) — Copies channels to NewChirp's own clipboard.
 - [_currentPreferences](currentPreferences.md) — The dialog's current search settings.
+- [_currentTabSession](currentTabSession.md) — The open tabs as they would be reopened next launch.
 - [_cutChannelsAtLocations](cutChannelsAtLocations.md) — Copies channels to the clipboard, then clears them (Midland repeater rows
 - [_defaultPrinterName](defaultPrinterName.md) — The default printer from `lpstat -d`, or null.
 - [_deleteChannelAt](deleteChannelAt.md) — Deletes the channel at [index] (Midland repeater rows are reset instead).
@@ -118,6 +120,7 @@
 - [_formatBytes](formatBytes.md) — Human-readable size: B, KB, MB or GB (1 KB = 1024 bytes).
 - [_friendlyActionError](friendlyActionError.md) — Error text with platform advice for common causes: macOS privacy blocks on a
 - [_glossaryTerms](glossaryTerms.md)
+- [_handleExitRequest](handleExitRequest.md) — Asks before quitting with unsaved tabs or a radio transfer running,
 - [_handleFocusChange](handleFocusChange.md) — On leaving the box, puts back the formatted value if the text isn't that number.
 - [_handleNewTabKey](handleNewTabKey.md) — Cmd+T (Ctrl+T off macOS) opens a new tab wherever keyboard focus is.
 - [_hasTabImage](hasTabImage.md)
@@ -168,6 +171,8 @@
 - [_remapRadioMappingChannels](remapRadioMappingChannels.md) — Updates zone/bank membership after channels move ([changes] = old -> new location).
 - [_rememberChannelImageBaseline](rememberChannelImageBaseline.md) — Records the current channel list as matching the radio image (after a read,
 - [_removeEmptySlot](removeEmptySlot.md) — Removes the empty slot at [location], shifting later channels up by one.
+- [_reopenableFile](reopenableFile.md)
+- [_reopenTab](reopenTab.md) — Rebuilds one tab from its channel file, else from its saved radio
 - [_replaceText](replaceText.md) — Replaces the text and puts the cursor at the end.
 - [_reportImagePath](reportImagePath.md) — The radio image a report should offer: the one a failed read saved
 - [_reportTransferProgress](reportTransferProgress.md) — Shows a progress update from the bridge.
@@ -175,6 +180,7 @@
 - [_restoreLibrary](restoreLibrary.md) — Restores an undo/redo snapshot.
 - [_restoreMappingMembershipsAt](restoreMappingMembershipsAt.md) — Puts channel [location] back into the given zones/banks.
 - [_restoreStockChannels](restoreStockChannels.md) — Loads CHIRP's stock "US FRS and GMRS Channels" list.
+- [_restoreTabSession](restoreTabSession.md) — Reopens the tabs open when NewChirp last quit, unless the person has
 - [_reviewChannelIssues](reviewChannelIssues.md) — Selects [channel] and scrolls to it so its problems can be fixed.
 - [_saveColumnLayout](saveColumnLayout.md) — Saves the current column order and widths.
 - [_saveCsv](saveCsv.md) — Saves the channel list as CSV (one save at a time).
@@ -184,7 +190,9 @@
 - [_saveQuickWrite](saveQuickWrite.md)
 - [_saveRadioSelection](saveRadioSelection.md) — Remembers the chosen radio model and port. Errors are ignored.
 - [_saveTabImage](saveTabImage.md)
+- [_saveTabSession](saveTabSession.md)
 - [_scheduleSave](scheduleSave.md) — Saves the window state 400 ms after the last move/resize, not on every pixel.
+- [_scheduleSessionSave](scheduleSessionSave.md) — Saves the session 600 ms after the last change.
 - [_search](search.md) — Runs the search with the chosen provider (a ZIP code in the filter box
 - [_searchAmateurInstead](searchAmateurInstead.md) — Switches the search to RepeaterBook amateur repeaters.
 - [_selectAllChannels](selectAllChannels.md) — Selects every visible (filtered) non-empty channel.
@@ -197,6 +205,7 @@
 - [_setColumnOrder](setColumnOrder.md) — Sets the column order from a drag in the table header (saved for next launch).
 - [_setColumnWidth](setColumnWidth.md) — Sets one column's width (saved for next launch).
 - [_setLibraryMetricsCollapsed](setLibraryMetricsCollapsed.md) — Collapses or expands the library metrics panel and remembers it.
+- [_setReopenTabs](setReopenTabs.md) — Turns reopening tabs at startup on or off.
 - [_setResultSelected](setResultSelected.md) — Ticks or unticks a result for adding.
 - [_setShowEmptySlots](setShowEmptySlots.md) — Shows or hides empty memory slots in the table.
 - [_settingsMessage](settingsMessage.md) — Centered icon, title, text and optional button for the settings page's empty/error states.
@@ -208,6 +217,7 @@
 - [_showErrorReport](showErrorReport.md) — Opens the bug report dialog, offering to attach a radio image (one named in the
 - [_showNoEmptyChannelSlot](showNoEmptyChannelSlot.md) — Tells the user there is no empty memory slot left.
 - [_showRowMenu](showRowMenu.md) — Right-click menu for a row (copy, cut, paste, insert, delete...).
+- [_showTabRestoreSkipped](showTabRestoreSkipped.md)
 - [_showUpdateAvailable](showUpdateAvailable.md) — Dialog offering the new version (install now or open the download page).
 - [_showUpToDate](showUpToDate.md) — Dialog saying this is the latest version.
 - [_signInMyGmrs](signInMyGmrs.md) — Signs in to myGMRS (via the browser), showing progress in the dialog.
@@ -229,11 +239,13 @@
 - [_undo](undo.md) — Undoes the last change.
 - [_undoLastWrite](undoLastWrite.md) — Writes back what the radio held before the last write (Quick write's
 - [_unloadChirpModule](unloadChirpModule.md) — Unloads the CHIRP module and reloads the normal model catalog.
+- [_unsavedTabLabels](unsavedTabLabels.md) — Labels of tabs with unsaved channel or settings changes.
 - [_uploadRadio](uploadRadio.md) — Writes the channel list to the radio after checks (invalid channels, long
 - [_useGmrsStarter](useGmrsStarter.md) — Loads the 22 GMRS starter channels.
 - [_useMarineTemplate](useMarineTemplate.md) — Loads a marine VHF channel plan chosen in the template dialog.
 - [_useSavedRadioSnapshot](useSavedRadioSnapshot.md) — Reloads settings from the saved image, asking first if there are unsaved changes.
 - [_waitForSendKeyCue](waitForSendKeyCue.md) — Inserts "wait until the transfer window says ..." before the step where the
+- [_WindowCloseListener](WindowCloseListener.md)
 - [_windowDisplayArea](windowDisplayArea.md) — A display's usable area (without menu bar/taskbar) for window placement.
 - [_WindowStateManager](WindowStateManager.md)
 - [_writeBlockedByDriver](writeBlockedByDriver.md) — Explains, before any write work starts, that this radio is read-only.

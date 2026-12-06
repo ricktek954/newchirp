@@ -37,6 +37,7 @@
 - [pickerCount](pickerCount.md) — No description provided for @pickerCount.
 - [pickerHint](pickerHint.md) — No description provided for @pickerHint.
 - [pickerSemanticsSelected](pickerSemanticsSelected.md) — No description provided for @pickerSemanticsSelected.
+- [quitUnsavedBody](quitUnsavedBody.md) — No description provided for @quitUnsavedBody.
 - [repeaterFilterHint](repeaterFilterHint.md) — No description provided for @repeaterFilterHint.
 - [repeaterRangeCoords](repeaterRangeCoords.md) — No description provided for @repeaterRangeCoords.
 - [repeaterRangeIn](repeaterRangeIn.md) — No description provided for @repeaterRangeIn.
@@ -51,6 +52,8 @@
 - [shouldReload](shouldReload.md)
 - [sidebarVersion](sidebarVersion.md) — No description provided for @sidebarVersion.
 - [tabCloseUnsavedTitle](tabCloseUnsavedTitle.md) — No description provided for @tabCloseUnsavedTitle.
+- [tabsReopened](tabsReopened.md) — No description provided for @tabsReopened.
+- [tabsReopenSkipped](tabsReopenSkipped.md) — No description provided for @tabsReopenSkipped.
 - [uiAddSelected2](uiAddSelected2.md) — No description provided for @uiAddSelected2.
 - [uiAndFollowingChannelsMoveDownOne](uiAndFollowingChannelsMoveDownOne.md) — No description provided for @uiAndFollowingChannelsMoveDownOne.
 - [uiAndMoreChannels](uiAndMoreChannels.md) — No description provided for @uiAndMoreChannels.

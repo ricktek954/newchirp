@@ -6,6 +6,7 @@ import struct
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 
 from chirp_test_source import chirp_source
@@ -138,6 +139,69 @@ class FakeLegacyIcomSerial:
         pass
 
 
+class FakeIC41SWriteSerial:
+    """Answers like the radio in the CS-41S write capture (UID 1297).
+
+    The cable echoes every byte. E3 gets FB, every eighth E4 gets FB and
+    E5 gets E6 <status>. The written records are kept by address.
+    """
+
+    def __init__(self, ack_clone_in=True, result=0x00, stop_after=None):
+        self.timeout = 0.05
+        self.baudrate = 9600
+        self._rx = bytearray()
+        self.writes = []
+        self.records = {}
+        self.end_payload = None
+        self.ack_clone_in = ack_clone_in
+        self.result = result
+        self.stop_after = stop_after
+        self._since_ack = 0
+
+    def write(self, data):
+        data = bytes(data)
+        self.writes.append(data)
+        self._rx.extend(data)  # cable echo
+        frame = data.lstrip(b"\xfe")
+        if len(frame) < 3:
+            return len(data)
+        command = frame[2]
+        payload = frame[3:-1]
+        if command == 0xE0:
+            self._rx.extend(_frame(0xEF, 0xEE, 0xE1, _model_payload()))
+        elif command == 0xE3 and self.ack_clone_in:
+            self._rx.append(0xFB)
+        elif command == 0xE4:
+            raw = bytes.fromhex(payload.decode("ascii"))
+            address, size = struct.unpack(">HB", raw[:3])
+            self.records[address] = raw[3:3 + size]
+            self._since_ack += 1
+            if self.stop_after is not None and \
+                    len(self.records) >= self.stop_after:
+                return len(data)
+            if self._since_ack == 8:
+                self._since_ack = 0
+                self._rx.append(0xFB)
+        elif command == 0xE5:
+            self.end_payload = payload
+            self._rx.extend(_frame(0xEF, 0xEE, 0xE6, bytes((self.result,))))
+        return len(data)
+
+    def read(self, size=1):
+        data = bytes(self._rx[:size])
+        del self._rx[:size]
+        return data
+
+    def flush(self):
+        pass
+
+    def reset_input_buffer(self):
+        self._rx.clear()
+
+    def close(self):
+        pass
+
+
 class IcomIC41SDriverTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -147,6 +211,7 @@ class IcomIC41SDriverTest(unittest.TestCase):
             str(ROOT / "drivers"),
         )
         cls.radio_class = cls.directory.get_radio("Icom_IC-41S")
+        cls.driver = sys.modules[cls.radio_class.__module__]
 
     def _radio(self, records, include_zones=True):
         from chirp import memmap
@@ -402,33 +467,18 @@ class IcomIC41SDriverTest(unittest.TestCase):
             bytes.fromhex("29280000fd")))
 
     def test_upload_data_frames_have_no_extra_fill(self):
-        from chirp import memmap
-
-        image = _image([_record(476425000, 476425000, "CLONE")], size=0x1980)
-        serial = FakeLegacyIcomSerial(image)
-        radio = self.radio_class(serial)
-        radio.status_fn = None
-        radio._mmap = memmap.MemoryMapBytes(image)
-        radio.process_mmap()
-
-        radio.sync_out()
+        serial = FakeIC41SWriteSerial()
+        self._writer(serial).sync_out()
 
         for data in serial.writes:
             if len(data) > 4 and data[4] in (0xE4, 0xE5):
                 self.assertTrue(data.startswith(b"\xfe\xfe\xee"))
 
-    def test_clone_upload_waits_for_legacy_clone_ok(self):
+    def test_edited_channel_is_written(self):
         from chirp import chirp_common
 
-        image = _image([_record(476425000, 476425000, "CLONE")], size=0x1980)
-        serial = FakeLegacyIcomSerial(image)
-        radio = self.radio_class(serial)
-        radio.status_fn = None
-
-        from chirp import memmap
-
-        radio._mmap = memmap.MemoryMapBytes(image)
-        radio.process_mmap()
+        serial = FakeIC41SWriteSerial()
+        radio = self._writer(serial)
         memory = chirp_common.Memory()
         memory.number = 1
         memory.freq = 476450000
@@ -437,10 +487,84 @@ class IcomIC41SDriverTest(unittest.TestCase):
         radio.set_memory(memory)
 
         radio.sync_out()
+
+        written = b"".join(serial.records[a] for a in sorted(serial.records))
+        self.assertEqual(written,
+                         radio.get_mmap().get_packed()[0x0100:0x1980])
+        self.assertIn(b"UPLOAD", written)
+
+    def _writer(self, serial, image=None):
+        from chirp import memmap
+
+        radio = self.radio_class(serial)
+        radio.status_fn = None
+        radio._mmap = memmap.MemoryMapBytes(image or _image(
+            [_record(476425000, 477175000, "SPLIT", flags=0x70)],
+            size=0x1980))
+        radio.process_mmap()
+        return radio
+
+    def test_write_sends_0x0100_to_0x197f_like_cs41s(self):
+        # CS-41S capture (UID 1297): E3, 392 records 0x0100-0x197F in
+        # groups of eight (FB after each), then E5 "Icom Inc.88" -> E6 00.
+        image = bytearray(_image(
+            [_record(476425000, 477175000, "SPLIT", flags=0x70)],
+            size=0x1980))
+        image[0:0x100] = bytes(range(256))  # alignment block
+        serial = FakeIC41SWriteSerial()
+        radio = self._writer(serial, bytes(image))
+
+        radio.sync_out()
+
+        self.assertEqual(sorted(serial.records),
+                         list(range(0x0100, 0x1980, 16)))
+        for address, data in serial.records.items():
+            self.assertEqual(data, bytes(image[address:address + 16]))
+        self.assertEqual(serial.end_payload, b"Icom Inc.88")
         commands = _commands(serial.writes)
-        self.assertIn(0xE3, commands)
-        self.assertIn(0xE4, commands)
+        self.assertEqual(commands[:2], [0xE0, 0xE3])
         self.assertEqual(commands[-1], 0xE5)
+        self.assertNotIn(0xE8, commands)
+        self.assertEqual(serial.writes[1][:13], b"\xfe" * 13)
+
+    def test_write_never_sends_the_alignment_block(self):
+        serial = FakeIC41SWriteSerial()
+        self._writer(serial).sync_out()
+
+        self.assertFalse([a for a in serial.records if a < 0x0100])
+
+    def test_unanswered_clone_in_writes_nothing(self):
+        from chirp import errors
+
+        serial = FakeIC41SWriteSerial(ack_clone_in=False)
+        radio = self._writer(serial)
+        with mock.patch.object(self.driver, "ACK_TIMEOUT", 0.05):
+            with self.assertRaises(errors.RadioError) as caught:
+                radio.sync_out()
+
+        self.assertIn("nothing was written", str(caught.exception))
+        self.assertEqual(serial.records, {})
+
+    def test_missing_group_ack_stops_the_write(self):
+        from chirp import errors
+
+        serial = FakeIC41SWriteSerial(stop_after=16)
+        radio = self._writer(serial)
+        with mock.patch.object(self.driver, "ACK_TIMEOUT", 0.05):
+            with self.assertRaises(errors.RadioError) as caught:
+                radio.sync_out()
+
+        self.assertIn("0x01F0", str(caught.exception))
+        self.assertEqual(len(serial.records), 16)
+
+    def test_rejected_clone_result_is_reported(self):
+        from chirp import errors
+
+        serial = FakeIC41SWriteSerial(result=0x01)
+        with self.assertRaises(errors.RadioError) as caught:
+            self._writer(serial).sync_out()
+
+        self.assertIn("rejected", str(caught.exception))
 
 
 if __name__ == "__main__":

@@ -12,9 +12,19 @@ or DTCS field holds a reserved value even though the channel does not use that
 tone mode. Upstream CHIRP assigns both fields unconditionally, and the Memory
 validator aborts the whole read. Preserve the channel and use a safe default
 when the stored value cannot be represented.
+
+It also reads the radio the way TYT's own programming software does (see
+"Clone transport" below).
 """
 
+import logging
+import struct
+import time as _time
+
 from chirp import chirp_common
+from chirp import errors as _errors
+from chirp import memmap as _memmap
+from chirp import util as _util
 from chirp.drivers import th9800
 
 
@@ -81,3 +91,136 @@ if not getattr(
     False,
 ):
     th9800.TYTTH9800Base.get_memory = _get_memory
+
+
+# --- Clone transport, following TYT's own programming software -----------
+#
+# TYT TH-9800 programming software v2.0.8 (Radioddity
+# TYT_TH-9800_Software_20220829.zip, SHA-256 c2612848...; Program.exe
+# SHA-256 89a82e33..., Ghidra 12.1.4, FUN_0043c0d2), compared with CHIRP:
+#
+# - Handshake: the CPS sends "\x02PROGRAM"'s first seven bytes one at a
+#   time, 2 ms apart, then waits up to 500 ms for "A"; it starts over up to
+#   eight times. CHIRP sends them in one write and gives up after one try.
+# - After each 128-byte block the CPS waits 10 ms, clears the input buffer
+#   and sends "A"; if the radio answers anything else it sends "A" again,
+#   up to four times in all. CHIRP sends "A" once and stops with "Radio
+#   NAKed block" (2026-12-06 report, mailbox UID 1302: firmware V14x, the
+#   first blocks were acknowledged, then one was not).
+# - The CPS reads 0x0100-0xFFFF in 128-byte blocks and ends with "ENDR",
+#   as CHIRP does; the block requests and the write path are unchanged.
+
+_LOG = logging.getLogger(__name__)
+
+HANDSHAKE = b"\x02PROGRA"
+HANDSHAKE_BYTE_GAP = 0.002
+HANDSHAKE_WAIT = 0.5
+HANDSHAKE_ATTEMPTS = 8
+BLOCK_ACK_PAUSE = 0.01
+BLOCK_ACK_ATTEMPTS = 4
+
+
+def _discard_input(pipe):
+    reset = getattr(pipe, "reset_input_buffer", None)
+    if reset is not None:
+        try:
+            reset()
+        except Exception as error:  # noqa: BLE001 - best effort only
+            _LOG.debug("Could not clear the input buffer: %s", error)
+
+
+def _wait_for(pipe, expected, seconds):
+    """Read single bytes until @expected arrives or @seconds pass."""
+    deadline = _time.monotonic() + seconds
+    seen = bytearray()
+    while True:
+        byte = pipe.read(1)
+        if byte == expected:
+            return True, bytes(seen)
+        if byte:
+            seen += byte
+        if _time.monotonic() >= deadline:
+            return False, bytes(seen)
+
+
+def _identify(radio):
+    """TYT handshake, paced and retried as the CPS does."""
+    pipe = radio.pipe
+    seen = b""
+    for attempt in range(1, HANDSHAKE_ATTEMPTS + 1):
+        for value in HANDSHAKE:
+            _time.sleep(HANDSHAKE_BYTE_GAP)
+            _discard_input(pipe)
+            pipe.write(bytes((value,)))
+        acked, seen = _wait_for(pipe, b"A", HANDSHAKE_WAIT)
+        if acked:
+            break
+        _LOG.debug("TH-9800 handshake attempt %i: %s", attempt,
+                   _util.hexprint(seen) if seen else "no reply")
+    else:
+        if not seen:
+            raise _errors.RadioNoResponse()
+        raise _errors.RadioError(
+            "Radio did not ACK first command: %s" % seen[:8].hex(" "))
+
+    _discard_input(pipe)
+    pipe.write(b"M\x02")
+    ident = pipe.read(16)
+    if len(ident) == 15:
+        # Some firmware omits the model string's final 0x00 (as CHIRP).
+        ident += b"\x00"
+    if len(ident) != 16:
+        raise _errors.RadioError(
+            "Radio sent a short model string (%i bytes)" % len(ident))
+    if not _send_ack(pipe):
+        raise _errors.RadioError("Ack failed")
+    return ident
+
+
+def _send_ack(pipe):
+    """Send "A" until the radio answers "A" (CPS: up to four times)."""
+    reply = b""
+    for attempt in range(1, BLOCK_ACK_ATTEMPTS + 1):
+        _time.sleep(BLOCK_ACK_PAUSE)
+        _discard_input(pipe)
+        pipe.write(b"A")
+        reply = pipe.read(1)
+        if reply == b"A":
+            if attempt > 1:
+                _LOG.warning("TH-9800 acknowledged on attempt %i", attempt)
+            return True
+        _LOG.debug("TH-9800 ack attempt %i got %s", attempt,
+                   reply.hex() if reply else "nothing")
+    return False
+
+
+def _download(radio, memsize=0x10000, blocksize=0x80):
+    """Download from the TH-9800 the way TYT's CPS does."""
+    data = _identify(radio)
+    _LOG.info("ident:\n%s", _util.hexprint(data))
+    for addr in range(0x100, memsize, blocksize):
+        radio.pipe.write(struct.pack(">cHB", b"R", addr, blocksize))
+        block = radio.pipe.read(blocksize + 4)
+        if len(block) != blocksize + 4:
+            _LOG.debug(_util.hexprint(block))
+            raise _errors.RadioError(
+                "Radio sent a short block at 0x%04X (%i of %i bytes)" % (
+                    addr, len(block), blocksize + 4))
+        if not _send_ack(radio.pipe):
+            raise _errors.RadioError(
+                "Radio did not acknowledge block 0x%04X after %i tries" % (
+                    addr, BLOCK_ACK_ATTEMPTS))
+        data += block[4:]
+        if radio.status_fn:
+            status = chirp_common.Status()
+            status.cur = addr
+            status.max = memsize
+            status.msg = "Cloning from radio"
+            radio.status_fn(status)
+
+    radio.pipe.write(b"ENDR")
+    return _memmap.MemoryMapBytes(data)
+
+
+th9800._identify = _identify
+th9800._download = _download

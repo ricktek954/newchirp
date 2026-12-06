@@ -3914,6 +3914,60 @@ abstract class AppLocalizations {
   /// **'Wait for the current operation to finish'**
   String get tabWaitForOperation;
 
+  /// No description provided for @tabOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Tab options'**
+  String get tabOptions;
+
+  /// No description provided for @tabsReopenAtStartup.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen tabs at startup'**
+  String get tabsReopenAtStartup;
+
+  /// No description provided for @tabsReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Reopened 1 tab from your last session} other{Reopened {count} tabs from your last session}}. Read the radio again before writing.'**
+  String tabsReopened(int count);
+
+  /// No description provided for @tabsReopenSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reopen {names}: the file or the saved radio image is no longer there.'**
+  String tabsReopenSkipped(String names);
+
+  /// No description provided for @quitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit NewChirp?'**
+  String get quitTitle;
+
+  /// No description provided for @quitUnsavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These tabs have unsaved changes: {names}. Quitting discards them. Next time, tabs reopen from their saved file or their last radio read.'**
+  String quitUnsavedBody(String names);
+
+  /// No description provided for @quitTransferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A radio transfer is still running. Quitting now can leave the radio partly written.'**
+  String get quitTransferBody;
+
+  /// No description provided for @quitKeepWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep working'**
+  String get quitKeepWorking;
+
+  /// No description provided for @quitAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit anyway'**
+  String get quitAnyway;
+
   /// No description provided for @quickWrite.
   ///
   /// In en, this message translates to:
