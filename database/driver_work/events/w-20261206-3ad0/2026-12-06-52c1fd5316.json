@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 11:36:59",
+  "details": "",
+  "event_type": "email",
+  "external_ref": "mail:<179655699603.4482.6067925154986431588@newchirp.net>",
+  "item": "w-20261206-3ad0",
+  "occurred_at": "2026-12-06",
+  "summary": "Replied to UID 1289 (1287 read): erased record with stale in-use bit explained; fix in next Linux build; sent 778UV VOX write/read-back checklist"
+}
