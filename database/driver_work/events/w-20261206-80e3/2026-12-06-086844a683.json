@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 19:53:44",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:a56338bb8",
+  "item": "w-20261206-80e3",
+  "occurred_at": "2026-12-06",
+  "summary": "Driver keeps a stored channel it cannot erase (no CAT erase; MW freq 0 refused), the live write continues and the channel is listed as not written; Web Programmer same (website b8674a9, not deployed)"
+}

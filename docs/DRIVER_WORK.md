@@ -993,7 +993,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-K5
 
-- **#w-20261206-6ac1 bug | investigating | normal:** Settings page: no way to save the radio settings (stock firmware 2.01.35)
+- **#w-20261206-6ac1 bug | fix_committed | normal:** Settings page: no way to save the radio settings (stock firmware 2.01.35)
   1.0.87 Windows COM3, read 15 channels. Reporter: no option to save radio settings. Write settings button is disabled when a setting value is invalid; image attached, SHA-256 6b6ae78c8ec38aa32f44adae205e909fd87b24ab5c7d36b096ee92f30fcc99be.
   Source: `email` mailbox UID 1309
 
@@ -1530,7 +1530,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261129-c92a bug | released | high:** Write fails: 'No response to FTX-1 CAT command MW...' (set commands are silent)
   macOS 1.0.79: read OK (1 memory); 96-channel write stopped at the first MW. Trace: ID answered 0840, AI0 silent, MW silent. Driver waited for answers to set-only commands; MW P3 also carried the repeater offset.
   Source: `email` mailbox:UID 1107
-- **#w-20261206-80e3 bug | investigating | normal:** Write stops: radio refuses MW with frequency 0 when a CSV slot is empty (erase over CAT)
+- **#w-20261206-80e3 bug | fix_committed | normal:** Write stops: radio refuses MW with frequency 0 when a CSV slot is empty (erase over CAT)
   1.0.87 Windows COM4, radio ID 0840. Read 62 ch, then wrote a 25-channel CSV: channels 1-4 written, channel 5 (empty in the CSV) sent MW00005000000000+000000410000; and the radio answered ?;. No documented CAT erase; upstream CHIRP ftx1.py erases by clearing in-use bits via USB block commands.
   Source: `email` mailbox UID 1308
 - **#3 maintenance | experimental | normal:** Current driver status
