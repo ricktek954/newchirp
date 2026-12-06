@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 11:12:21",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:e9a35d4a1",
+  "item": "w-20261128-ac5c",
+  "occurred_at": "2026-12-06",
+  "summary": "Driver accepts the radio's 0x1980-byte clone (old size check would fail every real read at the end); ranges end at 0x1980; writing disabled until a CS-41S write is captured; never sends E8. Offline tests; 806 Python tests pass."
+}
