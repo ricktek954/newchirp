@@ -1079,6 +1079,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261125-38b3 bug | awaiting_user | normal:** PROGRAMBFGMR unanswered on Windows COM3
   Windows 11 (26300), 1.0.71, COM3: read got no reply at all to PROGRAMBFGMR within 1.5 s (no echo). Cable/port/seating.
   Source: `email triage 2026-11-25` INBOX:976
+- **#w-20261206-16d4 bug | awaiting_user | normal:** Every handshake answered by a single 00 byte within 10 ms (macOS)
+  macOS 27.2.1, 1.0.86, /dev/cu and /dev/tty.usbserial-110. Three reads (two as UV-5G Mini, one as UV-5G Plus): PROGRAMGMRS got '00 c0 80 00 00 00 00' / '00 80 00', PROGRAMCOLOR '00', PROGRAMBFGMRS05U '00', all within 0.01 s. Zero bytes and framing junk at once, for two different magics, look like the cable's receive line held low (plug not fully seated or radio off), not a radio reply (ack is 06). Setup cause suspected; same family as UV-5G Mini molding case w-20261203-c66e.
+  Source: `email` mailbox UID 1284
 
 ### X1 Pro GMRS
 
