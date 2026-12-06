@@ -709,7 +709,7 @@ Last updated: 2026-11-20
 - Evidence: Yaesu FTX-1 CAT reference and public `cat-ftx1` commit
   `e77b599dbb27eff5b4bd49c01a689989cfcc9495`
 - Driver SHA-256:
-  `b9b914f2443ac19d1fe1a73f5825c1ed4bb5916ece446d8118264a5f5679415f`
+  `ea3c29c63fdc7a38e312bfd5e0310545772b0584333fec49af3168a58bfa0334`
 - Hardware validation: none
 - 1.0.48 field correction: active-channel selection now reads with `MC0;`
   and sends `MC0nnnnn;` without waiting for a nonexistent response.
@@ -733,8 +733,14 @@ Last updated: 2026-11-20
   Programmer fixed; tone storage through `MC`+`CT`/`CN` still unconfirmed.
 - Hardware so far: frequency, name and repeater shift written and read back
   on a real radio (not yet power-cycled); tones not yet confirmed.
-- Next milestone: tone write and read-back on hardware after a power cycle,
-  then empty-memory behavior
+- 2026-12-06 erase (field report, Windows 1.0.87, mailbox UID 1308, radio
+  ID 0840): a 25-channel CSV written over 62 stored channels stopped at
+  channel 5, because clearing a memory sent `MW` with frequency 0 and the
+  radio answered `?;`. The CAT reference has no erase command. Desktop and
+  Web Programmer now keep such a channel, finish the write and list it
+  ("cannot erase a memory over CAT"); the owner erases it on the radio.
+- Known limitation: channels cannot be erased over CAT.
+- Next milestone: tone write and read-back on hardware after a power cycle
 - Precedence (2026-11-28): upstream CHIRP after the pin adds a clone-mode
   `Yaesu_FTX-1` driver with the same ID. NewChirp's live CAT driver keeps
   the ID and replaces it on any pin (`test/newchirp_precedence_test.py`).

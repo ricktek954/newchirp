@@ -408,10 +408,18 @@ class YaesuFTX1Radio(
             )
         if memory.empty:
             current = self._memory_read(number)
-            if current is not None:
-                frequency = int(current[7:16])
-                if frequency > 0:
-                    self._memory_write(number, 0, "4", "0", "0")
+            if current is not None and int(current[7:16]) > 0:
+                # The radio answers "?;" to MW with frequency 0 (mailbox
+                # UID 1308) and the CAT reference lists no erase command,
+                # so a stored channel cannot be cleared from here. Leave it
+                # and say so; the bridge reports it with the write.
+                error = errors.RadioError(
+                    "The FTX-1 cannot erase a memory over CAT, so channel "
+                    "%i was left as it is. Erase it on the radio if you "
+                    "don't want it" % number)
+                error.newchirp_delete_refused = True
+                error.channel_name = self._tag_read(number)
+                raise error
             return
 
         shift = "1" if memory.duplex == "+" else (

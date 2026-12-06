@@ -2461,11 +2461,27 @@ def headless_live_adapter(live_radio):
         def sync_out(self):
             start, end = self._features.memory_bounds
             written = []
+            # Channels the radio kept because it cannot erase over its
+            # control protocol (the driver marks the error), reported with
+            # the write instead of stopping it (FTX-1, mailbox UID 1308).
+            self.delete_refused = []
             for number in range(start, end + 1):
                 memory = self.get_memory(number)
                 try:
                     if memory.empty:
-                        self._live_radio.erase_memory(number)
+                        try:
+                            self._live_radio.erase_memory(number)
+                        except errors.RadioError as exc:
+                            if not getattr(exc, "newchirp_delete_refused",
+                                           False):
+                                raise
+                            self.delete_refused.append({
+                                "location": number,
+                                "name": getattr(exc, "channel_name", ""),
+                                "reason": str(exc).rstrip("."),
+                                "deleteRefused": True,
+                                "skipped": True,
+                            })
                     else:
                         self._live_radio.set_memory(memory)
                         written.append(memory.dupe())
@@ -3906,6 +3922,7 @@ def main():
                     radio.sync_out()
                 finally:
                     watchdog.set()
+                skipped.extend(getattr(radio, "delete_refused", None) or [])
                 # Drivers that send only changed blocks set this to 0 when
                 # nothing differed from the read.
                 nothing_written = getattr(
