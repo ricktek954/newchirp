@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 11:34:37",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:ba08a2ae1",
+  "item": "w-20261206-3ad0",
+  "occurred_at": "2026-12-06",
+  "summary": "Compat override: fully 0xFF record reads as empty; next write's erase clears the stale occupied bit; slot programmable again; other damage still raised. 5 new tests (2 fail without the override); 811 Python tests pass. Offline only."
+}

@@ -47,6 +47,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261205-886c bug | fix_committed | normal:** Linux: right-hand side of the window off screen
   Linux X11 1.0.87: layout cut off at the right. Window opened at 1280x720 without a screen clamp, and a restored size stayed as the view's minimum. Also asked how to set scan/skip (Scan column Include/Skip).
   Source: `email` mailbox:UID 1272
+- **#w-20261206-3ad0 bug | fix_committed | normal:** Channel marked in use with an erased (all FF) record cannot be decoded
+  Linux 1.0.88: every read reports 'Some channels couldn't be decoded' for channel 200 (unknown ctcss tone value: ff); the whole record is 0xFF but its occupied bit is set, likely from a supply-voltage drop at the end of an earlier write. The bridge protects the slot, so it cannot be reprogrammed.
+  Source: `email` mailbox UID 1289
 
 ### AT-D168UV
 

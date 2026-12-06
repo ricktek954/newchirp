@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-06 11:32:08",
+  "kind": "bug",
+  "manufacturer": "AnyTone",
+  "model": "778UV VOX",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1289",
+  "status": "fix_committed",
+  "summary": "Linux 1.0.88: every read reports 'Some channels couldn't be decoded' for channel 200 (unknown ctcss tone value: ff); the whole record is 0xFF but its occupied bit is set, likely from a supply-voltage drop at the end of an earlier write. The bridge protects the slot, so it cannot be reprogrammed.",
+  "title": "Channel marked in use with an erased (all FF) record cannot be decoded",
+  "uid": "w-20261206-3ad0"
+}
