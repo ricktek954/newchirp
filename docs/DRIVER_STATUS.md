@@ -105,7 +105,7 @@ Last updated: 2026-11-20
 | Icom IC-746PRO | `drivers/newchirp_icom_ic746pro.py` | Icom CI-V serial, 9600 8N1 | Stock IC-746 family logic | Stock IC-746 family logic | Stock IC-746 family logic | Experimental model profile |
 | Icom ID-50 | `drivers/newchirp_icom_id50_id52.py` | Icom `IcomCloneFormat3` serial, 9600 8N1 | Yes, physical image verified | Disabled | Hidden | Experimental |
 | Icom ID-52 | `drivers/newchirp_icom_id50_id52.py` | Icom `IcomCloneFormat3` serial, 9600 8N1 | Yes, transport verified | Disabled | Hidden | Experimental |
-| Icom IC-41S | `drivers/newchirp_ic41s.py` | Legacy Icom clone serial, 9600 8N1 | Yes, hardware pending | Yes, experimental | Hidden | Experimental |
+| Icom IC-41S | `drivers/newchirp_ic41s.py` | Legacy Icom clone serial, 9600 8N1 | Yes, hardware pending | Disabled until a CS-41S write is captured | Hidden | Experimental |
 | Kenwood TM-D710P / TM-D710GP | `drivers/newchirp_tmd710.py` | CHIRP TM-D710/TM-D710G clone serial | Hardware-read via rear PC port on one TM-D710A | Hardware write succeeded with 8-character names | Stock driver | Identity compatibility; read-back pending |
 | Kenwood TM-V71A/E (clone mode) | `drivers/newchirp_tmv71.py` | MCP-2A clone serial, 8N1 RTS/CTS, probed baud, `0M PROGRAM` + 256-byte `R` blocks to 0x7EFF | Yes, replay-tested | Disabled | Body settings, Sky Command removed | Experimental read-only |
 | Alinco DR-735 (T/E/R/J) | Pinned CHIRP `alinco_dr735t.py` with `drivers/newchirp_alinco_dr735.py` | DR-735 Memory Editor serial, 38400 8N1, echoed `AL~` lines on the rear LEFT speaker jack | 1000 common + 414 extended channels, VFO/settings/DTMF blocks kept; replay-tested | 1000 common channels with per-model band check; extended channels read-only | Not exposed yet | Experimental; hardware pending |
@@ -3003,9 +3003,10 @@ Last updated: 2026-11-20
   transfer.
 - Transport: legacy Icom clone serial with hexadecimal `E4` payloads,
   checksums, 9600 8N1 normal speed, and the `Icom Inc.` end frame.
-- Image: model header `29280000`, map revision 1, 16-byte records, decoded
-  size `0x7D80`.
-- Implemented: full-image read and write, RX frequency, exact split TX
+- Image: model header `29280000`, map revision 1, 16-byte records. The
+  radio clones `0x0000`-`0x197F` (6,528 bytes); CS-41S files are `0x7D80`
+  bytes with zero padding. The driver accepts both.
+- Implemented: full-image read, RX frequency, exact split TX
   frequency, eight-character names, empty channels, and channel-count-aware
   memory bounds.
 - Preserved without editing: tone words, channel flag bits other than active
@@ -3017,14 +3018,16 @@ Last updated: 2026-11-20
   populated sample ICF SHA-256
   `eb3dd05b5e4add4bcfeeddb6de8e86f1e2c6cdb2785469b71750891d608ddb9a`.
 - Driver SHA-256:
-  `4eea212446ffa7a45afb658375f63173244da51d354b9b1c7d4a698669aa82ef`
-- Read/write state: both enabled for this experimental driver.
+  `bfe3e1ff132acfd8423086a089d2681f3a65c9af1e8ab141b9f4e83f95b74336`
+- Read/write state: read enabled; write disabled (`NEWCHIRP_WRITE_DISABLED`,
+  Web Programmer `readOnly`) because no CS-41S write session has been
+  captured.
 - Hardware validation: none. Offline tests cover CPS image parsing, channel
   editing, split operation, empty channels, model matching, and preservation
   of unknown tone bytes.
-- Next milestone: capture an unedited physical read, compare it byte-for-byte
-  with CS-41S, edit one simplex and one split channel, write them, and verify
-  the result with both CS-41S and NewChirp.
+- Next milestone: a NewChirp read on the owner's radio compared with a
+  CS-41S read; a serial capture of CS-41S writing the radio; then enable
+  writing and verify one simplex and one split channel after a power cycle.
 - Website catalog: listed as experimental in New Experimental Radio Support.
 - First physical attempt (2026-11-28, ledger `w-20261128-ac5c`, mailbox
   UID 1090): the cable echoed the identify frame and the radio sent nothing.
@@ -3048,6 +3051,16 @@ Last updated: 2026-11-20
   RTS, and waits up to 1 s per read (`NEWCHIRP_READ_TIMEOUT`). The capture
   also shows CS-41S switching to 38400 with `E8` frames and 48 `FE` before
   E2; NewChirp stays at 9600, which CS-41S also supports. Offline-tested.
+- E8 and clone size resolved (2026-12-06, same captures, SHA-256
+  `2216cf40...` ADJ read, `090a61d2...` ADJ adjust): CS-41S ADJ reads the
+  whole clone at 9600 with DTR set, no fill and no `E8`, so 9600 needs no
+  speed switch and DTR was not the blocker (the 250 ms wait was). `E8` is
+  also the radio's alignment command, so NewChirp never sends it. The radio
+  sends only `0x0000`-`0x197F` before E5, and the driver rejected any image
+  that was not `0x7D80` bytes, so a successful read would still have failed
+  at the end; it now accepts the radio's size. Write ranges now end at
+  `0x1980`, and writing is disabled until a CS-41S write is captured. See
+  `docs/IC41S_PROTOCOL.md`. Offline-tested.
 
 ### Midland MXT295
 

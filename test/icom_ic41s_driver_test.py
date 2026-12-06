@@ -41,8 +41,8 @@ def _record(rx_hz, tx_hz, name, flags=0x58, tones=(0x8000, 0x8000)):
     )
 
 
-def _image(records, include_zones=True):
-    image = bytearray(0x7D80)
+def _image(records, include_zones=True, size=0x7D80):
+    image = bytearray(size)
     start = 0x240 if include_zones else 0x178
     cursor = start
     for record in records:
@@ -158,16 +158,18 @@ class IcomIC41SDriverTest(unittest.TestCase):
         radio.process_mmap()
         return radio
 
-    def test_driver_is_registered_as_experimental_read_write(self):
+    def test_driver_is_registered_as_experimental_read_only(self):
         self.assertEqual(self.radio_class.__name__, "IcomIC41SRadio")
         self.assertEqual(self.radio_class.get_model(), MODEL_ID)
-        self.assertEqual(self.radio_class._ranges, [(0, 0x7D80, 16)])
+        # The radio clones 0x0000-0x197F (owner captures, UIDs 1269/1271).
+        self.assertEqual(self.radio_class._ranges, [(0, 0x1980, 16)])
+        # No CS-41S write has been captured.
+        self.assertTrue(self.radio_class.NEWCHIRP_WRITE_DISABLED)
         self.assertFalse(self.radio_class._can_hispeed)
         self.assertFalse(self.radio_class._raw_frames)
         prompts = self.radio_class.get_prompts()
         self.assertIn("experimental", prompts.experimental.lower())
-        self.assertIn("Reading and writing are enabled", prompts.experimental)
-        self.assertIn("backup", prompts.pre_upload.lower())
+        self.assertIn("reads the radio only", prompts.experimental)
 
     def test_serial_lines_and_wait_match_the_cs41s_capture(self):
         # CS-41S capture (UIDs 1269, 1271): SET_RTS, CLR_DTR, and the E1
@@ -340,7 +342,9 @@ class IcomIC41SDriverTest(unittest.TestCase):
         self.assertEqual(restored.get_memory(1).name, "INITIAL")
 
     def test_clone_download_uses_legacy_icf_frames(self):
-        image = _image([_record(476425000, 477175000, "CLONE", flags=0x70)])
+        image = _image(
+            [_record(476425000, 477175000, "CLONE", flags=0x70)],
+            size=0x1980)
         serial = FakeLegacyIcomSerial(image)
         radio = self.radio_class(serial)
         radio.status_fn = None
@@ -354,10 +358,34 @@ class IcomIC41SDriverTest(unittest.TestCase):
         commands = _commands(serial.writes)
         self.assertEqual(commands[:2], [0xE0, 0xE2])
 
+    def test_download_accepts_the_radios_0x1980_byte_clone(self):
+        # Both owner captures: the radio sends 408 16-byte E4 frames
+        # (0x0000-0x197F) and then E5; CHIRP trims the image to that size.
+        # The driver used to reject anything but the 0x7D80 CPS file size.
+        image = _image(
+            [_record(476425000, 476425000, "RADIO")], size=0x1980)
+        serial = FakeLegacyIcomSerial(image)
+        radio = self.radio_class(serial)
+        radio.status_fn = None
+
+        radio.sync_in()
+
+        self.assertEqual(len(radio.get_mmap().get_packed()), 0x1980)
+        self.assertEqual(radio.get_memory(1).name, "RADIO")
+
+    def test_rejects_an_image_of_another_size(self):
+        from chirp import errors, memmap
+
+        radio = self.radio_class(None)
+        radio._mmap = memmap.MemoryMapBytes(
+            _image([_record(476425000, 476425000, "SHORT")], size=0x1000))
+        with self.assertRaises(errors.InvalidDataError):
+            radio.process_mmap()
+
     def test_requests_match_cs41s_identify_and_fill(self):
         # CS-41S Rev. 1.3 (Ghidra 2026-12-01): 12 FE bytes, then
         # FE FE EE EF E0 29 28 00 00 FD; E2 gets the same fill and model.
-        image = _image([_record(476425000, 476425000, "CLONE")])
+        image = _image([_record(476425000, 476425000, "CLONE")], size=0x1980)
         serial = FakeLegacyIcomSerial(image)
         radio = self.radio_class(serial)
         radio.status_fn = None
@@ -376,7 +404,7 @@ class IcomIC41SDriverTest(unittest.TestCase):
     def test_upload_data_frames_have_no_extra_fill(self):
         from chirp import memmap
 
-        image = _image([_record(476425000, 476425000, "CLONE")])
+        image = _image([_record(476425000, 476425000, "CLONE")], size=0x1980)
         serial = FakeLegacyIcomSerial(image)
         radio = self.radio_class(serial)
         radio.status_fn = None
@@ -392,7 +420,7 @@ class IcomIC41SDriverTest(unittest.TestCase):
     def test_clone_upload_waits_for_legacy_clone_ok(self):
         from chirp import chirp_common
 
-        image = _image([_record(476425000, 476425000, "CLONE")])
+        image = _image([_record(476425000, 476425000, "CLONE")], size=0x1980)
         serial = FakeLegacyIcomSerial(image)
         radio = self.radio_class(serial)
         radio.status_fn = None

@@ -54,18 +54,117 @@ FE x12  FE FE EE EF E3 29 28 00 00 FD     clone in (PC to radio)
 ```
 
 E4 data frames use other fill counts (`+0x18`, `+0x1C`; the speed setup sets
-`+0x18` to 0) and E5 has none. The `E8` speed-change frames in the same
-function are built into a temporary string and discarded, so normal-speed
-cloning never sends them. NewChirp sends the same E0/E2/E3 bytes (driver
-`_FillPipe`, `_id_query_with_model`) and leaves E4/E5 unchanged. CHIRP's
-default identify (two FE and four zero bytes) went unanswered on a radio
-that CS-41S reads through the same interface (mailbox UIDs 1090, 1151,
-1159).
+`+0x18` to 0) and E5 has none. The static analysis found the `E8`
+speed-change frames in the same function built into a temporary string and
+discarded on the normal-speed path. The owner's captures (below) show
+CS-41S does send `E8` on the high-speed path; the normal-speed claim is
+still static-only, because no capture of CS-41S at normal speed exists.
+NewChirp sends the same E0/E2/E3 bytes (driver `_FillPipe`,
+`_id_query_with_model`) and leaves E4/E5 unchanged.
 
 The CPS serial settings are 9600 8N1 for normal cloning and 38400 8N1 for high
-speed. NewChirp initially uses normal speed only. The initial image reports
-model header `29280000`, map revision `1`, 16-byte ICF records, and a decoded
-image size of `0x7D80` bytes.
+speed. NewChirp uses normal speed only and never sends `E8` (see "E8 and
+clone speed"). The initial image reports model header `29280000`, map
+revision `1`, 16-byte ICF records, and a decoded image size of `0x7D80`
+bytes. That is the CS-41S file size, not the radio's: see "Clone size".
+
+## Owner captures (2026-12-05)
+
+An IC-41S owner (mailbox UIDs 1269 and 1271; ledger `w-20261128-ac5c`) ran
+a Windows serial-port monitor while Icom's programs read the radio through
+the same level-converter cable that NewChirp used. The radio identifies as
+`29 28 01 00`, "IC-41S 15092011 Icom Aust" (80-channel narrowband
+Australian conversion). Evidence (not committed):
+
+| File | SHA-256 | Content |
+| --- | --- | --- |
+| `cs41ascii.txt` (UIDs 1269, 1271) | `c10361e251efc783…` | CS-41S Rev. 1.3 reading the radio |
+| `cs41adj-read.txt` (UID 1271) | `2216cf40ce0b2417…` | CS-41S ADJ Rev. 1.1 reading the radio |
+| `cs41adj-modn-modratio.txt` (UID 1271, UTF-16) | `090a61d2d544ef0a…` | ADJ read, then MOD N / MOD ratio slider changes |
+| `newchirpascii.txt` (UIDs 1269, 1271) | `4a66a32bec56eeb2…` | NewChirp 1.0.84 identify attempt |
+| `cs41files.zip` (UID 1271) | `63e46d9d5458a44f…` | the four files above |
+
+Each capture's single CS-41S or ADJ session was decoded from
+`IOCTL_SERIAL_SET_BAUD_RATE`, `SET/CLR_DTR/RTS`, `Write` and `Read`
+records. Every frame the PC sends comes back first as a cable echo.
+
+CS-41S read (`cs41ascii.txt`). The port is reopened for each step with RTS
+set and DTR cleared:
+
+```text
+38400  FE x20 EE EF E8 29 28 00 00 01 32 37 FD   echo only
+ 9600  FE FE  EE EF E8 29 28 00 00 55 30 30 FD   echo only
+38400  (first E8 again)                          echo only
+ 9600  FE x14 EE EF E0 29 28 00 00 FD            E1 reply after ~300 ms:
+       FE FE EF EE E1 29 28 01 00 50 00 "IC-41S 15092011 Icom Aust" ... FD
+38400  (first E8 again)                          echo only
+ 9600  FE FE  EE EF E8 29 28 00 00 55 30 30 FD   echo only
+ 9600  FE x20 EE EF E8 29 28 00 00 01 30 39 FD   echo only
+38400  FE x50 EE EF E2 29 28 00 00 FD            radio sends 408 E4 frames
+       (0x0000-0x197F, 16 bytes each) and E5 "Icom Inc.98" in 5.8 s
+```
+
+The radio never answers an `E8`. It answers `E0` at 9600, and after the
+last `E8` (sent at 9600) it answers `E2` at 38400. That `E8` therefore
+switches the radio to 38400, and 48 fill bytes before `E2` is the
+high-speed fill count found statically. This session is CS-41S's high-speed
+path.
+
+CS-41S ADJ read (`cs41adj-read.txt`). One port open at 9600, RTS **and DTR
+set**, no fill and no `E8`:
+
+```text
+9600  FE FE EE EF E0 29 28 00 00 FD   E1 reply after ~300 ms
+9600  FE FE EE EF E2 29 28 01 00 FD   radio sends 408 E4 frames
+      (0x0000-0x197F) and E5 in 22 s, all at 9600
+```
+
+ADJ then uses `E8 29 28 01 00 <register> <two hex digits> FD` frames to
+read and set alignment values (for example registers `03`, `09`-`14` while
+the MOD N and MOD ratio sliders move). So `E8` is the radio's general
+setting command, not only a speed switch.
+
+NewChirp 1.0.84 (`newchirpascii.txt`): one 9600 open with RTS and DTR set,
+`FE x14 EE EF E0 29 28 00 00 FD`, the cable echo, and nothing more. The log
+ends 0.12 s after the port opened. The driver read with a 250 ms timeout,
+shorter than the radio's ~300 ms reply delay.
+
+## E8 and clone speed
+
+Resolved 2026-12-06 from the captures above:
+
+- The radio clones at 9600 without any `E8`: the ADJ session reads the full
+  clone that way. High speed is optional, and NewChirp stays at 9600.
+- NewChirp never sends `E8`. It is the radio's adjustment command as well
+  as the speed switch, and its parameters other than `01` are alignment
+  registers; sending one by mistake could change the radio's calibration.
+- Neither DTR nor the fill decides whether the radio answers: ADJ holds DTR
+  high and sends no fill, and the radio answers. The 1.0.84 failure fits the
+  250 ms read timeout. Since 1.0.86 the driver clears DTR as CS-41S does and
+  waits 1 s (`NEWCHIRP_READ_TIMEOUT`); either change alone may be enough.
+- The radio ignores the second model word in requests: CS-41S sends
+  `29 28 00 00`, ADJ sends `29 28 01 00`, and both get the clone.
+
+## Clone size
+
+The radio sends `0x0000`-`0x197F` (6,528 bytes, 408 records) and then E5,
+in both captures. CHIRP's `icf` reader truncates the image at E5, so the
+driver accepts a `0x1980`-byte image from the radio as well as a
+`0x7D80`-byte CS-41S file. Before 2026-12-06 it accepted only `0x7D80`, so
+even a successful transfer would have ended with "IC-41S image is 6528
+bytes; expected 32128". In the owner's CS-41S backup (UID 1159, SHA-256
+`d3dc668baa307844…`), all bytes from `0x1980` on are `00`, so CS-41S pads
+its files. The radio image places the zone table and 128 channel records
+from `0x0240` and the settings signature at `0x0D40`, which
+`_find_channel_layout` handles.
+
+Write range: no capture contains an `E3` session, so how CS-41S writes
+(range, pacing, acknowledgements) is unknown. A written summary that came
+with UID 1271 describes a write from `0x0100` to `0x1970` with an `FB`
+acknowledgement every eight records, but no capture backs it. The driver's
+`_ranges` now end at `0x1980` instead of sending CS-41S padding past the
+radio's memory, and writing is disabled (`NEWCHIRP_WRITE_DISABLED`, Web
+Programmer `readOnly`) until a CS-41S write is captured and checked.
 
 ## Image layout
 
@@ -98,7 +197,18 @@ and eight-character private-channel names.
 
 ## Validation limits
 
-No physical IC-41S image or transfer capture was available. The driver is
-therefore experimental and read/write enabled with backup-first warnings.
-Hardware validation must compare a full unedited download with CS-41S, then
-change one simplex and one split channel and verify both with a readback.
+Physical evidence so far: the owner's CS-41S backup (UID 1159) and the
+2026-12-05 serial captures of CS-41S and CS-41S ADJ reading the radio. No
+NewChirp read has completed on hardware yet, and no write session has been
+captured. The driver is experimental and read-only.
+
+Next steps:
+
+1. A NewChirp read on the owner's radio (macOS 1.0.86+ for the 1 s wait;
+   the next builds for the clone-size fix), compared with a CS-41S read
+   made the same day.
+2. A serial-monitor capture of CS-41S **writing** the radio, set to normal
+   speed if the option exists, to recover the write range, pacing and
+   acknowledgements.
+3. Then enable writing, change one simplex and one split channel, and
+   verify both with a readback after a power cycle.

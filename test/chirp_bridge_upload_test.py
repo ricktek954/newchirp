@@ -645,7 +645,8 @@ class UploadHandshakeTest(unittest.TestCase):
         self.assertEqual(flagged, sorted([
             "AnyTone_AT-D168UV", "AnyTone_AT-D878UVII_Plus",
             "Binqi_BQ-889_Analog_Probe",
-            "Connect_Systems_CS750", "Icom_IC-F50V_F60V", "Icom_IC-F50V_F60V_Capture",
+            "Connect_Systems_CS750", "Icom_IC-41S",
+            "Icom_IC-F50V_F60V", "Icom_IC-F50V_F60V_Capture",
             "Icom_ID-50", "Icom_ID-52",
             "KSUN_UV-K60-Plus", "Kenwood_TK-3401D",
             "QYT_KT-780_Plus_UHF", "QYT_KT-780_Plus_VHF",

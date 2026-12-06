@@ -36,7 +36,12 @@ LOG = logging.getLogger(__name__)
 MODEL_ID = b"\x29\x28\x00\x00"
 MODEL_FIELD = "\x29\x28\x00\x00"
 END_FRAME = "Icom Inc."
+# CS-41S files (.icf/.ics) hold 0x7D80 bytes, but the radio clones only
+# 0x0000-0x197F and then sends E5: 408 16-byte E4 frames in both owner
+# captures (CS-41S at 38400 and CS-41S ADJ at 9600, mailbox UIDs 1269 and
+# 1271). Everything after 0x1980 in the owner's CS-41S backup is zero fill.
 MEM_SIZE = 0x7D80
+RADIO_SIZE = 0x1980
 BLOCK_SIZE = 16
 
 # The serialized zone table is 200 bytes when the CPS emits channel data.
@@ -169,9 +174,13 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
     MODEL = "IC-41S"
     BAUD_RATE = 9600
     _model = MODEL_FIELD
-    _memsize = MEM_SIZE
+    _memsize = RADIO_SIZE
     _endframe = END_FRAME
-    _ranges = [(0x0000, MEM_SIZE, BLOCK_SIZE)]
+    _ranges = [(0x0000, RADIO_SIZE, BLOCK_SIZE)]
+    # No capture shows CS-41S writing (the owner's files contain no E3
+    # session), so the write range, pacing and acknowledgements are
+    # unproven. Reading only until a CS-41S write is captured.
+    NEWCHIRP_WRITE_DISABLED = True
     _can_hispeed = False
     _raw_frames = False
     _highbit_flip = False
@@ -179,10 +188,13 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
     # an IC-41S that CS-41S reads ignored the all-zero query (UIDs 1090,
     # 1151, 1159).
     _id_query_with_model = True
-    # Serial monitor capture of CS-41S reading the radio (UIDs 1269, 1271):
-    # the port is opened with RTS set and DTR cleared, and the radio's E1
-    # identify reply starts about 320 ms after the E0 request. NewChirp held
-    # DTR high and waited 250 ms per byte, so it saw only the cable echo.
+    # Serial monitor captures (UIDs 1269, 1271): CS-41S opens the port with
+    # RTS set and DTR cleared, and the radio's E1 identify reply starts
+    # about 300 ms after the E0 request. NewChirp waited 250 ms and saw only
+    # the cable echo. CS-41S ADJ reads the same radio with DTR set, so the
+    # wait is the likely cause; DTR follows CS-41S anyway. NewChirp stays at
+    # 9600 and never sends E8, which is also the radio's alignment command
+    # (docs/IC41S_PROTOCOL.md, "E8 and clone speed").
     WANTS_DTR = False
     WANTS_RTS = True
     NEWCHIRP_READ_TIMEOUT = 1.0
@@ -207,10 +219,9 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
             "Icom IC-41S support is experimental. The clone transport and "
             "22-byte channel records were recovered from CS-41S Cloning "
             "Software Rev. 1.3, but this driver has not been validated on "
-            "physical hardware. Reading and writing are enabled at your own "
-            "risk. Download and save an unedited backup first, and do not "
-            "upload unless the frequencies, names, duplex/split settings, "
-            "and channel order all look correct.\n"
+            "physical hardware. NewChirp reads the radio only; writing stays "
+            "disabled until a CS-41S write session has been captured and "
+            "checked. Save the unedited image as a backup.\n"
         )
         prompts.info = (
             "Use an Icom OPC-478/U/UC programming cable in the [SP] jack. "
@@ -226,8 +237,8 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
             "3. Turn the radio on with [VOL].\n"
             "4. Close CS-41S and any other program using the serial port.\n"
             "5. Read the radio and save the unedited image as a backup.\n\n"
-            "Verify channel order, RX/TX frequencies, split operation, and "
-            "8-character labels before enabling upload."
+            "Check channel order, RX/TX frequencies, split operation and "
+            "8-character labels against CS-41S."
         )
         prompts.pre_upload = (
             "Experimental IC-41S write. Keep the backup image from your first "
@@ -260,10 +271,10 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
 
     def process_mmap(self):
         image = self._mmap.get_packed()
-        if len(image) != MEM_SIZE:
+        if len(image) not in (RADIO_SIZE, MEM_SIZE):
             raise errors.InvalidDataError(
-                "IC-41S image is %i bytes; expected %i"
-                % (len(image), MEM_SIZE)
+                "IC-41S image is %i bytes; expected %i from the radio or %i "
+                "from a CS-41S file" % (len(image), RADIO_SIZE, MEM_SIZE)
             )
         self._channel_start, self._channel_count = _find_channel_layout(image)
         self._memsize = len(image)
