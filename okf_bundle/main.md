@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T16:37:54Z"
+timestamp: "2026-12-06T19:48:00Z"
 concept_id: main
 language: dart
 ---
@@ -292,6 +292,7 @@ language: dart
 | related | [legendItem](/main/legendItem.md) |
 | related | [_settingsMessage](/main/settingsMessage.md) |
 | related | [_buildRadioSettings](/main/buildRadioSettings.md) |
+| related | [_buildRadioSettingsList](/main/buildRadioSettingsList.md) |
 | related | [_buildRadioSettingsGroup](/main/buildRadioSettingsGroup.md) |
 | related | [_buildRadio](/main/buildRadio.md) |
 | related | [build](/main/build.md) |

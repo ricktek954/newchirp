@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T11:39:34Z"
+timestamp: "2026-12-06T19:46:27Z"
 concept_id: chirp_bridge/channel_radio_for
 language: python
 ---
@@ -38,7 +38,7 @@ Return the radio object that owns channel memories.
 | `zone` | `—` | `None` |
 
 ## Source
-Lines 2865–2867 in `chirp_bridge.py`
+Lines 2881–2883 in `chirp_bridge.py`
 
 ## Relationships
 

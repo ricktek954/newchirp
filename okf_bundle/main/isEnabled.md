@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T16:37:54Z"
+timestamp: "2026-12-06T19:48:00Z"
 concept_id: main/isEnabled
 language: dart
 ---
@@ -23,7 +23,7 @@ boolisEnabled(_SelectAllChannelsIntent intent)
 ```
 
 ## Source
-Lines 11912–11912 in `main.dart`
+Lines 11961–11961 in `main.dart`
 
 ## Relationships
 

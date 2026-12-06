@@ -5,7 +5,7 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1796575004074290000,
+      "mtime_ns": 1796585827891987799,
       "hash": "a0f8161b17c3d324a442a455f2488ebdbfe774688e80b27783904daf5cb4110f",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
@@ -142,7 +142,7 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1796575004038582432,
+      "mtime_ns": 1796585827844013631,
       "hash": "a04246eca57bfb3823b2485578cdebcf1f64ad98252cddc7e4bae4610630aa99",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
@@ -273,7 +273,7 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1796575004049717971,
+      "mtime_ns": 1796585827855168759,
       "hash": "2bead0d926ffd9ea5d911533ec74fbc13b9839bd5f066bcf0743436d45fd3dbb",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
@@ -404,7 +404,7 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1796575004063617333,
+      "mtime_ns": 1796585827877665390,
       "hash": "a9032362da72f04c675b642aef4303aeee3b7148597768165578467a590e057a",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
@@ -1268,8 +1268,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1796575074341401115,
-      "hash": "60683b92c9861f1e091f4de62d9cadba80d2b6abafbe528e8f719cfafc1fd707",
+      "mtime_ns": 1796586480908959671,
+      "hash": "f99239353fcf8978066d59c151f3c375a66a42943306e5540e1537c8972bc8ed",
       "concept_ids": [
         "main",
         "main/WindowCloseListener",
@@ -1523,6 +1523,7 @@
         "main/buildUsFrequencyReference",
         "main/settingsMessage",
         "main/buildRadioSettings",
+        "main/buildRadioSettingsList",
         "main/buildRadioSettingsGroup",
         "main/buildRadio",
         "main/didUpdateWidget",
@@ -2204,7 +2205,7 @@
       "type": "Module",
       "resource": "main.dart",
       "render_hash": "stale",
-      "edge_hash": "d77abec01c805ed735916cbf2cf6377831c713f0c59bcb0b060a57c32c65a88e",
+      "edge_hash": "9b7dc7ef452a78671e127936dd2153998140a6fe09a8116fea1213e740bb4128",
       "enriched": false
     },
     "main/WindowStateManager": {
@@ -12062,7 +12063,15 @@
       "render_hash": "stale",
       "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
       "enriched": false
+    },
+    "main/buildRadioSettingsList": {
+      "concept_id": "main/buildRadioSettingsList",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-06T16:37:56Z"
+  "generated_at": "2026-12-06T19:48:02Z"
 }
