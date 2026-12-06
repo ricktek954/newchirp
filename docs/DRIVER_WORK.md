@@ -726,6 +726,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-d2f3 enhancement | open | normal:** Edit a channel field (e.g. power) directly in the channel table row
   Suggested by the 5RH Pro zone-comment reporter: change values such as power from the row (right-click or cell edit) without opening the channel. Today: multi-select + Edit selected properties.
   Source: `email` mailbox UID 1290
+- **#w-20261206-1ef0 enhancement | fix_committed | normal:** Reopen the last session's tabs at startup
+  Owner of three radios asked for sticky tabs. Tabs reopen from their CSV/XML file or the radio image kept for them; unsaved edits are not restored; reopened tabs need a fresh read before writing; switch in the tab strip menu. Quit now asks when tabs have unsaved changes or a transfer is running.
+  Source: `email` mailbox UID 1288
 
 ### Desktop app
 
