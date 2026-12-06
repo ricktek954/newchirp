@@ -2537,24 +2537,106 @@ def live_memory_matches(expected, actual):
     return True
 
 
+# Seconds to wait before reading a channel back again, so a late reply to
+# the previous command arrives and can be discarded.
+LIVE_VERIFY_RETRY_DELAY = 0.5
+LIVE_VERIFY_ATTEMPTS = 3
+
+
+def _live_reread(live_radio, number):
+    """Read one live channel again, from the radio and not the cache."""
+    cache = getattr(live_radio, "_memcache", None)
+    if isinstance(cache, dict):
+        cache.pop(number, None)
+    if LIVE_VERIFY_RETRY_DELAY:
+        time.sleep(LIVE_VERIFY_RETRY_DELAY)
+    pipe = getattr(live_radio, "pipe", None)
+    reset = getattr(pipe, "reset_input_buffer", None)
+    if callable(reset):
+        try:
+            reset()
+        except Exception:
+            pass
+    return live_radio.get_memory(number)
+
+
+def _live_readback(live_radio, number, matches):
+    """Read a written channel back, retrying a mismatch or a failed read.
+
+    Returns "ok", "different" (every readback came back but differed) or
+    "unreadable" (at least one readback failed and none matched).
+    Kenwood live commands give up after one second and return a partial
+    reply; a channel name cut short that way used to be reported as a
+    channel the radio "did not retain" (2026-12-05 TM-V71 report, mailbox
+    UID 1282: five timeouts, five such channels after a 410-channel write).
+    """
+    read_failed = False
+    for attempt in range(LIVE_VERIFY_ATTEMPTS):
+        try:
+            if attempt == 0:
+                actual = live_radio.get_memory(number)
+            else:
+                actual = _live_reread(live_radio, number)
+        except Exception as exc:
+            logging.getLogger("newchirp.bridge").warning(
+                "Channel %s readback failed: %s", number, exc)
+            read_failed = True
+            continue
+        if matches(actual):
+            return "ok"
+    return "unreadable" if read_failed else "different"
+
+
 def verify_live_write(live_radio, memories, cleared):
     """Read back live memories so a rejected write cannot report success."""
     failures = []
+    unreadable = []
+
+    def check(number, matches, label):
+        result = _live_readback(live_radio, number, matches)
+        if result == "different":
+            failures.append(label)
+        elif result == "unreadable":
+            unreadable.append("channel %i" % number)
+
     for expected in memories:
-        actual = live_radio.get_memory(expected.number)
-        if not live_memory_matches(expected, actual):
-            failures.append("channel %i" % expected.number)
-    for number in cleared:
-        if not live_radio.get_memory(number).empty:
-            failures.append("channel %i was not cleared" % number)
-    if failures:
-        detail = ", ".join(failures[:8])
-        if len(failures) > 8:
-            detail += " and %i more" % (len(failures) - 8)
-        raise RuntimeError(
-            "The radio acknowledged the transfer but did not retain the "
-            "changes: %s" % detail
+        check(
+            expected.number,
+            lambda actual, expected=expected: live_memory_matches(
+                expected, actual),
+            "channel %i" % expected.number,
         )
+    for number in cleared:
+        check(
+            number,
+            lambda actual: actual is not None and actual.empty,
+            "channel %i was not cleared" % number,
+        )
+
+    def listed(items):
+        detail = ", ".join(items[:8])
+        if len(items) > 8:
+            detail += " and %i more" % (len(items) - 8)
+        return detail
+
+    messages = []
+    if failures:
+        messages.append(
+            "The radio acknowledged the transfer but did not retain the "
+            "changes: %s." % listed(failures)
+        )
+    if unreadable:
+        messages.append(
+            "The write finished, but NewChirp could not read back %s to "
+            "check %s: the radio answered too slowly or not at all. Read "
+            "the radio again to check %s." % (
+                listed(unreadable),
+                "it" if len(unreadable) == 1 else "them",
+                "that channel" if len(unreadable) == 1 else "those channels",
+            )
+        )
+    if messages:
+        raise RuntimeError(" ".join(messages))
 
 
 def live_channel_context(radio, zone=None):

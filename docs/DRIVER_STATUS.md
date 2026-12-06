@@ -2662,6 +2662,17 @@ Last updated: 2026-11-20
   `verify_live_write` (it still receives `cleared=[]`).
 - Hardware validation: none. Next milestone: the reporter writes one edited
   and one deleted channel on a TM-D710, then reads both back.
+- Write readback (2026-12-06, TM-V71 macOS 1.0.86, mailbox UID 1282, ledger
+  `w-20261206-7ade`): a 410-channel write finished, then the readback check
+  logged five `Timeout waiting for data / Giving up` and reported channels 2,
+  3, 4, 5 and 562 as "did not retain". Stock `_command` gives up after 1 s
+  and returns a partial reply (a missing name then fails the comparison),
+  and `get_memory` caches what it read, so the check never looked again.
+  `verify_live_write` now re-reads a mismatched or failed channel up to two
+  more times after a 0.5 s pause, a cache drop and `reset_input_buffer`. A
+  channel that still differs is reported as before; one that cannot be read
+  back is reported as unverified with a request to read the radio again.
+  Offline tests only; whether the five channels were stored is unknown.
 
 ### Kenwood TM-D710P / TM-D710GP identity compatibility
 

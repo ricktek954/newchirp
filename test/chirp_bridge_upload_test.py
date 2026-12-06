@@ -1841,8 +1841,74 @@ class UploadHandshakeTest(unittest.TestCase):
             248,
         )
 
+    def _live_expected(self, number=2, name="CALL"):
+        from chirp import chirp_common
+
+        expected = chirp_common.Memory()
+        expected.number = number
+        expected.freq = 146520000
+        expected.duplex = ""
+        expected.offset = 0
+        expected.mode = "FM"
+        expected.name = name
+        return expected
+
+    def _no_retry_delay(self):
+        original = bridge.LIVE_VERIFY_RETRY_DELAY
+        bridge.LIVE_VERIFY_RETRY_DELAY = 0
+        self.addCleanup(
+            setattr, bridge, "LIVE_VERIFY_RETRY_DELAY", original)
+
+    def test_live_write_verification_rereads_a_cut_short_reply(self):
+        # 2026-12-05 TM-V71 report (mailbox UID 1282): five Kenwood command
+        # timeouts during the readback became five channels that "did not
+        # retain" their changes. A slow reply must be read again, from the
+        # radio rather than the driver's cache, after discarding late bytes.
+        self._no_retry_delay()
+        expected = self._live_expected()
+        truncated = expected.dupe()
+        truncated.name = ""
+        replies = [truncated, expected.dupe()]
+        resets = []
+
+        class FakeLive:
+            def __init__(self):
+                self._memcache = {}
+                self.pipe = SimpleNamespace(
+                    reset_input_buffer=lambda: resets.append(True))
+
+            def get_memory(self, number):
+                if number in self._memcache:
+                    return self._memcache[number]
+                memory = replies.pop(0)
+                self._memcache[number] = memory
+                return memory
+
+        bridge.verify_live_write(FakeLive(), [expected], [])
+        self.assertEqual(replies, [])
+        self.assertEqual(resets, [True])
+
+    def test_live_write_verification_reports_unreadable_channels(self):
+        from chirp import errors
+
+        self._no_retry_delay()
+        expected = self._live_expected()
+
+        def fail(number):
+            raise errors.RadioError("Unexpected result returned from radio")
+
+        with self.assertRaises(RuntimeError) as caught:
+            bridge.verify_live_write(
+                SimpleNamespace(get_memory=fail), [expected], [])
+        message = str(caught.exception)
+        self.assertIn("could not read back channel 2", message)
+        self.assertIn("Read the radio again", message)
+        self.assertNotIn("did not retain", message)
+
     def test_live_write_verification_rejects_silent_changes(self):
         from chirp import chirp_common
+
+        self._no_retry_delay()
 
         expected = chirp_common.Memory()
         expected.number = 1
