@@ -26,6 +26,7 @@ until physical radio validation establishes their exact encodings.
 
 import logging
 import struct
+import time
 
 from chirp import chirp_common, directory, errors, memmap
 from chirp.drivers import icf
@@ -149,6 +150,119 @@ FE_FILL = 12
 FILLED_COMMANDS = (0xE0, 0xE2, 0xE3)
 
 
+# CS-41S Rev. 1.3 writing the owner's radio (serial-monitor capture
+# cs41WRITE.txt, mailbox UID 1297, 2026-12-05):
+#
+#   E3 clone-in      -> radio answers FB about 280 ms later
+#   E4 0x0100-0x197F -> 392 16-byte records, ascending, in groups of eight;
+#                       the radio answers FB after each group (49 groups)
+#   E5 "Icom Inc.88" -> radio answers E6 00
+#
+# CS-41S never writes 0x0000-0x00FF. That block holds the radio's
+# alignment data (it differs from radio to radio and the ADJ program edits
+# it), so NewChirp never sends it either.
+WRITE_START = 0x0100
+WRITE_STOP = RADIO_SIZE
+WRITE_GROUP = 8
+ACK = 0xFB
+WRITE_END_FRAME = b"Icom Inc.88"
+CLONE_OK = 0xE6
+# Seconds to wait for each FB and for the E6 result. CS-41S gets FB within
+# 0.3 s at 38400; eight 46-byte frames take about 0.4 s to send at 9600.
+ACK_TIMEOUT = 3.0
+
+
+def _read_byte(pipe, deadline):
+    while time.monotonic() < deadline:
+        data = pipe.read(1)
+        if data:
+            return data[0]
+    return None
+
+
+def _wait_for_ack(pipe, timeout=ACK_TIMEOUT):
+    """Wait for the radio's FB, skipping the cable's echo of our frames.
+
+    Echoed E3/E4 frames never contain FB: E4 data is ASCII hex.
+    """
+    deadline = time.monotonic() + timeout
+    while True:
+        byte = _read_byte(pipe, deadline)
+        if byte is None:
+            return False
+        if byte == ACK:
+            return True
+
+
+def _wait_for_result(pipe, timeout=ACK_TIMEOUT):
+    """Return the status byte of the radio's E6 frame, or None."""
+    deadline = time.monotonic() + timeout
+    window = b""
+    while True:
+        byte = _read_byte(pipe, deadline)
+        if byte is None:
+            return None
+        window = (window + bytes((byte,)))[-3:]
+        if window == bytes((0xEF, 0xEE, CLONE_OK)):
+            return _read_byte(pipe, deadline)
+
+
+def _discard_input(pipe):
+    reset = getattr(pipe, "reset_input_buffer", None)
+    if reset is not None:
+        reset()
+
+
+def _upload(radio):
+    """Write 0x0100-0x197F the way CS-41S does (see the notes above)."""
+    image = radio._mmap.get_packed()
+    if len(image) < WRITE_STOP:
+        raise errors.RadioError("IC-41S image is too short to write")
+
+    model = icf.get_model_data(radio, mdata=icf._id_query_payload(radio))
+    if model[:4] != MODEL_ID:
+        raise errors.RadioError(
+            "The radio did not identify as an IC-41S; nothing was written")
+
+    _discard_input(radio.pipe)
+    icf.send_clone_frame(radio, icf.CMD_CLONE_IN, MODEL_ID, raw=True)
+    if not _wait_for_ack(radio.pipe):
+        raise errors.RadioError(
+            "The IC-41S did not accept the write request; nothing was "
+            "written. Turn the radio off and on and try again.")
+
+    status = chirp_common.Status()
+    status.msg = "Cloning to radio"
+    status.max = WRITE_STOP
+    addresses = list(range(WRITE_START, WRITE_STOP, BLOCK_SIZE))
+    for group in range(0, len(addresses), WRITE_GROUP):
+        for address in addresses[group:group + WRITE_GROUP]:
+            chunk = struct.pack(">HB", address, BLOCK_SIZE)
+            chunk += image[address:address + BLOCK_SIZE]
+            icf.send_clone_frame(radio, icf.CMD_CLONE_DAT, chunk,
+                                 raw=False, checksum=True)
+        last = addresses[min(group + WRITE_GROUP, len(addresses)) - 1]
+        if not _wait_for_ack(radio.pipe):
+            raise errors.RadioError(
+                "The IC-41S stopped answering after address 0x%04X. Its "
+                "channels may be partly written: write again, or restore "
+                "your backup image." % last)
+        if radio.status_fn:
+            status.cur = last + BLOCK_SIZE
+            radio.status_fn(status)
+
+    icf.send_clone_frame(radio, icf.CMD_CLONE_END, WRITE_END_FRAME, raw=True)
+    result = _wait_for_result(radio.pipe)
+    if result is None:
+        raise errors.RadioError(
+            "The IC-41S did not confirm the write. Read it back and check "
+            "the channels before using it.")
+    if result != 0x00:
+        raise errors.RadioError(
+            "The IC-41S rejected the write (status %02X). Read it back and "
+            "check the channels before using it." % result)
+
+
 class _FillPipe:
     """Serial wrapper that adds the CS-41S FE fill before request frames."""
 
@@ -177,9 +291,13 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
     _memsize = RADIO_SIZE
     _endframe = END_FRAME
     _ranges = [(0x0000, RADIO_SIZE, BLOCK_SIZE)]
-    # No capture shows CS-41S writing (the owner's files contain no E3
-    # session), so the write range, pacing and acknowledgements are
-    # unproven. Reading only until a CS-41S write is captured.
+    # The write path follows the CS-41S capture (UID 1297), but stays off
+    # until a NewChirp read has worked on a real radio, and because two
+    # details are unconfirmed: CS-41S wrote at 38400 after its E8 speed
+    # switch, while NewChirp writes at 9600 and never sends E8 (an unanswered
+    # E3 aborts before any data is sent); and whether the E5 suffix "88" is
+    # fixed or depends on the data (CHIRP's other Icom drivers use a fixed
+    # suffix per model).
     NEWCHIRP_WRITE_DISABLED = True
     _can_hispeed = False
     _raw_frames = False
@@ -219,9 +337,9 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
             "Icom IC-41S support is experimental. The clone transport and "
             "22-byte channel records were recovered from CS-41S Cloning "
             "Software Rev. 1.3, but this driver has not been validated on "
-            "physical hardware. NewChirp reads the radio only; writing stays "
-            "disabled until a CS-41S write session has been captured and "
-            "checked. Save the unedited image as a backup.\n"
+            "physical hardware. NewChirp reads the radio only for now; "
+            "writing stays disabled until a NewChirp read has been checked "
+            "against CS-41S. Save the unedited image as a backup.\n"
         )
         prompts.info = (
             "Use an Icom OPC-478/U/UC programming cable in the [SP] jack. "
@@ -247,6 +365,17 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
             "verify every channel before relying on it."
         )
         return prompts
+
+    def sync_out(self):
+        self.pipe.baudrate = self.BAUD_RATE
+        try:
+            _upload(self)
+        except errors.RadioError:
+            raise
+        except Exception as error:
+            LOG.exception("IC-41S write failed")
+            raise errors.RadioError(
+                "Failed to communicate with the radio: %s" % error)
 
     def get_features(self):
         rf = chirp_common.RadioFeatures()

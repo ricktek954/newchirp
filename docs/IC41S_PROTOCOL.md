@@ -158,13 +158,41 @@ its files. The radio image places the zone table and 128 channel records
 from `0x0240` and the settings signature at `0x0D40`, which
 `_find_channel_layout` handles.
 
-Write range: no capture contains an `E3` session, so how CS-41S writes
-(range, pacing, acknowledgements) is unknown. A written summary that came
-with UID 1271 describes a write from `0x0100` to `0x1970` with an `FB`
-acknowledgement every eight records, but no capture backs it. The driver's
-`_ranges` now end at `0x1980` instead of sending CS-41S padding past the
-radio's memory, and writing is disabled (`NEWCHIRP_WRITE_DISABLED`, Web
-Programmer `readOnly`) until a CS-41S write is captured and checked.
+## Writing (CS-41S capture, UID 1297)
+
+`cs41WRITE.txt` (UID 1297, received 2026-12-06) is CS-41S Rev. 1.3 writing
+the owner's radio, captured 2026-12-05. It holds 12 port sessions: two
+identify passes (E8 speed probes, then E0/E1 at 9600) and the write:
+
+```text
+38400  FE x20 EE EF E8 29 28 00 00 01 32 37 FD   echo only
+ 9600  FE FE  EE EF E8 29 28 00 00 55 30 31 FD   echo only ("U01")
+ 9600  FE x20 EE EF E8 29 28 00 00 01 30 39 FD   echo only
+38400  FE x48 EE EF E3 29 28 00 00 FD            radio: FB after ~280 ms
+       392 x E4, 0x0100-0x197F, 16 bytes each, ascending, ASCII hex with
+       checksum; eight frames, then the radio sends FB (49 groups)
+       FE FE EE EF E5 "Icom Inc.88" FD           radio: FE FE EF EE E6 00 FD
+```
+
+- **Range:** CS-41S never writes `0x0000`-`0x00FF`. That block differs
+  between radios and holds alignment values (the ADJ program edits it), so
+  NewChirp never sends it. Reads still cover `0x0000`-`0x197F`.
+- **Pacing:** after E3 and after every eighth E4 the PC waits for the
+  radio's single `FB` byte. The cable echoes everything; echoed frames never
+  contain `FB`, because E4 data is ASCII hex.
+- **End frame:** the PC sends `Icom Inc.88`; the radio's own clone ends
+  with `Icom Inc.98`. Neither is a plain sum or XOR of the data. CHIRP's
+  other Icom drivers use a fixed suffix per model, but one capture cannot
+  prove `88` is fixed.
+- **Speed:** CS-41S wrote at 38400 after its E8 switch. NewChirp stays at
+  9600 and never sends E8; whether the radio accepts E3 at 9600 is not yet
+  shown. If no `FB` follows E3, NewChirp stops before sending any data.
+
+The driver's write path (`_upload`) produces the same 392 E4 frames and E5
+frame as the capture, byte for byte, when given the captured data (checked
+locally 2026-12-06; the capture and image are private and not committed).
+Writing stays disabled until a NewChirp read has worked on the radio and
+the 9600 write and `88` suffix are confirmed.
 
 ## Image layout
 
@@ -198,17 +226,16 @@ and eight-character private-channel names.
 ## Validation limits
 
 Physical evidence so far: the owner's CS-41S backup (UID 1159) and the
-2026-12-05 serial captures of CS-41S and CS-41S ADJ reading the radio. No
-NewChirp read has completed on hardware yet, and no write session has been
-captured. The driver is experimental and read-only.
+2026-12-05 serial captures of CS-41S and CS-41S ADJ reading the radio and of
+CS-41S writing it (UID 1297). No NewChirp read has completed on hardware
+yet. The driver is experimental; its write path is built but disabled.
 
 Next steps:
 
 1. A NewChirp read on the owner's radio (macOS 1.0.86+ for the 1 s wait;
    the next builds for the clone-size fix), compared with a CS-41S read
    made the same day.
-2. A serial-monitor capture of CS-41S **writing** the radio, set to normal
-   speed if the option exists, to recover the write range, pacing and
+2. Done (UID 1297): the CS-41S write capture gave the range, pacing and
    acknowledgements.
 3. Then enable writing, change one simplex and one split channel, and
    verify both with a readback after a power cycle.
