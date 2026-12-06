@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-06 19:44:19",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "FTX-1",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1308",
+  "status": "investigating",
+  "summary": "1.0.87 Windows COM4, radio ID 0840. Read 62 ch, then wrote a 25-channel CSV: channels 1-4 written, channel 5 (empty in the CSV) sent MW00005000000000+000000410000; and the radio answered ?;. No documented CAT erase; upstream CHIRP ftx1.py erases by clearing in-use bits via USB block commands.",
+  "title": "Write stops: radio refuses MW with frequency 0 when a CSV slot is empty (erase over CAT)",
+  "uid": "w-20261206-80e3"
+}

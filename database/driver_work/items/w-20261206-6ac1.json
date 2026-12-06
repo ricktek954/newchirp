@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-06 19:44:19",
+  "kind": "bug",
+  "manufacturer": "Quansheng",
+  "model": "UV-K5",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1309",
+  "status": "investigating",
+  "summary": "1.0.87 Windows COM3, read 15 channels. Reporter: no option to save radio settings. Write settings button is disabled when a setting value is invalid; image attached, SHA-256 6b6ae78c8ec38aa32f44adae205e909fd87b24ab5c7d36b096ee92f30fcc99be.",
+  "title": "Settings page: no way to save the radio settings (stock firmware 2.01.35)",
+  "uid": "w-20261206-6ac1"
+}

@@ -914,6 +914,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261205-f2b4 release | released | normal:** macOS 1.0.86 published
   Universal signed, notarized and stapled DMG from source commit fd04e646f (shared lines restored to Linux 1.0.87 in 22370095c). Since 1.0.85: Baofeng K67 Pro channel-table write (fde41e433); AnyTone AT-D168UV read-only driver (fc982bc59); MA1 A9305B skip polarity and scan lists, IC-41S DTR/RTS and 1 s wait, GA-510 V2 handshake order, FT-857/817 US-model hint (1c5b9b0b2). Verification: analyzer clean; 275 Flutter tests; 797 Python tests (2 skipped); embedded 1.0.86/86; arm64+x86_64; CHIRP f28d9202; check_bundle_drivers ok on both runtimes (668 models/76 vendors); notarization c1074a68-c2ed-4c95-803d-9d54b6732469; Gatekeeper accepted DMG and mounted app; local/server/public SHA-256 e08796b7907ee3e155777f49c9e987824567d98356831ccd1d0190d4c6a1f22d.
   Source: `release` desktop:fd04e646f
+- **#w-20261206-4981 release | released | normal:** macOS 1.0.88 published (sticky tabs, TH-9800 ACK retry, IC-41S write path disabled)
+  Universal DMG, notarization a733cfd0-a7b0-405d-9e51-049681636567, SHA-256 980765ffb4957b58e7f8e4789b2cb607314ae54ef14f06ae9b8563200672ae76; API reports 1.0.88.
+  Source: `release` desktop:83479f9f6
 
 ### Upstream CHIRP
 
@@ -987,6 +990,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261202-d1b5 new_driver | awaiting_user | normal:** UV-K10 Pro support request; owner sent CPS 0.57, .dat backup and CSV export
   Zip: UV-K10 Pro 0.57.exe, UV-K10 Pro.dat (880640 bytes), channel CSV export, Bluetooth app doc (CN). Not yet analysed; CPS runs only in a VM.
   Source: `email` mailbox:UID 1202
+
+### UV-K5
+
+- **#w-20261206-6ac1 bug | investigating | normal:** Settings page: no way to save the radio settings (stock firmware 2.01.35)
+  1.0.87 Windows COM3, read 15 channels. Reporter: no option to save radio settings. Write settings button is disabled when a setting value is invalid; image attached, SHA-256 6b6ae78c8ec38aa32f44adae205e909fd87b24ab5c7d36b096ee92f30fcc99be.
+  Source: `email` mailbox UID 1309
 
 ### UV-K5 (F4HWN 4.x)
 
@@ -1521,6 +1530,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261129-c92a bug | released | high:** Write fails: 'No response to FTX-1 CAT command MW...' (set commands are silent)
   macOS 1.0.79: read OK (1 memory); 96-channel write stopped at the first MW. Trace: ID answered 0840, AI0 silent, MW silent. Driver waited for answers to set-only commands; MW P3 also carried the repeater offset.
   Source: `email` mailbox:UID 1107
+- **#w-20261206-80e3 bug | investigating | normal:** Write stops: radio refuses MW with frequency 0 when a CSV slot is empty (erase over CAT)
+  1.0.87 Windows COM4, radio ID 0840. Read 62 ch, then wrote a 25-channel CSV: channels 1-4 written, channel 5 (empty in the CSV) sent MW00005000000000+000000410000; and the radio answered ?;. No documented CAT erase; upstream CHIRP ftx1.py erases by clearing in-use bits via USB block commands.
+  Source: `email` mailbox UID 1308
 - **#3 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu CAT serial, 4800-115200 auto-baud. Read: 999 live memories. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:27

@@ -72,6 +72,19 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.88` is uploaded from source commit `83479f9f6` (version bump
+  only) as a universal, signed, notarized and stapled DMG;
+  `/api/releases/latest?platform=macos` reports it. Since 1.0.87: sticky
+  tabs (reopen at startup, quit prompt for unsaved tabs or a running
+  transfer, read required before writing a reopened tab), TH-9800 handshake
+  and block ACK paced and retried as TYT's CPS v2.0.8 does, IC-41S write
+  path rebuilt from the CS-41S write capture (still disabled).
+  Verification: analyzer clean; 291 Flutter tests; 831 Python tests (2
+  skipped); embedded `1.0.88` / `88`; arm64 and x86_64; CHIRP f28d9202;
+  `check_bundle_drivers.py` ok on both runtimes (669 models / 76 vendors);
+  Gatekeeper accepted DMG and mounted app; notarization
+  `a733cfd0-a7b0-405d-9e51-049681636567`; local, server and public SHA-256
+  `980765ffb4957b58e7f8e4789b2cb607314ae54ef14f06ae9b8563200672ae76`.
 - macOS `1.0.87` is uploaded from source commit `0a1a19889` (pubspec and
   `_newChirpVersion` already read `1.0.87`, so no version commit) as a
   universal, signed, notarized and stapled DMG;
