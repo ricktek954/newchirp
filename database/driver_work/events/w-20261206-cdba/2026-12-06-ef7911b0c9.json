@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 12:04:41",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:e94835d04",
+  "item": "w-20261206-cdba",
+  "occurred_at": "2026-12-06",
+  "summary": "NewChirp override: resync on FF 01, 200 ms settle, 3 GET_DEV_INFO attempts; 7 offline tests, 820 Python tests pass"
+}
