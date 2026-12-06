@@ -136,6 +136,7 @@ class Baofeng5RHProDriverTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         bridge = _load_bridge()
+        cls.bridge = bridge
         cls.directory = bridge.load_chirp(
             str(SOURCE),
             str(PYTHON_VENDOR),
@@ -448,6 +449,41 @@ class Baofeng5RHProDriverTest(unittest.TestCase):
         self.assertEqual(int(radio._memobj.zones[1].count), 1)
         self.assertEqual(int(radio._memobj.zones[1].channels[0]), 64)
         self.assertEqual(int(radio._memobj.zones_used), 1)
+
+    def test_zone_comments_stay_in_their_zone(self):
+        # 2026-12-06 report (mailbox UID 1290): a comment added to a channel
+        # in one zone appeared on the same channel number in every zone.
+        from chirp import chirp_common
+
+        radio = self._empty_radio()
+        zones = radio.get_sub_devices()
+        for zone, text in ((zones[0], "zone one"), (zones[2], "zone three")):
+            channel = chirp_common.Memory()
+            channel.number = 1
+            channel.freq = 146_520_000
+            channel.comment = text
+            self.bridge.set_memory_with_extras(zone, channel)
+        # Each sub-device is a fresh object, as the bridge creates them.
+        zones = radio.get_sub_devices()
+
+        self.assertEqual(
+            self.bridge.memory_with_extras(zones[0], 1).comment, "zone one")
+        self.assertEqual(
+            self.bridge.memory_with_extras(zones[1], 1).comment, "")
+        self.assertEqual(
+            self.bridge.memory_with_extras(zones[2], 1).comment, "zone three")
+        # Stored under the radio's own channel numbers, so the whole-radio
+        # view and saved images agree with the zone tabs.
+        self.assertEqual(
+            self.bridge.memory_with_extras(radio, 1).comment, "zone one")
+        self.assertEqual(
+            self.bridge.memory_with_extras(radio, 129).comment, "zone three")
+
+        self.bridge.erase_memory_with_extras(zones[2], 1)
+        self.assertEqual(
+            self.bridge.memory_with_extras(radio, 129).comment, "")
+        self.assertEqual(
+            self.bridge.memory_with_extras(zones[0], 1).comment, "zone one")
 
 if __name__ == "__main__":
     unittest.main()

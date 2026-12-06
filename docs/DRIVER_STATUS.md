@@ -132,7 +132,7 @@ Last updated: 2026-11-20
 - Extracted CPS executable SHA-256:
   `0a455577b791204c42f538b04e23bfd83fef4d509f8826d753a5379d92981300`
 - Driver SHA-256:
-  `5aab499546b406ce01108b82b852f07e46751236fefaac6da709b21053cb1068`
+  `a327f00d16181e78bc29a9f42d4ce2e3a87f3d58cedfca171e8da8be35cc192f`
 - Transport: 115200 then 19200 baud, 8N1, DTR and RTS asserted
 - Implemented: `A` announce, seeded `PROGRAM` handshake,
   `INFORMATION` model stage, read/write direction, twelve encrypted
@@ -156,6 +156,12 @@ Last updated: 2026-11-20
   zone 2 edit at channel 65 correctly, so the radio's image and what it
   shows are needed to find the cause. The desktop app still discards edits
   when switching zones before a write.
+- Zone comments (2026-12-06, mailbox UID 1290, ledger `w-20261206-f9ed`):
+  comments live in the image metadata, keyed by channel number, and zone
+  channels were stored by their zone-local number, so a comment on channel
+  n showed on channel n of every zone. Zone sub-devices now key comments by
+  the radio's own number (`zone * 64 + n`); the bridge gives any other
+  driver's zones separate keys. Offline tests only.
 - UV-5RM Pro (2026-11-26, ledger `w-20261125-2905`): the seller's CPS
   "5RH Pro v1.12" sends `PROGRAM` in plain text before the seed; the radio
   answers the V1.17 XORed form with `N`. The driver falls back to the plain

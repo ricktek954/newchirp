@@ -1078,6 +1078,25 @@ class Baofeng5RHProZone:
         mem.number = self._parent_number(mem.number)
         self._parent.set_memory(mem)
 
+    # Comments live in the image metadata, keyed by channel number. Key them
+    # by the radio's own number so channel n of each zone keeps its own
+    # comment (2026-12-06 report: one comment showed in every zone).
+    def get_memory_extra(self, mem):
+        number = mem.number
+        mem.number = self._parent_number(number)
+        try:
+            return self._parent.get_memory_extra(mem)
+        finally:
+            mem.number = number
+
+    def set_memory_extra(self, mem):
+        mem = mem.dupe()
+        mem.number = self._parent_number(mem.number)
+        self._parent.set_memory_extra(mem)
+
+    def erase_memory_extra(self, number):
+        self._parent.erase_memory_extra(self._parent_number(number))
+
 
 # One entry per name the hardware is sold under, so owners can find their
 # radio by what is printed on it. See Baofeng5RHPro for why these are all

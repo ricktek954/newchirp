@@ -1357,7 +1357,16 @@ def memory_json(mem):
 
 
 def external_memory_owner(radio):
-    """Return the object that owns metadata for a radio or channel subdevice."""
+    """Return the object that loads and stores a channel's metadata fields.
+
+    A whole radio keeps comments in its own image metadata. A channel
+    subdevice (a zone or band) has none, and its channel numbers restart at
+    1, so storing its comments on the parent by its own numbers made channel
+    n of every zone share one comment (2026-12-06 Baofeng 5RH Pro report,
+    mailbox UID 1290). A subdevice that maps its numbers to the parent's
+    (it overrides get_memory_extra) handles them itself; any other gets its
+    own keys in the parent's metadata.
+    """
     from chirp import chirp_common
 
     if not isinstance(radio, chirp_common.ExternalMemoryProperties):
@@ -1365,12 +1374,88 @@ def external_memory_owner(radio):
     if hasattr(radio, "_metadata"):
         return radio
     parent = getattr(radio, "_parent", None)
-    if (
+    if not (
         isinstance(parent, chirp_common.ExternalMemoryProperties)
         and hasattr(parent, "_metadata")
     ):
-        return parent
-    return None
+        return None
+    own = getattr(type(radio), "get_memory_extra", None)
+    if own not in (
+        getattr(type(parent), "get_memory_extra", None),
+        chirp_common.ExternalMemoryProperties.get_memory_extra,
+        chirp_common.CloneModeRadio.get_memory_extra,
+    ):
+        return radio
+    return _SubdeviceExtras(parent, _subdevice_index(parent, radio))
+
+
+def _subdevice_index(parent, radio):
+    """Position of [radio] among [parent]'s subdevices (0 if not found)."""
+    cached = getattr(radio, "_newchirp_subdevice_index", None)
+    if cached is not None:
+        return cached
+    index = 0
+    try:
+        for position, candidate in enumerate(parent.get_sub_devices()):
+            if type(candidate).__name__ == type(radio).__name__ and (
+                getattr(candidate, "VARIANT", None)
+                == getattr(radio, "VARIANT", None)
+            ):
+                index = position
+                break
+    except Exception:
+        pass
+    try:
+        radio._newchirp_subdevice_index = index
+    except Exception:
+        pass
+    return index
+
+
+class _SubdeviceExtras:
+    """Comments of one subdevice, stored in its parent's image metadata.
+
+    The first subdevice keeps CHIRP's plain "0001_comment" keys, so images
+    saved before this change keep their comments there; the others use
+    "sub2/0001_comment" and so on.
+    """
+
+    def __init__(self, parent, index):
+        self._parent = parent
+        self._prefix = "" if index == 0 else "sub%i/" % (index + 1)
+
+    def _key(self, number):
+        if not isinstance(number, int):
+            return None
+        if self._parent.get_features().has_comment:
+            return None
+        return "%s%04i_comment" % (self._prefix, number)
+
+    def _extras(self):
+        return self._parent._metadata.setdefault("mem_extra", {})
+
+    def get_memory_extra(self, memory):
+        key = self._key(memory.number)
+        if key is not None:
+            try:
+                memory.comment = self._extras().get(key, "")
+            except Exception:
+                pass
+        return memory
+
+    def set_memory_extra(self, memory):
+        key = self._key(memory.number)
+        if key is None:
+            return
+        if memory.comment:
+            self._extras()[key] = memory.comment
+        else:
+            self._extras().pop(key, None)
+
+    def erase_memory_extra(self, number):
+        key = self._key(number)
+        if key is not None:
+            self._extras().pop(key, None)
 
 
 def memory_with_extras(radio, number):

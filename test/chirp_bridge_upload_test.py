@@ -1175,6 +1175,37 @@ class UploadHandshakeTest(unittest.TestCase):
 
         self.assertEqual(restored.comment, "Zone A repeater")
 
+    def test_subdevice_comments_do_not_leak_between_zones(self):
+        # 2026-12-06 report (mailbox UID 1290): a comment on channel 1 of one
+        # zone showed on channel 1 of every zone.
+        image = SOURCE / "tests/images/Kenwood_TK-880.img"
+        radio = self.directory.get_radio_by_image(str(image))
+        zones = radio.get_sub_devices()
+        self.assertGreaterEqual(len(zones), 2)
+        for index, zone in enumerate(zones[:2]):
+            memory = zone.get_memory(1)
+            memory.comment = "zone %i" % (index + 1)
+            bridge.set_memory_with_extras(zone, memory)
+
+        with tempfile.TemporaryDirectory() as directory:
+            saved = Path(directory) / "tk880-zone-comments.img"
+            radio.save_mmap(str(saved))
+            reopened = self.directory.get_radio_by_image(str(saved))
+            zones = reopened.get_sub_devices()
+            self.assertEqual(
+                bridge.memory_with_extras(zones[0], 1).comment, "zone 1")
+            self.assertEqual(
+                bridge.memory_with_extras(zones[1], 1).comment, "zone 2")
+            extras = reopened.metadata["mem_extra"]
+            self.assertEqual(extras["0001_comment"], "zone 1")
+            self.assertEqual(extras["sub2/0001_comment"], "zone 2")
+
+            bridge.erase_memory_with_extras(zones[1], 1)
+            self.assertEqual(
+                bridge.memory_with_extras(zones[1], 1).comment, "")
+            self.assertEqual(
+                bridge.memory_with_extras(zones[0], 1).comment, "zone 1")
+
     def test_dynamic_tkx160_zone_uses_parent_metadata(self):
         image = SOURCE / "tests/images/Kenwood_TK-7160K.img"
         radio = self.directory.get_radio_by_image(str(image))
