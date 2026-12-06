@@ -65,6 +65,7 @@
 - [_buildRadio](buildRadio.md) — Radio Connection page: model picker, port, stored image and Read/Write buttons.
 - [_buildRadioSettings](buildRadioSettings.md) — Radio Settings page: source buttons (saved image or radio) and the settings tree.
 - [_buildRadioSettingsGroup](buildRadioSettingsGroup.md) — One settings group as a card; nested groups are indented.
+- [_buildRadioSettingsList](buildRadioSettingsList.md)
 - [_buildResultsMap](buildResultsMap.md) — Map of the visible results (repeaters with coordinates).
 - [_buildUsFrequencyReference](buildUsFrequencyReference.md) — US GMRS/FRS chart with color bands and a legend.
 - [_buildWelcome](buildWelcome.md) — Welcome page.

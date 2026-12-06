@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:34:38Z"
+timestamp: "2026-12-06T20:18:47Z"
 concept_id: main/didUpdateWidget
 language: dart
 ---
@@ -23,7 +23,7 @@ voiddidUpdateWidget(covariant _NumberField oldWidget)
 ```
 
 ## Source
-Lines 13631–13631 in `main.dart`
+Lines 13680–13680 in `main.dart`
 
 ## Relationships
 

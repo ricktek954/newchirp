@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:34:38Z"
+timestamp: "2026-12-06T20:18:47Z"
 concept_id: main/ChoiceField
 language: dart
 ---
@@ -27,7 +27,7 @@ class _ChoiceField
 - `build`
 
 ## Source
-Lines 13684–13729 in `main.dart`
+Lines 13733–13778 in `main.dart`
 
 ## Relationships
 

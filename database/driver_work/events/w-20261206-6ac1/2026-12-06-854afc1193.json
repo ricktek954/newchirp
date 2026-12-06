@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 19:53:45",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "desktop:f115fcbfc",
+  "item": "w-20261206-6ac1",
+  "occurred_at": "2026-12-06",
+  "summary": "Image loads with 114 settings in 8 groups; the Write settings button was below all of them. Bar now pinned at the bottom of the settings page"
+}

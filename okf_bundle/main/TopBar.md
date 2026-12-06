@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:34:38Z"
+timestamp: "2026-12-06T20:18:47Z"
 concept_id: main/TopBar
 language: dart
 ---
@@ -31,7 +31,7 @@ class _TopBar
 - `toggle`
 
 ## Source
-Lines 9088–9455 in `main.dart`
+Lines 9137–9504 in `main.dart`
 
 ## Relationships
 

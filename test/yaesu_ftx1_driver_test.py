@@ -120,7 +120,8 @@ class FakeFTX1Serial:
             self.memories[self.active][key] = int(command[4:7])
         elif re.fullmatch(r"MW\d{5}\d{9}[+-]\d{4}[01]{2}[0-9A-F]1[0-5]00[012];", command):
             number = int(command[2:7])
-            if self.reject_writes:
+            # The radio refuses a zero frequency (mailbox UID 1308).
+            if self.reject_writes or int(command[7:16]) == 0:
                 self._ack("?")
                 return len(data)
             if self.ignore_writes:
@@ -166,7 +167,8 @@ class FakeFTX1Serial:
 class YaesuFTX1Test(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.directory = _load_bridge().load_chirp(
+        cls.bridge = _load_bridge()
+        cls.directory = cls.bridge.load_chirp(
             str(SOURCE),
             str(PYTHON_VENDOR),
             str(ROOT / "drivers"),
@@ -318,14 +320,57 @@ class YaesuFTX1Test(unittest.TestCase):
         with self.assertRaisesRegex(Exception, "did not read back"):
             radio.set_memory(memory)
 
-    def test_blanking_memory_verifies_it_is_empty(self):
+    def test_stored_channel_is_kept_and_reported_not_erased(self):
+        # 2026-12-06 report (mailbox UID 1308): the radio answered "?;" to
+        # MW with frequency 0 and the write stopped at the first empty CSV
+        # slot. There is no CAT erase, so the channel stays and the error
+        # is marked for the bridge to report.
+        from chirp import errors
+
         serial = FakeFTX1Serial()
         radio = self.radio_class(serial)
         memory = radio.get_memory(37)
         memory.empty = True
+        with self.assertRaises(errors.RadioError) as caught:
+            radio.set_memory(memory)
+
+        self.assertTrue(caught.exception.newchirp_delete_refused)
+        self.assertEqual(caught.exception.channel_name, "PMR 01")
+        self.assertIn("channel 37", str(caught.exception))
+        self.assertFalse([c for c in serial.commands if c.startswith("MW")])
+        self.assertEqual(radio.get_memory(37).freq, 446_006_250)
+
+    def test_clearing_an_empty_slot_sends_nothing(self):
+        serial = FakeFTX1Serial()
+        radio = self.radio_class(serial)
+        memory = radio.get_memory(38)
+        self.assertTrue(memory.empty)
         radio.set_memory(memory)
-        self.assertNotIn(37, serial.memories)
-        self.assertTrue(radio.get_memory(37).empty)
+
+        self.assertFalse([c for c in serial.commands if c.startswith("MW")])
+
+    def test_live_write_continues_past_a_channel_it_cannot_erase(self):
+        from chirp import chirp_common
+
+        serial = FakeFTX1Serial()
+        live = self.radio_class(serial)
+        adapter = self.bridge.headless_live_adapter(live)
+        adapter.status_fn = None
+        adapter._features = live.get_features()
+        adapter._features.memory_bounds = (36, 39)
+        for number in range(36, 40):
+            adapter.set_memory(chirp_common.Memory(number, empty=True))
+        target = live.get_memory(37)
+        target.number = 39
+        target.name = "NEW"
+        adapter.set_memory(target)
+
+        adapter.sync_out()
+
+        self.assertEqual([e["location"] for e in adapter.delete_refused],
+                         [37])
+        self.assertTrue(adapter.delete_refused[0]["deleteRefused"])
+        self.assertEqual(serial.memories[39]["freq"], 446_006_250)
 
     def test_accepts_silent_ai0_after_valid_identification(self):
         radio = self.radio_class(FakeFTX1Serial(ack_ai=False))

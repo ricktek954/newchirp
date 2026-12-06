@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-06 19:44:18",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "macOS desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "desktop:83479f9f6",
+  "status": "released",
+  "summary": "Universal DMG, notarization a733cfd0-a7b0-405d-9e51-049681636567, SHA-256 980765ffb4957b58e7f8e4789b2cb607314ae54ef14f06ae9b8563200672ae76; API reports 1.0.88.",
+  "title": "macOS 1.0.88 published (sticky tabs, TH-9800 ACK retry, IC-41S write path disabled)",
+  "uid": "w-20261206-4981"
+}
