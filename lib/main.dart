@@ -7767,6 +7767,104 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     final hasSettings =
         settings != null && settings.hasSettings && settings.items.isNotEmpty;
     final settingsUnsupported = settings != null && !settings.hasSettings;
+    // The write bar stays pinned below the list: with 100+ settings (UV-K5,
+    // mailbox UID 1309) it sat after the last group and the owner found
+    // "no option to save the radio settings".
+    final showWriteBar =
+        !_settingsLoading &&
+        !settingsUnsupported &&
+        _settingsError == null &&
+        hasImage &&
+        hasSettings;
+    return Column(
+      children: [
+        Expanded(
+          child: _buildRadioSettingsList(
+            model: model,
+            hasImage: hasImage,
+            canReadRadio: canReadRadio,
+            settings: settings,
+            hasSettings: hasSettings,
+            settingsUnsupported: settingsUnsupported,
+          ),
+        ),
+        if (showWriteBar)
+          Material(
+            elevation: 6,
+            color: Theme.of(context).scaffoldBackgroundColor,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(22, 8, 22, 12),
+              child: Center(
+                child: SizedBox(
+                  width: 900,
+                  child: KeyedSubtree(
+                    key: const ValueKey('radio-settings-write-bar'),
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                _settingsDirty
+                                    ? context.l10n.settingsUnsaved
+                                    : _settingsLoadedFromRadio
+                                    ? context.l10n.settingsMatchRadio
+                                    : context.l10n.settingsMatchSnapshot,
+                                style: TextStyle(
+                                  color: _settingsDirty
+                                      ? const Color(0xFFC46A15)
+                                      : Colors.black54,
+                                  fontWeight: _settingsDirty
+                                      ? FontWeight.w700
+                                      : FontWeight.w400,
+                                ),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: _settingsDirty
+                                  ? () => _loadRadioSettings(force: true)
+                                  : null,
+                              child: Text(context.l10n.discardChanges),
+                            ),
+                            const SizedBox(width: 10),
+                            if (_port == null)
+                              OutlinedButton.icon(
+                                onPressed: _openRadioConnection,
+                                icon: const Icon(Icons.cable),
+                                label: Text(context.l10n.connectRadioToWrite),
+                              )
+                            else
+                              FilledButton.icon(
+                                onPressed:
+                                    _radioImage != null &&
+                                        !_settingsHaveInvalidValues
+                                    ? _writeRadioSettings
+                                    : null,
+                                icon: const Icon(Icons.save_outlined),
+                                label: Text(context.l10n.writeSettingsToRadio),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildRadioSettingsList({
+    required String? model,
+    required bool hasImage,
+    required bool canReadRadio,
+    required RadioSettings? settings,
+    required bool hasSettings,
+    required bool settingsUnsupported,
+  }) {
     return Scrollbar(
       controller: _settingsScrollController,
       thumbVisibility: true,
@@ -7917,55 +8015,6 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                               ),
                             ),
                     ),
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              _settingsDirty
-                                  ? context.l10n.settingsUnsaved
-                                  : _settingsLoadedFromRadio
-                                  ? context.l10n.settingsMatchRadio
-                                  : context.l10n.settingsMatchSnapshot,
-                              style: TextStyle(
-                                color: _settingsDirty
-                                    ? const Color(0xFFC46A15)
-                                    : Colors.black54,
-                                fontWeight: _settingsDirty
-                                    ? FontWeight.w700
-                                    : FontWeight.w400,
-                              ),
-                            ),
-                          ),
-                          TextButton(
-                            onPressed: _settingsDirty
-                                ? () => _loadRadioSettings(force: true)
-                                : null,
-                            child: Text(context.l10n.discardChanges),
-                          ),
-                          const SizedBox(width: 10),
-                          if (_port == null)
-                            OutlinedButton.icon(
-                              onPressed: _openRadioConnection,
-                              icon: const Icon(Icons.cable),
-                              label: Text(context.l10n.connectRadioToWrite),
-                            )
-                          else
-                            FilledButton.icon(
-                              onPressed:
-                                  _radioImage != null &&
-                                      !_settingsHaveInvalidValues
-                                  ? _writeRadioSettings
-                                  : null,
-                              icon: const Icon(Icons.save_outlined),
-                              label: Text(context.l10n.writeSettingsToRadio),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ),
                 ],
               ],
             ),
