@@ -667,7 +667,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261205-101f bug | released | normal:** Prolific PL2303GC (067B:23A3) cable: Not a serial device on Android
   felHR85 UsbSerial 6.1.0 lacks HXN IDs and init; vendored usb_serial with PL2303HxnSerialDevice for 067B:23A3-23F3. Older PL2303 (067B:2303) worked. Untested on a cable.
   Source: `email` mailbox UID 1280
-- **#w-20261206-0028 bug | fix_committed | normal:** + Channel opens the radio's last channel instead of a new one; Cancel still adds a channel
+- **#w-20261206-0028 bug | released | normal:** + Channel opens the radio's last channel instead of a new one; Cancel still adds a channel
   Android 1.0.33, Explorer QRZ-1: + Channel opened channel 200 (in use), so editing would overwrite it; Cancel left a blank channel in the first empty slot. Reporter asks for the first empty channel or a choosable number.
   Source: `email` mailbox UID 1285
 

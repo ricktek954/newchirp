@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 11:27:59",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "mobile:93d0f80",
+  "item": "w-20261206-0028",
+  "occurred_at": "2026-12-06",
+  "summary": "Shipped in Android 1.0.34 (33); APK SHA-256 d8f79385dd2f7c9549ae7b493bb11fbc76fd092db917149ef645274cec8b034c; /api/releases/mobile/latest returns it"
+}
