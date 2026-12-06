@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/emptyResultsMessage
 language: dart
 ---
@@ -30,7 +30,7 @@ String_emptyResultsMessage(int totalMatches)
 Message for an empty result list, with a hint when filters hid the matches.
 
 ## Source
-Lines 10186–10186 in `main.dart`
+Lines 10592–10592 in `main.dart`
 
 ## Relationships
 

@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/build
 language: dart
 ---
@@ -23,7 +23,7 @@ Widgetbuild(BuildContext context)
 ```
 
 ## Source
-Lines 13353–13353 in `main.dart`
+Lines 13759–13759 in `main.dart`
 
 ## Relationships
 

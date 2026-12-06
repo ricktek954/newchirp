@@ -2420,6 +2420,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String get tabWaitForOperation => 'Attendez la fin de l\'opération en cours';
 
   @override
+  String get tabOptions => 'Options des onglets';
+
+  @override
+  String get tabsReopenAtStartup => 'Rouvrir les onglets au démarrage';
+
+  @override
+  String tabsReopened(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count onglets de la dernière session rouverts',
+      one: '1 onglet de la dernière session rouvert',
+    );
+    return '$_temp0. Relisez la radio avant d\'écrire.';
+  }
+
+  @override
+  String tabsReopenSkipped(String names) {
+    return 'Impossible de rouvrir $names : le fichier ou l\'image enregistrée de la radio n\'existe plus.';
+  }
+
+  @override
+  String get quitTitle => 'Quitter NewChirp ?';
+
+  @override
+  String quitUnsavedBody(String names) {
+    return 'Ces onglets contiennent des modifications non enregistrées : $names. Quitter les supprime. La prochaine fois, les onglets se rouvrent depuis leur fichier enregistré ou leur dernière lecture de la radio.';
+  }
+
+  @override
+  String get quitTransferBody =>
+      'Un transfert avec la radio est encore en cours. Quitter maintenant peut laisser la radio partiellement écrite.';
+
+  @override
+  String get quitKeepWorking => 'Continuer';
+
+  @override
+  String get quitAnyway => 'Quitter quand même';
+
+  @override
   String get quickWrite => 'Écriture rapide';
 
   @override

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/saveCsvNow
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_saveCsvNow_saveCsvNow
 Asks for a path when needed, writes the CSV and marks the list as saved.
 
 ## Source
-Lines 2983–2983 in `main.dart`
+Lines 3361–3361 in `main.dart`
 
 ## Relationships
 

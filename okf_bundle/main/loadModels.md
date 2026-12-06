@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/loadModels
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_loadModels_loadModels
 Loads the radio model catalog from the bridge, after the saved selection is restored.
 
 ## Source
-Lines 1849–1849 in `main.dart`
+Lines 2227–2227 in `main.dart`
 
 ## Relationships
 

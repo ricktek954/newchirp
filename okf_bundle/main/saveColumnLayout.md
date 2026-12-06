@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/saveColumnLayout
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_saveColumnLayout_saveColumnLayout
 Saves the current column order and widths.
 
 ## Source
-Lines 1322–1322 in `main.dart`
+Lines 1396–1396 in `main.dart`
 
 ## Relationships
 

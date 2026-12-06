@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/channelsWithLongNames
 language: dart
 ---
@@ -30,7 +30,7 @@ List_channelsWithLongNames_channelsWithLongNames
 Channels whose names are longer than the radio allows (they would be cut).
 
 ## Source
-Lines 2504–2504 in `main.dart`
+Lines 2882–2882 in `main.dart`
 
 ## Relationships
 

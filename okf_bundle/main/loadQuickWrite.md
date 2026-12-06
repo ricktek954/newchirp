@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/loadQuickWrite
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_loadQuickWrite_loadQuickWrite
 Loads the "don't show again" setting for the file-save warning.
 
 ## Source
-Lines 2893–2893 in `main.dart`
+Lines 3271–3271 in `main.dart`
 
 ## Relationships
 

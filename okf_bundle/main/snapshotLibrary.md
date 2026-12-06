@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/snapshotLibrary
 language: dart
 ---
@@ -30,7 +30,7 @@ _LibraryState_snapshotLibrary()
 Deep copy of the channel list and selection, for undo/redo.
 
 ## Source
-Lines 1337–1337 in `main.dart`
+Lines 1411–1411 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/checkForUpdates
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_checkForUpdates_checkForUpdates
 Checks for a newer version (quietly at startup, with a result dialog otherwise).
 
 ## Source
-Lines 5064–5064 in `main.dart`
+Lines 5444–5444 in `main.dart`
 
 ## Relationships
 

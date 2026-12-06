@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/defaultPrinterName
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_defaultPrinterName_defaultPrinterName
 The default printer from `lpstat -d`, or null.
 
 ## Source
-Lines 6718–6718 in `main.dart`
+Lines 7102–7102 in `main.dart`
 
 ## Relationships
 

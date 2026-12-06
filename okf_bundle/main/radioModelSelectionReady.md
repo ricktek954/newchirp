@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/radioModelSelectionReady
 language: dart
 ---
@@ -30,7 +30,7 @@ boolradioModelSelectionReady(List<String> models, String? model)
 True when a model is chosen and it exists in the loaded catalog.
 
 ## Source
-Lines 58–58 in `main.dart`
+Lines 60–60 in `main.dart`
 
 ## Relationships
 

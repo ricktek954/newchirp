@@ -2411,6 +2411,46 @@ class AppLocalizationsEs extends AppLocalizations {
       'Espere a que termine la operación en curso';
 
   @override
+  String get tabOptions => 'Opciones de pestañas';
+
+  @override
+  String get tabsReopenAtStartup => 'Reabrir pestañas al iniciar';
+
+  @override
+  String tabsReopened(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se reabrieron $count pestañas de la última sesión',
+      one: 'Se reabrió 1 pestaña de la última sesión',
+    );
+    return '$_temp0. Lea la radio de nuevo antes de escribir.';
+  }
+
+  @override
+  String tabsReopenSkipped(String names) {
+    return 'No se pudo reabrir $names: el archivo o la imagen guardada de la radio ya no existe.';
+  }
+
+  @override
+  String get quitTitle => '¿Salir de NewChirp?';
+
+  @override
+  String quitUnsavedBody(String names) {
+    return 'Estas pestañas tienen cambios sin guardar: $names. Al salir se descartan. La próxima vez, las pestañas se reabren desde su archivo guardado o su última lectura de la radio.';
+  }
+
+  @override
+  String get quitTransferBody =>
+      'Todavía hay una transferencia con la radio en curso. Salir ahora puede dejar la radio escrita a medias.';
+
+  @override
+  String get quitKeepWorking => 'Seguir trabajando';
+
+  @override
+  String get quitAnyway => 'Salir de todos modos';
+
+  @override
   String get quickWrite => 'Escritura rápida';
 
   @override

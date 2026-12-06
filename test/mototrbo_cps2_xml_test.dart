@@ -4,6 +4,7 @@ import 'package:file_selector_platform_interface/file_selector_platform_interfac
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:newchirp/main.dart';
+import 'package:newchirp/services/tab_session_store.dart';
 import 'package:newchirp/services/column_layout_store.dart';
 import 'package:newchirp/services/file_save_warning_store.dart';
 import 'package:newchirp/services/mototrbo_cps2_xml.dart';
@@ -104,6 +105,7 @@ void main() {
           path: '${temp.path}/file-save.json',
         ),
         checkForUpdatesOnStartup: false,
+        tabSessionStore: TabSessionStore(path: '${temp.path}/tabs.json'),
       ),
     );
     await tester.pumpAndSettle();

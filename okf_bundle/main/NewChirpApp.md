@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/NewChirpApp
 language: dart
 ---
@@ -28,7 +28,7 @@ class NewChirpApp
 - `_buildApp`
 
 ## Source
-Lines 329–432 in `main.dart`
+Lines 359–474 in `main.dart`
 
 ## Relationships
 

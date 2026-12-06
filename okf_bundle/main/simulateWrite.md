@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/simulateWrite
 language: dart
 ---
@@ -33,7 +33,7 @@ display freeze can be reproduced on any desktop session. See
 docs/LINUX_WAYLAND_FREEZE_TEST.md.
 
 ## Source
-Lines 1255–1255 in `main.dart`
+Lines 1329–1329 in `main.dart`
 
 ## Relationships
 

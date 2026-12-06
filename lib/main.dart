@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:file_selector/file_selector.dart';
@@ -34,6 +35,7 @@ import 'services/local_file_opener.dart';
 import 'services/radio_image_store.dart';
 import 'services/repeater_search_preferences_store.dart';
 import 'services/radio_selection_store.dart';
+import 'services/tab_session_store.dart';
 import 'services/module_sandbox.dart';
 import 'services/mototrbo_cps2_xml.dart';
 import 'services/mygmrs_client.dart';
@@ -210,7 +212,24 @@ Future<void> main() async {
     await windowManager.focus();
     windowStateManager.start();
   });
-  runApp(NewChirpApp(diagnosticLog: diagnosticLog));
+  // On macOS the close button would otherwise close the window before the
+  // app can ask about unsaved tabs; Windows and Linux send the close to
+  // AppLifecycleListener.onExitRequested themselves.
+  var interceptWindowClose = false;
+  if (Platform.isMacOS) {
+    try {
+      await windowManager.setPreventClose(true);
+      interceptWindowClose = true;
+    } on Exception {
+      // Without it the window closes as before, without the question.
+    }
+  }
+  runApp(
+    NewChirpApp(
+      diagnosticLog: diagnosticLog,
+      interceptWindowClose: interceptWindowClose,
+    ),
+  );
 }
 
 /// Keeps a saved window position on a display that still exists (screens may
@@ -241,6 +260,17 @@ WindowDisplayArea _windowDisplayArea(Display display) {
     height: display.visibleSize?.height ?? display.size.height,
     scaleFactor: display.scaleFactor?.toDouble() ?? 1.0,
   );
+}
+
+/// Forwards the window's close button to [onClose] (macOS, with the close
+/// prevented by window_manager).
+class _WindowCloseListener with WindowListener {
+  _WindowCloseListener(this.onClose);
+
+  final Future<void> Function() onClose;
+
+  @override
+  void onWindowClose() => unawaited(onClose());
 }
 
 class _WindowStateManager with WindowListener {
@@ -341,6 +371,8 @@ class NewChirpApp extends StatelessWidget {
     this.exitForUpdate,
     this.diagnosticLog,
     this.checkForUpdatesOnStartup = true,
+    this.tabSessionStore,
+    this.interceptWindowClose = false,
   });
 
   final ColumnLayoutStore? columnLayoutStore;
@@ -355,6 +387,14 @@ class NewChirpApp extends StatelessWidget {
   final Future<void> Function()? exitForUpdate;
   final DiagnosticLog? diagnosticLog;
   final bool checkForUpdatesOnStartup;
+
+  /// Remembers open tabs between launches (temporary file in tests).
+  final TabSessionStore? tabSessionStore;
+
+  /// macOS: the window's close button asks first (window_manager prevents
+  /// the close). Quitting by menu or keyboard goes through
+  /// [AppLifecycleListener] on every platform.
+  final bool interceptWindowClose;
 
   /// Rebuilds the app whenever the chosen language changes.
   @override
@@ -426,6 +466,8 @@ class NewChirpApp extends StatelessWidget {
         exitForUpdate: exitForUpdate,
         diagnosticLog: diagnosticLog,
         checkForUpdatesOnStartup: checkForUpdatesOnStartup,
+        tabSessionStore: tabSessionStore,
+        interceptWindowClose: interceptWindowClose,
       ),
     );
   }
@@ -446,6 +488,8 @@ class NewChirpHome extends StatefulWidget {
     this.exitForUpdate,
     this.diagnosticLog,
     this.checkForUpdatesOnStartup = true,
+    this.tabSessionStore,
+    this.interceptWindowClose = false,
   });
 
   final ColumnLayoutStore? columnLayoutStore;
@@ -460,6 +504,14 @@ class NewChirpHome extends StatefulWidget {
   final Future<void> Function()? exitForUpdate;
   final DiagnosticLog? diagnosticLog;
   final bool checkForUpdatesOnStartup;
+
+  /// Remembers open tabs between launches (temporary file in tests).
+  final TabSessionStore? tabSessionStore;
+
+  /// macOS: the window's close button asks first (window_manager prevents
+  /// the close). Quitting by menu or keyboard goes through
+  /// [AppLifecycleListener] on every platform.
+  final bool interceptWindowClose;
 
   @override
   State<NewChirpHome> createState() => _NewChirpHomeState();
@@ -476,6 +528,21 @@ class _NewChirpHomeState extends State<NewChirpHome> {
   late final _fileSaveWarningStore =
       widget.fileSaveWarningStore ?? FileSaveWarningStore();
   late final _quickWriteStore = widget.quickWriteStore ?? QuickWriteStore();
+  late final _tabSessionStore = widget.tabSessionStore ?? TabSessionStore();
+
+  /// Reopen the last session's tabs at startup (tab strip menu).
+  bool _reopenTabs = true;
+
+  /// Set once startup restore has finished, so an empty startup state is
+  /// never saved over the last session.
+  bool _sessionRestoreDone = false;
+  Timer? _sessionSaveTimer;
+  AppLifecycleListener? _appLifecycle;
+  _WindowCloseListener? _windowCloseListener;
+
+  /// Set when quitting was confirmed, so the follow-up exit request that
+  /// closing the last window sends on macOS does not ask again.
+  bool _exitApproved = false;
   late final _libraryMetricsStore =
       widget.libraryMetricsStore ?? LibraryMetricsStore();
   bool _libraryMetricsCollapsed = false;
@@ -1198,6 +1265,13 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     _radioSelectionLoad = _loadRadioSelection();
     unawaited(_loadLibraryMetricsCollapsed());
     unawaited(_prepareRestoredRadio());
+    unawaited(_restoreTabSession());
+    _appLifecycle = AppLifecycleListener(onExitRequested: _handleExitRequest);
+    if (widget.interceptWindowClose) {
+      final listener = _WindowCloseListener(_closeWindowAfterAsking);
+      _windowCloseListener = listener;
+      windowManager.addListener(listener);
+    }
     if (widget.checkForUpdatesOnStartup) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) unawaited(_checkForUpdates(startup: true));
@@ -1609,6 +1683,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
 
   /// Tells the native menu whether Undo and Redo are available.
   void _syncMenuState() {
+    _scheduleSessionSave();
     unawaited(
       _menuChannel
           .invokeMethod<void>('setUndoState', {
@@ -1823,10 +1898,313 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     unawaited(_saveColumnLayout());
   }
 
+  // ---- Tab session: reopen last session's tabs, ask before quitting ----
+
+  /// The open tabs as they would be reopened next launch.
+  TabSession _currentTabSession() {
+    final tabs = _tabs.isEmpty ? [_captureActiveTab()] : _tabsForDisplay;
+    return TabSession(
+      reopen: _reopenTabs,
+      activeId: _activeTabId,
+      tabs: [
+        if (_reopenTabs)
+          for (final tab in tabs)
+            SavedTab(
+              id: tab.id,
+              label: tab.label,
+              libraryPath: _reopenableFile(tab.libraryPath),
+              model: tab.model,
+              port: tab.port,
+              radioImage: tab.radioImage,
+            ),
+      ],
+    );
+  }
+
+  /// [path] when it is a channel file NewChirp can reopen (CSV or XML).
+  static String? _reopenableFile(String? path) {
+    if (path == null) return null;
+    final lower = path.toLowerCase();
+    return lower.endsWith('.csv') || lower.endsWith('.xml') ? path : null;
+  }
+
+  /// Saves the session 600 ms after the last change.
+  void _scheduleSessionSave() {
+    if (!_sessionRestoreDone) return;
+    _sessionSaveTimer?.cancel();
+    _sessionSaveTimer = Timer(
+      const Duration(milliseconds: 600),
+      () => unawaited(_saveTabSession()),
+    );
+  }
+
+  Future<void> _saveTabSession() async {
+    if (!_sessionRestoreDone || !mounted) return;
+    _sessionSaveTimer?.cancel();
+    try {
+      await _tabSessionStore.save(_currentTabSession());
+    } on Exception catch (error, stack) {
+      // Remembering tabs must never get in the way of the app.
+      _diagnosticLog.recordError('tabs', error, stack);
+    }
+  }
+
+  /// Turns reopening tabs at startup on or off.
+  void _setReopenTabs(bool reopen) {
+    setState(() => _reopenTabs = reopen);
+    unawaited(_saveTabSession());
+  }
+
+  /// Reopens the tabs open when NewChirp last quit, unless the person has
+  /// started working before the restore finished.
+  Future<void> _restoreTabSession() async {
+    try {
+      final selectionLoad = _radioSelectionLoad;
+      if (selectionLoad != null) await selectionLoad;
+      final session = await _tabSessionStore.load();
+      if (!mounted) return;
+      setState(() => _reopenTabs = session.reopen);
+      if (!session.reopen || session.tabs.isEmpty) return;
+      final restored = <_DocumentTab>[];
+      final skipped = <String>[];
+      for (final saved in session.tabs) {
+        final tab = await _reopenTab(saved);
+        if (!mounted) return;
+        if (tab == null) {
+          skipped.add(saved.label);
+        } else {
+          restored.add(tab);
+        }
+      }
+      if (restored.isEmpty) {
+        if (skipped.isNotEmpty) _showTabRestoreSkipped(skipped);
+        return;
+      }
+      if (_tabs.isNotEmpty || _libraryOpen || _channels.isNotEmpty || _busy) {
+        _diagnosticLog.record(
+          'tabs',
+          'Tab restore skipped: work already started',
+          context: {'tabs': restored.length},
+        );
+        return;
+      }
+      final active =
+          restored.where((tab) => tab.id == session.activeId).firstOrNull ??
+          restored.first;
+      setState(() {
+        _tabs.clear();
+        if (restored.length > 1) _tabs.addAll(restored);
+        _activateTab(active);
+        _nextTabId = math.max(
+          2,
+          restored.map((tab) => tab.id).reduce(math.max) + 1,
+        );
+        _page = 0;
+      });
+      final reopened = context.l10n.tabsReopened(restored.length);
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(
+            skipped.isEmpty
+                ? reopened
+                : '$reopened\n${context.l10n.tabsReopenSkipped(skipped.join(', '))}',
+          ),
+        ),
+      );
+      _diagnosticLog.record(
+        'tabs',
+        'Tabs reopened',
+        context: {'reopened': restored.length, 'skipped': skipped.length},
+      );
+    } catch (error, stack) {
+      _diagnosticLog.recordError('tabs', error, stack);
+    } finally {
+      _sessionRestoreDone = true;
+    }
+  }
+
+  void _showTabRestoreSkipped(List<String> labels) {
+    if (!mounted) return;
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        content: Text(context.l10n.tabsReopenSkipped(labels.join(', '))),
+      ),
+    );
+  }
+
+  /// Rebuilds one tab from its channel file, else from its saved radio
+  /// image. Returns null when neither is there any more.
+  ///
+  /// A reopened tab has no unsaved changes and no write baseline: like a
+  /// CSV opened in a new session, the radio is read again before writing,
+  /// because it may have changed since NewChirp quit.
+  Future<_DocumentTab?> _reopenTab(SavedTab saved) async {
+    final image =
+        saved.radioImage != null && File(saved.radioImage!).existsSync()
+        ? saved.radioImage
+        : null;
+    final file =
+        saved.libraryPath != null && File(saved.libraryPath!).existsSync()
+        ? saved.libraryPath
+        : null;
+    List<RadioChannel>? channels;
+    var model = saved.model;
+    String? firmware;
+    RadioCapabilities? capabilities;
+    var zones = <RadioZone>[];
+    var mappings = <RadioMappingModel>[];
+    int? zone;
+    try {
+      if (file != null) {
+        final bytes = await File(file).readAsBytes();
+        channels = file.toLowerCase().endsWith('.xml')
+            ? MototrboCps2Xml.decode(ChirpCsv.decodeText(bytes))
+            : ChirpCsv.decodeBytes(bytes);
+        if (image != null && model != null) {
+          try {
+            final info = await _bridge.imageInfo(image);
+            firmware = info.firmware;
+            capabilities = info.capabilities;
+            zones = info.zones;
+            mappings = info.mappings;
+            zone = info.zone;
+          } catch (_) {
+            // The channels still open; capabilities are an enhancement.
+          }
+        }
+      } else if (image != null) {
+        final imported = await _bridge.readImage(image);
+        channels = imported.channels;
+        model = imported.model;
+        firmware = imported.firmware;
+        capabilities = imported.capabilities;
+        zones = imported.zones;
+        mappings = imported.mappings;
+        zone = imported.zone;
+      }
+    } catch (error, stack) {
+      _diagnosticLog.recordError(
+        'tabs',
+        error,
+        stack,
+        context: {'tab': saved.label},
+      );
+      return null;
+    }
+    if (channels == null) return null;
+    final sorted = [...channels]
+      ..sort((a, b) => a.location.compareTo(b.location));
+    return _DocumentTab(
+      id: saved.id,
+      channels: sorted,
+      selected: sorted.isEmpty ? -1 : 0,
+      extraSelectedLocations: {},
+      selectionAnchorLocation: null,
+      libraryName: saved.label,
+      libraryPath: file,
+      libraryOpen: true,
+      dirty: false,
+      model: model,
+      port: saved.port ?? _port,
+      radioImage: image,
+      radioFirmware: firmware,
+      capabilities: capabilities,
+      radioZones: zones,
+      radioMappings: mappings,
+      selectedZone: zone,
+      radioSettings: null,
+      settingsError: null,
+      settingsDirty: false,
+      settingsLoadedFromRadio: false,
+      settingsLoadedModel: null,
+      settingsLoadedImage: null,
+      clearedLocations: {},
+      channelImageBaseline: null,
+      undoStack: [],
+      redoStack: [],
+    );
+  }
+
+  /// Labels of tabs with unsaved channel or settings changes.
+  List<String> _unsavedTabLabels() => [
+    for (final tab in _tabs.isEmpty ? [_captureActiveTab()] : _tabsForDisplay)
+      if (tab.dirty || tab.settingsDirty) tab.label,
+  ];
+
+  /// Asks before quitting with unsaved tabs or a radio transfer running,
+  /// then saves the session. Any failure lets the app quit as before.
+  Future<ui.AppExitResponse> _handleExitRequest() async {
+    if (_exitApproved) return ui.AppExitResponse.exit;
+    try {
+      final unsaved = _unsavedTabLabels();
+      if (mounted && (unsaved.isNotEmpty || _transferActive)) {
+        final quit = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            key: const ValueKey('quit-confirmation'),
+            icon: const Icon(
+              Icons.warning_amber_rounded,
+              color: Color(0xFFC46A15),
+            ),
+            title: Text(context.l10n.quitTitle),
+            content: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (_transferActive) Text(context.l10n.quitTransferBody),
+                  if (_transferActive && unsaved.isNotEmpty)
+                    const SizedBox(height: 12),
+                  if (unsaved.isNotEmpty)
+                    Text(context.l10n.quitUnsavedBody(unsaved.join(', '))),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(context.l10n.quitKeepWorking),
+              ),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF9B3D2E),
+                ),
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(context.l10n.quitAnyway),
+              ),
+            ],
+          ),
+        );
+        if (quit != true) return ui.AppExitResponse.cancel;
+      }
+      await _saveTabSession();
+    } catch (error, stack) {
+      _diagnosticLog.recordError('app', error, stack);
+    }
+    _exitApproved = true;
+    return ui.AppExitResponse.exit;
+  }
+
+  /// macOS close button: ask, then close the window ourselves.
+  Future<void> _closeWindowAfterAsking() async {
+    final response = await _handleExitRequest();
+    if (response != ui.AppExitResponse.exit) return;
+    try {
+      await windowManager.destroy();
+    } on Exception {
+      exit(0);
+    }
+  }
+
   /// Stops timers and frees controllers when the screen closes.
   @override
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_handleNewTabKey);
+    _sessionSaveTimer?.cancel();
+    _appLifecycle?.dispose();
+    final closeListener = _windowCloseListener;
+    if (closeListener != null) windowManager.removeListener(closeListener);
     _stopTransferHeartbeat();
     _searchController.dispose();
     _settingsScrollController.dispose();
@@ -4935,6 +5313,8 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                                   onSelect: _switchTab,
                                   onClose: (id) => unawaited(_closeTab(id)),
                                   onNew: () => _newTab(),
+                                  reopenAtStartup: _reopenTabs,
+                                  onReopenAtStartupChanged: _setReopenTabs,
                                 ),
                               Expanded(
                                 child: switch (_page) {
@@ -5270,6 +5650,8 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       status.value = l10n.uiVerifiedStartingTheInstallerAndRestarting;
       await _updateInstaller.install(downloaded);
       progressNavigator?.pop();
+      _exitApproved = true;
+      await _saveTabSession();
       await (widget.exitForUpdate ?? _exitForUpdate)();
       await progressDialog;
     } catch (error) {
@@ -6067,7 +6449,9 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                 ),
               ),
             ),
-          ] else ...[
+          ] else if (imageMatch != ChannelImageMatch.notLoaded) ...[
+            // Not when the list still needs a read before writing (a CSV
+            // or reopened tab): the status bar asks for the read instead.
             const SizedBox(height: 12),
             DecoratedBox(
               decoration: BoxDecoration(
@@ -9185,6 +9569,8 @@ class _DocumentTabs extends StatelessWidget {
     required this.onSelect,
     required this.onClose,
     required this.onNew,
+    required this.reopenAtStartup,
+    required this.onReopenAtStartupChanged,
   });
 
   final List<_DocumentTab> tabs;
@@ -9193,6 +9579,8 @@ class _DocumentTabs extends StatelessWidget {
   final ValueChanged<int> onSelect;
   final ValueChanged<int> onClose;
   final VoidCallback onNew;
+  final bool reopenAtStartup;
+  final ValueChanged<bool> onReopenAtStartupChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -9237,6 +9625,24 @@ class _DocumentTabs extends StatelessWidget {
                 child: Icon(Icons.add, size: 19),
               ),
             ),
+          ),
+          MenuAnchor(
+            builder: (context, controller, child) => IconButton(
+              key: const ValueKey('tab-options'),
+              tooltip: context.l10n.tabOptions,
+              iconSize: 19,
+              onPressed: () =>
+                  controller.isOpen ? controller.close() : controller.open(),
+              icon: const Icon(Icons.more_vert),
+            ),
+            menuChildren: [
+              CheckboxMenuButton(
+                key: const ValueKey('reopen-tabs-at-startup'),
+                value: reopenAtStartup,
+                onChanged: (value) => onReopenAtStartupChanged(value ?? false),
+                child: Text(context.l10n.tabsReopenAtStartup),
+              ),
+            ],
           ),
         ],
       ),

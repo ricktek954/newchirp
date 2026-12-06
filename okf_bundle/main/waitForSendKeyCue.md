@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/waitForSendKeyCue
 language: dart
 ---
@@ -31,7 +31,7 @@ Inserts "wait until the transfer window says ..." before the step where the
 user presses the radio's own key (only for the "Radio is ready" button).
 
 ## Source
-Lines 126–126 in `main.dart`
+Lines 128–128 in `main.dart`
 
 ## Relationships
 

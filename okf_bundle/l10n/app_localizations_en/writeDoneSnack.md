@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-04T17:30:23Z"
+timestamp: "2026-12-06T16:30:04Z"
 concept_id: l10n/app_localizations_en/writeDoneSnack
 language: dart
 ---
@@ -24,7 +24,7 @@ StringwriteDoneSnack(int count, String model)
 ```
 
 ## Source
-Lines 2408–2408 in `l10n/app_localizations_en.dart`
+Lines 2448–2448 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

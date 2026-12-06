@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main/NewChirpHomeState
 language: dart
 ---
@@ -72,6 +72,17 @@ class _NewChirpHomeState
 - `_setColumnOrder`
 - `_setColumnWidth`
 - `_setShowEmptySlots`
+- `_currentTabSession`
+- `_reopenableFile`
+- `_scheduleSessionSave`
+- `_saveTabSession`
+- `_setReopenTabs`
+- `_restoreTabSession`
+- `_showTabRestoreSkipped`
+- `_reopenTab`
+- `_unsavedTabLabels`
+- `_handleExitRequest`
+- `_closeWindowAfterAsking`
 - `dispose`
 - `_refreshPorts`
 - `_loadModels`
@@ -190,7 +201,7 @@ class _NewChirpHomeState
 - `_buildRadio`
 
 ## Source
-Lines 470–7988 in `main.dart`
+Lines 522–8372 in `main.dart`
 
 ## Relationships
 

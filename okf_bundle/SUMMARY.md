@@ -1,45 +1,45 @@
 ---
-description: 'Top-level OKF summary: 1226 concepts across 5 domains and 41 modules'
+description: 'Top-level OKF summary: 1260 concepts across 5 domains and 42 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-05T20:39:54Z'
+timestamp: '2026-12-06T16:37:56Z'
 title: okf_bundle — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle — Knowledge Summary
 
-> OKF v0.2 bundle | 1,226 concepts | 5 domains | 41 modules
+> OKF v0.2 bundle | 1,260 concepts | 5 domains | 42 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 1,066 |
-| Class | 110 |
-| Module | 41 |
+| Function | 1,097 |
+| Class | 112 |
+| Module | 42 |
 | Enum | 9 |
 
 | Language | Concepts |
 |----------|----------|
-| dart | 1,226 |
+| dart | 1,260 |
 
 ## Domain Map
 
 Use these links to navigate the bundle or prime an AI agent with focused context.
 
-### [l10n](l10n/index.md) — 491 concepts
+### [l10n](l10n/index.md) — 503 concepts
 
-- [l10n/app_localizations](l10n/app_localizations/index.md) (127 concepts)
-- [l10n/app_localizations_en](l10n/app_localizations_en/index.md) (121 concepts)
-- [l10n/app_localizations_es](l10n/app_localizations_es/index.md) (121 concepts)
-- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (121 concepts)
+- [l10n/app_localizations](l10n/app_localizations/index.md) (130 concepts)
+- [l10n/app_localizations_en](l10n/app_localizations_en/index.md) (124 concepts)
+- [l10n/app_localizations_es](l10n/app_localizations_es/index.md) (124 concepts)
+- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (124 concepts)
 - [l10n/l10n](l10n/l10n/index.md) (1 concepts)
 
-### [main.dart](main.dart/index.md) — 272 concepts
+### [main.dart](main.dart/index.md) — 284 concepts
 
-- [main](main/index.md) (272 concepts)
+- [main](main/index.md) (284 concepts)
 
 ### [models](models/index.md) — 114 concepts
 
@@ -53,7 +53,7 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 - [models/repeater_regions](models/repeater_regions/index.md) (5 concepts)
 - *…and 1 more modules*
 
-### [services](services/index.md) — 284 concepts
+### [services](services/index.md) — 294 concepts
 
 - [services/radio_bridge](services/radio_bridge/index.md) (58 concepts)
 - [services/module_sandbox](services/module_sandbox/index.md) (36 concepts)
@@ -63,7 +63,7 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 - [services/update_checker](services/update_checker/index.md) (17 concepts)
 - [services/diagnostic_log](services/diagnostic_log/index.md) (15 concepts)
 - [services/channel_list_pdf](services/channel_list_pdf/index.md) (14 concepts)
-- *…and 12 more modules*
+- *…and 13 more modules*
 
 ### [widgets](widgets/index.md) — 65 concepts
 
@@ -90,16 +90,16 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [_australianUhfNote](/models/frequency_reference/australianUhfNote.md) | Function | `models/frequency_reference.dart` | Usage note for an Australian UHF CB channel (repeater output… |
 | [repeaterCountiesForRegion](/models/repeater_regions/repeaterCountiesForRegion.md) | Function | `models/repeater_regions.dart` | Counties to offer for [region]: the built-in list plus any c… |
 | [currentUpdatePlatform](/services/update_checker/currentUpdatePlatform.md) | Function | `services/update_checker.dart` | Platform name used by the release API: windows, macos, linux… |
-| [_settingsMessage](/main/settingsMessage.md) | Function | `main.dart` | Centered icon, title, text and optional button for the setti… |
 | [normalizeRepeaterCounty](/models/repeater_regions/normalizeRepeaterCounty.md) | Function | `models/repeater_regions.dart` | County name without suffixes like " County" or " census area… |
 | [check](/services/update_checker/check.md) | Function | `services/update_checker.dart` | Asks the website for this platform's latest release and comp… |
+| [_settingsMessage](/main/settingsMessage.md) | Function | `main.dart` | Centered icon, title, text and optional button for the setti… |
 | [load](/services/app_language/load.md) | Function | `services/app_language.dart` | Reads the saved choice; returns "system" when nothing is sav… |
 | [_postJson](/services/mygmrs_client/postJson.md) | Function | `services/mygmrs_client.dart` | POSTs [payload] as JSON to the website and returns the JSON … |
-| [_loadChirpModule](/main/loadChirpModule.md) | Function | `main.dart` | Loads a user-supplied CHIRP driver module (after a warning),… |
 | [_remapLocations](/models/radio_mapping/remapLocations.md) | Function | `models/radio_mapping.dart` | Applies [locations] to a list of channel numbers, dropping d… |
 | [load](/services/column_layout_store/load.md) | Function | `services/column_layout_store.dart` | Reads the saved channel-table column order and widths; null … |
-| [_clearChannelsAtLocations](/main/clearChannelsAtLocations.md) | Function | `main.dart` | Clears the channels at [locations] in one undo step (Midland… |
-| [_confirmOverwriteChannels](/main/confirmOverwriteChannels.md) | Function | `main.dart` | Asks before overwriting several channels (one channel uses t… |
+| [_loadChirpModule](/main/loadChirpModule.md) | Function | `main.dart` | Loads a user-supplied CHIRP driver module (after a warning),… |
+| [copy](/models/radio_channel/copy.md) | Function | `models/radio_channel.dart` | The 22 standard GMRS channels as a starter list (repeater ch… |
+| [gmrsStarterChannels](/models/radio_channel/gmrsStarterChannels.md) | Function | `models/radio_channel.dart` | The 22 standard GMRS channels as a starter list (repeater ch… |
 
 ## Usage with OpenCode
 

@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T10:08:09Z"
+timestamp: "2026-12-06T16:37:54Z"
 concept_id: main
 language: dart
 ---
@@ -20,6 +20,7 @@ language: dart
 
 | Type | Target |
 |------|--------|
+| related | [_WindowCloseListener](/main/WindowCloseListener.md) |
 | related | [_WindowStateManager](/main/WindowStateManager.md) |
 | related | [NewChirpApp](/main/NewChirpApp.md) |
 | related | [NewChirpHome](/main/NewChirpHome.md) |
@@ -104,6 +105,8 @@ language: dart
 | related | [inactive](/main/inactive.md) |
 | related | [label](/main/label.md) |
 | related | [choices](/main/choices.md) |
+| related | [onWindowClose](/main/onWindowClose.md) |
+| related | [_WindowCloseListener](/main/WindowCloseListener.md) |
 | related | [start](/main/start.md) |
 | related | [onWindowResized](/main/onWindowResized.md) |
 | related | [onWindowMoved](/main/onWindowMoved.md) |
@@ -164,6 +167,17 @@ language: dart
 | related | [_setColumnOrder](/main/setColumnOrder.md) |
 | related | [_setColumnWidth](/main/setColumnWidth.md) |
 | related | [_setShowEmptySlots](/main/setShowEmptySlots.md) |
+| related | [_currentTabSession](/main/currentTabSession.md) |
+| related | [_reopenableFile](/main/reopenableFile.md) |
+| related | [_scheduleSessionSave](/main/scheduleSessionSave.md) |
+| related | [_saveTabSession](/main/saveTabSession.md) |
+| related | [_setReopenTabs](/main/setReopenTabs.md) |
+| related | [_restoreTabSession](/main/restoreTabSession.md) |
+| related | [_showTabRestoreSkipped](/main/showTabRestoreSkipped.md) |
+| related | [_reopenTab](/main/reopenTab.md) |
+| related | [_unsavedTabLabels](/main/unsavedTabLabels.md) |
+| related | [_handleExitRequest](/main/handleExitRequest.md) |
+| related | [_closeWindowAfterAsking](/main/closeWindowAfterAsking.md) |
 | related | [dispose](/main/dispose.md) |
 | related | [_refreshPorts](/main/refreshPorts.md) |
 | related | [_loadModels](/main/loadModels.md) |
