@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 10:37:40",
+  "details": "",
+  "event_type": "status_change",
+  "external_ref": "",
+  "item": "w-20261205-3a96",
+  "occurred_at": "2026-12-06",
+  "summary": "Status changed from awaiting_user to fix_committed"
+}
