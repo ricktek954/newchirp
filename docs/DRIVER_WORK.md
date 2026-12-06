@@ -412,6 +412,14 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: USB/AT probe, baud auto-detect. Read: Read-only transport probe; no channel decoder. Write: Disabled. Settings: Hidden. Ledger status: Experimental probe.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:91
 
+## BTECH
+
+### UV-PRO
+
+- **#w-20261206-cdba bug | investigating | normal:** Read fails at GET_DEV_INFO: reply starts FE 00 instead of a GAIA FF 01 frame (firmware 0.9.6)
+  Windows 1.0.86, COM13 (Bluetooth SPP), stock BTECH firmware 0.9.6: the first GAIA request FF 01 00 01 00 02 00 04 03 got 'fe 00 00 00' in 0.11 s and the stock CHIRP btech_uvpro driver (tested soft_ver 147) stopped with 'Unexpected data from radio (cmd 4): fe 00'. Upstream CHIRP fails the same way. Plan: REA the OEM app (BTECH UV Programmer, com.benshikj.ht.btech.ham 2.9.2.1) and build a NewChirp driver.
+  Source: `email` mailbox UID 1281
+
 ## Connect Systems
 
 ### CS750
