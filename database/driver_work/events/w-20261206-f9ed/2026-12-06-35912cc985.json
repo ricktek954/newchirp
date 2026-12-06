@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 10:47:37",
+  "details": "Desktop 1.0.86, 5RH Pro (radio c2_0_09 / v1_0_4): adding a comment to a channel in one zone copies it to that channel number in all other zones. Also suggests in-row editing of power without opening the channel.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1290",
+  "item": "w-20261206-f9ed",
+  "occurred_at": "2026-12-06",
+  "summary": "Comment on a zone channel appears on the same channel in every zone"
+}

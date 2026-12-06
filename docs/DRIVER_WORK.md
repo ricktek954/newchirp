@@ -85,6 +85,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-1d6c bug | awaiting_user | normal:** Settings write: Windows reports COM9 reserved after a completed channel write
   Windows 1.0.80: 63-channel write OK, settings write 6 min later failed opening COM9 (in use). Stale port after the radio restarts suspected; underscore in radio name is valid.
   Source: `email` mailbox:UID 1174
+- **#w-20261206-f9ed bug | fix_committed | high:** Comment on a zone channel appears on the same channel in every zone
+  Desktop 1.0.86, 5RH Pro (radio c2_0_09 / v1_0_4): adding a comment to a channel in one zone copies it to that channel number in all other zones. Also suggests in-row editing of power without opening the channel.
+  Source: `email` mailbox UID 1290
 
 ### 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2
 

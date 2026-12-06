@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 10:47:46",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:310ef5668",
+  "item": "w-20261206-f9ed",
+  "occurred_at": "2026-12-06",
+  "summary": "Zone sub-device maps comment keys to radio channel numbers; bridge uses sub-device's own extras or per-zone keys. New tests fail on old code; 804 Python tests pass. Offline only."
+}
