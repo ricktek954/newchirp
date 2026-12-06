@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 11:42:37",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:ceffb536d",
+  "item": "w-20261206-7ade",
+  "occurred_at": "2026-12-06",
+  "summary": "verify_live_write re-reads mismatches/failed reads (0.5 s pause, cache drop, input flush; 3 attempts); persistent difference still 'did not retain', failed readbacks reported as unverified with a fresh-read request. Old bridge reproduces the report's message from a cut-short name; 813 Python tests pass. Offline only."
+}

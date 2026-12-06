@@ -619,6 +619,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: CHIRP TM-D710/TM-D710G clone serial. Read: Hardware-read via rear PC port on one TM-D710A. Write: Hardware write succeeded with 8-character names. Settings: Stock driver. Ledger status: Identity compatibility; read-back pending.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:83
 
+### TM-V71
+
+- **#w-20261206-7ade bug | fix_committed | high:** Live write ends 'did not retain' for channels whose readback timed out
+  macOS 1.0.86, TM-V71 live mode (ME/MN), 410-channel write from CSV: write finished; the readback check logged five 'Timeout waiting for data / Giving up' and reported channels 2, 3, 4, 5 and 562 as not retained. Kenwood live commands give up after 1 s with a partial reply, and verify_live_write never re-read a mismatch (driver cache).
+  Source: `email` mailbox UID 1282
+
 ### TS-2000
 
 - **#12 maintenance | hardware_tested | normal:** Current driver status
