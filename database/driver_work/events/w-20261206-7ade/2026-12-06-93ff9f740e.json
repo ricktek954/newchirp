@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 11:49:26",
+  "details": "",
+  "event_type": "email",
+  "external_ref": "mail:<179655773481.15757.13736894121909481963@newchirp.net>",
+  "item": "w-20261206-7ade",
+  "occurred_at": "2026-12-06",
+  "summary": "Correction: the 2026-12-06 reply's Message-ID is the one cited here; the previous email event cited a wrong ID (179655789311...). The awaiting_user/fix_committed status pair on the same day was a mistake; status stays fix_committed."
+}
