@@ -181,6 +181,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261205-00bd bug | awaiting_user | normal:** macOS: Bluetooth port /dev/cu.BLTH selected instead of the cable
   macOS 15.8.3, 1.0.85: reads on /dev/cu.BLTH failed (no serial device at that path); owner suspected the Bluetooth port. Sent macos-port steps.
   Source: `email` mailbox:UID 1265
+- **#w-20261206-c2a5 bug | awaiting_user | normal:** PSEARCH replies garbled on the first read (COM3), retry read 32 channels
+  1.0.86, firmware DM32.01.L01.048. First read: PSEARCH answered with partial/garbled echoes (50 53 45 41 52 43 48, ff, 50 53 45 41 52 f3) and timed out; a read ~1 min later completed with 32 channels. Note: 'transfer from one radio to another'. Image attached, SHA-256 b94c9224463a3e0afc7d19a2fa5db5b6905d5e47162574f641504a7dcc6d069f.
+  Source: `email` mailbox UID 1293
 - **#24 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS. Read: Stock CHIRP driver; receive-only airband accepted. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:48
@@ -416,7 +419,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-PRO
 
-- **#w-20261206-cdba bug | fix_committed | normal:** Read fails at GET_DEV_INFO: reply starts FE 00 instead of a GAIA FF 01 frame (firmware 0.9.6)
+- **#w-20261206-cdba bug | investigating | normal:** Read fails at GET_DEV_INFO: reply starts FE 00 instead of a GAIA FF 01 frame (firmware 0.9.6)
   Windows 1.0.86, COM13 (Bluetooth SPP), stock BTECH firmware 0.9.6: the first GAIA request FF 01 00 01 00 02 00 04 03 got 'fe 00 00 00' in 0.11 s and the stock CHIRP btech_uvpro driver (tested soft_ver 147) stopped with 'Unexpected data from radio (cmd 4): fe 00'. Upstream CHIRP fails the same way. Plan: REA the OEM app (BTECH UV Programmer, com.benshikj.ht.btech.ham 2.9.2.1) and build a NewChirp driver.
   Source: `email` mailbox UID 1281
 
@@ -430,6 +433,14 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#22 maintenance | experimental | normal:** Current driver status
   Transport: NewChirp raw SCSI/RAP; CPS `.rdb` import. Read: Yes, untested hardware; Windows opens read-only. Write: Disabled. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:46
+
+## Explorer
+
+### QRZ-1
+
+- **#w-20261206-b1e7 bug | awaiting_user | normal:** QRZ-1 read: no answer to the TYT handshake; same cable read/wrote as DM-32UV (DM32.00.01.048)
+  1.0.77, macOS 12.7.6. On 2026-11-27 the same cable read and wrote the radio twice as Baofeng DM-32UV (firmware DM32.00.01.048). Choosing Explorer_QRZ-1 sends the TYT handshake, which the radio ignores. Model choice.
+  Source: `email` mailbox UID 1299
 
 ## Icom
 
@@ -1270,6 +1281,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### TD-H9
 
+- **#w-20261206-8502 bug | awaiting_user | normal:** macOS Bluetooth: no response on cu.TD-H9-4545 (worked before)
+  1.0.87, macOS 26.7.1. One 7-byte request, no reply after 1 s. No TD-H8/TD-H9 transport change between 1.0.86 and 1.0.87; likely a Bluetooth link/pairing issue.
+  Source: `email` mailbox UID 1306
 - **#w-20261124-dfcb new_driver | pending_validation | normal:** TD-H9 identity TDH9 is unsupported
   macOS 1.0.70 with TD-H8 G4 selected: PVOJH\x1c\x14 -> 06, 02 -> 'TDH9\xff\xff\xffN', then 'Unsupported model'. ODMaster 2.6.4 IndexFragment reads TD-H9 with H8ReadUtil (same as TD-H8/TD-H3); its per-model map comes from the public readProtocol service (not bundled). Next: fetch the TD-H9 read/write templates and compare with the G4 map.
   Source: `email INBOX:949` 
@@ -1317,6 +1331,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-f73b bug | awaiting_user | normal:** No response on COM12 with a handheld K-plug cable
   Windows 1.0.82: one 7-byte command, no reply; same COM12 cable the owner uses for a UV-K5, so it cannot reach the TH-9800's programming jack
   Source: `email` mailbox:UID 1189
+- **#w-20261206-1b3e bug | investigating | normal:** Windows: read stops with 'Radio NAKed block' after several good 128-byte blocks (firmware V14x)
+  1.0.87, COM6. Ident TH9800 V14x; blocks 0x0100-0x0500 read and ACKed, then the radio NAKed a later block (trace truncated at 21 entries). Stock CHIRP th9800 _download. Reporter wants to bulk-change WFM to FM.
+  Source: `email` mailbox UID 1302
+- **#w-20261206-d465 bug | awaiting_user | normal:** macOS: read attempted on a Bluetooth earbuds port (cu.soundcoreLiberty4Pro)
+  1.0.87, macOS 27.2.1. No response on /dev/cu.soundcoreLiberty4Pro; setup (wrong port). Reporter says it worked before the update.
+  Source: `email` mailbox UID 1303
 - **#65 maintenance | experimental | normal:** Current driver status
   Transport: TYT clone serial, 38400 8N1. Read: Reserved tone values no longer abort the read. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:89

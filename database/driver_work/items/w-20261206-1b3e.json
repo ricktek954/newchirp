@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-06 18:59:28",
+  "kind": "bug",
+  "manufacturer": "TYT",
+  "model": "TH-9800",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1302",
+  "status": "investigating",
+  "summary": "1.0.87, COM6. Ident TH9800 V14x; blocks 0x0100-0x0500 read and ACKed, then the radio NAKed a later block (trace truncated at 21 entries). Stock CHIRP th9800 _download. Reporter wants to bulk-change WFM to FM.",
+  "title": "Windows: read stops with 'Radio NAKed block' after several good 128-byte blocks (firmware V14x)",
+  "uid": "w-20261206-1b3e"
+}
