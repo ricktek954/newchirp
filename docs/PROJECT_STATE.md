@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,6 +8,27 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.89` is live from source commit `60c9e8b62`. Since `1.0.88`
+  it adds the BTECH UV-PRO Bluetooth request retry, verifies live channel
+  writes by reading them back, shows erased AnyTone 778UV in-use records as
+  empty, reads the IC-41S `0x1980`-byte clone safely as read-only, keeps
+  channel comments in a separate zone, adds Yaesu FT-991 non-A CAT
+  read/write support, and imports CSV files with separate RX/TX frequency
+  and tone columns. Verification: analyzer clean; all 281 Flutter tests
+  with the bundled Python 3.13 runtime; 820 bundled Python tests with two
+  fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the
+  bundle-driver gate loaded 669 models across 76 vendors with zero problems
+  and preserved all 82 NewChirp IDs; every package embeds version `1.0.89`
+  and CHIRP `f28d9202`, keeps NewChirp drivers in the dedicated folder, and
+  omits GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and
+  AppImage host launches under Wayland and X11 passed; local, server, and
+  public hashes matched; production secrets passed before and after upload;
+  all public downloads returned HTTP 200; and the Linux platform manifest
+  reports `1.0.89`. Package SHA-256 values:
+  `7bf726e9a91bf37c8a1258d40ba08a8f6949f2b3c12ca685fc1be72dc33df9f8`,
+  `5ef99ccbf9c67dda4547c69582542fabde17d7bc7ab51ee25d7b0e5cefcdf409`,
+  `aa00317133bbc2fa000674dd83d25baf56000d14ac387f6175def6fb68cf33fc`,
+  and `84242bbc1837260f96474db04c0a10c90d0dcc0b779486c55aa3353ede420f80`.
 - Linux `1.0.88` is live from source commit `3bfe09b81`. It carries the
   fixes and report follow-ups since `1.0.87`, including Baofeng K67 Pro
   table writes, the experimental read-only AnyTone AT-D168UV driver, MA1
@@ -1963,6 +1984,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.89` artifact source commit: `60c9e8b62`
 - Linux `1.0.88` artifact source commit: `3bfe09b81`
 - Linux `1.0.84` artifact source commit: `793351d6`
 - Linux `1.0.83` artifact source commit: `6e147539`
@@ -1982,7 +2004,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.88+88`
+- Checked-out source version: `1.0.89+89`
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`

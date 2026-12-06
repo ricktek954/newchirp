@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 12:41:08",
+  "details": "Published DEB, RPM, AppImage, and Pacman packages from source commit 60c9e8b62. Since 1.0.88 this release adds the BTECH UV-PRO Bluetooth request retry, verifies live channel writes by reading them back, shows erased AnyTone 778UV in-use records as empty, reads the IC-41S 0x1980-byte clone safely as read-only, keeps channel comments in a separate zone, adds Yaesu FT-991 non-A CAT read/write support, and imports CSV files with separate RX/TX frequency and tone columns. Verification: flutter analyze passed; all 281 Flutter tests passed with the bundled Python 3.13 runtime; 820 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 669 models across 76 vendors with zero problems and preserved all 82 NewChirp IDs; all four packages embed version 1.0.89 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.89. Package SHA-256 values: 7bf726e9a91bf37c8a1258d40ba08a8f6949f2b3c12ca685fc1be72dc33df9f8, 5ef99ccbf9c67dda4547c69582542fabde17d7bc7ab51ee25d7b0e5cefcdf409, aa00317133bbc2fa000674dd83d25baf56000d14ac387f6175def6fb68cf33fc, and 84242bbc1837260f96474db04c0a10c90d0dcc0b779486c55aa3353ede420f80.",
+  "event_type": "created",
+  "external_ref": "desktop:60c9e8b62",
+  "item": "w-20261206-b51a",
+  "occurred_at": "2026-12-06",
+  "summary": "Linux 1.0.89 published"
+}
