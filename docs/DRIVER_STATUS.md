@@ -74,6 +74,7 @@ Last updated: 2026-11-20
 | Baofeng UV-5G Mini | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_uv5g_mini.py` | UV-17-family serial, 115200 8N1 | Fixed GMRS frequencies; channels 15-22 retain stored duplex | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Baofeng GM-21 | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_baofeng_gm21.py` | UV-17-family serial; GM-5RH and UV-17Pro GPS handshakes | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | AnyTone 5888UV | `drivers/newchirp_anytone.py` | Stock AnyTone clone serial | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
+| AnyTone 778UV family (778UV, 778UV VOX, RT95, Micron UV, DBR2500, YCM04vus and VOX models) | `drivers/newchirp_anytone778uv_compat.py` | Stock AnyTone 778UV clone serial | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | AnyTone AT-D578UVIII Plus | `drivers/newchirp_anytone_d578uviii.py` | D578UV CPS serial, 115200 8N1 | 4000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | TYT MD-UV380 | `drivers/newchirp_tyt_mduv380.py` | ST DfuSe USB 0483:DF11 + libusb | 3000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | Baofeng UV-9G | Pinned CHIRP `baofeng_wp970i.py` with `drivers/newchirp_uv9g.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Stock CHIRP driver | Invalid service calibration values are read-only and preserved | Experimental compatibility override |
@@ -2975,6 +2976,31 @@ Last updated: 2026-11-20
   validate DTCS, reverse/cross tones, zones, settings, write encoding, and a
   controlled one-channel write/read-back before enabling uploads.
 - Website catalog: must be listed as experimental for both radios.
+
+### AnyTone 778UV family
+
+- Maintainer: NewChirp compatibility override of CHIRP's
+  `AnyTone778UVBase.get_memory` (covers every 778UV, RT95, Micron UV,
+  DBR2500 and YCM04vus model, with and without VOX)
+- Maintained file: `drivers/newchirp_anytone778uv_compat.py`
+- Driver SHA-256: `30042176483b79af5943a447527d47c7cfce33ab3b27d20d4453cb4d64f3e431`
+- Issue (2026-12-06, AnyTone 778UV VOX, Linux 1.0.88, mailbox UID 1289,
+  ledger `w-20261206-3ad0`): channel 200 was marked in use in the occupied
+  bitfield, but its 32-byte record was entirely `0xFF`, which is what the
+  driver's own erase writes. The reporter links it to a supply-voltage drop
+  at the end of an earlier write. CHIRP decoded the `0xFF` tone byte and
+  raised `unknown ctcss tone value: ff`, so every read reported an
+  undecodable channel and the bridge protected the slot from writes.
+- Fix: a fully `0xFF` record is reported as empty whatever its occupied bit
+  says. The next write erases it like every other unused slot, which clears
+  the stale bit on the radio; the slot can also be programmed again. A
+  record that is not entirely `0xFF` still goes through CHIRP's decoder, so
+  other damage is still reported.
+- Hardware validation: none. Offline tests use CHIRP's `AnyTone_778UV.img`
+  with channel 200 erased and still marked in use.
+- Next milestone: the reporter reads the radio without the undecoded-channel
+  warning and writes once, and a readback shows channel 200 empty or as
+  programmed.
 
 ### AnyTone 5888UV
 
