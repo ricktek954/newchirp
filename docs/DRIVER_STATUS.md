@@ -117,7 +117,7 @@ Last updated: 2026-11-20
 | Retevis MA1 | Pinned CHIRP `th9800.py` | TYT clone serial, 38400 8N1 | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Retevis MA1 model A9305B | `drivers/newchirp_retevis_ma1_a9305b.py` | TYT addressed blocks, 9600 then 57600 8N1 | 1,000 channels | Yes, offline-tested | Hidden | Experimental |
 | Retevis RA89 | `drivers/newchirp_ra89.py` | OEM addressed blocks, 57,600 8N1, DTR/RTS on | 200 channels + core settings | Yes, offline-tested | Core settings and startup text | Experimental |
-| TYT TH-9800 | Pinned CHIRP `th9800.py` with `drivers/newchirp_th9800_compat.py` | TYT clone serial, 38400 8N1 | Reserved tone values no longer abort the read | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
+| TYT TH-9800 | Pinned CHIRP `th9800.py` with `drivers/newchirp_th9800_compat.py` | TYT clone serial, 38400 8N1 | Reserved tone values no longer abort the read; handshake and block ACK paced and retried as TYT's CPS does | Stock CHIRP block format, CPS retry policy | Stock CHIRP driver (handshake retried) | Experimental compatibility override |
 | Icom ID-4100 / ID-5100 | Pinned CHIRP `id5100.py` with `drivers/newchirp_icom_id5100_tone_compat.py` | Icom clone serial | DTCS(T), pocket-beep TSQL/DTCS and undefined tone values no longer abort the read | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Yaesu FT-70D | Pinned CHIRP `ft70.py` with `drivers/newchirp_ft70_compat.py` | Yaesu clone serial, 38400 8N1 | Read resyncs on the `AH51G` ID block; checksum failures explain recovery | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Yaesu VX-6 | Pinned CHIRP `vx6.py` with `drivers/newchirp_vx6_compat.py` | Yaesu clone serial, 19200 8N1 | Unprogrammable stored slots are treated as empty | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
@@ -373,8 +373,19 @@ Last updated: 2026-11-20
 
 - Maintained compatibility: `drivers/newchirp_th9800_compat.py`
 - Driver SHA-256:
-  `4e472f1b772ebb61ea2ac03886d55d75d5646f57d24e476cd33e5bb1245ad62f`
-- Transport: upstream CHIRP TYT clone serial at 38400 8N1
+  `365a174b491d89ec6baf2146ffe10929606cbd901694afe7956799558b83b231`
+- Transport: TYT clone serial at 38400 8N1. Reads follow TYT's programming
+  software v2.0.8 (Radioddity `TYT_TH-9800_Software_20220829.zip`, SHA-256
+  `c2612848652ad73b1f49e4f34b6cff7f42c9ef1c2170d4c4646a86cc89e23b8a`;
+  `Program.exe` SHA-256
+  `89a82e3311a04d85e246a59a3200daaa729457746002afd8a313c6a833d68b30`;
+  Ghidra `FUN_0043c0d2`): the seven handshake bytes go out 2 ms apart with
+  up to eight attempts of 500 ms each; after each 128-byte block it waits
+  10 ms, clears the input and re-sends `A` up to four times before failing.
+  CHIRP sent `A` once and stopped with "Radio NAKed block" (2026-12-06,
+  mailbox UID 1302, firmware V14x). Blocks `0x0100`-`0xFFFF`, `ENDR`, and
+  the write path are unchanged (the CPS writes `0x0060`-`0xF3FF` and
+  `0xFEE0`/`0xFF00`-`0xFFFF`, ending `ENDW`).
 - Decode policy: preserve active channels when a stored CTCSS or DTCS field
   is outside CHIRP's supported range; use the 88.5 Hz or DTCS 23 default in
   the decoded memory while retaining the original image bytes
@@ -382,8 +393,9 @@ Last updated: 2026-11-20
   showing `1666.5` rejected as an invalid `ctone`; and the 2026-11-06 report
   showing DTCS `1230` rejected as not in CHIRP's valid list
 - Hardware validation: pending
-- Next milestone: the 2026-11-06 reporter retests the download and, if it
-  succeeds, compares one edited channel against the radio display before an
+- Next milestone: the UID 1302 reporter retests the download with the next
+  build; the 2026-11-06 reporter retests the download and, if it succeeds,
+  compares one edited channel against the radio display before an
   upload/re-read cycle
 
 ### Yaesu VX-6
