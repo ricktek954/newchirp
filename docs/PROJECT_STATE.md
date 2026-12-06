@@ -8,6 +8,25 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.90` is live from source commit `4532eb7f7`. Since `1.0.89`
+  it restores the last session's tabs at startup, warns before quitting with
+  unsaved tabs, and paces and retries the TH-9800 handshake and block ACK as
+  TYT's CPS does. It also carries the IC-41S write-capture implementation
+  while keeping that write path disabled. Verification: analyzer clean; all
+  291 Flutter tests with the bundled Python 3.13 runtime; 831 bundled Python
+  tests with two fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC
+  `2.18`; the bundle-driver gate loaded 669 models across 76 vendors with
+  zero problems and preserved all 82 NewChirp IDs; every package embeds
+  version `1.0.90` and CHIRP `f28d9202`, keeps NewChirp drivers in the
+  dedicated folder, and omits GLVND/EGL/GLES loaders; DEB and AppImage Xvfb
+  smoke tests and AppImage host launches under Wayland and X11 passed; local,
+  server, and public hashes matched; production secrets passed before and
+  after upload; all public downloads returned HTTP 200; and the Linux
+  platform manifest reports `1.0.90`. Package SHA-256 values:
+  `ebe6515ff3f0f77edba87c43b0e295c0e54d40ff4c7e984ff353a68fff86df46`,
+  `993eff8344c1b6b28615c246088c73332f4898f70bebeab6b946170af0d0d3ee`,
+  `1f53849f5c3133e62a255a72d2113189a464c65ad9bac27ae4c8e2f698d7a6ce`,
+  and `c67a037a6e1b693ee96119440b6ebfde47b6c305d2c0eaa73ad7207476d9a9aa`.
 - Linux `1.0.89` is live from source commit `60c9e8b62`. Since `1.0.88`
   it adds the BTECH UV-PRO Bluetooth request retry, verifies live channel
   writes by reading them back, shows erased AnyTone 778UV in-use records as
@@ -1984,6 +2003,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.90` artifact source commit: `4532eb7f7`
 - Linux `1.0.89` artifact source commit: `60c9e8b62`
 - Linux `1.0.88` artifact source commit: `3bfe09b81`
 - Linux `1.0.84` artifact source commit: `793351d6`
@@ -2004,7 +2024,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.89+89`
+- Checked-out source version: `1.0.90+90`
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
