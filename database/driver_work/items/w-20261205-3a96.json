@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox:UID 1262",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "macOS 1.0.85, /dev/cu.usbserial-006BE7F50: ID replies f8 80 f8 f8 80 / f8 / none / df ff at 38400/19200/9600/4800. Wrong port of the radio's dual USB port, CAT RTS, or CAT RATE suspected.",
   "title": "macOS: ID; answered with garbled bytes at every CAT baud (RT Systems cable)",
   "uid": "w-20261205-3a96"

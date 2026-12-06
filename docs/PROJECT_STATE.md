@@ -72,6 +72,21 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.87` is uploaded from source commit `0a1a19889` (pubspec and
+  `_newChirpVersion` already read `1.0.87`, so no version commit) as a
+  universal, signed, notarized and stapled DMG;
+  `/api/releases/latest?platform=macos` reports it. Since 1.0.86: Yaesu
+  FT-991 (CAT ID 0570), zone channel comments kept per zone (5RH Pro and
+  other sub-device radios), IC-41S 0x1980-byte clone accepted and read-only,
+  AnyTone 778UV erased-but-in-use channel read as empty, TM-V71 live-write
+  readback retries, BTECH UV-PRO stray-byte resync and GET_DEV_INFO retry,
+  CSV import with separate RX/TX frequency and tone columns. Verification:
+  analyzer clean; 281 Flutter tests; 820 Python tests (2 skipped); embedded
+  `1.0.87` / `87`; arm64 and x86_64; CHIRP f28d9202;
+  `check_bundle_drivers.py` ok on both runtimes (669 models / 76 vendors);
+  Gatekeeper accepted DMG and mounted app; notarization
+  `eb6a644e-9e69-4f0d-b6cc-a5c071e3c05c`; local, server and public SHA-256
+  `1620c7231e4a269f321b9576329698959d92a828f90d601b3b28f20daa464663`.
 - macOS `1.0.86` is uploaded from source commit `fd04e646f` (shared version
   lines restored to Linux's `1.0.87` in `22370095c`) as a universal, signed,
   notarized and stapled DMG; `/api/releases/latest?platform=macos` reports

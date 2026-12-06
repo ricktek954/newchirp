@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox UID 1282",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "macOS 1.0.86, TM-V71 live mode (ME/MN), 410-channel write from CSV: write finished; the readback check logged five 'Timeout waiting for data / Giving up' and reported channels 2, 3, 4, 5 and 562 as not retained. Kenwood live commands give up after 1 s with a partial reply, and verify_live_write never re-read a mismatch (driver cache).",
   "title": "Live write ends 'did not retain' for channels whose readback timed out",
   "uid": "w-20261206-7ade"

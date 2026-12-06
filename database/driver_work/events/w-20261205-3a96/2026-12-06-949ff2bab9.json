@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 12:15:21",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "dmg-sha256:1620c7231e4a269f321b9576329698959d92a828f90d601b3b28f20daa464663",
+  "item": "w-20261205-3a96",
+  "occurred_at": "2026-12-06",
+  "summary": "Fix shipped in macOS 1.0.87 (source 0a1a19889)"
+}
