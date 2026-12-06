@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-06 11:24:59",
+  "kind": "bug",
+  "manufacturer": "NewChirp",
+  "model": "Android app",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1285",
+  "status": "fix_committed",
+  "summary": "Android 1.0.33, Explorer QRZ-1: + Channel opened channel 200 (in use), so editing would overwrite it; Cancel left a blank channel in the first empty slot. Reporter asks for the first empty channel or a choosable number.",
+  "title": "+ Channel opens the radio's last channel instead of a new one; Cancel still adds a channel",
+  "uid": "w-20261206-0028"
+}

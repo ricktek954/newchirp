@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox UID 1280",
-  "status": "awaiting_user",
+  "status": "released",
   "summary": "felHR85 UsbSerial 6.1.0 lacks HXN IDs and init; vendored usb_serial with PL2303HxnSerialDevice for 067B:23A3-23F3. Older PL2303 (067B:2303) worked. Untested on a cable.",
   "title": "Prolific PL2303GC (067B:23A3) cable: Not a serial device on Android",
   "uid": "w-20261205-101f"

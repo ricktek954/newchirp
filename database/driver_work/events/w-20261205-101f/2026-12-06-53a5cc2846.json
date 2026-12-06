@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 11:24:59",
+  "details": "Android 1.0.33 with the PL2303GC cable: read the Explorer QRZ-1, wrote it back, then added a channel and wrote it; the PC with upstream CHIRP read the radio back correctly (mailbox UIDs 1283, 1285)",
+  "event_type": "hardware_test",
+  "external_ref": "",
+  "item": "w-20261205-101f",
+  "occurred_at": "2026-12-06",
+  "summary": "reporter hardware test: pass"
+}
