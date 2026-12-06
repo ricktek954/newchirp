@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T09:50:41Z"
+timestamp: "2026-12-06T11:39:34Z"
 concept_id: chirp_bridge/live_channel_context
 language: python
 ---
@@ -38,7 +38,7 @@ Choose a live-radio subdevice without probing every memory slot.
 | `zone` | `—` | `None` |
 
 ## Source
-Lines 2475–2498 in `chirp_bridge.py`
+Lines 2642–2665 in `chirp_bridge.py`
 
 ## Relationships
 

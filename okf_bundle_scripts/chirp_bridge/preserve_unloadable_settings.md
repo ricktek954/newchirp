@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T09:50:41Z"
+timestamp: "2026-12-06T11:39:34Z"
 concept_id: chirp_bridge/preserve_unloadable_settings
 language: python
 ---
@@ -46,7 +46,7 @@ Returns the names of preserved settings.
 | `settings` | `—` | `—` |
 
 ## Source
-Lines 1811–1850 in `chirp_bridge.py`
+Lines 1896–1935 in `chirp_bridge.py`
 
 ## Relationships
 

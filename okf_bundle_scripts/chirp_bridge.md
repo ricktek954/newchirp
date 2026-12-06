@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T09:50:41Z"
+timestamp: "2026-12-06T11:39:34Z"
 concept_id: chirp_bridge
 language: python
 ---
@@ -53,6 +53,8 @@ Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 | related | [live_models_by_vendor](/chirp_bridge/live_models_by_vendor.md) |
 | related | [memory_json](/chirp_bridge/memory_json.md) |
 | related | [external_memory_owner](/chirp_bridge/external_memory_owner.md) |
+| related | [_subdevice_index](/chirp_bridge/subdevice_index.md) |
+| related | [_SubdeviceExtras](/chirp_bridge/SubdeviceExtras.md) |
 | related | [memory_with_extras](/chirp_bridge/memory_with_extras.md) |
 | related | [list_channels](/chirp_bridge/list_channels.md) |
 | related | [repair_uninitialized_extras](/chirp_bridge/repair_uninitialized_extras.md) |
@@ -82,6 +84,8 @@ Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 | related | [live_refusal_message](/chirp_bridge/live_refusal_message.md) |
 | related | [headless_live_adapter](/chirp_bridge/headless_live_adapter.md) |
 | related | [live_memory_matches](/chirp_bridge/live_memory_matches.md) |
+| related | [_live_reread](/chirp_bridge/live_reread.md) |
+| related | [_live_readback](/chirp_bridge/live_readback.md) |
 | related | [verify_live_write](/chirp_bridge/verify_live_write.md) |
 | related | [live_channel_context](/chirp_bridge/live_channel_context.md) |
 | related | [radio_for](/chirp_bridge/radio_for.md) |

@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T09:50:41Z"
+timestamp: "2026-12-06T11:39:34Z"
 concept_id: chirp_bridge/init
 language: python
 ---
@@ -19,7 +19,7 @@ language: python
 ## Signature
 
 ```python
-def __init__(self, serial_port, trace)
+def __init__(self, parent, index)
 ```
 
 ## Parameters
@@ -28,17 +28,16 @@ def __init__(self, serial_port, trace)
 |------|------|---------|
 | `self` | `—` | `—` |
 
-| `serial_port` | `—` | `—` |
+| `parent` | `—` | `—` |
 
-| `trace` | `—` | `—` |
+| `index` | `—` | `—` |
 
 ## Source
-Lines 490–492 in `chirp_bridge.py`
+Lines 1423–1425 in `chirp_bridge.py`
 
 ## Relationships
 
 | Type | Target |
 |------|--------|
-| related | [TracedSerial](/chirp_bridge/TracedSerial.md) |
-| calls | [__setattr__](/chirp_bridge/setattr.md) |
+| related | [_SubdeviceExtras](/chirp_bridge/SubdeviceExtras.md) |
 | called_by | [headless_live_adapter](/chirp_bridge/headless_live_adapter.md) |

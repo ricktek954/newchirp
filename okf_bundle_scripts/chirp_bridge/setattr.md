@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T09:50:41Z"
+timestamp: "2026-12-06T11:39:34Z"
 concept_id: chirp_bridge/setattr
 language: python
 ---
@@ -40,4 +40,3 @@ Lines 497–501 in `chirp_bridge.py`
 | Type | Target |
 |------|--------|
 | related | [TracedSerial](/chirp_bridge/TracedSerial.md) |
-| called_by | [__init__](/chirp_bridge/init.md) |

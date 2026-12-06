@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T09:50:41Z"
+timestamp: "2026-12-06T11:39:34Z"
 concept_id: chirp_bridge/set_memory_with_extras
 language: python
 ---
@@ -38,7 +38,7 @@ Write a channel and persist fields CHIRP stores outside radio memory.
 | `memory` | `—` | `—` |
 
 ## Source
-Lines 1484–1490 in `chirp_bridge.py`
+Lines 1569–1575 in `chirp_bridge.py`
 
 ## Relationships
 
@@ -47,4 +47,5 @@ Lines 1484–1490 in `chirp_bridge.py`
 | related | [chirp_bridge](/chirp_bridge.md) |
 | calls | [repair_uninitialized_extras](/chirp_bridge/repair_uninitialized_extras.md) |
 | calls | [external_memory_owner](/chirp_bridge/external_memory_owner.md) |
+| calls | [set_memory_extra](/chirp_bridge/set_memory_extra.md) |
 | called_by | [prepare_upload_channels](/chirp_bridge/prepare_upload_channels.md) |

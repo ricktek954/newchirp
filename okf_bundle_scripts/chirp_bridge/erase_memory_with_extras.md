@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T09:50:41Z"
+timestamp: "2026-12-06T11:39:34Z"
 concept_id: chirp_bridge/erase_memory_with_extras
 language: python
 ---
@@ -38,7 +38,7 @@ Erase a channel and remove its metadata-backed fields.
 | `number` | `—` | `—` |
 
 ## Source
-Lines 1493–1498 in `chirp_bridge.py`
+Lines 1578–1583 in `chirp_bridge.py`
 
 ## Relationships
 
@@ -46,4 +46,5 @@ Lines 1493–1498 in `chirp_bridge.py`
 |------|--------|
 | related | [chirp_bridge](/chirp_bridge.md) |
 | calls | [external_memory_owner](/chirp_bridge/external_memory_owner.md) |
+| calls | [erase_memory_extra](/chirp_bridge/erase_memory_extra.md) |
 | called_by | [main](/chirp_bridge/main.md) |

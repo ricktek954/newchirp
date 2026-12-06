@@ -2,6 +2,7 @@
 
 ## Classs
 
+- [_SubdeviceExtras](SubdeviceExtras.md) — Comments of one subdevice, stored in its parent's image metadata.
 - [RadioCommunicationTrace](RadioCommunicationTrace.md) — Keep a bounded, privacy-safe view of recent serial exchanges.
 - [TracedSerial](TracedSerial.md) — Delegate a serial port while recording sanitized CAT transactions.
 
@@ -16,10 +17,14 @@
 - [_allow_driver_specific_modes](allow_driver_specific_modes.md) — Permit declared radio modes rejected by CHIRP's shared memory map.
 - [_binary_label](binary_label.md)
 - [_command_summary](command_summary.md)
+- [_extras](extras.md)
 - [_finish_loading](finish_loading.md)
 - [_finish_pending](finish_pending.md)
 - [_is_newchirp_driver](is_newchirp_driver.md)
 - [_keep_list_index](keep_list_index.md) — Make a list setting hold an index its option list does not cover.
+- [_key](key.md)
+- [_live_readback](live_readback.md) — Read a written channel back, retrying a mismatch or a failed read.
+- [_live_reread](live_reread.md) — Read one live channel again, from the radio and not the cache.
 - [_load_module](load_module.md)
 - [_mapping_entries_by_index](mapping_entries_by_index.md)
 - [_mapping_index_key](mapping_index_key.md)
@@ -28,6 +33,7 @@
 - [_note_serial_state](note_serial_state.md) — Record what the bridge is doing without counting it as activity.
 - [_prefer_newchirp_drivers](prefer_newchirp_drivers.md)
 - [_selectable_radio](selectable_radio.md)
+- [_subdevice_index](subdevice_index.md) — Position of [radio] among [parent]'s subdevices (0 if not found).
 - [_tone_in_use](tone_in_use.md) — Whether a channel's tone mode uses rtone or ctone (CHIRP rules).
 - [_upstream_driver_modules](upstream_driver_modules.md)
 - [_valid_ctcss](valid_ctcss.md)
@@ -46,14 +52,16 @@
 - [download_decode_error_message](download_decode_error_message.md) — Explain a post-download map failure without losing the saved image.
 - [emit_progress](emit_progress.md) — Send structured transfer progress without touching the JSON stdout.
 - [emit_read_ready](emit_read_ready.md) — Tell the user when a manually triggered clone read can begin.
+- [erase_memory_extra](erase_memory_extra.md)
 - [erase_memory_with_extras](erase_memory_with_extras.md) — Erase a channel and remove its metadata-backed fields.
-- [external_memory_owner](external_memory_owner.md) — Return the object that owns metadata for a radio or channel subdevice.
+- [external_memory_owner](external_memory_owner.md) — Return the object that loads and stores a channel's metadata fields.
 - [extra_field_doc](extra_field_doc.md) — Return CHIRP's documentation or a concise fallback for common terms.
 - [extra_fields_json](extra_fields_json.md)
 - [features_json](features_json.md)
 - [fetch_repeaterbook_search](fetch_repeaterbook_search.md) — Query NewChirp's relay without exposing RepeaterBook credentials.
 - [fit_tuning_step](fit_tuning_step.md) — Give a channel a tuning step the radio accepts, when one fits.
 - [format](format.md)
+- [get_memory_extra](get_memory_extra.md)
 - [get_radio_class](get_radio_class.md) — The driver class for a model ID, including CHIRP alias models.
 - [has_global_settings](has_global_settings.md)
 - [headless_live_adapter](headless_live_adapter.md) — Give a live radio the file-backed interfaces NewChirp requires.
@@ -94,6 +102,7 @@
 - [resolve_us_zip_code](resolve_us_zip_code.md) — Resolve a US ZIP code to a representative latitude and longitude.
 - [search_repeaterbook](search_repeaterbook.md)
 - [serial_read_timeout](serial_read_timeout.md)
+- [set_memory_extra](set_memory_extra.md)
 - [set_memory_with_extras](set_memory_with_extras.md) — Write a channel and persist fields CHIRP stores outside radio memory.
 - [set_radio_class](set_radio_class.md)
 - [setting_doc](setting_doc.md)

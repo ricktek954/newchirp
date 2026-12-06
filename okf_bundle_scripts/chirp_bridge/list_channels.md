@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T09:50:41Z"
+timestamp: "2026-12-06T11:39:34Z"
 concept_id: chirp_bridge/list_channels
 language: python
 ---
@@ -48,7 +48,7 @@ itself is wrong and the first error is raised as before.
 | `progress` | `—` | `None` |
 
 ## Source
-Lines 1385–1428 in `chirp_bridge.py`
+Lines 1470–1513 in `chirp_bridge.py`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T09:50:41Z"
+timestamp: "2026-12-06T11:39:34Z"
 concept_id: chirp_bridge/memory_with_extras
 language: python
 ---
@@ -38,7 +38,7 @@ Load a channel plus CHIRP's metadata-backed fields such as comments.
 | `number` | `—` | `—` |
 
 ## Source
-Lines 1376–1382 in `chirp_bridge.py`
+Lines 1461–1467 in `chirp_bridge.py`
 
 ## Relationships
 
@@ -46,4 +46,5 @@ Lines 1376–1382 in `chirp_bridge.py`
 |------|--------|
 | related | [chirp_bridge](/chirp_bridge.md) |
 | calls | [external_memory_owner](/chirp_bridge/external_memory_owner.md) |
+| calls | [get_memory_extra](/chirp_bridge/get_memory_extra.md) |
 | called_by | [list_channels](/chirp_bridge/list_channels.md) |
