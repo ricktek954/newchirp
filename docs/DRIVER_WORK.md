@@ -917,6 +917,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-4981 release | released | normal:** macOS 1.0.88 published (sticky tabs, TH-9800 ACK retry, IC-41S write path disabled)
   Universal DMG, notarization a733cfd0-a7b0-405d-9e51-049681636567, SHA-256 980765ffb4957b58e7f8e4789b2cb607314ae54ef14f06ae9b8563200672ae76; API reports 1.0.88.
   Source: `release` desktop:83479f9f6
+- **#w-20261206-157b release | released | normal:** macOS 1.0.89 published (FTX-1 keeps un-erasable channels, pinned settings write bar)
+  Universal DMG, notarization 3ff3b0af-0474-4da5-b62d-eca6ad6f6e78, SHA-256 8ec957fc9d0c9230988b5e358bf7fca35d4156284cfaf67c9a25c614b31fdd92; API reports 1.0.89.
+  Source: `release` desktop:8946cee13
 
 ### Upstream CHIRP
 

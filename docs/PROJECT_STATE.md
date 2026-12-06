@@ -72,6 +72,17 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.89` is uploaded from source commit `8946cee13` (version bump
+  only) as a universal, signed, notarized and stapled DMG;
+  `/api/releases/latest?platform=macos` reports it. Since 1.0.88: FTX-1
+  keeps a stored channel it cannot erase over CAT and finishes the write,
+  listing the kept channel; the Radio settings page pins the Write settings
+  bar below the list. Verification: analyzer clean; 291 Flutter tests; 833
+  Python tests (2 skipped); embedded `1.0.89` / `89`; arm64 and x86_64;
+  CHIRP f28d9202; `check_bundle_drivers.py` ok on both runtimes (669 models
+  / 76 vendors); Gatekeeper accepted DMG and mounted app; notarization
+  `3ff3b0af-0474-4da5-b62d-eca6ad6f6e78`; local, server and public SHA-256
+  `8ec957fc9d0c9230988b5e358bf7fca35d4156284cfaf67c9a25c614b31fdd92`.
 - macOS `1.0.88` is uploaded from source commit `83479f9f6` (version bump
   only) as a universal, signed, notarized and stapled DMG;
   `/api/releases/latest?platform=macos` reports it. Since 1.0.87: sticky

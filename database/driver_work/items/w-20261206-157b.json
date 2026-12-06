@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-06 20:09:06",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "macOS desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "desktop:8946cee13",
+  "status": "released",
+  "summary": "Universal DMG, notarization 3ff3b0af-0474-4da5-b62d-eca6ad6f6e78, SHA-256 8ec957fc9d0c9230988b5e358bf7fca35d4156284cfaf67c9a25c614b31fdd92; API reports 1.0.89.",
+  "title": "macOS 1.0.89 published (FTX-1 keeps un-erasable channels, pinned settings write bar)",
+  "uid": "w-20261206-157b"
+}
