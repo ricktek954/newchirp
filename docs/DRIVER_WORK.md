@@ -1331,7 +1331,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-f73b bug | awaiting_user | normal:** No response on COM12 with a handheld K-plug cable
   Windows 1.0.82: one 7-byte command, no reply; same COM12 cable the owner uses for a UV-K5, so it cannot reach the TH-9800's programming jack
   Source: `email` mailbox:UID 1189
-- **#w-20261206-1b3e bug | investigating | normal:** Windows: read stops with 'Radio NAKed block' after several good 128-byte blocks (firmware V14x)
+- **#w-20261206-1b3e bug | fix_committed | normal:** Windows: read stops with 'Radio NAKed block' after several good 128-byte blocks (firmware V14x)
   1.0.87, COM6. Ident TH9800 V14x; blocks 0x0100-0x0500 read and ACKed, then the radio NAKed a later block (trace truncated at 21 entries). Stock CHIRP th9800 _download. Reporter wants to bulk-change WFM to FM.
   Source: `email` mailbox UID 1302
 - **#w-20261206-d465 bug | awaiting_user | normal:** macOS: read attempted on a Bluetooth earbuds port (cu.soundcoreLiberty4Pro)
