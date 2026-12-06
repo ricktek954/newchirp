@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 10:57:04",
+  "details": "Suggested by the 5RH Pro zone-comment reporter: change values such as power from the row (right-click or cell edit) without opening the channel. Today: multi-select + Edit selected properties.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1290",
+  "item": "w-20261206-d2f3",
+  "occurred_at": "2026-12-06",
+  "summary": "Edit a channel field (e.g. power) directly in the channel table row"
+}

@@ -703,6 +703,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261205-7813 enhancement | fix_committed | normal:** Import CSV with Channel Name/RX Frequency/TX Frequency/RX Tone/TX Tone columns
   RT-950 Pro owner's CSV (Channel Name, RX Frequency, TX Frequency, Mode, Bandwidth, RX Tone, TX Tone, Color Code) rejected as not CHIRP format on 1.0.82. New RxTxCsv importer maps RX/TX-frequency layouts to CHIRP duplex/offset/tone modes. The CSV itself was not attached.
   Source: `email` mailbox UID 1273, 1274
+- **#w-20261206-d2f3 enhancement | open | normal:** Edit a channel field (e.g. power) directly in the channel table row
+  Suggested by the 5RH Pro zone-comment reporter: change values such as power from the row (right-click or cell edit) without opening the channel. Today: multi-select + Edit selected properties.
+  Source: `email` mailbox UID 1290
 
 ### Desktop app
 

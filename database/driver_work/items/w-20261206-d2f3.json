@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-06 10:57:04",
+  "kind": "enhancement",
+  "manufacturer": "NewChirp",
+  "model": "Desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1290",
+  "status": "open",
+  "summary": "Suggested by the 5RH Pro zone-comment reporter: change values such as power from the row (right-click or cell edit) without opening the channel. Today: multi-select + Edit selected properties.",
+  "title": "Edit a channel field (e.g. power) directly in the channel table row",
+  "uid": "w-20261206-d2f3"
+}
