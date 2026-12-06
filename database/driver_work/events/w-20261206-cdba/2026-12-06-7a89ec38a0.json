@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 12:04:34",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/DRIVER_STATUS.md#btech-uv-pro",
+  "item": "w-20261206-cdba",
+  "occurred_at": "2026-12-06",
+  "summary": "HTCommander source (a9f9e09) waits 200 ms, skips non-FF01 bytes and resends GET_DEV_INFO up to 3 times; CHIRP's driver does none of this"
+}

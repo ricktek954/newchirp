@@ -75,6 +75,7 @@ Last updated: 2026-11-20
 | Baofeng GM-21 | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_baofeng_gm21.py` | UV-17-family serial; GM-5RH and UV-17Pro GPS handshakes | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | AnyTone 5888UV | `drivers/newchirp_anytone.py` | Stock AnyTone clone serial | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | AnyTone 778UV family (778UV, 778UV VOX, RT95, Micron UV, DBR2500, YCM04vus and VOX models) | `drivers/newchirp_anytone778uv_compat.py` | Stock AnyTone 778UV clone serial | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
+| BTECH UV-PRO | `drivers/newchirp_btech_uvpro_compat.py` | Stock GAIA over Bluetooth SPP | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver (writes blocked on untested firmware) | Experimental compatibility override |
 | AnyTone AT-D578UVIII Plus | `drivers/newchirp_anytone_d578uviii.py` | D578UV CPS serial, 115200 8N1 | 4000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | TYT MD-UV380 | `drivers/newchirp_tyt_mduv380.py` | ST DfuSe USB 0483:DF11 + libusb | 3000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | Baofeng UV-9G | Pinned CHIRP `baofeng_wp970i.py` with `drivers/newchirp_uv9g.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Stock CHIRP driver | Invalid service calibration values are read-only and preserved | Experimental compatibility override |
@@ -3012,6 +3013,40 @@ Last updated: 2026-11-20
 - Next milestone: the reporter reads the radio without the undecoded-channel
   warning and writes once, and a readback shows channel 200 empty or as
   programmed.
+
+### BTECH UV-PRO
+
+- Maintainer: NewChirp compatibility override of CHIRP's
+  `BTECHUVPRORadio._read_frame` and `_connect` (Bluetooth SPP link only;
+  commands, bodies and the write path are unchanged)
+- Maintained file: `drivers/newchirp_btech_uvpro_compat.py`
+- Driver SHA-256: `088658f007fab8b2ee540408edeca6e684ac564458f4a1678ddf2e6969ca032c`
+- Issue (2026-12-06, Windows 1.0.86, COM13 Bluetooth SPP, firmware 0.9.6,
+  mailbox UID 1281, ledger `w-20261206-cdba`): the first request,
+  GET_DEV_INFO `FF 01 00 01 00 02 00 04 03`, got `fe 00 00 00` within
+  0.11 s. CHIRP's driver requires the first four bytes to be a GAIA header
+  and stopped with `Unexpected data from radio (cmd 4): fe 00`.
+- Evidence: HTCommander source (Ylianst/HTCommander `a9f9e09`,
+  `src/lib/radio/radio.dart`, `gaia_protocol.dart`), the program the
+  CHIRP driver was built from, which owners use with these radios over the
+  same link. It waits 200 ms after the link opens, skips any byte that
+  does not start an `FF 01` frame, and resends GET_DEV_INFO up to three
+  times when no reply arrives. The macOS build in `~/Downloads/HTCommander.dmg`
+  (0.2.1 build 103, SHA-256 `f55da807c09bbdf8…`) is compiled Dart and
+  contains the same `gaia_protocol.dart` library. The OEM app (BTECH UV
+  Programmer, Android `com.benshikj.ht.btech.ham`) has not been analysed;
+  the APK could not be downloaded.
+- Fix: the override does the same three things. Up to 256 stray bytes are
+  skipped and logged; more than that, or stray bytes followed by silence on
+  every attempt, still fail with the bytes received. An error status in a
+  reply is not retried.
+- Unknown: what `fe 00 00 00` is. If firmware 0.9.6 sends it instead of a
+  GAIA reply rather than before one, the read will still fail, now after
+  three attempts with the bytes listed.
+- Hardware validation: none. Offline tests use a scripted link.
+- Next milestone: the reporter reads the radio with the next build; the log
+  shows whether stray bytes were skipped and which `soft_ver` firmware 0.9.6
+  reports (writes stay blocked until that version is tested).
 
 ### AnyTone 5888UV
 
