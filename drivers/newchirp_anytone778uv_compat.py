@@ -18,11 +18,20 @@ Such a slot holds no channel, so report it as empty. The next write erases
 it like every other unused slot, which clears the stale bit on the radio.
 A record that is not entirely 0xFF still goes through CHIRP's decoder, so
 other damage is still reported.
+
+The programming cable echoes everything sent to it, and CHIRP strips that
+echo only when the reply starts with it. Bytes left in the port's input
+from before the read (a Linux 1.0.91 read right after the radio was
+switched on, mailbox UID 1320: 'T^@^@...^ST^' ahead of the echoed PROGRAM
+and the radio's QX 06) hid the echo, so a radio that answered was reported
+as "No initial response from radio." The port is now emptied before the
+handshake, and an answer that ends with the echoed command and QX 06 is
+accepted. The version reply that follows is still checked strictly.
 """
 
 import logging
 
-from chirp import chirp_common
+from chirp import chirp_common, errors
 from chirp.drivers import anytone778uv
 
 
@@ -50,3 +59,29 @@ def _get_memory_treating_erased_records_as_empty(self, number):
 anytone778uv.AnyTone778UVBase.get_memory = (
     _get_memory_treating_erased_records_as_empty
 )
+
+
+_PROGRAM = b"PROGRAM"
+_PROGRAM_OK = b"QX\x06"
+
+
+def _enter_program_mode_ignoring_stale_input(serial):
+    try:
+        serial.reset_input_buffer()
+    except Exception:  # pragma: no cover - port without a buffer reset
+        LOG.debug("Could not clear the port before PROGRAM", exc_info=True)
+    response = anytone778uv.send_serial_command(serial, _PROGRAM)
+    if not response:
+        raise errors.RadioNoResponse()
+    if response != _PROGRAM_OK:
+        if response.endswith(_PROGRAM + _PROGRAM_OK):
+            LOG.warning(
+                "Ignoring %i stale byte(s) ahead of the PROGRAM echo",
+                len(response) - len(_PROGRAM + _PROGRAM_OK))
+        else:
+            raise errors.RadioError("No initial response from radio.")
+    LOG.debug("entered program mode")
+    return anytone778uv.send_serial_command(serial, b"\x02")
+
+
+anytone778uv.enter_program_mode = _enter_program_mode_ignoring_stale_input

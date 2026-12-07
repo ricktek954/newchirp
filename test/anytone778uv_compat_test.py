@@ -109,3 +109,73 @@ class AnyTone778UVCompatTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class _EchoingCable:
+    """Echoes writes like the 778UV cable and answers PROGRAM / 0x02."""
+
+    def __init__(self, stale=b""):
+        self.buffer = bytearray(stale)
+        self.resets = 0
+
+    def reset_input_buffer(self):
+        self.resets += 1
+        self.buffer.clear()
+
+    def write(self, data):
+        self.buffer += data
+        if data == b"PROGRAM":
+            self.buffer += b"QX\x06"
+        elif data == b"\x02":
+            self.buffer += b"VERSION"
+
+    def flush(self):
+        pass
+
+    def inWaiting(self):
+        return len(self.buffer)
+
+    def read(self, size=1):
+        data = bytes(self.buffer[:size])
+        del self.buffer[:size]
+        return data
+
+
+class AnyTone778UVHandshakeTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        bridge = _load_bridge()
+        bridge.load_chirp(str(SOURCE), str(VENDOR), str(ROOT / "drivers"))
+        from chirp.drivers import anytone778uv
+        cls.driver = anytone778uv
+
+    def test_stale_input_is_cleared_before_program(self):
+        # Mailbox UID 1320: stale bytes ahead of the echoed PROGRAM.
+        cable = _EchoingCable(stale=b"T^@^@^@^@^@^@^G^ST^")
+
+        version = self.driver.enter_program_mode(cable)
+
+        self.assertEqual(cable.resets, 1)
+        self.assertEqual(version, b"VERSION")
+
+    def test_stale_bytes_arriving_with_the_echo_are_ignored(self):
+        cable = _EchoingCable()
+        original = cable.write
+
+        def write_with_late_noise(data):
+            if data == b"PROGRAM":
+                cable.buffer += b"T^@^ST^"
+            original(data)
+
+        cable.write = write_with_late_noise
+
+        self.assertEqual(self.driver.enter_program_mode(cable), b"VERSION")
+
+    def test_a_wrong_answer_is_still_refused(self):
+        from chirp import errors
+
+        cable = _EchoingCable()
+        cable.write = lambda data: cable.buffer.extend(data + b"NO")
+
+        with self.assertRaisesRegex(errors.RadioError, "No initial response"):
+            self.driver.enter_program_mode(cable)

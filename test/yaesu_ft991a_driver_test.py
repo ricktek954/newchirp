@@ -213,6 +213,49 @@ class YaesuFT991ADriverTest(unittest.TestCase):
         self.assertEqual(reread.freq, 145_500_000)
         self.assertEqual(reread.name, "ADAPTER")
 
+    def test_receive_only_and_60m_channels_are_writable(self):
+        # Mailbox UIDs 1316 and 1319: a 462.6625 MHz GMRS channel was
+        # refused as outside the transmit bands, and 5.3465 MHz as having
+        # no tuning step. The radio stores any receive frequency in hertz.
+        for frequency in (462_662_500, 5_346_500, 121_500_000):
+            serial = FakeFT991ASerial(self._pairs())
+            radio = self.radio_class(serial)
+            memory = radio.get_memory(1)
+            memory.freq = frequency
+            memory.mode = "USB" if frequency < 30_000_000 else "FM"
+            memory.duplex = ""
+
+            radio.set_memory(memory)
+
+            self.assertEqual(radio.get_memory(1).freq, frequency)
+
+    def test_live_write_skips_a_channel_the_radio_cannot_hold(self):
+        serial = FakeFT991ASerial(self._pairs())
+        radio = self.radio_class(serial)
+        adapter = self.bridge.headless_live_adapter(radio)
+        adapter.status_fn = lambda _status: None
+        adapter.sync_in()
+        memory = adapter.get_memory(1)
+        memory.freq = 145_500_000
+        memory.name = "KEEP"
+        adapter.set_memory(memory)
+        outside = memory.dupe()
+        outside.number = 2
+        outside.freq = 900_000_000
+        outside.name = "FAR"
+        adapter.set_memory(outside)
+
+        adapter.sync_out()
+
+        self.assertEqual(radio.get_memory(1).name, "KEEP")
+        self.assertTrue(radio.get_memory(2).empty)
+        self.assertEqual(
+            [(item["location"], item["skipped"])
+             for item in adapter.delete_refused],
+            [(2, True)],
+        )
+        self.assertIn("900", adapter.delete_refused[0]["reason"])
+
     def test_ctcss_uses_yaesu_tone_table(self):
         serial = FakeFT991ASerial(self._pairs())
         radio = self.radio_class(serial)

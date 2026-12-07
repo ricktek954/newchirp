@@ -763,10 +763,20 @@ Last updated: 2026-11-20
   covers the visible/filled bitmaps at `0x3229`/`0x3239` and channel
   records from `0x3249`, and records 1-29 decode with the FT-991A offsets
   (frequency at 76, tag at 84, CTCSS index at 70)
+- Channel range (2026-12-07, mailbox UIDs 1316, 1317, 1319): memories
+  accept any receive frequency, 30 kHz-56 MHz, 118-164 MHz and
+  420-470 MHz (FT-991/FT-991A specifications), not only the transmit bands,
+  and frequencies are stored in hertz with no step check. Before this a
+  462.6625 MHz GMRS channel ("out of supported ranges") or 5.3465 MHz
+  ("no supported tuning step") stopped the whole live write. A channel the
+  radio still cannot hold is now skipped and listed in the write summary
+  (`newchirp_skip_channel`); the rest of the write continues.
 - Hardware validation: none. macOS 1.0.85 owner (mailbox UID 1276/1278) has
-  the radio on the rear CAT jack with an RT Systems cable at 38400
-- Next milestone: owner read on the FT-991 model, then one inactive-channel
-  write and read-back after a power cycle
+  the radio on the rear CAT jack with an RT Systems cable at 38400. On
+  1.0.89 the owner's writes identified the radio and exchanged SPR/SPW
+  traffic before stopping at the channel checks above; no read-back yet.
+- Next milestone: owner write with the wider ranges, then a read-back after
+  a power cycle
 
 ### Yaesu FT-991A
 
@@ -3013,7 +3023,7 @@ Last updated: 2026-11-20
   `AnyTone778UVBase.get_memory` (covers every 778UV, RT95, Micron UV,
   DBR2500 and YCM04vus model, with and without VOX)
 - Maintained file: `drivers/newchirp_anytone778uv_compat.py`
-- Driver SHA-256: `30042176483b79af5943a447527d47c7cfce33ab3b27d20d4453cb4d64f3e431`
+- Driver SHA-256: `2edda856c44a05f9b93e2bb32cdd8236f502125a3b40590c87c9ffc2a2ef8330`
 - Issue (2026-12-06, AnyTone 778UV VOX, Linux 1.0.88, mailbox UID 1289,
   ledger `w-20261206-3ad0`): channel 200 was marked in use in the occupied
   bitfield, but its 32-byte record was entirely `0xFF`, which is what the
@@ -3026,11 +3036,21 @@ Last updated: 2026-11-20
   the stale bit on the radio; the slot can also be programmed again. A
   record that is not entirely `0xFF` still goes through CHIRP's decoder, so
   other damage is still reported.
-- Hardware validation: none. Offline tests use CHIRP's `AnyTone_778UV.img`
-  with channel 200 erased and still marked in use.
-- Next milestone: the reporter reads the radio without the undecoded-channel
-  warning and writes once, and a readback shows channel 200 empty or as
-  programmed.
+- Hardware validation: 2026-12-07, Linux 1.0.91, the reporter (mailbox
+  UID 1325) read the radio without the undecoded-channel warning, saw
+  channel 200 empty, wrote it, then programmed channels 199 and 200 and
+  selected both on the radio. A power cycle before the read-back was not
+  stated.
+- Handshake (2026-12-07, mailbox UID 1320, ledger `w-20261120-9d64`): the
+  cable echoes every byte sent, and CHIRP strips the echo only when the
+  reply starts with it. A read started right after the radio was switched
+  on got stale bytes ahead of the echoed `PROGRAM` and the radio's
+  `QX 06`, so a radio that answered was reported as "No initial response
+  from radio." The port's input is now cleared before `PROGRAM`, and a
+  reply that ends with the echoed command and `QX 06` is accepted. The
+  version reply that follows is still checked strictly. Offline-tested.
+- Next milestone: a read straight after power-on succeeds on Linux
+  `/dev/ttyACM0`.
 
 ### BTECH UV-PRO
 
