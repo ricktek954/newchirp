@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T20:20:17Z"
+timestamp: "2026-12-07T11:21:07Z"
 concept_id: l10n/app_localizations/shortenNamesAction
 language: dart
 ---

@@ -8,6 +8,23 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.92` is live from source commit `f3510b59a`. Since `1.0.91`
+  it fixes FT-991 receive ranges, decodes VX-3 channels across multiple
+  banks, and handles stale input during the 778UV handshake. Verification:
+  analyzer clean; all 291 Flutter tests with the bundled Python 3.13 runtime;
+  840 bundled Python tests with two fixture-dependent skips; Ubuntu 20.04
+  ABI maximum GLIBC `2.18`; the bundle-driver gate loaded 669 models across
+  76 vendors with zero problems and preserved all 82 NewChirp IDs; every
+  package embeds version `1.0.92` and CHIRP `f28d9202`, keeps NewChirp
+  drivers in the dedicated folder, and omits GLVND/EGL/GLES loaders; DEB and
+  AppImage Xvfb smoke tests and AppImage host launches under Wayland and X11
+  passed; local, server, and public hashes matched; production secrets
+  passed before and after upload; all public downloads returned HTTP 200;
+  and the Linux platform manifest reports `1.0.92`. Package SHA-256 values:
+  `60b832270cd4346f7dd1ff96b289a64fb383812fc03c9ce13d53a01d3983f9f3`,
+  `a928feed27f99c94bbe0e2205d7cad69fe4f3f24b842d13756f7fdfafb7eb6bc`,
+  `06f7ebaf8468350f8e1c79a2894bb3924bfc41b74a2a15837d52d51e455b4d10`,
+  and `8b8be79480aa30a639dffab58d04299a33419300da608bb7a9b3750b48263875`.
 - Linux `1.0.91` is live from source commit `06575bef1`. Since `1.0.90`
   it keeps an FTX-1 stored channel that the radio cannot erase and finishes
   the write safely, and pins the Write settings bar below the radio-settings
@@ -2058,6 +2075,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.92` artifact source commit: `f3510b59a`
 - Linux `1.0.91` artifact source commit: `06575bef1`
 - Linux `1.0.90` artifact source commit: `4532eb7f7`
 - Linux `1.0.89` artifact source commit: `60c9e8b62`
@@ -2080,7 +2098,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.91+91`
+- Checked-out source version: `1.0.92+92`
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
