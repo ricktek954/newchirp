@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-07T11:18:36Z"
+timestamp: "2026-12-07T11:19:57Z"
 concept_id: main/downloadAndInstallUpdate
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_downloadAndInstallUpdate_downloadAndInstallUpdate
 Downloads and installs an update, unless a transfer or save is running.
 
 ## Source
-Lines 5533–5533 in `main.dart`
+Lines 5529–5529 in `main.dart`
 
 ## Relationships
 

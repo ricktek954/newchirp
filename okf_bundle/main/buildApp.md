@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-07T11:18:36Z"
+timestamp: "2026-12-07T11:19:57Z"
 concept_id: main/buildApp
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_buildApp(Locale? locale, Color ink, Color green)
 The MaterialApp: theme colors, localization and the home screen.
 
 ## Source
-Lines 415–415 in `main.dart`
+Lines 411–411 in `main.dart`
 
 ## Relationships
 

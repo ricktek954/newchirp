@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-07T11:18:36Z"
+timestamp: "2026-12-07T11:19:57Z"
 concept_id: main/handleExitRequest
 language: dart
 ---
@@ -31,7 +31,7 @@ Asks before quitting with unsaved tabs or a radio transfer running,
 then saves the session. Any failure lets the app quit as before.
 
 ## Source
-Lines 2140–2140 in `main.dart`
+Lines 2136–2136 in `main.dart`
 
 ## Relationships
 

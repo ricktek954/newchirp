@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-07T11:18:36Z"
+timestamp: "2026-12-07T11:19:57Z"
 concept_id: main/ChannelColumn
 language: dart
 ---
@@ -23,7 +23,7 @@ _ChannelColumn(this.label, this.width, this.value, {String? id, this.help})
 ```
 
 ## Source
-Lines 11976–11976 in `main.dart`
+Lines 11972–11972 in `main.dart`
 
 ## Relationships
 

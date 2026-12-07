@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-07T11:18:36Z"
+timestamp: "2026-12-07T11:19:57Z"
 concept_id: main/friendlyActionError
 language: dart
 ---
@@ -31,7 +31,7 @@ Error text with platform advice for common causes: macOS privacy blocks on a
 folder, or Linux serial-port permission (dialout group).
 
 ## Source
-Lines 2329–2329 in `main.dart`
+Lines 2325–2325 in `main.dart`
 
 ## Relationships
 

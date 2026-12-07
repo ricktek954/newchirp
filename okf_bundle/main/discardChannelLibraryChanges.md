@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-07T11:18:36Z"
+timestamp: "2026-12-07T11:19:57Z"
 concept_id: main/discardChannelLibraryChanges
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_discardChannelLibraryChanges_discardChannelLibraryChanges
 Discards edits by reloading the channel list from the stored radio image.
 
 ## Source
-Lines 4701–4701 in `main.dart`
+Lines 4697–4697 in `main.dart`
 
 ## Relationships
 

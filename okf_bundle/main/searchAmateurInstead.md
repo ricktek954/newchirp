@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-07T11:18:36Z"
+timestamp: "2026-12-07T11:19:57Z"
 concept_id: main/searchAmateurInstead
 language: dart
 ---
@@ -30,7 +30,7 @@ void_searchAmateurInstead()
 Switches the search to RepeaterBook amateur repeaters.
 
 ## Source
-Lines 10834–10834 in `main.dart`
+Lines 10830–10830 in `main.dart`
 
 ## Relationships
 

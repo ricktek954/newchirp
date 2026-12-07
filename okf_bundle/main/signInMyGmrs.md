@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-07T11:18:36Z"
+timestamp: "2026-12-07T11:19:57Z"
 concept_id: main/signInMyGmrs
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_signInMyGmrs_signInMyGmrs
 Signs in to myGMRS (via the browser), showing progress in the dialog.
 
 ## Source
-Lines 10468–10468 in `main.dart`
+Lines 10464–10464 in `main.dart`
 
 ## Relationships
 

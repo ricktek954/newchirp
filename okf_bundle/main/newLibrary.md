@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-07T11:18:36Z"
+timestamp: "2026-12-07T11:19:57Z"
 concept_id: main/newLibrary
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_newLibrary_newLibrary
 Starts a new, empty channel list.
 
 ## Source
-Lines 3486–3486 in `main.dart`
+Lines 3482–3482 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-07T11:18:36Z"
+timestamp: "2026-12-07T11:19:57Z"
 concept_id: main/saveRadioSelection
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_saveRadioSelection_saveRadioSelection
 Remembers the chosen radio model and port. Errors are ignored.
 
 ## Source
-Lines 1868–1868 in `main.dart`
+Lines 1864–1864 in `main.dart`
 
 ## Relationships
 

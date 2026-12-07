@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-07T11:18:36Z"
+timestamp: "2026-12-07T11:19:57Z"
 concept_id: main/windowDisplayArea
 language: dart
 ---
@@ -30,7 +30,7 @@ WindowDisplayArea_windowDisplayArea(Display display)
 A display's usable area (without menu bar/taskbar) for window placement.
 
 ## Source
-Lines 259–259 in `main.dart`
+Lines 255–255 in `main.dart`
 
 ## Relationships
 
