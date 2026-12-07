@@ -72,6 +72,19 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.90` is uploaded from source commit `7db5dc7f8` (version bump
+  only) as a universal, signed, notarized and stapled DMG;
+  `/api/releases/latest?platform=macos` reports it. Since 1.0.89: FT-991 /
+  FT-991A memories accept any receive frequency with no step check, and a
+  channel the radio cannot hold is skipped and listed while the live write
+  continues; VX-3 channels may sit in several banks, and overlaps the radio
+  already holds stay writable on single-bank models; AnyTone 778UV clears
+  stale port input before PROGRAM. Verification: analyzer clean; 291
+  Flutter tests; 840 Python tests (2 skipped); embedded `1.0.90` / `90`;
+  arm64 and x86_64; CHIRP f28d9202; `check_bundle_drivers.py` ok on both
+  runtimes; Gatekeeper accepted DMG and mounted app; notarization
+  `4f5092de-b01a-4fa8-9080-fbaab2ad9a0d`; local, server and public SHA-256
+  `b0b4d5c697eee2eaa7bd90eb918738a4699cc1314bb319bf394643abbd377478`.
 - macOS `1.0.89` is uploaded from source commit `8946cee13` (version bump
   only) as a universal, signed, notarized and stapled DMG;
   `/api/releases/latest?platform=macos` reports it. Since 1.0.88: FTX-1

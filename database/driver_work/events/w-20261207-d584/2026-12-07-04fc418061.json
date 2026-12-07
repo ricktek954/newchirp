@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-07 11:18:33",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "dmg-sha256:b0b4d5c697eee2eaa7bd90eb918738a4699cc1314bb319bf394643abbd377478",
+  "item": "w-20261207-d584",
+  "occurred_at": "2026-12-07",
+  "summary": "DMG uploaded; API reports 1.0.90; notarization 4f5092de-b01a-4fa8-9080-fbaab2ad9a0d"
+}

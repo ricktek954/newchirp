@@ -38,7 +38,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### 778UV VOX
 
-- **#w-20261120-9d64 bug | fix_committed | normal:** PROGRAM comes back echoed in terminal caret notation on /dev/ttyACM0
+- **#w-20261120-9d64 bug | released | normal:** PROGRAM comes back echoed in terminal caret notation on /dev/ttyACM0
   1.0.63 Linux: reply to PROGRAM was 'T^@^@^@^@^@^@^_^ST^PROGRAM' (26 bytes) instead of QX 06. Caret notation is a Linux terminal echo, so ttyACM0 is not answering as the radio (wrong device, a getty/ModemManager on the port, or an echoing cable).
   Source: `email` INBOX:829
 - **#w-20261204-1e3f bug | fix_committed | normal:** CSV with cToneFreq 0.0 on Tone channels stops every write
@@ -928,6 +928,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-157b release | released | normal:** macOS 1.0.89 published (FTX-1 keeps un-erasable channels, pinned settings write bar)
   Universal DMG, notarization 3ff3b0af-0474-4da5-b62d-eca6ad6f6e78, SHA-256 8ec957fc9d0c9230988b5e358bf7fca35d4156284cfaf67c9a25c614b31fdd92; API reports 1.0.89.
   Source: `release` desktop:8946cee13
+- **#w-20261207-d584 release | released | normal:** macOS 1.0.90 published
+  Source 7db5dc7f8; FT-991 receive ranges, VX-3 multi-bank, 778UV handshake
 
 ### Upstream CHIRP
 
@@ -1499,7 +1501,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### FT-991
 
-- **#w-20261207-e642 bug | fix_committed | normal:** Live write stops at a receive-only (462.6625 MHz) or 60 m (5.3465 MHz) channel
+- **#w-20261207-e642 bug | released | normal:** Live write stops at a receive-only (462.6625 MHz) or 60 m (5.3465 MHz) channel
   1.0.89 macOS: write stopped with 'Frequency 462.662500 is out of supported ranges 1.8-54MHz, 144-148MHz, 430-450MHz', then after a memory clear and full reset with 'Unable to find a supported tuning step for 5.346500'. The driver allowed only transmit bands and CHIRP's step check; one bad channel stopped the whole write.
   Source: `mailbox UIDs 1316, 1317, 1319` 
 - **#w-20261205-0adf new_driver | experimental | normal:** FT-991 (non-A, CAT ID 0570) live CAT driver
@@ -1559,7 +1561,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### VX-3
 
-- **#w-20261207-9f6f bug | fix_committed | normal:** Write stops: 'Channel 53 can be in only one banks'
+- **#w-20261207-9f6f bug | released | normal:** Write stops: 'Channel 53 can be in only one banks'
   1.0.89 macOS, write of a saved image (615 channels, banks changed). The image read from the radio has 27 channels in a band bank and a favourites bank (TRIAD); CHIRP's VX3BankModel is single-bank, so the bridge refused the radio's own layout. Image SHA-256 6e5d9c4a8aacfbbc9e0ef600344754af164d716a270ad5a94274507f8629e570.
   Source: `mailbox UID 1321` 
 
