@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-07 10:55:37",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1325",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-07",
+  "summary": "AnyTone CPS v1.07 backups received, no NewChirp image yet: codeplug .rdt sha256:9542c7a0889d94635adc28819702554818b2d4e48f677d460c7ba9271a16a4ed, CSV zip 02fd7b99..., newly-reset .rdt 4dfb25ee..., reset CSV zip 513e3c01...; owner will reset the radio and offers to test writes"
+}

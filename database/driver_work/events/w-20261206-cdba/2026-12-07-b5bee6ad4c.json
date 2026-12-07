@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-07 10:55:39",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1324",
+  "item": "w-20261206-cdba",
+  "occurred_at": "2026-12-07",
+  "summary": "COM13 is 'USB Serial Port' (a wired cable also used with a DM-32UV); the UV-PRO programs over Bluetooth SPP only. Re-paired: COM25 Incoming, COM26 Outgoing"
+}

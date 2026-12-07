@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-07 10:55:37",
+  "details": "Linux 1.0.91: read without the undecoded warning, channel 200 empty; wrote; programmed channels 199/200 and selected them on the radio (power cycle not stated) (mailbox UID 1325)",
+  "item": "w-20261206-3ad0",
+  "result": "pass",
+  "tested_at": "2026-12-07",
+  "tester": "reporter"
+}

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-07 10:55:34",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "FT-991",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "mailbox UIDs 1316, 1317, 1319",
+  "source_ref": "",
+  "status": "fix_committed",
+  "summary": "1.0.89 macOS: write stopped with 'Frequency 462.662500 is out of supported ranges 1.8-54MHz, 144-148MHz, 430-450MHz', then after a memory clear and full reset with 'Unable to find a supported tuning step for 5.346500'. The driver allowed only transmit bands and CHIRP's step check; one bad channel stopped the whole write.",
+  "title": "Live write stops at a receive-only (462.6625 MHz) or 60 m (5.3465 MHz) channel",
+  "uid": "w-20261207-e642"
+}

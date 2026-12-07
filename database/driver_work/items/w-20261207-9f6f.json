@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-07 10:55:34",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "VX-3",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "mailbox UID 1321",
+  "source_ref": "",
+  "status": "fix_committed",
+  "summary": "1.0.89 macOS, write of a saved image (615 channels, banks changed). The image read from the radio has 27 channels in a band bank and a favourites bank (TRIAD); CHIRP's VX3BankModel is single-bank, so the bridge refused the radio's own layout. Image SHA-256 6e5d9c4a8aacfbbc9e0ef600344754af164d716a270ad5a94274507f8629e570.",
+  "title": "Write stops: 'Channel 53 can be in only one banks'",
+  "uid": "w-20261207-9f6f"
+}

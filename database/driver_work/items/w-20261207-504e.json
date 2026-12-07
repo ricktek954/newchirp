@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-07 10:55:34",
+  "kind": "bug",
+  "manufacturer": "Arcshell",
+  "model": "AR-5",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "mailbox UID 1326",
+  "source_ref": "",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.80: Retevis RT22 works; Arcshell AR-5 not listed (CHIRP alias of BF-888, listed in the picker since 57077570b). BF-888 reads on COM3 ran ~10 s then 'COM3 not available'.",
+  "title": "AR-5 not found in the picker; BF-888 read on COM3 ended with port not available",
+  "uid": "w-20261207-504e"
+}
