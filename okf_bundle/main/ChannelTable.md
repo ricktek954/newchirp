@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T20:19:20Z"
+timestamp: "2026-12-07T11:18:36Z"
 concept_id: main/ChannelTable
 language: dart
 ---
@@ -27,7 +27,7 @@ class _ChannelTable
 - `createState`
 
 ## Source
-Lines 12046–12106 in `main.dart`
+Lines 12050–12110 in `main.dart`
 
 ## Relationships
 

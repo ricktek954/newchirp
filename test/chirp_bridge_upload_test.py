@@ -413,6 +413,81 @@ class UploadHandshakeTest(unittest.TestCase):
         self.assertIn(location, updated[0]["mappings"][0]["channelLocations"])
         self.assertIn(location, updated[0]["mappings"][1]["channelLocations"])
 
+    def test_vx3_keeps_a_channel_in_two_banks(self):
+        # Mailbox UID 1321: the VX-3 keeps a channel list per bank, and the
+        # reporter's own read had channel 53 in a band bank and a
+        # favourites bank. Writing it back stopped with "Channel 53 can be
+        # in only one banks."
+        image = SOURCE / "tests/images/Yaesu_VX-3.img"
+        radio = self.directory.get_radio_by_image(str(image))
+        models = bridge.mapping_payload(radio)
+        self.assertTrue(models[0]["multiple"])
+
+        start, end = radio.get_features().memory_bounds
+        location = next(
+            number
+            for number in range(start, end + 1)
+            if not radio.get_memory(number).empty
+        )
+        mappings = models[0]["mappings"]
+        for mapping in mappings[:2]:
+            if location not in mapping["channelLocations"]:
+                mapping["channelLocations"].append(location)
+        active_locations = {
+            channel
+            for mapping in mappings
+            for channel in mapping["channelLocations"]
+        }
+
+        updated = bridge.apply_mapping_payload(
+            radio, [models[0]], active_locations
+        )
+
+        self.assertIn(location, updated[0]["mappings"][0]["channelLocations"])
+        self.assertIn(location, updated[0]["mappings"][1]["channelLocations"])
+
+    def test_single_bank_model_accepts_overlaps_the_radio_already_has(self):
+        image = SOURCE / "tests/images/Yaesu_VX-3.img"
+        radio = self.directory.get_radio_by_image(str(image))
+        start, end = radio.get_features().memory_bounds
+        location = next(
+            number
+            for number in range(start, end + 1)
+            if not radio.get_memory(number).empty
+        )
+        models = bridge.mapping_payload(radio)
+        for mapping in models[0]["mappings"][:2]:
+            if location not in mapping["channelLocations"]:
+                mapping["channelLocations"].append(location)
+        active = {
+            channel
+            for mapping in models[0]["mappings"]
+            for channel in mapping["channelLocations"]
+        }
+        bridge.apply_mapping_payload(radio, [models[0]], active)
+
+        with mock.patch.object(
+            bridge, "mapping_model_allows_multiple", return_value=False
+        ):
+            models = bridge.mapping_payload(radio)
+            self.assertFalse(models[0]["multiple"])
+            models[0]["mappings"][2]["name"] = "RENAMED"
+            bridge.apply_mapping_payload(radio, [models[0]], active)
+            models = bridge.mapping_payload(radio)
+            other = location + 1
+            copy = radio.get_memory(location)
+            copy.number = other
+            radio.set_memory(copy)
+            for mapping in models[0]["mappings"][:2]:
+                if other not in mapping["channelLocations"]:
+                    mapping["channelLocations"].append(other)
+            with self.assertRaisesRegex(
+                RuntimeError, "Channel %i can be in only one" % other
+            ):
+                bridge.apply_mapping_payload(
+                    radio, [models[0]], active | {other}
+                )
+
     def test_mapping_change_rejects_an_empty_channel(self):
         radio = self.directory.get_radio_by_image(str(DM32UV_IMAGE))
         models = bridge.mapping_payload(radio)

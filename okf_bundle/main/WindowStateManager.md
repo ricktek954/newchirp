@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T20:19:20Z"
+timestamp: "2026-12-07T11:18:36Z"
 concept_id: main/WindowStateManager
 language: dart
 ---
@@ -23,7 +23,7 @@ _WindowStateManager(this._store, this._initial)
 ```
 
 ## Source
-Lines 277–277 in `main.dart`
+Lines 281–281 in `main.dart`
 
 ## Relationships
 

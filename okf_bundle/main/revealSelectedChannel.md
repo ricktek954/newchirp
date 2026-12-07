@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T20:19:20Z"
+timestamp: "2026-12-07T11:18:36Z"
 concept_id: main/revealSelectedChannel
 language: dart
 ---
@@ -30,7 +30,7 @@ voidrevealSelectedChannel()
 Scrolls so the selected channel is visible.
 
 ## Source
-Lines 12134–12134 in `main.dart`
+Lines 12138–12138 in `main.dart`
 
 ## Relationships
 

@@ -1,11 +1,11 @@
 {
   "okf_version": "0.2",
   "manifest_version": 2,
-  "source_root": "/Volumes/RICKEXT/desktop/newchirp/scripts",
+  "source_root": "/home/rlopez/newchirp.net/scripts",
   "files": {
     "build_macos_dmg.py": {
       "path": "build_macos_dmg.py",
-      "mtime_ns": 1792753027569896057,
+      "mtime_ns": 1792753458974638894,
       "hash": "e624279571e421cd54757125bdf976d42233cf8a45bc400b912bde09bbd246e9",
       "concept_ids": [
         "build_macos_dmg/build_background",
@@ -16,7 +16,7 @@
     },
     "check_bundle_drivers.py": {
       "path": "check_bundle_drivers.py",
-      "mtime_ns": 1795865153049234210,
+      "mtime_ns": 1795865645022967793,
       "hash": "2cef3181863d93873a8c45b2df4dfe75cd2dc9e4b5bddcf5048b340a862b85b2",
       "concept_ids": [
         "check_bundle_drivers/digest",
@@ -26,7 +26,7 @@
     },
     "check_linux_release_abi.py": {
       "path": "check_linux_release_abi.py",
-      "mtime_ns": 1794748425231791025,
+      "mtime_ns": 1794684549201277265,
       "hash": "5c1e7c15252615df653bacb9d7e54d6e9017657d73d3462009e0fa63a2f3ad64",
       "concept_ids": [
         "check_linux_release_abi/check_roots",
@@ -43,7 +43,7 @@
     },
     "check_private_data.py": {
       "path": "check_private_data.py",
-      "mtime_ns": 1795034009325250997,
+      "mtime_ns": 1794997713629910298,
       "hash": "db09f722486206a9fc07a537b7e254276292433191a74d026143052efe0f6c01",
       "concept_ids": [
         "check_private_data/allowed_email",
@@ -54,7 +54,7 @@
     },
     "driver_work.py": {
       "path": "driver_work.py",
-      "mtime_ns": 1795269282954991881,
+      "mtime_ns": 1795269529771237232,
       "hash": "be5c6c6719066d70d1134eb18e9857dcc2ff89acf0b41bfb2fdd9ef100177c0c",
       "concept_ids": [
         "driver_work/StoreError",
@@ -93,7 +93,7 @@
     },
     "export_radio_catalog.py": {
       "path": "export_radio_catalog.py",
-      "mtime_ns": 1795853336084685436,
+      "mtime_ns": 1795862153958326776,
       "hash": "b2bb8e6f3a44d7e45522631888ac081194c2dea3e07c33ed233f40863f5b54c3",
       "concept_ids": [
         "export_radio_catalog/collect",
@@ -106,7 +106,7 @@
     },
     "generate_gmrs_frs_pdf.py": {
       "path": "generate_gmrs_frs_pdf.py",
-      "mtime_ns": 1787526889873622751,
+      "mtime_ns": 1791109641589702091,
       "hash": "df1a1f0a1b83f1e4347450ea7480e921a0268146a2aa1ad640f71d44348ff7ac",
       "concept_ids": [
         "generate_gmrs_frs_pdf/PdfWriter",
@@ -128,7 +128,7 @@
     },
     "generate_international_frequency_pdfs.py": {
       "path": "generate_international_frequency_pdfs.py",
-      "mtime_ns": 1795529775299191804,
+      "mtime_ns": 1795530135131873201,
       "hash": "7dd3b872a679e6a1f7e3481e85e82158ed73eeba716bc7d4a3b040f812d226a4",
       "concept_ids": [
         "generate_international_frequency_pdfs/draw_table",
@@ -140,7 +140,7 @@
     },
     "generate_repeater_counties.py": {
       "path": "generate_repeater_counties.py",
-      "mtime_ns": 1793439376655566408,
+      "mtime_ns": 1793443811375767137,
       "hash": "5b41696728c60fba0706a10867eadf154b89b4d803f0ed4e9038319bc7fe3c24",
       "concept_ids": [
         "generate_repeater_counties/dart_string",
@@ -153,7 +153,7 @@
     },
     "newchirp_mass_storage.py": {
       "path": "newchirp_mass_storage.py",
-      "mtime_ns": 1795034009326723783,
+      "mtime_ns": 1794997713630910284,
       "hash": "6f449f1034003a5e5a5584c1f96a5fc7759fb7f2fc5d19b2c82afb700f2f57cc",
       "concept_ids": [
         "newchirp_mass_storage/CS750Profile",
@@ -183,7 +183,7 @@
     },
     "newchirp_usb_dfu.py": {
       "path": "newchirp_usb_dfu.py",
-      "mtime_ns": 1796121638317702203,
+      "mtime_ns": 1796127878959676273,
       "hash": "b1580f7f518810e959c653ddd517c929caad1e25392820052b5430dca47b6b15",
       "concept_ids": [
         "newchirp_usb_dfu/DeviceDescriptor",
@@ -218,7 +218,7 @@
     },
     "upstream_review.py": {
       "path": "upstream_review.py",
-      "mtime_ns": 1795859248348394806,
+      "mtime_ns": 1795862153959326771,
       "hash": "02a2674cfb8bec5ae1a63d42a27da2a9fdab6df1c90d7fa4814cc8e59af25e00",
       "concept_ids": [
         "upstream_review/changed_files",
@@ -246,8 +246,8 @@
     },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1796586387992549962,
-      "hash": "375bb87639e95d3403ca5bb460566fd54fd48ddc6fc4a14c646d08d78678886b",
+      "mtime_ns": 1796642316937342348,
+      "hash": "15905f308c5d307d78ee8976b0c259db19e4a2e94f4a16cb0dc3bf65663cd351",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -343,6 +343,7 @@
         "chirp_bridge/mapping_index_key",
         "chirp_bridge/display_mapping_name",
         "chirp_bridge/mapping_payload",
+        "chirp_bridge/mapping_model_allows_multiple",
         "chirp_bridge/mapping_models_by_index",
         "chirp_bridge/mapping_entries_by_index",
         "chirp_bridge/apply_mapping_payload",
@@ -370,7 +371,7 @@
       "type": "Module",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "57fa3dd14df1c7fff967841b3ef98a90234c04872f8f245b4700e3a9ae670a61",
+      "edge_hash": "3a1d1f679a4ecf0debb0ccb3a4681fc22d4487df7d6c2deb1418e74d62dfd806",
       "enriched": false
     },
     "chirp_bridge/emit_progress": {
@@ -1194,7 +1195,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "c812a747d15181337a0069c706007b9af66c6b2e59ab3245aaac439b4cfa932a",
+      "edge_hash": "acdeed4bffbeb99823e02a3fadac23a8781c3a33915c3c0acc4a43f008100b83",
       "enriched": false
     },
     "chirp_bridge/serial_read_timeout": {
@@ -2572,7 +2573,15 @@
       "render_hash": "stale",
       "edge_hash": "37c4539bb76268c5dea88af0fa7beb974fa0ede645a9cc929eab1b82c718fe96",
       "enriched": false
+    },
+    "chirp_bridge/mapping_model_allows_multiple": {
+      "concept_id": "chirp_bridge/mapping_model_allows_multiple",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "2377141630c845f2582a35ba53e01caf6ecab33755e24d2422ba3f385fb1158a",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-06T19:46:28Z"
+  "generated_at": "2026-12-07T11:18:38Z"
 }

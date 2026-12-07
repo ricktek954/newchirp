@@ -312,11 +312,17 @@ class YaesuFT991ARadio(
         rf.valid_modes = list(MODE_TO_RADIO)
         rf.valid_tmodes = ["", "Tone", "TSQL", "DTCS"]
         rf.valid_duplexes = ["", "+", "-"]
+        # Memories hold any receive frequency, not only the transmit
+        # bands: 462 MHz GMRS and 5.3465 MHz (60 m) channels stopped a
+        # write (mailbox UIDs 1316, 1319). Receive ranges from the
+        # FT-991/FT-991A specifications.
         rf.valid_bands = [
-            (1_800_000, 54_000_000),
-            (144_000_000, 148_000_000),
-            (430_000_000, 450_000_000),
+            (30_000, 56_000_000),
+            (118_000_000, 164_000_000),
+            (420_000_000, 470_000_000),
         ]
+        # Frequencies are stored in hertz; there is no step field.
+        rf.has_nostep_tuning = True
         rf.memory_bounds = (1, MEMORY_COUNT)
         return rf
 
@@ -441,9 +447,16 @@ class YaesuFT991ARadio(
         if memory.empty:
             self.erase_memory(number)
             return
-        validation_errors = self.validate_memory(memory)
+        validation_errors = [
+            message for message in self.validate_memory(memory)
+            if isinstance(message, chirp_common.ValidationError)
+        ]
         if validation_errors:
-            raise errors.RadioError(validation_errors[0])
+            # Nothing was sent; the live write reports this channel as
+            # skipped and carries on with the rest.
+            error = errors.RadioError(str(validation_errors[0]))
+            error.newchirp_skip_channel = True
+            raise error
 
         offsets = (0, 2, 4, 70, 72, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94)
         before = _read_record(self.pipe, number, offsets)

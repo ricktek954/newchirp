@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T20:19:20Z"
+timestamp: "2026-12-07T11:18:36Z"
 concept_id: main/selectRadioModel
 language: dart
 ---
@@ -31,7 +31,7 @@ Selects a radio model: clears the old model's image info and loads the new
 model's stored image, if any.
 
 ## Source
-Lines 2273–2273 in `main.dart`
+Lines 2277–2277 in `main.dart`
 
 ## Relationships
 

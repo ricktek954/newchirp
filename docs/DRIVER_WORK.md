@@ -38,7 +38,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### 778UV VOX
 
-- **#w-20261120-9d64 bug | awaiting_user | normal:** PROGRAM comes back echoed in terminal caret notation on /dev/ttyACM0
+- **#w-20261120-9d64 bug | fix_committed | normal:** PROGRAM comes back echoed in terminal caret notation on /dev/ttyACM0
   1.0.63 Linux: reply to PROGRAM was 'T^@^@^@^@^@^@^_^ST^PROGRAM' (26 bytes) instead of QX 06. Caret notation is a Linux terminal echo, so ttyACM0 is not answering as the radio (wrong device, a getty/ModemManager on the port, or an echoing cable).
   Source: `email` INBOX:829
 - **#w-20261204-1e3f bug | fix_committed | normal:** CSV with cToneFreq 0.0 on Tone channels stops every write
@@ -47,7 +47,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261205-886c bug | fix_committed | normal:** Linux: right-hand side of the window off screen
   Linux X11 1.0.87: layout cut off at the right. Window opened at 1280x720 without a screen clamp, and a restored size stayed as the view's minimum. Also asked how to set scan/skip (Scan column Include/Skip).
   Source: `email` mailbox:UID 1272
-- **#w-20261206-3ad0 bug | fix_committed | normal:** Channel marked in use with an erased (all FF) record cannot be decoded
+- **#w-20261206-3ad0 bug | hardware_tested | normal:** Channel marked in use with an erased (all FF) record cannot be decoded
   Linux 1.0.88: every read reports 'Some channels couldn't be decoded' for channel 200 (unknown ctcss tone value: ff); the whole record is 0xFF but its occupied bit is set, likely from a supply-voltage drop at the end of an earlier write. The bridge protects the slot, so it cannot be reprogrammed.
   Source: `email` mailbox UID 1289
 
@@ -77,6 +77,14 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261123-2772 new_driver | experimental | normal:** Support the AT-D878UVII Plus (read-only first)
   Forum feature request (topic 'Can you configure a connection to Anytone AT-D878UVII PLUS', 2026-11-21). Owner tried the AT-D578UVIII Plus profile: the radio rebooted harmlessly (driver refuses non-D578 model IDs and leaves PC mode). Same AnyTone serial protocol; different memory map. Plan: official D878UVII Plus CPS REA cross-checked with QDMR's D878UV2 codeplug; read-only driver, website catalog entry and Web Programmer profile.
   Source: `forum` forum:878UVII-feature-request-2026-11-21
+
+## Arcshell
+
+### AR-5
+
+- **#w-20261207-504e bug | awaiting_user | normal:** AR-5 not found in the picker; BF-888 read on COM3 ended with port not available
+  Windows 1.0.80: Retevis RT22 works; Arcshell AR-5 not listed (CHIRP alias of BF-888, listed in the picker since 57077570b). BF-888 reads on COM3 ran ~10 s then 'COM3 not available'.
+  Source: `mailbox UID 1326`
 
 ## Baofeng
 
@@ -264,10 +272,10 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` INBOX:915
 - **#w-20261124-70d9 bug | awaiting_user | normal:** Android Bluetooth: connects but cannot read
   Forum topic 59 posts 208-210: first device failed with UniversalBle unknown error 147; second device connected GATT (trace truncated by the forum after the 1800/1801 services); user reports it connected but cannot read. Need the full Bluetooth diagnostics.
-  Source: `forum topic 59 (INBOX:942/944/945)` 
+  Source: `forum topic 59 (INBOX:942/944/945)`
 - **#w-20261124-91a3 bug | awaiting_user | normal:** COM13 replies do not look like a UV-32 (repeating pattern, then '-' bytes)
   Windows 1.0.70 COM13: PROGRAMCOLORPROU got '02 24 00 03 00 10 00 03' x2, then silence; a retry got repeated 0x2D. Likely a Bluetooth serial port or other device, not the programming cable.
-  Source: `email INBOX:951/952` 
+  Source: `email INBOX:951/952`
 - **#w-20261202-dba0 bug | awaiting_user | normal:** iOS Bluetooth: connects as 'walkie-talkie' but radio does not answer the read within 3 s
   iOS app connected to the UV-32 (firmware 0.29, hardware 1.00) Bluetooth module 'walkie-talkie'; Read radio failed: 'did not respond within 3 seconds'. Asked for app version and whether another app ever read it over Bluetooth.
   Source: `mailbox` UID 1194
@@ -324,7 +332,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` INBOX:885/886 <2f9de842-1d9b-dc3d-5a27-e45a36374471@newchirp.net> <69ebea44-574d-fd41-9a84-077b4c1c2697@newchirp.net>
 - **#w-20261124-87c9 bug | fix_committed | normal:** PROGRAMCOLORPROU answered 'P' (echoed command); stock stops as 'Unexpected response'
   Windows 1.0.70 COM5 (same cable/port read a UV-5RM fine) and macOS 1.0.70: the first handshake byte was 0x50, the start of the echoed PROGRAMCOLORPROU. CPS v1.0.7 HandShake reads byte by byte, ignores non-ACK bytes and resends every 1 s up to 5 times; stock CHIRP reads one byte and aborts. Likely plug not fully seated on the Mini.
-  Source: `email INBOX:948/950` 
+  Source: `email INBOX:948/950`
 
 ### UV-5R Plus
 
@@ -624,7 +632,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261124-dbed bug | fix_committed | normal:** Read stops at 0x7C memory session: 0 of 2 bytes
   Linux 1.0.72: PROGRAM, M0863 identity and a valid NRK record, then no reply to 0x7C. KPG-76D 0x403110 sets a 3000 ms read timeout (SetCommTimeouts helper 0x401340, not a sleep), sends 0x7C immediately and reads 2 bytes; the driver slept 3 s and then allowed 1 s. CPS framing is 9600,N,8,2; the driver used even parity.
-  Source: `email INBOX:943` 
+  Source: `email INBOX:943`
 - **#17 maintenance | experimental | normal:** Current driver status
   Transport: KPG-76D clone serial, 9600 8E2 with OEM baud fallback. Read: 128 channels + full 32 KiB image, offline-tested. Write: Disabled. Settings: Hidden. Ledger status: Experimental read-only.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:41
@@ -1051,7 +1059,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261124-a24a bug | awaiting_user | normal:** No response on COM1 (built-in port, not the CH340 cable)
   Windows 1.0.66: user installed CH340 driver but selected COM1; one 8-byte magic, no reply. Setup issue.
-  Source: `email INBOX:946` 
+  Source: `email INBOX:946`
 
 ## Radioddity
 
@@ -1310,7 +1318,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox UID 1306
 - **#w-20261124-dfcb new_driver | pending_validation | normal:** TD-H9 identity TDH9 is unsupported
   macOS 1.0.70 with TD-H8 G4 selected: PVOJH\x1c\x14 -> 06, 02 -> 'TDH9\xff\xff\xffN', then 'Unsupported model'. ODMaster 2.6.4 IndexFragment reads TD-H9 with H8ReadUtil (same as TD-H8/TD-H3); its per-model map comes from the public readProtocol service (not bundled). Next: fetch the TD-H9 read/write templates and compare with the G4 map.
-  Source: `email INBOX:949` 
+  Source: `email INBOX:949`
 
 ## TYT
 
@@ -1358,7 +1366,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-1b3e bug | fix_committed | normal:** Windows: read stops with 'Radio NAKed block' after several good 128-byte blocks (firmware V14x)
   1.0.87, COM6. Ident TH9800 V14x; blocks 0x0100-0x0500 read and ACKed, then the radio NAKed a later block (trace truncated at 21 entries). Stock CHIRP th9800 _download. Reporter wants to bulk-change WFM to FM.
   Source: `email` mailbox UID 1302
-- **#w-20261206-d465 bug | awaiting_user | normal:** macOS: read attempted on a Bluetooth earbuds port (cu.soundcoreLiberty4Pro)
+- **#w-20261206-d465 bug | closed | normal:** macOS: read attempted on a Bluetooth earbuds port (cu.soundcoreLiberty4Pro)
   1.0.87, macOS 27.2.1. No response on /dev/cu.soundcoreLiberty4Pro; setup (wrong port). Reporter says it worked before the update.
   Source: `email` mailbox UID 1303
 - **#65 maintenance | experimental | normal:** Current driver status
@@ -1503,6 +1511,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### FT-991
 
+- **#w-20261207-e642 bug | fix_committed | normal:** Live write stops at a receive-only (462.6625 MHz) or 60 m (5.3465 MHz) channel
+  1.0.89 macOS: write stopped with 'Frequency 462.662500 is out of supported ranges 1.8-54MHz, 144-148MHz, 430-450MHz', then after a memory clear and full reset with 'Unable to find a supported tuning step for 5.346500'. The driver allowed only transmit bands and CHIRP's step check; one bad channel stopped the whole write.
+  Source: `mailbox UIDs 1316, 1317, 1319`
 - **#w-20261205-0adf new_driver | experimental | normal:** FT-991 (non-A, CAT ID 0570) live CAT driver
   Subclass of the FT-991A driver with CAT ID 0570; same SPR/SPW transport and channel records per the CHIRP 2531 FT-991 capture. Offline-tested only.
   Source: `email` mailbox UID 1276, 1278
@@ -1557,6 +1568,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261122-28ff bug | released | normal:** Read of a 193-channel codeplug from another tool fails to decode: list index out of range
   Linux 1.0.68: clone download completed and saved /tmp/newchirp-5h4w6vr4.img, then channel decoding failed with IndexError. FT-7800-family get_memory indexes TONES (6-bit field, 50 tones), DTCS_CODES (7-bit, 104), TMODES (3-bit, 5), DUPLEX (3-bit, 5) and power levels (2-bit, 3) without bounds checks; a value written by the other tool probably overflows one. The image was not attached (reports cannot carry files) and /tmp may be cleared on reboot. Need the .img to identify the field.
   Source: `email` INBOX:893 <1d1f2c4e-65b8-b971-2ae4-7cb3b6ce4c66@newchirp.net>
+
+### VX-3
+
+- **#w-20261207-9f6f bug | fix_committed | normal:** Write stops: 'Channel 53 can be in only one banks'
+  1.0.89 macOS, write of a saved image (615 channels, banks changed). The image read from the radio has 27 channels in a band bank and a favourites bank (TRIAD); CHIRP's VX3BankModel is single-bank, so the bridge refused the radio's own layout. Image SHA-256 6e5d9c4a8aacfbbc9e0ef600344754af164d716a270ad5a94274507f8629e570.
+  Source: `mailbox UID 1321`
 
 ### VX-5
 

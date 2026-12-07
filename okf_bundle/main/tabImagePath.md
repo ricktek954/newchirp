@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T20:19:20Z"
+timestamp: "2026-12-07T11:18:36Z"
 concept_id: main/tabImagePath
 language: dart
 ---
@@ -32,7 +32,7 @@ model's shared image (as before tabs); other tabs keep their own, so
 two tabs of the same model never write each other's image.
 
 ## Source
-Lines 1450–1450 in `main.dart`
+Lines 1454–1454 in `main.dart`
 
 ## Relationships
 

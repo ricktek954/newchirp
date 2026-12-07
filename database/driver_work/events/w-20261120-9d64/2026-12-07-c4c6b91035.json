@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-07 10:55:36",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:c96115b8d",
+  "item": "w-20261120-9d64",
+  "occurred_at": "2026-12-07",
+  "summary": "Clear input before PROGRAM; accept stale bytes ahead of the echoed PROGRAM + QX 06; version reply still strict; 3 tests"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-07 10:55:35",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:c96115b8d",
+  "item": "w-20261207-e642",
+  "occurred_at": "2026-12-07",
+  "summary": "Receive ranges 30 kHz-56/118-164/420-470 MHz, no step check (stored in Hz); validation failures marked newchirp_skip_channel and reported as skipped while the live write continues; 840 Python tests pass. Offline only."
+}

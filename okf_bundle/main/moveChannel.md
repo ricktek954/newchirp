@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T20:19:20Z"
+timestamp: "2026-12-07T11:18:36Z"
 concept_id: main/moveChannel
 language: dart
 ---
@@ -31,7 +31,7 @@ Drag-and-drop reorder: moves a channel in the list, and channels keep the
 slot numbers in their new order (zones follow). Disabled while searching.
 
 ## Source
-Lines 2977–2977 in `main.dart`
+Lines 2981–2981 in `main.dart`
 
 ## Relationships
 

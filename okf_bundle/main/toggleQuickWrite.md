@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T20:19:20Z"
+timestamp: "2026-12-07T11:18:36Z"
 concept_id: main/toggleQuickWrite
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_toggleQuickWrite_toggleQuickWrite
 Turns Quick write on (after explaining it) or off.
 
 ## Source
-Lines 3286–3286 in `main.dart`
+Lines 3290–3290 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T20:19:20Z"
+timestamp: "2026-12-07T11:18:36Z"
 concept_id: main/showBulkChannelEditor
 language: dart
 ---
@@ -31,7 +31,7 @@ Opens the bulk editor for two or more selected channels and applies the
 fields the user changed to all of them (one undo step).
 
 ## Source
-Lines 929–929 in `main.dart`
+Lines 933–933 in `main.dart`
 
 ## Relationships
 

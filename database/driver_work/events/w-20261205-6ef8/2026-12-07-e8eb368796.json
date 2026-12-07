@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-07 10:55:39",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1322",
+  "item": "w-20261205-6ef8",
+  "occurred_at": "2026-12-07",
+  "summary": "Windows 1.0.85 COM7: GT-5R read completed (49 channels); switching to the 5RM model for an AR-5RM failed with Windows error 31 (USB-serial device failure)"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-07 10:55:35",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:c96115b8d",
+  "item": "w-20261207-9f6f",
+  "occurred_at": "2026-12-07",
+  "summary": "VX3BankModel treated as multi-membership; on single-bank models, overlaps the radio already holds stay writable and only new ones are refused; 2 bridge tests on CHIRP's VX-3 image"
+}

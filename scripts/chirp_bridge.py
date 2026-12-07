@@ -2462,8 +2462,9 @@ def headless_live_adapter(live_radio):
             start, end = self._features.memory_bounds
             written = []
             # Channels the radio kept because it cannot erase over its
-            # control protocol (the driver marks the error), reported with
-            # the write instead of stopping it (FTX-1, mailbox UID 1308).
+            # control protocol, or could not store, as marked by the driver
+            # (FTX-1, mailbox UID 1308; FT-991, UID 1316). They are reported
+            # with the write instead of stopping it.
             self.delete_refused = []
             for number in range(start, end + 1):
                 memory = self.get_memory(number)
@@ -2483,8 +2484,23 @@ def headless_live_adapter(live_radio):
                                 "skipped": True,
                             })
                     else:
-                        self._live_radio.set_memory(memory)
-                        written.append(memory.dupe())
+                        try:
+                            self._live_radio.set_memory(memory)
+                        except errors.RadioError as exc:
+                            # A driver marks a channel the radio cannot
+                            # hold so it is reported with the write instead
+                            # of stopping it (FT-991, mailbox UID 1316).
+                            if not getattr(exc, "newchirp_skip_channel",
+                                           False):
+                                raise
+                            self.delete_refused.append({
+                                "location": number,
+                                "name": memory.name,
+                                "reason": str(exc).rstrip("."),
+                                "skipped": True,
+                            })
+                        else:
+                            written.append(memory.dupe())
                 except (errors.InvalidDataError, errors.RadioError) as exc:
                     raise errors.RadioError(
                         live_refusal_message(exc, memory, start, end)
@@ -2930,10 +2946,26 @@ def mapping_payload(radio):
             "index": model_index,
             "name": str(model.get_name()),
             "editable": editable,
-            "multiple": isinstance(model, chirp_common.MTOBankModel),
+            "multiple": mapping_model_allows_multiple(model),
             "mappings": mappings_json,
         })
     return models_json
+
+
+# Bank models CHIRP declares one-bank-per-channel although the radio keeps
+# a separate channel list per bank, so one channel can sit in several banks.
+# VX-3: a read from the radio had 27 channels in a band bank and in a
+# favourites bank (mailbox UID 1321).
+MULTI_MEMBERSHIP_BANK_MODELS = {"VX3BankModel"}
+
+
+def mapping_model_allows_multiple(model):
+    from chirp import chirp_common
+
+    return (
+        isinstance(model, chirp_common.MTOBankModel)
+        or type(model).__name__ in MULTI_MEMBERSHIP_BANK_MODELS
+    )
 
 
 def _mapping_models_by_index(radio):
@@ -3050,9 +3082,24 @@ def apply_mapping_payload(radio, requested_models, active_locations):
             }
 
         if not current_state["multiple"]:
+            # A channel the radio already holds in several banks stays
+            # writable; only a new second membership is refused.
+            existing_counts = {}
+            for current_entry in current_state["mappings"]:
+                for location in current_entry["channelLocations"]:
+                    existing_counts[location] = (
+                        existing_counts.get(location, 0) + 1
+                    )
+            already_shared = {
+                location for location, count in existing_counts.items()
+                if count > 1
+            }
             seen_locations = set()
             for entry in desired.values():
-                overlap = seen_locations.intersection(entry["locations"])
+                overlap = (
+                    seen_locations.intersection(entry["locations"])
+                    - already_shared
+                )
                 if overlap:
                     location = sorted(overlap)[0]
                     raise RuntimeError(

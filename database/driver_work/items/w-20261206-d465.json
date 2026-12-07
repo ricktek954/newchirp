@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox UID 1303",
-  "status": "awaiting_user",
+  "status": "closed",
   "summary": "1.0.87, macOS 27.2.1. No response on /dev/cu.soundcoreLiberty4Pro; setup (wrong port). Reporter says it worked before the update.",
   "title": "macOS: read attempted on a Bluetooth earbuds port (cu.soundcoreLiberty4Pro)",
   "uid": "w-20261206-d465"
