@@ -8,6 +8,25 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.93` is live from source commit `573e9f723`. Since `1.0.92`
+  it adds IC-41S identify handling, Yaesu FT-991A mode fixes, Baofeng 5RH
+  Pro handshake handling, Kenwood TK-863G block retries, and the related Web
+  Programmer deployment. Verification: analyzer clean; the full serial
+  Flutter run passed all 291 tests with the bundled Python 3.13 runtime
+  after one parallel-only CPS2 timing flake passed in isolation; 849 bundled
+  Python tests with two fixture-dependent skips; Ubuntu 20.04 ABI maximum
+  GLIBC `2.18`; the bundle-driver gate loaded 669 models across 76 vendors
+  with zero problems and preserved all 82 NewChirp IDs; every package embeds
+  version `1.0.93` and CHIRP `f28d9202`, keeps NewChirp drivers in the
+  dedicated folder, and omits GLVND/EGL/GLES loaders; DEB and AppImage Xvfb
+  smoke tests and AppImage host launches under Wayland and X11 passed; local,
+  server, and public hashes matched; production secrets passed before and
+  after upload; all public downloads returned HTTP 200; and the Linux
+  platform manifest reports `1.0.93`. Package SHA-256 values:
+  `37888b3688ca76fa9ccf140c50fd246382de15d43e957ae4127ec720f8eca5c2`,
+  `a3d8de94703277864bbf41f4db9fa5941cb25c0dd965a097b5517915a15094b9`,
+  `5d9bb6ef88f0d308de7d36d8da6c80dfdcebdec52c7a28540c38b1ecce8d61ad`,
+  and `1e525d808d72588e572c062c6d04509ca10ba12124f5d377891fa1932d0890df`.
 - Linux `1.0.92` is live from source commit `f3510b59a`. Since `1.0.91`
   it fixes FT-991 receive ranges, decodes VX-3 channels across multiple
   banks, and handles stale input during the 778UV handshake. Verification:
@@ -2075,6 +2094,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.93` artifact source commit: `573e9f723`
 - Linux `1.0.92` artifact source commit: `f3510b59a`
 - Linux `1.0.91` artifact source commit: `06575bef1`
 - Linux `1.0.90` artifact source commit: `4532eb7f7`
@@ -2098,7 +2118,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.92+92`
+- Checked-out source version: `1.0.93+93`
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`

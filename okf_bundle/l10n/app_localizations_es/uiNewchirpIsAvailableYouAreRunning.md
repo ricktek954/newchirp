@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-07T11:21:07Z"
+timestamp: "2026-12-09T16:59:00Z"
 concept_id: l10n/app_localizations_es/uiNewchirpIsAvailableYouAreRunning
 language: dart
 ---
