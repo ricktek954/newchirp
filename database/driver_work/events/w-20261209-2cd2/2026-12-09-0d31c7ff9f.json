@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 20:05:42",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/DRIVER_STATUS.md#btech-uv-pro",
+  "item": "w-20261209-2cd2",
+  "occurred_at": "2026-12-09",
+  "summary": "soft_ver 150 = firmware 0.9.6 (147 = 0.9.3). HTCommander a9f9e09 and benlink use one 25-byte RF channel record for all firmware (benlink selects by length); only BSS settings are firmware-gated (>=136), untouched by this driver"
+}

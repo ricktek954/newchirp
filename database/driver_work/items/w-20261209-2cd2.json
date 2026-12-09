@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-09 20:05:27",
+  "kind": "bug",
+  "manufacturer": "BTECH",
+  "model": "UV-PRO",
+  "occurred_at": "2026-12-09",
+  "priority": "high",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1375",
+  "status": "fix_committed",
+  "summary": "Reporter (same owner as w-20261206-cdba) read the active group over Bluetooth SPP COM26 on Windows 1.0.91, added a GMRS repeater and wrote one channel; CHIRP's driver refused because only soft_ver 147 is allowed.",
+  "title": "Writes refused on firmware 0.9.6: soft_ver 150 is not the tested 147",
+  "uid": "w-20261209-2cd2"
+}

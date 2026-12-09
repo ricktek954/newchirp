@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 20:05:43",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:73987b214",
+  "item": "w-20261209-2cd2",
+  "occurred_at": "2026-12-09",
+  "summary": "Override allows WRITE_RF_CH on soft_ver 147 and 150; read-before-write, read-back and verified restore unchanged; 5 offline tests"
+}

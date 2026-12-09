@@ -439,6 +439,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-cdba bug | awaiting_user | normal:** Read fails at GET_DEV_INFO: reply starts FE 00 instead of a GAIA FF 01 frame (firmware 0.9.6)
   Windows 1.0.86, COM13 (Bluetooth SPP), stock BTECH firmware 0.9.6: the first GAIA request FF 01 00 01 00 02 00 04 03 got 'fe 00 00 00' in 0.11 s and the stock CHIRP btech_uvpro driver (tested soft_ver 147) stopped with 'Unexpected data from radio (cmd 4): fe 00'. Upstream CHIRP fails the same way. Plan: REA the OEM app (BTECH UV Programmer, com.benshikj.ht.btech.ham 2.9.2.1) and build a NewChirp driver.
   Source: `email` mailbox UID 1281
+- **#w-20261209-2cd2 bug | fix_committed | high:** Writes refused on firmware 0.9.6: soft_ver 150 is not the tested 147
+  Reporter (same owner as w-20261206-cdba) read the active group over Bluetooth SPP COM26 on Windows 1.0.91, added a GMRS repeater and wrote one channel; CHIRP's driver refused because only soft_ver 147 is allowed.
+  Source: `email` mailbox:UID 1375
+- **#w-20261209-afca bug | fix_committed | high:** Live radio snapshot: tab restore and Discard changes fail with Unknown file format
+  A live radio's snapshot is CSV text in its .img file; read-image cannot identify it, so reopening the tab at start-up and Discard changes (also Undo last write) fail. Affects every live radio.
+  Source: `email` mailbox:UID 1376
 
 ## Connect Systems
 
