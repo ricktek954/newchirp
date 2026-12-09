@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:46:27Z"
+timestamp: "2026-12-09T03:33:35Z"
 concept_id: chirp_bridge/bridge_error_message
 language: python
 ---
@@ -42,7 +42,7 @@ Add safe, command-specific recovery guidance to bridge failures.
 | `port` | `—` | `None` |
 
 ## Source
-Lines 581–1051 in `chirp_bridge.py`
+Lines 581–1057 in `chirp_bridge.py`
 
 ## Relationships
 

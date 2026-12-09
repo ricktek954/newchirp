@@ -59,35 +59,39 @@ DCS_CODES = (
     723, 731, 732, 734, 743, 754,
 )
 
+# CHIRP accepts only its own mode names, so the radio's CW, RTTY, DATA
+# and C4FM modes use CHIRP's equivalents (a DATA-USB channel stopped a
+# read, mailbox UID 1355). DATA-USB and DATA-LSB are both "DIG"; a write
+# keeps the sideband the channel already has.
 MODE_TO_RADIO = {
     "LSB": 0x00,
     "USB": 0x01,
-    "CW-USB": 0x02,
-    "CW-LSB": 0x03,
+    "CW": 0x02,
+    "CWR": 0x03,
     "AM": 0x04,
     "FM": 0x05,
     "NFM": 0x05,
-    "RTTY-LSB": 0x06,
-    "RTTY-USB": 0x07,
-    "DATA-LSB": 0x08,
-    "DATA-USB": 0x09,
-    "DATA-FM": 0x0A,
-    "C4FM": 0x0B,
+    "RTTY": 0x06,
+    "RTTYR": 0x07,
+    "DIG": 0x09,
+    "PKT": 0x0A,
+    "DN": 0x0B,
 }
 RADIO_TO_MODE = {
     0x00: "LSB",
     0x01: "USB",
-    0x02: "CW-USB",
-    0x03: "CW-LSB",
+    0x02: "CW",
+    0x03: "CWR",
     0x04: "AM",
     0x05: "FM",
-    0x06: "RTTY-LSB",
-    0x07: "RTTY-USB",
-    0x08: "DATA-LSB",
-    0x09: "DATA-USB",
-    0x0A: "DATA-FM",
-    0x0B: "C4FM",
+    0x06: "RTTY",
+    0x07: "RTTYR",
+    0x08: "DIG",
+    0x09: "DIG",
+    0x0A: "PKT",
+    0x0B: "DN",
 }
+DATA_SIDEBANDS = (0x08, 0x09)
 TONE_MODE_TO_RADIO = {
     "": 0,
     "Tone": 2,
@@ -461,7 +465,10 @@ class YaesuFT991ARadio(
         offsets = (0, 2, 4, 70, 72, 76, 78, 80, 82, 84, 86, 88, 90, 92, 94)
         before = _read_record(self.pipe, number, offsets)
         after = dict(before)
-        after[0] = MODE_TO_RADIO.get(memory.mode, 0x05)
+        if memory.mode == "DIG" and before[0] in DATA_SIDEBANDS:
+            after[0] = before[0]
+        else:
+            after[0] = MODE_TO_RADIO.get(memory.mode, 0x05)
         if memory.skip == "S":
             after[1] |= 0x01
         else:

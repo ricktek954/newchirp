@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:46:27Z"
+timestamp: "2026-12-09T03:33:35Z"
 concept_id: chirp_bridge/features_json
 language: python
 ---
@@ -29,7 +29,7 @@ def features_json(radio)
 | `radio` | `—` | `—` |
 
 ## Source
-Lines 1697–1723 in `chirp_bridge.py`
+Lines 1703–1729 in `chirp_bridge.py`
 
 ## Relationships
 

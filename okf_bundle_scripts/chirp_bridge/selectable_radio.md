@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:46:27Z"
+timestamp: "2026-12-09T03:33:35Z"
 concept_id: chirp_bridge/selectable_radio
 language: python
 ---
@@ -29,7 +29,7 @@ def _selectable_radio(radio_class)
 | `radio_class` | `—` | `—` |
 
 ## Source
-Lines 1277–1283 in `chirp_bridge.py`
+Lines 1283–1289 in `chirp_bridge.py`
 
 ## Relationships
 

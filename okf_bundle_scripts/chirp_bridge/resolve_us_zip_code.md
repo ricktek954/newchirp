@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:46:27Z"
+timestamp: "2026-12-09T03:33:35Z"
 concept_id: chirp_bridge/resolve_us_zip_code
 language: python
 ---
@@ -36,7 +36,7 @@ Resolve a US ZIP code to a representative latitude and longitude.
 | `zip_code` | `—` | `—` |
 
 ## Source
-Lines 3347–3432 in `chirp_bridge.py`
+Lines 3400–3485 in `chirp_bridge.py`
 
 ## Relationships
 

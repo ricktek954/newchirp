@@ -76,6 +76,7 @@
 - [manual_send_key](manual_send_key.md) — Return the control a clone prompt says to press after OK, if any.
 - [manual_send_key_for_model](manual_send_key_for_model.md) — The send key from a registered driver's read prompt, if loaded.
 - [manual_send_ready_message](manual_send_ready_message.md) — Ready cue for a radio that starts the clone from its own key.
+- [mapping_model_allows_multiple](mapping_model_allows_multiple.md)
 - [mapping_payload](mapping_payload.md) — Describe CHIRP's bank/zone models for an image or channel owner.
 - [memory_json](memory_json.md)
 - [memory_with_extras](memory_with_extras.md) — Load a channel plus CHIRP's metadata-backed fields such as comments.

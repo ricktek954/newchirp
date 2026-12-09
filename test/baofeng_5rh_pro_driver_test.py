@@ -281,6 +281,75 @@ class Baofeng5RHProDriverTest(unittest.TestCase):
                                     r"0x03.*turn the radio off and on"):
             self.driver._handshake(radio, seed=0x5A)
 
+    def test_wrong_rate_announce_is_retried_cleanly_at_the_answering_rate(self):
+        """5RH Pro owners (mailbox UIDs 1254, 1334, 1352): 0xE0 to the
+        115200 announce, "A" at 19200, then "N" to both sync forms. A
+        UV-5RM Pro behaved the same until it was announced at 19200 only."""
+        from unittest import mock
+
+        class OutOfStep(FakeSessionSerial):
+            out_of_step = False
+
+            def write(self, data):
+                data = bytes(data)
+                if data == self.module.T_INFO:
+                    if self.baudrate == 115200:
+                        self.writes.append(data)
+                        self.baudrates.append(self.baudrate)
+                        self.out_of_step = True
+                        self.responses.append(b"\xE0")
+                        return
+                    if not self.out_of_step:
+                        return super().write(data)
+                    self.writes.append(data)
+                    self.baudrates.append(self.baudrate)
+                    self.responses.append(b"A")
+                    return
+                if len(data) == 8 and self.out_of_step:
+                    self.writes.append(data)
+                    self.out_of_step = False
+                    self.responses.append(b"N")
+                    return
+                return super().write(data)
+
+        serial = OutOfStep(announce_baud=19200)
+        radio = self.radio_class(serial)
+        with mock.patch.object(self.driver.time, "sleep") as sleep:
+            seed = self.driver._handshake(radio, seed=0x5A)
+        sleep.assert_called_once_with(1.0)
+        self.assertEqual(seed, 0x5A)
+        self.assertEqual(radio._announce_bauds, (19200,))
+        self.assertEqual(serial.writes[-1], bytes([seed ^ 0x52]))
+
+        # The next session in the same run announces at 19200 only.
+        serial.writes.clear()
+        serial.baudrates.clear()
+        self.driver._handshake(radio, is_write=True, seed=0x33)
+        self.assertNotIn(115200, serial.baudrates)
+
+    def test_refused_sync_points_to_the_uv5rm_pro_model(self):
+        from chirp import errors
+        from unittest import mock
+
+        class AlwaysN(FakeSessionSerial):
+            def write(self, data):
+                data = bytes(data)
+                if data == self.module.T_INFO and self.baudrate == 115200:
+                    self.writes.append(data)
+                    self.responses.append(b"\xE0")
+                    return
+                if len(data) == 8 and data[-1] == 0x5A:
+                    self.writes.append(data)
+                    self.responses.append(b"N")
+                    return
+                return super().write(data)
+
+        radio = self.radio_class(AlwaysN(announce_baud=19200))
+        with mock.patch.object(self.driver.time, "sleep"):
+            with self.assertRaisesRegex(errors.RadioError,
+                                        "0x4E.*UV-5RM Pro model"):
+                self.driver._handshake(radio, seed=0x5A)
+
     def test_silent_radio_points_to_cable_and_port(self):
         from chirp import errors
         radio = self.radio_class(FakeSessionSerial(announce_baud=None))

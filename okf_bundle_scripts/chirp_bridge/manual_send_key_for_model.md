@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:46:27Z"
+timestamp: "2026-12-09T03:33:35Z"
 concept_id: chirp_bridge/manual_send_key_for_model
 language: python
 ---
@@ -36,7 +36,7 @@ The send key from a registered driver's read prompt, if loaded.
 | `model` | `—` | `—` |
 
 ## Source
-Lines 1054–1065 in `chirp_bridge.py`
+Lines 1060–1071 in `chirp_bridge.py`
 
 ## Relationships
 

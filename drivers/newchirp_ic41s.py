@@ -36,6 +36,13 @@ LOG = logging.getLogger(__name__)
 
 MODEL_ID = b"\x29\x28\x00\x00"
 MODEL_FIELD = "\x29\x28\x00\x00"
+# CS-41S and CS-41S ADJ both identify with E0 29 28 00 00, and the owner's
+# radio answers E1 29 28 01 00 "IC-41S 15092011 Icom Aust" (captures in
+# mailbox UIDs 1269/1271; the same reply reached NewChirp 1.0.90, UID 1353).
+# CHIRP's icf clone compares the reply with the query bytes exactly, so
+# every real read stopped there. Accept the IC-41S model words and let the
+# radio's own reply carry the revision.
+MODEL_PREFIX = b"\x29\x28"
 END_FRAME = "Icom Inc."
 # CS-41S files (.icf/.ics) hold 0x7D80 bytes, but the radio clones only
 # 0x0000-0x197F and then sends E5: 408 16-byte E4 frames in both owner
@@ -213,16 +220,68 @@ def _discard_input(pipe):
         reset()
 
 
+def _identify(radio):
+    """E0 identify as CS-41S sends it; returns the radio's model words."""
+    model = icf.get_model_data(radio, mdata=icf._id_query_payload(radio))
+    if model[:2] != MODEL_PREFIX:
+        raise errors.RadioError(
+            "The radio did not identify as an IC-41S (model words %s)"
+            % model[:4].hex(" "))
+    LOG.info("IC-41S identified as %s", model[:4].hex(" "))
+    return bytes(model[:4])
+
+
+def _download(radio):
+    """Clone 0x0000-0x197F out of the radio.
+
+    CHIRP's icf._clone_from_radio, with the model check above. E2 carries
+    the model words the radio reported, as CS-41S ADJ does at 9600
+    (E2 29 28 01 00, capture UID 1271).
+    """
+    model = _identify(radio)
+    icf.send_clone_frame(radio, icf.CMD_CLONE_OUT, model, raw=True)
+
+    stream = icf.RadioStream(radio.pipe)
+    image = memmap.MemoryMapBytes(b"\x00" * radio.get_memsize())
+    addr = 0
+    got_end = False
+    last_frame = time.time()
+    while not got_end:
+        frames = stream.get_frames()
+        if not frames and time.time() - last_frame > 10:
+            break
+        for frame in frames:
+            last_frame = time.time()
+            if frame.cmd == icf.CMD_CLONE_DAT:
+                _src, addr = icf.process_data_frame(radio, frame, image)
+            elif frame.cmd == icf.CMD_CLONE_END:
+                image.truncate(addr)
+                got_end = True
+        if radio.status_fn:
+            status = chirp_common.Status()
+            status.msg = "Cloning from radio"
+            status.max = radio.get_memsize()
+            status.cur = addr
+            radio.status_fn(status)
+    if not got_end:
+        raise errors.RadioError(
+            "The IC-41S stopped sending at 0x%04X before the end of the "
+            "clone. Turn the radio off and on and read again." % addr)
+    return image
+
+
 def _upload(radio):
     """Write 0x0100-0x197F the way CS-41S does (see the notes above)."""
     image = radio._mmap.get_packed()
     if len(image) < WRITE_STOP:
         raise errors.RadioError("IC-41S image is too short to write")
 
-    model = icf.get_model_data(radio, mdata=icf._id_query_payload(radio))
-    if model[:4] != MODEL_ID:
-        raise errors.RadioError(
-            "The radio did not identify as an IC-41S; nothing was written")
+    try:
+        _identify(radio)
+    except errors.RadioNoResponse:
+        raise
+    except errors.RadioError as error:
+        raise errors.RadioError("%s; nothing was written" % error)
 
     _discard_input(radio.pipe)
     icf.send_clone_frame(radio, icf.CMD_CLONE_IN, MODEL_ID, raw=True)
@@ -365,6 +424,18 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
             "verify every channel before relying on it."
         )
         return prompts
+
+    def sync_in(self):
+        self.pipe.baudrate = self.BAUD_RATE
+        try:
+            self._mmap = _download(self)
+        except errors.RadioError:
+            raise
+        except Exception as error:
+            LOG.exception("IC-41S read failed")
+            raise errors.RadioError(
+                "Failed to communicate with the radio: %s" % error)
+        self.process_mmap()
 
     def sync_out(self):
         self.pipe.baudrate = self.BAUD_RATE
