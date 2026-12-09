@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 19:17:43",
+  "details": "Request for a Raspberry Pi release. Linux packages are x64 only; needs linux-arm64 Flutter build and arm64 bundled Python on the Linux build host. Workaround: Web Programmer in Chromium.",
+  "event_type": "created",
+  "external_ref": "github:ricktek954/newchirp#36",
+  "item": "w-20261209-5c8c",
+  "occurred_at": "2026-12-05",
+  "summary": "Linux arm64 build for Raspberry Pi OS (Trixie)"
+}
