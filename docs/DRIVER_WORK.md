@@ -6,6 +6,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ## Abbree
 
+### AR-152 Pro
+
+- **#w-20261209-2bdd bug | awaiting_user | normal:** No response with the UV-5R model
+  Windows 1.0.90 COM4, Baofeng UV-5R model, radio settings read: no byte back to any UV-5R handshake. The original AR-152 is a UV-5R clone; Baofeng's BF-UVs Pro CPS v1.4.7 lists an AR-152 among its PROGRAMCOLORPROU (UV-17 Pro family, 115200) radios. Asked the owner to try the UV-17 Pro and 5RH Pro models and to reseat the plug.
+  Source: `mailbox:UID 1364` 
+
 ### AR8118
 
 - **#w-20261126-044a new_driver | awaiting_user | normal:** Support request: Abbree AR8118
@@ -481,6 +487,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261126-bfc0 bug | closed | normal:** Read times out: no CI-V echo, no radio reply
   1.0.75 Windows COM3 (same cable as the reporter's IC-910): one stray byte, then no echo and no reply to 1a/00 at 66h. A CI-V interface that does not echo is usually not on a powered bus (radio off or cable not seated) or the USB adapter needs replugging. Asked for setup checks.
   Source: `email` mailbox:UID 1031
+
+### IC-7410
+
+- **#w-20261209-fb3d bug | fix_committed | normal:** Write stops with ord() expected a character: empty template memory 99
+  Linux 1.0.92 /dev/ttyUSB0: read of 3 channels worked; every write stopped. icomciv set_memory edits memory 99 (the IC-7410 _template) into the channel; empty 99 answers 00 99 FF and the 42-byte layout over 3 bytes fails at the name.
+  Source: `mailbox:UID 1371` 
 
 ### IC-746PRO
 

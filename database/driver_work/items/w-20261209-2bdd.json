@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-09 17:10:25",
+  "kind": "bug",
+  "manufacturer": "Abbree",
+  "model": "AR-152 Pro",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "mailbox:UID 1364",
+  "source_ref": "",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.90 COM4, Baofeng UV-5R model, radio settings read: no byte back to any UV-5R handshake. The original AR-152 is a UV-5R clone; Baofeng's BF-UVs Pro CPS v1.4.7 lists an AR-152 among its PROGRAMCOLORPROU (UV-17 Pro family, 115200) radios. Asked the owner to try the UV-17 Pro and 5RH Pro models and to reseat the plug.",
+  "title": "No response with the UV-5R model",
+  "uid": "w-20261209-2bdd"
+}
