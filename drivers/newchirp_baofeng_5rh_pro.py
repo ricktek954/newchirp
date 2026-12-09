@@ -353,11 +353,16 @@ def _handshake(radio, is_write=False, seed=None):
             attempts = [(form, (baudrate,)) for form in forms]
             time.sleep(1.0)
     else:
+        # A 5RH Pro owner found the radio refuses while its display is
+        # dark (power save) and programs once any key lights it (mailbox
+        # UID 1370).
         raise errors.RadioError(
-            'Radio did not agree to program mode (replies: %s). Turn the '
-            'radio off and on, then try again. If it still refuses, select '
-            'the Baofeng UV-5RM Pro model: it talks to the radio at 19200 '
-            'baud from the start and uses the same memory layout.'
+            'Radio did not agree to program mode (replies: %s). Press any '
+            'key on the radio so the display lights up, then try again '
+            'right away: some radios refuse while the screen is dark. If '
+            'it still refuses, turn the radio off and on, or select the '
+            'Baofeng UV-5RM Pro model: it talks to the radio at 19200 baud '
+            'from the start and uses the same memory layout.'
             % ', '.join(refused))
 
     port.write(bytes([seed ^ 0xFF] * 8))

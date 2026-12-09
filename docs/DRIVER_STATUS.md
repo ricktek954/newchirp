@@ -100,7 +100,7 @@ Last updated: 2026-11-20
 | Icom IC-F50V / IC-F60V | `drivers/newchirp_icom_f50v_capture.py` | Icom clone serial, 9600, model ID learned from the radio | Channel names and RX/TX from the image's section directory; tones and options not shown | Never | None | Experimental; read-only; one owner capture (Web Programmer) |
 | Icom IC-F50V / IC-F60V (capture) | `drivers/newchirp_icom_f50v_capture.py` | Icom clone serial, 9600, model ID learned from the radio | Raw memory capture only, no channels decoded | Never | None | Experimental capture tool |
 | Icom IC-9700 | `drivers/newchirp_icom9700.py` | Icom CI-V serial, auto-baud from 4800 to 115200 | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental |
-| Icom CI-V live radios (IC-910 and others) | Pinned CHIRP `icomciv.py` with `drivers/newchirp_icomciv_tone_compat.py` | Icom CI-V serial | Unset CTCSS tones read as 88.5 Hz instead of stopping the read | Stock CHIRP driver | Stock CHIRP driver | Compatibility override; offline-tested |
+| Icom CI-V live radios (IC-910, IC-7410 and others) | Pinned CHIRP `icomciv.py` with `drivers/newchirp_icomciv_tone_compat.py` and `drivers/newchirp_icomciv_template_compat.py` | Icom CI-V serial | Unset CTCSS tones read as 88.5 Hz instead of stopping the read | Writes no longer stop when the template memory (IC-7410: 99) is empty | Stock CHIRP driver | Compatibility override; offline-tested |
 | Icom IC-7200 | `drivers/newchirp_icom_ic7200.py` | Icom CI-V serial, 19200 8N1 | Corrected memory grammar | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Icom IC-7100 | `drivers/newchirp_icom_ic7100.py` | Icom CI-V serial, auto-baud | Opaque mode bytes decode read-only | Disabled for opaque channels | Stock IC-7100 settings | Experimental compatibility override |
 | Icom IC-E90 / IC-T90A | `drivers/newchirp_icx90.py` | NewChirp ICF clone transport, 9600 8N1 | Four identity attempts; checksum-validated contiguous full image; invisible-slot guard | NewChirp clone-in boundary, 362 32-byte blocks, required `E6 00` | Stock ICX90 decoder | Experimental |
@@ -195,6 +195,14 @@ Last updated: 2026-11-20
   points to the UV-5RM Pro model (same layout, 19200 first). Web
   Programmer matched. Offline-tested; driver SHA-256
   `cec5e958837ccce002ad14f450d48bfde53f71ecd6e6f784edf70ad8fe2e4c4f`.
+- 2026-12-09 (mailbox UID 1370): the UID 1352 owner found the radio
+  refuses programming mode while its display is dark (power save) and
+  programs fine once any key lights it. The refusal error now says to press
+  a key so the display lights, then retry at once, before the power-cycle
+  and UV-5RM Pro advice; the Web Programmer error and the
+  `radio-did-not-respond` FAQ entry match. Whether the radio can be woken
+  over the cable is not known. Driver SHA-256
+  `40f181099ea31a0fdfc4f2e2fa8bdacb4d8d82311bfa2d0363fbc463746aa72f`.
 
 ### Baofeng UV-5RM Plus and UV-5RH
 
@@ -2944,6 +2952,34 @@ Last updated: 2026-11-20
 - Driver SHA-256: `fa9fb3d71c02bb70b27290e6e281cf4448e96fe31ae62a3929b94d7df1f146a5`
 - Evidence: `test/icomciv_tone_compat_test.py` reproduces the reported error
   without the override and passes with it. Hardware validation: none.
+
+### Icom CI-V empty template memory (IC-7410 write)
+
+- Override: `drivers/newchirp_icomciv_template_compat.py` (2026-12-09,
+  IC-7410 on Linux 1.0.92, mailbox UID 1371).
+- Issue: `icomciv` `set_memory` reads the fixed `_template` memory and edits
+  that frame into the channel being written. The IC-7410 template is memory
+  99, an ordinary user memory. Empty, it answers `1A 00 00 99 FF` (the
+  trace's 19-byte "incomplete response" is the 9-byte echo plus that
+  10-byte reply), and the 42-byte IC-7410 layout laid over three bytes
+  stopped every write with `ord() expected a character, but string of
+  length 0 found`. Reads were unaffected. The reporter's export held only
+  memories 1-3. Other CI-V models use P1 or scan-edge memories (100, 102,
+  201) as their template.
+- Correction: when the template frame is shorter than the layout, the
+  channel being written is read and used as the template (its unknown
+  fields and filter are kept). If it is empty too, a blank full-length
+  frame is used with FIL1 in `filter`/`filter_tx`, the channel's mode in
+  `mode_tx`, and 88.5 Hz in `rtone_tx`/`ctone_tx`. A filled template and
+  channel erase behave as in CHIRP. The Web Programmer builds IC-7410
+  frames itself and never reads a template, so it is unaffected.
+- Known limitation, unchanged from CHIRP: the IC-7410 second (TX) block's
+  frequency is shown as `Offset` multiplied by 100 (for example 2958 MHz
+  for 29.58 MHz). It round-trips on write.
+- Driver SHA-256: `c09ea5e45590f366912ffc875322fd472d3bd07a9d4f87c04586b996bfb66eb2`
+- Evidence: `test/icomciv_template_compat_test.py` (fake IC-7410 behind an
+  echoing interface) reproduces the reported error without the override and
+  passes with it. Hardware validation: none.
 
 ### Icom IC-7200 memory grammar compatibility
 
