@@ -930,6 +930,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `release` desktop:8946cee13
 - **#w-20261207-d584 release | released | normal:** macOS 1.0.90 published
   Source 7db5dc7f8; FT-991 receive ranges, VX-3 multi-bank, 778UV handshake
+- **#w-20261209-ffad release | released | normal:** macOS 1.0.91 published (IC-41S read, FT-991A modes, 5RH Pro retry, TK-863G NAK retry)
+  Universal DMG, notarization 284c17ba-5dd9-4689-9edd-81e7aad488b0, SHA-256 fa75d65ef36aa2458b667591fa9eade5a47e8004daaa4a3ba36e109ba1ab94e8; API reports 1.0.91.
+  Source: `release` desktop:5f713ead8
 
 ### Upstream CHIRP
 

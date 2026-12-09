@@ -72,6 +72,21 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.91` is uploaded from source commit `5f713ead8` (version bump
+  only) as a universal, signed, notarized and stapled DMG;
+  `/api/releases/latest?platform=macos` reports it. Since 1.0.90: IC-41S
+  read accepts the radio's 29 28 01 00 model words; FT-991A modes use
+  CHIRP's names (DATA-USB no longer stops a read); 5RH Pro family retries a
+  refused sync at the rate that answered; TK-863G asks for a block again
+  after a NAK; Wouxun volume hint also for "Failed to read full block".
+  Verification: analyzer clean; 291 Flutter tests; 849 Python tests (2
+  skipped); embedded `1.0.91` / `91`; arm64 and x86_64; CHIRP f28d9202;
+  `check_bundle_drivers.py` ok on both runtimes (669 models / 76 vendors,
+  run with `-B` so no `__pycache__` lands in the signed app; the first
+  notarization, `587ee6d8-2488-4283-85e1-48a4eee276f5`, was rejected for
+  exactly that); Gatekeeper accepted DMG and mounted app; notarization
+  `284c17ba-5dd9-4689-9edd-81e7aad488b0`; local, server and public SHA-256
+  `fa75d65ef36aa2458b667591fa9eade5a47e8004daaa4a3ba36e109ba1ab94e8`.
 - macOS `1.0.90` is uploaded from source commit `7db5dc7f8` (version bump
   only) as a universal, signed, notarized and stapled DMG;
   `/api/releases/latest?platform=macos` reports it. Since 1.0.89: FT-991 /
