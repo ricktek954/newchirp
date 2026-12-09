@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 03:49:58",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:a43beaad2",
+  "item": "w-20261124-dbed",
+  "occurred_at": "2026-12-08",
+  "summary": "A 0x15 reply to the NAK asks for the block again (read-only); a block that never checks out reports both checksums and its 256 data bytes. Web Programmer matched (web:7f932c5)"
+}

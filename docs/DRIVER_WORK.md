@@ -102,7 +102,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2
 
-- **#84 bug | awaiting_user | high:** Upload receives one-byte response after successful read
+- **#84 bug | fix_committed | high:** Upload receives one-byte response after successful read
   NewChirp 1.0.57 read 21 channels from the radio, then the unchanged upload stopped on two 16-byte commands with incomplete one-byte responses.
   Source: `email` INBOX:718
 - **#27 maintenance | experimental | normal:** Current driver status
@@ -454,7 +454,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-41S
 
-- **#w-20261128-ac5c bug | awaiting_user | normal:** First physical read: cable echoes the identify frame, radio silent
+- **#w-20261128-ac5c bug | fix_committed | normal:** First physical read: cable echoes the identify frame, radio silent
   Windows 1.0.77 COM3: "Icom identify (10 bytes) | echo only". The attached image is our CS-41S sample (SHA-256 eb3dd05b...), not the radio. CS-41S user manual: connect the cable to [SP] first, then power on with [VOL]; NewChirp prompts said the opposite order. Prompts fixed; ask the owner to retry in that order.
   Source: `email` mailbox:UID 1090
 - **#58 maintenance | experimental | normal:** Current driver status
@@ -1207,6 +1207,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: TYT addressed blocks, 9600 then 57600 8N1. Read: 1,000 channels. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:87
 
+### RA25
+
+- **#w-20261208-92ce bug | investigating | normal:** Channels show ERROR! after a write; settings write refused (Radio Mode mismatch)
+  Windows 1.0.90: radio identifies in US GMRS mode (ident byte 0x10), the tab image is wide-band mode 0; MURS and 2 m channels written to a GMRS-mode radio. User-side radio mode.
+  Source: `mailbox:UID 1357` 
+
 ### RA79
 
 - **#w-20261203-d857 bug | awaiting_user | normal:** Memory download incomplete after UV-K5 hello (Windows 1.0.82)
@@ -1383,6 +1389,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Forum requester has a 2m KG-689 absent from CHIRP and NewChirp. Wouxun Download Center groups KG-689E and KG-699E under a 2010 programming package. Need exact label, cable/port details, and a saved OEM codeplug or radio image.
   Source: `forum` TOPIC:93
 
+### KG-805G
+
+- **#w-20261208-d92f bug | investigating | normal:** Read: Failed to read full block (67!=68)
+  Windows 1.0.90 COM7, upstream CHIRP wouxun.py: identify and transfer mode OK, then one block came a byte short. Speaker-line cable; volume/quiet channel advice as for the KG-UV9D Plus.
+  Source: `mailbox:UID 1361` 
+
 ### KG-905G Plus
 
 - **#49 maintenance | experimental | normal:** Current driver status
@@ -1462,7 +1474,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### FT-4XR
 
-- **#w-20261201-50d3 bug | awaiting_user | normal:** Read: cable echoes PROGRAM, radio never answers
+- **#w-20261201-50d3 bug | closed | normal:** Read: cable echoes PROGRAM, radio never answers
   Windows 1.0.81 COM13, Amazon cable: 7-byte echo only (normal for the two-wire FT-4 cable). Plug seating or a non-FT-4 cable suspected; asked for cable name and ADMS/CHIRP comparison.
   Source: `email` mailbox:UID 1170
 
@@ -1516,6 +1528,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261205-3a96 bug | released | normal:** macOS: ID; answered with garbled bytes at every CAT baud (RT Systems cable)
   macOS 1.0.85, /dev/cu.usbserial-006BE7F50: ID replies f8 80 f8 f8 80 / f8 / none / df ff at 38400/19200/9600/4800. Wrong port of the radio's dual USB port, CAT RTS, or CAT RATE suspected.
   Source: `email` mailbox:UID 1262
+- **#w-20261208-362f bug | fix_committed | normal:** Read stops on a DATA-USB channel: mode not in CHIRP's list
+  Windows 1.0.90 COM9: get_memory set Memory.mode to 'DATA-USB', which CHIRP rejects; any CW/RTTY/DATA/C4FM channel did the same.
+  Source: `mailbox:UID 1355` 
 - **#4 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu CAT serial, 4800-38400 auto-baud. Read: 117 live memories. Write: Known channel fields, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:28

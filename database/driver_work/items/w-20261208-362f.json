@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-09 03:48:18",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "FT-991A",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "mailbox:UID 1355",
+  "source_ref": "",
+  "status": "fix_committed",
+  "summary": "Windows 1.0.90 COM9: get_memory set Memory.mode to 'DATA-USB', which CHIRP rejects; any CW/RTTY/DATA/C4FM channel did the same.",
+  "title": "Read stops on a DATA-USB channel: mode not in CHIRP's list",
+  "uid": "w-20261208-362f"
+}

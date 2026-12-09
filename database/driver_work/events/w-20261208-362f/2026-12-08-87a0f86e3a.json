@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 03:48:18",
+  "details": "Windows 1.0.90 COM9: get_memory set Memory.mode to 'DATA-USB', which CHIRP rejects; any CW/RTTY/DATA/C4FM channel did the same.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1355",
+  "item": "w-20261208-362f",
+  "occurred_at": "2026-12-08",
+  "summary": "Read stops on a DATA-USB channel: mode not in CHIRP's list"
+}

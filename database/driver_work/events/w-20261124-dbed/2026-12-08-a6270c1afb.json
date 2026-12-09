@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 03:49:58",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1339",
+  "item": "w-20261124-dbed",
+  "occurred_at": "2026-12-08",
+  "summary": "Second owner, Windows 1.0.90 COM10: 0x7C attempt 1 got 15, blocks to 0x0B00 read, 0x0C00 fill (5A 00), 0x0D00 checksum mismatch (d4 vs 34, fc vs 5c on two runs), radio answered our 0x15 with 15"
+}

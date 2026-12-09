@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-09 03:48:19",
+  "kind": "bug",
+  "manufacturer": "Retevis",
+  "model": "RA25",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "mailbox:UID 1357",
+  "source_ref": "",
+  "status": "investigating",
+  "summary": "Windows 1.0.90: radio identifies in US GMRS mode (ident byte 0x10), the tab image is wide-band mode 0; MURS and 2 m channels written to a GMRS-mode radio. User-side radio mode.",
+  "title": "Channels show ERROR! after a write; settings write refused (Radio Mode mismatch)",
+  "uid": "w-20261208-92ce"
+}
