@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T03:33:35Z"
+timestamp: "2026-12-09T19:59:56Z"
 concept_id: chirp_bridge/mapping_index_key
 language: python
 ---
@@ -29,7 +29,7 @@ def _mapping_index_key(index)
 | `index` | `—` | `—` |
 
 ## Source
-Lines 2908–2909 in `chirp_bridge.py`
+Lines 2936–2937 in `chirp_bridge.py`
 
 ## Relationships
 

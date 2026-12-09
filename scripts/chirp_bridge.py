@@ -2540,6 +2540,34 @@ def headless_live_adapter(live_radio):
     return HeadlessLiveAdapter(live_radio)
 
 
+def live_snapshot_radio(directory, model, image_path):
+    """Open a live radio's saved snapshot, or None if it is not one.
+
+    A live radio keeps no clone image; NewChirp saves what it read as CSV
+    text in the radio's .img file. CHIRP recognises CSV only by a .csv name,
+    so reopening the tab, Discard changes and Undo last write all stopped
+    with "Unknown file format" (BTECH UV-PRO report, mailbox UID 1376).
+    """
+    from chirp import chirp_common
+
+    if not model:
+        return None
+    try:
+        radio_class = get_radio_class(directory, model)
+    except Exception:
+        return None
+    if not issubclass(radio_class, chirp_common.LiveRadio):
+        return None
+    try:
+        with open(image_path, "rb") as handle:
+            handle.read(4096).decode("utf-8")
+    except (OSError, UnicodeDecodeError):
+        return None
+    radio = headless_live_adapter(radio_class(None))
+    radio.load_mmap(image_path)
+    return radio
+
+
 def live_memory_matches(expected, actual):
     """Compare fields that every live radio must retain after a write."""
     if actual is None:
@@ -3636,6 +3664,9 @@ def main():
     read_image.add_argument("--image", required=True)
     read_image.add_argument("--metadata-only", action="store_true")
     read_image.add_argument("--zone", type=int)
+    # The radio the image belongs to. Used only when CHIRP cannot identify
+    # the file: a live radio's snapshot is CSV text without metadata.
+    read_image.add_argument("--model")
     for name in ("download", "upload"):
         command = sub.add_parser(name)
         command.add_argument("--model", required=True)
@@ -3741,12 +3772,21 @@ def main():
             emit_progress("RepeaterBook search complete.", 1.0)
             return
         if args.command == "read-image":
+            from chirp import errors as chirp_errors
+
             image_path = os.path.abspath(args.image)
-            radio = directory.get_radio_by_image(image_path)
             try:
-                model = directory.get_driver(radio.__class__)
-            except Exception:
-                model = directory.radio_class_id(radio.__class__)
+                radio = directory.get_radio_by_image(image_path)
+            except chirp_errors.ImageDetectFailed:
+                radio = live_snapshot_radio(directory, args.model, image_path)
+                if radio is None:
+                    raise
+                model = args.model
+            else:
+                try:
+                    model = directory.get_driver(radio.__class__)
+                except Exception:
+                    model = directory.radio_class_id(radio.__class__)
             channel_radio, zones, selected_zone = channel_context(radio, args.zone)
             channels = []
             undecoded = []

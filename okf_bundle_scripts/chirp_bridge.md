@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T03:33:35Z"
+timestamp: "2026-12-09T19:59:56Z"
 concept_id: chirp_bridge
 language: python
 ---
@@ -83,6 +83,7 @@ Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 | related | [open_serial](/chirp_bridge/open_serial.md) |
 | related | [live_refusal_message](/chirp_bridge/live_refusal_message.md) |
 | related | [headless_live_adapter](/chirp_bridge/headless_live_adapter.md) |
+| related | [live_snapshot_radio](/chirp_bridge/live_snapshot_radio.md) |
 | related | [live_memory_matches](/chirp_bridge/live_memory_matches.md) |
 | related | [_live_reread](/chirp_bridge/live_reread.md) |
 | related | [_live_readback](/chirp_bridge/live_readback.md) |

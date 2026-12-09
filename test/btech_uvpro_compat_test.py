@@ -136,5 +136,122 @@ class BTECHUVPROCompatTest(unittest.TestCase):
                       str(caught.exception))
 
 
+
+def _dev_info(soft_ver):
+    return _frame(4, bytes([0, 1, 0, 2, 3, soft_ver >> 8, soft_ver & 0xFF,
+                            0x04, 0x01, 30]))
+
+
+class ChannelStoreLink(FakeLink):
+    """Answers READ_RF_CH and WRITE_RF_CH from stored 25-byte records."""
+
+    def __init__(self, dev_info, corrupt_writes=False):
+        super().__init__([])
+        self.dev_info = dev_info
+        self.records = {n: bytes([n]) + bytes(24) for n in range(30)}
+        self.corrupt_writes = corrupt_writes
+
+    def write(self, data):
+        data = bytes(data)
+        self.written.append(data)
+        cmd = struct.unpack(">H", data[6:8])[0]
+        body = data[8:]
+        if cmd == 4:
+            self.buffer += self.dev_info
+        elif cmd == 13:
+            self.buffer += _frame(13, bytes([0]) + self.records[body[0]])
+        elif cmd == 14:
+            stored = bytearray(body)
+            if self.corrupt_writes:
+                # Corrupt only the first write; the restore lands intact.
+                self.corrupt_writes = False
+                stored[-1] ^= 0xFF
+            self.records[body[0]] = bytes(stored)
+            self.buffer += _frame(14, bytes([0, body[0]]))
+        else:
+            self.buffer += _frame(cmd, bytes([1]))
+
+
+class BTECHUVPROFirmwareWriteTest(unittest.TestCase):
+    """2026-12-09 report (mailbox UID 1375): a soft_ver 150 (firmware 0.9.6)
+    radio read fine, but every write stopped with "Writes refused: firmware
+    soft_ver 150 is not the tested 147"."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.bridge = _load_bridge()
+        cls.bridge.load_chirp(str(SOURCE), str(VENDOR), str(ROOT / "drivers"))
+        from chirp.drivers import btech_uvpro
+        from chirp import errors
+
+        cls.driver = btech_uvpro
+        cls.errors = errors
+
+    def setUp(self):
+        patcher = mock.patch("time.sleep")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def _memory(self, number):
+        from chirp import chirp_common
+
+        mem = chirp_common.Memory()
+        mem.number = number
+        mem.freq = 462550000
+        mem.duplex = "+"
+        mem.offset = 5000000
+        mem.tmode = "Tone"
+        mem.rtone = 141.3
+        mem.name = "GMRS 15R"
+        return mem
+
+    def test_firmware_096_can_write_and_reads_back(self):
+        link = ChannelStoreLink(_dev_info(150))
+        radio = self.driver.BTECHUVPRORadio(link)
+        self.assertEqual(radio.dev_info["soft_ver"], 150)
+
+        radio.set_memory(self._memory(3))
+
+        self.assertEqual(radio.get_memory(3).freq, 462550000)
+        self.assertEqual(radio.get_memory(3).name, "GMRS 15R")
+        writes = [w for w in link.written if w[6:8] == b"\x00\x0e"]
+        self.assertEqual(len(writes), 1)
+
+    def test_tested_firmware_093_still_writes(self):
+        link = ChannelStoreLink(_dev_info(147))
+        radio = self.driver.BTECHUVPRORadio(link)
+
+        radio.set_memory(self._memory(0))
+
+        self.assertEqual(radio.get_memory(0).freq, 462550000)
+
+    def test_other_firmware_stays_blocked(self):
+        link = ChannelStoreLink(_dev_info(149))
+        radio = self.driver.BTECHUVPRORadio(link)
+
+        with self.assertRaises(self.errors.RadioError) as caught:
+            radio.set_memory(self._memory(0))
+
+        self.assertIn("soft_ver 149", str(caught.exception))
+        self.assertFalse([w for w in link.written if w[6:8] == b"\x00\x0e"])
+
+    def test_a_bad_read_back_restores_the_original(self):
+        link = ChannelStoreLink(_dev_info(150), corrupt_writes=True)
+        radio = self.driver.BTECHUVPRORadio(link)
+        original = link.records[5]
+
+        with self.assertRaises(self.errors.RadioError) as caught:
+            radio.set_memory(self._memory(5))
+
+        self.assertIn("restored and verified", str(caught.exception))
+        self.assertEqual(link.records[5], original)
+
+    def test_memory_outside_the_group_is_refused(self):
+        radio = self.driver.BTECHUVPRORadio(ChannelStoreLink(_dev_info(150)))
+
+        with self.assertRaises(self.errors.RadioError):
+            radio.set_memory(self._memory(30))
+
+
 if __name__ == "__main__":
     unittest.main()

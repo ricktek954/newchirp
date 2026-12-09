@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T03:33:35Z"
+timestamp: "2026-12-09T19:59:56Z"
 concept_id: chirp_bridge/get_radio_class
 language: python
 ---
@@ -46,6 +46,7 @@ Lines 1314–1321 in `chirp_bridge.py`
 |------|--------|
 | related | [chirp_bridge](/chirp_bridge.md) |
 | calls | [alias_models](/chirp_bridge/alias_models.md) |
+| called_by | [live_snapshot_radio](/chirp_bridge/live_snapshot_radio.md) |
 | called_by | [main](/chirp_bridge/main.md) |
 | called_by | [manual_send_key_for_model](/chirp_bridge/manual_send_key_for_model.md) |
 | called_by | [radio_for](/chirp_bridge/radio_for.md) |

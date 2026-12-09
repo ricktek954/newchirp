@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T03:33:35Z"
+timestamp: "2026-12-09T19:59:56Z"
 concept_id: chirp_bridge/main
 language: python
 ---
@@ -23,7 +23,7 @@ def main()
 ```
 
 ## Source
-Lines 3608–4041 in `chirp_bridge.py`
+Lines 3636–4081 in `chirp_bridge.py`
 
 ## Relationships
 
@@ -45,6 +45,7 @@ Lines 3608–4041 in `chirp_bridge.py`
 | calls | [emit_read_ready](/chirp_bridge/emit_read_ready.md) |
 | calls | [bridge_error_message](/chirp_bridge/bridge_error_message.md) |
 | calls | [search_repeaterbook](/chirp_bridge/search_repeaterbook.md) |
+| calls | [live_snapshot_radio](/chirp_bridge/live_snapshot_radio.md) |
 | calls | [prepare_upload_channels](/chirp_bridge/prepare_upload_channels.md) |
 | calls | [start_write_watchdog](/chirp_bridge/start_write_watchdog.md) |
 | calls | [preserve_unloadable_settings](/chirp_bridge/preserve_unloadable_settings.md) |

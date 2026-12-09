@@ -1,14 +1,14 @@
 ---
 description: OKF v0.2 bundle generated from the okf_bundle_scripts codebase
 okf_version: '0.2'
-timestamp: '2026-12-09T03:33:35Z'
+timestamp: '2026-12-09T19:59:57Z'
 title: okf_bundle_scripts
 type: Index
 ---
 
 # okf_bundle_scripts
 
-OKF v0.2 knowledge bundle — 270 concepts across 14 top-level directories.
+OKF v0.2 knowledge bundle — 271 concepts across 14 top-level directories.
 
 ## Top-level Directories
 

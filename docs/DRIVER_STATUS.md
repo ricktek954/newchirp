@@ -75,7 +75,7 @@ Last updated: 2026-11-20
 | Baofeng GM-21 | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_baofeng_gm21.py` | UV-17-family serial; GM-5RH and UV-17Pro GPS handshakes | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | AnyTone 5888UV | `drivers/newchirp_anytone.py` | Stock AnyTone clone serial | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | AnyTone 778UV family (778UV, 778UV VOX, RT95, Micron UV, DBR2500, YCM04vus and VOX models) | `drivers/newchirp_anytone778uv_compat.py` | Stock AnyTone 778UV clone serial | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
-| BTECH UV-PRO | `drivers/newchirp_btech_uvpro_compat.py` | Stock GAIA over Bluetooth SPP | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver (writes blocked on untested firmware) | Experimental compatibility override |
+| BTECH UV-PRO | `drivers/newchirp_btech_uvpro_compat.py` | Stock GAIA over Bluetooth SPP | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP write path, allowed on firmware 0.9.3 and 0.9.6 with read-back verification | Experimental compatibility override |
 | AnyTone AT-D578UVIII Plus | `drivers/newchirp_anytone_d578uviii.py` | D578UV CPS serial, 115200 8N1 | 4000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | TYT MD-UV380 | `drivers/newchirp_tyt_mduv380.py` | ST DfuSe USB 0483:DF11 + libusb | 3000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | Baofeng UV-9G | Pinned CHIRP `baofeng_wp970i.py` with `drivers/newchirp_uv9g.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Stock CHIRP driver | Invalid service calibration values are read-only and preserved | Experimental compatibility override |
@@ -3117,7 +3117,7 @@ Last updated: 2026-11-20
   `BTECHUVPRORadio._read_frame` and `_connect` (Bluetooth SPP link only;
   commands, bodies and the write path are unchanged)
 - Maintained file: `drivers/newchirp_btech_uvpro_compat.py`
-- Driver SHA-256: `088658f007fab8b2ee540408edeca6e684ac564458f4a1678ddf2e6969ca032c`
+- Driver SHA-256: `417b079a4f000f099f223eb10041cf1a1a9fdb977a62963487b011618b23a399`
 - Issue (2026-12-06, Windows 1.0.86, COM13 Bluetooth SPP, firmware 0.9.6,
   mailbox UID 1281, ledger `w-20261206-cdba`): the first request,
   GET_DEV_INFO `FF 01 00 01 00 02 00 04 03`, got `fe 00 00 00` within
@@ -3141,9 +3141,29 @@ Last updated: 2026-11-20
   GAIA reply rather than before one, the read will still fail, now after
   three attempts with the bytes listed.
 - Hardware validation: none. Offline tests use a scripted link.
-- Next milestone: the reporter reads the radio with the next build; the log
-  shows whether stray bytes were skipped and which `soft_ver` firmware 0.9.6
-  reports (writes stay blocked until that version is tested).
+- Read confirmed (2026-12-07, Windows 1.0.90, Bluetooth SPP COM26, mailbox
+  UID 1332): all three channel groups read; one needed the radio to re-pair.
+- Writes on firmware 0.9.6 (2026-12-09, Windows 1.0.91, mailbox UID 1375,
+  ledger `w-20261209-2cd2`): the radio reports `soft_ver` 150 and CHIRP
+  refused every write ("Writes refused: firmware soft_ver 150 is not the
+  tested 147"). Neither HTCommander (`a9f9e09`) nor benlink varies the
+  25-byte channel record by firmware (benlink picks the record type by
+  length, `protocol/command/rf_ch.py`; its only firmware-gated layout is BSS
+  settings, threshold 136, which this driver never touches). The override
+  now allows `soft_ver` 147 and 150 (`WRITABLE_SOFT_VERS`); any other version
+  stays blocked. CHIRP's protections are unchanged: read before write,
+  25-byte non-DMR records only, read-back of every write, and restore with
+  verification on a mismatch. Tests: `test/btech_uvpro_compat_test.py`
+  (`BTECHUVPROFirmwareWriteTest`). Write on 0.9.6 is not hardware-confirmed.
+- Snapshot reopen (2026-12-09, mailbox UID 1376, ledger `w-20261209-afca`): a live radio's saved
+  snapshot is CSV text in its `.img` file, so reopening the tab at start-up
+  and Discard changes stopped with `Unknown file format`. `read-image` now
+  takes `--model` and, only when CHIRP cannot identify the file and that
+  model is a live radio, opens the snapshot through the live adapter. This
+  applies to every live radio (IC-9700, UV-PRO and others). Tests:
+  `test/chirp_bridge_catalog_test.py` (`LiveSnapshotReadImageTest`).
+- Next milestone: the reporter writes one channel on firmware 0.9.6, then
+  reads it back after a power cycle (core write confirmation).
 
 ### AnyTone 5888UV
 
