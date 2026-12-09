@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 03:49:55",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:a43beaad2",
+  "item": "w-20261208-362f",
+  "occurred_at": "2026-12-08",
+  "summary": "Radio modes mapped to CHIRP names (CW/CWR/RTTY/RTTYR/DIG/PKT/DN); DIG keeps the DATA sideband on write"
+}

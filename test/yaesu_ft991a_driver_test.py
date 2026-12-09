@@ -196,6 +196,46 @@ class YaesuFT991ADriverTest(unittest.TestCase):
         self.assertEqual(serial.pairs[0x3249], 0x0101)
         self.assertEqual(serial.pairs[0x324B], 0x2280)
 
+    def test_radio_modes_use_chirp_names(self):
+        # A DATA-USB channel stopped a read with "not in valid list"
+        # (mailbox UID 1355): every radio mode must be a CHIRP name.
+        expected = {
+            0x00: "LSB", 0x01: "USB", 0x02: "CW", 0x03: "CWR",
+            0x04: "AM", 0x05: "FM", 0x06: "RTTY", 0x07: "RTTYR",
+            0x08: "DIG", 0x09: "DIG", 0x0A: "PKT", 0x0B: "DN",
+        }
+        for code, mode in expected.items():
+            with self.subTest(code=code):
+                pairs = self._pairs()
+                pairs[0x3249] = code << 8
+                radio = self.radio_class(FakeFT991ASerial(pairs))
+                self.assertEqual(radio.get_memory(1).mode, mode)
+        from chirp import chirp_common
+
+        radio = self.radio_class(FakeFT991ASerial(self._pairs()))
+        self.assertLessEqual(
+            set(radio.get_features().valid_modes), set(chirp_common.MODES)
+        )
+
+    def test_data_write_keeps_the_channel_sideband(self):
+        for code in (0x08, 0x09):
+            with self.subTest(code=code):
+                pairs = self._pairs()
+                pairs[0x3249] = code << 8
+                serial = FakeFT991ASerial(pairs)
+                radio = self.radio_class(serial)
+                memory = radio.get_memory(1)
+                memory.name = "FT8"
+                radio.set_memory(memory)
+                self.assertEqual(serial.pairs[0x3249] >> 8, code)
+
+        serial = FakeFT991ASerial(self._pairs())
+        radio = self.radio_class(serial)
+        memory = radio.get_memory(1)
+        memory.mode = "DIG"
+        radio.set_memory(memory)
+        self.assertEqual(serial.pairs[0x3249] >> 8, 0x09)
+
     def test_headless_live_adapter_round_trips_known_fields(self):
         serial = FakeFT991ASerial(self._pairs())
         radio = self.radio_class(serial)

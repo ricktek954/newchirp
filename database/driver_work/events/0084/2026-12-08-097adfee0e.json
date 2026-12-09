@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 03:49:57",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:a43beaad2",
+  "item": "84",
+  "occurred_at": "2026-12-08",
+  "summary": "Handshake retries both sync forms announcing only at the answering rate after a 1 s pause when that rate followed a stray byte; keeps the rate for the run; error points to the UV-5RM Pro model. Web Programmer matched (web:7f932c5)"
+}

@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "INBOX:718",
-  "status": "awaiting_user",
+  "status": "fix_committed",
   "summary": "NewChirp 1.0.57 read 21 channels from the radio, then the unchanged upload stopped on two 16-byte commands with incomplete one-byte responses.",
   "title": "Upload receives one-byte response after successful read",
   "uid": "84"

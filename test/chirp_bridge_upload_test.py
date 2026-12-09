@@ -931,6 +931,18 @@ class UploadHandshakeTest(unittest.TestCase):
             model="Baofeng_UV-5R")
         self.assertNotIn("volume", other)
 
+    def test_wouxun_short_block_mentions_the_volume(self):
+        # KG-805G read lost one byte of a block (mailbox UID 1361).
+        message = bridge.bridge_error_message(
+            self.errors.RadioError(
+                "Failed to communicate with radio: Failed to read full "
+                "block (67!=68)"),
+            command="download",
+            model="Wouxun_KG-805G",
+        )
+        self.assertIn("67!=68", message)
+        self.assertIn("faq#wouxun-volume", message)
+
     def test_f4hwn_on_a_stock_uvk5_profile_names_the_right_profile(self):
         # 2026-11-22 report: F4HWN v7.0.0 read with Quansheng_UV-K5_egzumer.
         bridge.RADIO_TRACE.__init__()

@@ -62,13 +62,21 @@ def _frame(source, destination, command, payload=b""):
     )
 
 
+# The owner's radio's E1 identify payload, verbatim from the CS-41S
+# serial capture (mailbox UID 1269). It reports 29 28 01 00, not the
+# 29 28 00 00 that CS-41S sends in E0; NewChirp 1.0.90 got the same reply
+# and then stopped on CHIRP's exact model check (UID 1353).
+RADIO_E1_PAYLOAD = bytes.fromhex(
+    "292801005000"
+) + b"IC-41S 15092011 Icom Aust       " + bytes.fromhex(
+    "100101"
+) + b"0B6F550058E3" + bytes.fromhex(
+    "070000042040000100"
+) + b"197CEA8E00000000" + bytes(6)
+
+
 def _model_payload():
-    data = bytearray(49)
-    data[:4] = MODEL_ID
-    data[5] = 1
-    data[6:22] = b"IC-41S TEST     "
-    data[35:49] = b"00000000000000"
-    return bytes(data)
+    return RADIO_E1_PAYLOAD
 
 
 def _legacy_data_payload(address, data):
@@ -463,8 +471,35 @@ class IcomIC41SDriverTest(unittest.TestCase):
             fill + bytes.fromhex("fefeeeefe029280000fd"))
         self.assertTrue(serial.writes[1].startswith(
             fill + bytes.fromhex("fefeeeefe2")))
+        # E2 carries the model words the radio reported, as CS-41S ADJ
+        # does at 9600 (capture UID 1271: E2 29 28 01 00).
         self.assertTrue(serial.writes[1].endswith(
-            bytes.fromhex("29280000fd")))
+            bytes.fromhex("29280100fd")))
+
+    def test_radio_reporting_its_revision_is_read(self):
+        """UID 1353: the radio answered E1 29 28 01 00 and NewChirp
+        stopped with "I can't talk to this model"."""
+        image = _image([_record(476425000, 476425000, "OWNER")], size=0x1980)
+        radio = self.radio_class(FakeLegacyIcomSerial(image))
+        radio.status_fn = None
+        radio.sync_in()
+        self.assertEqual(radio.get_memory(1).name, "OWNER")
+
+    def test_another_icom_model_is_refused(self):
+        from chirp import errors
+
+        global RADIO_E1_PAYLOAD
+        saved = RADIO_E1_PAYLOAD
+        RADIO_E1_PAYLOAD = bytes.fromhex("33220001") + saved[4:]
+        self.addCleanup(globals().__setitem__, "RADIO_E1_PAYLOAD", saved)
+        image = _image([_record(476425000, 476425000, "OTHER")], size=0x1980)
+        serial = FakeLegacyIcomSerial(image)
+        radio = self.radio_class(serial)
+        radio.status_fn = None
+        with self.assertRaisesRegex(errors.RadioError,
+                                    "did not identify as an IC-41S"):
+            radio.sync_in()
+        self.assertNotIn(0xE2, _commands(serial.writes))
 
     def test_upload_data_frames_have_no_extra_fill(self):
         serial = FakeIC41SWriteSerial()

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 03:49:56",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/IC41S_PROTOCOL.md",
+  "item": "w-20261128-ac5c",
+  "occurred_at": "2026-12-08",
+  "summary": "CHIRP icf._clone_from_radio compares the E1 model words with the query (29 28 00 00) exactly, so every real read stops with I can't talk to this model; owner captures (UIDs 1269/1271) already showed 29 28 01 00. Test fake had used 29 28 00 00"
+}

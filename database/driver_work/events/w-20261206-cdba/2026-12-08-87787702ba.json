@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 03:49:59",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1332",
+  "item": "w-20261206-cdba",
+  "occurred_at": "2026-12-08",
+  "summary": "1.0.90 over Bluetooth SPP (COM26): two channel groups read; third failed with COM26 not available; re-pairing on the radio let the third group read"
+}

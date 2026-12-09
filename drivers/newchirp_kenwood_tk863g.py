@@ -229,6 +229,7 @@ def _open_clone_session(radio):
 
 def _read_block(radio, address):
     last_error = None
+    bad_blocks = []
     for attempt in range(1, 4):
         try:
             _reset_input(radio)
@@ -254,14 +255,20 @@ def _read_block(radio, address):
                         received_checksum,
                         calculated_checksum,
                     )
-                    radio.pipe.write(b"\x15")
-                    ack = _read_exact(
-                        radio, 1, "reporting a block checksum error"
+                    bad_blocks.append(
+                        (received_checksum, calculated_checksum, payload)
                     )
-                    if ack != ACK:
+                    radio.pipe.write(b"\x15")
+                    ack = _read_or_none(radio, 1, 1)
+                    # KPG-76D asks for the block again after ACK or no
+                    # reply. Two TK-863G radios answered this NAK with
+                    # 0x15 at 0x0D00 (mailbox UIDs 1190, 1339); a read
+                    # changes nothing in the radio, so ask again then too.
+                    if ack not in (ACK, None, b"", b"\x15"):
                         raise errors.RadioError(
                             "Radio did not acknowledge block checksum "
-                            "recovery at 0x%04X" % address
+                            "recovery at 0x%04X (reply %s)"
+                            % (address, ack.hex())
                         )
                     continue
             else:
@@ -285,6 +292,21 @@ def _read_block(radio, address):
                 exc,
             )
 
+    if bad_blocks:
+        # The data the radio sent, so a report shows what differs from
+        # the CPS read of the same block.
+        raise errors.RadioError(
+            "TK-863G block 0x%04X failed its checksum on every attempt (%s). "
+            "Block data from the last attempt: %s"
+            % (
+                address,
+                ", ".join(
+                    "received %02x, calculated %02x" % (got, want)
+                    for got, want, _ in bad_blocks
+                ),
+                bad_blocks[-1][2].hex(),
+            )
+        )
     raise errors.RadioNoResponse(
         "TK-863G block 0x%04X failed after three read attempts"
         % address

@@ -186,6 +186,15 @@ Last updated: 2026-11-20
 - Next milestone: the 2026-11-06 UV-5RH Pro reporter completes a read,
   compares channels with the radio, edits one unused channel, uploads it,
   reads it back, and verifies it on the radio.
+- 2026-12-08 (mailbox UIDs 1254, 1334, 1352): three 5RH Pro owners got
+  `0xE0` to the 115200 announce, `A` at 19200, then `N` to both sync forms,
+  exactly as the UV-5RM Pro did before it announced at 19200 first. When
+  the answering rate follows a stray byte and both syncs are refused, the
+  handshake now pauses 1 s and repeats both sync forms announcing only at
+  that rate, and keeps that rate for the rest of the run. The final error
+  points to the UV-5RM Pro model (same layout, 19200 first). Web
+  Programmer matched. Offline-tested; driver SHA-256
+  `cec5e958837ccce002ad14f450d48bfde53f71ecd6e6f784edf70ad8fe2e4c4f`.
 
 ### Baofeng UV-5RM Plus and UV-5RH
 
@@ -809,6 +818,12 @@ Last updated: 2026-11-20
   bytes), fixed by probing the rate on writes. No write confirmed yet
 - Next milestone: physical read-only comparison against the radio and an
   existing programmer, followed by one inactive-channel write and read-back
+- 2026-12-08 (mailbox UID 1355): a channel in DATA-USB stopped a read with
+  "not in valid list". Radio modes now use CHIRP's names: CW-USB `CW`,
+  CW-LSB `CWR`, RTTY-LSB `RTTY`, RTTY-USB `RTTYR`, DATA-USB and DATA-LSB
+  `DIG` (a write keeps the channel's existing DATA sideband; a new DIG
+  channel is DATA-USB), DATA-FM `PKT`, C4FM `DN`. Offline-tested; driver
+  SHA-256 `452d5146b63144b3cdda1711f287827b8f06bdc7cb446d348ffeb2101177c7f9`.
 
 ### TYT MD-UV380
 
@@ -2498,6 +2513,14 @@ Last updated: 2026-11-20
   and **New Experimental Radio Support** from website source `be979f0`
   (`index-CbTrONP8.js`). The read-only `kenwood-tk863g` Web Programmer
   profile is included.
+- 2026-12-08 (mailbox UID 1339, second owner, Windows 1.0.90): the same
+  block `0x0D00` checksum mismatch after the `0x0C00` fill block, with a
+  different checksum on each run, and `0x15` in reply to the NAK. A `0x15`
+  reply now asks for the block again (reads are harmless), and a block
+  that never checks out reports both checksums and its 256 data bytes so
+  the next report can be compared with a KPG-76D read. Web Programmer
+  matched. Driver SHA-256
+  `2ac53b9f20d1cb42653d0c70aa05888c8ce942f1e65ea5ab7fa2e476ed7bea8a`.
 
 ### Kenwood TK-270G
 
@@ -3181,6 +3204,16 @@ Last updated: 2026-11-20
   gets no `FB`, and stops at the first missing group `FB`. Given the
   captured data it produces byte-identical E4/E5 frames (local replay).
   Still disabled; offline-tested only.
+- 2026-12-08 (mailbox UID 1353, Windows 1.0.90 serial capture): the radio
+  answered NewChirp's identify with `E1 29 28 01 00 "IC-41S 15092011 Icom
+  Aust"`, and CHIRP's icf clone then stopped because it compares the reply
+  with the query words `29 28 00 00` exactly ("I can't talk to this
+  model"). The driver now has its own read: it keeps the CS-41S E0 query,
+  accepts replies starting `29 28`, and sends E2 with the words the radio
+  reported (as CS-41S ADJ does at 9600). The test fake now answers with
+  the captured E1 payload; the old driver fails that test. Web Programmer
+  E2 matched. Driver SHA-256
+  `56316c8cdea17590a72c740f368026f4324c5ed1d4e3bd84998bb56f4231f53c`.
 
 ### Midland MXT295
 

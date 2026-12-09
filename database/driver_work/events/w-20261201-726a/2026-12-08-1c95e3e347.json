@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 03:49:59",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1333",
+  "item": "w-20261201-726a",
+  "occurred_at": "2026-12-08",
+  "summary": "Another F4HWN v4.3 owner (Windows 1.0.90): F4HWN profile refuses v4.3; stock UV-K5 profile fails with Footer short read"
+}

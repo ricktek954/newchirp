@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox:UID 1170",
-  "status": "awaiting_user",
+  "status": "closed",
   "summary": "Windows 1.0.81 COM13, Amazon cable: 7-byte echo only (normal for the two-wire FT-4 cable). Plug seating or a non-FT-4 cable suspected; asked for cable name and ADMS/CHIRP comparison.",
   "title": "Read: cable echoes PROGRAM, radio never answers",
   "uid": "w-20261201-50d3"

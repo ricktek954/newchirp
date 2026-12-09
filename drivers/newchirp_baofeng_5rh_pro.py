@@ -219,8 +219,10 @@ def _xor_seed(data, seed):
     return bytes(value ^ seed for value in data)
 
 
-def _announce(radio):
+def _announce(radio, bauds=None):
     """Send the initial announce and get the radio onto a rate we agree on.
+
+    Returns (baudrate that answered "A", stray bytes from earlier rates).
 
     The radio replies with a plain "A" at the rate it wants to be talked to.
     A reply that is not "A" only means the port is at the wrong rate: an "A"
@@ -240,14 +242,16 @@ def _announce(radio):
         # The reply takes about 110ms, so a short timeout here keeps the
         # retry cheap for the radios that need the other rate.
         port.timeout = 1
-        for baudrate in getattr(radio, 'ANNOUNCE_BAUDS', (115200, 19200)):
+        if bauds is None:
+            bauds = getattr(radio, 'ANNOUNCE_BAUDS', (115200, 19200))
+        for baudrate in bauds:
             port.baudrate = baudrate
             port.reset_input_buffer()
             port.write(bytes(T_INFO))
             resp = port.read(1)
             if resp == b'A':
                 LOG.info('Radio answered the announce at %i baud', baudrate)
-                return
+                return baudrate, bytes(stray)
             if resp:
                 stray.append(resp[0])
             LOG.info('No announce reply at %i baud (got %s)', baudrate,
@@ -319,22 +323,41 @@ def _handshake(radio, is_write=False, seed=None):
     if getattr(radio, '_plain_sync', False):
         forms.reverse()
     refused = []
-    for attempt, plain in enumerate(forms):
-        _announce(radio)
+    attempts = [(plain, getattr(radio, '_announce_bauds', None))
+                for plain in forms]
+    retried_clean = False
+    while attempts:
+        plain, bauds = attempts.pop(0)
+        baudrate, wrong_rate = _announce(radio, bauds)
         port.write(_sync_header(seed, plain))
         acked, stray = _await_ack(port, seed)
         if acked:
             if stray:
                 LOG.info('Radio sent %s before the sync ACK', stray.hex())
             radio._plain_sync = plain
+            radio._announce_bauds = (baudrate,)
             break
         refused.append(stray and ' '.join(
             '0x%02X' % b for b in stray[:4]) or 'nothing')
         LOG.info('Radio refused the %s sync (reply %s)',
                  'plain' if plain else 'XORed', refused[-1])
+        if wrong_rate and not retried_clean:
+            # The radio answered "A" only after an announce at another
+            # rate drew a stray byte, and then refused the sync with "N".
+            # A UV-5RM Pro did exactly this until NewChirp announced at
+            # its own rate first (w-20261125-2905); 5RH Pro owners report
+            # the same replies (mailbox UIDs 1254, 1334, 1352). Pause so
+            # the radio drops the partial frame, then announce only at the
+            # rate that answered, like the CPS.
+            retried_clean = True
+            attempts = [(form, (baudrate,)) for form in forms]
+            time.sleep(1.0)
     else:
         raise errors.RadioError(
-            'Radio did not agree to program mode (replies: %s)'
+            'Radio did not agree to program mode (replies: %s). Turn the '
+            'radio off and on, then try again. If it still refuses, select '
+            'the Baofeng UV-5RM Pro model: it talks to the radio at 19200 '
+            'baud from the start and uses the same memory layout.'
             % ', '.join(refused))
 
     port.write(bytes([seed ^ 0xFF] * 8))

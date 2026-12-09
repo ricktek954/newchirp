@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 03:49:56",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:a43beaad2",
+  "item": "w-20261128-ac5c",
+  "occurred_at": "2026-12-08",
+  "summary": "Driver reads with its own clone loop: CS-41S E0 query kept, replies starting 29 28 accepted, E2 carries the reported words (as CS-41S ADJ at 9600); fake now answers with the captured E1 payload and the old driver fails it. Web Programmer E2 matched (web:7f932c5)"
+}

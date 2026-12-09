@@ -308,6 +308,47 @@ class KenwoodTK863GDriverTest(unittest.TestCase):
         self.assertIn(b"\x15", serial.writes)
         self.assertEqual(serial.addresses.count(0), 2)
 
+    def test_nak_answered_with_nak_asks_for_the_block_again(self):
+        """Two TK-863G radios answered the checksum NAK at 0x0D00 with
+        0x15 (mailbox UIDs 1190, 1339); a repeated read is harmless."""
+        image = _synthetic_image()
+
+        class NakNak(FakeKpg76Serial):
+            def write(self, data):
+                if bytes(data) == b"\x15":
+                    self.writes.append(bytes(data))
+                    self._rx.extend(b"\x15")
+                    return len(data)
+                return super().write(data)
+
+        serial = NakNak(image, corrupt_first=True)
+        radio = self.radio_class(serial)
+        radio.status_fn = lambda _status: None
+        with mock.patch("time.sleep", return_value=None):
+            radio.sync_in()
+        self.assertEqual(radio.get_mmap().get_packed(), image)
+        self.assertEqual(serial.addresses.count(0), 2)
+
+    def test_block_that_never_checks_out_reports_its_data(self):
+        image = _synthetic_image()
+
+        class AlwaysBad(FakeKpg76Serial):
+            def write(self, data):
+                self._first_block = True
+                return super().write(data)
+
+        serial = AlwaysBad(image, corrupt_first=True)
+        radio = self.radio_class(serial)
+        radio.status_fn = lambda _status: None
+        with mock.patch("time.sleep", return_value=None):
+            with self.assertRaisesRegex(
+                    Exception,
+                    r"0x0000 failed its checksum on every attempt "
+                    r"\(received [0-9a-f]{2}, calculated .*"
+                    r"Block data from the last attempt: ff"):
+                radio.sync_in()
+        self.assertEqual(serial.addresses.count(0), 3)
+
 
 if __name__ == "__main__":
     unittest.main()

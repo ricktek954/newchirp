@@ -983,15 +983,21 @@ def bridge_error_message(exc, command=None, model=None, port=None):
     if (
         command in ("download", "upload", "read-settings", "write-settings")
         and model
-        and model.startswith("Wouxun_KG-UV9")
-        and "no response" in message.lower()
+        and model.startswith("Wouxun_KG-")
+        and (
+            "no response" in message.lower()
+            or "failed to read full block" in message.lower()
+        )
     ):
         # 2026-11-22 KG-UV9D Plus owner: the radio only answered the cable
-        # with the volume at about halfway (FAQ #wouxun-volume).
+        # with the volume at about halfway (FAQ #wouxun-volume). A KG-805G
+        # read lost one byte of a block (67!=68, mailbox UID 1361); these
+        # cables share the speaker line, so the same advice applies.
         message = (
-            "%s\n\nWouxun KG-UV9 radios often answer the programming cable "
-            "only when the volume is around halfway. Turn the volume up to "
-            "the middle of its range and try again. See "
+            "%s\n\nWouxun radios often talk to the programming cable "
+            "reliably only when the volume is around halfway and the "
+            "channel is quiet. Turn the volume up to the middle of its "
+            "range, pick a channel with no activity, and try again. See "
             "https://newchirp.net/faq#wouxun-volume" % message.rstrip()
         )
     if (

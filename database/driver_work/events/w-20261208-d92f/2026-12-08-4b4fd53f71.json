@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 03:49:58",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:a43beaad2",
+  "item": "w-20261208-d92f",
+  "occurred_at": "2026-12-08",
+  "summary": "Bridge error adds the volume/quiet-channel hint for Wouxun short blocks; FAQ #wouxun-volume widened (web:7f932c5)"
+}
