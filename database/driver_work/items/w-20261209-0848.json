@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "github",
   "source_ref": "github:ricktek954/newchirp#35",
-  "status": "pending_validation",
+  "status": "awaiting_user",
   "summary": "Web baofeng-web.ts read only rxtone (bytes 8-9) and wrote it to rxtone and txtone; split tones could not be set and a TX-only tone was erased when the channel was edited. Fixed: both tones decoded/written, independent TX/RX editor for the uv17 protocol (20 profiles). Desktop uses CHIRP's uv17Pro driver and is unaffected.",
   "title": "Web Programmer UV-17 family: one tone written to both TX and RX; TX-only repeater tone lost on edit",
   "uid": "w-20261209-0848"

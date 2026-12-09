@@ -132,7 +132,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261129-7f0b bug | awaiting_user | normal:** AR-5RM: COM3 read stalled at 1%, then COM4 not available
   Windows 1.0.79; notes 'program A BAOFENG AR-5RM' (catalog: use 5RM). COM3 read started and stalled ~50 s at 1% (no error logged); retry on COM4 failed because COM4 does not exist.
   Source: `email` mailbox:UID 1112
-- **#w-20261209-0848 bug | pending_validation | high:** Web Programmer UV-17 family: one tone written to both TX and RX; TX-only repeater tone lost on edit
+- **#w-20261209-0848 bug | awaiting_user | high:** Web Programmer UV-17 family: one tone written to both TX and RX; TX-only repeater tone lost on edit
   Web baofeng-web.ts read only rxtone (bytes 8-9) and wrote it to rxtone and txtone; split tones could not be set and a TX-only tone was erased when the channel was edited. Fixed: both tones decoded/written, independent TX/RX editor for the uv17 protocol (20 profiles). Desktop uses CHIRP's uv17Pro driver and is unaffected.
   Source: `github` github:ricktek954/newchirp#35
 
