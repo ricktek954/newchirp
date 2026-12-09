@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 19:19:22",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1373",
+  "item": "w-20261209-fb3d",
+  "occurred_at": "2026-12-09",
+  "summary": "Reporter confirms the write works when memory 99 is filled (workaround). Linux 1.0.93 still fails with 99 empty: 1.0.93 was built before 922bba57a (deb has no newchirp_icomciv_template_compat.py); fix needs Linux 1.0.94"
+}

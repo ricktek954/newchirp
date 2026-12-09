@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "mailbox:UID 1361",
   "source_ref": "",
-  "status": "investigating",
+  "status": "awaiting_user",
   "summary": "Windows 1.0.90 COM7, upstream CHIRP wouxun.py: identify and transfer mode OK, then one block came a byte short. Speaker-line cable; volume/quiet channel advice as for the KG-UV9D Plus.",
   "title": "Read: Failed to read full block (67!=68)",
   "uid": "w-20261208-d92f"
