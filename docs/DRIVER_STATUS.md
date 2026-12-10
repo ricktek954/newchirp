@@ -792,6 +792,13 @@ Last updated: 2026-11-20
   the radio on the rear CAT jack with an RT Systems cable at 38400. On
   1.0.89 the owner's writes identified the radio and exchanged SPR/SPW
   traffic before stopping at the channel checks above; no read-back yet.
+- 2026-12-10 (macOS 1.0.92, mailbox UID 1395): three writes of 21 channels
+  completed and the following read returned them at memories 2-22, so the
+  radio holds them. The tab did not reopen at start-up (`'NoneType' object
+  has no attribute 'timeout'`: the driver talks to the radio when created);
+  the live snapshot now opens without a port. CHIRP's CSV sample channel 0
+  (146.010 MHz) had also been saved into the snapshot; the live adapter now
+  starts empty.
 - Next milestone: owner write with the wider ranges, then a read-back after
   a power cycle
 
@@ -1676,7 +1683,7 @@ Last updated: 2026-11-20
   identical 170-page maps from all three public G4 templates; E1 call-path
   analysis and E2 synthetic replay
 - Driver SHA-256:
-  `840a95135128bcd9ba7a2240f7ed3ae8c0530072ecf21212afc4584ce66f23b8`
+  `036f35f5f49fdbfc1592dabf7a44e9fdfa06a96c29e73e5f206eff038a443c05`
 - Hardware validation: E4 reads only. The 2026-11-08 NewChirp 1.0.46 report
   completed a 151-channel read with `TDH84GEN`.
 - Next milestone: the reporter edits one unused channel, uploads, reads back,
@@ -1719,6 +1726,12 @@ Last updated: 2026-11-20
   `lib/tdh8-web.ts` (reads like the G4, writes only the 170 pages with the
   ODMaster entry magic). The existing read-only HID cable profiles are now
   listed as `TD-H9-... (HID)`.
+- Variant mismatch (2026-12-10, macOS 1.0.92, mailbox UID 1389): a TD-H9
+  GMRS (`TDH9...G`) was selected as the plain TD-H9. The read does not
+  check the variant; the write's identity check stopped before any page
+  with only the raw identities. The message now names the model the radio
+  reports and says nothing was written. Driver SHA-256
+  `036f35f5f49fdbfc1592dabf7a44e9fdfa06a96c29e73e5f206eff038a443c05`.
 - Next milestone: a physical read, then one channel edit, write, power
   cycle and read-back.
 
@@ -2985,7 +2998,9 @@ Last updated: 2026-11-20
 - Driver SHA-256: `c09ea5e45590f366912ffc875322fd472d3bd07a9d4f87c04586b996bfb66eb2`
 - Evidence: `test/icomciv_template_compat_test.py` (fake IC-7410 behind an
   echoing interface) reproduces the reported error without the override and
-  passes with it. Hardware validation: none.
+  passes with it. Hardware validation: confirmed 2026-12-10 by the
+  reporter on Linux 1.0.94 (mailbox UID 1386): reading and writing with
+  memory 99 empty both work.
 
 ### Icom IC-7200 memory grammar compatibility
 
@@ -3123,7 +3138,7 @@ Last updated: 2026-11-20
   `BTECHUVPRORadio._read_frame` and `_connect` (Bluetooth SPP link only;
   commands, bodies and the write path are unchanged)
 - Maintained file: `drivers/newchirp_btech_uvpro_compat.py`
-- Driver SHA-256: `417b079a4f000f099f223eb10041cf1a1a9fdb977a62963487b011618b23a399`
+- Driver SHA-256: `a043bfd27076aad24288700bb4ff500902ab68d79b762cffce029b358be2fec0`
 - Issue (2026-12-06, Windows 1.0.86, COM13 Bluetooth SPP, firmware 0.9.6,
   mailbox UID 1281, ledger `w-20261206-cdba`): the first request,
   GET_DEV_INFO `FF 01 00 01 00 02 00 04 03`, got `fe 00 00 00` within
@@ -3168,6 +3183,25 @@ Last updated: 2026-11-20
   model is a live radio, opens the snapshot through the live adapter. This
   applies to every live radio (IC-9700, UV-PRO and others). Tests:
   `test/chirp_bridge_catalog_test.py` (`LiveSnapshotReadImageTest`).
+- Firmware 0.9.6 erase and power (2026-12-10, Windows 1.0.92, mailbox UIDs
+  1390-1393): two write failures.
+  - An empty channel on 0.9.6 reads back with bit `0x04` of byte 13 set.
+    CHIRP's erase of that already-empty slot wrote 25 zero bytes, read the
+    bit back and stopped with `Read-back mismatch on memory 0` (the original
+    record was restored and verified). The override now leaves a slot the
+    driver already reads as empty (RX 0) untouched.
+  - Every channel at memory 0 stopped with `Refused: power level '50W'`. The
+    live adapter keeps channels in CHIRP's CSV store, which renames power
+    levels by watts (`Low` becomes `0.5W`) and gives a channel without one
+    `50W`; the UV-PRO accepts only `Low`/`Med`/`High`. The bridge's live
+    adapter now maps a stored level back to the radio's own (same name,
+    else nearest power) for every live radio.
+  - CHIRP's "writes are blocked" warning for soft_ver 150 is filtered; it
+    appeared in reports although 0.9.6 writes are allowed.
+  - Driver SHA-256
+    `a043bfd27076aad24288700bb4ff500902ab68d79b762cffce029b358be2fec0`.
+    Tests: `test/btech_uvpro_compat_test.py`,
+    `test/chirp_bridge_upload_test.py`. Hardware validation: none.
 - Next milestone: the reporter writes one channel on firmware 0.9.6, then
   reads it back after a power cycle (core write confirmation).
 
@@ -3213,7 +3247,7 @@ Last updated: 2026-11-20
   populated sample ICF SHA-256
   `eb3dd05b5e4add4bcfeeddb6de8e86f1e2c6cdb2785469b71750891d608ddb9a`.
 - Driver SHA-256:
-  `59374152e2ee4a4bfc67d9a54ca9ffaa81e4fe0f7817b7c67fbbafa52df2e86a`
+  `386b548ae536aa3ab99a3b965c1c1ee32eb25bed4d7147a4c5cfa2cc39395cee`
 - Read/write state: read enabled; write path built from the CS-41S write
   capture but disabled (`NEWCHIRP_WRITE_DISABLED`, Web Programmer
   `readOnly`) until a NewChirp read has worked on the radio and the 9600
@@ -3276,6 +3310,21 @@ Last updated: 2026-11-20
   the captured E1 payload; the old driver fails that test. Web Programmer
   E2 matched. Driver SHA-256
   `56316c8cdea17590a72c740f368026f4324c5ed1d4e3bd84998bb56f4231f53c`.
+- First complete physical read (2026-12-10, Windows, mailbox UID 1383):
+  NewChirp received all 408 E4 blocks and the E5 end frame (owner's serial
+  capture, archive SHA-256
+  `4e0d1b77b3f81470fae5f920e3d2ebd9b9b637a487799652e88633b91ac6072e`).
+  The reassembled image (`d7b63b4c...`) is byte-identical to the owner's
+  CS-41S backup of the same day (`467c87be...`) over `0x0240`-`0x197F`, the
+  whole channel and settings area; only the header block `0x0100`-`0x023F`
+  differs. Channels 49-93 did not decode: the driver passed the radio's
+  whole-hertz frequencies through CHIRP's `fix_rounded_step`, which cannot
+  place 12.5 kHz channels such as 476.4375 MHz. Frequencies are now used
+  as stored, and all 128 slots (93 in use) decode identically from both
+  images. Driver SHA-256
+  `386b548ae536aa3ab99a3b965c1c1ee32eb25bed4d7147a4c5cfa2cc39395cee`.
+  The Web Programmer decodes frequencies directly and was unaffected.
+  Writing stays disabled.
 
 ### Midland MXT295
 

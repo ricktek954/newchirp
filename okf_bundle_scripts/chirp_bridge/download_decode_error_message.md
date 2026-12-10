@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T11:21:18Z"
+timestamp: "2026-12-10T20:19:30Z"
 concept_id: chirp_bridge/download_decode_error_message
 language: python
 ---
@@ -40,7 +40,7 @@ Explain a post-download map failure without losing the saved image.
 | `exc` | `—` | `—` |
 
 ## Source
-Lines 2850–2860 in `chirp_bridge.py`
+Lines 2892–2902 in `chirp_bridge.py`
 
 ## Relationships
 

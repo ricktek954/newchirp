@@ -304,6 +304,25 @@ class IcomIC41SDriverTest(unittest.TestCase):
         self.assertEqual(second.name, "CALL")
         self.assertEqual(radio.get_features().memory_bounds, (1, 2))
 
+    def test_reads_12_5_khz_uhf_cb_channels_exactly(self):
+        """A real read stopped decoding channels 49-93 at 476.4375 MHz with
+        "Unable to correct rounded frequency" (mailbox UID 1383). The
+        radio stores whole hertz; the frequency is used as stored."""
+        radio = self._radio(
+            [
+                _record(476437500, 476437500, ""),
+                _record(476437500, 477187500, "CB-R41", flags=0x70),
+                _record(477412500, 477412500, ""),
+            ]
+        )
+
+        self.assertEqual(radio.get_memory(1).freq, 476437500)
+        second = radio.get_memory(2)
+        self.assertEqual(second.freq, 476437500)
+        self.assertEqual(second.offset, 477187500)
+        self.assertEqual(second.name, "CB-R41")
+        self.assertEqual(radio.get_memory(3).freq, 477412500)
+
     def test_reads_image_without_zone_table(self):
         radio = self._radio(
             [_record(476500000, 476500000, "DIRECT")],

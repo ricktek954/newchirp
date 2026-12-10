@@ -126,6 +126,24 @@ class LiveSnapshotReadImageTest(unittest.TestCase):
             self.assertEqual(data["features"]["memoryEnd"], 29)
             self.assertEqual(data["features"]["nameLength"], 10)
 
+    def test_ft991_snapshot_reopens_without_a_port(self):
+        """The FT-991 driver talks to the radio when it is created, so its
+        tab stopped reopening with "'NoneType' object has no attribute
+        'timeout'" (mailbox UID 1395)."""
+        with tempfile.TemporaryDirectory() as temp:
+            image = Path(temp) / "Yaesu_FT-991.img"
+            image.write_text(self.SNAPSHOT.replace(
+                "\n0,", "\n2,", 1))
+            result = self._read(image, "--model", "Yaesu_FT-991")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            data = json.loads(result.stdout)
+            self.assertEqual(data["model"], "Yaesu_FT-991")
+            self.assertEqual(
+                [(c["location"], c["name"]) for c in data["channels"]],
+                [(2, "GMRS 15R")],
+            )
+            self.assertEqual(data["features"]["memoryStart"], 1)
+
     def test_model_is_only_a_fallback_for_live_radios(self):
         with tempfile.TemporaryDirectory() as temp:
             image = Path(temp) / "snapshot.img"

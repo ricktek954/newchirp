@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T11:21:18Z"
+timestamp: "2026-12-10T20:19:30Z"
 concept_id: chirp_bridge/mapping_payload
 language: python
 ---
@@ -36,7 +36,7 @@ Describe CHIRP's bank/zone models for an image or channel owner.
 | `radio` | `—` | `—` |
 
 ## Source
-Lines 2988–3026 in `chirp_bridge.py`
+Lines 3030–3068 in `chirp_bridge.py`
 
 ## Relationships
 

@@ -2473,6 +2473,10 @@ def headless_live_adapter(live_radio):
         def __init__(self, radio):
             bounds = radio.get_features().memory_bounds
             super().__init__(None, max_memory=bounds[1])
+            # CSVRadio starts with a sample channel 0 (146.010 MHz, 50W).
+            # A radio whose memories start at 1 never overwrites it, so it
+            # was saved into the FT-991's snapshot (mailbox UID 1395).
+            self._blank(False, max_memory=bounds[1])
             self._live_radio = radio
             self.VENDOR = radio.VENDOR
             self.MODEL = radio.MODEL
@@ -2485,6 +2489,35 @@ def headless_live_adapter(live_radio):
 
         def get_features(self):
             return self._features
+
+        def _live_power(self, power):
+            """The live radio's own power level for a stored one.
+
+            CHIRP's CSV store renames every power level by its watts
+            ("Low" becomes "0.5W") and gives a channel without one "50W".
+            Drivers such as the BTECH UV-PRO accept only their own labels,
+            so every write stopped with "Refused: power level '50W'"
+            (2026-12-10 reports, mailbox UIDs 1391/1392). Use the radio's
+            level with the same name, else the nearest in power.
+            """
+            levels = list(
+                getattr(self._features, "valid_power_levels", None) or [])
+            if power is None or not levels:
+                return power
+            for level in levels:
+                if str(level) == str(power):
+                    return level
+            try:
+                target = float(power)
+            except (TypeError, ValueError):
+                return power
+            return min(levels, key=lambda level: abs(float(level) - target))
+
+        def get_memory(self, number):
+            memory = super().get_memory(number)
+            if not memory.empty:
+                memory.power = self._live_power(memory.power)
+            return memory
 
         def get_prompts(self):
             return self._live_radio.get_prompts()
@@ -2603,7 +2636,16 @@ def live_snapshot_radio(directory, model, image_path):
             handle.read(4096).decode("utf-8")
     except (OSError, UnicodeDecodeError):
         return None
-    radio = headless_live_adapter(radio_class(None))
+    try:
+        live_radio = radio_class(None)
+    except AttributeError:
+        # Drivers such as the FT-991 talk to the radio as soon as they are
+        # created, so without a port they stopped on pipe.timeout and the
+        # tab did not reopen (mailbox UID 1395). The snapshot needs only
+        # the driver's features; nothing here talks to the radio.
+        live_radio = radio_class.__new__(radio_class)
+        live_radio.pipe = None
+    radio = headless_live_adapter(live_radio)
     radio.load_mmap(image_path)
     return radio
 

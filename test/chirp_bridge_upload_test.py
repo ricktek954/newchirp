@@ -1824,6 +1824,75 @@ class UploadHandshakeTest(unittest.TestCase):
         self.assertEqual(written, [1])
         self.assertEqual(erased, [2])
 
+    def test_live_write_sends_the_radio_its_own_power_levels(self):
+        """2026-12-10 BTECH UV-PRO reports (mailbox UIDs 1391/1392): CHIRP's
+        CSV store renamed "Low" to "0.5W" and gave a channel without a
+        power "50W", and the radio's driver refused both."""
+        from chirp import chirp_common
+
+        levels = [chirp_common.PowerLevel("Low", watts=0.5),
+                  chirp_common.PowerLevel("Med", watts=2.0),
+                  chirp_common.PowerLevel("High", watts=5.0)]
+        sent = {}
+
+        def blank_memory(number):
+            memory = chirp_common.Memory()
+            memory.number = number
+            memory.empty = True
+            return memory
+
+        def set_live_memory(memory):
+            if str(memory.power) not in ("Low", "Med", "High"):
+                raise self.errors.RadioError(
+                    "Refused: power level %r" % str(memory.power))
+            sent[memory.number] = str(memory.power)
+            stored[memory.number] = memory.dupe()
+
+        stored = {}
+        features = SimpleNamespace(memory_bounds=(0, 2),
+                                   valid_power_levels=levels)
+        live_radio = SimpleNamespace(
+            VENDOR="BTECH", MODEL="UV-PRO", VARIANT="", BAUD_RATE=9600,
+            HARDWARE_FLOW=False, pipe=SimpleNamespace(), status_fn=None,
+            get_features=lambda: features,
+            get_memory=lambda number: stored.get(number, blank_memory(number)),
+            set_memory=set_live_memory,
+            erase_memory=lambda number: None,
+        )
+        adapter = bridge.headless_live_adapter(live_radio)
+        adapter.status_fn = None
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".img", encoding="utf-8",
+        ) as handle:
+            handle.write(",".join(chirp_common.Memory.CSV_FORMAT) + "\n")
+            handle.flush()
+            adapter.load_mmap(handle.name)
+        for number, power in ((0, levels[0]), (1, None), (2, levels[1])):
+            memory = chirp_common.Memory()
+            memory.number = number
+            memory.freq = 462550000
+            memory.power = power
+            adapter.set_memory(memory)
+
+        self.assertEqual(str(adapter.get_memory(0).power), "Low")
+        adapter.sync_out()
+
+        self.assertEqual(sent, {0: "Low", 1: "High", 2: "Med"})
+
+    def test_live_adapter_has_no_sample_channel_zero(self):
+        """CSVRadio's sample channel 0 (146.010 MHz, 50W) ended up in an
+        FT-991 snapshot, whose memories start at 1 (mailbox UID 1395)."""
+        features = SimpleNamespace(memory_bounds=(1, 2))
+        live_radio = SimpleNamespace(
+            VENDOR="Yaesu", MODEL="FT-991", VARIANT="", BAUD_RATE=38400,
+            HARDWARE_FLOW=False, pipe=SimpleNamespace(), status_fn=None,
+            get_features=lambda: features,
+        )
+
+        adapter = bridge.headless_live_adapter(live_radio)
+
+        self.assertTrue(adapter.get_memory(0).empty)
+
     def test_live_refusal_names_channel_and_stopping_point(self):
         from chirp import chirp_common
 

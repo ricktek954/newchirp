@@ -76,10 +76,7 @@ def _do_g4_upload(radio):
 
     radio_ident = tdh8._do_ident(radio.pipe, TDH8_G4_WRITE_MAGIC)
     if radio_ident != radio.ident_mode:
-        raise errors.RadioError(
-            "TD-H8 fourth-generation model mismatch: expected %r, received %r"
-            % (radio.ident_mode, radio_ident)
-        )
+        raise errors.RadioError(_model_mismatch_message(radio, radio_ident))
 
     for start_address, end_address in TDH8_G4_WRITE_RANGES:
         for address in range(
@@ -87,6 +84,31 @@ def _do_g4_upload(radio):
         ):
             _write_page(radio, address)
             tdh8._do_status(radio, address)
+
+
+def _model_mismatch_message(radio, radio_ident):
+    """Name the model the radio reported, not only its identity bytes.
+
+    A TD-H9 GMRS radio read as the plain TD-H9 (the read does not check
+    the variant) and the write then stopped with only the raw identities
+    (2026-12-10 report, mailbox UID 1389). Nothing has been written when
+    this is raised.
+    """
+    selected = getattr(radio, "MODEL", "selected model")
+    for profile in _TDH8FourthGenMixin.__subclasses__():
+        if profile.ident_mode == radio_ident:
+            return (
+                "TD-H8 fourth-generation model mismatch: this radio "
+                "identifies as the %s %s, not the %s. Select %s %s, read "
+                "the radio again, then write. Nothing was written." % (
+                    profile.VENDOR, profile.MODEL, selected,
+                    profile.VENDOR, profile.MODEL,
+                )
+            )
+    return (
+        "TD-H8 fourth-generation model mismatch: expected %r, received %r. "
+        "Nothing was written." % (radio.ident_mode, radio_ident)
+    )
 
 
 class _TDH8FourthGenMixin:

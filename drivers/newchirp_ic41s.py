@@ -523,7 +523,12 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
             mem.empty = True
             return mem
 
-        mem.freq = chirp_common.fix_rounded_step(rx_freq)
+        # The radio stores whole hertz. CHIRP's fix_rounded_step is for
+        # radios that drop the last digits, and it stopped every 12.5 kHz
+        # UHF CB channel such as 476.4375 MHz with "Unable to correct
+        # rounded frequency": channels 49-93 did not decode on a real
+        # read (2026-12-10, mailbox UID 1383).
+        mem.freq = rx_freq
         mem.name = _decode_name(raw[12:20])
         mem.mode = "FM"
 
