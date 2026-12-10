@@ -8,9 +8,13 @@ import 'package:newchirp/models/radio_channel.dart';
 import 'package:newchirp/models/radio_mapping.dart';
 import 'package:newchirp/services/chirp_csv.dart';
 import 'package:newchirp/services/column_layout_store.dart';
+import 'package:newchirp/services/file_save_warning_store.dart';
+import 'package:newchirp/services/library_metrics_store.dart';
+import 'package:newchirp/services/quick_write_store.dart';
 import 'package:newchirp/services/radio_bridge.dart';
 import 'package:newchirp/services/radio_image_store.dart';
 import 'package:newchirp/services/radio_selection_store.dart';
+import 'package:newchirp/services/tab_session_store.dart';
 
 const _model = 'Test_Analog';
 
@@ -104,7 +108,7 @@ class _WritingBridge extends _AnalogBridge {
       int? zone,
     })
   >
-  readImage(String imagePath, {int? zone}) async {
+  readImage(String imagePath, {String? model, int? zone}) async {
     imageReads++;
     return (
       channels: imageChannels.map((channel) => channel.copy()).toList(),
@@ -120,7 +124,11 @@ class _WritingBridge extends _AnalogBridge {
 
   @override
   Future<
-    ({List<Map<String, dynamic>> adjustments, List<RadioMappingModel> mappings})
+    ({
+      List<Map<String, dynamic>> adjustments,
+      List<RadioMappingModel> mappings,
+      bool nothingWritten,
+    })
   >
   upload({
     required String model,
@@ -145,6 +153,7 @@ class _WritingBridge extends _AnalogBridge {
     return (
       adjustments: <Map<String, dynamic>>[],
       mappings: <RadioMappingModel>[],
+      nothingWritten: false,
     );
   }
 }
@@ -193,6 +202,18 @@ void main() {
           columnLayoutStore: ColumnLayoutStore(
             path: '${temp.path}/layout.json',
           ),
+          // Keep every store in the temporary folder, never the user's own.
+          tabSessionStore: TabSessionStore(path: '${temp.path}/tabs.json'),
+          fileSaveWarningStore: FileSaveWarningStore(
+            path: '${temp.path}/save-warning.json',
+          ),
+          libraryMetricsStore: LibraryMetricsStore(
+            path: '${temp.path}/metrics.json',
+          ),
+          quickWriteStore: QuickWriteStore(
+            path: '${temp.path}/quick.json',
+            backupDirectory: '${temp.path}/backups',
+          ),
           checkForUpdatesOnStartup: false,
         ),
       );
@@ -236,6 +257,15 @@ void main() {
         findsOneWidget,
       );
       await tester.tap(find.text('Write to radio'));
+      await tester.pumpAndSettle();
+      // The pre-write backup copies the image with real file I/O; let it
+      // finish before the write continues.
+      for (var i = 0; i < 40 && bridge.uploaded == null; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 25)),
+        );
+        await tester.pump();
+      }
       await tester.pumpAndSettle();
 
       // Assert the actual bridge boundary, before it can truncate/filter names.
@@ -343,6 +373,18 @@ void main() {
           radioSelectionStore: _RememberedSelection(),
           columnLayoutStore: ColumnLayoutStore(
             path: '${temp.path}/layout.json',
+          ),
+          // Keep every store in the temporary folder, never the user's own.
+          tabSessionStore: TabSessionStore(path: '${temp.path}/tabs.json'),
+          fileSaveWarningStore: FileSaveWarningStore(
+            path: '${temp.path}/save-warning.json',
+          ),
+          libraryMetricsStore: LibraryMetricsStore(
+            path: '${temp.path}/metrics.json',
+          ),
+          quickWriteStore: QuickWriteStore(
+            path: '${temp.path}/quick.json',
+            backupDirectory: '${temp.path}/backups',
           ),
           checkForUpdatesOnStartup: false,
         ),
