@@ -1795,11 +1795,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     })
     imported;
     try {
-      imported = await _bridge.readImage(
-        image,
-        zone: zoneIndex,
-        model: _model,
-      );
+      imported = await _bridge.readImage(image, zone: zoneIndex, model: _model);
     } catch (error) {
       if (mounted) await _showActionError(error);
       return;
