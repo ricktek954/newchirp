@@ -1372,7 +1372,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-8502 bug | awaiting_user | normal:** macOS Bluetooth: no response on cu.TD-H9-4545 (worked before)
   1.0.87, macOS 26.7.1. One 7-byte request, no reply after 1 s. No TD-H8/TD-H9 transport change between 1.0.86 and 1.0.87; likely a Bluetooth link/pairing issue.
   Source: `email` mailbox UID 1306
-- **#w-20261210-e989 bug | awaiting_user | normal:** TD-H9 GMRS selected as TD-H9: write stops with raw identity mismatch
+- **#w-20261210-e989 bug | fix_committed | normal:** TD-H9 GMRS selected as TD-H9: write stops with raw identity mismatch
   macOS 1.0.92 FTDI cable: radio answered TDH9...G (GMRS); plain TD-H9 selected. Read worked (no variant check); write refused before any page. Message now names the reported model.
   Source: `email` mailbox:UID 1389
 - **#w-20261124-dfcb new_driver | pending_validation | normal:** TD-H9 identity TDH9 is unsupported

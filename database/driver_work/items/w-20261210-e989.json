@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox:UID 1389",
-  "status": "awaiting_user",
+  "status": "fix_committed",
   "summary": "macOS 1.0.92 FTDI cable: radio answered TDH9...G (GMRS); plain TD-H9 selected. Read worked (no variant check); write refused before any page. Message now names the reported model.",
   "title": "TD-H9 GMRS selected as TD-H9: write stops with raw identity mismatch",
   "uid": "w-20261210-e989"
