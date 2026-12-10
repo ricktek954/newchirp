@@ -987,6 +987,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261209-ffad release | released | normal:** macOS 1.0.91 published (IC-41S read, FT-991A modes, 5RH Pro retry, TK-863G NAK retry)
   Universal DMG, notarization 284c17ba-5dd9-4689-9edd-81e7aad488b0, SHA-256 fa75d65ef36aa2458b667591fa9eade5a47e8004daaa4a3ba36e109ba1ab94e8; API reports 1.0.91.
   Source: `release` desktop:5f713ead8
+- **#w-20261210-45dc release | released | normal:** macOS 1.0.92 published (IC-7410 write, UV-PRO 0.9.6 writes, live snapshot reopen, DM-32UV TX admit, KG-935G timeout)
+  Universal DMG, notarization 5f6ff35e-03d6-4f24-a6d9-ed2e0b40c9aa, SHA-256 d8d65763f5fd9b5886e8730b9f2466b875635c01cd8087ea0ea92ba6f2c14b3d; API reports 1.0.92.
+  Source: `release` desktop:e145c910d
 
 ### Upstream CHIRP
 

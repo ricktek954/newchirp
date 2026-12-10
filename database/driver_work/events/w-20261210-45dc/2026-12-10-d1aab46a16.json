@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-10 11:43:25",
+  "details": "Universal DMG, notarization 5f6ff35e-03d6-4f24-a6d9-ed2e0b40c9aa, SHA-256 d8d65763f5fd9b5886e8730b9f2466b875635c01cd8087ea0ea92ba6f2c14b3d; API reports 1.0.92.",
+  "event_type": "created",
+  "external_ref": "desktop:e145c910d",
+  "item": "w-20261210-45dc",
+  "occurred_at": "2026-12-10",
+  "summary": "macOS 1.0.92 published (IC-7410 write, UV-PRO 0.9.6 writes, live snapshot reopen, DM-32UV TX admit, KG-935G timeout)"
+}
