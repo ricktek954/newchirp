@@ -7,9 +7,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:main"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:48:00Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: main/invoke
 language: dart
 ---
@@ -23,7 +23,7 @@ Objectinvokeinvoke
 ```
 
 ## Source
-Lines 11965–11965 in `main.dart`
+Lines 12175–12175 in `main.dart`
 
 ## Relationships
 

@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:main"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:48:00Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: main/syncMenuState
 language: dart
 ---
@@ -30,7 +30,7 @@ void_syncMenuState()
 Tells the native menu whether Undo and Redo are available.
 
 ## Source
-Lines 1685–1685 in `main.dart`
+Lines 1695–1695 in `main.dart`
 
 ## Relationships
 

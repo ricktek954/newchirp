@@ -11,7 +11,7 @@
 - [channelImageMatch](channelImageMatch.md) — How the on-screen channel list relates to the stored radio image: no image,
 - [channelImageStatusText](channelImageStatusText.md) — Status-bar sentence explaining [match] to the user.
 - [channelLibrarySnapshot](channelLibrarySnapshot.md) — Counts channels and compares with the radio image for one library refresh.
-- [channelLibraryWriteReady](channelLibraryWriteReady.md) — True when Write may be enabled: not busy, no invalid channels, a port,
+- [channelLibraryWriteReady](channelLibraryWriteReady.md) — True when Write may be enabled: not busy, a port, a radio model and an
 - [channelListSignature](channelListSignature.md) — Fingerprint (JSON text) of a channel list plus its cleared slots, sorted by
 - [clearedLocationsAfterReplacement](clearedLocationsAfterReplacement.md) — Cleared slots to retain when replacing the current channel library.
 - [clearedLocationsForUpload](clearedLocationsForUpload.md) — All radio locations that must be blank for the current library to match.

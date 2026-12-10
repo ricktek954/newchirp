@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:radio_bridge.dart"
-  - "git:branch:HEAD"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:17Z"
+timestamp: "2026-12-10T14:18:14Z"
 concept_id: services/radio_bridge/findScsiHelper
 language: dart
 ---
@@ -31,7 +31,7 @@ String_findScsiHelper_findScsiHelper
 The SCSI helper used for USB mass-storage radios on macOS, if found.
 
 ## Source
-Lines 1363–1363 in `services/radio_bridge.dart`
+Lines 1366–1366 in `services/radio_bridge.dart`
 
 ## Relationships
 

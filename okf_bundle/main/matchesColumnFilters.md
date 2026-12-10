@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:main"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:48:00Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: main/matchesColumnFilters
 language: dart
 ---
@@ -30,7 +30,7 @@ boolmatchesColumnFilters(RadioChannel channel)
 True when the channel passes every column filter.
 
 ## Source
-Lines 675–675 in `main.dart`
+Lines 685–685 in `main.dart`
 
 ## Relationships
 

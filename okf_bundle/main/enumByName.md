@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:main"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:48:00Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: main/enumByName
 language: dart
 ---
@@ -30,7 +30,7 @@ T_enumByName<T extends Enum>
 Enum value named [name], or [fallback] (for values read from the preferences file).
 
 ## Source
-Lines 10375–10375 in `main.dart`
+Lines 10491–10491 in `main.dart`
 
 ## Relationships
 
