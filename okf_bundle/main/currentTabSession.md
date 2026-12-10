@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:main"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:48:00Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: main/currentTabSession
 language: dart
 ---
@@ -30,7 +30,7 @@ TabSession_currentTabSession()
 The open tabs as they would be reopened next launch.
 
 ## Source
-Lines 1904–1904 in `main.dart`
+Lines 1914–1914 in `main.dart`
 
 ## Relationships
 

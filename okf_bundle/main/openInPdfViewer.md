@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:main"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:48:00Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: main/openInPdfViewer
 language: dart
 ---
@@ -30,7 +30,7 @@ FutureopenInPdfVieweropenInPdfViewer
 Opens the PDF in the default viewer when printing isn't possible.
 
 ## Source
-Lines 6954–6954 in `main.dart`
+Lines 7066–7066 in `main.dart`
 
 ## Relationships
 

@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:main"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:48:00Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: main/showNoEmptyChannelSlot
 language: dart
 ---
@@ -30,7 +30,7 @@ void_showNoEmptyChannelSlot()
 Tells the user there is no empty memory slot left.
 
 ## Source
-Lines 3254–3254 in `main.dart`
+Lines 3324–3324 in `main.dart`
 
 ## Relationships
 

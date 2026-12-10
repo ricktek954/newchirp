@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:main"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:48:00Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: main/activateTab
 language: dart
 ---
@@ -30,7 +30,7 @@ void_activateTab(_DocumentTab tab)
 Makes [tab] the active document (caller wraps this in setState).
 
 ## Source
-Lines 1495–1495 in `main.dart`
+Lines 1505–1505 in `main.dart`
 
 ## Relationships
 

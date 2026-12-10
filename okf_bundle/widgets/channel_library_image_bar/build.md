@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:widgets"
   - "domain:channel_library_image_bar.dart"
-  - "git:branch:HEAD"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:11Z"
+timestamp: "2026-12-10T14:31:12Z"
 concept_id: widgets/channel_library_image_bar/build
 language: dart
 ---
@@ -24,7 +24,7 @@ Widgetbuild(BuildContext context)
 ```
 
 ## Source
-Lines 29–29 in `widgets/channel_library_image_bar.dart`
+Lines 36–36 in `widgets/channel_library_image_bar.dart`
 
 ## Relationships
 

@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:main"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:48:00Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: main/chooseChannelApplyMode
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_chooseChannelApplyMode_chooseChannelApplyMode
 Asks whether incoming channels replace the list or are added to it.
 
 ## Source
-Lines 2758–2761 in `main.dart`
+Lines 2770–2773 in `main.dart`
 
 ## Relationships
 

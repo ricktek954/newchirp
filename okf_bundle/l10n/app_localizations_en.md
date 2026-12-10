@@ -8,9 +8,9 @@ tags:
   - "type:Module"
   - "module:l10n"
   - "domain:app_localizations_en.dart"
-  - "git:branch:main"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T16:30:04Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: l10n/app_localizations_en
 language: dart
 ---
@@ -144,4 +144,11 @@ language: dart
 | related | [quitUnsavedBody](/l10n/app_localizations_en/quitUnsavedBody.md) |
 | related | [writeDoneSnack](/l10n/app_localizations_en/writeDoneSnack.md) |
 | related | [undoWriteBody](/l10n/app_localizations_en/undoWriteBody.md) |
+| related | [channelIssueTitle](/l10n/app_localizations_en/channelIssueTitle.md) |
+| related | [channelIssuesTooltip](/l10n/app_localizations_en/channelIssuesTooltip.md) |
+| related | [channelIssuesDoubleClick](/l10n/app_localizations_en/channelIssuesDoubleClick.md) |
+| related | [channelLibraryNeedsAttention](/l10n/app_localizations_en/channelLibraryNeedsAttention.md) |
+| related | [repeaterCannotAdd](/l10n/app_localizations_en/repeaterCannotAdd.md) |
+| related | [repeaterRadioCompatibility](/l10n/app_localizations_en/repeaterRadioCompatibility.md) |
+| related | [repeaterNotCompatible](/l10n/app_localizations_en/repeaterNotCompatible.md) |
 | related | [AppLocalizationsEn](/l10n/app_localizations_en/AppLocalizationsEn.md) |

@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:main"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:48:00Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: main/showActionError
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_showActionError_showActionError
 Logs [error] and shows it in a dialog with a "Submit Bug Report" button.
 
 ## Source
-Lines 2386–2386 in `main.dart`
+Lines 2398–2398 in `main.dart`
 
 ## Relationships
 

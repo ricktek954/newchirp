@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:main"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:48:00Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: main/loadChirpModule
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_loadChirpModule_loadChirpModule
 Loads a user-supplied CHIRP driver module (after a warning), if this OS can sandbox it.
 
 ## Source
-Lines 2590–2590 in `main.dart`
+Lines 2602–2602 in `main.dart`
 
 ## Relationships
 

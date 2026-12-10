@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:radio_bridge.dart"
-  - "git:branch:HEAD"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-02T13:50:17Z"
+timestamp: "2026-12-10T14:18:14Z"
 concept_id: services/radio_bridge/imageCapabilities
 language: dart
 ---
@@ -31,7 +31,7 @@ FutureimageCapabilitiesimageCapabilities
 Just the capabilities of an image.
 
 ## Source
-Lines 849–849 in `services/radio_bridge.dart`
+Lines 852–852 in `services/radio_bridge.dart`
 
 ## Relationships
 

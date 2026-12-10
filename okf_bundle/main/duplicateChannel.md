@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:main"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-12-06T19:48:00Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: main/duplicateChannel
 language: dart
 ---
@@ -30,7 +30,7 @@ void_duplicateChannel()
 Duplicates the selected channel.
 
 ## Source
-Lines 4031–4031 in `main.dart`
+Lines 4101–4101 in `main.dart`
 
 ## Relationships
 
