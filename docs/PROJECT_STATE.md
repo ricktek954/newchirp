@@ -72,6 +72,20 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.92` is uploaded from source commit `e145c910d` (version bump
+  only) as a universal, signed, notarized and stapled DMG;
+  `/api/releases/latest?platform=macos` reports it. Since 1.0.91: IC-7410
+  (and other CI-V radios) write when the template memory is empty; UV-PRO
+  writes on firmware 0.9.6 with read-back and restore; live-radio snapshots
+  reopen with their model; DM-32UV keeps the radio's TX admit when an analog
+  channel carries the DMR-only "Always"; KG-935G family waits 1 s per read;
+  5RH Pro display-dark hint. Verification: analyzer clean; 291 Flutter
+  tests; all 98 Python test files pass; embedded `1.0.92` / `92`; arm64 and
+  x86_64; CHIRP f28d9202; `check_bundle_drivers.py -B` ok on both runtimes
+  (669 models / 76 vendors); Gatekeeper accepted DMG and mounted app;
+  notarization `5f6ff35e-03d6-4f24-a6d9-ed2e0b40c9aa`; local, server and
+  public SHA-256
+  `d8d65763f5fd9b5886e8730b9f2466b875635c01cd8087ea0ea92ba6f2c14b3d`.
 - macOS `1.0.91` is uploaded from source commit `5f713ead8` (version bump
   only) as a universal, signed, notarized and stapled DMG;
   `/api/releases/latest?platform=macos` reports it. Since 1.0.90: IC-41S

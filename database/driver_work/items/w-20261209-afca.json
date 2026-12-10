@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox:UID 1376",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "A live radio's snapshot is CSV text in its .img file; read-image cannot identify it, so reopening the tab at start-up and Discard changes (also Undo last write) fail. Affects every live radio.",
   "title": "Live radio snapshot: tab restore and Discard changes fail with Unknown file format",
   "uid": "w-20261209-afca"
