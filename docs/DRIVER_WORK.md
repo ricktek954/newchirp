@@ -440,6 +440,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ## BTECH
 
+### GMRS-V2
+
+- **#w-20261210-02d5 bug | awaiting_user | normal:** macOS: read attempted on the built-in cu.BLTH Bluetooth port
+  macOS 26.6.2, 1.0.92: three reads on /dev/cu.BLTH, each 'no serial device exists'. No programming cable was listed. Stock CHIRP GMRS-V2 driver; not a driver fault.
+  Source: `email` mailbox:UID 1397
+
 ### UV-PRO
 
 - **#w-20261206-cdba bug | awaiting_user | normal:** Read fails at GET_DEV_INFO: reply starts FE 00 instead of a GAIA FF 01 frame (firmware 0.9.6)

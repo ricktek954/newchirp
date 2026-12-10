@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-10 20:43:59",
+  "kind": "bug",
+  "manufacturer": "BTECH",
+  "model": "GMRS-V2",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1397",
+  "status": "awaiting_user",
+  "summary": "macOS 26.6.2, 1.0.92: three reads on /dev/cu.BLTH, each 'no serial device exists'. No programming cable was listed. Stock CHIRP GMRS-V2 driver; not a driver fault.",
+  "title": "macOS: read attempted on the built-in cu.BLTH Bluetooth port",
+  "uid": "w-20261210-02d5"
+}

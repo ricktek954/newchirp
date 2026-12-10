@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-10 20:43:59",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:b22561491",
+  "item": "w-20261210-02d5",
+  "occurred_at": "2026-12-10",
+  "summary": "cu.BLTH hidden from the macOS port list like cu.Bluetooth-Incoming-Port"
+}
