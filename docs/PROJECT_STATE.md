@@ -8,6 +8,27 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.94` is live from source commit `10315c1b9`. Since `1.0.93`
+  it enables UV-PRO writes on firmware 0.9.6, permits reopening live-radio
+  snapshots, preserves the DM-32UV TX-admit interpretation for mixed channel
+  values, uses the KG-935G one-second read timeout, writes IC-7410 channels
+  with an empty template memory, and adds the Baofeng 5RH Pro display-dark
+  guidance plus the UV-17 Web Programmer split-tone fix. Verification:
+  analyzer clean; all 291 Flutter tests in a full serial run with the bundled
+  Python 3.13 runtime; 862 bundled Python tests with two fixture-dependent
+  skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the bundle-driver gate loaded
+  669 models across 76 vendors with zero problems and preserved all 82
+  NewChirp IDs; every package embeds version `1.0.94` and CHIRP `f28d9202`,
+  keeps NewChirp drivers in the dedicated folder, and omits GLVND/EGL/GLES
+  loaders; DEB and AppImage Xvfb smoke tests and AppImage host launches under
+  Wayland and X11 passed; local, server, and public hashes matched;
+  production secrets passed before and after upload; all public downloads
+  returned HTTP 200; and the Linux platform manifest reports `1.0.94`.
+  Package SHA-256 values:
+  `aca12d0f64ee7021b4beb7bc651b844c4363f806681520cdb8442c4f81abfe5a`,
+  `36c4146522a137cef9b4dd2473eeb68b11733d3e7aef151631bed5e1db41b0ed`,
+  `4d7ffa0bd4b1388abe39d5cf612fa4934dda54e88220bf6c9818fbffe90c23b9`,
+  and `e563afaae7bc087c5ee11086027cb2be12bd9b4140bb178fe0f3badb0b80618f`.
 - Linux `1.0.93` is live from source commit `573e9f723`. Since `1.0.92`
   it adds IC-41S identify handling, Yaesu FT-991A mode fixes, Baofeng 5RH
   Pro handshake handling, Kenwood TK-863G block retries, and the related Web
@@ -2123,6 +2144,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.94` artifact source commit: `10315c1b9`
 - Linux `1.0.93` artifact source commit: `573e9f723`
 - Linux `1.0.92` artifact source commit: `f3510b59a`
 - Linux `1.0.91` artifact source commit: `06575bef1`
@@ -2147,7 +2169,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.93+93`
+- Checked-out source version: `1.0.94+94`
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`

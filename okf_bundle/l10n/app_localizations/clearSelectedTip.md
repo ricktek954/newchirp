@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T16:59:00Z"
+timestamp: "2026-12-10T12:13:13Z"
 concept_id: l10n/app_localizations/clearSelectedTip
 language: dart
 ---
