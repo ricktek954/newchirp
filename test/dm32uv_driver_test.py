@@ -331,6 +331,46 @@ class DM32UVDriverTest(unittest.TestCase):
                 channel["location"],
             )
 
+    def test_analog_channel_carrying_dmr_tx_admit_still_writes(self):
+        # 2026-12-09 report (mailbox UID 1378): an analog FM channel kept
+        # the DMR-only TX admit "Always" (copied from or changed from a DMR
+        # channel) and the whole write stopped with "Always is not valid for
+        # this setting". The write keeps the radio's TX admit instead.
+        image = SOURCE / "tests/images/Baofeng_DM-32UV.img"
+        radio = self.radio_class(None)
+        radio.load_mmap(str(image))
+        numbers = [
+            n for n in range(1, radio._count() + 1)
+            if not radio.get_memory(n).empty
+        ]
+        analog = next(n for n in numbers if radio.get_memory(n).mode != "DMR")
+        digital = next(n for n in numbers if radio.get_memory(n).mode == "DMR")
+        before = self.bridge.memory_json(radio.get_memory(analog))
+        item = dict(
+            self.bridge.memory_json(radio.get_memory(digital)),
+            location=analog,
+            name="W4AC",
+            frequency=146.805,
+            offset=0.6,
+            duplex="-",
+            mode=before["mode"],
+        )
+
+        skipped, adjusted, written = self.bridge.prepare_upload_channels(
+            radio, [item]
+        )
+
+        self.assertEqual(skipped, [])
+        self.assertEqual(written, 1)
+        self.assertEqual(len(adjusted), 1)
+        self.assertIn("TX admit", adjusted[0]["fields"])
+        self.assertIn("Always", adjusted[0]["reason"])
+        mem = radio.get_memory(analog)
+        self.assertEqual(mem.name, "W4AC")
+        self.assertEqual(mem.freq, 146_805_000)
+        extras = {s.get_name(): str(s.value) for s in mem.extra}
+        self.assertEqual(extras["tx_admit"], "Allow TX")
+
     def test_names_end_at_the_first_nul_like_the_radio(self):
         # Forum file drop 12 (2026-11-20): channel names stored as
         # "Channel 1\x00t Mode" showed the leftover "t Mode" text.

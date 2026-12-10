@@ -2,6 +2,7 @@
 okf_version: "0.2"
 type: Function
 title: apply_json
+description: "Apply a channel's JSON fields to a memory; return the locked fields."
 resource: chirp_bridge.py
 tags:
   - "lang:python"
@@ -9,18 +10,28 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T19:59:56Z"
+timestamp: "2026-12-10T11:21:18Z"
 concept_id: chirp_bridge/apply_json
 language: python
 ---
 
 # apply_json
 
+Apply a channel's JSON fields to a memory; return the locked fields.
+
 ## Signature
 
 ```python
-def apply_json(radio, mem, item)
+def apply_json(radio, mem, item, dropped_extras = None)
 ```
+
+## Docstring
+
+Apply a channel's JSON fields to a memory; return the locked fields.
+
+With a dropped_extras list, an extra value the slot does not accept is
+left as the radio has it and recorded as (label, value) instead of
+stopping the write.
 
 ## Parameters
 
@@ -32,8 +43,10 @@ def apply_json(radio, mem, item)
 
 | `item` | `—` | `—` |
 
+| `dropped_extras` | `—` | `None` |
+
 ## Source
-Lines 1997–2057 in `chirp_bridge.py`
+Lines 1997–2073 in `chirp_bridge.py`
 
 ## Relationships
 

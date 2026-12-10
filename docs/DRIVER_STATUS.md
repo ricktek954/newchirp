@@ -1953,6 +1953,12 @@ Last updated: 2026-11-20
   Banks / Zones editor has offline image coverage for rename, creation, and
   multi-zone membership; its radio write path has not been validated on
   physical hardware.
+- 2026-12-09 (Windows 1.0.91, firmware DM36.NRFB.01.020, mailbox UID 1378):
+  an analog FM channel carrying the DMR-only TX admit `Always` (copied from
+  or changed from a DMR channel) stopped every write with "Always is not
+  valid for this setting". The bridge now keeps the radio's TX admit for
+  that channel and lists it in the write summary instead of stopping
+  (`test/dm32uv_driver_test.py`).
 - Next milestone: retest with the affected adapters, record the SYSINFO reply
   or `V` query header and body bytes if it still fails, then repeat a complete
   read and verified write with both a working cable and the affected cable.

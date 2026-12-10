@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T19:59:56Z"
+timestamp: "2026-12-10T11:21:18Z"
 concept_id: chirp_bridge/channel_validation_message
 language: python
 ---
@@ -40,7 +40,7 @@ Add a frequency suggestion to CHIRP's unsupported-step error.
 | `steps_khz` | `—` | `—` |
 
 ## Source
-Lines 2078–2088 in `chirp_bridge.py`
+Lines 2094–2104 in `chirp_bridge.py`
 
 ## Relationships
 

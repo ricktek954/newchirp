@@ -1678,6 +1678,16 @@ class UploadHandshakeTest(unittest.TestCase):
                 2.0 if module.endswith("kguv9dplus") else 0.25,
             )
 
+    def test_kg935g_family_waits_for_a_late_page(self):
+        # 2026-12-09 report (mailbox UID 1379): a page arrived 2 bytes
+        # short after 0.55 s with the 0.25 s default.
+        for module, expected in (("chirp.drivers.kg935g", 1.0),
+                                 ("chirp.drivers.ft60", 0.25)):
+            radio_class = type("Radio", (), {"MODEL": "KG-935G",
+                                             "__module__": module})
+            self.assertEqual(bridge.serial_read_timeout(radio_class),
+                             expected)
+
     def test_legacy_wouxun_timeout_is_applied_to_serial_port(self):
         radio_class = SimpleNamespace(
             MODEL="KG-UVD1P",

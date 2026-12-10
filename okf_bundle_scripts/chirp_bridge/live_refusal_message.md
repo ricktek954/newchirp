@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T19:59:56Z"
+timestamp: "2026-12-10T11:21:18Z"
 concept_id: chirp_bridge/live_refusal_message
 language: python
 ---
@@ -45,7 +45,7 @@ model; the slot's values and the stopping point were not shown.
 | `end` | `—` | `—` |
 
 ## Source
-Lines 2383–2422 in `chirp_bridge.py`
+Lines 2423–2462 in `chirp_bridge.py`
 
 ## Relationships
 

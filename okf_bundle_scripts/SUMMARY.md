@@ -3,7 +3,7 @@ description: 'Top-level OKF summary: 271 concepts across 13 domains and 13 modul
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-09T19:59:57Z'
+timestamp: '2026-12-10T11:21:19Z'
 title: okf_bundle_scripts — Knowledge Summary
 type: Index
 ---
@@ -93,6 +93,7 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [external_memory_owner](/chirp_bridge/external_memory_owner.md) | Function | `chirp_bridge.py` | Return the object that loads and stores a channel's metadata… |
 | [memory_with_extras](/chirp_bridge/memory_with_extras.md) | Function | `chirp_bridge.py` | Load a channel plus CHIRP's metadata-backed fields such as c… |
 | [extra_field_doc](/chirp_bridge/extra_field_doc.md) | Function | `chirp_bridge.py` | Return CHIRP's documentation or a concise fallback for commo… |
+| [apply_json](/chirp_bridge/apply_json.md) | Function | `chirp_bridge.py` | Apply a channel's JSON fields to a memory; return the locked… |
 | [prepare_upload_channels](/chirp_bridge/prepare_upload_channels.md) | Function | `chirp_bridge.py` | Validate and apply imported channels without touching invali… |
 | [emit_progress](/chirp_bridge/emit_progress.md) | Function | `chirp_bridge.py` | Send structured transfer progress without touching the JSON … |
 | [download_decode_error_message](/chirp_bridge/download_decode_error_message.md) | Function | `chirp_bridge.py` | Explain a post-download map failure without losing the saved… |
@@ -105,7 +106,6 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [_live_readback](/chirp_bridge/live_readback.md) | Function | `chirp_bridge.py` | Read a written channel back, retrying a mismatch or a failed… |
 | [verify_live_write](/chirp_bridge/verify_live_write.md) | Function | `chirp_bridge.py` | Read back live memories so a rejected write cannot report su… |
 | [TracedSerial](/chirp_bridge/TracedSerial.md) | Class | `chirp_bridge.py` | Delegate a serial port while recording sanitized CAT transac… |
-| [_subdevice_index](/chirp_bridge/subdevice_index.md) | Function | `chirp_bridge.py` | Position of [radio] among [parent]'s subdevices (0 if not fo… |
 
 ## Usage with OpenCode
 

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T19:59:56Z"
+timestamp: "2026-12-10T11:21:18Z"
 concept_id: chirp_bridge/manual_send_key
 language: python
 ---
@@ -40,7 +40,7 @@ gives "the send key".
 | `pre_download` | `—` | `—` |
 
 ## Source
-Lines 2839–2857 in `chirp_bridge.py`
+Lines 2879–2897 in `chirp_bridge.py`
 
 ## Relationships
 

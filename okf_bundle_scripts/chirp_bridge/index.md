@@ -38,7 +38,7 @@
 - [_upstream_driver_modules](upstream_driver_modules.md)
 - [_valid_ctcss](valid_ctcss.md)
 - [alias_models](alias_models.md) — Rebadged radios CHIRP lists as aliases, mapped to their driver ID.
-- [apply_json](apply_json.md)
+- [apply_json](apply_json.md) — Apply a channel's JSON fields to a memory; return the locked fields.
 - [apply_mapping_payload](apply_mapping_payload.md) — Apply bank/zone names and memberships to an already loaded image.
 - [apply_setting_changes](apply_setting_changes.md)
 - [begin](begin.md)

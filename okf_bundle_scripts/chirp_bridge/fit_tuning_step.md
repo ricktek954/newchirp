@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T19:59:56Z"
+timestamp: "2026-12-10T11:21:18Z"
 concept_id: chirp_bridge/fit_tuning_step
 language: python
 ---
@@ -44,7 +44,7 @@ frequency and the change is reported.
 | `memory` | `—` | `—` |
 
 ## Source
-Lines 2091–2125 in `chirp_bridge.py`
+Lines 2107–2141 in `chirp_bridge.py`
 
 ## Relationships
 
