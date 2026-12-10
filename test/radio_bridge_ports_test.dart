@@ -53,6 +53,7 @@ void main() {
 
     test('macOS hides built-in Bluetooth and debug ports', () {
       expect(mac('/dev/cu.Bluetooth-Incoming-Port'), isFalse);
+      expect(mac('/dev/cu.BLTH'), isFalse);
       expect(mac('/dev/cu.debug-console'), isFalse);
       expect(mac('/dev/cu.wlan-debug'), isFalse);
       expect(mac('/dev/cu.AirPods-Pro'), isFalse);
