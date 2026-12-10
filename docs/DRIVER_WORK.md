@@ -490,7 +490,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-7200
 
-- **#w-20261210-c390 bug | investigating | normal:** Linux 1.0.93: interface echoes but the radio never answers 1A 00
+- **#w-20261210-c390 bug | awaiting_user | normal:** Linux 1.0.93: interface echoes but the radio never answers 1A 00
   Debian 13, /dev/ttyUSB0: every echo probe returned the 6-byte echo; 1A 00 memory requests got the 9-byte echo plus one byte at 19200, 9600 and 4800, then Timeout. Points to the radio's CI-V address/baud settings; an earlier owner's radio answered 1A 00.
   Source: `email` mailbox:UID 1381
 - **#52 maintenance | experimental | normal:** Current driver status
@@ -1269,7 +1269,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#90 bug | awaiting_user | normal:** No response to handshake
   NewChirp 1.0.57 received no response to the TYT handshake on Linux /dev/ttyUSB0. Confirm the cable model and whether the OEM CPS can read the radio.
   Source: `email` INBOX:738
-- **#w-20261210-8b8c bug | investigating | normal:** macOS 1.0.91: no reply to the first UV99 frame (PL2303G cable)
+- **#w-20261210-8b8c bug | awaiting_user | normal:** macOS 1.0.91: no reply to the first UV99 frame (PL2303G cable)
   macOS 13.4, /dev/cu.PL2303G-USBtoUART10: newchirp_ra89 got 0 of 36 bytes to the identify frame. Same symptom as #90, different owner. Needs OEM CPS confirmation and cable details.
   Source: `email` mailbox:UID 1380
 - **#64 maintenance | experimental | normal:** Current driver status
