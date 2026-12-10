@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-10 11:26:22",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:UID 1378",
+  "item": "w-20261210-755c",
+  "occurred_at": "2026-12-10",
+  "summary": "Reproduced from the attached image: slot 1 is analog FM, incoming item carried TX admit Always; memory_with_new_extras could not switch the slot because the mode did not change"
+}

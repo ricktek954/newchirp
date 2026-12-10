@@ -27,6 +27,17 @@ HTCommander, which talks to these radios over the same link
 
 This module does the same. The commands, their bodies and the write path
 are unchanged.
+
+Writes: CHIRP allows WRITE_RF_CH only on soft_ver 147 (firmware 0.9.3).
+The reporter's radio is soft_ver 150 (0.9.6) and every write stopped with
+"Writes refused: firmware soft_ver 150 is not the tested 147" (2026-12-09,
+mailbox UID 1375). Neither HTCommander (a9f9e09) nor benlink varies the
+25-byte channel record by firmware; benlink picks the record type by its
+length alone (protocol/command/rf_ch.py), and its only firmware-gated layout
+is BSS settings (bss_settings.py, threshold 136), which this driver never
+touches. CHIRP's write path still reads each channel first, refuses DMR and
+records that are not 25 bytes, reads every write back and restores the
+original record on any mismatch, so 0.9.6 is allowed with those checks.
 """
 
 import logging
@@ -37,6 +48,10 @@ from chirp.drivers import btech_uvpro
 
 
 LOG = logging.getLogger(__name__)
+
+# Firmware (radio-reported soft_ver) that may receive WRITE_RF_CH: CHIRP's
+# tested 147 (0.9.3) and 150 (0.9.6), see the module notes.
+WRITABLE_SOFT_VERS = frozenset({btech_uvpro.TESTED_SOFT_VER, 150})
 
 # Bytes to discard while looking for a frame before giving up.
 MAX_SKIPPED_BYTES = 256
@@ -108,5 +123,21 @@ def _connect_with_retries(self):
             _discard_input(self.pipe)
 
 
+def _check_writable(self, number):
+    """CHIRP's check, with WRITABLE_SOFT_VERS instead of one version."""
+    soft_ver = self.dev_info.get('soft_ver') if self.dev_info else None
+    if soft_ver not in WRITABLE_SOFT_VERS:
+        raise errors.RadioError(
+            'Writes refused: firmware soft_ver %s is not one NewChirp '
+            'writes (%s)' % (soft_ver, ', '.join(
+                str(v) for v in sorted(WRITABLE_SOFT_VERS))))
+    if not isinstance(number, int) or \
+            not 0 <= number < btech_uvpro.CHANNELS_PER_GROUP:
+        raise errors.RadioError(
+            'Writes refused: memory %r outside 0-%i'
+            % (number, btech_uvpro.CHANNELS_PER_GROUP - 1))
+
+
+btech_uvpro.BTECHUVPRORadio._check_writable = _check_writable
 btech_uvpro.BTECHUVPRORadio._read_frame = _read_frame_resyncing
 btech_uvpro.BTECHUVPRORadio._connect = _connect_with_retries

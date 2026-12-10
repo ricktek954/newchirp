@@ -1994,8 +1994,15 @@ def _tone_in_use(target, item):
     return False
 
 
-def apply_json(radio, mem, item):
+def apply_json(radio, mem, item, dropped_extras=None):
+    """Apply a channel's JSON fields to a memory; return the locked fields.
+
+    With a dropped_extras list, an extra value the slot does not accept is
+    left as the radio has it and recorded as (label, value) instead of
+    stopping the write.
+    """
     from chirp import chirp_common
+    from chirp.settings import InvalidValueError
 
     fields = {
         "name": "name", "duplex": "duplex", "tone": "tmode",
@@ -2050,9 +2057,18 @@ def apply_json(radio, mem, item):
             # not in list"). Leave the setting as the radio has it.
             continue
         if setting.value.get_mutable():
-            setting.value = coerce_setting_value(
+            value = coerce_setting_value(
                 setting, extra_values[setting.get_name()]
             )
+            if dropped_extras is None:
+                setting.value = value
+                continue
+            try:
+                setting.value = value
+            except InvalidValueError:
+                dropped_extras.append(
+                    (setting.get_shortname() or setting.get_name(), value)
+                )
     set_mem("empty", False)
     return skipped_fields
 
@@ -2250,17 +2266,36 @@ def prepare_upload_channels(radio, items, progress_callback=None):
 
         if location is not None:
             try:
+                dropped_extras = []
                 try:
                     locked_fields = apply_json(radio, mem, item)
                 except InvalidValueError:
                     mem = memory_with_new_extras(radio, location, item)
-                    locked_fields = apply_json(radio, mem, item)
+                    try:
+                        locked_fields = apply_json(radio, mem, item)
+                    except InvalidValueError:
+                        # The slot still rejects a value: an extra copied
+                        # from another kind of channel, e.g. the DMR-only
+                        # TX admit "Always" on an analog channel (2026-12-09
+                        # DM-32UV report, mailbox UID 1378). Keep the
+                        # radio's value for that setting instead of
+                        # stopping the whole write.
+                        mem = memory_with_new_extras(radio, location, item)
+                        locked_fields = apply_json(
+                            radio, mem, item, dropped_extras
+                        )
                 (
                     errors,
                     warnings,
                     normalized_fields,
                     normalization_notes,
                 ) = normalize_upload_memory(radio, mem)
+                for label, value in dropped_extras:
+                    normalized_fields.append(label)
+                    normalization_notes.append(
+                        "%s kept the radio's value: %s is not valid for "
+                        "this channel" % (label, value)
+                    )
                 if (errors or warnings) and locked_fields:
                     skipped.append({
                         "location": location,
@@ -2337,6 +2372,11 @@ def serial_read_timeout(radio_class):
         return 1.0
     if getattr(radio_class, "__module__", "").endswith(".kguv9dplus"):
         return 2.0
+    # The KG-935G family can also pause mid-page: a 71-byte page arrived as
+    # 69 bytes after 0.55 s and the read stopped with "index out of range"
+    # (2026-12-09 KG-935G report, mailbox UID 1379).
+    if getattr(radio_class, "__module__", "").endswith(".kg935g"):
+        return 1.0
     return 0.25
 
 
@@ -2538,6 +2578,34 @@ def headless_live_adapter(live_radio):
             return self._live_radio.set_settings(settings)
 
     return HeadlessLiveAdapter(live_radio)
+
+
+def live_snapshot_radio(directory, model, image_path):
+    """Open a live radio's saved snapshot, or None if it is not one.
+
+    A live radio keeps no clone image; NewChirp saves what it read as CSV
+    text in the radio's .img file. CHIRP recognises CSV only by a .csv name,
+    so reopening the tab, Discard changes and Undo last write all stopped
+    with "Unknown file format" (BTECH UV-PRO report, mailbox UID 1376).
+    """
+    from chirp import chirp_common
+
+    if not model:
+        return None
+    try:
+        radio_class = get_radio_class(directory, model)
+    except Exception:
+        return None
+    if not issubclass(radio_class, chirp_common.LiveRadio):
+        return None
+    try:
+        with open(image_path, "rb") as handle:
+            handle.read(4096).decode("utf-8")
+    except (OSError, UnicodeDecodeError):
+        return None
+    radio = headless_live_adapter(radio_class(None))
+    radio.load_mmap(image_path)
+    return radio
 
 
 def live_memory_matches(expected, actual):
@@ -3636,6 +3704,9 @@ def main():
     read_image.add_argument("--image", required=True)
     read_image.add_argument("--metadata-only", action="store_true")
     read_image.add_argument("--zone", type=int)
+    # The radio the image belongs to. Used only when CHIRP cannot identify
+    # the file: a live radio's snapshot is CSV text without metadata.
+    read_image.add_argument("--model")
     for name in ("download", "upload"):
         command = sub.add_parser(name)
         command.add_argument("--model", required=True)
@@ -3741,12 +3812,21 @@ def main():
             emit_progress("RepeaterBook search complete.", 1.0)
             return
         if args.command == "read-image":
+            from chirp import errors as chirp_errors
+
             image_path = os.path.abspath(args.image)
-            radio = directory.get_radio_by_image(image_path)
             try:
-                model = directory.get_driver(radio.__class__)
-            except Exception:
-                model = directory.radio_class_id(radio.__class__)
+                radio = directory.get_radio_by_image(image_path)
+            except chirp_errors.ImageDetectFailed:
+                radio = live_snapshot_radio(directory, args.model, image_path)
+                if radio is None:
+                    raise
+                model = args.model
+            else:
+                try:
+                    model = directory.get_driver(radio.__class__)
+                except Exception:
+                    model = directory.radio_class_id(radio.__class__)
             channel_radio, zones, selected_zone = channel_context(radio, args.zone)
             channels = []
             undecoded = []

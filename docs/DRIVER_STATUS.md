@@ -75,7 +75,7 @@ Last updated: 2026-11-20
 | Baofeng GM-21 | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_baofeng_gm21.py` | UV-17-family serial; GM-5RH and UV-17Pro GPS handshakes | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | AnyTone 5888UV | `drivers/newchirp_anytone.py` | Stock AnyTone clone serial | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | AnyTone 778UV family (778UV, 778UV VOX, RT95, Micron UV, DBR2500, YCM04vus and VOX models) | `drivers/newchirp_anytone778uv_compat.py` | Stock AnyTone 778UV clone serial | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
-| BTECH UV-PRO | `drivers/newchirp_btech_uvpro_compat.py` | Stock GAIA over Bluetooth SPP | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver (writes blocked on untested firmware) | Experimental compatibility override |
+| BTECH UV-PRO | `drivers/newchirp_btech_uvpro_compat.py` | Stock GAIA over Bluetooth SPP | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP write path, allowed on firmware 0.9.3 and 0.9.6 with read-back verification | Experimental compatibility override |
 | AnyTone AT-D578UVIII Plus | `drivers/newchirp_anytone_d578uviii.py` | D578UV CPS serial, 115200 8N1 | 4000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | TYT MD-UV380 | `drivers/newchirp_tyt_mduv380.py` | ST DfuSe USB 0483:DF11 + libusb | 3000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | Baofeng UV-9G | Pinned CHIRP `baofeng_wp970i.py` with `drivers/newchirp_uv9g.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Stock CHIRP driver | Invalid service calibration values are read-only and preserved | Experimental compatibility override |
@@ -100,7 +100,7 @@ Last updated: 2026-11-20
 | Icom IC-F50V / IC-F60V | `drivers/newchirp_icom_f50v_capture.py` | Icom clone serial, 9600, model ID learned from the radio | Channel names and RX/TX from the image's section directory; tones and options not shown | Never | None | Experimental; read-only; one owner capture (Web Programmer) |
 | Icom IC-F50V / IC-F60V (capture) | `drivers/newchirp_icom_f50v_capture.py` | Icom clone serial, 9600, model ID learned from the radio | Raw memory capture only, no channels decoded | Never | None | Experimental capture tool |
 | Icom IC-9700 | `drivers/newchirp_icom9700.py` | Icom CI-V serial, auto-baud from 4800 to 115200 | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental |
-| Icom CI-V live radios (IC-910 and others) | Pinned CHIRP `icomciv.py` with `drivers/newchirp_icomciv_tone_compat.py` | Icom CI-V serial | Unset CTCSS tones read as 88.5 Hz instead of stopping the read | Stock CHIRP driver | Stock CHIRP driver | Compatibility override; offline-tested |
+| Icom CI-V live radios (IC-910, IC-7410 and others) | Pinned CHIRP `icomciv.py` with `drivers/newchirp_icomciv_tone_compat.py` and `drivers/newchirp_icomciv_template_compat.py` | Icom CI-V serial | Unset CTCSS tones read as 88.5 Hz instead of stopping the read | Writes no longer stop when the template memory (IC-7410: 99) is empty | Stock CHIRP driver | Compatibility override; offline-tested |
 | Icom IC-7200 | `drivers/newchirp_icom_ic7200.py` | Icom CI-V serial, 19200 8N1 | Corrected memory grammar | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Icom IC-7100 | `drivers/newchirp_icom_ic7100.py` | Icom CI-V serial, auto-baud | Opaque mode bytes decode read-only | Disabled for opaque channels | Stock IC-7100 settings | Experimental compatibility override |
 | Icom IC-E90 / IC-T90A | `drivers/newchirp_icx90.py` | NewChirp ICF clone transport, 9600 8N1 | Four identity attempts; checksum-validated contiguous full image; invisible-slot guard | NewChirp clone-in boundary, 362 32-byte blocks, required `E6 00` | Stock ICX90 decoder | Experimental |
@@ -195,6 +195,14 @@ Last updated: 2026-11-20
   points to the UV-5RM Pro model (same layout, 19200 first). Web
   Programmer matched. Offline-tested; driver SHA-256
   `cec5e958837ccce002ad14f450d48bfde53f71ecd6e6f784edf70ad8fe2e4c4f`.
+- 2026-12-09 (mailbox UID 1370): the UID 1352 owner found the radio
+  refuses programming mode while its display is dark (power save) and
+  programs fine once any key lights it. The refusal error now says to press
+  a key so the display lights, then retry at once, before the power-cycle
+  and UV-5RM Pro advice; the Web Programmer error and the
+  `radio-did-not-respond` FAQ entry match. Whether the radio can be woken
+  over the cable is not known. Driver SHA-256
+  `40f181099ea31a0fdfc4f2e2fa8bdacb4d8d82311bfa2d0363fbc463746aa72f`.
 
 ### Baofeng UV-5RM Plus and UV-5RH
 
@@ -1945,6 +1953,12 @@ Last updated: 2026-11-20
   Banks / Zones editor has offline image coverage for rename, creation, and
   multi-zone membership; its radio write path has not been validated on
   physical hardware.
+- 2026-12-09 (Windows 1.0.91, firmware DM36.NRFB.01.020, mailbox UID 1378):
+  an analog FM channel carrying the DMR-only TX admit `Always` (copied from
+  or changed from a DMR channel) stopped every write with "Always is not
+  valid for this setting". The bridge now keeps the radio's TX admit for
+  that channel and lists it in the write summary instead of stopping
+  (`test/dm32uv_driver_test.py`).
 - Next milestone: retest with the affected adapters, record the SYSINFO reply
   or `V` query header and body bytes if it still fails, then repeat a complete
   read and verified write with both a working cable and the affected cable.
@@ -2945,6 +2959,34 @@ Last updated: 2026-11-20
 - Evidence: `test/icomciv_tone_compat_test.py` reproduces the reported error
   without the override and passes with it. Hardware validation: none.
 
+### Icom CI-V empty template memory (IC-7410 write)
+
+- Override: `drivers/newchirp_icomciv_template_compat.py` (2026-12-09,
+  IC-7410 on Linux 1.0.92, mailbox UID 1371).
+- Issue: `icomciv` `set_memory` reads the fixed `_template` memory and edits
+  that frame into the channel being written. The IC-7410 template is memory
+  99, an ordinary user memory. Empty, it answers `1A 00 00 99 FF` (the
+  trace's 19-byte "incomplete response" is the 9-byte echo plus that
+  10-byte reply), and the 42-byte IC-7410 layout laid over three bytes
+  stopped every write with `ord() expected a character, but string of
+  length 0 found`. Reads were unaffected. The reporter's export held only
+  memories 1-3. Other CI-V models use P1 or scan-edge memories (100, 102,
+  201) as their template.
+- Correction: when the template frame is shorter than the layout, the
+  channel being written is read and used as the template (its unknown
+  fields and filter are kept). If it is empty too, a blank full-length
+  frame is used with FIL1 in `filter`/`filter_tx`, the channel's mode in
+  `mode_tx`, and 88.5 Hz in `rtone_tx`/`ctone_tx`. A filled template and
+  channel erase behave as in CHIRP. The Web Programmer builds IC-7410
+  frames itself and never reads a template, so it is unaffected.
+- Known limitation, unchanged from CHIRP: the IC-7410 second (TX) block's
+  frequency is shown as `Offset` multiplied by 100 (for example 2958 MHz
+  for 29.58 MHz). It round-trips on write.
+- Driver SHA-256: `c09ea5e45590f366912ffc875322fd472d3bd07a9d4f87c04586b996bfb66eb2`
+- Evidence: `test/icomciv_template_compat_test.py` (fake IC-7410 behind an
+  echoing interface) reproduces the reported error without the override and
+  passes with it. Hardware validation: none.
+
 ### Icom IC-7200 memory grammar compatibility
 
 - Maintainer: NewChirp override of the upstream CHIRP `Icom7200Radio`
@@ -3081,7 +3123,7 @@ Last updated: 2026-11-20
   `BTECHUVPRORadio._read_frame` and `_connect` (Bluetooth SPP link only;
   commands, bodies and the write path are unchanged)
 - Maintained file: `drivers/newchirp_btech_uvpro_compat.py`
-- Driver SHA-256: `088658f007fab8b2ee540408edeca6e684ac564458f4a1678ddf2e6969ca032c`
+- Driver SHA-256: `417b079a4f000f099f223eb10041cf1a1a9fdb977a62963487b011618b23a399`
 - Issue (2026-12-06, Windows 1.0.86, COM13 Bluetooth SPP, firmware 0.9.6,
   mailbox UID 1281, ledger `w-20261206-cdba`): the first request,
   GET_DEV_INFO `FF 01 00 01 00 02 00 04 03`, got `fe 00 00 00` within
@@ -3105,9 +3147,29 @@ Last updated: 2026-11-20
   GAIA reply rather than before one, the read will still fail, now after
   three attempts with the bytes listed.
 - Hardware validation: none. Offline tests use a scripted link.
-- Next milestone: the reporter reads the radio with the next build; the log
-  shows whether stray bytes were skipped and which `soft_ver` firmware 0.9.6
-  reports (writes stay blocked until that version is tested).
+- Read confirmed (2026-12-07, Windows 1.0.90, Bluetooth SPP COM26, mailbox
+  UID 1332): all three channel groups read; one needed the radio to re-pair.
+- Writes on firmware 0.9.6 (2026-12-09, Windows 1.0.91, mailbox UID 1375,
+  ledger `w-20261209-2cd2`): the radio reports `soft_ver` 150 and CHIRP
+  refused every write ("Writes refused: firmware soft_ver 150 is not the
+  tested 147"). Neither HTCommander (`a9f9e09`) nor benlink varies the
+  25-byte channel record by firmware (benlink picks the record type by
+  length, `protocol/command/rf_ch.py`; its only firmware-gated layout is BSS
+  settings, threshold 136, which this driver never touches). The override
+  now allows `soft_ver` 147 and 150 (`WRITABLE_SOFT_VERS`); any other version
+  stays blocked. CHIRP's protections are unchanged: read before write,
+  25-byte non-DMR records only, read-back of every write, and restore with
+  verification on a mismatch. Tests: `test/btech_uvpro_compat_test.py`
+  (`BTECHUVPROFirmwareWriteTest`). Write on 0.9.6 is not hardware-confirmed.
+- Snapshot reopen (2026-12-09, mailbox UID 1376, ledger `w-20261209-afca`): a live radio's saved
+  snapshot is CSV text in its `.img` file, so reopening the tab at start-up
+  and Discard changes stopped with `Unknown file format`. `read-image` now
+  takes `--model` and, only when CHIRP cannot identify the file and that
+  model is a live radio, opens the snapshot through the live adapter. This
+  applies to every live radio (IC-9700, UV-PRO and others). Tests:
+  `test/chirp_bridge_catalog_test.py` (`LiveSnapshotReadImageTest`).
+- Next milestone: the reporter writes one channel on firmware 0.9.6, then
+  reads it back after a power cycle (core write confirmation).
 
 ### AnyTone 5888UV
 

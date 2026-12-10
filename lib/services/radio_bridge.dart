@@ -777,13 +777,16 @@ class RadioBridge {
       int? zone,
     })
   >
-  readImage(String imagePath, {int? zone}) async {
+  readImage(String imagePath, {int? zone, String? model}) async {
     lastUndecodedChannels = const [];
     final data = await _run([
       'read-image',
       '--image',
       imagePath,
       if (zone != null) ...['--zone', '$zone'],
+      // Lets the bridge open a live radio's CSV snapshot, which CHIRP
+      // cannot identify by itself (BTECH UV-PRO report, mailbox UID 1376).
+      if (model != null && model.isNotEmpty) ...['--model', model],
     ]);
     lastUndecodedChannels = undecodedChannelsFromJson(
       data['undecodedChannels'],

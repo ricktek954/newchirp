@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T03:33:35Z"
+timestamp: "2026-12-10T11:21:18Z"
 concept_id: chirp_bridge/last_reply_was_echo_only
 language: python
 ---

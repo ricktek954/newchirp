@@ -347,7 +347,8 @@ class Baofeng5RHProDriverTest(unittest.TestCase):
         radio = self.radio_class(AlwaysN(announce_baud=19200))
         with mock.patch.object(self.driver.time, "sleep"):
             with self.assertRaisesRegex(errors.RadioError,
-                                        "0x4E.*UV-5RM Pro model"):
+                                        "0x4E.*display lights up.*"
+                                        "UV-5RM Pro model"):
                 self.driver._handshake(radio, seed=0x5A)
 
     def test_silent_radio_points_to_cable_and_port(self):

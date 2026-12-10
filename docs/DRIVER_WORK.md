@@ -6,6 +6,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ## Abbree
 
+### AR-152 Pro
+
+- **#w-20261209-2bdd bug | awaiting_user | normal:** No response with the UV-5R model
+  Windows 1.0.90 COM4, Baofeng UV-5R model, radio settings read: no byte back to any UV-5R handshake. The original AR-152 is a UV-5R clone; Baofeng's BF-UVs Pro CPS v1.4.7 lists an AR-152 among its PROGRAMCOLORPROU (UV-17 Pro family, 115200) radios. Asked the owner to try the UV-17 Pro and 5RH Pro models and to reseat the plug.
+  Source: `mailbox:UID 1364` 
+
 ### AR8118
 
 - **#w-20261126-044a new_driver | awaiting_user | normal:** Support request: Abbree AR8118
@@ -126,6 +132,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261129-7f0b bug | awaiting_user | normal:** AR-5RM: COM3 read stalled at 1%, then COM4 not available
   Windows 1.0.79; notes 'program A BAOFENG AR-5RM' (catalog: use 5RM). COM3 read started and stalled ~50 s at 1% (no error logged); retry on COM4 failed because COM4 does not exist.
   Source: `email` mailbox:UID 1112
+- **#w-20261209-0848 bug | awaiting_user | high:** Web Programmer UV-17 family: one tone written to both TX and RX; TX-only repeater tone lost on edit
+  Web baofeng-web.ts read only rxtone (bytes 8-9) and wrote it to rxtone and txtone; split tones could not be set and a TX-only tone was erased when the channel was edited. Fixed: both tones decoded/written, independent TX/RX editor for the uv17 protocol (20 profiles). Desktop uses CHIRP's uv17Pro driver and is unaffected.
+  Source: `github` github:ricktek954/newchirp#35
 
 ### 5RX
 
@@ -192,6 +201,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-c2a5 bug | awaiting_user | normal:** PSEARCH replies garbled on the first read (COM3), retry read 32 channels
   1.0.86, firmware DM32.01.L01.048. First read: PSEARCH answered with partial/garbled echoes (50 53 45 41 52 43 48, ff, 50 53 45 41 52 f3) and timed out; a read ~1 min later completed with 32 channels. Note: 'transfer from one radio to another'. Image attached, SHA-256 b94c9224463a3e0afc7d19a2fa5db5b6905d5e47162574f641504a7dcc6d069f.
   Source: `email` mailbox UID 1293
+- **#w-20261210-755c bug | fix_committed | normal:** Analog channel carrying DMR TX admit 'Always' stops every write
+  Windows 1.0.91, firmware DM36.NRFB.01.020, COM4: channel 1 (W4AC, FM) carried the DMR-only TX admit Always; prepare failed with 'Always is not valid for this setting'. Reproduced from the attached image (SHA-256 6a28b270aa0546b99aea7e2331f1b1c067bf4692a3d20416caa9e7b43c758410).
+  Source: `email` mailbox:UID 1378
 - **#24 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS. Read: Stock CHIRP driver; receive-only airband accepted. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:48
@@ -430,6 +442,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-cdba bug | awaiting_user | normal:** Read fails at GET_DEV_INFO: reply starts FE 00 instead of a GAIA FF 01 frame (firmware 0.9.6)
   Windows 1.0.86, COM13 (Bluetooth SPP), stock BTECH firmware 0.9.6: the first GAIA request FF 01 00 01 00 02 00 04 03 got 'fe 00 00 00' in 0.11 s and the stock CHIRP btech_uvpro driver (tested soft_ver 147) stopped with 'Unexpected data from radio (cmd 4): fe 00'. Upstream CHIRP fails the same way. Plan: REA the OEM app (BTECH UV Programmer, com.benshikj.ht.btech.ham 2.9.2.1) and build a NewChirp driver.
   Source: `email` mailbox UID 1281
+- **#w-20261209-2cd2 bug | fix_committed | high:** Writes refused on firmware 0.9.6: soft_ver 150 is not the tested 147
+  Reporter (same owner as w-20261206-cdba) read the active group over Bluetooth SPP COM26 on Windows 1.0.91, added a GMRS repeater and wrote one channel; CHIRP's driver refused because only soft_ver 147 is allowed.
+  Source: `email` mailbox:UID 1375
+- **#w-20261209-afca bug | fix_committed | high:** Live radio snapshot: tab restore and Discard changes fail with Unknown file format
+  A live radio's snapshot is CSV text in its .img file; read-image cannot identify it, so reopening the tab at start-up and Discard changes (also Undo last write) fail. Affects every live radio.
+  Source: `email` mailbox:UID 1376
 
 ## Connect Systems
 
@@ -472,6 +490,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-7200
 
+- **#w-20261210-c390 bug | awaiting_user | normal:** Linux 1.0.93: interface echoes but the radio never answers 1A 00
+  Debian 13, /dev/ttyUSB0: every echo probe returned the 6-byte echo; 1A 00 memory requests got the 9-byte echo plus one byte at 19200, 9600 and 4800, then Timeout. Points to the radio's CI-V address/baud settings; an earlier owner's radio answered 1A 00.
+  Source: `email` mailbox:UID 1381
 - **#52 maintenance | experimental | normal:** Current driver status
   Transport: Icom CI-V serial, 19200 8N1. Read: Corrected memory grammar. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:76
@@ -481,6 +502,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261126-bfc0 bug | closed | normal:** Read times out: no CI-V echo, no radio reply
   1.0.75 Windows COM3 (same cable as the reporter's IC-910): one stray byte, then no echo and no reply to 1a/00 at 66h. A CI-V interface that does not echo is usually not on a powered bus (radio off or cable not seated) or the USB adapter needs replugging. Asked for setup checks.
   Source: `email` mailbox:UID 1031
+
+### IC-7410
+
+- **#w-20261209-fb3d bug | fix_committed | normal:** Write stops with ord() expected a character: empty template memory 99
+  Linux 1.0.92 /dev/ttyUSB0: read of 3 channels worked; every write stopped. icomciv set_memory edits memory 99 (the IC-7410 _template) into the channel; empty 99 answers 00 99 FF and the 42-byte layout over 3 bytes fails at the name.
+  Source: `mailbox:UID 1371` 
 
 ### IC-746PRO
 
@@ -706,6 +733,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-0028 bug | released | normal:** + Channel opens the radio's last channel instead of a new one; Cancel still adds a channel
   Android 1.0.33, Explorer QRZ-1: + Channel opened channel 200 (in use), so editing would overwrite it; Cancel left a blank channel in the first empty slot. Reporter asks for the first empty channel or a choosable number.
   Source: `email` mailbox UID 1285
+- **#w-20261210-0aed enhancement | open | normal:** Save and reopen full radio images (.img) on Android
+  Forum topic 109 asks to save radio files on Android. The app already exports and imports CHIRP CSV via the Channels menu; the read image is only kept in a temp file and cannot be saved, so non-channel settings are lost. Requested: save/share the .img and reopen it.
+  Source: `forum` newchirp.net/forum/topic/109
 
 ### Android mobile
 
@@ -763,6 +793,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261203-5784 enhancement | released | normal:** Document tabs: several radios or files open at once, copy/paste between them
   Requested by email (Please add tabs; Joe) and forum (Managing multiple radios and using tabs?), both 2026-11-30. Explicit tabs only (New > New tab, Cmd/Ctrl+T); per-tab state and image files; shared clipboard. Earlier auto-tab version (37989cb42) was removed in a67709205.
   Source: `email` mailbox:UID1141
+
+### Linux arm64 (Raspberry Pi)
+
+- **#w-20261209-5c8c enhancement | open | low:** Linux arm64 build for Raspberry Pi OS (Trixie)
+  Request for a Raspberry Pi release. Linux packages are x64 only; needs linux-arm64 Flutter build and arm64 bundled Python on the Linux build host. Workaround: Web Programmer in Chromium.
+  Source: `github` github:ricktek954/newchirp#36
 
 ### Linux desktop
 
@@ -948,6 +984,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `release` desktop:8946cee13
 - **#w-20261207-d584 release | released | normal:** macOS 1.0.90 published
   Source 7db5dc7f8; FT-991 receive ranges, VX-3 multi-bank, 778UV handshake
+- **#w-20261209-ffad release | released | normal:** macOS 1.0.91 published (IC-41S read, FT-991A modes, 5RH Pro retry, TK-863G NAK retry)
+  Universal DMG, notarization 284c17ba-5dd9-4689-9edd-81e7aad488b0, SHA-256 fa75d65ef36aa2458b667591fa9eade5a47e8004daaa4a3ba36e109ba1ab94e8; API reports 1.0.91.
+  Source: `release` desktop:5f713ead8
 
 ### Upstream CHIRP
 
@@ -1248,6 +1287,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#90 bug | awaiting_user | normal:** No response to handshake
   NewChirp 1.0.57 received no response to the TYT handshake on Linux /dev/ttyUSB0. Confirm the cable model and whether the OEM CPS can read the radio.
   Source: `email` INBOX:738
+- **#w-20261210-8b8c bug | awaiting_user | normal:** macOS 1.0.91: no reply to the first UV99 frame (PL2303G cable)
+  macOS 13.4, /dev/cu.PL2303G-USBtoUART10: newchirp_ra89 got 0 of 36 bytes to the identify frame. Same symptom as #90, different owner. Needs OEM CPS confirmation and cable details.
+  Source: `email` mailbox:UID 1380
 - **#64 maintenance | experimental | normal:** Current driver status
   Transport: OEM addressed blocks, 57,600 8N1, DTR/RTS on. Read: 200 channels + core settings. Write: Yes, offline-tested. Settings: Core settings and startup text. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:88
@@ -1409,7 +1451,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### KG-805G
 
-- **#w-20261208-d92f bug | investigating | normal:** Read: Failed to read full block (67!=68)
+- **#w-20261208-d92f bug | awaiting_user | normal:** Read: Failed to read full block (67!=68)
   Windows 1.0.90 COM7, upstream CHIRP wouxun.py: identify and transfer mode OK, then one block came a byte short. Speaker-line cable; volume/quiet channel advice as for the KG-UV9D Plus.
   Source: `mailbox:UID 1361`
 
@@ -1418,6 +1460,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#49 maintenance | experimental | normal:** Current driver status
   Transport: Wouxun clone serial, 19200 8N1, DTR on, RTS on. Read: Yes, offline-tested. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:73
+
+### KG-935G
+
+- **#w-20261210-4039 bug | fix_committed | normal:** Read stops with 'index out of range': page arrived 2 bytes short after 0.55 s
+  Windows 1.0.91 COM3: after a 249-channel CSV write, two reads stopped near 0x0F00 with a 69/71-byte page; the bridge's 0.25 s read timeout cut off a radio pause. Image SHA-256 30bde5c45517cae75878ec2631cbc9685b1aa230032313070aebf7bf064422cc.
+  Source: `email` mailbox:UID 1379
 
 ### KG-Q10H
 
@@ -1549,6 +1597,10 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261208-362f bug | fix_committed | normal:** Read stops on a DATA-USB channel: mode not in CHIRP's list
   Windows 1.0.90 COM9: get_memory set Memory.mode to 'DATA-USB', which CHIRP rejects; any CW/RTTY/DATA/C4FM channel did the same.
   Source: `mailbox:UID 1355`
+  Source: `mailbox:UID 1355` 
+- **#w-20261210-ad2b bug | awaiting_user | normal:** Write stops after 3-7 memories
+  Same owner as UID 1355: a write of all memories stops after the third to seventh memory. No error text or trace yet; asked for the error report to see whether an SPR read, SPW ack or bitmap update times out.
+  Source: `email` mailbox:UID 1377
 - **#4 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu CAT serial, 4800-38400 auto-baud. Read: 117 live memories. Write: Known channel fields, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:28

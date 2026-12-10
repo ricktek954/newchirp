@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-10 11:26:16",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "FT-991A",
+  "occurred_at": "2026-12-09",
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1377",
+  "status": "awaiting_user",
+  "summary": "Same owner as UID 1355: a write of all memories stops after the third to seventh memory. No error text or trace yet; asked for the error report to see whether an SPR read, SPW ack or bitmap update times out.",
+  "title": "Write stops after 3-7 memories",
+  "uid": "w-20261210-ad2b"
+}

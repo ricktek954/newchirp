@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-10 11:05:21",
+  "kind": "enhancement",
+  "manufacturer": "NewChirp",
+  "model": "Android app",
+  "occurred_at": "2026-12-09",
+  "priority": "normal",
+  "reporter": "forum member",
+  "source": "forum",
+  "source_ref": "newchirp.net/forum/topic/109",
+  "status": "open",
+  "summary": "Forum topic 109 asks to save radio files on Android. The app already exports and imports CHIRP CSV via the Channels menu; the read image is only kept in a temp file and cannot be saved, so non-channel settings are lost. Requested: save/share the .img and reopen it.",
+  "title": "Save and reopen full radio images (.img) on Android",
+  "uid": "w-20261210-0aed"
+}

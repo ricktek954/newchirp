@@ -84,5 +84,57 @@ class ModelInfoTest(unittest.TestCase):
         self.assertTrue(self._info("Icom_IC-9700")["liveRadio"])
         self.assertFalse(self._info("Baofeng_UV-5R")["liveRadio"])
 
+class LiveSnapshotReadImageTest(unittest.TestCase):
+    """A live radio's saved snapshot is CSV text in a .img file. Reopening
+    the tab or Discard changes read it back with read-image, which stopped
+    with "Unknown file format" (BTECH UV-PRO report, mailbox UID 1376)."""
+
+    SNAPSHOT = (
+        "Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,"
+        "DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,"
+        "Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE\n"
+        "0,GMRS 15R,462.550000,+,5.000000,Tone,141.3,88.5,023,NN,023,"
+        "Tone->Tone,FM,5.00,,5.0W,,,,,\n"
+    )
+
+    def _read(self, image, *extra):
+        return subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "scripts/chirp_bridge.py"),
+                "--source", str(SOURCE),
+                "--vendor", str(VENDOR),
+                "--newchirp-driver-dir", str(ROOT / "drivers"),
+                "read-image", "--image", str(image), *extra,
+            ],
+            cwd=ROOT, check=False, capture_output=True, text=True, timeout=60,
+        )
+
+    def test_live_snapshot_opens_with_its_model(self):
+        with tempfile.TemporaryDirectory() as temp:
+            image = Path(temp) / "BTECH_UV-PRO.img"
+            image.write_text(self.SNAPSHOT)
+            result = self._read(image, "--model", "BTECH_UV-PRO")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            data = json.loads(result.stdout)
+            self.assertEqual(data["model"], "BTECH_UV-PRO")
+            self.assertEqual(
+                [(c["location"], c["name"]) for c in data["channels"]],
+                [(0, "GMRS 15R")],
+            )
+            # The live radio's own limits, not the generic CSV ones.
+            self.assertEqual(data["features"]["memoryEnd"], 29)
+            self.assertEqual(data["features"]["nameLength"], 10)
+
+    def test_model_is_only_a_fallback_for_live_radios(self):
+        with tempfile.TemporaryDirectory() as temp:
+            image = Path(temp) / "snapshot.img"
+            image.write_text(self.SNAPSHOT)
+            for extra in ((), ("--model", "Baofeng_UV-5R")):
+                result = self._read(image, *extra)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Unknown file format", result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

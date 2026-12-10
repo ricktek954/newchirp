@@ -1795,7 +1795,11 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     })
     imported;
     try {
-      imported = await _bridge.readImage(image, zone: zoneIndex);
+      imported = await _bridge.readImage(
+        image,
+        zone: zoneIndex,
+        model: _model,
+      );
     } catch (error) {
       if (mounted) await _showActionError(error);
       return;
@@ -2073,7 +2077,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
           }
         }
       } else if (image != null) {
-        final imported = await _bridge.readImage(image);
+        final imported = await _bridge.readImage(image, model: saved.model);
         channels = imported.channels;
         model = imported.model;
         firmware = imported.firmware;
@@ -4578,7 +4582,11 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       await File(last.backup).copy(restore);
       if (!mounted) return;
       succeeded = await _transferTask(context.l10n.writingProgress, () async {
-        final previous = await _bridge.readImage(restore, zone: last.zone);
+        final previous = await _bridge.readImage(
+          restore,
+          zone: last.zone,
+          model: last.model,
+        );
         final kept = previous.channels.map((c) => c.location).toSet();
         await _bridge.upload(
           model: last.model,
@@ -4703,7 +4711,11 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     }
     final zone = _channelImageBaseline?.zone;
     await _task(context.l10n.uiRestoringChannelsFromTheStoredRadio, () async {
-      final imported = await _bridge.readImage(image, zone: zone);
+      final imported = await _bridge.readImage(
+        image,
+        zone: zone,
+        model: _model,
+      );
       if (!mounted || _radioImage != image) return;
       _recordHistory();
       setState(() {

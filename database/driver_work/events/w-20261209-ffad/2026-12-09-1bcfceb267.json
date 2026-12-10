@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 16:57:27",
+  "details": "Universal DMG, notarization 284c17ba-5dd9-4689-9edd-81e7aad488b0, SHA-256 fa75d65ef36aa2458b667591fa9eade5a47e8004daaa4a3ba36e109ba1ab94e8; API reports 1.0.91.",
+  "event_type": "created",
+  "external_ref": "desktop:5f713ead8",
+  "item": "w-20261209-ffad",
+  "occurred_at": "2026-12-09",
+  "summary": "macOS 1.0.91 published (IC-41S read, FT-991A modes, 5RH Pro retry, TK-863G NAK retry)"
+}

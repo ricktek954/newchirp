@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 19:17:43",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:22824ca",
+  "item": "w-20261209-0848",
+  "occurred_at": "2026-12-09",
+  "summary": "Web fix: decode rxtone/txtone separately, write each, enable split TX/RX tone editor for uv17; new channels don't inherit template split tones; tests for TX-only preservation and split round-trip"
+}

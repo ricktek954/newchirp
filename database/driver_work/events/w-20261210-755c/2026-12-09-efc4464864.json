@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-10 11:26:15",
+  "details": "Windows 1.0.91, firmware DM36.NRFB.01.020, COM4: channel 1 (W4AC, FM) carried the DMR-only TX admit Always; prepare failed with 'Always is not valid for this setting'. Reproduced from the attached image (SHA-256 6a28b270aa0546b99aea7e2331f1b1c067bf4692a3d20416caa9e7b43c758410).",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1378",
+  "item": "w-20261210-755c",
+  "occurred_at": "2026-12-09",
+  "summary": "Analog channel carrying DMR TX admit 'Always' stops every write"
+}

@@ -1,28 +1,28 @@
 ---
-description: 'Top-level OKF summary: 270 concepts across 13 domains and 13 modules'
+description: 'Top-level OKF summary: 271 concepts across 13 domains and 13 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-09T03:33:36Z'
+timestamp: '2026-12-10T11:21:19Z'
 title: okf_bundle_scripts — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle_scripts — Knowledge Summary
 
-> OKF v0.2 bundle | 270 concepts | 13 domains | 13 modules
+> OKF v0.2 bundle | 271 concepts | 13 domains | 13 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 242 |
+| Function | 243 |
 | Class | 15 |
 | Module | 13 |
 
 | Language | Concepts |
 |----------|----------|
-| python | 270 |
+| python | 271 |
 
 ## Domain Map
 
@@ -44,9 +44,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 
 - [check_private_data](check_private_data/index.md) (4 concepts) — Fail when private email addresses or local build paths are tracked.
 
-### [chirp_bridge.py](chirp_bridge.py/index.md) — 113 concepts
+### [chirp_bridge.py](chirp_bridge.py/index.md) — 114 concepts
 
-- [chirp_bridge](chirp_bridge/index.md) (113 concepts) — Small JSON boundary between NewChirp and the audited CHIRP driver tree.
+- [chirp_bridge](chirp_bridge/index.md) (114 concepts) — Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 
 ### [driver_work.py](driver_work.py/index.md) — 32 concepts
 
@@ -93,6 +93,7 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [external_memory_owner](/chirp_bridge/external_memory_owner.md) | Function | `chirp_bridge.py` | Return the object that loads and stores a channel's metadata… |
 | [memory_with_extras](/chirp_bridge/memory_with_extras.md) | Function | `chirp_bridge.py` | Load a channel plus CHIRP's metadata-backed fields such as c… |
 | [extra_field_doc](/chirp_bridge/extra_field_doc.md) | Function | `chirp_bridge.py` | Return CHIRP's documentation or a concise fallback for commo… |
+| [apply_json](/chirp_bridge/apply_json.md) | Function | `chirp_bridge.py` | Apply a channel's JSON fields to a memory; return the locked… |
 | [prepare_upload_channels](/chirp_bridge/prepare_upload_channels.md) | Function | `chirp_bridge.py` | Validate and apply imported channels without touching invali… |
 | [emit_progress](/chirp_bridge/emit_progress.md) | Function | `chirp_bridge.py` | Send structured transfer progress without touching the JSON … |
 | [download_decode_error_message](/chirp_bridge/download_decode_error_message.md) | Function | `chirp_bridge.py` | Explain a post-download map failure without losing the saved… |
@@ -105,7 +106,6 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [_live_readback](/chirp_bridge/live_readback.md) | Function | `chirp_bridge.py` | Read a written channel back, retrying a mismatch or a failed… |
 | [verify_live_write](/chirp_bridge/verify_live_write.md) | Function | `chirp_bridge.py` | Read back live memories so a rejected write cannot report su… |
 | [TracedSerial](/chirp_bridge/TracedSerial.md) | Class | `chirp_bridge.py` | Delegate a serial port while recording sanitized CAT transac… |
-| [_subdevice_index](/chirp_bridge/subdevice_index.md) | Function | `chirp_bridge.py` | Position of [radio] among [parent]'s subdevices (0 if not fo… |
 
 ## Usage with OpenCode
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 17:10:25",
+  "details": "Linux 1.0.92 /dev/ttyUSB0: read of 3 channels worked; every write stopped. icomciv set_memory edits memory 99 (the IC-7410 _template) into the channel; empty 99 answers 00 99 FF and the 42-byte layout over 3 bytes fails at the name.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1371",
+  "item": "w-20261209-fb3d",
+  "occurred_at": "2026-12-09",
+  "summary": "Write stops with ord() expected a character: empty template memory 99"
+}
