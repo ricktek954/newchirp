@@ -727,6 +727,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-0028 bug | released | normal:** + Channel opens the radio's last channel instead of a new one; Cancel still adds a channel
   Android 1.0.33, Explorer QRZ-1: + Channel opened channel 200 (in use), so editing would overwrite it; Cancel left a blank channel in the first empty slot. Reporter asks for the first empty channel or a choosable number.
   Source: `email` mailbox UID 1285
+- **#w-20261210-0aed enhancement | open | normal:** Save and reopen full radio images (.img) on Android
+  Forum topic 109 asks to save radio files on Android. The app already exports and imports CHIRP CSV via the Channels menu; the read image is only kept in a temp file and cannot be saved, so non-channel settings are lost. Requested: save/share the .img and reopen it.
+  Source: `forum` newchirp.net/forum/topic/109
 
 ### Android mobile
 
