@@ -201,7 +201,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-c2a5 bug | awaiting_user | normal:** PSEARCH replies garbled on the first read (COM3), retry read 32 channels
   1.0.86, firmware DM32.01.L01.048. First read: PSEARCH answered with partial/garbled echoes (50 53 45 41 52 43 48, ff, 50 53 45 41 52 f3) and timed out; a read ~1 min later completed with 32 channels. Note: 'transfer from one radio to another'. Image attached, SHA-256 b94c9224463a3e0afc7d19a2fa5db5b6905d5e47162574f641504a7dcc6d069f.
   Source: `email` mailbox UID 1293
-- **#w-20261210-755c bug | released | normal:** Analog channel carrying DMR TX admit 'Always' stops every write
+- **#w-20261210-755c bug | fix_committed | normal:** Analog channel carrying DMR TX admit 'Always' stops every write
   Windows 1.0.91, firmware DM36.NRFB.01.020, COM4: channel 1 (W4AC, FM) carried the DMR-only TX admit Always; prepare failed with 'Always is not valid for this setting'. Reproduced from the attached image (SHA-256 6a28b270aa0546b99aea7e2331f1b1c067bf4692a3d20416caa9e7b43c758410).
   Source: `email` mailbox:UID 1378
 - **#24 maintenance | experimental | normal:** Current driver status
@@ -442,10 +442,10 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-cdba bug | awaiting_user | normal:** Read fails at GET_DEV_INFO: reply starts FE 00 instead of a GAIA FF 01 frame (firmware 0.9.6)
   Windows 1.0.86, COM13 (Bluetooth SPP), stock BTECH firmware 0.9.6: the first GAIA request FF 01 00 01 00 02 00 04 03 got 'fe 00 00 00' in 0.11 s and the stock CHIRP btech_uvpro driver (tested soft_ver 147) stopped with 'Unexpected data from radio (cmd 4): fe 00'. Upstream CHIRP fails the same way. Plan: REA the OEM app (BTECH UV Programmer, com.benshikj.ht.btech.ham 2.9.2.1) and build a NewChirp driver.
   Source: `email` mailbox UID 1281
-- **#w-20261209-2cd2 bug | released | high:** Writes refused on firmware 0.9.6: soft_ver 150 is not the tested 147
+- **#w-20261209-2cd2 bug | fix_committed | high:** Writes refused on firmware 0.9.6: soft_ver 150 is not the tested 147
   Reporter (same owner as w-20261206-cdba) read the active group over Bluetooth SPP COM26 on Windows 1.0.91, added a GMRS repeater and wrote one channel; CHIRP's driver refused because only soft_ver 147 is allowed.
   Source: `email` mailbox:UID 1375
-- **#w-20261209-afca bug | released | high:** Live radio snapshot: tab restore and Discard changes fail with Unknown file format
+- **#w-20261209-afca bug | fix_committed | high:** Live radio snapshot: tab restore and Discard changes fail with Unknown file format
   A live radio's snapshot is CSV text in its .img file; read-image cannot identify it, so reopening the tab at start-up and Discard changes (also Undo last write) fail. Affects every live radio.
   Source: `email` mailbox:UID 1376
 
@@ -505,7 +505,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-7410
 
-- **#w-20261209-fb3d bug | released | normal:** Write stops with ord() expected a character: empty template memory 99
+- **#w-20261209-fb3d bug | fix_committed | normal:** Write stops with ord() expected a character: empty template memory 99
   Linux 1.0.92 /dev/ttyUSB0: read of 3 channels worked; every write stopped. icomciv set_memory edits memory 99 (the IC-7410 _template) into the channel; empty 99 answers 00 99 FF and the 42-byte layout over 3 bytes fails at the name.
   Source: `mailbox:UID 1371` 
 
@@ -1448,7 +1448,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### KG-935G
 
-- **#w-20261210-4039 bug | released | normal:** Read stops with 'index out of range': page arrived 2 bytes short after 0.55 s
+- **#w-20261210-4039 bug | fix_committed | normal:** Read stops with 'index out of range': page arrived 2 bytes short after 0.55 s
   Windows 1.0.91 COM3: after a 249-channel CSV write, two reads stopped near 0x0F00 with a 69/71-byte page; the bridge's 0.25 s read timeout cut off a radio pause. Image SHA-256 30bde5c45517cae75878ec2631cbc9685b1aa230032313070aebf7bf064422cc.
   Source: `email` mailbox:UID 1379
 
