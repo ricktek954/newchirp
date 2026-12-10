@@ -2509,4 +2509,62 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get undoWriteUnavailable =>
       'Annuler nécessite le même modèle de radio et le même port que la dernière écriture.';
+
+  @override
+  String get channelsNeedAttentionTitle => 'Canaux à vérifier';
+
+  @override
+  String get editChannel => 'Modifier le canal';
+
+  @override
+  String channelIssueTitle(String channel, String name) {
+    return '$channel — $name';
+  }
+
+  @override
+  String channelIssuesTooltip(String channel, String issues) {
+    return '$channel : $issues';
+  }
+
+  @override
+  String channelIssuesDoubleClick(String issues) {
+    return '$issues\nDouble-cliquez pour modifier le canal.';
+  }
+
+  @override
+  String get channelLibraryCompatibilityUnchecked =>
+      'La compatibilité avec la radio n\'a pas été vérifiée. Sélectionnez une radio et chargez son image pour vérifier les modes, les fréquences et la longueur des noms.';
+
+  @override
+  String channelLibraryNeedsAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count canaux sont à vérifier.',
+      one: '1 canal est à vérifier.',
+    );
+    return '$_temp0 Vérifiez les problèmes avant l\'écriture ; les canaux incompatibles ne peuvent pas être programmés.';
+  }
+
+  @override
+  String repeaterCannotAdd(String name, String issues) {
+    return 'Impossible d\'ajouter $name : $issues';
+  }
+
+  @override
+  String repeaterRadioCompatibility(String radio, String modes) {
+    return 'Radio sélectionnée : $radio. Modes pris en charge : $modes. Les résultats incompatibles sont désactivés et indiquent la raison.';
+  }
+
+  @override
+  String get currentRadio => 'radio actuelle';
+
+  @override
+  String get repeaterCompatibilityUnchecked =>
+      'La compatibilité avec la radio n\'a pas encore été vérifiée. Chargez une image de la radio pour vérifier ces résultats.';
+
+  @override
+  String repeaterNotCompatible(String issues) {
+    return 'Incompatible : $issues';
+  }
 }

@@ -2500,4 +2500,62 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get undoWriteUnavailable =>
       'Deshacer necesita el mismo modelo de radio y puerto que la última escritura.';
+
+  @override
+  String get channelsNeedAttentionTitle => 'Canales que requieren atención';
+
+  @override
+  String get editChannel => 'Editar canal';
+
+  @override
+  String channelIssueTitle(String channel, String name) {
+    return '$channel — $name';
+  }
+
+  @override
+  String channelIssuesTooltip(String channel, String issues) {
+    return '$channel: $issues';
+  }
+
+  @override
+  String channelIssuesDoubleClick(String issues) {
+    return '$issues\nHaga doble clic para editar el canal.';
+  }
+
+  @override
+  String get channelLibraryCompatibilityUnchecked =>
+      'No se ha comprobado la compatibilidad con la radio. Seleccione una radio y cargue su imagen para comprobar modos, frecuencias y límites de nombre.';
+
+  @override
+  String channelLibraryNeedsAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count canales requieren atención.',
+      one: '1 canal requiere atención.',
+    );
+    return '$_temp0 Revise los problemas antes de escribir; los canales incompatibles no se pueden programar.';
+  }
+
+  @override
+  String repeaterCannotAdd(String name, String issues) {
+    return 'No se puede añadir $name: $issues';
+  }
+
+  @override
+  String repeaterRadioCompatibility(String radio, String modes) {
+    return 'Radio seleccionada: $radio. Modos admitidos: $modes. Los resultados incompatibles están desactivados y muestran el motivo.';
+  }
+
+  @override
+  String get currentRadio => 'radio actual';
+
+  @override
+  String get repeaterCompatibilityUnchecked =>
+      'Aún no se ha comprobado la compatibilidad con la radio. Cargue una imagen de la radio para comprobar estos resultados.';
+
+  @override
+  String repeaterNotCompatible(String issues) {
+    return 'No compatible: $issues';
+  }
 }

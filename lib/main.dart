@@ -2421,14 +2421,17 @@ class _NewChirpHomeState extends State<NewChirpHome> {
               children: [
                 SelectableText(
                   presentation.summary,
-                  style: Theme.of(context).textTheme.titleMedium
-                      ?.copyWith(fontWeight: FontWeight.w600, height: 1.35),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    height: 1.35,
+                  ),
                 ),
                 if (presentation.technical != null) ...[
                   const SizedBox(height: 12),
                   Theme(
-                    data: Theme.of(context)
-                        .copyWith(dividerColor: Colors.transparent),
+                    data: Theme.of(
+                      context,
+                    ).copyWith(dividerColor: Colors.transparent),
                     child: ExpansionTile(
                       tilePadding: EdgeInsets.zero,
                       childrenPadding: const EdgeInsets.only(top: 4, bottom: 8),
@@ -2986,7 +2989,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     final location = await showDialog<int>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Channels that need attention'),
+        title: Text(context.l10n.channelsNeedAttentionTitle),
         content: SizedBox(
           width: 620,
           height: 360,
@@ -2998,13 +3001,18 @@ class _NewChirpHomeState extends State<NewChirpHome> {
               return ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: Text(
-                  'Channel ${problem.channel.location} — ${problem.channel.name}',
+                  context.l10n.channelIssueTitle(
+                    context.l10n.uiChannel(
+                      channelNumberLabel(_model, problem.channel.location),
+                    ),
+                    problem.channel.name,
+                  ),
                 ),
                 subtitle: Text(problem.issues.join('\n')),
                 trailing: TextButton(
                   onPressed: () =>
                       Navigator.pop(context, problem.channel.location),
-                  child: const Text('Edit channel'),
+                  child: Text(context.l10n.editChannel),
                 ),
               );
             },
@@ -3013,7 +3021,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Close'),
+            child: Text(context.l10n.close),
           ),
         ],
       ),
@@ -4672,8 +4680,9 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       _lastWrite = null;
       _dirty = true;
     });
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(context.l10n.undoWriteDone)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(context.l10n.undoWriteDone)));
   }
 
   /// Shows the driver's instructions before a read or write; true when the user continues.
@@ -5459,14 +5468,16 @@ class _NewChirpHomeState extends State<NewChirpHome> {
             children: [
               Text(
                 context.l10n.welcomeTitle,
-                style: Theme.of(context).textTheme.headlineMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               const SizedBox(height: 8),
               Text(
                 context.l10n.welcomeSubtitle,
-                style: Theme.of(context).textTheme.bodyLarge
-                    ?.copyWith(color: Colors.black54),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(color: Colors.black54),
               ),
               const SizedBox(height: 24),
               LayoutBuilder(
@@ -6019,7 +6030,8 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                                 context: context,
                                 applicationName: 'NewChirp',
                                 applicationVersion: _newChirpVersion,
-                                applicationLegalese: 'CHIRP is licensed under GPL-3.0-or-later. NewChirp is not affiliated with or endorsed by the CHIRP project.',
+                                applicationLegalese:
+                                    'CHIRP is licensed under GPL-3.0-or-later. NewChirp is not affiliated with or endorsed by the CHIRP project.',
                               ),
                               icon: const Icon(Icons.description_outlined),
                               label: Text(context.l10n.viewLicenses),
@@ -7291,21 +7303,26 @@ class _NewChirpHomeState extends State<NewChirpHome> {
             children: [
               Text(
                 plan.title,
-                style: Theme.of(context).textTheme.headlineSmall
-                    ?.copyWith(color: green, fontWeight: FontWeight.w700),
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  color: green,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               const SizedBox(height: 5),
               Text(
                 plan.subtitle,
-                style: Theme.of(context).textTheme.bodyMedium
-                    ?.copyWith(color: muted),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: muted),
               ),
               for (final group in plan.groups) ...[
                 const SizedBox(height: 18),
                 Text(
                   group.title,
-                  style: Theme.of(context).textTheme.titleMedium
-                      ?.copyWith(color: green, fontWeight: FontWeight.w700),
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    color: green,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(group.note, style: const TextStyle(color: muted)),
@@ -7653,14 +7670,17 @@ class _NewChirpHomeState extends State<NewChirpHome> {
             children: [
               Text(
                 context.l10n.uiGmrsFrsFrequencyReference,
-                style: Theme.of(context).textTheme.headlineSmall
-                    ?.copyWith(color: green, fontWeight: FontWeight.w700),
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  color: green,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               const SizedBox(height: 5),
               Text(
                 context.l10n.uiUnitedStatesPartChannelPlanColor,
-                style: Theme.of(context).textTheme.bodyMedium
-                    ?.copyWith(color: muted),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(color: muted),
               ),
               const SizedBox(height: 14),
               Wrap(
@@ -7730,8 +7750,10 @@ class _NewChirpHomeState extends State<NewChirpHome> {
               const SizedBox(height: 20),
               Text(
                 context.l10n.uiRepeaterPairsGmrsOnly,
-                style: Theme.of(context).textTheme.titleLarge
-                    ?.copyWith(color: green, fontWeight: FontWeight.w700),
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                  color: green,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               const SizedBox(height: 8),
               Card(
@@ -7971,14 +7993,16 @@ class _NewChirpHomeState extends State<NewChirpHome> {
               children: [
                 Text(
                   context.l10n.navRadioSettings,
-                  style: Theme.of(context).textTheme.headlineSmall
-                      ?.copyWith(fontWeight: FontWeight.w700),
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   context.l10n.settingsIntro,
-                  style: Theme.of(context).textTheme.bodyLarge
-                      ?.copyWith(color: Colors.black54),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyLarge?.copyWith(color: Colors.black54),
                 ),
                 const SizedBox(height: 20),
                 Card(
@@ -8205,14 +8229,16 @@ class _NewChirpHomeState extends State<NewChirpHome> {
             children: [
               Text(
                 context.l10n.navRadioConnection,
-                style: Theme.of(context).textTheme.headlineSmall
-                    ?.copyWith(fontWeight: FontWeight.w700),
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               const SizedBox(height: 6),
               Text(
                 context.l10n.connIntro,
-                style: Theme.of(context).textTheme.bodyLarge
-                    ?.copyWith(color: Colors.black54),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge?.copyWith(color: Colors.black54),
               ),
               const SizedBox(height: 20),
               if (_chirpModuleName != null) ...[
@@ -10742,8 +10768,9 @@ class _RepeaterBookDialogState extends State<RepeaterBookDialog> {
         ? _country
         : '$_state, $_country';
     final radius = double.tryParse(_distanceController.text.trim());
-    final zip = RegExp(r'^\d{5}(?:-\d{4})?$')
-        .hasMatch(_filterController.text.trim());
+    final zip = RegExp(
+      r'^\d{5}(?:-\d{4})?$',
+    ).hasMatch(_filterController.text.trim());
     final effectiveRadius = radius == null && zip ? 50.0 : radius;
     final km = effectiveRadius?.toStringAsFixed(
       effectiveRadius == effectiveRadius.roundToDouble() ? 0 : 1,
@@ -10962,7 +10989,10 @@ class _RepeaterBookDialogState extends State<RepeaterBookDialog> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Cannot add ${result.channel.name}: ${issues.join(' ')}',
+            context.l10n.repeaterCannotAdd(
+              result.channel.name,
+              issues.join(' '),
+            ),
           ),
         ),
       );
@@ -11195,16 +11225,17 @@ class _RepeaterBookDialogState extends State<RepeaterBookDialog> {
                           if (widget.capabilities != null) ...[
                             const SizedBox(height: 6),
                             Text(
-                              'Selected radio: ${widget.radioModel?.replaceAll('_', ' ') ?? 'current radio'}. '
-                              'Supported modes: ${widget.capabilities!.modes.join(', ')}. '
-                              'Incompatible results are disabled and show the reason.',
+                              context.l10n.repeaterRadioCompatibility(
+                                widget.radioModel == null
+                                    ? context.l10n.currentRadio
+                                    : displayRadioModelName(widget.radioModel!),
+                                widget.capabilities!.modes.join(', '),
+                              ),
                               key: const Key('repeater-radio-compatibility'),
                             ),
                           ] else if (widget.radioModel != null) ...[
                             const SizedBox(height: 6),
-                            const Text(
-                              'Radio compatibility has not been checked yet. Load a radio image to check these results.',
-                            ),
+                            Text(context.l10n.repeaterCompatibilityUnchecked),
                           ],
                           const SizedBox(height: 14),
                           if (_enableMyGmrsDirectory) ...[
@@ -11806,11 +11837,14 @@ class _RepeaterBookDialogState extends State<RepeaterBookDialog> {
                                                   ),
                                                   if (issues.isNotEmpty)
                                                     Text(
-                                                      'Not compatible: ${issues.join(' ')}',
+                                                      context.l10n
+                                                          .repeaterNotCompatible(
+                                                            issues.join(' '),
+                                                          ),
                                                       style: TextStyle(
-                                                        color: Theme.of(context)
-                                                            .colorScheme
-                                                            .error,
+                                                        color: Theme.of(
+                                                          context,
+                                                        ).colorScheme.error,
                                                       ),
                                                     ),
                                                 ],
@@ -12812,7 +12846,7 @@ class _ChannelTableState extends State<_ChannelTable> {
               message: isCleared
                   ? context.l10n.uiEmptyMemorySlotDoubleClickTo
                   : needsAttention
-                  ? '${issues.join('\n')}\nDouble-click to edit channel.'
+                  ? context.l10n.channelIssuesDoubleClick(issues.join('\n'))
                   : context.l10n.uiDoubleClickToEditChannel,
               child: InkWell(
                 onDoubleTap: () => widget.onOpen(entry.key),
@@ -12911,8 +12945,16 @@ class _ChannelTableState extends State<_ChannelTable> {
                                     Padding(
                                       padding: const EdgeInsets.only(right: 6),
                                       child: Tooltip(
-                                        message:
-                                            'Channel ${entry.key}: ${issues.join('\n')}',
+                                        message: context.l10n
+                                            .channelIssuesTooltip(
+                                              context.l10n.uiChannel(
+                                                channelNumberLabel(
+                                                  widget.radioModel,
+                                                  entry.key,
+                                                ),
+                                              ),
+                                              issues.join('\n'),
+                                            ),
                                         child: Icon(
                                           Icons.warning_amber_rounded,
                                           key: ValueKey(
