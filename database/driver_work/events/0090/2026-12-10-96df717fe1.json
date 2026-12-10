@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-10 11:26:22",
+  "details": "",
+  "event_type": "note",
+  "external_ref": "mailbox:UID 1380",
+  "item": "90",
+  "occurred_at": "2026-12-10",
+  "summary": "Second owner, same symptom on macOS 1.0.91 with PL2303G cable: tracked as w-20261210-8b8c"
+}

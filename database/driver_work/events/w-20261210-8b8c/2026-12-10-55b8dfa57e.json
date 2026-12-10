@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-10 11:26:16",
+  "details": "macOS 13.4, /dev/cu.PL2303G-USBtoUART10: newchirp_ra89 got 0 of 36 bytes to the identify frame. Same symptom as #90, different owner. Needs OEM CPS confirmation and cable details.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1380",
+  "item": "w-20261210-8b8c",
+  "occurred_at": "2026-12-10",
+  "summary": "macOS 1.0.91: no reply to the first UV99 frame (PL2303G cable)"
+}

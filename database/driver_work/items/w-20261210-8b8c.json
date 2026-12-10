@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-10 11:26:16",
+  "kind": "bug",
+  "manufacturer": "Retevis",
+  "model": "RA89",
+  "occurred_at": "2026-12-10",
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1380",
+  "status": "investigating",
+  "summary": "macOS 13.4, /dev/cu.PL2303G-USBtoUART10: newchirp_ra89 got 0 of 36 bytes to the identify frame. Same symptom as #90, different owner. Needs OEM CPS confirmation and cable details.",
+  "title": "macOS 1.0.91: no reply to the first UV99 frame (PL2303G cable)",
+  "uid": "w-20261210-8b8c"
+}

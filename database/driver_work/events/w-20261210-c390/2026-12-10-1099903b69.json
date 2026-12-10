@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-10 11:26:16",
+  "details": "Debian 13, /dev/ttyUSB0: every echo probe returned the 6-byte echo; 1A 00 memory requests got the 9-byte echo plus one byte at 19200, 9600 and 4800, then Timeout. Points to the radio's CI-V address/baud settings; an earlier owner's radio answered 1A 00.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1381",
+  "item": "w-20261210-c390",
+  "occurred_at": "2026-12-10",
+  "summary": "Linux 1.0.93: interface echoes but the radio never answers 1A 00"
+}

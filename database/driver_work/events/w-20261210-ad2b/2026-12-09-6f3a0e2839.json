@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-10 11:26:16",
+  "details": "Same owner as UID 1355: a write of all memories stops after the third to seventh memory. No error text or trace yet; asked for the error report to see whether an SPR read, SPW ack or bitmap update times out.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1377",
+  "item": "w-20261210-ad2b",
+  "occurred_at": "2026-12-09",
+  "summary": "Write stops after 3-7 memories"
+}
