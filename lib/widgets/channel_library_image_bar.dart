@@ -43,11 +43,11 @@ class ChannelLibraryImageBar extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (!compatibilityChecked)
-              const Padding(
-                padding: EdgeInsets.only(bottom: 8),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
                 child: Text(
-                  'Radio compatibility has not been checked. Select a radio and load its image to check modes, frequencies and name limits.',
-                  key: Key('channel-library-compatibility-unknown'),
+                  context.l10n.channelLibraryCompatibilityUnchecked,
+                  key: const Key('channel-library-compatibility-unknown'),
                   style: TextStyle(color: Color(0xFF9B5B18)),
                 ),
               ),
@@ -61,15 +61,14 @@ class ChannelLibraryImageBar extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      '$issueCount ${issueCount == 1 ? 'channel needs' : 'channels need'} attention. '
-                      'Review the issues before writing; incompatible channels cannot be programmed.',
+                      context.l10n.channelLibraryNeedsAttention(issueCount),
                       key: const Key('channel-library-write-issues'),
                     ),
                   ),
                   TextButton(
                     key: const Key('channel-library-review-issues'),
                     onPressed: onReviewIssues,
-                    child: const Text('Review channels'),
+                    child: Text(context.l10n.reviewChannels),
                   ),
                 ],
               ),

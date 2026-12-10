@@ -2470,4 +2470,62 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get undoWriteUnavailable =>
       'Undo needs the same radio model and port as the last write.';
+
+  @override
+  String get channelsNeedAttentionTitle => 'Channels that need attention';
+
+  @override
+  String get editChannel => 'Edit channel';
+
+  @override
+  String channelIssueTitle(String channel, String name) {
+    return '$channel — $name';
+  }
+
+  @override
+  String channelIssuesTooltip(String channel, String issues) {
+    return '$channel: $issues';
+  }
+
+  @override
+  String channelIssuesDoubleClick(String issues) {
+    return '$issues\nDouble-click to edit channel.';
+  }
+
+  @override
+  String get channelLibraryCompatibilityUnchecked =>
+      'Radio compatibility has not been checked. Select a radio and load its image to check modes, frequencies and name limits.';
+
+  @override
+  String channelLibraryNeedsAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count channels need attention.',
+      one: '1 channel needs attention.',
+    );
+    return '$_temp0 Review the issues before writing; incompatible channels cannot be programmed.';
+  }
+
+  @override
+  String repeaterCannotAdd(String name, String issues) {
+    return 'Cannot add $name: $issues';
+  }
+
+  @override
+  String repeaterRadioCompatibility(String radio, String modes) {
+    return 'Selected radio: $radio. Supported modes: $modes. Incompatible results are disabled and show the reason.';
+  }
+
+  @override
+  String get currentRadio => 'current radio';
+
+  @override
+  String get repeaterCompatibilityUnchecked =>
+      'Radio compatibility has not been checked yet. Load a radio image to check these results.';
+
+  @override
+  String repeaterNotCompatible(String issues) {
+    return 'Not compatible: $issues';
+  }
 }
