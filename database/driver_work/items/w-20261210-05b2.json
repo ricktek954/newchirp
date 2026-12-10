@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-10 20:28:41",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-5RM Plus v2",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1388",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.92 COM11: not one byte back to any handshake across three models. Cable/port suspected.",
+  "title": "No response on COM11 with UV-5R Mini, UV-5R and UV-5RM Plus v2 models",
+  "uid": "w-20261210-05b2"
+}

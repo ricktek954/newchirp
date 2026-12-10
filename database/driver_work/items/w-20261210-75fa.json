@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-10 20:28:41",
+  "kind": "bug",
+  "manufacturer": "Icom",
+  "model": "IC-7100",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1387",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.92 COM23: Icom IC-7000 selected (address 70), notes say IC-7100; no CI-V echo or reply. COM22 not present first. Asked to select IC-7100.",
+  "title": "IC-7100 read with the IC-7000 model selected",
+  "uid": "w-20261210-75fa"
+}

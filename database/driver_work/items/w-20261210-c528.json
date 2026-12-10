@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-10 20:28:31",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "FT-991",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1395",
+  "status": "awaiting_user",
+  "summary": "macOS 1.0.92: three 21-channel writes completed and verified; the next read returned them at memories 2-22. Tab reopen failed ('NoneType' object has no attribute 'timeout'); snapshot held CSVRadio's sample channel 0.",
+  "title": "Writes report complete but owner sees nothing on the radio; tab reopen fails",
+  "uid": "w-20261210-c528"
+}

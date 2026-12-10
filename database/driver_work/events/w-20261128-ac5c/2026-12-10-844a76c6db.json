@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-10 20:28:30",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:4f4d20582",
+  "item": "w-20261128-ac5c",
+  "occurred_at": "2026-12-10",
+  "summary": "Frequencies used as stored (whole hertz); all 128 slots (93 used) decode identically from the NewChirp read and the CS-41S backup. Write still disabled."
+}

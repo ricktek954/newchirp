@@ -381,6 +381,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261119-d555 bug | fix_committed | high:** Writes to zones 2-3 reported in zone 1
   Reporter (first v2 hardware read) says frequencies written in zone 2 or 3 land in zone 1, and edits cannot span zones before a write. Offline bridge replay places a zone 2 edit at channel 65 and CPS V1.17 uses the same zone*64+slot IDs. Added EnZone (0x73 bit 2) handling; need the reporter's image and what the radio shows.
   Source: `email` INBOX:807
+- **#w-20261210-05b2 bug | awaiting_user | normal:** No response on COM11 with UV-5R Mini, UV-5R and UV-5RM Plus v2 models
+  Windows 1.0.92 COM11: not one byte back to any handshake across three models. Cable/port suspected.
+  Source: `email` mailbox:UID 1388
 
 ### UV-5RM Pro
 
@@ -448,6 +451,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261209-afca bug | fix_committed | high:** Live radio snapshot: tab restore and Discard changes fail with Unknown file format
   A live radio's snapshot is CSV text in its .img file; read-image cannot identify it, so reopening the tab at start-up and Discard changes (also Undo last write) fail. Affects every live radio.
   Source: `email` mailbox:UID 1376
+- **#w-20261210-55c4 bug | fix_committed | high:** 0.9.6 writes: erase of an empty slot fails read-back; live write refuses power '50W'
+  Windows 1.0.92 COM26 (same owner as w-20261209-2cd2). Erasing empty memory 0 wrote zeros and read back bit 0x04 of byte 13 (restored and verified). Any channel at memory 0 stopped with Refused: power level '50W': the live adapter's CSV store renames power levels by watts.
+  Source: `email` mailbox:UID 1390
 
 ## Connect Systems
 
@@ -484,6 +490,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#73 bug | fix_committed | high:** Unknown CI-V mode aborts download
   Display reserved modes as read-only and block upload before I/O.
   Source: `email triage` 2026-11-16
+- **#w-20261210-75fa bug | awaiting_user | normal:** IC-7100 read with the IC-7000 model selected
+  Windows 1.0.92 COM23: Icom IC-7000 selected (address 70), notes say IC-7100; no CI-V echo or reply. COM22 not present first. Asked to select IC-7100.
+  Source: `email` mailbox:UID 1387
 - **#53 maintenance | experimental | normal:** Current driver status
   Transport: Icom CI-V serial, auto-baud. Read: Opaque mode bytes decode read-only. Write: Disabled for opaque channels. Settings: Stock IC-7100 settings. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:77
@@ -505,7 +514,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-7410
 
-- **#w-20261209-fb3d bug | fix_committed | normal:** Write stops with ord() expected a character: empty template memory 99
+- **#w-20261209-fb3d bug | closed | normal:** Write stops with ord() expected a character: empty template memory 99
   Linux 1.0.92 /dev/ttyUSB0: read of 3 channels worked; every write stopped. icomciv set_memory edits memory 99 (the IC-7410 _template) into the channel; empty 99 answers 00 99 FF and the 42-byte layout over 3 bytes fails at the name.
   Source: `mailbox:UID 1371` 
 
@@ -663,6 +672,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#17 maintenance | experimental | normal:** Current driver status
   Transport: KPG-76D clone serial, 9600 8E2 with OEM baud fallback. Read: 128 channels + full 32 KiB image, offline-tested. Write: Disabled. Settings: Hidden. Ledger status: Experimental read-only.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:41
+
+### TM-D700
+
+- **#w-20261210-16f8 bug | awaiting_user | normal:** No reply to ID on COM1
+  Windows 10 1.0.90, COM1 (French UI): CR and ID sent four times, no byte back. Likely port/cable or TNC mode.
+  Source: `email` mailbox:UID 1384
 
 ### TM-D710P / TM-D710GP
 
@@ -1357,6 +1372,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-8502 bug | awaiting_user | normal:** macOS Bluetooth: no response on cu.TD-H9-4545 (worked before)
   1.0.87, macOS 26.7.1. One 7-byte request, no reply after 1 s. No TD-H8/TD-H9 transport change between 1.0.86 and 1.0.87; likely a Bluetooth link/pairing issue.
   Source: `email` mailbox UID 1306
+- **#w-20261210-e989 bug | fix_committed | normal:** TD-H9 GMRS selected as TD-H9: write stops with raw identity mismatch
+  macOS 1.0.92 FTDI cable: radio answered TDH9...G (GMRS); plain TD-H9 selected. Read worked (no variant check); write refused before any page. Message now names the reported model.
+  Source: `email` mailbox:UID 1389
 - **#w-20261124-dfcb new_driver | pending_validation | normal:** TD-H9 identity TDH9 is unsupported
   macOS 1.0.70 with TD-H8 G4 selected: PVOJH\x1c\x14 -> 06, 02 -> 'TDH9\xff\xff\xffN', then 'Unsupported model'. ODMaster 2.6.4 IndexFragment reads TD-H9 with H8ReadUtil (same as TD-H8/TD-H3); its per-model map comes from the public readProtocol service (not bundled). Next: fetch the TD-H9 read/write templates and compare with the G4 map.
   Source: `email INBOX:949` 
@@ -1567,6 +1585,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261207-e642 bug | released | normal:** Live write stops at a receive-only (462.6625 MHz) or 60 m (5.3465 MHz) channel
   1.0.89 macOS: write stopped with 'Frequency 462.662500 is out of supported ranges 1.8-54MHz, 144-148MHz, 430-450MHz', then after a memory clear and full reset with 'Unable to find a supported tuning step for 5.346500'. The driver allowed only transmit bands and CHIRP's step check; one bad channel stopped the whole write.
   Source: `mailbox UIDs 1316, 1317, 1319` 
+- **#w-20261210-c528 bug | awaiting_user | normal:** Writes report complete but owner sees nothing on the radio; tab reopen fails
+  macOS 1.0.92: three 21-channel writes completed and verified; the next read returned them at memories 2-22. Tab reopen failed ('NoneType' object has no attribute 'timeout'); snapshot held CSVRadio's sample channel 0.
+  Source: `email` mailbox:UID 1395
 - **#w-20261205-0adf new_driver | experimental | normal:** FT-991 (non-A, CAT ID 0570) live CAT driver
   Subclass of the FT-991A driver with CAT ID 0570; same SPR/SPW transport and channel records per the CHIRP 2531 FT-991 capture. Offline-tested only.
   Source: `email` mailbox UID 1276, 1278

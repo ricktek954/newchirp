@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-10 20:28:29",
+  "kind": "bug",
+  "manufacturer": "BTECH",
+  "model": "UV-PRO",
+  "occurred_at": null,
+  "priority": "high",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1390",
+  "status": "fix_committed",
+  "summary": "Windows 1.0.92 COM26 (same owner as w-20261209-2cd2). Erasing empty memory 0 wrote zeros and read back bit 0x04 of byte 13 (restored and verified). Any channel at memory 0 stopped with Refused: power level '50W': the live adapter's CSV store renames power levels by watts.",
+  "title": "0.9.6 writes: erase of an empty slot fails read-back; live write refuses power '50W'",
+  "uid": "w-20261210-55c4"
+}
