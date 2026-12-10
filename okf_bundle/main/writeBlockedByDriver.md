@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T16:57:53Z"
+timestamp: "2026-12-10T11:43:24Z"
 concept_id: main/writeBlockedByDriver
 language: dart
 ---
@@ -31,7 +31,7 @@ Explains, before any write work starts, that this radio is read-only.
 Returns true when the write must not continue.
 
 ## Source
-Lines 4728–4728 in `main.dart`
+Lines 4740–4740 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T16:57:53Z"
+timestamp: "2026-12-10T11:43:24Z"
 concept_id: main/currentPreferences
 language: dart
 ---
@@ -30,7 +30,7 @@ RepeaterSearchPreferences_currentPreferences()
 The dialog's current search settings.
 
 ## Source
-Lines 10383–10383 in `main.dart`
+Lines 10395–10395 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T16:57:53Z"
+timestamp: "2026-12-10T11:43:24Z"
 concept_id: main/openDownloadPage
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_openDownloadPage_openDownloadPage
 Opens [url] in the browser and keeps the link reachable if that fails.
 
 ## Source
-Lines 5698–5698 in `main.dart`
+Lines 5710–5710 in `main.dart`
 
 ## Relationships
 

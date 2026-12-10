@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T16:57:53Z"
+timestamp: "2026-12-10T11:43:24Z"
 concept_id: main/channelDetail
 language: dart
 ---
@@ -30,7 +30,7 @@ String_channelDetail(RepeaterSearchResult result)
 One-line summary of a result: frequency, tone, distance and location.
 
 ## Source
-Lines 10841–10841 in `main.dart`
+Lines 10853–10853 in `main.dart`
 
 ## Relationships
 

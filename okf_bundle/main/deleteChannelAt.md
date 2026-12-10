@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T16:57:53Z"
+timestamp: "2026-12-10T11:43:24Z"
 concept_id: main/deleteChannelAt
 language: dart
 ---
@@ -30,7 +30,7 @@ void_deleteChannelAt(int index)
 Deletes the channel at [index] (Midland repeater rows are reset instead).
 
 ## Source
-Lines 4274–4274 in `main.dart`
+Lines 4278–4278 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T16:57:53Z"
+timestamp: "2026-12-10T11:43:24Z"
 concept_id: main/copyChannelsAtLocations
 language: dart
 ---
@@ -30,7 +30,7 @@ void_copyChannelsAtLocations(Iterable<int> locations)
 Copies channels to NewChirp's own clipboard.
 
 ## Source
-Lines 4072–4072 in `main.dart`
+Lines 4076–4076 in `main.dart`
 
 ## Relationships
 

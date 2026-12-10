@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T16:57:53Z"
+timestamp: "2026-12-10T11:43:24Z"
 concept_id: main/showActionError
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_showActionError_showActionError
 Logs [error] and shows it in a dialog with a "Submit Bug Report" button.
 
 ## Source
-Lines 2386–2386 in `main.dart`
+Lines 2390–2390 in `main.dart`
 
 ## Relationships
 

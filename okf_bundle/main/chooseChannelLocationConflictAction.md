@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T16:57:53Z"
+timestamp: "2026-12-10T11:43:24Z"
 concept_id: main/chooseChannelLocationConflictAction
 language: dart
 ---
@@ -31,7 +31,7 @@ Asks what to do when an edited channel's new location is taken: move the
 other channel, swap the two, or replace it (null = cancel).
 
 ## Source
-Lines 6051–6054 in `main.dart`
+Lines 6063–6066 in `main.dart`
 
 ## Relationships
 

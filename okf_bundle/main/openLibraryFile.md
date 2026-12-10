@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T16:57:53Z"
+timestamp: "2026-12-10T11:43:24Z"
 concept_id: main/openLibraryFile
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_openLibraryFile_openLibraryFile
 Open dialog for a CHIRP image, CSV or MOTOTRBO XML file; loads it as the channel list.
 
 ## Source
-Lines 2527–2527 in `main.dart`
+Lines 2531–2531 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-09T16:57:53Z"
+timestamp: "2026-12-10T11:43:24Z"
 concept_id: main/buildAbout
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_buildAbout()
 About page: version, credits and licenses.
 
 ## Source
-Lines 5790–5790 in `main.dart`
+Lines 5802–5802 in `main.dart`
 
 ## Relationships
 

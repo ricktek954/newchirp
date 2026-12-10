@@ -10,7 +10,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261209-2bdd bug | awaiting_user | normal:** No response with the UV-5R model
   Windows 1.0.90 COM4, Baofeng UV-5R model, radio settings read: no byte back to any UV-5R handshake. The original AR-152 is a UV-5R clone; Baofeng's BF-UVs Pro CPS v1.4.7 lists an AR-152 among its PROGRAMCOLORPROU (UV-17 Pro family, 115200) radios. Asked the owner to try the UV-17 Pro and 5RH Pro models and to reseat the plug.
-  Source: `mailbox:UID 1364` 
+  Source: `mailbox:UID 1364`
 
 ### AR8118
 
@@ -507,7 +507,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261209-fb3d bug | fix_committed | normal:** Write stops with ord() expected a character: empty template memory 99
   Linux 1.0.92 /dev/ttyUSB0: read of 3 channels worked; every write stopped. icomciv set_memory edits memory 99 (the IC-7410 _template) into the channel; empty 99 answers 00 99 FF and the 42-byte layout over 3 bytes fails at the name.
-  Source: `mailbox:UID 1371` 
+  Source: `mailbox:UID 1371`
 
 ### IC-746PRO
 
@@ -1597,7 +1597,6 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261208-362f bug | fix_committed | normal:** Read stops on a DATA-USB channel: mode not in CHIRP's list
   Windows 1.0.90 COM9: get_memory set Memory.mode to 'DATA-USB', which CHIRP rejects; any CW/RTTY/DATA/C4FM channel did the same.
   Source: `mailbox:UID 1355`
-  Source: `mailbox:UID 1355` 
 - **#w-20261210-ad2b bug | awaiting_user | normal:** Write stops after 3-7 memories
   Same owner as UID 1355: a write of all memories stops after the third to seventh memory. No error text or trace yet; asked for the error report to see whether an SPR read, SPW ack or bitmap update times out.
   Source: `email` mailbox:UID 1377
