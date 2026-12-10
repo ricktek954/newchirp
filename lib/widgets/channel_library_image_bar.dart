@@ -45,10 +45,17 @@ class ChannelLibraryImageBar extends StatelessWidget {
             if (!compatibilityChecked)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
-                child: Text(
-                  context.l10n.channelLibraryCompatibilityUnchecked,
-                  key: const Key('channel-library-compatibility-unknown'),
-                  style: TextStyle(color: Color(0xFF9B5B18)),
+                // One line, so a longer translation cannot push the bar
+                // past the bottom of the window; the tooltip has it all.
+                child: Tooltip(
+                  message: context.l10n.channelLibraryCompatibilityUnchecked,
+                  child: Text(
+                    context.l10n.channelLibraryCompatibilityUnchecked,
+                    key: const Key('channel-library-compatibility-unknown'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: Color(0xFF9B5B18)),
+                  ),
                 ),
               ),
             if (issueCount > 0)
