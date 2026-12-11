@@ -1759,7 +1759,7 @@ Last updated: 2026-11-20
   `ab9848966a53ad26fd065d5d7101e77109120113ba467664b90a4c8c3d64ce4a`;
   static call-path analysis E1 and synthetic replay E2
 - Driver SHA-256:
-  `af318529fa02e9d9b2455087530d062ea2edd4c1fcee5f060854a6d339ac8819`
+  `8f6f8c13e916a7efec87f3587ee5e50ff168c91cbb179b635a73cab7bdd4cd0d`
 - 2026-12-05 physical attempt (mailbox UID 1264, Windows COM4): the radio
   answered `PSEARCH` (`06 DMR1702`), `PASSSTA` (`50 00 00`) and `SYSINFO`
   (`06`), then stayed silent to a `DMR1702` sent straight after `SYSINFO`.
@@ -1767,6 +1767,17 @@ Last updated: 2026-11-20
   `SYSINFO` to the memory-info queries and sends DMR1702 only after the
   unlock. Driver SHA-256
   `af318529fa02e9d9b2455087530d062ea2edd4c1fcee5f060854a6d339ac8819`.
+- 2026-12-11 physical attempt (mailbox UID 1400, Windows 1.0.92, COM4):
+  with the reordered handshake the radio answered every stage through the
+  memory unlock and `DMR1702` (`06`), then returned `FF FF FF FF FF FF FF FF`
+  to the `02` identity follow-up. The driver required `06` there, so the
+  session stopped, and the generic selector's legacy fallback then hid the
+  real error behind "No response from radio". Stock CHIRP's V2 sequence reads
+  those eight bytes and the confirm byte without checking them; the driver
+  now does the same, and stops only on a missing or short reply. The generic
+  `Radioddity_GA-510` entry no longer falls back to the legacy protocol once
+  the radio has answered `PSEARCH`; it reports where the V2 handshake stopped.
+  Driver SHA-256 `8f6f8c13e916a7efec87f3587ee5e50ff168c91cbb179b635a73cab7bdd4cd0d`.
 - Hardware validation: none. This replaces the bundled CHIRP transport while
   retaining its pinned channel/settings decoder.
 - Next milestone: Don Huey should test the generic and explicit V2 entries on

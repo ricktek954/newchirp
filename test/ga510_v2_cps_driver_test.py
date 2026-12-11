@@ -41,6 +41,8 @@ class FakeGA510V2Serial:
         self.timeout = 0.25
         self.writes = []
         self.unlocked = False
+        self.identity_reply = b"\x06DMR1702"
+        self.answer_dmr1702 = True
         self.responses = deque()
         self.logical = bytearray(logical_image)
         self.physical = bytearray(0x7000)
@@ -79,10 +81,10 @@ class FakeGA510V2Serial:
         elif data == b"DMR1702":
             # A real V2 answers DMR1702 only after the memory unlock
             # (UID 1264: silent when it followed SYSINFO).
-            if self.unlocked:
+            if self.unlocked and self.answer_dmr1702:
                 self._queue(b"\x06")
         elif data == b"\x02":
-            self._queue(b"\x06DMR1702")
+            self._queue(self.identity_reply)
         elif data == b"\x06":
             self._queue(b"\x06")
         elif data == b"\xFF\xFF\xFF\xFF\x0C":
@@ -196,6 +198,26 @@ class GA510V2CPSDriverTest(unittest.TestCase):
         )
         self.assertIn(b"\xFF\xFF\xFF\xFF\x0C", pipe.writes)
         self.assertTrue(getattr(pipe, "_newchirp_ga510_ready"))
+
+    def test_identity_follow_up_of_ff_bytes_is_accepted(self):
+        # Mailbox UID 1400: a radio that passed every earlier stage answered
+        # the 02 identity follow-up with eight FF bytes.
+        pipe = FakeGA510V2Serial(self.fixture_image)
+        pipe.identity_reply = b"\xFF" * 8
+        radio = self._radio()
+        radio.pipe = pipe
+        radio.sync_in()
+        self.assertEqual(
+            radio._mmap.get_packed()[:self.driver.IMAGE_SIZE],
+            self.fixture_image[:self.driver.IMAGE_SIZE],
+        )
+
+    def test_generic_entry_reports_a_v2_failure_after_psearch(self):
+        pipe = FakeGA510V2Serial(self.fixture_image)
+        pipe.answer_dmr1702 = False
+        with self.assertRaisesRegex(Exception, "DMR1702"):
+            self.generic_class.detect_from_serial(pipe)
+        self.assertNotIn(b"PROGROMBFHU", pipe.writes)
 
     def test_download_reassembles_all_five_memory_blocks(self):
         pipe = FakeGA510V2Serial(self.fixture_image)
