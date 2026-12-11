@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-11 21:21:37",
+  "details": "Windows 1.0.92: first request unanswered; channel list named 'Baofeng K5-Plus'. Connection steps sent; asked which radio it is.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1407",
+  "item": "w-20261211-407a",
+  "occurred_at": "2026-12-11",
+  "summary": "No reply to PROGRAMCOLOR on COM4"
+}

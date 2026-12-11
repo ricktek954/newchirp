@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-11 21:21:38",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "DM-32UV",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1417",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.92: one PSEARCH answered with 06 only after 5 s, the rest silent. Owner tried powering on with PTT+SK2 (bootloader keys) and mentions using 'Wavex' with this cable.",
+  "title": "Single 06 reply to PSEARCH, then silence (COM4, after PTT+SK2 power-on)",
+  "uid": "w-20261211-a94a"
+}

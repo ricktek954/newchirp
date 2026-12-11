@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-11 21:21:37",
+  "details": "Windows 1.0.92 COM4: after the reordered handshake the radio answered PSEARCH, PASSSTA, SYSINFO, memory-info, unlock and DMR1702, then FF FF FF FF FF FF FF FF to 02. Driver required 06; generic selector fell back to legacy and reported No response.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1400",
+  "item": "w-20261211-2dc1",
+  "occurred_at": "2026-12-11",
+  "summary": "V2 identity follow-up answered FF x8; legacy fallback hid the error"
+}

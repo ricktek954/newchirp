@@ -156,6 +156,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-c288 bug | closed | normal:** COM5 unavailable: Prolific PL2303TA driver refuses Windows 11
   Windows 11 (build 26300), 1.0.71: 'could not open COM5'; reporter notes Device Manager says the Prolific PL2303TA does not support Windows 11. User-side cable driver, FAQ #cable-driver.
   Source: `email triage 2026-11-24` INBOX:966
+- **#w-20261211-e4f2 bug | awaiting_user | normal:** BF-F8+ read on COM1 (built-in port), works in CHIRP elsewhere
+  Windows 1.0.92: COM1 selected; all idents unanswered. Same radio reads in CHIRP as BF-F8HP on another PC.
+  Source: `email` mailbox:UID 1419
 
 ### BF-F8HP-PRO
 
@@ -204,6 +207,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261210-755c bug | fix_committed | normal:** Analog channel carrying DMR TX admit 'Always' stops every write
   Windows 1.0.91, firmware DM36.NRFB.01.020, COM4: channel 1 (W4AC, FM) carried the DMR-only TX admit Always; prepare failed with 'Always is not valid for this setting'. Reproduced from the attached image (SHA-256 6a28b270aa0546b99aea7e2331f1b1c067bf4692a3d20416caa9e7b43c758410).
   Source: `email` mailbox:UID 1378
+- **#w-20261211-6a23 bug | awaiting_user | normal:** Writes on COM5/COM9 get no PSEARCH reply (same owner wrote fine on COM4 on Dec 9)
+  Windows 1.0.92, firmware DM36.NRFB.01.020: four writes of a RepeaterBook CSV, PSEARCH unanswered x5 each; owner calls it 'locks at 10%'. Same reporter as UID 1378, whose COM4 reads and writes completed. Image SHA-256 66206c6a8de4bf095bc6cff25d56a8c6717f8e0e8c203c9587cd15393dba9026.
+  Source: `email` mailbox:UID 1421, 1422
+- **#w-20261211-a94a bug | awaiting_user | normal:** Single 06 reply to PSEARCH, then silence (COM4, after PTT+SK2 power-on)
+  Windows 1.0.92: one PSEARCH answered with 06 only after 5 s, the rest silent. Owner tried powering on with PTT+SK2 (bootloader keys) and mentions using 'Wavex' with this cable.
+  Source: `email` mailbox:UID 1417
 - **#24 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS. Read: Stock CHIRP driver; receive-only airband accepted. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:48
@@ -264,6 +273,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-29 Pro
 
+- **#w-20261211-407a bug | awaiting_user | normal:** No reply to PROGRAMCOLOR on COM4
+  Windows 1.0.92: first request unanswered; channel list named 'Baofeng K5-Plus'. Connection steps sent; asked which radio it is.
+  Source: `email` mailbox:UID 1407
 - **#31 maintenance | experimental | normal:** Current driver status
   Transport: UV-17-family serial through the UV-28 Plus profile, 115200 8N1. Read: UV-28 Plus profile, offline fixture round-trip. Write: Stock UV-28 Plus policy. Settings: Stock UV-28 Plus policy. Ledger status: Experimental vendor alias; hardware validation pending.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:55
@@ -336,6 +348,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261129-b5d9 bug | awaiting_user | normal:** macOS read stops at 0x05C0 with [Errno 6] Device not configured (USB cable dropped)
   macOS 15.8.1, 1.0.79, /dev/cu.usbserial-14330: ident and blocks to 0x05C0 read, then the USB serial device disappeared. Cable/USB connection, not protocol.
   Source: `email` mailbox:UID 1109
+- **#w-20261211-53b8 bug | awaiting_user | normal:** No reply on COM10 with a Wouxun cable
+  Windows 1.0.92: every UV-5R ident unanswered. Owner uses a 'Wouxun win10 cable'.
+  Source: `email` mailbox:UID 1418
 
 ### UV-5R Mini
 
@@ -505,7 +520,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-7200
 
-- **#w-20261210-c390 bug | awaiting_user | normal:** Linux 1.0.93: interface echoes but the radio never answers 1A 00
+- **#w-20261210-c390 bug | closed | normal:** Linux 1.0.93: interface echoes but the radio never answers 1A 00
   Debian 13, /dev/ttyUSB0: every echo probe returned the 6-byte echo; 1A 00 memory requests got the 9-byte echo plus one byte at 19200, 9600 and 4800, then Timeout. Points to the radio's CI-V address/baud settings; an earlier owner's radio answered 1A 00.
   Source: `email` mailbox:UID 1381
 - **#52 maintenance | experimental | normal:** Current driver status
@@ -1136,6 +1151,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261205-c2c1 bug | released | normal:** V2 handshake: radio silent to DMR1702 sent right after SYSINFO
   Windows 1.0.85 COM4: PSEARCH -> 06 DMR1702, PASSSTA -> 50 00 00, SYSINFO -> 06, then DMR1702 unanswered (and legacy fallback probes). Stock CHIRP V2 sequence sends memory-info after SYSINFO and DMR1702 only after the FF FF FF FF 0C unlock.
   Source: `email` mailbox:UID 1264
+- **#w-20261211-2dc1 bug | fix_committed | normal:** V2 identity follow-up answered FF x8; legacy fallback hid the error
+  Windows 1.0.92 COM4: after the reordered handshake the radio answered PSEARCH, PASSSTA, SYSINFO, memory-info, unlock and DMR1702, then FF FF FF FF FF FF FF FF to 02. Driver required 06; generic selector fell back to legacy and reported No response.
+  Source: `email` mailbox:UID 1400
 
 ### GA-510 V2
 
@@ -1300,6 +1318,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: OEM addressed blocks, 57,600 8N1, DTR/RTS on. Read: 200 channels + core settings. Write: Yes, offline-tested. Settings: Core settings and startup text. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:88
 
+### RA89R
+
+- **#w-20261211-3c14 enhancement | awaiting_user | normal:** RA89R not in the model list
+  Owner programmed two GM-30 Plus; RA89R not found (RA89 is). Asked to try RA89 and send a report. Also asked whether RepeaterBook channels carry offsets/tones.
+  Source: `email` mailbox:UID 1416
+
 ### RT22
 
 - **#w-20261121-badb bug | pending_validation | normal:** Newer (2025+) RT22 units fail identification
@@ -1443,6 +1467,14 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261203-8962 bug | awaiting_user | normal:** COM5 not available / no response on Windows 8.1
   Windows 8.1, 1.0.82: earlier reads got no response to the 8-byte hello; later COM5 not available. Likely cable driver/port setup
   Source: `email` mailbox:UID1211
+
+## Unidentified
+
+### boroad70 (BLT-12)
+
+- **#w-20261211-aff0 bug | awaiting_user | normal:** Unidentified handheld: no reply to BF-T1, BF-888, H777, VV-898, BF-F8HP probes
+  Windows 1.0.92 COM10 (one read on COM3): no byte back for any model. Owner calls it boroad70, FCC 'BLT-12'. Asked for label photo and full FCC ID.
+  Source: `email` mailbox:UID 1404, 1406
 
 ## Wouxun
 

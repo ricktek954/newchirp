@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-11 21:21:38",
+  "kind": "enhancement",
+  "manufacturer": "Retevis",
+  "model": "RA89R",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1416",
+  "status": "awaiting_user",
+  "summary": "Owner programmed two GM-30 Plus; RA89R not found (RA89 is). Asked to try RA89 and send a report. Also asked whether RepeaterBook channels carry offsets/tones.",
+  "title": "RA89R not in the model list",
+  "uid": "w-20261211-3c14"
+}
