@@ -1329,7 +1329,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### RA89R
 
-- **#w-20261211-3c14 enhancement | awaiting_user | normal:** RA89R not in the model list
+- **#w-20261211-3c14 enhancement | fix_committed | normal:** RA89R not in the model list
   Owner programmed two GM-30 Plus; RA89R not found (RA89 is). Asked to try RA89 and send a report. Also asked whether RepeaterBook channels carry offsets/tones.
   Source: `email` mailbox:UID 1416
 
