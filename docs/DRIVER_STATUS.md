@@ -118,6 +118,7 @@ Last updated: 2026-11-20
 | Retevis MA1 | Pinned CHIRP `th9800.py` | TYT clone serial, 38400 8N1 | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Retevis MA1 model A9305B | `drivers/newchirp_retevis_ma1_a9305b.py` | TYT addressed blocks, 9600 then 57600 8N1 | 1,000 channels | Yes, offline-tested | Hidden | Experimental |
 | Retevis RA89 | `drivers/newchirp_ra89.py` | OEM addressed blocks, 57,600 8N1, DTR/RTS on | 200 channels + core settings | Yes, offline-tested | Core settings and startup text | Experimental |
+| Retevis RA89R | `drivers/newchirp_ra89r.py` | OEM encoded frames with LRC, 57,600 8N1, DTR/RTS on, 512-byte blocks | 200 channels | Yes, offline-tested; whole 0x2F80 image like the CPS | None yet | Experimental |
 | TYT TH-9800 | Pinned CHIRP `th9800.py` with `drivers/newchirp_th9800_compat.py` | TYT clone serial, 38400 8N1 | Reserved tone values no longer abort the read; handshake and block ACK paced and retried as TYT's CPS does | Stock CHIRP block format, CPS retry policy | Stock CHIRP driver (handshake retried) | Experimental compatibility override |
 | Icom ID-4100 / ID-5100 | Pinned CHIRP `id5100.py` with `drivers/newchirp_icom_id5100_tone_compat.py` | Icom clone serial | DTCS(T), pocket-beep TSQL/DTCS and undefined tone values no longer abort the read | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Yaesu FT-70D | Pinned CHIRP `ft70.py` with `drivers/newchirp_ft70_compat.py` | Yaesu clone serial, 38400 8N1 | Read resyncs on the `AH51G` ID block; checksum failures explain recovery | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
@@ -1377,6 +1378,42 @@ Last updated: 2026-11-20
 - Next milestone: complete an unedited physical read, save the raw backup,
   compare it with a CPS-exported image, then perform one channel edit,
   read-back, and restore test.
+
+### Retevis RA89R
+
+- Maintained driver: `drivers/newchirp_ra89r.py`
+- Protocol notes: `docs/RA89R_PROTOCOL.md`
+- Official CPS package: `RA89R-Programming-Software_20260302090810_0853.zip`,
+  SHA-256 `daec6f92031a58ad876a1babe57ab477bd97ef58097eedfa7d5669713db7f540`
+- Inner installer: `RA89R+V1.0_20251224.exe`, SHA-256
+  `2b42e8a22b6b4d95d7c396e9f3426201979e0c81a1dd985231aa9f8c541cffd3`
+- Main .NET application SHA-256:
+  `8f9f5d302de49fe202a0ee5aecac08ae239c67da38effcf46a3af83cf76d9921`
+  (identical in the RA89G package)
+- Transport: 57,600 baud, 8N1, DTR and RTS asserted, 1 s delay after opening
+  the port, 5 s per reply. Every frame body is encoded (+0x80 with an `FF`
+  escape) and LRC-checked; one-wire cable echoes are skipped.
+- Session: `RA89` identify, optional `E7` code stage (only the no-password
+  code `FFFFFFFF`; a password-protected radio stops with an explanation),
+  `E2`/`E3` with the range `0-0x2F80`, 512-byte addressed blocks, `E5` exit.
+- Implemented: 200 channels, 8-character names, RX/TX frequency,
+  duplex/split/off, CTCSS/DCS with polarity and cross modes, FM/NFM (plus the
+  CPS's Mid bandwidth as a channel extra), three power levels, scan skip,
+  busy lock, optional signaling, and scramble.
+- Read/write policy: full 0x2F80 image read; the write sends every 512-byte
+  block in order, as the CPS does, waits for each ACK, and never resends.
+  Bytes outside the edited channel fields are preserved.
+- Evidence: static decompilation only (see the protocol notes). The vendor
+  default image (`DefaulFile.icf`, SHA-256
+  `60c38160b7eaed11566f9c5f76b8017b97da2f67789cce98e9548318d7a26d6f`)
+  confirms the channel record, bitmaps and name area.
+- Tests: `test/ra89r_driver_test.py` (framing, fake-radio read/write,
+  password refusal, write abort, channel layout).
+- Known limitations: radio settings, DTMF, 2-Tone, 5-Tone, FM radio and
+  phone book are not exposed; programming passwords cannot be entered.
+- Hardware validation: none.
+- Next milestone: an RA89R owner reads the radio, then writes one channel edit
+  and confirms it after a power cycle.
 
 ### Retevis RA89
 
