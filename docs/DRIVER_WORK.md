@@ -38,6 +38,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### 5888UV
 
+- **#w-20261212-9e3e bug | fix_committed | normal:** 588UVN: 658 blank slots fail to decode (flag nibble 4, data all FF)
+  Linux 1.0.94 /dev/ttyACM0: ident 588UVN; every flag nibble is 4, blank slots are 32 FF bytes; stock tune_step index fails. Image SHA-256 946c6ab08cfa6ec6ad663f39fc9cd3d4f31042487edbfc2ac32f757d2d472524.
+  Source: `email` mailbox:UID 1429
 - **#34 maintenance | experimental | normal:** Current driver status
   Transport: Stock AnyTone clone serial. Read: Stock CHIRP driver. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:58
@@ -1172,6 +1175,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-329d bug | awaiting_user | normal:** GM-30 Plus over TD-BL-1 Bluetooth: no reply to PROGRAMCOLORPROU
   Android 1.0.29: TD-BL-1 handshake OK, notifications on FF01, three program requests got no reply. Adapter may not carry this family's baud rate; asked for a USB-cable test.
   Source: `email` mailbox:UID 1124
+- **#w-20261212-a644 bug | awaiting_user | normal:** PROGRAMCOLOR answered with a single 0x25 on COM3
+  Windows 1.0.92: first ident answered 25 immediately; 'Unexpected response from radio'. Asked to confirm model (GM-30 vs GM-30 Plus) and retry after power cycle.
+  Source: `email` mailbox:UID 1428
 
 ### GS-10B
 
@@ -1219,6 +1225,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#87 bug | awaiting_user | normal:** No response from radio
   Six five-byte read commands received no response from NewChirp 1.0.56 on COM3. Confirm the cable appears as a USB serial device, test the OEM CPS, and report the adapter driver/provider.
   Source: `email` INBOX:733
+- **#w-20261212-f8a7 bug | fix_committed | normal:** Write stops at the first zone block: no ACK within stock's 1 s
+  Windows 1.0.92 COM9: read 151 channels; write sent 4 settings + 48 channel blocks, first zone block (0x92/0) unacknowledged, 'Failed to send block to radio at 0000'; next read got no response (UID 1426). Same owner as the DM-32UV UIDs 1378/1421/1422. Image SHA-256 93df7b7fedc9d3b340a3e2499dc2c0375ed73a2d188b2a3e81dd51de93693a2f.
+  Source: `email` mailbox:UID 1424, 1426
 
 ### RT-950
 

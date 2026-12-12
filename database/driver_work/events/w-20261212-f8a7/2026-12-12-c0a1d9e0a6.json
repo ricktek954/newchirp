@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-12 10:21:57",
+  "details": "Windows 1.0.92 COM9: read 151 channels; write sent 4 settings + 48 channel blocks, first zone block (0x92/0) unacknowledged, 'Failed to send block to radio at 0000'; next read got no response (UID 1426). Same owner as the DM-32UV UIDs 1378/1421/1422. Image SHA-256 93df7b7fedc9d3b340a3e2499dc2c0375ed73a2d188b2a3e81dd51de93693a2f.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1424, 1426",
+  "item": "w-20261212-f8a7",
+  "occurred_at": "2026-12-12",
+  "summary": "Write stops at the first zone block: no ACK within stock's 1 s"
+}
