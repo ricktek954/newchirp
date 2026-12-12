@@ -46,4 +46,4 @@ Lines 1197–1280 in `chirp_bridge.py`
 | calls | [_prefer_newchirp_drivers](/chirp_bridge/prefer_newchirp_drivers.md) |
 | calls | [_allow_driver_specific_modes](/chirp_bridge/allow_driver_specific_modes.md) |
 | calls | [_upstream_driver_modules](/chirp_bridge/upstream_driver_modules.md) |
-| called_by | [main](/chirp_bridge/main.md) |
+| called_by | [newchirp_radios](/check_website_catalog/newchirp_radios.md) |

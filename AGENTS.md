@@ -68,6 +68,13 @@ Every new radio driver must also be exposed on the website before handoff:
    read/write safety policy as the desktop driver, then verify it appears in
    both the catalog and the Web Programmer picker.
 
+3. Run `python3 scripts/check_website_catalog.py`. It loads every driver
+   NewChirp ships and fails if any radio (or rebrand alias) a NewChirp
+   driver registers is missing from the website's supported-radio list.
+   `test/website_catalog_coverage_test.py` runs the same check. A
+   registered class that is not a user-facing radio goes in its
+   `NOT_LISTED` table with the reason.
+
 Both website steps are required even when the browser transport is read-only.
 
 ### Graduating a radio out of Experimental

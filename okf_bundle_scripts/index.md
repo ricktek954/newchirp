@@ -1,14 +1,14 @@
 ---
 description: OKF v0.2 bundle generated from the okf_bundle_scripts codebase
 okf_version: '0.2'
-timestamp: '2026-12-10T20:19:31Z'
+timestamp: '2026-12-12T11:37:21Z'
 title: okf_bundle_scripts
 type: Index
 ---
 
 # okf_bundle_scripts
 
-OKF v0.2 knowledge bundle — 271 concepts across 14 top-level directories.
+OKF v0.2 knowledge bundle — 279 concepts across 15 top-level directories.
 
 ## Top-level Directories
 
@@ -16,6 +16,7 @@ OKF v0.2 knowledge bundle — 271 concepts across 14 top-level directories.
 - [check_bundle_drivers](check_bundle_drivers/index.md)
 - [check_linux_release_abi](check_linux_release_abi/index.md)
 - [check_private_data](check_private_data/index.md)
+- [check_website_catalog](check_website_catalog/index.md)
 - [chirp_bridge](chirp_bridge/index.md)
 - [driver_work](driver_work/index.md)
 - [export_radio_catalog](export_radio_catalog/index.md)
