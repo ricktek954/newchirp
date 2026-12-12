@@ -45,6 +45,7 @@ Last updated: 2026-11-20
 | Yaesu FT-50 | Pinned CHIRP `ft50.py` with `drivers/newchirp_ft50_compat.py` | Yaesu clone serial, 9600 8N2 | Odd-split channels decode; reporter image verified | Hardware-tested name write and restore; channel clear fixed in both flag tables; odd-split channel write (all hardware-confirmed 2026-11-19) | Stock FT-50 settings | Supported; read and write hardware-confirmed 2026-11-19 |
 | Radtel RT-950 | `drivers/newchirp_rt950.py` | CHIRP-compatible serial, 115200 8N1 + RTS/XON | Yes, designed | Disabled | Hidden | Experimental |
 | Radtel RT-950 Pro | `drivers/newchirp_rt950pro.py` | USB: RT-950 Pro CPS 1.3.3 clone serial, 115200 8N1 + RTS/DTR; Bluetooth: experimental raw FFE1 stream | 990 channels + full CPS map (272 blocks); USB old-map read hardware-confirmed; Bluetooth read unvalidated | USB: CPS write path, owner write confirmed; Bluetooth: refused | Hidden | Experimental; stock-firmware Bluetooth read pending hardware validation; Bluetooth write not implemented |
+| Radtel RT-880G | `drivers/newchirp_radtel_rt880g.py` | Stock CHIRP clone serial, 115200 8N1; write ACK wait from RT-880 CPS V1.10 | Stock CHIRP driver | Stock block order and bytes; waits up to 10 s per block ACK, never resends | Stock CHIRP driver | Experimental compatibility override |
 | Radtel RT-860 | `drivers/newchirp_rt860.py` | iRadio/Iradio clone serial, 115200 8N1 + DTR | 1,024 channels + 256 zones, offline-tested | Disabled | Hidden | Experimental |
 | Radtel RT-950 Pro, Bajeton BJ-9000 with nicFW950 | `drivers/newchirp_nicfw950.py` | nicFW serial, 38400 → 460800 8N1 | Yes | Changed blocks | Global settings and group names | Hardware-tested on one 6.00.16c unit; other versions/aliases experimental |
 | Radtel RT-950 Pro with Ferrite | `drivers/newchirp_ferrite.py` | Ferrite link protocol 1, COBS frames, 115200 8N1 | Yes (channels, zones) | Changed channels through the radio's own checks | Not exposed | Experimental; offline-tested only |
@@ -1202,6 +1203,38 @@ Last updated: 2026-11-20
 - Next milestone: a stock-firmware owner enables BT Write, selects
   `Radtel RT-950 Pro`, completes a full Android Bluetooth read, and sends the
   Bluetooth diagnostics. A one-channel USB write/read-back remains separate.
+
+### Radtel RT-880G
+
+- Maintainer: NewChirp override of CHIRP's `RT880G` (`radtel_rt880g.py`);
+  only the upload transport changes. Layout, read and settings are stock.
+- Maintained file: `drivers/newchirp_radtel_rt880g.py`
+- Transport: 115200 8N1. Upload enters with `4R 05 10 9B`, reads block 0,
+  then writes 1 KiB frames `<region> <block:be16> <payload> <sum8>` for
+  settings (0x90, 4 blocks), channels (0x91, 48), zones (0x92, 128) and FM
+  (0x99, 4), each answered by one `06`, then exits with `4R 05 EE 79`.
+- Write ACK timing: stock CHIRP waits one second for each ACK. On
+  2026-12-11 (Windows 1.0.92, COM9, mailbox UID 1424) a write sent all 4
+  settings and 48 channel blocks, then got no ACK within that second for the
+  first zone block, and the radio stopped answering until restarted (UID
+  1426). The Radtel RT-880 CPS V1.10 (`RT-880_CPS_V1_10_250806_1.zip`
+  SHA-256 `d689bd8d70732d52d904de1c1c57764b944f2a02bd3aec0b33b5740581028b8d`,
+  executable SHA-256
+  `b2533229c783c86150a4230a8a51c5ee274092e9f1b036bbb7a5b511c34dabd6`,
+  .NET, decompiled with ILSpy; `MainForm.RevDateOperation` case 3 and
+  `WriteForm.CommWTimer_Tick`) sends the same frames in the same order and
+  has no per-block deadline: it waits on `DataReceived` and abandons the
+  whole write only after about 100 seconds. NewChirp now waits up to 10
+  seconds for each ACK, never resends a block, and names the region and
+  block that stopped. Evidence class: static CPS analysis plus the owner's
+  trace; the cause (flash erase at the start of a region) is inferred.
+- Driver SHA-256: `02e9d74075f8bc3116b97e781548d3e11d02b50bd41e65b46dfb3f3648c1b531`
+- Hardware validation: none for the override. The owner's stock read
+  completed (151 channels; image SHA-256
+  `93df7b7fedc9d3b340a3e2499dc2c0375ed73a2d188b2a3e81dd51de93693a2f`).
+- Next milestone: the owner power-cycles the radio, reads it, and writes
+  with a build containing the override; confirm the zone region is
+  acknowledged and the channels read back after a power cycle.
 
 ### Radtel RT-860
 
@@ -3232,6 +3265,15 @@ Last updated: 2026-11-20
   value during channel decoding.
 - Next milestone: the reporter confirms the channel list opens and verifies
   settings before any write.
+- 588UVN blank slots (2026-12-12, Linux 1.0.94, mailbox UID 1429): a radio
+  identifying as `588UVN` keeps the flag nibble at `4` for every slot and
+  stores an empty slot as 32 `FF` bytes. Stock CHIRP treats only flag `0x0F`
+  as empty, so 658 blank slots failed with "list index out of range". A
+  slot whose 32 bytes are all `FF` now reads as empty, and deleting a channel
+  also fills its slot with `FF` (as well as the stock 0x0F flag), so the
+  radio sees it as blank under either convention. Image SHA-256
+  `946c6ab08cfa6ec6ad663f39fc9cd3d4f31042487edbfc2ac32f757d2d472524`.
+  Writing to a 588UVN is not yet validated. Driver SHA-256 `b998d0b96b43457791c391e9fa0daafb09f368b122cf045c6172bdd7b46c5451`.
 
 ### Icom IC-41S
 
