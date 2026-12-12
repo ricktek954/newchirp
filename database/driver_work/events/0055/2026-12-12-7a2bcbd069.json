@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-12 13:02:17",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:f489629",
+  "item": "55",
+  "occurred_at": "2026-12-12",
+  "summary": "Desktop driver now shows an experimental prompt, matching DRIVER_STATUS and the website"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-12 13:02:16",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:f489629",
+  "item": "33",
+  "occurred_at": "2026-12-12",
+  "summary": "Website catalog now labels it experimental, matching the driver (not yet deployed)"
+}
