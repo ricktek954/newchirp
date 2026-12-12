@@ -71,9 +71,13 @@ Every new radio driver must also be exposed on the website before handoff:
 3. Run `python3 scripts/check_website_catalog.py`. It loads every driver
    NewChirp ships and fails if any radio (or rebrand alias) a NewChirp
    driver registers is missing from the website's supported-radio list.
+   It also fails when the website's `(experimental)` label differs from
+   the driver: a driver with an experimental prompt must be listed in
+   `newChirpExperimentalModels`, and a driver without one must not be.
    `test/website_catalog_coverage_test.py` runs the same check. A
    registered class that is not a user-facing radio goes in its
-   `NOT_LISTED` table with the reason.
+   `NOT_LISTED` table with the reason; a radio the website names
+   differently goes in `WEBSITE_NAMES`.
 
 Both website steps are required even when the browser transport is read-only.
 

@@ -34,6 +34,11 @@ class Icom746ProRadio(
     @classmethod
     def get_prompts(cls):
         prompts = super().get_prompts()
+        prompts.experimental = (
+            "The IC-746PRO profile reuses the IC-746 channel logic at CI-V "
+            "address 66h and has not yet been confirmed on a physical "
+            "IC-746PRO. Save an unedited read before writing."
+        )
         prompts.info = (
             "Select Icom IC-746PRO for the PRO model. Its CI-V address is "
             "66h; the original IC-746 uses 56h. Connect the radio with a "

@@ -121,6 +121,17 @@ class _TDH8FourthGenMixin:
     # Upload uses the G4 magic recovered from ODMaster.
     _idents = [tdh8.TD_H8]
 
+    @classmethod
+    def get_prompts(cls):
+        prompts = super().get_prompts()
+        prompts.experimental = (
+            "The fourth-generation TD-H8 and TD-H9 write path follows "
+            "TIDRADIO's ODMaster page map and has not yet been confirmed "
+            "on a physical radio. Keep an unedited read as a backup before "
+            "writing."
+        )
+        return prompts
+
     def sync_out(self):
         try:
             _do_g4_upload(self)

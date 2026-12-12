@@ -367,16 +367,21 @@
     },
     "check_website_catalog.py": {
       "path": "check_website_catalog.py",
-      "mtime_ns": 1797075440450047113,
-      "hash": "dd69ac31430d5f29bb9d35fb13c2941d67ac7a6646ada7c6761734eb715de3b3",
+      "mtime_ns": 1797080182296281800,
+      "hash": "b5127196cfde339a8145474473f5be759a60ce495cf5e817249fc31b4861f501",
       "concept_ids": [
         "check_website_catalog",
         "check_website_catalog/chirp_source",
         "check_website_catalog/load_bridge",
         "check_website_catalog/newchirp_radios",
         "check_website_catalog/website_catalog",
+        "check_website_catalog/website_catalog_from_models",
+        "check_website_catalog/key",
         "check_website_catalog/candidates",
+        "check_website_catalog/website_entry",
+        "check_website_catalog/skipped",
         "check_website_catalog/missing_radios",
+        "check_website_catalog/mislabeled_radios",
         "check_website_catalog/main"
       ]
     }
@@ -2611,7 +2616,7 @@
       "type": "Module",
       "resource": "check_website_catalog.py",
       "render_hash": "stale",
-      "edge_hash": "c923b0123ce4b7b86ffa820a7f55907715ed7da2d4e5e6f59086f6bd7b580e16",
+      "edge_hash": "c682876006ce25feb1f6f4784ca15b98da8fab76f30ef685b587bb99609c4416",
       "enriched": false
     },
     "check_website_catalog/chirp_source": {
@@ -2643,7 +2648,7 @@
       "type": "Function",
       "resource": "check_website_catalog.py",
       "render_hash": "stale",
-      "edge_hash": "d9fc9c9dc009eaa74972500ea864547c48a764e467e4370b836b59acc119c9c5",
+      "edge_hash": "c65132dcccb07fa725ab1792c0f9f1f3b8f3922133d05ced54b638252880b3c2",
       "enriched": false
     },
     "check_website_catalog/candidates": {
@@ -2651,7 +2656,7 @@
       "type": "Function",
       "resource": "check_website_catalog.py",
       "render_hash": "stale",
-      "edge_hash": "b11e433ee065c8e42b21e5b73db8a403d2d5dee5e302108ed5ff91f11430776d",
+      "edge_hash": "1a88f7e52a81cd6d25a4a1dbc04c3b61972c456c4b237ee0f76c930adea76621",
       "enriched": false
     },
     "check_website_catalog/missing_radios": {
@@ -2659,7 +2664,7 @@
       "type": "Function",
       "resource": "check_website_catalog.py",
       "render_hash": "stale",
-      "edge_hash": "83f2ae04d2305354112264aed85fd6e1298083ba376e1d0cfc5bc6c049cfa183",
+      "edge_hash": "b70d0556d13779f2a2b8aca5f308a1887be3a60cf0756c8beca7e4121cfc8b2e",
       "enriched": false
     },
     "check_website_catalog/main": {
@@ -2667,9 +2672,49 @@
       "type": "Function",
       "resource": "check_website_catalog.py",
       "render_hash": "stale",
-      "edge_hash": "61f556e754d5f988a59992db24f23b65fb2ee1fc31a351fbd967f2c9b9323e7c",
+      "edge_hash": "f314fad8d02a8694acdb45bc2ed51ad1fdb1bd4b4794694d08f4409d4f1f75cc",
+      "enriched": false
+    },
+    "check_website_catalog/key": {
+      "concept_id": "check_website_catalog/key",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "a6051befb2faf432f43a90afa67ffe5b81b4bae882c0b20ad4e255d6b70a54ea",
+      "enriched": false
+    },
+    "check_website_catalog/website_entry": {
+      "concept_id": "check_website_catalog/website_entry",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "c3d04fb0b8c021f5772a0fbe50db4aa74fba617b706ad3d4050addc4b79c374d",
+      "enriched": false
+    },
+    "check_website_catalog/skipped": {
+      "concept_id": "check_website_catalog/skipped",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "3e81a56c8ed25555627f89e71067a770c04b91065525e75f8b395224461c25ac",
+      "enriched": false
+    },
+    "check_website_catalog/mislabeled_radios": {
+      "concept_id": "check_website_catalog/mislabeled_radios",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "b70d0556d13779f2a2b8aca5f308a1887be3a60cf0756c8beca7e4121cfc8b2e",
+      "enriched": false
+    },
+    "check_website_catalog/website_catalog_from_models": {
+      "concept_id": "check_website_catalog/website_catalog_from_models",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "4aff663dff1502515b270092819a3ecdc5a04cb9ac3d478475cbbab5514cba8c",
       "enriched": false
     }
   },
-  "generated_at": "2026-12-12T11:37:21Z"
+  "generated_at": "2026-12-12T12:56:23Z"
 }

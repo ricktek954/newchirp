@@ -1021,7 +1021,9 @@ Last updated: 2026-11-20
 
 - Maintained file: `drivers/newchirp_ftm7250.py`
 - Driver SHA-256:
-  `72c2af9f086edc882bd402f612d5ac66f19d897424f35866aa5b186c264d18a6`
+  `0c62595012849167149afe5893bfeda18b31007bbbf9fa0d5e82f04b3ff96ded`
+- Experimental prompt: added 2026-12-12 so the desktop warning matches the
+  website's experimental label (`scripts/check_website_catalog.py`).
 - Transport: pinned CHIRP Yaesu clone serial at 38400 8N1
 - Read policy: stock `ftm7250d.py` image layout and 199-memory decoder
 - Field issue: the 2026-11-10 report from `[redacted-email]` showed
@@ -1683,7 +1685,9 @@ Last updated: 2026-11-20
   `TDH3_GMRS` settings path
 - Maintained file: `drivers/newchirp_tdh3.py`
 - Driver SHA-256:
-  `7fd6dc0cfacc0b574293862142b28826379edcf489de9ea49b2385010cd7f8f1`
+  `d8b668d0d1f92dcca36f35546a223c38b52413e5fa8e978cbabaa5738546fcdb`
+- Experimental prompt: added 2026-12-12 so the desktop warning matches the
+  website's experimental label (`scripts/check_website_catalog.py`).
 - Transport: OEM-confirmed TD-H3 clone serial at 38400 8N1; the framing
   matches the pinned upstream CHIRP driver
 - Implemented: all channel, settings, and write behavior from the pinned
@@ -1753,7 +1757,9 @@ Last updated: 2026-11-20
   identical 170-page maps from all three public G4 templates; E1 call-path
   analysis and E2 synthetic replay
 - Driver SHA-256:
-  `036f35f5f49fdbfc1592dabf7a44e9fdfa06a96c29e73e5f206eff038a443c05`
+  `b5589773b9aafb57513ecbf7d3728df1d770f485629d6bfd42d9dc0fb701c48c`
+- Experimental prompt: added 2026-12-12 so the desktop warning matches the
+  website's experimental label (`scripts/check_website_catalog.py`).
 - Hardware validation: E4 reads only. The 2026-11-08 NewChirp 1.0.46 report
   completed a 151-channel read with `TDH84GEN`.
 - Next milestone: the reporter edits one unused channel, uploads, reads back,
@@ -1801,7 +1807,7 @@ Last updated: 2026-11-20
   check the variant; the write's identity check stopped before any page
   with only the raw identities. The message now names the model the radio
   reports and says nothing was written. Driver SHA-256
-  `036f35f5f49fdbfc1592dabf7a44e9fdfa06a96c29e73e5f206eff038a443c05`.
+  `b5589773b9aafb57513ecbf7d3728df1d770f485629d6bfd42d9dc0fb701c48c`.
 - Next milestone: a physical read, then one channel edit, write, power
   cycle and read-back.
 
@@ -2862,6 +2868,8 @@ Last updated: 2026-11-20
 ### Icom IC-746PRO
 
 - Maintained driver: `drivers/newchirp_icom_ic746pro.py`
+- Experimental prompt: added 2026-12-12 so the desktop warning matches the
+  website's experimental label (`scripts/check_website_catalog.py`).
 - Transport: Icom CI-V serial, 9600 baud, 8N1
 - Model distinction: the original IC-746 uses CI-V address `0x56`; the
   IC-746PRO uses `0x66`. Sending IC-746 commands to address `0x56` leaves an
@@ -2974,7 +2982,9 @@ Last updated: 2026-11-20
   With the visibility guard, the image loads 82 visible channels and no
   parser exception.
 - Driver SHA-256:
-  `a846c3a353f4c302cd89ae5110e853dc1f896957027bee13269b95ac4061c73a`
+  `50a202391cbc2a5fceef7edc666fb79f6327c1123da742a3c6af2ae16e5cc42c`
+- Experimental prompt: added 2026-12-12 so the desktop warning matches the
+  website's experimental label (`scripts/check_website_catalog.py`).
 - Hardware validation: NewChirp 1.0.45 completed a read and repeated writes on
   Tony G4WIF's IC-E90 once the radio had been reset to a clean codeplug. The
   new retry transport has not yet been physically retested.
