@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T12:12:05Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: main/loadColumnLayout
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_loadColumnLayout_loadColumnLayout
 Applies the saved column order and widths unless the user already changed them.
 
 ## Source
-Lines 1383–1383 in `main.dart`
+Lines 1393–1393 in `main.dart`
 
 ## Relationships
 

@@ -1,45 +1,43 @@
 ---
 okf_version: "0.2"
-type: Function
-title: channelImageMatch
-description: "How the on-screen channel list relates to the stored radio image: no image,"
+type: Enum
+title: ChannelImageMatch
 resource: models/channel_image_baseline.dart
 tags:
   - "lang:dart"
-  - "type:Function"
+  - "type:Enum"
   - "module:models"
   - "domain:channel_image_baseline.dart"
-  - "git:branch:HEAD"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:11Z"
-concept_id: models/channel_image_baseline/channelImageMatch
+timestamp: "2026-12-10T14:26:01Z"
+concept_id: models/channel_image_baseline/ChannelImageMatch
 language: dart
 ---
 
-# channelImageMatch
-
-How the on-screen channel list relates to the stored radio image: no image,
+# ChannelImageMatch
 
 ## Signature
 
 ```dart
-ChannelImageMatchchannelImageMatch({
-  required String? imagePath,
-  required int? zone,
-  required List<RadioChannel> channels,
-  required Iterable<int> cleared,
-  String mappingSignature = '',
-  required ChannelImageBaseline? baseline,
-})
+enum ChannelImageMatch
 ```
 
-## Docstring
+## Methods
 
-How the on-screen channel list relates to the stored radio image: no image,
-not loaded this session, identical to it, or edited since.
+- `noImage`
+- `noImage`
+- `notLoaded`
+- `notLoaded`
+- `matchesRadio`
+- `matchesRadio`
+- `matchesImage`
+- `matchesImage`
+- `differs`
+- `differs`
 
 ## Source
-Lines 99–106 in `models/channel_image_baseline.dart`
+Lines 26–32 in `models/channel_image_baseline.dart`
 
 ## Relationships
 

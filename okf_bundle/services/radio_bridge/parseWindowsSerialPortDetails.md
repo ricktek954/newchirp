@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T11:43:14Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: services/radio_bridge/parseWindowsSerialPortDetails
 language: dart
 ---
@@ -31,7 +31,7 @@ ListparseWindowsSerialPortDetailsparseWindowsSerialPortDetails
 The bundled libusb library (for USB radios), if found.
 
 ## Source
-Lines 657–660 in `services/radio_bridge.dart`
+Lines 661–664 in `services/radio_bridge.dart`
 
 ## Relationships
 

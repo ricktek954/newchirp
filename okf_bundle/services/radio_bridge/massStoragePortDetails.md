@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T11:43:14Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: services/radio_bridge/massStoragePortDetails
 language: dart
 ---
@@ -32,7 +32,7 @@ Radios that appear as USB mass-storage devices, as reported by the bridge;
 empty if the bridge can't list them.
 
 ## Source
-Lines 578–578 in `services/radio_bridge.dart`
+Lines 582–582 in `services/radio_bridge.dart`
 
 ## Relationships
 

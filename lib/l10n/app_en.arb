@@ -1631,5 +1631,78 @@
   },
   "undoWriteProgress": "Putting the radio back…",
   "undoWriteDone": "The radio is back as it was before the last write. Your edits are still in the channel list.",
-  "undoWriteUnavailable": "Undo needs the same radio model and port as the last write."
+  "undoWriteUnavailable": "Undo needs the same radio model and port as the last write.",
+  "channelsNeedAttentionTitle": "Channels that need attention",
+  "editChannel": "Edit channel",
+  "channelIssueTitle": "{channel} — {name}",
+  "@channelIssueTitle": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "channelIssuesTooltip": "{channel}: {issues}",
+  "@channelIssuesTooltip": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      },
+      "issues": {
+        "type": "String"
+      }
+    }
+  },
+  "channelIssuesDoubleClick": "{issues}\nDouble-click to edit channel.",
+  "@channelIssuesDoubleClick": {
+    "placeholders": {
+      "issues": {
+        "type": "String"
+      }
+    }
+  },
+  "channelLibraryCompatibilityUnchecked": "Radio compatibility has not been checked. Select a radio and load its image to check modes, frequencies and name limits.",
+  "channelLibraryNeedsAttention": "{count, plural, =1{1 channel needs attention.} other{{count} channels need attention.}} Review the issues before writing; incompatible channels cannot be programmed.",
+  "@channelLibraryNeedsAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "repeaterCannotAdd": "Cannot add {name}: {issues}",
+  "@repeaterCannotAdd": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "issues": {
+        "type": "String"
+      }
+    }
+  },
+  "repeaterRadioCompatibility": "Selected radio: {radio}. Supported modes: {modes}. Incompatible results are disabled and show the reason.",
+  "@repeaterRadioCompatibility": {
+    "placeholders": {
+      "radio": {
+        "type": "String"
+      },
+      "modes": {
+        "type": "String"
+      }
+    }
+  },
+  "currentRadio": "current radio",
+  "repeaterCompatibilityUnchecked": "Radio compatibility has not been checked yet. Load a radio image to check these results.",
+  "repeaterNotCompatible": "Not compatible: {issues}",
+  "@repeaterNotCompatible": {
+    "placeholders": {
+      "issues": {
+        "type": "String"
+      }
+    }
+  }
 }

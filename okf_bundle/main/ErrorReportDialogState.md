@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T12:12:05Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: main/ErrorReportDialogState
 language: dart
 ---
@@ -29,7 +29,7 @@ class _ErrorReportDialogState
 - `build`
 
 ## Source
-Lines 9863–10058 in `main.dart`
+Lines 9963–10158 in `main.dart`
 
 ## Relationships
 

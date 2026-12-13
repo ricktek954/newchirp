@@ -764,6 +764,14 @@ class UploadHandshakeTest(unittest.TestCase):
         rendered = trace.format()
         self.assertIn("VR | incomplete response (1 bytes)", rendered)
 
+    def test_trace_shows_five_digit_memory_reads_whole(self):
+        # 2026-12-12 FTX-1 report (mailbox UID 1442): "MR00001;" showed as
+        # "MR memory=000", which looked like the wrong channel.
+        trace = bridge.RadioCommunicationTrace()
+        trace.begin(b"MR00001;")
+        trace.received(b"?;")
+        self.assertIn("MR memory=00001", trace.format())
+
     def test_trace_shows_short_binary_identification_reply(self):
         """2026-11-21 RT22 report: the rejected 8-byte ID was not shown."""
         trace = bridge.RadioCommunicationTrace()
@@ -871,10 +879,31 @@ class UploadHandshakeTest(unittest.TestCase):
         stop.set()
         text = stream.getvalue()
         self.assertEqual(codes, [bridge.WRITE_STALL_EXIT_CODE])
-        self.assertIn("stopped responding during the write", text)
+        self.assertIn("could not send data to the programming cable", text)
         self.assertIn("sending a 4102-byte command", text)
         self.assertIn("Radio communication trace:", text)
         self.assertIn("Stalled threads:", text)
+
+    def test_stall_while_waiting_for_the_radio_keeps_radio_wording(self):
+        text = bridge.write_stall_message(150, "waiting for the radio's reply")
+        self.assertIn("stopped responding during the write", text)
+
+    def test_blocked_cable_write_fails_fast_with_cable_message(self):
+        import serial
+
+        class Blocked:
+            write_timeout = 20.0
+
+            def write(self, data):
+                raise serial.SerialTimeoutException("Write timeout")
+
+        port = bridge.TracedSerial(Blocked(), bridge.RadioCommunicationTrace())
+        with self.assertRaises(self.errors.RadioError) as raised:
+            port.write(b"PROGRAM")
+        message = str(raised.exception)
+        self.assertIn("could not send data to the programming cable", message)
+        self.assertIn("7-byte command", message)
+        self.assertIn("faq#cable-driver", message)
 
     def test_empty_reads_do_not_keep_the_watchdog_quiet(self):
         import io
@@ -1704,6 +1733,7 @@ class UploadHandshakeTest(unittest.TestCase):
             rtscts=False,
             xonxoff=False,
             timeout=1.0,
+            write_timeout=bridge.SERIAL_WRITE_TIMEOUT,
         )
 
     def test_wouxun_block_failure_suggests_power_cycle(self):
@@ -1823,6 +1853,75 @@ class UploadHandshakeTest(unittest.TestCase):
 
         self.assertEqual(written, [1])
         self.assertEqual(erased, [2])
+
+    def test_live_write_sends_the_radio_its_own_power_levels(self):
+        """2026-12-10 BTECH UV-PRO reports (mailbox UIDs 1391/1392): CHIRP's
+        CSV store renamed "Low" to "0.5W" and gave a channel without a
+        power "50W", and the radio's driver refused both."""
+        from chirp import chirp_common
+
+        levels = [chirp_common.PowerLevel("Low", watts=0.5),
+                  chirp_common.PowerLevel("Med", watts=2.0),
+                  chirp_common.PowerLevel("High", watts=5.0)]
+        sent = {}
+
+        def blank_memory(number):
+            memory = chirp_common.Memory()
+            memory.number = number
+            memory.empty = True
+            return memory
+
+        def set_live_memory(memory):
+            if str(memory.power) not in ("Low", "Med", "High"):
+                raise self.errors.RadioError(
+                    "Refused: power level %r" % str(memory.power))
+            sent[memory.number] = str(memory.power)
+            stored[memory.number] = memory.dupe()
+
+        stored = {}
+        features = SimpleNamespace(memory_bounds=(0, 2),
+                                   valid_power_levels=levels)
+        live_radio = SimpleNamespace(
+            VENDOR="BTECH", MODEL="UV-PRO", VARIANT="", BAUD_RATE=9600,
+            HARDWARE_FLOW=False, pipe=SimpleNamespace(), status_fn=None,
+            get_features=lambda: features,
+            get_memory=lambda number: stored.get(number, blank_memory(number)),
+            set_memory=set_live_memory,
+            erase_memory=lambda number: None,
+        )
+        adapter = bridge.headless_live_adapter(live_radio)
+        adapter.status_fn = None
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".img", encoding="utf-8",
+        ) as handle:
+            handle.write(",".join(chirp_common.Memory.CSV_FORMAT) + "\n")
+            handle.flush()
+            adapter.load_mmap(handle.name)
+        for number, power in ((0, levels[0]), (1, None), (2, levels[1])):
+            memory = chirp_common.Memory()
+            memory.number = number
+            memory.freq = 462550000
+            memory.power = power
+            adapter.set_memory(memory)
+
+        self.assertEqual(str(adapter.get_memory(0).power), "Low")
+        adapter.sync_out()
+
+        self.assertEqual(sent, {0: "Low", 1: "High", 2: "Med"})
+
+    def test_live_adapter_has_no_sample_channel_zero(self):
+        """CSVRadio's sample channel 0 (146.010 MHz, 50W) ended up in an
+        FT-991 snapshot, whose memories start at 1 (mailbox UID 1395)."""
+        features = SimpleNamespace(memory_bounds=(1, 2))
+        live_radio = SimpleNamespace(
+            VENDOR="Yaesu", MODEL="FT-991", VARIANT="", BAUD_RATE=38400,
+            HARDWARE_FLOW=False, pipe=SimpleNamespace(), status_fn=None,
+            get_features=lambda: features,
+        )
+
+        adapter = bridge.headless_live_adapter(live_radio)
+
+        self.assertTrue(adapter.get_memory(0).empty)
 
     def test_live_refusal_names_channel_and_stopping_point(self):
         from chirp import chirp_common

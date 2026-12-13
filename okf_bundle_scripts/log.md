@@ -1,6 +1,6 @@
 ---
 description: Chronological history of bundle generation
-timestamp: '2026-12-10T11:21:19Z'
+timestamp: '2026-12-13T07:44:56Z'
 title: Change Log
 type: Log
 ---
@@ -257,3 +257,11 @@ type: Log
 - 2026-12-10T11:20:10Z — Incremental update: 116 new/changed, 271 total concepts
 - 2026-12-10T11:20:12Z — Incremental update: 116 new/changed, 271 total concepts
 - 2026-12-10T11:21:19Z — Incremental update: 116 new/changed, 271 total concepts
+- 2026-12-10T20:16:02Z — Incremental update: 116 new/changed, 271 total concepts
+- 2026-12-10T20:19:31Z — Incremental update: 116 new/changed, 271 total concepts
+- 2026-12-12T11:37:21Z — Incremental update: 8 new/changed, 279 total concepts
+- 2026-12-12T12:55:26Z — Incremental update: 12 new/changed, 283 total concepts
+- 2026-12-12T12:56:06Z — Incremental update: 12 new/changed, 283 total concepts
+- 2026-12-12T12:56:23Z — Incremental update: 13 new/changed, 284 total concepts
+- 2026-12-13T07:41:15Z — Incremental update: 117 new/changed, 285 total concepts
+- 2026-12-13T07:44:56Z — Incremental update: 117 new/changed, 285 total concepts

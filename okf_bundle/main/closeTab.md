@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T12:12:05Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: main/closeTab
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_closeTab_closeTab
 Closes tab [id], asking first if it has unsaved changes.
 
 ## Source
-Lines 1602–1602 in `main.dart`
+Lines 1612–1612 in `main.dart`
 
 ## Relationships
 

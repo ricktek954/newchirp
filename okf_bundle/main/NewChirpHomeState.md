@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T12:12:05Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: main/NewChirpHomeState
 language: dart
 ---
@@ -106,6 +106,7 @@ class _NewChirpHomeState
 - `_channelsWithLongNames`
 - `_shortenLongNames`
 - `shortened`
+- `_reviewAllChannelIssues`
 - `_sortChannelsByLocation`
 - `_moveChannel`
 - `_moveChannelToLocation`
@@ -202,7 +203,7 @@ class _NewChirpHomeState
 - `_buildRadio`
 
 ## Source
-Lines 522–8433 in `main.dart`
+Lines 532–8533 in `main.dart`
 
 ## Relationships
 

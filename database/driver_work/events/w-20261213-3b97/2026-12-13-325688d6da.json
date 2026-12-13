@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-13 07:53:59",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:534e0e82248b4ce8391e215fe56679ce6c1a2f2a235fde4c1986d6c34c280d57",
+  "item": "w-20261213-3b97",
+  "occurred_at": "2026-12-13",
+  "summary": "CPS static trace: parser 0x0041FF20 ORs 0x40/0x60/0x80 into the high byte; formatter 0x00420060 reads bit15 CTCSS, else DCS (DI when high byte >= 0x50). Owner image decodes all 46 channels with the fix."
+}

@@ -38,6 +38,13 @@ is BSS settings (bss_settings.py, threshold 136), which this driver never
 touches. CHIRP's write path still reads each channel first, refuses DMR and
 records that are not 25 bytes, reads every write back and restores the
 original record on any mismatch, so 0.9.6 is allowed with those checks.
+
+Erasing: a 0.9.6 radio keeps bit 0x04 of byte 13 set on an empty channel
+(read back as 00 ... 04 ... 00), so CHIRP's erase of an already-empty slot
+wrote 25 zero bytes, read the bit back and stopped the write with
+"Read-back mismatch on memory 0" (2026-12-10 report, mailbox UID 1390).
+A slot the driver already reads as empty (RX frequency 0) is now left
+alone: nothing is written to it.
 """
 
 import logging
@@ -59,6 +66,7 @@ CONNECT_SETTLE_SECONDS = 0.2
 CONNECT_ATTEMPTS = 3
 
 _original_connect = btech_uvpro.BTECHUVPRORadio._connect
+_original_erase_locked = btech_uvpro.BTECHUVPRORadio._erase_memory_locked
 
 
 def _hex(data):
@@ -138,6 +146,36 @@ def _check_writable(self, number):
             % (number, btech_uvpro.CHANNELS_PER_GROUP - 1))
 
 
+def _erase_memory_locked(self, number):
+    """Leave a slot alone when the radio already holds it as empty."""
+    self._check_writable(number)
+    status, before = self._read_raw(number)
+    if (status == btech_uvpro.STATUS_SUCCESS
+            and len(before) == btech_uvpro.RFCH_LEN
+            and int(btech_uvpro.parse_rf_ch(before).rx_hz) == 0):
+        self._memcache.pop(number, None)
+        LOG.info('Memory %i already empty on radio; erase skipped (%s)',
+                 number, _hex(before))
+        return None
+    return _original_erase_locked(self, number)
+
+
+class _WritableFirmwareWarningFilter(logging.Filter):
+    """Drop CHIRP's "writes are blocked" warning for firmware NewChirp
+    writes; it appeared in 0.9.6 error reports as if writes were blocked
+    (mailbox UIDs 1390-1392)."""
+
+    def filter(self, record):
+        if (isinstance(record.msg, str)
+                and record.msg.startswith('UV-PRO firmware soft_ver=')
+                and record.args
+                and record.args[0] in WRITABLE_SOFT_VERS):
+            return False
+        return True
+
+
 btech_uvpro.BTECHUVPRORadio._check_writable = _check_writable
+btech_uvpro.BTECHUVPRORadio._erase_memory_locked = _erase_memory_locked
+btech_uvpro.LOG.addFilter(_WritableFirmwareWarningFilter())
 btech_uvpro.BTECHUVPRORadio._read_frame = _read_frame_resyncing
 btech_uvpro.BTECHUVPRORadio._connect = _connect_with_retries

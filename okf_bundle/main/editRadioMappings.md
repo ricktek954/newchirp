@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T12:12:05Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: main/editRadioMappings
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_editRadioMappings_editRadioMappings
 Opens the zone/bank editor and applies the result (one undo step).
 
 ## Source
-Lines 1832–1832 in `main.dart`
+Lines 1838–1838 in `main.dart`
 
 ## Relationships
 

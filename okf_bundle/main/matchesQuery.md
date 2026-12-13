@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T12:12:05Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: main/matchesQuery
 language: dart
 ---
@@ -30,7 +30,7 @@ boolmatchesQuery(RadioChannel channel)
 True when the search text matches the channel's name, comment, number or frequency.
 
 ## Source
-Lines 693–693 in `main.dart`
+Lines 703–703 in `main.dart`
 
 ## Relationships
 

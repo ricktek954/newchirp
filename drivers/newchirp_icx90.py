@@ -301,6 +301,11 @@ class ICx90Radio(icx90.ICx90Radio):
     @classmethod
     def get_prompts(cls):
         prompts = super().get_prompts()
+        prompts.experimental = (
+            "NewChirp's IC-E90 / IC-T90A clone transport, with its retries "
+            "and write boundary, has not yet been retested on a physical "
+            "radio. Keep an unedited read as a backup before writing."
+        )
         prompts.info = (
             "Put the IC-E90 in clone mode with [8 SET]+[MR]+power. NewChirp "
             "uses the CS-T90A identity/write state machine and retries a "

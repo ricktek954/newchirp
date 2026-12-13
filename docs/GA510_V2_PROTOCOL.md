@@ -1,6 +1,6 @@
 # Radioddity GA-510 V2 Programming Protocol
 
-Last updated: 2026-11-07
+Last updated: 2026-12-11
 
 This document records the official CPS evidence and transport used by
 `drivers/newchirp_ga510_v2.py` for the newer GA-510 V2 hardware.
@@ -59,8 +59,8 @@ frame.
 | Memory size | `56 00 00 00 0A` | Three-byte header beginning `56`, payload, then `06` / `06` | Unlock |
 | Memory unlock | `FF FF FF FF 0C` | No response is expected | DMR identity |
 | DMR identity | `44 4D 52 31 37 30 32` (`DMR1702`) | Exactly 1 byte, `06` | Identity follow-up |
-| Identity follow-up | `02` | Exactly 8 bytes, beginning with `06` | Identity confirm |
-| Identity confirm | `06` | Exactly 1 byte, `06` | Block reads/writes |
+| Identity follow-up | `02` | Exactly 8 bytes; content not checked (CPS reading: `06` first; one radio sent eight `FF`) | Identity confirm |
+| Identity confirm | `06` | Exactly 1 byte; content not checked | Block reads/writes |
 
 Physical evidence (mailbox UID 1264, 2026-12-04, Windows, COM4): a GA-510
 that answered `PSEARCH` with `06 DMR1702`, `PASSSTA` with `50 00 00` and
@@ -68,6 +68,12 @@ that answered `PSEARCH` with `06 DMR1702`, `PASSSTA` with `50 00 00` and
 `SYSINFO`. The earlier reading of the CPS placed a DMR1702 stage there;
 stock CHIRP's V2 sequence (derived from a real radio) has none, and
 NewChirp now follows it.
+
+Physical evidence (mailbox UID 1400, 2026-12-10, Windows 1.0.92, COM4): the
+same radio then answered every stage through `DMR1702` (`06`) and returned
+`FF FF FF FF FF FF FF FF` to the `02` identity follow-up. Stock CHIRP reads
+those eight bytes and the confirm byte without checking them, and NewChirp
+now does the same.
 
 `PASSSTA` controls the password marker: read mode checks response byte 1 and
 write mode checks response byte 2. A marker of `A5` invokes the static OEM

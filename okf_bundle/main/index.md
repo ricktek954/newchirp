@@ -182,6 +182,8 @@
 - [_restoreMappingMembershipsAt](restoreMappingMembershipsAt.md) — Puts channel [location] back into the given zones/banks.
 - [_restoreStockChannels](restoreStockChannels.md) — Loads CHIRP's stock "US FRS and GMRS Channels" list.
 - [_restoreTabSession](restoreTabSession.md) — Reopens the tabs open when NewChirp last quit, unless the person has
+- [_resultIssues](resultIssues.md) — Problems that would stop [result] being stored on the selected radio.
+- [_reviewAllChannelIssues](reviewAllChannelIssues.md) — Lists every channel that needs attention; picking one opens its editor.
 - [_reviewChannelIssues](reviewChannelIssues.md) — Selects [channel] and scrolls to it so its problems can be fixed.
 - [_saveColumnLayout](saveColumnLayout.md) — Saves the current column order and widths.
 - [_saveCsv](saveCsv.md) — Saves the channel list as CSV (one save at a time).

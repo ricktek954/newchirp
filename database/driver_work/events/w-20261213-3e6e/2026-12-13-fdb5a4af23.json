@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-13 07:53:59",
+  "details": "macOS 1.0.92: TSQL 88.5/100.0/192.8 written; after a power cycle mode, names, shifts OK but all tones 100.0 (radio display agrees). One-channel write failed the post-write check for the same reason.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1440, 1441, 1442",
+  "item": "w-20261213-3e6e",
+  "occurred_at": "2026-12-13",
+  "summary": "Memory tones read back as 100.0: CN changes only the working state"
+}

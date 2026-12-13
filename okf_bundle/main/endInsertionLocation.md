@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T12:12:05Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: main/endInsertionLocation
 language: dart
 ---
@@ -30,7 +30,7 @@ int_endInsertionLocation_endInsertionLocation
 Slot after the last channel, or null when that is past the radio's last slot.
 
 ## Source
-Lines 3855–3855 in `main.dart`
+Lines 3921–3921 in `main.dart`
 
 ## Relationships
 

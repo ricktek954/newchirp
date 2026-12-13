@@ -94,6 +94,7 @@ def _identify(pipe):
     for _attempt in range(3):
         response = _send_and_read(pipe, PSEARCH, 8)
         if len(response) == 8 and response[:1] == ACK:
+            pipe._newchirp_ga510_identified = True
             return response[1:]
     raise errors.RadioNoResponse(
         "The GA-510 V2 did not answer PSEARCH. Power-cycle the radio, "
@@ -139,12 +140,22 @@ def _dmr_handshake(pipe):
         raise errors.RadioError(
             "The GA-510 V2 did not acknowledge the DMR1702 identity stage."
         )
+    # The CPS reading expected 06 + seven bytes here, but a GA-510 that
+    # passed every earlier stage answered FF FF FF FF FF FF FF FF (mailbox
+    # UID 1400, Windows COM4). Stock CHIRP's V2 sequence, taken from a real
+    # radio, reads these eight bytes and the confirm byte without checking
+    # them, so only a missing or short reply stops the session.
     identity = _send_and_read(pipe, b"\x02", 8)
-    if len(identity) != 8 or identity[:1] != ACK:
+    if len(identity) != 8:
         raise errors.RadioError(
-            "The connected radio did not return the GA-510 V2 DMR1702 mark."
+            "The GA-510 V2 did not finish the identity stage (%s)."
+            % (identity.hex() if identity else "no data")
         )
-    _send_ack(pipe)
+    _send(pipe, HOST_ACK)
+    if not _read_exact(pipe, 1, COMMAND_TIMEOUT):
+        raise errors.RadioError(
+            "The GA-510 V2 did not confirm the identity stage."
+        )
 
 
 def _send_info_query(pipe, address):
@@ -407,11 +418,16 @@ class RadioddityGA510(ga510.RadioddityGA510Radio):
     @classmethod
     def detect_from_serial(cls, pipe):
         v2_radio = RadioddityGA510V2(pipe)
+        pipe._newchirp_ga510_identified = False
         try:
             _enter_programming_mode(v2_radio)
             return RadioddityGA510V2
         except (errors.RadioError, OSError):
-            pass
+            # A radio that answered PSEARCH is a V2: report where its
+            # handshake stopped instead of the legacy protocol's "no
+            # response" (mailbox UID 1400).
+            if getattr(pipe, "_newchirp_ga510_identified", False):
+                raise
 
         pipe.baudrate = cls.BAUD_RATE
         pipe.parity = "N"

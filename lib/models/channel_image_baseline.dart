@@ -141,12 +141,15 @@ String channelImageStatusText(ChannelImageMatch match) => switch (match) {
   ChannelImageMatch.differs => 'Unsaved radio changes',
 };
 
-/// True when Write may be enabled: not busy, no invalid channels, a port,
-/// a radio model and an image that was loaded this session.
+/// True when Write may be enabled: not busy, a port, a radio model and an
+/// image that was loaded this session, and no invalid channels unless
+/// [allowIncompatibleReview] is set because the caller offers a review/skip
+/// step for them.
 bool channelLibraryWriteReady({
   required ChannelImageMatch match,
   required bool busy,
   required int invalidCount,
+  bool allowIncompatibleReview = false,
   required bool hasPort,
   required bool hasRadioModel,
   required bool hasRadioImage,
@@ -158,7 +161,7 @@ bool channelLibraryWriteReady({
     ChannelImageMatch.noImage || ChannelImageMatch.notLoaded => false,
   };
   return !busy &&
-      invalidCount == 0 &&
+      (invalidCount == 0 || allowIncompatibleReview) &&
       hasPort &&
       hasRadioModel &&
       hasRadioImage &&

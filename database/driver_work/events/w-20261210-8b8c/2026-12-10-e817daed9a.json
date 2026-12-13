@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-10 20:28:40",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1396",
+  "item": "w-20261210-8b8c",
+  "occurred_at": "2026-12-10",
+  "summary": "Same cable reads the radio from a Chromebook with the Web Programmer (identical E0 frame, 57600, 3 s wait), so the macOS PL2303G driver path is the likely difference"
+}

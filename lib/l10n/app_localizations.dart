@@ -4051,6 +4051,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Undo needs the same radio model and port as the last write.'**
   String get undoWriteUnavailable;
+
+  /// No description provided for @channelsNeedAttentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels that need attention'**
+  String get channelsNeedAttentionTitle;
+
+  /// No description provided for @editChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit channel'**
+  String get editChannel;
+
+  /// No description provided for @channelIssueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{channel} — {name}'**
+  String channelIssueTitle(String channel, String name);
+
+  /// No description provided for @channelIssuesTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'{channel}: {issues}'**
+  String channelIssuesTooltip(String channel, String issues);
+
+  /// No description provided for @channelIssuesDoubleClick.
+  ///
+  /// In en, this message translates to:
+  /// **'{issues}\nDouble-click to edit channel.'**
+  String channelIssuesDoubleClick(String issues);
+
+  /// No description provided for @channelLibraryCompatibilityUnchecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio compatibility has not been checked. Select a radio and load its image to check modes, frequencies and name limits.'**
+  String get channelLibraryCompatibilityUnchecked;
+
+  /// No description provided for @channelLibraryNeedsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 channel needs attention.} other{{count} channels need attention.}} Review the issues before writing; incompatible channels cannot be programmed.'**
+  String channelLibraryNeedsAttention(int count);
+
+  /// No description provided for @repeaterCannotAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot add {name}: {issues}'**
+  String repeaterCannotAdd(String name, String issues);
+
+  /// No description provided for @repeaterRadioCompatibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected radio: {radio}. Supported modes: {modes}. Incompatible results are disabled and show the reason.'**
+  String repeaterRadioCompatibility(String radio, String modes);
+
+  /// No description provided for @currentRadio.
+  ///
+  /// In en, this message translates to:
+  /// **'current radio'**
+  String get currentRadio;
+
+  /// No description provided for @repeaterCompatibilityUnchecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Radio compatibility has not been checked yet. Load a radio image to check these results.'**
+  String get repeaterCompatibilityUnchecked;
+
+  /// No description provided for @repeaterNotCompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'Not compatible: {issues}'**
+  String repeaterNotCompatible(String issues);
 }
 
 class _AppLocalizationsDelegate

@@ -56,6 +56,38 @@ class AnyTone5888UVCompatTest(unittest.TestCase):
                 for warning in caught)
         )
 
+    def _uvn_radio(self):
+        # 588UVN layout (mailbox UID 1429): flag nibble 4 on every slot,
+        # channel 1 programmed, every other slot 32 FF bytes.
+        from chirp import memmap
+
+        image = bytearray(b"\xFF" * 0x8000)
+        image[0x100:0x100 + 379] = b"\x44" * 379
+        image[0x2000:0x2020] = bytes.fromhex(
+            "01451500000060000400000009090f0f"
+            "0000000000000020202020202020e705")
+        radio = self.radio_class(memmap.MemoryMapBytes(bytes(image)))
+        radio.process_mmap()
+        return radio
+
+    def test_588uvn_blank_slots_read_as_empty(self):
+        radio = self._uvn_radio()
+        self.assertFalse(radio.get_memory(1).empty)
+        self.assertEqual(radio.get_memory(1).freq, 145150000)
+        for number in (2, 100, 758):
+            self.assertTrue(radio.get_memory(number).empty)
+
+    def test_deleted_channel_is_stored_as_a_blank_slot(self):
+        from chirp import chirp_common
+
+        radio = self._uvn_radio()
+        empty = chirp_common.Memory()
+        empty.number = 1
+        empty.empty = True
+        radio.set_memory(empty)
+        self.assertEqual(radio._memobj.memory[0].get_raw(), b"\xFF" * 32)
+        self.assertTrue(radio.get_memory(1).empty)
+
 
 if __name__ == "__main__":
     unittest.main()

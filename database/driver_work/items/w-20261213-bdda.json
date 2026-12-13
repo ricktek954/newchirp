@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-13 07:54:01",
+  "kind": "bug",
+  "manufacturer": "Radioddity",
+  "model": "GM-30 Plus",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1443",
+  "status": "awaiting_user",
+  "summary": "Linux 1.0.88: PROGRAMCOLOR unanswered after 1.5 s. Old version; latest Linux is 1.0.94.",
+  "title": "Linux 1.0.88 ttyUSB0: no response to PROGRAMCOLOR",
+  "uid": "w-20261213-bdda"
+}

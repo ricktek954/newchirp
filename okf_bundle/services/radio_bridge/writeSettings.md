@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T11:43:14Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: services/radio_bridge/writeSettings
 language: dart
 ---
@@ -31,7 +31,7 @@ FuturewriteSettingswriteSettings
 Applies setting [changes] to the image and writes it to the radio.
 
 ## Source
-Lines 1005–1011 in `services/radio_bridge.dart`
+Lines 1009–1015 in `services/radio_bridge.dart`
 
 ## Relationships
 

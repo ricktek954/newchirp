@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-13 07:54:10",
+  "details": "",
+  "event_type": "status_change",
+  "external_ref": "",
+  "item": "w-20261124-dfcb",
+  "occurred_at": "2026-12-13",
+  "summary": "Status changed from pending_validation to hardware_tested"
+}

@@ -2,23 +2,23 @@
 okf_version: "0.2"
 type: Function
 title: channelLibraryWriteReady
-description: "True when Write may be enabled: not busy, no invalid channels, a port,"
+description: "True when Write may be enabled: not busy, a port, a radio model and an"
 resource: models/channel_image_baseline.dart
 tags:
   - "lang:dart"
   - "type:Function"
   - "module:models"
   - "domain:channel_image_baseline.dart"
-  - "git:branch:HEAD"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:11Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: models/channel_image_baseline/channelLibraryWriteReady
 language: dart
 ---
 
 # channelLibraryWriteReady
 
-True when Write may be enabled: not busy, no invalid channels, a port,
+True when Write may be enabled: not busy, a port, a radio model and an
 
 ## Signature
 
@@ -27,6 +27,7 @@ boolchannelLibraryWriteReady({
   required ChannelImageMatch match,
   required bool busy,
   required int invalidCount,
+  bool allowIncompatibleReview = false,
   required bool hasPort,
   required bool hasRadioModel,
   required bool hasRadioImage,
@@ -35,11 +36,13 @@ boolchannelLibraryWriteReady({
 
 ## Docstring
 
-True when Write may be enabled: not busy, no invalid channels, a port,
-a radio model and an image that was loaded this session.
+True when Write may be enabled: not busy, a port, a radio model and an
+image that was loaded this session, and no invalid channels unless
+[allowIncompatibleReview] is set because the caller offers a review/skip
+step for them.
 
 ## Source
-Lines 146–153 in `models/channel_image_baseline.dart`
+Lines 148–156 in `models/channel_image_baseline.dart`
 
 ## Relationships
 

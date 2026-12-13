@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T12:12:05Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: main/startTransferHeartbeat
 language: dart
 ---
@@ -31,7 +31,7 @@ While a transfer runs, logs a heartbeat every 5 s (elapsed time, frames drawn,
 memory use, progress) so a frozen UI or stalled transfer shows in bug reports.
 
 ## Source
-Lines 1292–1292 in `main.dart`
+Lines 1302–1302 in `main.dart`
 
 ## Relationships
 

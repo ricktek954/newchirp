@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T12:12:05Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: main/sortChannelsByLocation
 language: dart
 ---
@@ -30,7 +30,7 @@ void_sortChannelsByLocation()
 Sorts the channel list by memory location.
 
 ## Source
-Lines 2975–2975 in `main.dart`
+Lines 3034–3034 in `main.dart`
 
 ## Relationships
 

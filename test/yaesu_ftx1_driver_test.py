@@ -42,6 +42,11 @@ class FakeFTX1Serial:
         self.ack_ai = ack_ai
         self.reject_writes = False
         self.ignore_writes = False
+        # CT and CN change only the main side's working state; AM stores it
+        # in the selected memory (2026-12-12 report, mailbox UID 1442).
+        self.working = None
+        self.vfo_mode = False
+        self.refuse_am_in_memory_mode = False
         self.commands = []
         self.memories = {
             1: {
@@ -95,6 +100,21 @@ class FakeFTX1Serial:
             self._ack("MC0%05i" % self.active)
         elif re.fullmatch(r"MC0\d{5};", command):
             self.active = int(command[3:8])
+            self.vfo_mode = False
+            stored = self.memories.get(self.active)
+            self.working = dict(stored) if stored else None
+        elif command == "MA;":
+            self.vfo_mode = True
+            stored = self.memories.get(self.active)
+            self.working = dict(stored) if stored else None
+        elif command == "AM;":
+            if self.working is None or (
+                    self.refuse_am_in_memory_mode and not self.vfo_mode):
+                self._ack("?")
+            else:
+                self.memories[self.active].update(
+                    {key: self.working[key]
+                     for key in ("tmode", "ctcss", "dcs")})
         elif re.fullmatch(r"MR\d{5};", command):
             self._mr(int(command[2:7]))
         elif re.fullmatch(r"MT\d{5};", command):
@@ -105,19 +125,22 @@ class FakeFTX1Serial:
             else:
                 self._ack("MT%05i%s" % (number, record["name"]))
         elif re.fullmatch(r"CT0;", command):
-            self._ack("CT0%s" % CT_P2[self.memories[self.active]["tmode"]])
+            record = self.working or self.memories[self.active]
+            self._ack("CT0%s" % CT_P2[record["tmode"]])
         elif re.fullmatch(r"CN0[01];", command):
             # CN reads take P1 and P2; the bare "CN0;" is refused.
-            record = self.memories[self.active]
+            record = self.working or self.memories[self.active]
             key = "dcs" if command[3] == "1" else "ctcss"
             self._ack("CN0%s%03i" % (command[3], record[key]))
         elif re.fullmatch(r"CT0[0-3];", command):
             # Set commands are silent on a real FTX-1 (CAT reference).
             tmode = {v: k for k, v in CT_P2.items()}[command[3]]
-            self.memories[self.active]["tmode"] = tmode
+            if self.working is not None:
+                self.working["tmode"] = tmode
         elif re.fullmatch(r"CN0[01]\d{3};", command):
             key = "dcs" if command[3] == "1" else "ctcss"
-            self.memories[self.active][key] = int(command[4:7])
+            if self.working is not None:
+                self.working[key] = int(command[4:7])
         elif re.fullmatch(r"MW\d{5}\d{9}[+-]\d{4}[01]{2}[0-9A-F]1[0-5]00[012];", command):
             number = int(command[2:7])
             # The radio refuses a zero frequency (mailbox UID 1308).
@@ -277,6 +300,58 @@ class YaesuFTX1Test(unittest.TestCase):
         self.assertNotIn("CN0;", serial.commands)
         self.assertIn("CN00;", serial.commands)
         self.assertIn("CN01;", serial.commands)
+
+    def test_tones_are_stored_with_am(self):
+        # Field report (macOS 1.0.92, mailbox UID 1442): MC+CT+CN changed
+        # only the working state, so 88.5, 100.0 and 192.8 all read back as
+        # the radio's 100.0 default after a power cycle.
+        for refuse in (False, True):
+            serial = FakeFTX1Serial()
+            serial.refuse_am_in_memory_mode = refuse
+            radio = self.radio_class(serial)
+            for number, freq, duplex, tone in (
+                (1, 440_400_000, "+", 88.5),
+                (2, 147_040_000, "+", 100.0),
+                (3, 146_940_000, "-", 192.8),
+            ):
+                memory = radio.get_memory(number)
+                memory.empty = False
+                memory.freq = freq
+                memory.mode = "FM"
+                memory.duplex = duplex
+                memory.tmode = "TSQL"
+                memory.rtone = memory.ctone = tone
+                memory.name = "RPT%i" % number
+                radio.set_memory(memory)
+            serial.working = None
+            for number, tone in ((1, 88.5), (2, 100.0), (3, 192.8)):
+                again = radio.get_memory(number)
+                self.assertEqual((again.tmode, again.rtone), ("TSQL", tone))
+                self.assertEqual(again.name, "RPT%i" % number)
+            self.assertIn("AM;", serial.commands)
+            self.assertEqual("MA;" in serial.commands, refuse)
+
+    def test_tone_the_radio_does_not_keep_fails_the_write(self):
+        class NoStore(FakeFTX1Serial):
+            def write(self, data):
+                if bytes(data) == b"AM;":
+                    self.commands.append("AM;")
+                    return len(data)
+                return super().write(data)
+
+        serial = NoStore()
+        radio = self.radio_class(serial)
+        memory = radio.get_memory(2)
+        memory.empty = False
+        memory.freq = 147_040_000
+        memory.mode = "FM"
+        memory.tmode = "Tone"
+        memory.rtone = 127.3
+        from chirp import errors
+
+        with self.assertRaises(errors.RadioError) as raised:
+            radio.set_memory(memory)
+        self.assertIn("kept tone", str(raised.exception))
 
     def test_write_does_not_wait_for_set_answers(self):
         # Field report (1.0.79, mailbox UID 1107): ID answered, AI0 and MW

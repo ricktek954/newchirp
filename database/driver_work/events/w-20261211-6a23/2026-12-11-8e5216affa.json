@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-11 21:21:38",
+  "details": "Windows 1.0.92, firmware DM36.NRFB.01.020: four writes of a RepeaterBook CSV, PSEARCH unanswered x5 each; owner calls it 'locks at 10%'. Same reporter as UID 1378, whose COM4 reads and writes completed. Image SHA-256 66206c6a8de4bf095bc6cff25d56a8c6717f8e0e8c203c9587cd15393dba9026.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1421, 1422",
+  "item": "w-20261211-6a23",
+  "occurred_at": "2026-12-11",
+  "summary": "Writes on COM5/COM9 get no PSEARCH reply (same owner wrote fine on COM4 on Dec 9)"
+}

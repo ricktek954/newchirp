@@ -246,6 +246,30 @@ class BTECHUVPROFirmwareWriteTest(unittest.TestCase):
         self.assertIn("restored and verified", str(caught.exception))
         self.assertEqual(link.records[5], original)
 
+    def test_erasing_an_empty_096_slot_writes_nothing(self):
+        """2026-12-10 report (mailbox UID 1390): firmware 0.9.6 keeps bit
+        0x04 of byte 13 on an empty channel. Erasing it wrote zeros, read
+        the bit back and stopped with "Read-back mismatch on memory 0"."""
+        link = ChannelStoreLink(_dev_info(150))
+        link.records[0] = bytes(13) + bytes([0x04]) + bytes(11)
+        radio = self.driver.BTECHUVPRORadio(link)
+        self.assertTrue(radio.get_memory(0).empty)
+
+        radio.erase_memory(0)
+
+        self.assertFalse([w for w in link.written if w[6:8] == b"\x00\x0e"])
+        self.assertEqual(link.records[0][13], 0x04)
+
+    def test_erasing_a_used_slot_still_writes_and_verifies(self):
+        link = ChannelStoreLink(_dev_info(150))
+        radio = self.driver.BTECHUVPRORadio(link)
+        radio.set_memory(self._memory(4))
+
+        radio.erase_memory(4)
+
+        self.assertTrue(radio.get_memory(4).empty)
+        self.assertEqual(link.records[4], bytes([4]) + bytes(24))
+
     def test_memory_outside_the_group_is_refused(self):
         radio = self.driver.BTECHUVPRORadio(ChannelStoreLink(_dev_info(150)))
 

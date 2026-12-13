@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-13 07:54:10",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:8f811df",
+  "item": "w-20261124-dfcb",
+  "occurred_at": "2026-12-13",
+  "summary": "Graduated TD-H9-GMRS: experimental prompt removed; website lists it as supported (TD-H9 and TD-H9-HAM stay experimental)"
+}

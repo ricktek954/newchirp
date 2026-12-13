@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T11:43:14Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: services/radio_bridge/runWithRuntime
 language: dart
 ---
@@ -33,7 +33,7 @@ lines from stderr to [onProgress], and returns the JSON from stdout. A non-zero
 exit becomes a RadioBridgeException with a readable message.
 
 ## Source
-Lines 1084–1088 in `services/radio_bridge.dart`
+Lines 1088–1092 in `services/radio_bridge.dart`
 
 ## Relationships
 

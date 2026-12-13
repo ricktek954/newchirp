@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-13 07:54:12",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1435, 1436, 1437",
+  "item": "w-20261210-c528",
+  "occurred_at": "2026-12-13",
+  "summary": "Read-only report: NewChirp reads 21 channels at 2-22 plus 60 m memories 113/115; resent photo (taken 22:45Z, before this read) shows 01ch 146.520 LSB V52HAM, 02ch 7.000 LSB, 03ch blank, which contradicts both reads"
+}

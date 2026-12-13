@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-12 10:41:15",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:470f9f4",
+  "item": "w-20261211-3c14",
+  "occurred_at": "2026-12-12",
+  "summary": "New experimental RA89R driver (200 channels, read/write, offline-tested) plus website catalog entry and Web Programmer profile"
+}

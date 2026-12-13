@@ -52,6 +52,26 @@
         "check_private_data"
       ]
     },
+    "check_website_catalog.py": {
+      "path": "check_website_catalog.py",
+      "mtime_ns": 1797080182296281800,
+      "hash": "b5127196cfde339a8145474473f5be759a60ce495cf5e817249fc31b4861f501",
+      "concept_ids": [
+        "check_website_catalog/candidates",
+        "check_website_catalog/chirp_source",
+        "check_website_catalog/key",
+        "check_website_catalog/load_bridge",
+        "check_website_catalog/main",
+        "check_website_catalog/mislabeled_radios",
+        "check_website_catalog/missing_radios",
+        "check_website_catalog/newchirp_radios",
+        "check_website_catalog/skipped",
+        "check_website_catalog/website_catalog",
+        "check_website_catalog/website_catalog_from_models",
+        "check_website_catalog/website_entry",
+        "check_website_catalog"
+      ]
+    },
     "driver_work.py": {
       "path": "driver_work.py",
       "mtime_ns": 1795269282954991881,
@@ -246,8 +266,8 @@
     },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1796901678587390207,
-      "hash": "e46a8fc25eb529444527d30f8e2cea5bcf13558909b435c897016f59dfd0bad5",
+      "mtime_ns": 1797147895860083435,
+      "hash": "f2f7941e2107daad3fafcfe1eeb9953954970d2c965619ce4cd189c67c1257ee",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -264,6 +284,7 @@
         "chirp_bridge/format",
         "chirp_bridge/note_serial_activity",
         "chirp_bridge/note_serial_state",
+        "chirp_bridge/cable_send_message",
         "chirp_bridge/write_stall_message",
         "chirp_bridge/start_write_watchdog",
         "chirp_bridge/getattr",
@@ -372,7 +393,7 @@
       "type": "Module",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "55ee4abe4a8b37495e0e9bad517fa326720970a34dea85bfaeedf780456b1067",
+      "edge_hash": "d80ae5069ebd41874115506140a98c24bea56b2cb889d288fe313375a12aeee6",
       "enriched": false
     },
     "chirp_bridge/emit_progress": {
@@ -1004,7 +1025,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "a9b8d171ecccee078f07b7ce85c79bc5bd7f625811f8e3f3df1a256933694c01",
+      "edge_hash": "f0dac3c21c858dd0e268545b2df8dcc02e9897293498c68b4e5deb3267126f78",
       "enriched": false
     },
     "chirp_bridge/read": {
@@ -2590,7 +2611,119 @@
       "render_hash": "stale",
       "edge_hash": "ca5503c244fdbff4d15e1e74fd8ae0e7567d2fc492488c868d4f50df6ee8ce8d",
       "enriched": false
+    },
+    "check_website_catalog": {
+      "concept_id": "check_website_catalog",
+      "type": "Module",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "c682876006ce25feb1f6f4784ca15b98da8fab76f30ef685b587bb99609c4416",
+      "enriched": false
+    },
+    "check_website_catalog/chirp_source": {
+      "concept_id": "check_website_catalog/chirp_source",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "c59a3653ae5cb21b5e2e9774732755ac1512cdb4f3d75bfb68ae673e41d62543",
+      "enriched": false
+    },
+    "check_website_catalog/load_bridge": {
+      "concept_id": "check_website_catalog/load_bridge",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "c59a3653ae5cb21b5e2e9774732755ac1512cdb4f3d75bfb68ae673e41d62543",
+      "enriched": false
+    },
+    "check_website_catalog/newchirp_radios": {
+      "concept_id": "check_website_catalog/newchirp_radios",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "76377d0e13e22ec888f173d07ec709710d696e565aa256511883f4f708b10a43",
+      "enriched": false
+    },
+    "check_website_catalog/website_catalog": {
+      "concept_id": "check_website_catalog/website_catalog",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "c65132dcccb07fa725ab1792c0f9f1f3b8f3922133d05ced54b638252880b3c2",
+      "enriched": false
+    },
+    "check_website_catalog/candidates": {
+      "concept_id": "check_website_catalog/candidates",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "1a88f7e52a81cd6d25a4a1dbc04c3b61972c456c4b237ee0f76c930adea76621",
+      "enriched": false
+    },
+    "check_website_catalog/missing_radios": {
+      "concept_id": "check_website_catalog/missing_radios",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "b70d0556d13779f2a2b8aca5f308a1887be3a60cf0756c8beca7e4121cfc8b2e",
+      "enriched": false
+    },
+    "check_website_catalog/main": {
+      "concept_id": "check_website_catalog/main",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "f314fad8d02a8694acdb45bc2ed51ad1fdb1bd4b4794694d08f4409d4f1f75cc",
+      "enriched": false
+    },
+    "check_website_catalog/key": {
+      "concept_id": "check_website_catalog/key",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "a6051befb2faf432f43a90afa67ffe5b81b4bae882c0b20ad4e255d6b70a54ea",
+      "enriched": false
+    },
+    "check_website_catalog/website_entry": {
+      "concept_id": "check_website_catalog/website_entry",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "c3d04fb0b8c021f5772a0fbe50db4aa74fba617b706ad3d4050addc4b79c374d",
+      "enriched": false
+    },
+    "check_website_catalog/skipped": {
+      "concept_id": "check_website_catalog/skipped",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "3e81a56c8ed25555627f89e71067a770c04b91065525e75f8b395224461c25ac",
+      "enriched": false
+    },
+    "check_website_catalog/mislabeled_radios": {
+      "concept_id": "check_website_catalog/mislabeled_radios",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "b70d0556d13779f2a2b8aca5f308a1887be3a60cf0756c8beca7e4121cfc8b2e",
+      "enriched": false
+    },
+    "check_website_catalog/website_catalog_from_models": {
+      "concept_id": "check_website_catalog/website_catalog_from_models",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "4aff663dff1502515b270092819a3ecdc5a04cb9ac3d478475cbbab5514cba8c",
+      "enriched": false
+    },
+    "chirp_bridge/cable_send_message": {
+      "concept_id": "chirp_bridge/cable_send_message",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "007fa519f7d3440898aee63c886ee478714dc1a21cbac3d58ed12bfb99a48e6f",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-10T11:21:19Z"
+  "generated_at": "2026-12-13T07:44:56Z"
 }

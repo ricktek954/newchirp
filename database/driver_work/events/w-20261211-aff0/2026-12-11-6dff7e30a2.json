@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-11 21:21:37",
+  "details": "Windows 1.0.92 COM10 (one read on COM3): no byte back for any model. Owner calls it boroad70, FCC 'BLT-12'. Asked for label photo and full FCC ID.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1404, 1406",
+  "item": "w-20261211-aff0",
+  "occurred_at": "2026-12-11",
+  "summary": "Unidentified handheld: no reply to BF-T1, BF-888, H777, VV-898, BF-F8HP probes"
+}

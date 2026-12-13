@@ -559,8 +559,12 @@ class RadioBridge {
     if (name.startsWith('tty.usb')) return true;
     if (!name.startsWith('cu.')) return false;
     final lower = name.toLowerCase();
+    // cu.BLTH is the built-in Bluetooth port on newer macOS; one owner
+    // chose it because no cable was listed, and every read stopped with
+    // "no serial device exists" (BTECH GMRS-V2, mailbox UID 1397).
     const systemPorts = [
       'cu.bluetooth-incoming-port',
+      'cu.blth',
       'cu.debug-console',
       'cu.wlan-debug',
     ];

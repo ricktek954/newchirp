@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-12 10:21:58",
+  "details": "Linux 1.0.94 /dev/ttyACM0: ident 588UVN; every flag nibble is 4, blank slots are 32 FF bytes; stock tune_step index fails. Image SHA-256 946c6ab08cfa6ec6ad663f39fc9cd3d4f31042487edbfc2ac32f757d2d472524.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1429",
+  "item": "w-20261212-9e3e",
+  "occurred_at": "2026-12-12",
+  "summary": "588UVN: 658 blank slots fail to decode (flag nibble 4, data all FF)"
+}

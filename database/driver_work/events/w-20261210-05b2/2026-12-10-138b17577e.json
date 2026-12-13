@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-10 20:28:41",
+  "details": "Windows 1.0.92 COM11: not one byte back to any handshake across three models. Cable/port suspected.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1388",
+  "item": "w-20261210-05b2",
+  "occurred_at": "2026-12-10",
+  "summary": "No response on COM11 with UV-5R Mini, UV-5R and UV-5RM Plus v2 models"
+}

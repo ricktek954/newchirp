@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T11:43:14Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: services/radio_bridge/models
 language: dart
 ---
@@ -31,7 +31,7 @@ Futuremodelsmodels
 CHIRP model ids the bridge can program.
 
 ## Source
-Lines 713–713 in `services/radio_bridge.dart`
+Lines 717–717 in `services/radio_bridge.dart`
 
 ## Relationships
 

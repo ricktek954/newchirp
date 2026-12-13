@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-11 21:21:38",
+  "details": "Windows 1.0.92: every UV-5R ident unanswered. Owner uses a 'Wouxun win10 cable'.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1418",
+  "item": "w-20261211-53b8",
+  "occurred_at": "2026-12-11",
+  "summary": "No reply on COM10 with a Wouxun cable"
+}

@@ -176,6 +176,24 @@ class ExperimentalSerialFollowupTest(unittest.TestCase):
             radio_class.sync_out(self._radio(
                 radio_class, FakeTDH8G4Serial(b"TDH84GEN"), image))
 
+    def test_tdh9_gmrs_radio_selected_as_tdh9_names_its_model(self):
+        """2026-12-10 report (mailbox UID 1389): a TD-H9 GMRS read as the
+        plain TD-H9; the write stopped showing only the identity bytes."""
+        newchirp_tdh8 = importlib.import_module(
+            "newchirp.drivers.newchirp_tdh8_serial"
+        )
+        radio_class = newchirp_tdh8.TIDRadioTDH9
+        image = bytes(newchirp_tdh8.TDH8_G4_IMAGE_SIZE)
+        pipe = FakeTDH8G4Serial(b"TDH9\xff\xff\xffG")
+
+        with self.assertRaises(Exception) as caught:
+            radio_class.sync_out(self._radio(radio_class, pipe, image))
+
+        message = str(caught.exception)
+        self.assertIn("identifies as the TIDRADIO TD-H9-GMRS", message)
+        self.assertIn("Nothing was written", message)
+        self.assertEqual(pipe.frames, [])
+
     def test_tdh9_decodes_the_g4_test_image(self):
         radio = self.bridge.radio_from_image(
             self.directory,

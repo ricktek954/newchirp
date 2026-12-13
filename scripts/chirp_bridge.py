@@ -216,6 +216,11 @@ class RadioCommunicationTrace:
         if not body or not all(32 <= ord(char) < 127 for char in body):
             return self._binary_label(raw)
         upper = body.upper()
+        # Five-digit reads (Yaesu FTX-1 "MR00001") used to show the first
+        # three digits, "memory=000" (2026-12-12, mailbox UID 1442).
+        five = re.fullmatch(r"(MR)(\d{5})", upper)
+        if five:
+            return "%s memory=%s" % five.groups()
         memory = re.match(r"^(M[WRA])\s*([01]?),?(\d{3})", upper)
         if memory:
             return "%s memory=%s" % (memory.group(1), memory.group(3))
@@ -422,6 +427,12 @@ RADIO_TRACE = RadioCommunicationTrace()
 # progress, with a plain explanation, the communication trace and a stack
 # dump, so the report shows exactly where it stopped.
 WRITE_STALL_SECONDS = 150
+# Longest NewChirp lets the operating system take to hand bytes to the cable.
+# A healthy port sends any radio command in well under a second; a write that
+# never finishes means the cable or its driver stopped accepting data
+# (2026-12-12 Windows RT-730 report, mailbox UID 1439: a 7-byte command sat in
+# WriteFile until the 150-second watchdog ended the write).
+SERIAL_WRITE_TIMEOUT = 20.0
 WRITE_STALL_EXIT_CODE = 3
 _ACTIVITY = {"time": time.monotonic(), "state": ""}
 
@@ -437,7 +448,29 @@ def _note_serial_state(state):
     _ACTIVITY["state"] = state
 
 
+def cable_send_message(size, seconds):
+    return (
+        "The computer could not send data to the programming cable: a "
+        "%i-byte command did not leave the computer within %i seconds, so "
+        "it never reached the radio. Unplug the cable and plug it back in, "
+        "make sure the cable's driver is installed "
+        "(https://newchirp.net/faq#cable-driver), turn the radio off and on, "
+        "then read the radio before writing again." % (size, seconds)
+    )
+
+
 def write_stall_message(seconds, state):
+    if state.startswith("sending a "):
+        return (
+            "The write stopped: the computer could not send data to the "
+            "programming cable for %i seconds, so NewChirp stopped instead "
+            "of waiting forever. NewChirp was %s, and the cable or its "
+            "driver never accepted it. The write may be incomplete. Unplug "
+            "the cable and plug it back in, turn the radio off and on, then "
+            "read the radio before writing again, and send a report from "
+            "this window so the details below reach the developer."
+            % (seconds, state)
+        )
     detail = (" NewChirp was %s when it stopped." % state) if state else ""
     return (
         "The radio stopped responding during the write: nothing happened "
@@ -507,7 +540,15 @@ class TracedSerial:
         except TypeError:
             size = 0
         _note_serial_state("sending a %i-byte command to the radio" % size)
-        result = self._serial_port.write(data)
+        try:
+            result = self._serial_port.write(data)
+        except Exception as exc:
+            if exc.__class__.__name__ != "SerialTimeoutException":
+                raise
+            from chirp import errors as chirp_errors
+            raise chirp_errors.RadioError(cable_send_message(
+                size, getattr(self._serial_port, "write_timeout", None)
+                or SERIAL_WRITE_TIMEOUT)) from exc
         _note_serial_activity("")
         return result
 
@@ -2389,6 +2430,7 @@ def open_serial(radio_class, port):
     if "://" in port:
         handle = serial.serial_for_url(port, do_not_open=True)
         handle.timeout = timeout
+        handle.write_timeout = SERIAL_WRITE_TIMEOUT
         if stopbits is not None:
             handle.stopbits = stopbits
         handle.rtscts = radio_class.HARDWARE_FLOW
@@ -2405,6 +2447,7 @@ def open_serial(radio_class, port):
             rtscts=radio_class.HARDWARE_FLOW,
             xonxoff=software_flow,
             timeout=timeout,
+            write_timeout=SERIAL_WRITE_TIMEOUT,
         )
         if stopbits is not None:
             kwargs["stopbits"] = stopbits
@@ -2473,6 +2516,10 @@ def headless_live_adapter(live_radio):
         def __init__(self, radio):
             bounds = radio.get_features().memory_bounds
             super().__init__(None, max_memory=bounds[1])
+            # CSVRadio starts with a sample channel 0 (146.010 MHz, 50W).
+            # A radio whose memories start at 1 never overwrites it, so it
+            # was saved into the FT-991's snapshot (mailbox UID 1395).
+            self._blank(False, max_memory=bounds[1])
             self._live_radio = radio
             self.VENDOR = radio.VENDOR
             self.MODEL = radio.MODEL
@@ -2485,6 +2532,35 @@ def headless_live_adapter(live_radio):
 
         def get_features(self):
             return self._features
+
+        def _live_power(self, power):
+            """The live radio's own power level for a stored one.
+
+            CHIRP's CSV store renames every power level by its watts
+            ("Low" becomes "0.5W") and gives a channel without one "50W".
+            Drivers such as the BTECH UV-PRO accept only their own labels,
+            so every write stopped with "Refused: power level '50W'"
+            (2026-12-10 reports, mailbox UIDs 1391/1392). Use the radio's
+            level with the same name, else the nearest in power.
+            """
+            levels = list(
+                getattr(self._features, "valid_power_levels", None) or [])
+            if power is None or not levels:
+                return power
+            for level in levels:
+                if str(level) == str(power):
+                    return level
+            try:
+                target = float(power)
+            except (TypeError, ValueError):
+                return power
+            return min(levels, key=lambda level: abs(float(level) - target))
+
+        def get_memory(self, number):
+            memory = super().get_memory(number)
+            if not memory.empty:
+                memory.power = self._live_power(memory.power)
+            return memory
 
         def get_prompts(self):
             return self._live_radio.get_prompts()
@@ -2603,7 +2679,16 @@ def live_snapshot_radio(directory, model, image_path):
             handle.read(4096).decode("utf-8")
     except (OSError, UnicodeDecodeError):
         return None
-    radio = headless_live_adapter(radio_class(None))
+    try:
+        live_radio = radio_class(None)
+    except AttributeError:
+        # Drivers such as the FT-991 talk to the radio as soon as they are
+        # created, so without a port they stopped on pipe.timeout and the
+        # tab did not reopen (mailbox UID 1395). The snapshot needs only
+        # the driver's features; nothing here talks to the radio.
+        live_radio = radio_class.__new__(radio_class)
+        live_radio.pipe = None
+    radio = headless_live_adapter(live_radio)
     radio.load_mmap(image_path)
     return radio
 

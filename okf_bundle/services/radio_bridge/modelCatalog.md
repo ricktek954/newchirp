@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T11:43:14Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: services/radio_bridge/modelCatalog
 language: dart
 ---
@@ -31,7 +31,7 @@ FuturemodelCatalogmodelCatalog
 Model ids plus vendor groups, from the bridge's list-models command.
 
 ## Source
-Lines 718–718 in `services/radio_bridge.dart`
+Lines 722–722 in `services/radio_bridge.dart`
 
 ## Relationships
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-12 10:21:58",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:b75c61119",
+  "item": "w-20261212-f8a7",
+  "occurred_at": "2026-12-12",
+  "summary": "NewChirp RT-880G override waits up to 10 s per write ACK, never resends, names the region; 3 offline tests"
+}

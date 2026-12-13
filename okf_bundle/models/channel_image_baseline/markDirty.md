@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:models"
   - "domain:channel_image_baseline.dart"
-  - "git:branch:HEAD"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:11Z"
+timestamp: "2026-12-10T14:26:01Z"
 concept_id: models/channel_image_baseline/markDirty
 language: dart
 ---
@@ -31,7 +31,7 @@ voidmarkDirty()
 Forces the next [read] to recompute (after editing a channel in place).
 
 ## Source
-Lines 275–275 in `models/channel_image_baseline.dart`
+Lines 278–278 in `models/channel_image_baseline.dart`
 
 ## Relationships
 

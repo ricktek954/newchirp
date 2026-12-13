@@ -9,9 +9,9 @@ tags:
   - "type:Class"
   - "module:widgets"
   - "domain:channel_library_image_bar.dart"
-  - "git:branch:HEAD"
+  - "git:branch:pr28-finish"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:11Z"
+timestamp: "2026-12-10T14:31:12Z"
 concept_id: widgets/channel_library_image_bar/ChannelLibraryImageBar
 language: dart
 ---
@@ -35,7 +35,7 @@ Bottom bar on the Channel Library, matching the Radio settings image bar.
 - `build`
 
 ## Source
-Lines 7–71 in `widgets/channel_library_image_bar.dart`
+Lines 8–121 in `widgets/channel_library_image_bar.dart`
 
 ## Relationships
 

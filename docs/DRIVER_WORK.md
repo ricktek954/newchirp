@@ -38,6 +38,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### 5888UV
 
+- **#w-20261212-9e3e bug | fix_committed | normal:** 588UVN: 658 blank slots fail to decode (flag nibble 4, data all FF)
+  Linux 1.0.94 /dev/ttyACM0: ident 588UVN; every flag nibble is 4, blank slots are 32 FF bytes; stock tune_step index fails. Image SHA-256 946c6ab08cfa6ec6ad663f39fc9cd3d4f31042487edbfc2ac32f757d2d472524.
+  Source: `email` mailbox:UID 1429
 - **#34 maintenance | experimental | normal:** Current driver status
   Transport: Stock AnyTone clone serial. Read: Stock CHIRP driver. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:58
@@ -156,6 +159,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-c288 bug | closed | normal:** COM5 unavailable: Prolific PL2303TA driver refuses Windows 11
   Windows 11 (build 26300), 1.0.71: 'could not open COM5'; reporter notes Device Manager says the Prolific PL2303TA does not support Windows 11. User-side cable driver, FAQ #cable-driver.
   Source: `email triage 2026-11-24` INBOX:966
+- **#w-20261211-e4f2 bug | closed | normal:** BF-F8+ read on COM1 (built-in port), works in CHIRP elsewhere
+  Windows 1.0.92: COM1 selected; all idents unanswered. Same radio reads in CHIRP as BF-F8HP on another PC.
+  Source: `email` mailbox:UID 1419
 
 ### BF-F8HP-PRO
 
@@ -204,6 +210,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261210-755c bug | fix_committed | normal:** Analog channel carrying DMR TX admit 'Always' stops every write
   Windows 1.0.91, firmware DM36.NRFB.01.020, COM4: channel 1 (W4AC, FM) carried the DMR-only TX admit Always; prepare failed with 'Always is not valid for this setting'. Reproduced from the attached image (SHA-256 6a28b270aa0546b99aea7e2331f1b1c067bf4692a3d20416caa9e7b43c758410).
   Source: `email` mailbox:UID 1378
+- **#w-20261211-6a23 bug | awaiting_user | normal:** Writes on COM5/COM9 get no PSEARCH reply (same owner wrote fine on COM4 on Dec 9)
+  Windows 1.0.92, firmware DM36.NRFB.01.020: four writes of a RepeaterBook CSV, PSEARCH unanswered x5 each; owner calls it 'locks at 10%'. Same reporter as UID 1378, whose COM4 reads and writes completed. Image SHA-256 66206c6a8de4bf095bc6cff25d56a8c6717f8e0e8c203c9587cd15393dba9026.
+  Source: `email` mailbox:UID 1421, 1422
+- **#w-20261211-a94a bug | awaiting_user | normal:** Single 06 reply to PSEARCH, then silence (COM4, after PTT+SK2 power-on)
+  Windows 1.0.92: one PSEARCH answered with 06 only after 5 s, the rest silent. Owner tried powering on with PTT+SK2 (bootloader keys) and mentions using 'Wavex' with this cable.
+  Source: `email` mailbox:UID 1417
 - **#24 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS. Read: Stock CHIRP driver; receive-only airband accepted. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:48
@@ -264,6 +276,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-29 Pro
 
+- **#w-20261211-407a bug | awaiting_user | normal:** No reply to PROGRAMCOLOR on COM4
+  Windows 1.0.92: first request unanswered; channel list named 'Baofeng K5-Plus'. Connection steps sent; asked which radio it is.
+  Source: `email` mailbox:UID 1407
 - **#31 maintenance | experimental | normal:** Current driver status
   Transport: UV-17-family serial through the UV-28 Plus profile, 115200 8N1. Read: UV-28 Plus profile, offline fixture round-trip. Write: Stock UV-28 Plus policy. Settings: Stock UV-28 Plus policy. Ledger status: Experimental vendor alias; hardware validation pending.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:55
@@ -336,6 +351,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261129-b5d9 bug | awaiting_user | normal:** macOS read stops at 0x05C0 with [Errno 6] Device not configured (USB cable dropped)
   macOS 15.8.1, 1.0.79, /dev/cu.usbserial-14330: ident and blocks to 0x05C0 read, then the USB serial device disappeared. Cable/USB connection, not protocol.
   Source: `email` mailbox:UID 1109
+- **#w-20261211-53b8 bug | awaiting_user | normal:** No reply on COM10 with a Wouxun cable
+  Windows 1.0.92: every UV-5R ident unanswered. Owner uses a 'Wouxun win10 cable'.
+  Source: `email` mailbox:UID 1418
 
 ### UV-5R Mini
 
@@ -381,6 +399,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261119-d555 bug | fix_committed | high:** Writes to zones 2-3 reported in zone 1
   Reporter (first v2 hardware read) says frequencies written in zone 2 or 3 land in zone 1, and edits cannot span zones before a write. Offline bridge replay places a zone 2 edit at channel 65 and CPS V1.17 uses the same zone*64+slot IDs. Added EnZone (0x73 bit 2) handling; need the reporter's image and what the radio shows.
   Source: `email` INBOX:807
+- **#w-20261210-05b2 bug | awaiting_user | normal:** No response on COM11 with UV-5R Mini, UV-5R and UV-5RM Plus v2 models
+  Windows 1.0.92 COM11: not one byte back to any handshake across three models. Cable/port suspected.
+  Source: `email` mailbox:UID 1388
 
 ### UV-5RM Pro
 
@@ -437,6 +458,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ## BTECH
 
+### GMRS-V2
+
+- **#w-20261210-02d5 bug | awaiting_user | normal:** macOS: read attempted on the built-in cu.BLTH Bluetooth port
+  macOS 26.6.2, 1.0.92: three reads on /dev/cu.BLTH, each 'no serial device exists'. No programming cable was listed. Stock CHIRP GMRS-V2 driver; not a driver fault.
+  Source: `email` mailbox:UID 1397
+
 ### UV-PRO
 
 - **#w-20261206-cdba bug | awaiting_user | normal:** Read fails at GET_DEV_INFO: reply starts FE 00 instead of a GAIA FF 01 frame (firmware 0.9.6)
@@ -448,6 +475,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261209-afca bug | fix_committed | high:** Live radio snapshot: tab restore and Discard changes fail with Unknown file format
   A live radio's snapshot is CSV text in its .img file; read-image cannot identify it, so reopening the tab at start-up and Discard changes (also Undo last write) fail. Affects every live radio.
   Source: `email` mailbox:UID 1376
+- **#w-20261210-55c4 bug | fix_committed | high:** 0.9.6 writes: erase of an empty slot fails read-back; live write refuses power '50W'
+  Windows 1.0.92 COM26 (same owner as w-20261209-2cd2). Erasing empty memory 0 wrote zeros and read back bit 0x04 of byte 13 (restored and verified). Any channel at memory 0 stopped with Refused: power level '50W': the live adapter's CSV store renames power levels by watts.
+  Source: `email` mailbox:UID 1390
 
 ## Connect Systems
 
@@ -484,13 +514,16 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#73 bug | fix_committed | high:** Unknown CI-V mode aborts download
   Display reserved modes as read-only and block upload before I/O.
   Source: `email triage` 2026-11-16
+- **#w-20261210-75fa bug | awaiting_user | normal:** IC-7100 read with the IC-7000 model selected
+  Windows 1.0.92 COM23: Icom IC-7000 selected (address 70), notes say IC-7100; no CI-V echo or reply. COM22 not present first. Asked to select IC-7100.
+  Source: `email` mailbox:UID 1387
 - **#53 maintenance | experimental | normal:** Current driver status
   Transport: Icom CI-V serial, auto-baud. Read: Opaque mode bytes decode read-only. Write: Disabled for opaque channels. Settings: Stock IC-7100 settings. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:77
 
 ### IC-7200
 
-- **#w-20261210-c390 bug | awaiting_user | normal:** Linux 1.0.93: interface echoes but the radio never answers 1A 00
+- **#w-20261210-c390 bug | closed | normal:** Linux 1.0.93: interface echoes but the radio never answers 1A 00
   Debian 13, /dev/ttyUSB0: every echo probe returned the 6-byte echo; 1A 00 memory requests got the 9-byte echo plus one byte at 19200, 9600 and 4800, then Timeout. Points to the radio's CI-V address/baud settings; an earlier owner's radio answered 1A 00.
   Source: `email` mailbox:UID 1381
 - **#52 maintenance | experimental | normal:** Current driver status
@@ -505,7 +538,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-7410
 
-- **#w-20261209-fb3d bug | fix_committed | normal:** Write stops with ord() expected a character: empty template memory 99
+- **#w-20261209-fb3d bug | closed | normal:** Write stops with ord() expected a character: empty template memory 99
   Linux 1.0.92 /dev/ttyUSB0: read of 3 channels worked; every write stopped. icomciv set_memory edits memory 99 (the IC-7410 _template) into the channel; empty 99 answers 00 99 FF and the 42-byte layout over 3 bytes fails at the name.
   Source: `mailbox:UID 1371`
 
@@ -663,6 +696,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#17 maintenance | experimental | normal:** Current driver status
   Transport: KPG-76D clone serial, 9600 8E2 with OEM baud fallback. Read: 128 channels + full 32 KiB image, offline-tested. Write: Disabled. Settings: Hidden. Ledger status: Experimental read-only.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:41
+
+### TM-D700
+
+- **#w-20261210-16f8 bug | awaiting_user | normal:** No reply to ID on COM1
+  Windows 10 1.0.90, COM1 (French UI): CR and ID sent four times, no byte back. Likely port/cable or TNC mode.
+  Source: `email` mailbox:UID 1384
 
 ### TM-D710P / TM-D710GP
 
@@ -1136,6 +1175,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261205-c2c1 bug | released | normal:** V2 handshake: radio silent to DMR1702 sent right after SYSINFO
   Windows 1.0.85 COM4: PSEARCH -> 06 DMR1702, PASSSTA -> 50 00 00, SYSINFO -> 06, then DMR1702 unanswered (and legacy fallback probes). Stock CHIRP V2 sequence sends memory-info after SYSINFO and DMR1702 only after the FF FF FF FF 0C unlock.
   Source: `email` mailbox:UID 1264
+- **#w-20261211-2dc1 bug | fix_committed | normal:** V2 identity follow-up answered FF x8; legacy fallback hid the error
+  Windows 1.0.92 COM4: after the reordered handshake the radio answered PSEARCH, PASSSTA, SYSINFO, memory-info, unlock and DMR1702, then FF FF FF FF FF FF FF FF to 02. Driver required 06; generic selector fell back to legacy and reported No response.
+  Source: `email` mailbox:UID 1400
 
 ### GA-510 V2
 
@@ -1154,6 +1196,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-329d bug | awaiting_user | normal:** GM-30 Plus over TD-BL-1 Bluetooth: no reply to PROGRAMCOLORPROU
   Android 1.0.29: TD-BL-1 handshake OK, notifications on FF01, three program requests got no reply. Adapter may not carry this family's baud rate; asked for a USB-cable test.
   Source: `email` mailbox:UID 1124
+- **#w-20261212-a644 bug | awaiting_user | normal:** PROGRAMCOLOR answered with a single 0x25 on COM3
+  Windows 1.0.92: first ident answered 25 immediately; 'Unexpected response from radio'. Asked to confirm model (GM-30 vs GM-30 Plus) and retry after power cycle.
+  Source: `email` mailbox:UID 1428
+- **#w-20261213-bdda bug | awaiting_user | normal:** Linux 1.0.88 ttyUSB0: no response to PROGRAMCOLOR
+  Linux 1.0.88: PROGRAMCOLOR unanswered after 1.5 s. Old version; latest Linux is 1.0.94.
+  Source: `email` mailbox:UID 1443
 
 ### GS-10B
 
@@ -1190,6 +1238,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ## Radtel
 
+### RT-730
+
+- **#w-20261213-8f9d bug | awaiting_user | normal:** Windows write hung 150 s inside WriteFile on the first 7-byte command
+  Windows 1.0.92 COM4: read completed, write stalled in serial write (cable/driver not accepting data) until the 150 s watchdog.
+  Source: `email` mailbox:UID 1439
+
 ### RT-860
 
 - **#9 maintenance | experimental | normal:** Current driver status
@@ -1201,6 +1255,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#87 bug | awaiting_user | normal:** No response from radio
   Six five-byte read commands received no response from NewChirp 1.0.56 on COM3. Confirm the cable appears as a USB serial device, test the OEM CPS, and report the adapter driver/provider.
   Source: `email` INBOX:733
+- **#w-20261212-f8a7 bug | fix_committed | normal:** Write stops at the first zone block: no ACK within stock's 1 s
+  Windows 1.0.92 COM9: read 151 channels; write sent 4 settings + 48 channel blocks, first zone block (0x92/0) unacknowledged, 'Failed to send block to radio at 0000'; next read got no response (UID 1426). Same owner as the DM-32UV UIDs 1378/1421/1422. Image SHA-256 93df7b7fedc9d3b340a3e2499dc2c0375ed73a2d188b2a3e81dd51de93693a2f.
+  Source: `email` mailbox:UID 1424, 1426
 
 ### RT-950
 
@@ -1300,6 +1357,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: OEM addressed blocks, 57,600 8N1, DTR/RTS on. Read: 200 channels + core settings. Write: Yes, offline-tested. Settings: Core settings and startup text. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:88
 
+### RA89R
+
+- **#w-20261211-3c14 enhancement | pending_validation | normal:** RA89R not in the model list
+  Owner programmed two GM-30 Plus; RA89R not found (RA89 is). Asked to try RA89 and send a report. Also asked whether RepeaterBook channels carry offsets/tones.
+  Source: `email` mailbox:UID 1416
+
 ### RT22
 
 - **#w-20261121-badb bug | pending_validation | normal:** Newer (2025+) RT22 units fail identification
@@ -1378,7 +1441,10 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-8502 bug | awaiting_user | normal:** macOS Bluetooth: no response on cu.TD-H9-4545 (worked before)
   1.0.87, macOS 26.7.1. One 7-byte request, no reply after 1 s. No TD-H8/TD-H9 transport change between 1.0.86 and 1.0.87; likely a Bluetooth link/pairing issue.
   Source: `email` mailbox UID 1306
-- **#w-20261124-dfcb new_driver | pending_validation | normal:** TD-H9 identity TDH9 is unsupported
+- **#w-20261210-e989 bug | closed | normal:** TD-H9 GMRS selected as TD-H9: write stops with raw identity mismatch
+  macOS 1.0.92 FTDI cable: radio answered TDH9...G (GMRS); plain TD-H9 selected. Read worked (no variant check); write refused before any page. Message now names the reported model.
+  Source: `email` mailbox:UID 1389
+- **#w-20261124-dfcb new_driver | hardware_tested | normal:** TD-H9 identity TDH9 is unsupported
   macOS 1.0.70 with TD-H8 G4 selected: PVOJH\x1c\x14 -> 06, 02 -> 'TDH9\xff\xff\xffN', then 'Unsupported model'. ODMaster 2.6.4 IndexFragment reads TD-H9 with H8ReadUtil (same as TD-H8/TD-H3); its per-model map comes from the public readProtocol service (not bundled). Next: fetch the TD-H9 read/write templates and compare with the G4 map.
   Source: `email INBOX:949`
 
@@ -1441,6 +1507,14 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Windows 8.1, 1.0.82: earlier reads got no response to the 8-byte hello; later COM5 not available. Likely cable driver/port setup
   Source: `email` mailbox:UID1211
 
+## Unidentified
+
+### boroad70 (BLT-12)
+
+- **#w-20261211-aff0 bug | awaiting_user | normal:** Unidentified handheld: no reply to BF-T1, BF-888, H777, VV-898, BF-F8HP probes
+  Windows 1.0.92 COM10 (one read on COM3): no byte back for any model. Owner calls it boroad70, FCC 'BLT-12'. Asked for label photo and full FCC ID.
+  Source: `email` mailbox:UID 1404, 1406
+
 ## Wouxun
 
 ### KG-1000G
@@ -1481,6 +1555,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### KG-UV8D
 
+- **#w-20261213-3b97 bug | awaiting_user | normal:** CPS-written DCS words (0x40xx) decoded as CTCSS: read stops at '1649.4 is not a valid rtone'
+  macOS 1.0.92: KG-UV8D Commander stores DCS as 0x4000|octal, 0x6000 inverted, CTCSS 0x8000|Hz*10, none 0. Stock model assumed 0x2800/0x8000/0xFFFF.
+  Source: `email` mailbox:UID 1430
 - **#48 maintenance | experimental | normal:** Current driver status
   Transport: Wouxun clone serial, 19200 8N1, 64-byte blocks. Read: Reserved DCS words no longer abort channel decode; raw bytes preserved. Write: Stock CHIRP driver, offline round-trip. Settings: Stock CHIRP settings. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:72
@@ -1588,6 +1665,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261207-e642 bug | released | normal:** Live write stops at a receive-only (462.6625 MHz) or 60 m (5.3465 MHz) channel
   1.0.89 macOS: write stopped with 'Frequency 462.662500 is out of supported ranges 1.8-54MHz, 144-148MHz, 430-450MHz', then after a memory clear and full reset with 'Unable to find a supported tuning step for 5.346500'. The driver allowed only transmit bands and CHIRP's step check; one bad channel stopped the whole write.
   Source: `mailbox UIDs 1316, 1317, 1319`
+- **#w-20261210-c528 bug | awaiting_user | normal:** Writes report complete but owner sees nothing on the radio; tab reopen fails
+  macOS 1.0.92: three 21-channel writes completed and verified; the next read returned them at memories 2-22. Tab reopen failed ('NoneType' object has no attribute 'timeout'); snapshot held CSVRadio's sample channel 0.
+  Source: `email` mailbox:UID 1395
 - **#w-20261205-0adf new_driver | experimental | normal:** FT-991 (non-A, CAT ID 0570) live CAT driver
   Subclass of the FT-991A driver with CAT ID 0570; same SPR/SPW transport and channel records per the CHIRP 2531 FT-991 capture. Offline-tested only.
   Source: `email` mailbox UID 1276, 1278
@@ -1639,6 +1719,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-80e3 bug | fix_committed | normal:** Write stops: radio refuses MW with frequency 0 when a CSV slot is empty (erase over CAT)
   1.0.87 Windows COM4, radio ID 0840. Read 62 ch, then wrote a 25-channel CSV: channels 1-4 written, channel 5 (empty in the CSV) sent MW00005000000000+000000410000; and the radio answered ?;. No documented CAT erase; upstream CHIRP ftx1.py erases by clearing in-use bits via USB block commands.
   Source: `email` mailbox UID 1308
+- **#w-20261213-3e6e bug | awaiting_user | normal:** Memory tones read back as 100.0: CN changes only the working state
+  macOS 1.0.92: TSQL 88.5/100.0/192.8 written; after a power cycle mode, names, shifts OK but all tones 100.0 (radio display agrees). One-channel write failed the post-write check for the same reason.
+  Source: `email` mailbox:UID 1440, 1441, 1442
 - **#3 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu CAT serial, 4800-115200 auto-baud. Read: 999 live memories. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:27
@@ -1663,6 +1746,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### VX-6
 
+- **#w-20261213-b07c bug | awaiting_user | normal:** Read on /dev/cu.S66 (a Bluetooth device), no response
+  macOS 1.0.92: port cu.S66 selected instead of the cable's usbserial port.
+  Source: `email` mailbox:UID 1438
 - **#66 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu clone serial, 19200 8N1. Read: Unprogrammable stored slots are treated as empty. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:90

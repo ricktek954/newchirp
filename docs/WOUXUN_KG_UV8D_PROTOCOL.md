@@ -70,6 +70,29 @@ attached to the report, so it cannot yet be compared at E4.
 
 ## Tone words and reserved DCS values
 
+### OEM encoding (static, KG-UV8D Commander B2.1.03)
+
+Tone words are stored big-endian (the CPS byte-swaps the u16 before use).
+
+| Value | Parser `0x0041FF20` writes | Formatter `0x00420060` reads |
+|---|---|---|
+| No tone | `0x0000` | `0x0000` shows blank |
+| CTCSS | `0x8000 \| round(Hz * 10)` (`or ah, 0x80`) | bit 15 set: `(v & 0x7FFF) * 0.1`, `%.1f` |
+| DCS normal | `0x4000 \| octal code` (`DN`, `or ah, 0x40`) | bit 15 clear, high byte < `0x50`: `DN%o`, code `v & 0x3FF` |
+| DCS inverted | `0x6000 \| octal code` (`DI`, `or ah, 0x60`) | bit 15 clear, high byte >= `0x50`: `DI%o` |
+
+Evidence: CPS executable SHA-256
+`534e0e82248b4ce8391e215fe56679ce6c1a2f2a235fde4c1986d6c34c280d57`,
+unpacked from `UV8D_SEN.rar` (SHA-256 `86a9fbe3...`) without running it;
+format strings at `0x437DAC`-`0x437DCC`. An owner's radio programmed with
+this CPS stored `0x406E` (DCS 156), `0x41EC` (754) and `0x8393` (91.5 Hz)
+(mailbox UID 1430), and CHIRP's own KG-UV8D test image uses `0x0000` for
+no tone on its active channels. NewChirp follows this encoding
+(`drivers/newchirp_kg_uv8d_compat.py`); the CPS also reads CHIRP-written
+`0x28xx` words as normal DCS.
+
+### Pinned CHIRP model (superseded)
+
 The pinned driver uses CHIRP's Kenwood tone model:
 
 - DCS marker: `0x2800`

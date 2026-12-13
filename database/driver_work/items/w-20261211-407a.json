@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-11 21:21:37",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-29 Pro",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1407",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.92: first request unanswered; channel list named 'Baofeng K5-Plus'. Connection steps sent; asked which radio it is.",
+  "title": "No reply to PROGRAMCOLOR on COM4",
+  "uid": "w-20261211-407a"
+}

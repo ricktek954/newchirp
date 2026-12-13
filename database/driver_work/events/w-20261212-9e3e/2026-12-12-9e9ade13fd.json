@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-12 10:21:59",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:4c499cdf5",
+  "item": "w-20261212-9e3e",
+  "occurred_at": "2026-12-12",
+  "summary": "All-FF slots read as empty; deleting a channel FF-fills the slot; 2 tests"
+}

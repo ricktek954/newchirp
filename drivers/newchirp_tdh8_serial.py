@@ -76,10 +76,7 @@ def _do_g4_upload(radio):
 
     radio_ident = tdh8._do_ident(radio.pipe, TDH8_G4_WRITE_MAGIC)
     if radio_ident != radio.ident_mode:
-        raise errors.RadioError(
-            "TD-H8 fourth-generation model mismatch: expected %r, received %r"
-            % (radio.ident_mode, radio_ident)
-        )
+        raise errors.RadioError(_model_mismatch_message(radio, radio_ident))
 
     for start_address, end_address in TDH8_G4_WRITE_RANGES:
         for address in range(
@@ -87,6 +84,31 @@ def _do_g4_upload(radio):
         ):
             _write_page(radio, address)
             tdh8._do_status(radio, address)
+
+
+def _model_mismatch_message(radio, radio_ident):
+    """Name the model the radio reported, not only its identity bytes.
+
+    A TD-H9 GMRS radio read as the plain TD-H9 (the read does not check
+    the variant) and the write then stopped with only the raw identities
+    (2026-12-10 report, mailbox UID 1389). Nothing has been written when
+    this is raised.
+    """
+    selected = getattr(radio, "MODEL", "selected model")
+    for profile in _TDH8FourthGenMixin.__subclasses__():
+        if profile.ident_mode == radio_ident:
+            return (
+                "TD-H8 fourth-generation model mismatch: this radio "
+                "identifies as the %s %s, not the %s. Select %s %s, read "
+                "the radio again, then write. Nothing was written." % (
+                    profile.VENDOR, profile.MODEL, selected,
+                    profile.VENDOR, profile.MODEL,
+                )
+            )
+    return (
+        "TD-H8 fourth-generation model mismatch: expected %r, received %r. "
+        "Nothing was written." % (radio.ident_mode, radio_ident)
+    )
 
 
 class _TDH8FourthGenMixin:
@@ -98,6 +120,17 @@ class _TDH8FourthGenMixin:
     # Read detection remains on the magic observed by NewChirp reporters.
     # Upload uses the G4 magic recovered from ODMaster.
     _idents = [tdh8.TD_H8]
+
+    @classmethod
+    def get_prompts(cls):
+        prompts = super().get_prompts()
+        prompts.experimental = (
+            "The fourth-generation TD-H8 and TD-H9 write path follows "
+            "TIDRADIO's ODMaster page map and has not yet been confirmed "
+            "on a physical radio. Keep an unedited read as a backup before "
+            "writing."
+        )
+        return prompts
 
     def sync_out(self):
         try:
@@ -177,3 +210,12 @@ class TIDRadioTDH9GMRS(_TDH8FourthGenMixin, tdh8.TDH8_3rd_Gen_GMRS):
     MODEL = "TD-H9-GMRS"
     VARIANT = ""
     ident_mode = b"TDH9\xff\xff\xffG"
+
+    @classmethod
+    def get_prompts(cls):
+        # Core read/write hardware-confirmed 2026-12-12: an owner wrote the
+        # radio, power-cycled it and read the channel back (mailbox UIDs
+        # 1409 and 1433).
+        prompts = super().get_prompts()
+        prompts.experimental = None
+        return prompts

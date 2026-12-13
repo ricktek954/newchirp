@@ -22,8 +22,25 @@ def _reset_input_if_supported(pipe):
         reset_input()
 
 
+_TDH3_EXPERIMENTAL = (
+    "NewChirp's TD-H3 profile repeats the identity probe like the TIDRADIO "
+    "CPS and repairs an invalid stored brightness. These changes have not "
+    "yet been confirmed with a full read and write on a physical radio. "
+    "Keep an unedited read as a backup before writing."
+)
+
+
+def _tdh3_prompts(prompts):
+    prompts.experimental = _TDH3_EXPERIMENTAL
+    return prompts
+
+
 @directory.register
 class TDH3(tdh8.TDH3):
+    @classmethod
+    def get_prompts(cls):
+        return _tdh3_prompts(super().get_prompts())
+
     @classmethod
     def detect_from_serial(cls, pipe):
         # The TIDRADIO CPS sends the same probe up to five times before it
@@ -50,6 +67,10 @@ class TDH3(tdh8.TDH3):
 @directory.register
 class TDH3_HAM(tdh8.TDH3_HAM):
     @classmethod
+    def get_prompts(cls):
+        return _tdh3_prompts(super().get_prompts())
+
+    @classmethod
     def detect_from_serial(cls, pipe):
         return TDH3.detect_from_serial(pipe)
 
@@ -60,6 +81,10 @@ class TDH3_HAM(tdh8.TDH3_HAM):
 
 @directory.register
 class TDH3_GMRS(tdh8.TDH3_GMRS):
+    @classmethod
+    def get_prompts(cls):
+        return _tdh3_prompts(super().get_prompts())
+
     @classmethod
     def detect_from_serial(cls, pipe):
         return TDH3.detect_from_serial(pipe)

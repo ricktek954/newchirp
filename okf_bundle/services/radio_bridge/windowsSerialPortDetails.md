@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T11:43:14Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: services/radio_bridge/windowsSerialPortDetails
 language: dart
 ---
@@ -31,7 +31,7 @@ Future_windowsSerialPortDetails_windowsSerialPortDetails
 Windows COM ports with their device names (looked up with PowerShell).
 
 ## Source
-Lines 639–639 in `services/radio_bridge.dart`
+Lines 643–643 in `services/radio_bridge.dart`
 
 ## Relationships
 

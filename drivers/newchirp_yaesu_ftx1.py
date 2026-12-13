@@ -373,32 +373,63 @@ class YaesuFTX1Radio(
             return None
         return index
 
+    def _tone_commands(self, memory):
+        """Return the CT and CN set commands for @memory's tone."""
+        if memory.tmode in ("Tone", "TSQL"):
+            index = self._ctcss_index(memory.rtone)
+            if index is None:
+                raise errors.RadioError(
+                    "FTX-1 does not support CTCSS %.1f Hz" % memory.rtone
+                )
+            return ["CT0%s;" % TMODE_TO_CT[memory.tmode], "CN00%03i;" % index]
+        if memory.tmode == "DTCS":
+            try:
+                index = DCS_CODES.index(int(memory.dtcs))
+            except ValueError as exc:
+                raise errors.RadioError(
+                    "FTX-1 does not support DCS %03i" % memory.dtcs
+                ) from exc
+            return ["CT03;", "CN01%03i;" % index]
+        return ["CT00;"]
+
     def _set_memory_tone(self, number, memory):
+        """Store @memory's tone number in memory @number.
+
+        MW carries the squelch type but no tone number, and CN only changes
+        the radio's working state: on 2026-12-12 (macOS 1.0.92, mailbox UID
+        1442) three TSQL channels written with MC+CT+CN kept the radio's
+        100.0 Hz default after a power cycle. The CAT reference's only way to
+        store a tone is AM ("MAIN-side to memory channel"), which writes the
+        main side into the selected memory. Set the tone with the channel
+        selected and store it with AM; if the radio refuses AM in memory
+        mode, copy the memory to the VFO (MA), set the tone there and store
+        that. The stored tone is read back before the write continues.
+        """
+        commands = self._tone_commands(memory)
         previous = self._active_channel()
         try:
             self._send("MC0%05i;" % number)
-            if memory.tmode in ("Tone", "TSQL"):
-                index = self._ctcss_index(memory.rtone)
-                if index is None:
-                    raise errors.RadioError(
-                        "FTX-1 does not support CTCSS %.1f Hz" % memory.rtone
-                    )
-                self._set("CT0%s;" % TMODE_TO_CT[memory.tmode])
-                self._set("CN00%03i;" % index)
-            elif memory.tmode == "DTCS":
-                try:
-                    index = DCS_CODES.index(int(memory.dtcs))
-                except ValueError as exc:
-                    raise errors.RadioError(
-                        "FTX-1 does not support DCS %03i" % memory.dtcs
-                    ) from exc
-                self._set("CT03;")
-                self._set("CN01%03i;" % index)
-            else:
-                self._set("CT00;")
+            for command in commands:
+                self._set(command)
+            try:
+                self._set("AM;")
+            except errors.RadioError:
+                self._set("MA;")
+                for command in commands:
+                    self._set(command)
+                self._set("AM;")
         finally:
             if previous:
                 self._send("MC%s;" % previous)
+        if memory.tmode not in ("Tone", "TSQL", "DTCS"):
+            return
+        expected = (int(memory.dtcs) if memory.tmode == "DTCS"
+                    else CTCSS_TONES[self._ctcss_index(memory.rtone)])
+        stored = self._memory_tone(number, memory.tmode)
+        if stored != expected:
+            raise errors.RadioError(
+                "FTX-1 memory %i kept tone %s instead of %s after the "
+                "write" % (number, stored, expected))
 
     def set_memory(self, memory):
         number = int(memory.number)
@@ -428,10 +459,11 @@ class YaesuFTX1Radio(
         mode = MODE_TO_RADIO.get(memory.mode, "4")
         tone_mode = TMODE_TO_MEMORY.get(memory.tmode, "0")
         self._memory_write(number, int(memory.freq), mode, tone_mode, shift)
-        tag = str(memory.name).encode("ascii", errors="replace")[:12]
-        self._set("MT%05i%-12s;" % (number, tag.decode("ascii")))
         if tone_mode != "0":
             self._set_memory_tone(number, memory)
+        # The tag goes last: AM stores the whole main side into the memory.
+        tag = str(memory.name).encode("ascii", errors="replace")[:12]
+        self._set("MT%05i%-12s;" % (number, tag.decode("ascii")))
 
     @classmethod
     def match_model(cls, filedata, filename):

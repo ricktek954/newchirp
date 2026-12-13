@@ -43,6 +43,7 @@
 - [apply_setting_changes](apply_setting_changes.md)
 - [begin](begin.md)
 - [bridge_error_message](bridge_error_message.md) — Add safe, command-specific recovery guidance to bridge failures.
+- [cable_send_message](cable_send_message.md)
 - [channel_context](channel_context.md) — Return the selected channel owner plus available radio zones.
 - [channel_radio_for](channel_radio_for.md) — Return the radio object that owns channel memories.
 - [channel_validation_message](channel_validation_message.md) — Add a frequency suggestion to CHIRP's unsupported-step error.

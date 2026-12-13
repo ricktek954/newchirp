@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-12 10:21:58",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/DRIVER_STATUS.md",
+  "item": "w-20261212-f8a7",
+  "occurred_at": "2026-12-12",
+  "summary": "RT-880 CPS V1.10 (zip d689bd8d..., exe b2533229...) decompiled: same frames and order, no per-block deadline, ~100 s whole-write timer; copy in ~/Downloads"
+}

@@ -1,6 +1,6 @@
 ---
 description: Chronological history of bundle generation
-timestamp: '2026-12-10T12:13:18Z'
+timestamp: '2026-12-13T10:50:42Z'
 title: Change Log
 type: Log
 ---
@@ -829,24 +829,5 @@ type: Log
 - 2026-12-06T19:47:51Z — Incremental update: 374 new/changed, 1261 total concepts
 - 2026-12-06T19:47:54Z — Incremental update: 374 new/changed, 1261 total concepts
 - 2026-12-06T19:48:02Z — Incremental update: 374 new/changed, 1261 total concepts
-- 2026-12-06T20:18:58Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-06T20:18:59Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-06T20:19:26Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-06T20:19:28Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-06T20:20:21Z — Incremental update: 628 new/changed, 1263 total concepts
-- 2026-12-07T11:18:44Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-07T11:20:03Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-07T11:20:05Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-07T11:21:11Z — Incremental update: 628 new/changed, 1263 total concepts
-- 2026-12-09T16:57:41Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-09T16:57:48Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-09T16:57:59Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-09T16:58:01Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-09T16:59:05Z — Incremental update: 628 new/changed, 1263 total concepts
-- 2026-12-10T11:43:21Z — Incremental update: 436 new/changed, 1263 total concepts
-- 2026-12-10T11:43:32Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-10T11:43:36Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-10T11:43:36Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-10T12:12:11Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-10T12:12:14Z — Incremental update: 374 new/changed, 1263 total concepts
-- 2026-12-10T12:13:18Z — Incremental update: 628 new/changed, 1263 total concepts
+- 2026-12-10T14:32:44Z — Incremental update: 1118 new/changed, 1293 total concepts
+- 2026-12-13T10:50:42Z — Incremental update: 438 new/changed, 1293 total concepts

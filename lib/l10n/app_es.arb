@@ -657,5 +657,17 @@
   "undoWriteBody": "Esto vuelve a escribir lo que había en {model} antes de la última escritura. Sus cambios se quedan en la lista de canales.",
   "undoWriteProgress": "Restaurando la radio…",
   "undoWriteDone": "La radio está como antes de la última escritura. Sus cambios siguen en la lista de canales.",
-  "undoWriteUnavailable": "Deshacer necesita el mismo modelo de radio y puerto que la última escritura."
+  "undoWriteUnavailable": "Deshacer necesita el mismo modelo de radio y puerto que la última escritura.",
+  "channelsNeedAttentionTitle": "Canales que requieren atención",
+  "editChannel": "Editar canal",
+  "channelIssueTitle": "{channel} — {name}",
+  "channelIssuesTooltip": "{channel}: {issues}",
+  "channelIssuesDoubleClick": "{issues}\nHaga doble clic para editar el canal.",
+  "channelLibraryCompatibilityUnchecked": "No se ha comprobado la compatibilidad con la radio. Seleccione una radio y cargue su imagen para comprobar modos, frecuencias y límites de nombre.",
+  "channelLibraryNeedsAttention": "{count, plural, =1{1 canal requiere atención.} other{{count} canales requieren atención.}} Revise los problemas antes de escribir; los canales incompatibles no se pueden programar.",
+  "repeaterCannotAdd": "No se puede añadir {name}: {issues}",
+  "repeaterRadioCompatibility": "Radio seleccionada: {radio}. Modos admitidos: {modes}. Los resultados incompatibles están desactivados y muestran el motivo.",
+  "currentRadio": "radio actual",
+  "repeaterCompatibilityUnchecked": "Aún no se ha comprobado la compatibilidad con la radio. Cargue una imagen de la radio para comprobar estos resultados.",
+  "repeaterNotCompatible": "No compatible: {issues}"
 }

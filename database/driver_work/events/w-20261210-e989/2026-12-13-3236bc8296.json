@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-13 07:54:11",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1433",
+  "item": "w-20261210-e989",
+  "occurred_at": "2026-12-13",
+  "summary": "Owner confirms the TD-H9-GMRS write and power-cycle read-back: 'Worked perfectly!'"
+}

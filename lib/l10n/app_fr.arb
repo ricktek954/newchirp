@@ -657,5 +657,17 @@
   "undoWriteBody": "Cela réécrit le contenu de {model} d'avant la dernière écriture. Vos modifications restent dans la liste des canaux.",
   "undoWriteProgress": "Restauration de la radio…",
   "undoWriteDone": "La radio est revenue à son état d'avant la dernière écriture. Vos modifications sont toujours dans la liste des canaux.",
-  "undoWriteUnavailable": "Annuler nécessite le même modèle de radio et le même port que la dernière écriture."
+  "undoWriteUnavailable": "Annuler nécessite le même modèle de radio et le même port que la dernière écriture.",
+  "channelsNeedAttentionTitle": "Canaux à vérifier",
+  "editChannel": "Modifier le canal",
+  "channelIssueTitle": "{channel} — {name}",
+  "channelIssuesTooltip": "{channel} : {issues}",
+  "channelIssuesDoubleClick": "{issues}\nDouble-cliquez pour modifier le canal.",
+  "channelLibraryCompatibilityUnchecked": "La compatibilité avec la radio n'a pas été vérifiée. Sélectionnez une radio et chargez son image pour vérifier les modes, les fréquences et la longueur des noms.",
+  "channelLibraryNeedsAttention": "{count, plural, =1{1 canal est à vérifier.} other{{count} canaux sont à vérifier.}} Vérifiez les problèmes avant l'écriture ; les canaux incompatibles ne peuvent pas être programmés.",
+  "repeaterCannotAdd": "Impossible d'ajouter {name} : {issues}",
+  "repeaterRadioCompatibility": "Radio sélectionnée : {radio}. Modes pris en charge : {modes}. Les résultats incompatibles sont désactivés et indiquent la raison.",
+  "currentRadio": "radio actuelle",
+  "repeaterCompatibilityUnchecked": "La compatibilité avec la radio n'a pas encore été vérifiée. Chargez une image de la radio pour vérifier ces résultats.",
+  "repeaterNotCompatible": "Incompatible : {issues}"
 }
