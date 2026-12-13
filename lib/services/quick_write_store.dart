@@ -19,6 +19,10 @@ class QuickWriteStore {
   /// How many pre-write backups are kept.
   static const keptBackups = 20;
 
+  static final _backupStampPattern = RegExp(
+    r'(\d{4}-\d{2}-\d{2}T\d{6}-\d{6})\.img$',
+  );
+
   Future<({bool enabled, Set<String> instructionsSeen})> load() async {
     final file = File(_path);
     if (!await file.exists()) {
@@ -76,9 +80,13 @@ class QuickWriteStore {
             .whereType<File>()
             .where((file) => file.path.endsWith('.img'))
             .toList()
-          ..sort(
-            (a, b) => b.statSync().modified.compareTo(a.statSync().modified),
-          );
+          ..sort((a, b) {
+            final stampOrder = _backupStamp(
+              b.path,
+            ).compareTo(_backupStamp(a.path));
+            if (stampOrder != 0) return stampOrder;
+            return b.statSync().modified.compareTo(a.statSync().modified);
+          });
     for (final old in backups.skip(keptBackups)) {
       try {
         await old.delete();
@@ -87,6 +95,10 @@ class QuickWriteStore {
       }
     }
     return target;
+  }
+
+  static String _backupStamp(String path) {
+    return _backupStampPattern.firstMatch(path)?.group(1) ?? '';
   }
 
   /// Path in the per-user app data folder for this platform.

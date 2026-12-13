@@ -395,9 +395,10 @@
     },
     "services/quick_write_store.dart": {
       "path": "services/quick_write_store.dart",
-      "mtime_ns": 1796912294322839919,
-      "hash": "364be1918c059deaf5f642c4622192e040b1c0cd88b74c9b49252de39dfeb098",
+      "mtime_ns": 1797159281967607100,
+      "hash": "cb9d4af451f9419b268629ec1e97dc754faf3b86dff124220467a4c8b7bddec5",
       "concept_ids": [
+        "services/quick_write_store/backupStamp",
         "services/quick_write_store/QuickWriteStore",
         "services/quick_write_store/backupBeforeWrite",
         "services/quick_write_store/defaultPath",
@@ -11618,6 +11619,14 @@
     },
     "services/quick_write_store/backupBeforeWrite": {
       "concept_id": "services/quick_write_store/backupBeforeWrite",
+      "type": "Function",
+      "resource": "services/quick_write_store.dart",
+      "render_hash": "stale",
+      "edge_hash": "f8b25f22825160387ee8ec8988441a8aa0932d1191441e1341da48638781b6ac",
+      "enriched": false
+    },
+    "services/quick_write_store/backupStamp": {
+      "concept_id": "services/quick_write_store/backupStamp",
       "type": "Function",
       "resource": "services/quick_write_store.dart",
       "render_hash": "stale",
