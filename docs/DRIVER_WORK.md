@@ -159,7 +159,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-c288 bug | closed | normal:** COM5 unavailable: Prolific PL2303TA driver refuses Windows 11
   Windows 11 (build 26300), 1.0.71: 'could not open COM5'; reporter notes Device Manager says the Prolific PL2303TA does not support Windows 11. User-side cable driver, FAQ #cable-driver.
   Source: `email triage 2026-11-24` INBOX:966
-- **#w-20261211-e4f2 bug | awaiting_user | normal:** BF-F8+ read on COM1 (built-in port), works in CHIRP elsewhere
+- **#w-20261211-e4f2 bug | closed | normal:** BF-F8+ read on COM1 (built-in port), works in CHIRP elsewhere
   Windows 1.0.92: COM1 selected; all idents unanswered. Same radio reads in CHIRP as BF-F8HP on another PC.
   Source: `email` mailbox:UID 1419
 
@@ -1178,6 +1178,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261212-a644 bug | awaiting_user | normal:** PROGRAMCOLOR answered with a single 0x25 on COM3
   Windows 1.0.92: first ident answered 25 immediately; 'Unexpected response from radio'. Asked to confirm model (GM-30 vs GM-30 Plus) and retry after power cycle.
   Source: `email` mailbox:UID 1428
+- **#w-20261213-bdda bug | awaiting_user | normal:** Linux 1.0.88 ttyUSB0: no response to PROGRAMCOLOR
+  Linux 1.0.88: PROGRAMCOLOR unanswered after 1.5 s. Old version; latest Linux is 1.0.94.
+  Source: `email` mailbox:UID 1443
 
 ### GS-10B
 
@@ -1213,6 +1216,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:68
 
 ## Radtel
+
+### RT-730
+
+- **#w-20261213-8f9d bug | fix_committed | normal:** Windows write hung 150 s inside WriteFile on the first 7-byte command
+  Windows 1.0.92 COM4: read completed, write stalled in serial write (cable/driver not accepting data) until the 150 s watchdog.
+  Source: `email` mailbox:UID 1439
 
 ### RT-860
 
@@ -1411,10 +1420,10 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-8502 bug | awaiting_user | normal:** macOS Bluetooth: no response on cu.TD-H9-4545 (worked before)
   1.0.87, macOS 26.7.1. One 7-byte request, no reply after 1 s. No TD-H8/TD-H9 transport change between 1.0.86 and 1.0.87; likely a Bluetooth link/pairing issue.
   Source: `email` mailbox UID 1306
-- **#w-20261210-e989 bug | fix_committed | normal:** TD-H9 GMRS selected as TD-H9: write stops with raw identity mismatch
+- **#w-20261210-e989 bug | closed | normal:** TD-H9 GMRS selected as TD-H9: write stops with raw identity mismatch
   macOS 1.0.92 FTDI cable: radio answered TDH9...G (GMRS); plain TD-H9 selected. Read worked (no variant check); write refused before any page. Message now names the reported model.
   Source: `email` mailbox:UID 1389
-- **#w-20261124-dfcb new_driver | pending_validation | normal:** TD-H9 identity TDH9 is unsupported
+- **#w-20261124-dfcb new_driver | hardware_tested | normal:** TD-H9 identity TDH9 is unsupported
   macOS 1.0.70 with TD-H8 G4 selected: PVOJH\x1c\x14 -> 06, 02 -> 'TDH9\xff\xff\xffN', then 'Unsupported model'. ODMaster 2.6.4 IndexFragment reads TD-H9 with H8ReadUtil (same as TD-H8/TD-H3); its per-model map comes from the public readProtocol service (not bundled). Next: fetch the TD-H9 read/write templates and compare with the G4 map.
   Source: `email INBOX:949` 
 
@@ -1525,6 +1534,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### KG-UV8D
 
+- **#w-20261213-3b97 bug | fix_committed | normal:** CPS-written DCS words (0x40xx) decoded as CTCSS: read stops at '1649.4 is not a valid rtone'
+  macOS 1.0.92: KG-UV8D Commander stores DCS as 0x4000|octal, 0x6000 inverted, CTCSS 0x8000|Hz*10, none 0. Stock model assumed 0x2800/0x8000/0xFFFF.
+  Source: `email` mailbox:UID 1430
 - **#48 maintenance | experimental | normal:** Current driver status
   Transport: Wouxun clone serial, 19200 8N1, 64-byte blocks. Read: Reserved DCS words no longer abort channel decode; raw bytes preserved. Write: Stock CHIRP driver, offline round-trip. Settings: Stock CHIRP settings. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:72
@@ -1686,6 +1698,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-80e3 bug | fix_committed | normal:** Write stops: radio refuses MW with frequency 0 when a CSV slot is empty (erase over CAT)
   1.0.87 Windows COM4, radio ID 0840. Read 62 ch, then wrote a 25-channel CSV: channels 1-4 written, channel 5 (empty in the CSV) sent MW00005000000000+000000410000; and the radio answered ?;. No documented CAT erase; upstream CHIRP ftx1.py erases by clearing in-use bits via USB block commands.
   Source: `email` mailbox UID 1308
+- **#w-20261213-3e6e bug | fix_committed | normal:** Memory tones read back as 100.0: CN changes only the working state
+  macOS 1.0.92: TSQL 88.5/100.0/192.8 written; after a power cycle mode, names, shifts OK but all tones 100.0 (radio display agrees). One-channel write failed the post-write check for the same reason.
+  Source: `email` mailbox:UID 1440, 1441, 1442
 - **#3 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu CAT serial, 4800-115200 auto-baud. Read: 999 live memories. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:27
@@ -1710,6 +1725,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### VX-6
 
+- **#w-20261213-b07c bug | awaiting_user | normal:** Read on /dev/cu.S66 (a Bluetooth device), no response
+  macOS 1.0.92: port cu.S66 selected instead of the cable's usbserial port.
+  Source: `email` mailbox:UID 1438
 - **#66 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu clone serial, 19200 8N1. Read: Unprogrammable stored slots are treated as empty. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:90

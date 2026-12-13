@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox:UID 1419",
-  "status": "awaiting_user",
+  "status": "closed",
   "summary": "Windows 1.0.92: COM1 selected; all idents unanswered. Same radio reads in CHIRP as BF-F8HP on another PC.",
   "title": "BF-F8+ read on COM1 (built-in port), works in CHIRP elsewhere",
   "uid": "w-20261211-e4f2"

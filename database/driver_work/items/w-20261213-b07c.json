@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-13 07:54:01",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "VX-6",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1438",
+  "status": "awaiting_user",
+  "summary": "macOS 1.0.92: port cu.S66 selected instead of the cable's usbserial port.",
+  "title": "Read on /dev/cu.S66 (a Bluetooth device), no response",
+  "uid": "w-20261213-b07c"
+}

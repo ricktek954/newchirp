@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-13 07:54:00",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:8f811df",
+  "item": "w-20261213-3e6e",
+  "occurred_at": "2026-12-13",
+  "summary": "Store tone with AM (MA fallback), tag after tone, verify tone read-back; trace shows MR memory=00001; same in Web Programmer"
+}

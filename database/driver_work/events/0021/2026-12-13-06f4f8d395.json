@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-13 07:54:12",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1431",
+  "item": "21",
+  "occurred_at": "2026-12-13",
+  "summary": "UV-K60 Plus owner (macOS 1.0.92) read 83 channels and again offers to test writing; write path still not built"
+}

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-13 07:53:59",
+  "kind": "bug",
+  "manufacturer": "Wouxun",
+  "model": "KG-UV8D",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1430",
+  "status": "fix_committed",
+  "summary": "macOS 1.0.92: KG-UV8D Commander stores DCS as 0x4000|octal, 0x6000 inverted, CTCSS 0x8000|Hz*10, none 0. Stock model assumed 0x2800/0x8000/0xFFFF.",
+  "title": "CPS-written DCS words (0x40xx) decoded as CTCSS: read stops at '1649.4 is not a valid rtone'",
+  "uid": "w-20261213-3b97"
+}

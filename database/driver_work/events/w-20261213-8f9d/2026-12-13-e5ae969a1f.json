@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-13 07:54:00",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:cef06230b",
+  "item": "w-20261213-8f9d",
+  "occurred_at": "2026-12-13",
+  "summary": "Bridge sets a 20 s serial write timeout and reports a cable/driver message instead of waiting 150 s"
+}

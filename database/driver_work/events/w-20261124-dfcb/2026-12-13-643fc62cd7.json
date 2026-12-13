@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-13 07:54:09",
+  "details": "TD-H9-GMRS (macOS 1.0.92): wrote the radio, power-cycled, read back; channel as written (mailbox UIDs 1409, 1433)",
+  "event_type": "hardware_test",
+  "external_ref": "",
+  "item": "w-20261124-dfcb",
+  "occurred_at": "2026-12-13",
+  "summary": "owner hardware test: pass"
+}
