@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-13 11:04:47",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "Linux desktop",
+  "occurred_at": "2026-12-13",
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "desktop:f4e9153a8",
+  "status": "released",
+  "summary": "Published DEB, RPM, AppImage, and Pacman packages from source commit f4e9153a8. Since 1.0.94 this release adds the experimental Retevis RA89R driver; UV-PRO firmware 0.9.6 writes and live-snapshot reopening; FTX-1 AM-stored tones; Wouxun KG-UV8D CPS tone storage; GA-510 V2 FF identity follow-up; RT-880G write ACK pacing; AnyTone 5888UV all-FF empty slots; IC-41S 12.5 kHz channels; TD-H9 variant messaging; hidden macOS Bluetooth ports; compatibility checks that exclude flagged channels from uploads while preserving unsaved edits; and website catalog coverage validation. Verification: analyzer clean; all 298 Flutter tests in a full serial run with the bundled Python 3.13 runtime; 909 bundled Python tests with four fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18; the bundle-driver gate loaded 670 models across 76 vendors with zero problems and preserved all 84 NewChirp IDs; all four packages embed version 1.0.95 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.95. Package SHA-256 values: 7e84c532e16e906e4b2c1122724122b350a0ce5b95c4826bd27da23249ccd886, 89fb43962f1ea1dce8997deae07f95614742f7c4d16026bc91bb9bace99f56fb, e2a1e8e83d75bc54421ace05ef03ed95699030d11bf7876ffd771a9439876052, and ce670dec96b03b2e3c5755c90656a998461142a9d39dde2a87475ac906eeb7ec.",
+  "title": "Linux 1.0.95 published",
+  "uid": "w-20261213-4102"
+}
