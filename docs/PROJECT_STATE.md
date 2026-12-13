@@ -72,6 +72,24 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.93` is uploaded from source commit `18743262a` (version bump
+  only) as a universal, signed, notarized and stapled DMG;
+  `/api/releases/latest?platform=macos` reports it. Since 1.0.92: KG-UV8D
+  tones encoded as the Wouxun CPS stores them; FTX-1 memory tones stored
+  with AM (MA fallback) and verified; RT-880G waits for each write ACK;
+  GA-510 V2 accepts the FF identity follow-up and reports V2 errors;
+  AnyTone 5888UV (588UVN) reads all-FF slots as empty; UV-PRO 0.9.6 writes
+  and IC-41S 12.5 kHz channels fixed; serial write timeout with a cable
+  message and five-digit MR trace labels; new experimental Retevis RA89R;
+  TD-H9-GMRS graduated; experimental labels aligned with the website;
+  flagged channels excluded before upload with explanations (PR #28);
+  macOS hides the built-in Bluetooth port. Verification: analyzer clean;
+  298 Flutter tests; all 101 Python test files pass; embedded `1.0.93` /
+  `93`; arm64 and x86_64; CHIRP f28d9202; `check_bundle_drivers.py -B` ok
+  on both runtimes (670 models / 76 vendors); Gatekeeper accepted DMG and
+  mounted app; notarization `6f2f07c1-dd85-4daa-9cca-6c3629a6b53c`; local,
+  server and public SHA-256
+  `bf84474707c534fab0b9c12e0fa268faefcd057a34add493e8b12a065aacbf42`.
 - macOS `1.0.92` is uploaded from source commit `e145c910d` (version bump
   only) as a universal, signed, notarized and stapled DMG;
   `/api/releases/latest?platform=macos` reports it. Since 1.0.91: IC-7410
