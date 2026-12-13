@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-04
+Last updated: 2026-12-13
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,6 +8,119 @@ release requirements.
 
 ## Resume here
 
+- Windows `1.0.93` is live from source commit `77c2fc328`. The unsigned
+  installer is `build/NewChirp-Installer-1.0.93.exe`, size
+  `51,482,836` bytes, SHA-256
+  `928c54144bcdf17ba1ffdf061fc930794203af7b35b8d3363e53f467b496a951`.
+  Installer metadata is `1.0.93.0` / `1.0.93`; the release app reports
+  `1.0.93+93`, and the AOT binary contains `1.0.93`. The bundle contains
+  Python `3.13.15`, CHIRP `f28d9202`, 92 `newchirp_*.py` files, no NewChirp
+  modules under `chirp\drivers`, no Python bytecode caches, all five
+  frequency-reference PDFs, and a passing driver gate with 84 NewChirp IDs,
+  670 models across 76 vendors, and zero problems. App launch smoke passed.
+  `flutter analyze lib test` is clean; the full Flutter suite passed 293
+  tests with the four established Windows module-sandbox failures and one
+  temp-directory cleanup failure; the Quick write suite passed 3/3; the full
+  Python suite ran 909 tests with five Windows temp-file permission errors,
+  two Windows path-separator assertions, and four fixture skips. Server,
+  public-download, and local SHA-256 matched; the public download returned
+  HTTP 200; and the Windows platform manifest reports `1.0.93`. Ledger item:
+  `w-20261213-0a3a`.
+- Windows `1.0.90` is live from source commit `64634fd9c` plus the local
+  uncommitted Quick write backup-pruning and Windows bytecode-cache cleanup
+  fixes; the shared source already reads `1.0.90+90`, so no version override
+  was needed. Since 1.0.89, FT-991/FT-991A memories accept any receive
+  frequency with no step check, and a channel the radio cannot hold is
+  skipped and listed while the live write continues; VX-3 channels may sit in
+  several banks, with overlaps the radio already holds staying writable on
+  single-bank models; and the AnyTone 778UV clears stale port input before
+  PROGRAM. Verification: installer metadata `1.0.90.0` / `1.0.90`; release
+  app `1.0.90+90`; bundled Python `3.13.15`; 89 `newchirp_*.py` modules in
+  `newchirp_drivers/` with zero copies under `chirp\drivers`; zero
+  `__pycache__`/`.pyc` files; five frequency-reference PDFs; the driver gate
+  loaded 669 models across 76 vendors with zero problems and all 82 NewChirp
+  IDs; `flutter analyze lib test` is clean; the Quick write store suite passed
+  3/3; matching local/server/public SHA-256
+  `c567b14cb214864de5d3ee51b598adf9ccca4652a37fb0bbf95faaa3a69094e7`,
+  size `51,465,278` bytes; public HTTP 200; and the live Windows manifest
+  reports `1.0.90`. Installer unsigned. At verification time, macOS was
+  `1.0.90` and Linux was `1.0.91`.
+- Windows `1.0.89` is live from source commit `74b70368a` plus the local
+  uncommitted Quick write backup-pruning and Windows bytecode-cache cleanup
+  fixes; the shared source already reads `1.0.89+89`, so no version override
+  was needed. Since 1.0.88 it adds FTX-1 preservation of a stored channel the
+  radio cannot erase while completing the write, and pins the settings Write
+  bar below the list. Verification: installer metadata `1.0.89.0` / `1.0.89`;
+  release app `1.0.89+89`; bundled Python `3.13.15`; 89
+  `newchirp_*.py` modules in `newchirp_drivers/` with zero copies under
+  `chirp\drivers`; zero `__pycache__`/`.pyc` files; five frequency-reference
+  PDFs; the driver gate loaded 669 models across 76 vendors with zero
+  problems and all 82 NewChirp IDs; `flutter analyze lib test` is clean; the
+  Quick write store suite passed 3/3; matching local/server/public SHA-256
+  `3f79ba1411def2a0e3aa8461558d5fb4cb43f39ae53faffb747e0a7d917c5037`,
+  size `51,466,561` bytes; public HTTP 200; and the live Windows manifest
+  reports `1.0.89`. Installer unsigned. At verification time, macOS was
+  `1.0.89` and Linux was `1.0.90`.
+- Windows `1.0.88` is live from source commit `01e7878ee` with a temporary
+  `1.0.88+88` version override; the shared source stays at `1.0.87+87`. It
+  adds tab-session restore at startup with a quit prompt for unsaved tabs,
+  TH-9800 CPS-matched handshake and block-ACK retry pacing, and IC-41S
+  write-capture analysis while IC-41S writes remain disabled. It also carries
+  the local Quick write backup-pruning fix and Windows bundle cleanup that
+  disables Python bytecode caches. Verification: installer metadata
+  `1.0.88.0` / `1.0.88`; release app `1.0.88+88`; bundled Python `3.13.15`;
+  89 `newchirp_*.py` modules in `newchirp_drivers/` with zero copies under
+  `chirp\drivers`; zero `__pycache__`/`.pyc` files; five frequency-reference
+  PDFs; the driver gate loaded 669 models across 76 vendors with zero
+  problems and all 82 NewChirp IDs; `flutter analyze lib test` is clean.
+  Flutter ran 291 tests: 285 passed, five known Windows-only
+  module-sandbox/Help failures, and one reproducible Windows temp-directory
+  cleanup lock after the tab-session assertions passed. Python ran 831
+  tests: 823 passed, 2 fixture-dependent skips, 4 known Windows
+  temporary-file-permission errors, and 2 Windows-only path-separator
+  failures. Matching local/server/public SHA-256
+  `4c2cff4474f48658a58a59e527b574c3037eca92fb3a8cad5943588a37678ddf`,
+  size `51,013,156` bytes; public HTTP 200; and the live Windows manifest
+  reports `1.0.88`. Installer unsigned. At verification time, macOS was
+  `1.0.88` and Linux was `1.0.90`.
+- Windows `1.0.87` is live from source commit `0568ae948`; the shared source
+  already read `1.0.87+87`, so no version override was needed. It adds the
+  upstream Yaesu FT-991, per-zone channel comments, IC-41S 0x1980-byte
+  read-only clone, AnyTone 778UV erased-channel handling, TM-V71 live-write
+  readback, BTECH UV-PRO stray-byte retry, and separate RX/TX CSV import.
+  It also carries the local Quick write backup-pruning fix and Windows bundle
+  cleanup that disables Python bytecode caches. Verification: installer
+  metadata `1.0.87.0` / `1.0.87`; release app `1.0.87+87`; bundled Python
+  `3.13.15`; 89 `newchirp_*.py` modules in `newchirp_drivers/` with zero
+  copies under `chirp\drivers`; zero `__pycache__`/`.pyc` files; five
+  frequency-reference PDFs; the driver gate loaded 669 models across 76
+  vendors with zero problems and all 82 NewChirp IDs; `flutter analyze lib
+  test` is clean. Flutter ran 281 tests: 276 passed and five known
+  Windows-only module-sandbox/Help failures using the bundled runtime.
+  Python ran 820 tests: 812 passed, 2 fixture-dependent skips, 4 known
+  Windows temporary-file-permission errors, and 2 Windows-only
+  path-separator failures. Matching local/server/public SHA-256
+  `e2611f2fddf41e0009929718a43e374768e3221ef0d26885e6f150d876d35f85`,
+  size `51,002,982` bytes; public HTTP 200; and the live Windows manifest
+  reports `1.0.87`. Installer unsigned. At verification time, macOS was
+  `1.0.87` and Linux was `1.0.89`.
+- Windows `1.0.86` is live from source commit `22370095c` with a temporary
+  `1.0.86+86` version override; the shared source stays at `1.0.87+87`. It
+  includes the latest upstream driver and ledger sync (experimental read-only
+  AnyTone AT-D168UV, Baofeng K67 Pro channel-table writes, and the MA1 A9305B,
+  IC-41S, GA-510 V2, and FT-857 fixes), the local Quick write backup-pruning
+  fix, and Windows bundle cleanup that disables Python bytecode caches.
+  Verification: installer metadata `1.0.86.0` / `1.0.86`; release app
+  `1.0.86+86`; bundled Python `3.13.15`; 87 `newchirp_*.py` modules in
+  `newchirp_drivers/` with zero copies under `chirp\drivers`; zero
+  `__pycache__`/`.pyc` files; five frequency-reference PDFs; the driver gate
+  loaded 668 models across 76 vendors with zero problems and all 81 NewChirp
+  IDs; `flutter analyze lib test` is clean; the Quick write store suite passed
+  3/3; matching local/server SHA-256
+  `e8c5247eec4fe527186f9387d6bf55f41a13f587954fcd349a49a5db2ac39c02`,
+  size `50,992,770` bytes; public HTTP 200; and the live Windows manifest
+  reports `1.0.86`. Installer unsigned. At verification time, macOS was
+  `1.0.86` and Linux was `1.0.87`.
 - Linux `1.0.87` is live from source commit `9b42c7d8c`. It adds Quick
   write, which skips routine summaries and repeat instructions while
   retaining the safety stops for problematic, receive-only, or experimental
@@ -361,6 +474,152 @@ release requirements.
   and public SHA-256
   `fdc039f4223b1b1cfe664d16f24ea5ddcc02f38502ebf89a4310594e50482055`.
   Notarization: `007ae547-cc4a-4b30-8f31-960b866f2ac1`.
+- Windows `1.0.85` is live from `d8fc1ae96` with a temporary `1.0.85+85`
+  version override; the shared source stays at `1.0.87+87`. It adds Quick
+  write with pre-write image backups and Undo, skips a UV-K5 programming
+  cable's echo, reads a TH-350 tone stored as `00 00` as no tone, lists the
+  Pxton PX-999S as a Baofeng BF-T20FRS alias, and stops an unused `0.0`
+  tone from blocking a write. It also includes the local Windows Quick
+  write backup-pruning fix: backups are ordered by the timestamp in their
+  filename because copying can preserve the source image's modification
+  time. Verification: installer metadata `1.0.85.0` / `1.0.85`; release app
+  `1.0.85+85`; bundled Python `3.13.15`; 86 `newchirp_*.py` modules in
+  `newchirp_drivers/` with zero copies under `chirp\drivers`; zero
+  `__pycache__`/`.pyc` files; five frequency-reference PDFs; bridge
+  `list-models` reports 667 models across 76 vendors with zero gate problems
+  and all 80 NewChirp IDs; matching local/server/public SHA-256
+  `e64a51ac5c9b7f7d83e6b9fefa653a80c6fe23c7d2d1f5db73c501ed1f43cda6`,
+  size `50,990,746` bytes; public HTTP 200; and live Windows `1.0.85`.
+  `flutter analyze lib test` is clean. Flutter ran 275 tests: 270 passed and
+  five known Windows-only module-sandbox/Help failures using the bundled
+  runtime. Python ran 783 tests: 775 passed, 2 fixture-dependent skips, 4
+  known Windows temporary-file-permission errors, and 2 Windows-only
+  path-separator failures. Installer unsigned. At verification time, macOS
+  was `1.0.85` and Linux was `1.0.87`.
+- Windows `1.0.84` is live from `73a834f2b` with a temporary `1.0.84+84`
+  version override; the shared source stays at `1.0.86+86`. It is a
+  source-sync rebuild of Windows `1.0.83` with no functional radio or app
+  changes, carrying document tabs, the new read-only UV-K5 IJV, QYT KT-780
+  Plus, Quansheng UV-K10 Pro, and Moonraker Metis profiles, UV-5RM Plus v2
+  detection, the FTX-1/FT-991A CAT baud fixes, the Retevis RA79 read fix,
+  the spare-zone count fix, and CHIRP `f28d9202`. Verification: installer
+  metadata `1.0.84.0` / `1.0.84`; release app `1.0.84+84`; bundled Python
+  `3.13.15`; 83 `newchirp_*.py` modules in `newchirp_drivers/` with zero
+  copies under `chirp\drivers`; zero `__pycache__`/`.pyc` files; five
+  frequency-reference PDFs; bridge `list-models` reports 666 models across
+  75 vendors with zero gate problems and all 80 NewChirp IDs; matching
+  local/server/public SHA-256
+  `72de66d546544e76842b80c9c1aba53aadf222822d959909f32b18dcd800f27f`,
+  size `50,977,384` bytes; public HTTP 200; and live Windows `1.0.84`.
+  `flutter analyze lib test` is clean. Flutter ran 271 tests: 266 passed and
+  five known Windows-only module-sandbox/Help failures using the bundled
+  runtime. Python ran 774 tests: 766 passed, 2 fixture-dependent skips, 4
+  known Windows temporary-file-permission errors, and 2 Windows-only
+  path-separator failures. Installer unsigned. At verification time, macOS
+  was `1.0.84` and Linux was `1.0.86`.
+- Windows `1.0.83` is live from `adc74b885` using the shared `1.0.83+83`
+  version, plus the local Windows packaging bytecode-cache cleanup. Since
+  1.0.82 it adds document tabs for several radios or files at once and a
+  Cmd/Ctrl+T shortcut that works wherever keyboard focus is, new read-only
+  profiles for UV-K5 IJV firmware VN3.x, QYT KT-780 Plus, Quansheng UV-K10
+  Pro, and Moonraker Metis, automatic UV-5RM Plus v2 detection, FTX-1 tone
+  reads via `CN00;`/`CN01;` and MW Tone/TSQL codes, FTX-1/FT-991A CAT baud
+  detection on writes, a Retevis RA79 read sequence matching Retevis CPS
+  with optional calibration, and a zone count that ignores the empty spare
+  zone. It retains CHIRP `f28d9202`. Verification: installer metadata
+  `1.0.83.0` / `1.0.83`; release app `1.0.83+83`; bundled Python `3.13.15`;
+  83 `newchirp_*.py` modules in `newchirp_drivers/` with zero copies under
+  `chirp\drivers`; zero `__pycache__`/`.pyc` files; five frequency-reference
+  PDFs; bridge `list-models` reports 666 models across 75 vendors with zero
+  gate problems and all 80 NewChirp IDs; matching local/server/public SHA-256
+  `5dfca846bc04c4ab4d9258b383824d3dff5b0aa8a88716c8174cdc3e1bd38729`,
+  size `51,429,669` bytes; public HTTP 200; and live Windows `1.0.83`.
+  `flutter analyze lib test` is clean. Flutter ran 271 tests: 266 passed and
+  five known Windows-only module-sandbox/Help failures using the bundled
+  runtime. Python ran 774 tests: 766 passed, 2 fixture-dependent skips, 4
+  known Windows temporary-file-permission errors, and 2 Windows-only
+  path-separator failures. Installer unsigned. At verification time, macOS
+  was `1.0.83` and Linux was `1.0.85`.
+- Windows `1.0.82` is live from `ba3cd52cb` using the shared `1.0.82+82`
+  version. Since 1.0.81 it retries short or misaligned reads from the
+  Baofeng 5RH Pro, sends the CS-41S identify bytes and `FE` fill for the
+  IC-41S, enables TK-359 writes for the controlled owner test, and adds the
+  FT-60 `[MONI] --RX--` recovery guidance when a write receives only the
+  echo. It retains the 1.0.81 whole-MHz filtering, CHIRP alias models, DFU
+  rediscovery, raw list-setting preservation, macOS serial-port discovery,
+  AR-8118 session fix, and CHIRP `f28d9202`. Verification: installer metadata
+  `1.0.82.0` / `1.0.82`; release app `1.0.82+82`; bundled Python `3.13.15`;
+  80 `newchirp_*.py` modules in `newchirp_drivers/` with zero copies under
+  `chirp\drivers`; zero `__pycache__`/`.pyc` files; five frequency-reference
+  PDFs; bridge `list-models` reports 660 models across 74 vendors with zero
+  gate problems and all 75 NewChirp IDs; matching local/server/public SHA-256
+  `fa0cb8231d20832a7f96e6ce9f7adb6b7df048b6ea448c1ea7240e6596922464`,
+  size `51,381,301` bytes; public HTTP 200; and live Windows `1.0.82`.
+  `flutter analyze lib test` is clean. Flutter ran 266 tests: 261 passed and
+  five known Windows-only module-sandbox/Help failures using the bundled
+  runtime. Python ran 747 tests: 739 passed, 2 fixture-dependent skips, 4
+  known Windows temporary-file-permission errors, and 2 Windows-only
+  path-separator failures. Installer unsigned. At verification time, macOS
+  was `1.0.82` and Linux was `1.0.84`.
+- Windows `1.0.81` is live from `1787d2c39` with the 1.0.81 version override
+  applied for the build and the shared source restored to `1.0.83+83`
+  afterward. It adds whole-MHz frequency filtering and keeps the filter boxes
+  visible when no channels match. It also carries the current source changes:
+  CHIRP alias models in the picker, MD-UV380 DFU discovery after USB address
+  changes, out-of-range list settings as writable raw indexes, vendor-named
+  macOS serial ports, the AR-8118 CPS session fix, and CHIRP `f28d9202`.
+  Verification: installer metadata `1.0.81.0` / `1.0.81`; release app
+  `1.0.81+81`; bundled Python `3.13.15`; 80 `newchirp_*.py` modules in
+  `newchirp_drivers/` with zero copies under `chirp\drivers`; zero
+  `__pycache__`/`.pyc` files; five frequency-reference PDFs; bridge
+  `list-models` exit 0 with empty stderr and 660 models across 74 vendors;
+  driver gate `ok` with 75 NewChirp IDs; matching local/server/public SHA-256
+  `65c55ab7fba10ef95fe9f8bcff9a0a82ca88121b14478d2016229efa04904dd5`,
+  size `51,377,201` bytes; public HTTP 200; and live Windows `1.0.81`.
+  `flutter analyze lib test` is clean. Flutter ran 266 tests: 261 passed and
+  five known Windows-only module-sandbox/Help failures using the bundled
+  runtime. Python ran 742 tests: 734 passed, 2 fixture-dependent skips, 4
+  known Windows temporary-file-permission errors, and 2 Windows-only
+  path-separator failures. Installer unsigned. At verification time, macOS
+  was `1.0.80` and Linux was `1.0.83`.
+- Windows `1.0.80` is live from `266bb1218` with the 1.0.80 version override
+  now recorded in `0244c3e33`, plus the local Windows packaging
+  bytecode-cache cleanup. It carries the FTX-1 write fix, MD-UV380 GMRS and
+  narrow-channel support, KG-UV9D Plus read timeout, and the current CHIRP
+  `f28d9202` bundle. Verification: installer metadata `1.0.80.0` /
+  `1.0.80`; release app `1.0.80+80`; bundled Python `3.13.15`; zero
+  `__pycache__`/`.pyc` files; five frequency-reference PDFs; bridge
+  `list-models` exit 0 with empty stderr and 621 models across 64 vendors;
+  driver gate `ok` with 75 NewChirp IDs; matching local/server/public
+  SHA-256
+  `e7b34c080d05e33af0b546699a85dd30a74bebdc15f4e2cbb42247b75ea1d0ba`,
+  size `51,379,573` bytes; public HTTP 200; and live Windows `1.0.80`.
+  `flutter analyze lib test` is clean. Flutter ran 259 tests: 254 passed
+  and five known Windows-only module-sandbox/Help failures using the
+  bundled runtime. Python ran 734 tests: 726 passed, 2 fixture-dependent
+  skips, 4 known Windows temporary-file-permission errors, and 2
+  Windows-only path-separator failures. Installer unsigned. At verification
+  time, macOS was `1.0.80` and Linux was `1.0.81`.
+- Windows `1.0.79` is live from `c2a12382e` with the same version override
+  now recorded in `e568a752b`, plus the local Windows packaging
+  bytecode-cache cleanup. It ships the structural driver layout
+  (`87c931bf9`): 80 `newchirp_*.py` modules live only under
+  `newchirp_drivers/`, and 75 registered NewChirp IDs resolve to NewChirp
+  with no copy under `chirp\drivers`. It includes the installer upgrade
+  cleanup and pinned CHIRP `f28d9202`. Verification: installer metadata
+  `1.0.79.0` / `1.0.79`; release app `1.0.79+79`; bundled Python `3.13.15`;
+  zero `__pycache__`/`.pyc` files; five frequency-reference PDFs; bridge
+  `list-models` exit 0 with empty stderr and 621 models across 64 vendors;
+  driver gate `ok` with 75 NewChirp IDs; matching local/server/public
+  SHA-256
+  `2329fb6db04c5a9bd6cba116837b701f465cf2db2d0d3699a2ac7859c22e5468`,
+  size `51,379,399` bytes; public HTTP 200; and live Windows `1.0.79`.
+  `flutter analyze lib test` is clean. Flutter ran 259 tests: 254 passed
+  and five known Windows-only module-sandbox/Help failures using the
+  bundled runtime. Python ran 726 tests: 718 passed, 2 fixture-dependent
+  skips, 4 known Windows temporary-file-permission errors, and 2
+  Windows-only path-separator failures. Installer unsigned. At verification
+  time, macOS was `1.0.79` and Linux was `1.0.81`.
 - Driver precedence is now structural (2026-11-28): every bundle script
   puts NewChirp drivers in `newchirp_drivers/` beside `chirp/`, the app
   finds that folder, and the bridge loads it after CHIRP's drivers. The
@@ -369,9 +628,31 @@ release requirements.
   and Linux release scripts; run it by hand on macOS for both runtimes).
   Released builds: macOS `1.0.77` used upstream's RA89 driver; macOS
   `1.0.78` has the bridge backstop (all IDs correct) but the old mixed
-  layout; Linux `1.0.80` and Windows `1.0.76` predate both fixes. Linux
-  `1.0.81` ships the structural layout and passed the gate; Windows owner:
-  ship the next build from this commit or later and let the gate pass.
+  layout; Linux `1.0.80` and Windows `1.0.76` / `1.0.78` predate both
+  fixes. Windows `1.0.79` and newer, and Linux `1.0.81`, ship the structural
+  layout and pass the gate.
+- Windows `1.0.78` is live from source tree at `e15f3df5` (published before
+  `11391df2f`). It adopts the pinned CHIRP `f28d9202` release and adds BTECH
+  UV-PRO, Kenwood TH-K20/TM-D750, Yaesu FTM-150E, and Zastone ZT-D9000,
+  alongside the current app changes. It predates both the bridge precedence
+  backstop (`11391df2f`) and structural `newchirp_drivers/` layout
+  (`87c931bf9`); ship both in the next Windows build. Verification:
+  installer metadata `1.0.78.0` /
+  `1.0.78`; release app `1.0.78+78`; bundled Python `3.13.15`; zero
+  `__pycache__`/`.pyc` files; 291 driver modules (290 besides
+  `__init__.py`) pinned to `f28d9202f98118af16706b3f1a8d89458da1fa1c`;
+  bridge `list-models` exit 0 with empty stderr and 621 models across 64
+  vendors; all five frequency-reference PDFs; embedded app version
+  `1.0.78`; matching local/server/public SHA-256
+  `5988288ad541c9cbdd6aa8e0a9d56d1f5c4c9b40d95341e56b02b2053f3ecf33`,
+  size `51,373,526` bytes; public HTTP 200; and live Windows `1.0.78`.
+  `flutter analyze lib test` is clean. The Flutter suite ran 258 tests: 253
+  passed and five known Windows-only module-sandbox/Help failures using
+  the bundled Python runtime. The Python suite ran 722 tests: 714 passed,
+  2 fixture-dependent skips, 4 known Windows temporary-file-permission
+  errors, and 2 Windows-only path-separator failures in the new
+  upstream-review helper. Installer unsigned. At verification time, macOS
+  was `1.0.78` and Linux was `1.0.80`.
 
 - Linux `1.0.80` is live from source commit `35d6776a`. It adopts upstream
   CHIRP `f28d9202` with 99 upstream commits and adds the upstream-review and
@@ -420,8 +701,8 @@ Released: macOS `1.0.86` (2026-12-05), Windows `1.0.76`, Linux `1.0.81`. The web
 `03:39`. Desktop and web are committed and pushed. All support mail has been
 answered except one forum notification (UID 1048).
 
-Fixed since 1.0.76. These are in `main`, the Web Programmer, macOS 1.0.77, and
-Linux 1.0.79 (Windows needs its next build):
+Fixed since 1.0.76. These are in `main`, the Web Programmer, macOS 1.0.77,
+Windows 1.0.77, and Linux 1.0.79:
 
 - TK-350 5 kHz channels, item `w-20261127-edf2`, commit `a029606e7`.
   - The step size is set by record byte 13: bit 5 for RX and bit 6 for TX.
@@ -510,6 +791,46 @@ Session tools:
   TK-350, UV-5RM Pro, and Repeater UI changes and omit GLVND/EGL/GLES
   loaders; all public downloads returned HTTP 200; and the Linux platform
   manifest reports `1.0.78`.
+- Windows `1.0.77` is live from source commit `20c9dd2e`. It decodes and
+  writes TK-350 5 kHz channels from the per-direction step bits, completes
+  TK-350 tone writes, makes the UV-5RM Pro announce at 19200 baud first and
+  tolerate stray bytes before its sync ACK like CPS v1.12, and gives the
+  Quansheng TK11 upload its own session. Verification: installer metadata
+  `1.0.77.0` / `1.0.77`; release app `1.0.77+77`; bundled Python `3.13.15`;
+  zero `__pycache__`/`.pyc` files; 278 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`; bridge `list-models` exit 0
+  with empty stderr and 609 models across 62 vendors; all five
+  frequency-reference PDFs; embedded app version `1.0.77`; matching
+  local/server/public SHA-256
+  `d440ba06369787ac742e43154ccc09130ebd8939ad01c1e6286816b586a50bd6`,
+  size `50,830,124` bytes; public HTTP 200; and the live platform manifest
+  reports Windows `1.0.77`. `flutter analyze lib test` is clean. The full
+  Flutter suite ran 257 tests: 252 passed and five known Windows-only
+  sandbox/Help failures. The complete Python suite ran 701 tests: 695
+  passed, 2 fixture-dependent skips, and 4 known Windows
+  temporary-file-permission errors. The installer remains unsigned. At
+  verification time, macOS was `1.0.77` and Linux was `1.0.79`.
+- Windows `1.0.76` is live from source commit `4b4ad621`. It adds a working
+  results-list scrollbar to Find Repeaters, decodes channels one at a time so
+  undecodable slots are reported instead of failing the whole read, offers to
+  attach the radio image to bug reports, decodes and preserves TK-350 CTCSS
+  tones during frequency edits, falls back to the UV-5RM Pro CPS v1.12 plain
+  PROGRAM sync, and adds traced TK-350/TK-359 KPG-23D/KPG-32D write-session
+  support for controlled testing. Verification: installer metadata
+  `1.0.76.0` / `1.0.76`; release app `1.0.76+76`; bundled Python `3.13.15`;
+  zero `__pycache__`/`.pyc` files; 277 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`; bridge `list-models` exit 0
+  with empty stderr and 609 models across 62 vendors; all five
+  frequency-reference PDFs; embedded app version `1.0.76`; matching
+  local/server/public SHA-256
+  `341235aa5bb747895b49c8189e3fb1a57aca338d26ea02186695cb35f3691821`,
+  size `51,281,791` bytes; public HTTP 200; and the live platform manifest
+  reports Windows `1.0.76`. `flutter analyze lib test` is clean. The full
+  Flutter suite ran 252 tests: 247 passed and five known Windows-only
+  sandbox/Help failures. The complete Python suite ran 693 tests: 687
+  passed, 2 fixture-dependent skips, and 4 known Windows
+  temporary-file-permission errors. The installer remains unsigned. At
+  verification time, macOS was `1.0.76` and Linux was `1.0.78`.
 - Linux `1.0.77` is live from source commit `8a24cd2f`. It decodes TK-350
   channels across all UHF bands, handles the TK-359 uniform `Z` plus fill-byte
   block and KPG-32D 32-byte channel records with flag-byte frequencies, and
@@ -522,6 +843,42 @@ Session tools:
   Wayland and X11; package payloads include the TK-350, TK-359, and IC-E90
   decoder changes and omit GLVND/EGL/GLES loaders; all public downloads
   returned HTTP 200; and the Linux platform manifest reports `1.0.77`.
+- Windows `1.0.75` is live from source commit `1627b346`. It adds the
+  TK-350/TK-359 channel decode and TK-359 fill-block handling plus the
+  hardened IC-E90 decode, carrying the latest upstream driver and bridge
+  changes since Windows `1.0.74`. Verification: installer metadata
+  `1.0.75.0` / `1.0.75`; release app `1.0.75+75`; bundled Python `3.13.15`;
+  zero `__pycache__`/`.pyc` files; 277 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`; bridge `list-models` exit 0
+  with empty stderr and 608 models across 62 vendors; all five
+  frequency-reference PDFs; embedded app version `1.0.75`; matching
+  local/server/public SHA-256
+  `5b22a13e4b23043bd627426ff0903620eb56c833537ccabeefb1242d3016b1ed`,
+  size `51,271,786` bytes; public HTTP 200; and the live platform manifest
+  reports Windows `1.0.75`. `flutter analyze lib test` is clean. The full
+  Flutter suite ran 249 tests: 244 passed and five known Windows-only
+  sandbox/Help failures. The complete Python suite ran 677 tests: 671
+  passed, 2 fixture-dependent skips, and 4 known Windows
+  temporary-file-permission errors. The installer remains unsigned. At
+  verification time, macOS was `1.0.75` and Linux was `1.0.76`.
+- Windows `1.0.74` is live from source commit `ab66c0d7`. It carries the
+  upstream work since Windows `1.0.73`: UV-5R settings-before-channels reads,
+  the UV-3R retry fix, MD-UV380 short identity handling, TK-863G session
+  retry, TK-350/TK-359 KPG-23D/KPG-32D sessions, and clearer UV-5R image
+  refusal guidance. Verification: installer metadata `1.0.74.0` / `1.0.74`;
+  release app `1.0.74+74`; bundled Python `3.13.15`; zero
+  `__pycache__`/`.pyc` files; 277 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`; 608 models across 62 vendors;
+  all five frequency-reference PDFs; embedded app version `1.0.74`; matching
+  local/server/public SHA-256
+  `7c6482c091c20eb641d21166d2a98c5200dc2d2aabb2beeb491fe76840726c54`,
+  size `51,271,413` bytes; public HTTP 200; and the live manifest reports
+  Windows `1.0.74`. `flutter analyze lib test` is clean. The full Flutter
+  suite ran 249 tests: 244 passed and five known Windows-only sandbox/Help
+  failures. The complete Python suite ran 672 tests: 666 passed, 2
+  fixture-dependent skips, and 4 known Windows temporary-file-permission
+  errors. The installer remains unsigned. At verification time, macOS was
+  `1.0.73` and Linux was `1.0.75`.
 - Linux `1.0.76` is live from source commit `ab66c0d7`. It adds the
   KPG-23D TK-350 and KPG-32D TK-359 sessions with OEM DTR/RTS behavior,
   reads UV-5R settings before the channels for radios that refuse the jump
@@ -603,6 +960,42 @@ Session tools:
   Wayland and X11; package payloads include the TD-H9, UV-5RM Plus, TK-863G,
   and bridge updates and omit GLVND/EGL/GLES loaders; all public downloads
   returned HTTP 200; and the Linux platform manifest reports `1.0.73`.
+- Windows `1.0.73` is live from source commit `5e734229`. It adds the
+  Ferrite fix that stops a range walk when `READ_MANY` returns a stationary
+  empty answer, and preserves an undecodable radio extra instead of stopping
+  a write. Verification: installer metadata `1.0.73.0` / `1.0.73`; release
+  app `1.0.73+73`; bundled Python `3.13.15`; zero `__pycache__`/`.pyc`
+  files; 275 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`; bridge `list-models` exit 0
+  with empty stderr and 608 models across 62 vendors; all five
+  frequency-reference PDFs; matching local/server/public SHA-256
+  `409c1d1ac0eb6bd85c22dd481a61f45417d146549cd1dd595e7881aa4344ea22`,
+  size `51,267,681` bytes; public HTTP 200; and live manifest Windows
+  `1.0.73`. `flutter analyze lib test` is clean. The full Flutter suite ran
+  254 tests: 249 passed and five known Windows-only sandbox/Help failures.
+  The complete Python suite ran 654 tests: 648 passed, 2 fixture-dependent
+  skips, and 4 known Windows temporary-file-permission errors. The installer
+  remains unsigned. At verification time, macOS was `1.0.73` and Linux was
+  `1.0.74`.
+- Windows `1.0.72` is live from source commit `76519b2d`. It carries the
+  current upstream work since Windows `1.0.71`, including the Ferrite
+  RT-950 Pro driver, the PMR446 frequency-reference PDF, XWayland handling,
+  clearer radio write-refusal details, and tone-handling fixes. The Windows
+  packaging path now prevents Python bytecode writes during driver
+  verification and strips stale caches before compilation. Verification:
+  installer metadata `1.0.72.0` / `1.0.72`; release app `1.0.72+72`; bundled
+  Python `3.13.15`; zero `__pycache__`/`.pyc` files; 275 CHIRP driver modules
+  pinned to `21e42e4518c167548af90ed7f9edf75e516c491a`; bridge `list-models`
+  exit 0 with empty stderr and 608 models across 62 vendors; all five
+  frequency-reference PDFs; matching local/server/public SHA-256
+  `1eb1a5b4fbb643c516cb98a5cc0d0d168fae62229de53cf09b9198d71fd28c66`,
+  size `51,268,414` bytes; public HTTP 200; and live manifest Windows
+  `1.0.72`. `flutter analyze lib test` is clean. The full Flutter suite ran
+  249 tests: 244 passed and five known Windows-only sandbox/Help failures.
+  The complete Python suite ran 653 tests: 647 passed, 2 fixture-dependent
+  skips, and 4 known Windows temporary-file-permission errors. The installer
+  remains unsigned. At verification time, macOS was `1.0.72` and Linux was
+  `1.0.74`.
 - Linux `1.0.72` is live from source commit `6704d9bb`. It preserves the
   selected radio zone when replacing the channel list and allows repeat radio
   settings writes. It also carries the RT22 tone and deployment updates plus
@@ -2000,6 +2393,36 @@ Session tools:
 
 - Local path: `/home/rlopez/newchirp.net`
 - Branch: `main`
+- Windows `1.0.88` artifact source commit: `01e7878ee` (temporary 1.0.88
+  version override plus the local Quick write backup-pruning fix and
+  bytecode-cache cleanup; shared source restored to `1.0.87+87`)
+- Windows `1.0.87` artifact source commit: `0568ae948` (shared version was
+  already `1.0.87+87`; includes the local Quick write backup-pruning fix and
+  bytecode-cache cleanup)
+- Windows `1.0.86` artifact source commit: `22370095c` (temporary 1.0.86
+  version override plus the local Quick write backup-pruning fix and
+  bytecode-cache cleanup; shared source restored to `1.0.87+87`)
+- Windows `1.0.85` artifact source commit: `d8fc1ae96` (temporary 1.0.85
+  version override plus the local Quick write backup-pruning fix; shared
+  source restored to `1.0.87+87`)
+- Windows `1.0.84` artifact source commit: `73a834f2b` (temporary 1.0.84
+  version override; shared source restored to `1.0.86+86`)
+- Windows `1.0.83` artifact source commit: `adc74b885`
+- Windows `1.0.82` artifact source commit: `ba3cd52cb`
+- Windows `1.0.81` artifact source commit: `1787d2c39` (temporary 1.0.81
+  version override; shared source restored to `1.0.83+83`)
+- Windows `1.0.80` artifact source commit: `266bb1218` (version override in
+  `0244c3e33`)
+- Windows `1.0.79` artifact source commit: `c2a12382e` (version override in
+  `e568a752b`)
+- Windows `1.0.78` artifact source commit: `e15f3df5`
+- Windows `1.0.77` artifact source commit: `20c9dd2e`
+- Windows `1.0.76` artifact source commit: `4b4ad621`
+- Windows `1.0.75` artifact source commit: `1627b346`
+- Windows `1.0.74` artifact source commit: `ab66c0d7`
+- Windows `1.0.73` artifact source commit: `5e734229`
+- Windows `1.0.72` artifact source commit: `76519b2d`
+- Windows `1.0.71` artifact source commit: `876c765b`
 - Windows `1.0.70` artifact source commit: `4fde327b`
 - Windows `1.0.69` artifact source commit: `5db67c3b`
 - Windows `1.0.68` artifact source commit: `dcc91434`
@@ -2028,6 +2451,8 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.86` artifact source commit: `d5ef1d466`
+- Linux `1.0.85` artifact source commit: `8da66a319`
 - Linux `1.0.84` artifact source commit: `793351d6`
 - Linux `1.0.83` artifact source commit: `6e147539`
 - Linux `1.0.82` artifact source commit: `2b0aafd3`
@@ -2046,7 +2471,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.84+84`
+- Checked-out source version: `1.0.93+93` (macOS `1.0.93`; Windows `1.0.93`;
+  Linux `1.0.95`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -2060,9 +2486,135 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.80 |
-| Windows | 1.0.76 |
-| Linux | 1.0.84 |
+| macOS | 1.0.93 |
+| Windows | 1.0.93 |
+| Linux | 1.0.95 |
+
+Windows `1.0.93` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.93.exe`
+- Size: `51,482,836` bytes
+- SHA-256:
+  `928c54144bcdf17ba1ffdf061fc930794203af7b35b8d3363e53f467b496a951`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.93`
+
+Windows `1.0.90` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.90.exe`
+- Size: `51,465,278` bytes
+- SHA-256:
+  `c567b14cb214864de5d3ee51b598adf9ccca4652a37fb0bbf95faaa3a69094e7`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.90`
+
+Windows `1.0.89` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.89.exe`
+- Size: `51,466,561` bytes
+- SHA-256:
+  `3f79ba1411def2a0e3aa8461558d5fb4cb43f39ae53faffb747e0a7d917c5037`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.89`
+
+Windows `1.0.88` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.88.exe`
+- Size: `51,013,156` bytes
+- SHA-256:
+  `4c2cff4474f48658a58a59e527b574c3037eca92fb3a8cad5943588a37678ddf`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.88`
+
+Windows `1.0.87` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.87.exe`
+- Size: `51,002,982` bytes
+- SHA-256:
+  `e2611f2fddf41e0009929718a43e374768e3221ef0d26885e6f150d876d35f85`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.87`
+
+Windows `1.0.86` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.86.exe`
+- Size: `50,992,770` bytes
+- SHA-256:
+  `e8c5247eec4fe527186f9387d6bf55f41a13f587954fcd349a49a5db2ac39c02`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Windows platform manifest reports `1.0.86`
+
+Windows `1.0.85` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.85.exe`
+- Size: `50,990,746` bytes
+- SHA-256:
+  `e64a51ac5c9b7f7d83e6b9fefa653a80c6fe23c7d2d1f5db73c501ed1f43cda6`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Windows platform manifest reports `1.0.85`
+
+Windows `1.0.84` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.84.exe`
+- Size: `50,977,384` bytes
+- SHA-256:
+  `72de66d546544e76842b80c9c1aba53aadf222822d959909f32b18dcd800f27f`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Windows platform manifest reports `1.0.84`
+
+Windows `1.0.83` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.83.exe`
+- Size: `51,429,669` bytes
+- SHA-256:
+  `5dfca846bc04c4ab4d9258b383824d3dff5b0aa8a88716c8174cdc3e1bd38729`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Windows platform manifest reports `1.0.83`
+
+Windows `1.0.82` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.82.exe`
+- Size: `51,381,301` bytes
+- SHA-256:
+  `fa0cb8231d20832a7f96e6ce9f7adb6b7df048b6ea448c1ea7240e6596922464`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Windows platform manifest reports `1.0.82`
+
+Windows `1.0.81` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.81.exe`
+- Size: `51,377,201` bytes
+- SHA-256:
+  `65c55ab7fba10ef95fe9f8bcff9a0a82ca88121b14478d2016229efa04904dd5`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Windows platform manifest reports `1.0.81`
 
 Linux `1.0.84` artifacts:
 
@@ -2261,7 +2813,6 @@ Linux `1.0.76` artifacts:
 - Public HTTP checks returned `200 OK`
 - Server checksums, sizes, and permissions matched the local artifacts
 - Linux platform manifest reports `1.0.76`
-
 Linux `1.0.75` artifacts:
 
 - DEB URL:
@@ -3017,7 +3568,175 @@ Linux `1.0.55` artifacts:
 - Server checksums matched the local artifacts
 - Linux platform manifest reports `1.0.55`
 
-Windows `1.0.70` artifact:
+Windows `1.0.78` artifact:
+
+- URL: `https://newchirp.net/downloads/NewChirp-Installer-1.0.78.exe`
+- Version/build: `1.0.78` / `78`
+- SHA-256:
+  `5988288ad541c9cbdd6aa8e0a9d56d1f5c4c9b40d95341e56b02b2053f3ecf33`
+- Size: `51,373,526` bytes
+- Built from `e15f3df5`; does not include `11391df2f` driver precedence
+- Installer metadata `1.0.78.0` / `1.0.78`; release app `1.0.78+78`;
+  in-app version string `1.0.78`
+- Bundled Python `3.13.15`, 291 CHIRP driver modules (290 besides
+  `__init__.py`) pinned to
+  `f28d9202f98118af16706b3f1a8d89458da1fa1c`, and a bridge `list-models`
+  run with exit 0, empty stderr, and 621 models across 64 vendors
+- Bundled marine VHF, 27 MHz CB, Australian UHF CB, GMRS/FRS, and PMR446
+  frequency-reference PDFs
+- The runtime contains no `__pycache__` or `.pyc` files
+- Server and public-download checksums matched the local artifact; public
+  HTTP 200 and the live platform manifest reports Windows `1.0.78`
+- Authenticode: not signed
+
+Windows `1.0.77` artifact (historical, superseded):
+
+- URL: `https://newchirp.net/downloads/NewChirp-Installer-1.0.77.exe`
+- Version/build: `1.0.77` / `77`
+- SHA-256:
+  `d440ba06369787ac742e43154ccc09130ebd8939ad01c1e6286816b586a50bd6`
+- Size: `50,830,124` bytes
+- Built from `20c9dd2e`
+- Installer metadata `1.0.77.0` / `1.0.77`; release app `1.0.77+77`;
+  in-app version string `1.0.77`
+- Bundled Python `3.13.15`, 278 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`, and a bridge `list-models`
+  run with exit 0, empty stderr, and 609 models across 62 vendors
+- Bundled marine VHF, 27 MHz CB, Australian UHF CB, GMRS/FRS, and PMR446
+  frequency-reference PDFs
+- The runtime contains no `__pycache__` or `.pyc` files
+- The bundle's `data/app.so` contains the `1.0.77` version string
+- Server and public-download checksums matched the local artifact; public
+  HTTP 200 and the live platform manifest reports Windows `1.0.77`
+- Authenticode: not signed
+
+Windows `1.0.76` artifact (historical, superseded):
+
+- URL: `https://newchirp.net/downloads/NewChirp-Installer-1.0.76.exe`
+- Version/build: `1.0.76` / `76`
+- SHA-256:
+  `341235aa5bb747895b49c8189e3fb1a57aca338d26ea02186695cb35f3691821`
+- Size: `51,281,791` bytes
+- Built from `4b4ad621`
+- Installer metadata `1.0.76.0` / `1.0.76`; release app `1.0.76+76`;
+  in-app version string `1.0.76`
+- Bundled Python `3.13.15`, 277 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`, and a bridge `list-models`
+  run with exit 0, empty stderr, and 609 models across 62 vendors
+- Bundled marine VHF, 27 MHz CB, Australian UHF CB, GMRS/FRS, and PMR446
+  frequency-reference PDFs
+- The runtime contains no `__pycache__` or `.pyc` files
+- The bundle's `data/app.so` contains the `1.0.76` version string
+- Server and public-download checksums matched the local artifact; public
+  HTTP 200 and the live platform manifest reports Windows `1.0.76`
+- Authenticode: not signed
+
+Windows `1.0.75` artifact (historical, superseded):
+
+- URL: `https://newchirp.net/downloads/NewChirp-Installer-1.0.75.exe`
+- Version/build: `1.0.75` / `75`
+- SHA-256:
+  `5b22a13e4b23043bd627426ff0903620eb56c833537ccabeefb1242d3016b1ed`
+- Size: `51,271,786` bytes
+- Built from `1627b346`
+- Installer metadata `1.0.75.0` / `1.0.75`; release app `1.0.75+75`;
+  in-app version string `1.0.75`
+- Bundled Python `3.13.15`, 277 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`, and a bridge `list-models`
+  run with exit 0, empty stderr, and 608 models across 62 vendors
+- Bundled marine VHF, 27 MHz CB, Australian UHF CB, GMRS/FRS, and PMR446
+  frequency-reference PDFs
+- The runtime contains no `__pycache__` or `.pyc` files
+- The bundle's `data/app.so` contains the `1.0.75` version string
+- Server and public-download checksums matched the local artifact; public
+  HTTP 200 and the live platform manifest reports Windows `1.0.75`
+- Authenticode: not signed
+
+Windows `1.0.74` artifact (historical, superseded):
+
+- URL: `https://newchirp.net/downloads/NewChirp-Installer-1.0.74.exe`
+- Version/build: `1.0.74` / `74`
+- SHA-256:
+  `7c6482c091c20eb641d21166d2a98c5200dc2d2aabb2beeb491fe76840726c54`
+- Size: `51,271,413` bytes
+- Built from `ab66c0d7`
+- Installer metadata `1.0.74.0` / `1.0.74`; release app `1.0.74+74`;
+  in-app version string `1.0.74`
+- Bundled Python `3.13.15`, 277 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`, and a bridge `list-models`
+  run with exit 0, empty stderr, and 608 models across 62 vendors
+- Bundled marine VHF, 27 MHz CB, Australian UHF CB, GMRS/FRS, and PMR446
+  frequency-reference PDFs
+- The runtime contains no `__pycache__` or `.pyc` files
+- The bundle's `data/app.so` contains the `1.0.74` version string
+- Server and public-download checksums matched the local artifact; public
+  HTTP 200 and the live platform manifest reports Windows `1.0.74`
+- Authenticode: not signed
+
+Windows `1.0.73` artifact (historical, superseded):
+
+- URL: `https://newchirp.net/downloads/NewChirp-Installer-1.0.73.exe`
+- Version/build: `1.0.73` / `73`
+- SHA-256:
+  `409c1d1ac0eb6bd85c22dd481a61f45417d146549cd1dd595e7881aa4344ea22`
+- Size: `51,267,681` bytes
+- Built from `5e734229`
+- Installer metadata `1.0.73.0` / `1.0.73`; release app `1.0.73+73`;
+  in-app version string `1.0.73`
+- Bundled Python `3.13.15`, 275 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`, and a bridge `list-models`
+  run with exit 0, empty stderr, and 608 models across 62 vendors
+- Bundled marine VHF, 27 MHz CB, Australian UHF CB, GMRS/FRS, and PMR446
+  frequency-reference PDFs
+- The runtime contains no `__pycache__` or `.pyc` files
+- The bundle's `data/app.so` contains the `1.0.73` version string
+- Server and public-download checksums matched the local artifact; public
+  HTTP 200 and the live platform manifest reports Windows `1.0.73`
+- Authenticode: not signed
+
+Windows `1.0.72` artifact (historical, superseded):
+
+- URL: `https://newchirp.net/downloads/NewChirp-Installer-1.0.72.exe`
+- Version/build: `1.0.72` / `72`
+- SHA-256:
+  `1eb1a5b4fbb643c516cb98a5cc0d0d168fae62229de53cf09b9198d71fd28c66`
+- Size: `51,268,414` bytes
+- Built from working tree at `76519b2d`
+- Installer metadata `1.0.72.0` / `1.0.72`; release app `1.0.72+72`;
+  in-app version string `1.0.72`
+- Bundled Python `3.13.15`, 275 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`, and a bridge `list-models`
+  run with exit 0, empty stderr, and 608 models across 62 vendors
+- Bundled marine VHF, 27 MHz CB, Australian UHF CB, GMRS/FRS, and PMR446
+  frequency-reference PDFs
+- The runtime contains no `__pycache__` or `.pyc` files
+- The bundle's `data/app.so` contains the `1.0.72` version string
+- Server and public-download checksums matched the local artifact; public
+  HTTP 200 and the live platform manifest reports Windows `1.0.72`
+- Authenticode: not signed
+
+Windows `1.0.71` artifact (historical, superseded):
+
+- URL: `https://newchirp.net/downloads/NewChirp-Installer-1.0.71.exe`
+- Version/build: `1.0.71` / `71`
+- SHA-256:
+  `21b697776241bffce0a9912fe648ef3b16b565400a586d656fd9cd2b24082fd9`
+- Size: `51,259,002` bytes
+- Built from `876c765b`
+- Installer metadata `1.0.71.0` / `1.0.71`; release app `1.0.71+71`;
+  in-app version string `1.0.71`
+- Bundled Python `3.13.15`, 273 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`, and a bridge `list-models`
+  run with exit 0, empty stderr, and 607 models across 62 vendors
+- Bundled marine VHF, 27 MHz CB, Australian UHF CB, and GMRS/FRS
+  frequency-reference PDFs
+- The runtime contains no `__pycache__` or `.pyc` files
+- The bundle's `data/app.so` contains the `1.0.71` version string
+- Server and public-download checksums matched the local artifact; public
+  HTTP 200 and the live platform manifest reports Windows `1.0.71`
+- Authenticode: not signed
+
+Windows `1.0.70` artifact (historical, superseded):
 
 - URL: `https://newchirp.net/downloads/NewChirp-Installer-1.0.70.exe`
 - Version/build: `1.0.70` / `70`
@@ -3939,6 +4658,138 @@ Linux 1.0.41 sizes:
 
 ## Recently completed
 
+- Published Windows `1.0.77` from source commit `20c9dd2e`. The release adds
+  TK-350 5 kHz channel decoding and writing, TK-350 tone writes, the UV-5RM
+  Pro 19200-baud CPS-style announce and stray-byte-tolerant sync ACK, and
+  the dedicated Quansheng TK11 upload session. Verification: installer
+  metadata `1.0.77.0` / `1.0.77`, release app `1.0.77+77`, in-app version
+  string `1.0.77`, bundled Python `3.13.15`, zero bytecode caches, 278 CHIRP
+  driver modules pinned to `21e42e4518c167548af90ed7f9edf75e516c491a`,
+  bridge `list-models` exit 0 with empty stderr, 609 models across 62
+  vendors, all five frequency-reference PDFs, matching local/server/public
+  SHA-256
+  `d440ba06369787ac742e43154ccc09130ebd8939ad01c1e6286816b586a50bd6`,
+  size `50,830,124` bytes, public HTTP 200, and live manifest Windows
+  `1.0.77`. `flutter analyze lib test` is clean. The full Flutter suite ran
+  257 tests: 252 passed and five known Windows-only sandbox/Help failures.
+  The complete Python suite ran 701 tests: 695 passed, 2 fixture-dependent
+  tests skipped, and 4 known Windows temporary-file-permission helper
+  errors. The installer remains unsigned. At verification time, macOS was
+  `1.0.77` and Linux was `1.0.79`.
+- Published Windows `1.0.76` from source commit `4b4ad621`. The release adds
+  the Find Repeaters result-list scrollbar, per-channel decode failure
+  reporting, optional radio-image attachment on bug reports, TK-350 CTCSS
+  tone decoding and preservation across frequency edits, the UV-5RM Pro CPS
+  v1.12 PROGRAM-sync fallback, and traced TK-350/TK-359 KPG-23D/KPG-32D
+  write-session support for controlled testing. Verification: installer
+  metadata `1.0.76.0` / `1.0.76`, release app `1.0.76+76`, in-app version
+  string `1.0.76`, bundled Python `3.13.15`, zero bytecode caches, 277 CHIRP
+  driver modules pinned to `21e42e4518c167548af90ed7f9edf75e516c491a`,
+  bridge `list-models` exit 0 with empty stderr, 609 models across 62
+  vendors, all five frequency-reference PDFs, matching local/server/public
+  SHA-256
+  `341235aa5bb747895b49c8189e3fb1a57aca338d26ea02186695cb35f3691821`,
+  size `51,281,791` bytes, public HTTP 200, and live manifest Windows
+  `1.0.76`. `flutter analyze lib test` is clean. The full Flutter suite ran
+  252 tests: 247 passed and five known Windows-only sandbox/Help failures.
+  The complete Python suite ran 693 tests: 687 passed, 2 fixture-dependent
+  tests skipped, and 4 known Windows temporary-file-permission helper
+  errors. The installer remains unsigned. At verification time, macOS was
+  `1.0.76` and Linux was `1.0.78`.
+- Published Windows `1.0.75` from source commit `1627b346`. The release
+  carries the latest upstream work since Windows `1.0.74`, including the
+  TK-350/TK-359 channel decode, TK-359 fill-block handling, and hardened
+  IC-E90 decode. Verification: installer metadata `1.0.75.0` / `1.0.75`,
+  release app `1.0.75+75`, in-app version string `1.0.75`, bundled Python
+  `3.13.15`, zero bytecode caches, 277 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`, bridge `list-models` exit 0
+  with empty stderr, 608 models across 62 vendors, all five
+  frequency-reference PDFs, matching local/server/public SHA-256
+  `5b22a13e4b23043bd627426ff0903620eb56c833537ccabeefb1242d3016b1ed`,
+  size `51,271,786` bytes, public HTTP 200, and live manifest Windows
+  `1.0.75`. `flutter analyze lib test` is clean. The full Flutter suite ran
+  249 tests: 244 passed and five known Windows-only sandbox/Help failures.
+  The complete Python suite ran 677 tests: 671 passed, 2 fixture-dependent
+  tests skipped, and 4 known Windows temporary-file-permission helper
+  errors. The installer remains unsigned. At verification time, macOS was
+  `1.0.75` and Linux was `1.0.76`.
+- Published Windows `1.0.74` from source commit `ab66c0d7`. The release
+  carries the upstream work since Windows `1.0.73`, including UV-5R
+  settings-before-channels reads, the UV-3R retry fix, MD-UV380 short
+  identity handling, TK-863G session retry, TK-350/TK-359
+  KPG-23D/KPG-32D sessions, and clearer UV-5R image refusal guidance.
+  Verification: installer metadata `1.0.74.0` / `1.0.74`, release app
+  `1.0.74+74`, in-app version string `1.0.74`, bundled Python `3.13.15`,
+  zero bytecode caches, 277 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`, bridge `list-models` exit 0
+  with empty stderr, 608 models across 62 vendors, all five
+  frequency-reference PDFs, matching local/server/public SHA-256
+  `7c6482c091c20eb641d21166d2a98c5200dc2d2aabb2beeb491fe76840726c54`,
+  size `51,271,413` bytes, public HTTP 200, and live manifest Windows
+  `1.0.74`. `flutter analyze lib test` is clean. The full Flutter suite ran
+  249 tests: 244 passed and five known Windows-only sandbox/Help failures.
+  The complete Python suite ran 672 tests: 666 passed, 2 fixture-dependent
+  tests skipped, and 4 known Windows temporary-file-permission helper
+  errors. The installer remains unsigned. At verification time, macOS was
+  `1.0.73` and Linux was `1.0.75`.
+- Published Windows `1.0.73` from source commit `5e734229`. The release adds
+  the Ferrite `READ_MANY` empty-range termination fix and preserves an
+  undecodable radio extra instead of stopping a write. Verification:
+  installer metadata `1.0.73.0` / `1.0.73`, release app `1.0.73+73`, in-app
+  version string `1.0.73`, bundled Python `3.13.15`, zero bytecode caches,
+  275 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`, bridge `list-models` exit 0
+  with empty stderr, 608 models across 62 vendors, all five
+  frequency-reference PDFs, matching local/server/public SHA-256
+  `409c1d1ac0eb6bd85c22dd481a61f45417d146549cd1dd595e7881aa4344ea22`,
+  size `51,267,681` bytes, public HTTP 200, and live manifest Windows
+  `1.0.73`. `flutter analyze lib test` is clean. The full Flutter suite ran
+  254 tests: 249 passed and five known Windows-only sandbox/Help failures.
+  The complete Python suite ran 654 tests: 648 passed, 2 fixture-dependent
+  tests skipped, and 4 known Windows temporary-file-permission helper
+  errors. The installer remains unsigned. At verification time, macOS was
+  `1.0.73` and Linux was `1.0.74`.
+- Published Windows `1.0.72` from working tree at `76519b2d`. The release
+  carries the current upstream work since Windows `1.0.71`, including the
+  Ferrite RT-950 Pro driver, the PMR446 frequency-reference PDF, XWayland
+  handling, clearer radio write-refusal details, and tone-handling fixes.
+  The Windows build pipeline now prevents Python bytecode writes during
+  driver verification and removes stale caches before packaging.
+  Verification: installer metadata `1.0.72.0` / `1.0.72`, release app
+  `1.0.72+72`, in-app version string `1.0.72`, bundled Python `3.13.15`,
+  zero bytecode caches, 275 CHIRP driver modules pinned to
+  `21e42e4518c167548af90ed7f9edf75e516c491a`, bridge `list-models` exit 0
+  with empty stderr, 608 models across 62 vendors, all five current
+  frequency-reference PDFs, matching local/server/public SHA-256
+  `1eb1a5b4fbb643c516cb98a5cc0d0d168fae62229de53cf09b9198d71fd28c66`,
+  size `51,268,414` bytes, public HTTP 200, and live manifest Windows
+  `1.0.72`. `flutter analyze lib test` is clean. The full Flutter suite ran
+  249 tests: 244 passed and five known Windows-only sandbox/Help failures.
+  The complete Python suite ran 653 tests: 647 passed, 2 fixture-dependent
+  tests skipped, and 4 known Windows temporary-file-permission helper
+  errors. The installer remains unsigned. At verification time, macOS was
+  `1.0.72` and Linux was `1.0.74`.
+- Published Windows `1.0.71` from source commit `876c765b`. The release adds
+  beta Spanish and French interface translations, offers to shorten channel
+  names longer than the selected radio allows, resynchronizes FT-70D clone
+  reads on the AH51G ID, decodes ID-5100 DTCS-T and pocket-beep tones, adds
+  TIDRADIO TD-H9 support on the TD-H8 G4 transport, matches OEM timing for
+  TK-863G memory sessions and the UV-5R Mini handshake, and reuses loaded
+  bridge drivers across reloads. The Windows build pipeline now prevents
+  Python bytecode writes during driver verification and removes stale
+  caches before packaging. Verification: installer metadata `1.0.71.0` /
+  `1.0.71`, release app `1.0.71+71`, in-app version string `1.0.71`,
+  bundled Python `3.13.15`, zero bytecode caches, 273 CHIRP driver modules
+  pinned to `21e42e4518c167548af90ed7f9edf75e516c491a`, bridge `list-models`
+  exit 0 with empty stderr, 607 models across 62 vendors, all four
+  frequency-reference PDFs, matching local/server/public SHA-256
+  `21b697776241bffce0a9912fe648ef3b16b565400a586d656fd9cd2b24082fd9`,
+  size `51,259,002` bytes, public HTTP 200, and live manifest Windows
+  `1.0.71`. `flutter analyze lib test` is clean. The full Flutter suite ran
+  248 passing tests with the five known Windows-only sandbox/Help failures.
+  The complete Python suite ran 636 tests: 631 passed, 2 fixture-dependent
+  tests skipped, and 3 known Windows temporary-file-lock helper errors. The
+  installer remains unsigned.
 - Published Windows `1.0.70` from source commit `4fde327b`. The release
   preserves the active radio zone when replacing the channel list from CSV,
   the library, or a repeater search, and allows repeated radio-settings

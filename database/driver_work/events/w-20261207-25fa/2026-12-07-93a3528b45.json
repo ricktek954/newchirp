@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-07 11:26:18",
+  "details": "Unsigned Inno Setup installer, SHA-256 c567b14cb214864de5d3ee51b598adf9ccca4652a37fb0bbf95faaa3a69094e7, size 51465278 bytes; public HTTP 200; API reports 1.0.90.",
+  "event_type": "created",
+  "external_ref": "desktop:64634fd9c",
+  "item": "w-20261207-25fa",
+  "occurred_at": "2026-12-07",
+  "summary": "Windows 1.0.90 published (FT-991 receive ranges, VX-3 multi-bank channels, 778UV stale-input handshake)"
+}

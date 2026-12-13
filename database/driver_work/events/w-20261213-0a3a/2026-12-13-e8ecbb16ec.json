@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-13 11:25:34",
+  "details": "Uploaded to /opt/newchirp/public/downloads/NewChirp-Installer-1.0.93.exe with mode 0644. Server, public-download, and local SHA-256 matched: 928c54144bcdf17ba1ffdf061fc930794203af7b35b8d3363e53f467b496a951. Public HTTP 200; Windows platform manifest reports 1.0.93.",
+  "event_type": "release",
+  "external_ref": "artifact:sha256:928c54144bcdf17ba1ffdf061fc930794203af7b35b8d3363e53f467b496a951",
+  "item": "w-20261213-0a3a",
+  "occurred_at": "2026-12-13",
+  "summary": "Windows 1.0.93 uploaded and public verification passed"
+}

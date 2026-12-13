@@ -1036,6 +1036,21 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Desktop 1.0.72 report: Sign in to myGMRS shows 503 'not configured'. Live /api/mygmrs/oauth/start answers 503. /opt/newchirp/.env.mygmrs is missing and the running process (restarted 2026-11-20 15:29 EST) has empty MYGMRS_CLIENT_ID/SECRET. Newest backup holding the file: /root/newchirp-before-shirt-20261112111101.tgz.
   Source: `email triage 2026-11-25` INBOX:983
 
+### Windows desktop
+
+- **#w-20261206-a7b9 release | released | normal:** Windows 1.0.89 published (FTX-1 un-erasable channel preservation, pinned settings write bar)
+  Unsigned Inno Setup installer, SHA-256 3f79ba1411def2a0e3aa8461558d5fb4cb43f39ae53faffb747e0a7d917c5037, size 51466561 bytes; public HTTP 200; API reports 1.0.89.
+  Source: `release` desktop:74b70368a
+- **#w-20261207-25fa release | released | normal:** Windows 1.0.90 published (FT-991 receive ranges, VX-3 multi-bank channels, 778UV stale-input handshake)
+  Unsigned Inno Setup installer, SHA-256 c567b14cb214864de5d3ee51b598adf9ccca4652a37fb0bbf95faaa3a69094e7, size 51465278 bytes; public HTTP 200; API reports 1.0.90.
+  Source: `release` desktop:64634fd9c
+- **#w-20261209-38be release | released | normal:** Windows 1.0.91 published (IC-41S identify, FT-991A modes, 5RH Pro handshake, TK-863G block retry)
+  Unsigned Inno Setup installer built from origin/main fcd1207d5 plus the retained Quick write backup-pruning and Windows Python-bytecode-cleanup fixes. Artifact SHA-256 049fcf6d7cc00e8f129ed1e6ea1251d8b29d845bef836f83f5697c1fb554835e, size 51465873 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.91. Bundled Python 3.13.15; 89 NewChirp drivers; driver gate ok with 82 IDs, 669 models across 76 vendors; five PDFs; no bytecode caches. Flutter analyze clean; Quick write suite 3/3; full Flutter suite 285 passed with the established Windows-only module-sandbox, Help-menu, and temp-cleanup failures; full Python suite ran 849 tests with 2 fixture skips, 4 Windows temp-file permission errors, and 2 Windows path-separator assertions; app launch smoke passed.
+  Source: `release` desktop:fcd1207d5
+- **#w-20261213-0a3a release | released | normal:** Windows 1.0.93 published (RA89R, channel compatibility, driver fixes)
+  Unsigned Inno Setup installer built from desktop commit 28b5a1d28 plus the retained Quick write backup-pruning and Windows Python-bytecode-cleanup fixes. Artifact SHA-256 928c54144bcdf17ba1ffdf061fc930794203af7b35b8d3363e53f467b496a951, size 51482836 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.93. Since Windows 1.0.92: Retevis RA89R CPS driver; radio/channel compatibility review for CSV and repeater imports; KG-UV8D tone writes; FTX-1 tones stored with AM; AnyTone 5888UV blank-slot handling; RT-880G OEM write-ACK pacing; GA-510 V2 identity handling; UV-PRO 0.9.6 writes and snapshot reopen; IC-41S 12.5 kHz channels; IC-7410 empty-template writes; DM-32UV TX-admit preservation; TD-H9 GMRS graduation. Bundled Python 3.13.15; CHIRP f28d9202; 92 NewChirp driver files; driver gate ok with 84 IDs, 670 models across 76 vendors; five PDFs; no bytecode caches. Flutter analyze clean; Quick write suite 3/3; full Flutter suite 293 passed with five established Windows-only harness failures; full Python suite ran 909 tests with five Windows temp-file permission errors, two Windows path-separator assertions, and four fixture skips; app launch smoke passed.
+  Source: `release` desktop:28b5a1d28
+
 ## Pxton
 
 ### PX-999S
