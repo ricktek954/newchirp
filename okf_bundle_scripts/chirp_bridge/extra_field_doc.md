@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T20:19:30Z"
+timestamp: "2026-12-13T07:44:55Z"
 concept_id: chirp_bridge/extra_field_doc
 language: python
 ---
@@ -36,7 +36,7 @@ Return CHIRP's documentation or a concise fallback for common terms.
 | `setting` | `—` | `—` |
 
 ## Source
-Lines 1691–1700 in `chirp_bridge.py`
+Lines 1732–1741 in `chirp_bridge.py`
 
 ## Relationships
 

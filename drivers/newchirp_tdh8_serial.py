@@ -210,3 +210,12 @@ class TIDRadioTDH9GMRS(_TDH8FourthGenMixin, tdh8.TDH8_3rd_Gen_GMRS):
     MODEL = "TD-H9-GMRS"
     VARIANT = ""
     ident_mode = b"TDH9\xff\xff\xffG"
+
+    @classmethod
+    def get_prompts(cls):
+        # Core read/write hardware-confirmed 2026-12-12: an owner wrote the
+        # radio, power-cycled it and read the channel back (mailbox UIDs
+        # 1409 and 1433).
+        prompts = super().get_prompts()
+        prompts.experimental = None
+        return prompts

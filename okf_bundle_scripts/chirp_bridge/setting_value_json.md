@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T20:19:30Z"
+timestamp: "2026-12-13T07:44:55Z"
 concept_id: chirp_bridge/setting_value_json
 language: python
 ---
@@ -29,7 +29,7 @@ def setting_value_json(setting)
 | `setting` | `—` | `—` |
 
 ## Source
-Lines 1742–1813 in `chirp_bridge.py`
+Lines 1783–1854 in `chirp_bridge.py`
 
 ## Relationships
 

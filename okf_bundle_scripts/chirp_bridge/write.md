@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T20:19:30Z"
+timestamp: "2026-12-13T07:44:55Z"
 concept_id: chirp_bridge/write
 language: python
 ---
@@ -31,7 +31,7 @@ def write(self, data)
 | `data` | `—` | `—` |
 
 ## Source
-Lines 503–512 in `chirp_bridge.py`
+Lines 536–553 in `chirp_bridge.py`
 
 ## Relationships
 
@@ -41,5 +41,6 @@ Lines 503–512 in `chirp_bridge.py`
 | calls | [begin](/chirp_bridge/begin.md) |
 | calls | [_note_serial_state](/chirp_bridge/note_serial_state.md) |
 | calls | [_note_serial_activity](/chirp_bridge/note_serial_activity.md) |
+| calls | [cable_send_message](/chirp_bridge/cable_send_message.md) |
 | called_by | [emit_progress](/chirp_bridge/emit_progress.md) |
 | called_by | [start_write_watchdog](/chirp_bridge/start_write_watchdog.md) |

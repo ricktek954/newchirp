@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T20:19:30Z"
+timestamp: "2026-12-13T07:44:55Z"
 concept_id: chirp_bridge/subdevice_index
 language: python
 ---
@@ -38,7 +38,7 @@ Position of [radio] among [parent]'s subdevices (0 if not found).
 | `radio` | `—` | `—` |
 
 ## Source
-Lines 1398–1418 in `chirp_bridge.py`
+Lines 1439–1459 in `chirp_bridge.py`
 
 ## Relationships
 

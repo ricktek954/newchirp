@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T20:19:30Z"
+timestamp: "2026-12-13T07:44:55Z"
 concept_id: chirp_bridge/close
 language: python
 ---
@@ -29,7 +29,7 @@ def close(self)
 | `self` | `—` | `—` |
 
 ## Source
-Lines 534–535 in `chirp_bridge.py`
+Lines 575–576 in `chirp_bridge.py`
 
 ## Relationships
 

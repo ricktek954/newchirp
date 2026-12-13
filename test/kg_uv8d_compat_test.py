@@ -113,6 +113,47 @@ class KGUV8DReservedDCSTest(unittest.TestCase):
 
         self.assertEqual(sum(not memory.empty for memory in channels), 6)
 
+    def test_cps_dcs_words_decode(self):
+        # Words from a 2026-12-12 report (mailbox UID 1430): DCS 156 as the
+        # Wouxun CPS stores it, which the stock decoder read as 1649.4 Hz.
+        radio = self._radio(rx_tone=0x406E, tx_tone=0x406E)
+        memory = radio.get_memory(1)
+        self.assertEqual(memory.tmode, "DTCS")
+        self.assertEqual(memory.dtcs, 156)
+        self.assertEqual(memory.dtcs_polarity, "NN")
+
+        radio = self._radio(rx_tone=0x41EC, tx_tone=0x61EC)
+        memory = radio.get_memory(1)
+        self.assertEqual((memory.dtcs, memory.rx_dtcs), (754, 754))
+        self.assertEqual(memory.dtcs_polarity, "RN")
+
+    def test_cps_ctcss_and_no_tone_decode(self):
+        radio = self._radio(rx_tone=0x0000, tx_tone=0x8393)
+        memory = radio.get_memory(1)
+        self.assertEqual(memory.tmode, "Tone")
+        self.assertEqual(memory.rtone, 91.5)
+
+    def test_new_tones_are_written_as_the_cps_writes_them(self):
+        radio = self._radio(rx_tone=0x0000, tx_tone=0x0000)
+        memory = radio.get_memory(1)
+        memory.tmode = "DTCS"
+        memory.dtcs = 23
+        memory.rx_dtcs = 23
+        memory.dtcs_polarity = "NR"
+        radio.set_memory(memory)
+        self.assertEqual(self._raw_tones(radio), (0x6013, 0x4013))
+
+        memory = radio.get_memory(1)
+        memory.tmode = "TSQL"
+        memory.ctone = 100.0
+        radio.set_memory(memory)
+        self.assertEqual(self._raw_tones(radio), (0x83E8, 0x83E8))
+
+        memory = radio.get_memory(1)
+        memory.tmode = ""
+        radio.set_memory(memory)
+        self.assertEqual(self._raw_tones(radio), (0x0000, 0x0000))
+
 
 if __name__ == "__main__":
     unittest.main()

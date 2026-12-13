@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T20:19:30Z"
+timestamp: "2026-12-13T07:44:55Z"
 concept_id: chirp_bridge/command_summary
 language: python
 ---
@@ -31,7 +31,7 @@ def _command_summary(self, data)
 | `data` | `—` | `—` |
 
 ## Source
-Lines 136–231 in `chirp_bridge.py`
+Lines 136–236 in `chirp_bridge.py`
 
 ## Relationships
 

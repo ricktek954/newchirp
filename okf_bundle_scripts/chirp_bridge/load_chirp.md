@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T20:19:30Z"
+timestamp: "2026-12-13T07:44:55Z"
 concept_id: chirp_bridge/load_chirp
 language: python
 ---
@@ -35,7 +35,7 @@ def load_chirp(source, vendor, newchirp_driver_dir = None, module_path = None)
 | `module_path` | `—` | `None` |
 
 ## Source
-Lines 1197–1280 in `chirp_bridge.py`
+Lines 1238–1321 in `chirp_bridge.py`
 
 ## Relationships
 
@@ -46,4 +46,4 @@ Lines 1197–1280 in `chirp_bridge.py`
 | calls | [_prefer_newchirp_drivers](/chirp_bridge/prefer_newchirp_drivers.md) |
 | calls | [_allow_driver_specific_modes](/chirp_bridge/allow_driver_specific_modes.md) |
 | calls | [_upstream_driver_modules](/chirp_bridge/upstream_driver_modules.md) |
-| called_by | [newchirp_radios](/check_website_catalog/newchirp_radios.md) |
+| called_by | [main](/chirp_bridge/main.md) |

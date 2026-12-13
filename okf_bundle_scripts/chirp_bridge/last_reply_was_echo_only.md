@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T20:19:30Z"
+timestamp: "2026-12-13T07:44:55Z"
 concept_id: chirp_bridge/last_reply_was_echo_only
 language: python
 ---
@@ -36,7 +36,7 @@ True when the last exchange returned only the command's echo.
 | `self` | `—` | `—` |
 
 ## Source
-Lines 386–391 in `chirp_bridge.py`
+Lines 391–396 in `chirp_bridge.py`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T20:19:30Z"
+timestamp: "2026-12-13T07:44:55Z"
 concept_id: chirp_bridge
 language: python
 ---
@@ -32,6 +32,7 @@ Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 | related | [RadioCommunicationTrace](/chirp_bridge/RadioCommunicationTrace.md) |
 | related | [_note_serial_activity](/chirp_bridge/note_serial_activity.md) |
 | related | [_note_serial_state](/chirp_bridge/note_serial_state.md) |
+| related | [cable_send_message](/chirp_bridge/cable_send_message.md) |
 | related | [write_stall_message](/chirp_bridge/write_stall_message.md) |
 | related | [start_write_watchdog](/chirp_bridge/start_write_watchdog.md) |
 | related | [TracedSerial](/chirp_bridge/TracedSerial.md) |

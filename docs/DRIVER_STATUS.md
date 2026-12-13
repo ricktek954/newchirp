@@ -83,7 +83,7 @@ Last updated: 2026-11-20
 | Baofeng UV-9R | `drivers/newchirp_uv9r.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Retry for missing write ACK | Stock CHIRP driver | Experimental |
 | TIDRADIO TD-H3 family | `drivers/newchirp_tdh3.py` | OEM-verified TD-H3 clone serial, 38400 8N1 | Invalid brightness normalized; five-attempt identity probe | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | TIDRADIO TD-H8 fourth-generation | `drivers/newchirp_tdh8_serial.py` | ODMaster-verified TD-H8 G4 clone serial, 38,400 8N1 | Normal, HAM, and GMRS G4 identities; 151-channel physical read | Official 170-page map, offline-tested | Stock CHIRP driver | Experimental |
-| TIDRADIO TD-H9 (Normal, HAM, GMRS) | `drivers/newchirp_tdh8_serial.py` | TD-H8 G4 clone serial, 38,400 8N1 (TIDRADIO templates identical apart from the identity) | Full `0x1FEF` image, G4 channel decode, offline-tested | Official 170-page G4 map, offline-tested | Stock CHIRP TD-H8 settings | Experimental |
+| TIDRADIO TD-H9 (Normal, HAM, GMRS) | `drivers/newchirp_tdh8_serial.py` | TD-H8 G4 clone serial, 38,400 8N1 (TIDRADIO templates identical apart from the identity) | Full `0x1FEF` image, G4 channel decode | Official 170-page G4 map | Stock CHIRP TD-H8 settings | TD-H9-GMRS: Supported; core read/write hardware-confirmed 2026-12-12 (settings untested). Normal and HAM: Experimental |
 | Radioddity GA-510 V2 | `drivers/newchirp_ga510_v2.py` | OEM CPS v1.00.36, 57,600 8N1, DTR/RTS | Dynamic five-block `0x5000` image, offline-tested | Mapped 64-byte blocks, offline-tested | Stock V2 decoder | Experimental |
 | Radioddity DB25-G | `drivers/newchirp_db25g.py` | OEM DB25-G CPS clone serial, 9600 8N1, no DTR/RTS | CPS retry handshake; block framing | 16-byte blocks through 0x30FF; hardware pending | Stock decoder cross-check | Experimental |
 | Radioddity DB35-G | `drivers/newchirp_db35g.py` | OEM clone serial, 115200 8N1 | 80 channels + settings | Disabled pending hardware validation | Basic radio settings | Experimental |
@@ -728,7 +728,7 @@ Last updated: 2026-11-20
 - Evidence: Yaesu FTX-1 CAT reference and public `cat-ftx1` commit
   `e77b599dbb27eff5b4bd49c01a689989cfcc9495`
 - Driver SHA-256:
-  `ea3c29c63fdc7a38e312bfd5e0310545772b0584333fec49af3168a58bfa0334`
+  `e71c2f5d92c8c11cd9a2bab9a0873b44c68f3a6b85569546db22ba7b684b8772`
 - Hardware validation: none
 - 1.0.48 field correction: active-channel selection now reads with `MC0;`
   and sends `MC0nnnnn;` without waiting for a nonexistent response.
@@ -759,6 +759,17 @@ Last updated: 2026-11-20
   Web Programmer now keep such a channel, finish the write and list it
   ("cannot erase a memory over CAT"); the owner erases it on the radio.
 - Known limitation: channels cannot be erased over CAT.
+- 2026-12-12 tone storage (field report, macOS 1.0.92, mailbox UIDs
+  1440-1442): three TSQL channels (88.5, 100.0, 192.8 Hz) kept name,
+  frequency, shift and TSQL mode after a power cycle, but every tone read
+  back as 100.0 and the radio's own display agreed. `MW` has no tone-number
+  field and `CN` only changes the working state. The CAT reference's only
+  store path is `AM` (MAIN-side to memory channel): the driver now selects
+  the memory, sends `CT`/`CN`, stores with `AM`, falls back to `MA` (memory
+  to VFO) + `CT`/`CN` + `AM` if `AM` is refused, writes the tag last, and
+  reads the tone back (`MC` + `CN0x;`) before continuing. Trace labels now
+  show five-digit reads whole (`MR memory=00001`, not `memory=000`). Web
+  Programmer changed the same way. Not yet hardware-confirmed.
 - Next milestone: tone write and read-back on hardware after a power cycle
 - Precedence (2026-11-28): upstream CHIRP after the pin adds a clone-mode
   `Yaesu_FTX-1` driver with the same ID. NewChirp's live CAT driver keeps
@@ -1757,7 +1768,7 @@ Last updated: 2026-11-20
   identical 170-page maps from all three public G4 templates; E1 call-path
   analysis and E2 synthetic replay
 - Driver SHA-256:
-  `b5589773b9aafb57513ecbf7d3728df1d770f485629d6bfd42d9dc0fb701c48c`
+  `58be680bf3412923ca2ef9448c5ea855bcb99cdc8bd15962872558f4774a6c07`
 - Experimental prompt: added 2026-12-12 so the desktop warning matches the
   website's experimental label (`scripts/check_website_catalog.py`).
 - Hardware validation: E4 reads only. The 2026-11-08 NewChirp 1.0.46 report
@@ -1797,7 +1808,14 @@ Last updated: 2026-11-20
 - Read/write: read and write enabled as experimental, the same policy as the
   G4 profiles (validated image, identity check before writing, stop on the
   first missing page ACK). Hardware validation: none.
-- Website: `TD-H9`, `TD-H9-GMRS`, `TD-H9-HAM` in the experimental catalog;
+- Graduation (2026-12-12): a TD-H9 GMRS owner wrote the radio with
+  NewChirp (macOS 1.0.92), power-cycled it, read it back and found the
+  channel as written (mailbox UIDs 1409, 1433). TD-H9-GMRS leaves
+  Experimental; the plain and HAM identities stay experimental until an
+  owner confirms them. Known limitations: radio settings untested; the
+  h9toolbox custom-firmware layout is unsupported.
+- Website: `TD-H9`, `TD-H9-HAM` in the experimental catalog, `TD-H9-GMRS`
+  in the supported list since 2026-12-12;
   Web Programmer USB-serial profiles with the same names in
   `lib/tdh8-web.ts` (reads like the G4, writes only the 170 pages with the
   ODMaster entry magic). The existing read-only HID cable profiles are now
@@ -1807,7 +1825,7 @@ Last updated: 2026-11-20
   check the variant; the write's identity check stopped before any page
   with only the raw identities. The message now names the model the radio
   reports and says nothing was written. Driver SHA-256
-  `b5589773b9aafb57513ecbf7d3728df1d770f485629d6bfd42d9dc0fb701c48c`.
+  `58be680bf3412923ca2ef9448c5ea855bcb99cdc8bd15962872558f4774a6c07`.
 - Next milestone: a physical read, then one channel edit, write, power
   cycle and read-back.
 
@@ -3503,7 +3521,7 @@ Last updated: 2026-11-20
 - Maintained compatibility: `drivers/newchirp_kg_uv8d_compat.py`
 - Protocol notes: `docs/WOUXUN_KG_UV8D_PROTOCOL.md`
 - Driver SHA-256:
-  `79d8ee3e8fe9b59caf5363f7b1e00b4c37e80eac93d2ce3e80142f6613a5e495`
+  `153dc09aadb8adabc976e698eb8441afeca5c9be60799d30df1db4763573f7ff`
 - Official CPS: `UV8D_SEN.rar`, SHA-256
   `86a9fbe354682ba9cdc658dc9ea1e17835b6425ad979af01f910affb35302eb2`
 - Extracted CPS executable: KG-UV8D Commander B2.1.03 (140808), SHA-256
@@ -3512,6 +3530,17 @@ Last updated: 2026-11-20
   framing, `0x80` through `0x83` commands, additive checksum, and 64-byte
   program blocks. The OEM application's DCB and serial call paths confirm
   19200, eight data bits, no parity, and one stop bit.
+- 2026-12-12 tone encoding (field report, macOS 1.0.92, mailbox UID 1430):
+  an owner's read stopped on "`1649.4' is not a valid value for `rtone'".
+  The CPS (tone parser `0x0041FF20`, formatter `0x00420060`) writes no tone
+  `0x0000`, CTCSS `0x8000 | Hz*10`, DCS normal `0x4000 | octal`, DCS
+  inverted `0x6000 | octal`, and reads any word without bit 15 as DCS
+  (low ten bits, inverted when the high byte is `0x50` or more). The pinned
+  driver assumed `0x2800`/`0x8000`/`0xFFFF`. NewChirp now decodes and
+  encodes the CPS's way (CHIRP-written `0x28xx` still reads as normal DCS);
+  editing a channel without changing its tones keeps both stored words. The
+  owner's image decodes all 46 channels (DCS 115/156/306/311/565/754). Web
+  Programmer changed the same way (it also wrote CTCSS without bit 15).
 - Decode policy: a reserved DCS word whose recovered octal code is outside
   CHIRP's `000`-`777` code set is exposed as no tone on that side. The raw tone
   word remains unchanged in the image. Report error `3777` corresponds to the

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T20:19:30Z"
+timestamp: "2026-12-13T07:44:55Z"
 concept_id: chirp_bridge/get_radio_class
 language: python
 ---
@@ -38,7 +38,7 @@ The driver class for a model ID, including CHIRP alias models.
 | `model` | `—` | `—` |
 
 ## Source
-Lines 1314–1321 in `chirp_bridge.py`
+Lines 1355–1362 in `chirp_bridge.py`
 
 ## Relationships
 

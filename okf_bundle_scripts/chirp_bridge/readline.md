@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T20:19:30Z"
+timestamp: "2026-12-13T07:44:55Z"
 concept_id: chirp_bridge/readline
 language: python
 ---
@@ -31,7 +31,7 @@ def readline(self, size = -1)
 | `size` | `—` | `-1` |
 
 ## Source
-Lines 524–527 in `chirp_bridge.py`
+Lines 565–568 in `chirp_bridge.py`
 
 ## Relationships
 

@@ -216,6 +216,11 @@ class RadioCommunicationTrace:
         if not body or not all(32 <= ord(char) < 127 for char in body):
             return self._binary_label(raw)
         upper = body.upper()
+        # Five-digit reads (Yaesu FTX-1 "MR00001") used to show the first
+        # three digits, "memory=000" (2026-12-12, mailbox UID 1442).
+        five = re.fullmatch(r"(MR)(\d{5})", upper)
+        if five:
+            return "%s memory=%s" % five.groups()
         memory = re.match(r"^(M[WRA])\s*([01]?),?(\d{3})", upper)
         if memory:
             return "%s memory=%s" % (memory.group(1), memory.group(3))
@@ -422,6 +427,12 @@ RADIO_TRACE = RadioCommunicationTrace()
 # progress, with a plain explanation, the communication trace and a stack
 # dump, so the report shows exactly where it stopped.
 WRITE_STALL_SECONDS = 150
+# Longest NewChirp lets the operating system take to hand bytes to the cable.
+# A healthy port sends any radio command in well under a second; a write that
+# never finishes means the cable or its driver stopped accepting data
+# (2026-12-12 Windows RT-730 report, mailbox UID 1439: a 7-byte command sat in
+# WriteFile until the 150-second watchdog ended the write).
+SERIAL_WRITE_TIMEOUT = 20.0
 WRITE_STALL_EXIT_CODE = 3
 _ACTIVITY = {"time": time.monotonic(), "state": ""}
 
@@ -437,7 +448,29 @@ def _note_serial_state(state):
     _ACTIVITY["state"] = state
 
 
+def cable_send_message(size, seconds):
+    return (
+        "The computer could not send data to the programming cable: a "
+        "%i-byte command did not leave the computer within %i seconds, so "
+        "it never reached the radio. Unplug the cable and plug it back in, "
+        "make sure the cable's driver is installed "
+        "(https://newchirp.net/faq#cable-driver), turn the radio off and on, "
+        "then read the radio before writing again." % (size, seconds)
+    )
+
+
 def write_stall_message(seconds, state):
+    if state.startswith("sending a "):
+        return (
+            "The write stopped: the computer could not send data to the "
+            "programming cable for %i seconds, so NewChirp stopped instead "
+            "of waiting forever. NewChirp was %s, and the cable or its "
+            "driver never accepted it. The write may be incomplete. Unplug "
+            "the cable and plug it back in, turn the radio off and on, then "
+            "read the radio before writing again, and send a report from "
+            "this window so the details below reach the developer."
+            % (seconds, state)
+        )
     detail = (" NewChirp was %s when it stopped." % state) if state else ""
     return (
         "The radio stopped responding during the write: nothing happened "
@@ -507,7 +540,15 @@ class TracedSerial:
         except TypeError:
             size = 0
         _note_serial_state("sending a %i-byte command to the radio" % size)
-        result = self._serial_port.write(data)
+        try:
+            result = self._serial_port.write(data)
+        except Exception as exc:
+            if exc.__class__.__name__ != "SerialTimeoutException":
+                raise
+            from chirp import errors as chirp_errors
+            raise chirp_errors.RadioError(cable_send_message(
+                size, getattr(self._serial_port, "write_timeout", None)
+                or SERIAL_WRITE_TIMEOUT)) from exc
         _note_serial_activity("")
         return result
 
@@ -2389,6 +2430,7 @@ def open_serial(radio_class, port):
     if "://" in port:
         handle = serial.serial_for_url(port, do_not_open=True)
         handle.timeout = timeout
+        handle.write_timeout = SERIAL_WRITE_TIMEOUT
         if stopbits is not None:
             handle.stopbits = stopbits
         handle.rtscts = radio_class.HARDWARE_FLOW
@@ -2405,6 +2447,7 @@ def open_serial(radio_class, port):
             rtscts=radio_class.HARDWARE_FLOW,
             xonxoff=software_flow,
             timeout=timeout,
+            write_timeout=SERIAL_WRITE_TIMEOUT,
         )
         if stopbits is not None:
             kwargs["stopbits"] = stopbits

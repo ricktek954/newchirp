@@ -764,6 +764,14 @@ class UploadHandshakeTest(unittest.TestCase):
         rendered = trace.format()
         self.assertIn("VR | incomplete response (1 bytes)", rendered)
 
+    def test_trace_shows_five_digit_memory_reads_whole(self):
+        # 2026-12-12 FTX-1 report (mailbox UID 1442): "MR00001;" showed as
+        # "MR memory=000", which looked like the wrong channel.
+        trace = bridge.RadioCommunicationTrace()
+        trace.begin(b"MR00001;")
+        trace.received(b"?;")
+        self.assertIn("MR memory=00001", trace.format())
+
     def test_trace_shows_short_binary_identification_reply(self):
         """2026-11-21 RT22 report: the rejected 8-byte ID was not shown."""
         trace = bridge.RadioCommunicationTrace()
@@ -871,10 +879,31 @@ class UploadHandshakeTest(unittest.TestCase):
         stop.set()
         text = stream.getvalue()
         self.assertEqual(codes, [bridge.WRITE_STALL_EXIT_CODE])
-        self.assertIn("stopped responding during the write", text)
+        self.assertIn("could not send data to the programming cable", text)
         self.assertIn("sending a 4102-byte command", text)
         self.assertIn("Radio communication trace:", text)
         self.assertIn("Stalled threads:", text)
+
+    def test_stall_while_waiting_for_the_radio_keeps_radio_wording(self):
+        text = bridge.write_stall_message(150, "waiting for the radio's reply")
+        self.assertIn("stopped responding during the write", text)
+
+    def test_blocked_cable_write_fails_fast_with_cable_message(self):
+        import serial
+
+        class Blocked:
+            write_timeout = 20.0
+
+            def write(self, data):
+                raise serial.SerialTimeoutException("Write timeout")
+
+        port = bridge.TracedSerial(Blocked(), bridge.RadioCommunicationTrace())
+        with self.assertRaises(self.errors.RadioError) as raised:
+            port.write(b"PROGRAM")
+        message = str(raised.exception)
+        self.assertIn("could not send data to the programming cable", message)
+        self.assertIn("7-byte command", message)
+        self.assertIn("faq#cable-driver", message)
 
     def test_empty_reads_do_not_keep_the_watchdog_quiet(self):
         import io
@@ -1704,6 +1733,7 @@ class UploadHandshakeTest(unittest.TestCase):
             rtscts=False,
             xonxoff=False,
             timeout=1.0,
+            write_timeout=bridge.SERIAL_WRITE_TIMEOUT,
         )
 
     def test_wouxun_block_failure_suggests_power_cycle(self):

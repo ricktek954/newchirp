@@ -119,6 +119,7 @@ class FT50OddSplitTest(unittest.TestCase):
             rtscts=False,
             xonxoff=False,
             timeout=0.25,
+            write_timeout=self.bridge.SERIAL_WRITE_TIMEOUT,
             stopbits=2,
         )
 
