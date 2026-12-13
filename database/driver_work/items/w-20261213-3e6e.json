@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox:UID 1440, 1441, 1442",
-  "status": "fix_committed",
+  "status": "awaiting_user",
   "summary": "macOS 1.0.92: TSQL 88.5/100.0/192.8 written; after a power cycle mode, names, shifts OK but all tones 100.0 (radio display agrees). One-channel write failed the post-write check for the same reason.",
   "title": "Memory tones read back as 100.0: CN changes only the working state",
   "uid": "w-20261213-3e6e"

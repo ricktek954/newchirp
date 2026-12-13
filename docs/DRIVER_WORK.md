@@ -1219,7 +1219,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### RT-730
 
-- **#w-20261213-8f9d bug | fix_committed | normal:** Windows write hung 150 s inside WriteFile on the first 7-byte command
+- **#w-20261213-8f9d bug | awaiting_user | normal:** Windows write hung 150 s inside WriteFile on the first 7-byte command
   Windows 1.0.92 COM4: read completed, write stalled in serial write (cable/driver not accepting data) until the 150 s watchdog.
   Source: `email` mailbox:UID 1439
 
@@ -1534,7 +1534,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### KG-UV8D
 
-- **#w-20261213-3b97 bug | fix_committed | normal:** CPS-written DCS words (0x40xx) decoded as CTCSS: read stops at '1649.4 is not a valid rtone'
+- **#w-20261213-3b97 bug | awaiting_user | normal:** CPS-written DCS words (0x40xx) decoded as CTCSS: read stops at '1649.4 is not a valid rtone'
   macOS 1.0.92: KG-UV8D Commander stores DCS as 0x4000|octal, 0x6000 inverted, CTCSS 0x8000|Hz*10, none 0. Stock model assumed 0x2800/0x8000/0xFFFF.
   Source: `email` mailbox:UID 1430
 - **#48 maintenance | experimental | normal:** Current driver status
@@ -1698,7 +1698,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-80e3 bug | fix_committed | normal:** Write stops: radio refuses MW with frequency 0 when a CSV slot is empty (erase over CAT)
   1.0.87 Windows COM4, radio ID 0840. Read 62 ch, then wrote a 25-channel CSV: channels 1-4 written, channel 5 (empty in the CSV) sent MW00005000000000+000000410000; and the radio answered ?;. No documented CAT erase; upstream CHIRP ftx1.py erases by clearing in-use bits via USB block commands.
   Source: `email` mailbox UID 1308
-- **#w-20261213-3e6e bug | fix_committed | normal:** Memory tones read back as 100.0: CN changes only the working state
+- **#w-20261213-3e6e bug | awaiting_user | normal:** Memory tones read back as 100.0: CN changes only the working state
   macOS 1.0.92: TSQL 88.5/100.0/192.8 written; after a power cycle mode, names, shifts OK but all tones 100.0 (radio display agrees). One-channel write failed the post-write check for the same reason.
   Source: `email` mailbox:UID 1440, 1441, 1442
 - **#3 maintenance | experimental | normal:** Current driver status
