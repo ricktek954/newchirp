@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14 12:17:17",
+  "details": "Built-in USB (CP210x) read 41 channels; write of 45 reported channels 196-199 not retained; write trace empty. Same owner: FTDI CI-V cable gives fragmented replies, PL2303 echo only (UIDs 1458, 1460).",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1463, 1458, 1460",
+  "item": "w-20261214-6b5d",
+  "occurred_at": "2026-12-13",
+  "summary": "Linux 1.0.95: write acknowledged but channels 196-199 not kept"
+}

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-14 12:17:17",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-5G Mini",
+  "occurred_at": "2026-12-13",
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1447",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.93 COM3; notes say the radio is a UV-5R Mini; asks why only COM3 is listed.",
+  "title": "UV-5R Mini owner selected UV-5G Mini; PROGRAMGMRS/PROGRAMCOLOR unanswered",
+  "uid": "w-20261214-07d8"
+}

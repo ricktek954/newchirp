@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-14 12:17:16",
+  "kind": "bug",
+  "manufacturer": "BTECH",
+  "model": "UV-PRO",
+  "occurred_at": "2026-12-13",
+  "priority": "high",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1450, 1451, 1452, 1453",
+  "status": "fix_committed",
+  "summary": "Windows 1.0.93 COM26: erasing occupied slot 24 (sent 18 00..00, got ..04..) and writing memory 1 (byte 13 sent 80 got 84) both stopped as read-back mismatch; leftover channels looked duplicated.",
+  "title": "0.9.6 sets byte 13 bit 0x04 on every stored record; group rewrite stops half written",
+  "uid": "w-20261214-98ae"
+}

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-14 12:17:15",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "FTX-1",
+  "occurred_at": "2026-12-13",
+  "priority": "critical",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1459, 1461",
+  "status": "fix_committed",
+  "summary": "macOS 1.0.93: radio on VFO 3.573 DATA-U; write of 102 channels sent MC0 00001, CT, CN, AM; AM stored the VFO into memory 1 (3.573, DATA-U, no tone); tone check stopped the write. Read mapped unknown mode codes (DATA-U etc.) to FM. Same code in Windows 1.0.93, Linux 1.0.95 and the Web Programmer.",
+  "title": "1.0.93 AM tone step copied the VFO into memory 1; DATA-U read as FM",
+  "uid": "w-20261214-4118"
+}

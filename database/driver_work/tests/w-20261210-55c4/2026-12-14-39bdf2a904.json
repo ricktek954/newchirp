@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-14 12:17:29",
+  "details": "Windows 1.0.93: 0.9.6 write succeeded (mailbox:UID 1449); power-cycle read-back not stated",
+  "item": "w-20261210-55c4",
+  "result": "pass",
+  "tested_at": "2026-12-14",
+  "tester": "owner"
+}

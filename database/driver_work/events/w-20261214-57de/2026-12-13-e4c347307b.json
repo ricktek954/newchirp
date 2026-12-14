@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14 12:17:18",
+  "details": "Echo probes and 1A 00 replies arrive incomplete at 9600; owner asks for 19200. Same owner's IC-7200 reads over its built-in USB port.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1462",
+  "item": "w-20261214-57de",
+  "occurred_at": "2026-12-13",
+  "summary": "Linux 1.0.95 FTDI CI-V cable: fragmented replies, baud detect fails, Timeout"
+}

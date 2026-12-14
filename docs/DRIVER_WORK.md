@@ -321,6 +321,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261203-c66e bug | closed | normal:** Second UV-5G Mini did not answer; cable plug molding stopped it seating
   Owner: same cable worked on one radio, not the second; trimming ~1.5 mm off the plug molding fixed it (jack slightly more recessed). User-side cause; FAQ updated
   Source: `email` mailbox:UID1220
+- **#w-20261214-07d8 bug | awaiting_user | normal:** UV-5R Mini owner selected UV-5G Mini; PROGRAMGMRS/PROGRAMCOLOR unanswered
+  Windows 1.0.93 COM3; notes say the radio is a UV-5R Mini; asks why only COM3 is listed.
+  Source: `email` mailbox:UID 1447
 - **#32 maintenance | experimental | normal:** Current driver status
   Transport: UV-17-family serial, 115200 8N1. Read: Fixed GMRS frequencies; channels 15-22 retain stored duplex. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:56
@@ -478,6 +481,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261210-55c4 bug | fix_committed | high:** 0.9.6 writes: erase of an empty slot fails read-back; live write refuses power '50W'
   Windows 1.0.92 COM26 (same owner as w-20261209-2cd2). Erasing empty memory 0 wrote zeros and read back bit 0x04 of byte 13 (restored and verified). Any channel at memory 0 stopped with Refused: power level '50W': the live adapter's CSV store renames power levels by watts.
   Source: `email` mailbox:UID 1390
+- **#w-20261214-98ae bug | fix_committed | high:** 0.9.6 sets byte 13 bit 0x04 on every stored record; group rewrite stops half written
+  Windows 1.0.93 COM26: erasing occupied slot 24 (sent 18 00..00, got ..04..) and writing memory 1 (byte 13 sent 80 got 84) both stopped as read-back mismatch; leftover channels looked duplicated.
+  Source: `email` mailbox:UID 1450, 1451, 1452, 1453
+- **#w-20261214-36a3 enhancement | open | low:** Edit channel-group names; read/write every group in one operation
+  Reporter requests (UID 1452). Current live driver works one channel group at a time.
+  Source: `email` mailbox:UID 1452
 
 ## Connect Systems
 
@@ -526,6 +535,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261210-c390 bug | closed | normal:** Linux 1.0.93: interface echoes but the radio never answers 1A 00
   Debian 13, /dev/ttyUSB0: every echo probe returned the 6-byte echo; 1A 00 memory requests got the 9-byte echo plus one byte at 19200, 9600 and 4800, then Timeout. Points to the radio's CI-V address/baud settings; an earlier owner's radio answered 1A 00.
   Source: `email` mailbox:UID 1381
+- **#w-20261214-6b5d bug | awaiting_user | normal:** Linux 1.0.95: write acknowledged but channels 196-199 not kept
+  Built-in USB (CP210x) read 41 channels; write of 45 reported channels 196-199 not retained; write trace empty. Same owner: FTDI CI-V cable gives fragmented replies, PL2303 echo only (UIDs 1458, 1460).
+  Source: `email` mailbox:UID 1463, 1458, 1460
 - **#52 maintenance | experimental | normal:** Current driver status
   Transport: Icom CI-V serial, 19200 8N1. Read: Corrected memory grammar. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:76
@@ -541,6 +553,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261209-fb3d bug | closed | normal:** Write stops with ord() expected a character: empty template memory 99
   Linux 1.0.92 /dev/ttyUSB0: read of 3 channels worked; every write stopped. icomciv set_memory edits memory 99 (the IC-7410 _template) into the channel; empty 99 answers 00 99 FF and the 42-byte layout over 3 bytes fails at the name.
   Source: `mailbox:UID 1371` 
+- **#w-20261214-57de bug | awaiting_user | normal:** Linux 1.0.95 FTDI CI-V cable: fragmented replies, baud detect fails, Timeout
+  Echo probes and 1A 00 replies arrive incomplete at 9600; owner asks for 19200. Same owner's IC-7200 reads over its built-in USB port.
+  Source: `email` mailbox:UID 1462
 
 ### IC-746PRO
 
@@ -826,6 +841,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261203-f109 bug | released | normal:** Zone count includes the empty spare entry
   The banks and zones toolbar counted the driver-provided empty New zone entry, so creating the first channel-bearing zone did not change the displayed count. The count now includes only mappings that contain channels.
   Source: `release` desktop:367bd580f
+- **#w-20261214-f337 bug | fix_committed | normal:** Write-done banner with Undo never closes and covers buttons
+  Flutter SnackBar persist defaults to true when it has an action; duration ignored (Windows 1.0.93 screenshot).
+  Source: `email` mailbox:UID 1449
 - **#w-20261122-685e enhancement | released | low:** Print the channel list
   5RH Pro owner asked to print channels. The Print button only prints the GMRS/FRS reference; workaround: Save as... CSV and print from a spreadsheet.
   Source: `email` INBOX:889
@@ -1105,6 +1123,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-6ac1 bug | fix_committed | normal:** Settings page: no way to save the radio settings (stock firmware 2.01.35)
   1.0.87 Windows COM3, read 15 channels. Reporter: no option to save radio settings. Write settings button is disabled when a setting value is invalid; image attached, SHA-256 6b6ae78c8ec38aa32f44adae205e909fd87b24ab5c7d36b096ee92f30fcc99be.
   Source: `email` mailbox UID 1309
+- **#w-20261214-9b34 bug | awaiting_user | normal:** Linux 1.0.95: /dev/ttyUSB0 permission denied or in use
+  Ubuntu 20.04 kernel 5.4; model Quansheng_UV-K5_unsupported; dialout/ModemManager/brltty.
+  Source: `email` mailbox:UID 1464
 
 ### UV-K5 (F4HWN 4.x)
 
@@ -1184,6 +1205,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#88 bug | awaiting_user | normal:** Programming mode returns empty response
   Two GM-30 radios program successfully, but the third returns an empty response to PSEARCH and programming entry on COM7. Compare the same cable and OEM CPS against the failing radio.
   Source: `email` INBOX:734
+- **#w-20261214-c1cd bug | awaiting_user | normal:** Windows 1.0.93 COM3: no answer to PSEARCH
+  Enter programming failed Resp b''; radio silent from the first command. Cable/port/seating.
+  Source: `email` mailbox:UID 1456
 
 ### GM-30 Plus
 
@@ -1713,9 +1737,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-80e3 bug | fix_committed | normal:** Write stops: radio refuses MW with frequency 0 when a CSV slot is empty (erase over CAT)
   1.0.87 Windows COM4, radio ID 0840. Read 62 ch, then wrote a 25-channel CSV: channels 1-4 written, channel 5 (empty in the CSV) sent MW00005000000000+000000410000; and the radio answered ?;. No documented CAT erase; upstream CHIRP ftx1.py erases by clearing in-use bits via USB block commands.
   Source: `email` mailbox UID 1308
-- **#w-20261213-3e6e bug | awaiting_user | normal:** Memory tones read back as 100.0: CN changes only the working state
+- **#w-20261213-3e6e bug | investigating | normal:** Memory tones read back as 100.0: CN changes only the working state
   macOS 1.0.92: TSQL 88.5/100.0/192.8 written; after a power cycle mode, names, shifts OK but all tones 100.0 (radio display agrees). One-channel write failed the post-write check for the same reason.
   Source: `email` mailbox:UID 1440, 1441, 1442
+- **#w-20261214-4118 bug | fix_committed | critical:** 1.0.93 AM tone step copied the VFO into memory 1; DATA-U read as FM
+  macOS 1.0.93: radio on VFO 3.573 DATA-U; write of 102 channels sent MC0 00001, CT, CN, AM; AM stored the VFO into memory 1 (3.573, DATA-U, no tone); tone check stopped the write. Read mapped unknown mode codes (DATA-U etc.) to FM. Same code in Windows 1.0.93, Linux 1.0.95 and the Web Programmer.
+  Source: `email` mailbox:UID 1459, 1461
 - **#3 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu CAT serial, 4800-115200 auto-baud. Read: 999 live memories. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:27

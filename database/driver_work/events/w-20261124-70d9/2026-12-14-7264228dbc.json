@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14 12:17:30",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1457",
+  "item": "w-20261124-70d9",
+  "occurred_at": "2026-12-14",
+  "summary": "Android 1.0.35: module 'walkie-talkie' (FFE0/FFE1, MTU 23); PROGRAMCOLORPROU answered with a single 00 after 3.3 s, three times (same as iOS w-20261202-dba0)"
+}

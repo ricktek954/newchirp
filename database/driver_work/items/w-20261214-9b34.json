@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-14 12:17:17",
+  "kind": "bug",
+  "manufacturer": "Quansheng",
+  "model": "UV-K5",
+  "occurred_at": "2026-12-13",
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1464",
+  "status": "awaiting_user",
+  "summary": "Ubuntu 20.04 kernel 5.4; model Quansheng_UV-K5_unsupported; dialout/ModemManager/brltty.",
+  "title": "Linux 1.0.95: /dev/ttyUSB0 permission denied or in use",
+  "uid": "w-20261214-9b34"
+}
