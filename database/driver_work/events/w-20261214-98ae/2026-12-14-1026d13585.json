@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14 17:11:01",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "dmg-sha256:cc905e1e8864ca23d2d262e3e2498da49550bda16ce65c746c1f5b9449ca35fb",
+  "item": "w-20261214-98ae",
+  "occurred_at": "2026-12-14",
+  "summary": "Included in macOS 1.0.94 (published)"
+}

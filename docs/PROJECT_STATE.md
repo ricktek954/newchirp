@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -185,6 +185,21 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.94` is a hotfix uploaded from source commit `05806b6e9` (version
+  bump only) as a universal, signed, notarized and stapled DMG;
+  `/api/releases/latest?platform=macos` reports it. Since 1.0.93: FTX-1
+  writes no longer send `AM` (it copied the VFO into memory 001, ledger
+  `w-20261214-4118`), report channels whose tone the radio did not keep,
+  and read and keep all 17 radio mode codes; UV-PRO ignores the radio-set
+  flag (byte 13 bit 0x04) on write read-back; the write-done banner with
+  Undo closes on its own. The Web Programmer FTX-1 fix is live
+  (web `c4263b1`). Windows `1.0.93` and Linux `1.0.95` still carry the
+  FTX-1 `AM` bug; their owners must rebuild. Verification: analyzer clean;
+  298 Flutter tests; FTX-1, UV-PRO, bridge, precedence and website-catalog
+  Python tests pass; embedded `1.0.94`; `check_bundle_drivers.py -B` ok on
+  both runtimes; Gatekeeper accepted; notarization
+  `ee69a412-dc71-4708-bc61-83aa0a7c67d1`; local and server SHA-256
+  `cc905e1e8864ca23d2d262e3e2498da49550bda16ce65c746c1f5b9449ca35fb`.
 - macOS `1.0.93` is uploaded from source commit `18743262a` (version bump
   only) as a universal, signed, notarized and stapled DMG;
   `/api/releases/latest?platform=macos` reports it. Since 1.0.92: KG-UV8D
@@ -2471,7 +2486,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.93+93` (macOS `1.0.93`; Windows `1.0.93`;
+- Checked-out source version: `1.0.94+94` (macOS `1.0.94`; Windows `1.0.93`;
   Linux `1.0.95`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
@@ -2486,7 +2501,7 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.93 |
+| macOS | 1.0.94 |
 | Windows | 1.0.93 |
 | Linux | 1.0.95 |
 
