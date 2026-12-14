@@ -22,21 +22,44 @@ from chirp import chirp_common, directory, errors
 LOG = logging.getLogger(__name__)
 
 IDENTIFICATION = "0840"
-MODE_TO_RADIO = {
-    "LSB": "1",
-    "USB": "2",
-    "CW": "3",
-    "FM": "4",
-    "AM": "5",
-    "NFM": "B",
-}
+# MR/MW P6 (FTX-1 CAT reference, MD table). Several radio modes share one
+# CHIRP mode, so a write keeps the code the channel already has when its
+# CHIRP mode is unchanged: 1.0.93 read a DATA-U channel as FM (mailbox UID
+# 1461) and would have written it back as FM.
 RADIO_TO_MODE = {
     "1": "LSB",
     "2": "USB",
     "3": "CW",
     "4": "FM",
     "5": "AM",
+    "6": "RTTY",
+    "7": "CWR",
+    "8": "DIG",
+    "9": "RTTYR",
+    "A": "PKT",
     "B": "NFM",
+    "C": "DIG",
+    "D": "NAM",
+    "E": "DIG",
+    "F": "PKT",
+    "H": "DN",
+    "I": "DN",
+}
+# The code written for a channel whose mode changed.
+MODE_TO_RADIO = {
+    "LSB": "1",
+    "USB": "2",
+    "CW": "3",
+    "FM": "4",
+    "AM": "5",
+    "RTTY": "6",
+    "CWR": "7",
+    "DIG": "C",
+    "RTTYR": "9",
+    "PKT": "A",
+    "NFM": "B",
+    "NAM": "D",
+    "DN": "H",
 }
 CTCSS_TONES = (
     67.0, 69.3, 71.9, 74.4, 77.0, 79.7, 82.5, 85.4,
@@ -66,7 +89,6 @@ SET_SETTLE_SECONDS = 0.05
 # reference): MR/MW 1 = ENC/DEC, 2 = ENC; CT 1 = ENC, 2 = ENC/DEC.
 TMODE_TO_MEMORY = {"": "0", "TSQL": "1", "Tone": "2", "DTCS": "3"}
 MEMORY_TO_TMODE = {value: key for key, value in TMODE_TO_MEMORY.items()}
-TMODE_TO_CT = {"": "0", "Tone": "1", "TSQL": "2", "DTCS": "3"}
 
 
 def _read_command(pipe, command, timeout=0.8):
@@ -193,7 +215,7 @@ class YaesuFTX1Radio(
         rf.has_cross = False
         rf.can_odd_split = False
         rf.valid_name_length = 12
-        rf.valid_modes = ["FM", "NFM", "AM", "USB", "LSB", "CW"]
+        rf.valid_modes = list(MODE_TO_RADIO)
         rf.valid_tmodes = ["", "Tone", "TSQL", "DTCS"]
         rf.valid_duplexes = ["", "+", "-"]
         rf.valid_bands = [
@@ -337,7 +359,11 @@ class YaesuFTX1Radio(
 
         memory.freq = frequency
         code = response[23]
-        memory.mode = RADIO_TO_MODE.get(code, "FM")
+        if code not in RADIO_TO_MODE:
+            raise errors.RadioError(
+                "FTX-1 memory %i has mode code %r, which NewChirp does not "
+                "know" % (number, code))
+        memory.mode = RADIO_TO_MODE[code]
         shift = response[-1]
         offset = _standard_offset(frequency)
         if shift in ("1", "2") and offset:
@@ -373,63 +399,46 @@ class YaesuFTX1Radio(
             return None
         return index
 
-    def _tone_commands(self, memory):
-        """Return the CT and CN set commands for @memory's tone."""
-        if memory.tmode in ("Tone", "TSQL"):
-            index = self._ctcss_index(memory.rtone)
-            if index is None:
-                raise errors.RadioError(
-                    "FTX-1 does not support CTCSS %.1f Hz" % memory.rtone
-                )
-            return ["CT0%s;" % TMODE_TO_CT[memory.tmode], "CN00%03i;" % index]
-        if memory.tmode == "DTCS":
-            try:
-                index = DCS_CODES.index(int(memory.dtcs))
-            except ValueError as exc:
-                raise errors.RadioError(
-                    "FTX-1 does not support DCS %03i" % memory.dtcs
-                ) from exc
-            return ["CT03;", "CN01%03i;" % index]
-        return ["CT00;"]
+    def _validate_tone(self, memory):
+        """Refuse a tone the FTX-1 tables do not have, before writing."""
+        if (memory.tmode in ("Tone", "TSQL")
+                and self._ctcss_index(memory.rtone) is None):
+            raise errors.RadioError(
+                "FTX-1 does not support CTCSS %.1f Hz" % memory.rtone)
+        if memory.tmode == "DTCS" and int(memory.dtcs) not in DCS_CODES:
+            raise errors.RadioError(
+                "FTX-1 does not support DCS %03i" % memory.dtcs)
 
-    def _set_memory_tone(self, number, memory):
-        """Store @memory's tone number in memory @number.
+    def _check_memory_tone(self, number, memory):
+        """Report a channel whose tone number the radio did not keep.
 
-        MW carries the squelch type but no tone number, and CN only changes
-        the radio's working state: on 2026-12-12 (macOS 1.0.92, mailbox UID
-        1442) three TSQL channels written with MC+CT+CN kept the radio's
-        100.0 Hz default after a power cycle. The CAT reference's only way to
-        store a tone is AM ("MAIN-side to memory channel"), which writes the
-        main side into the selected memory. Set the tone with the channel
-        selected and store it with AM; if the radio refuses AM in memory
-        mode, copy the memory to the VFO (MA), set the tone there and store
-        that. The stored tone is read back before the write continues.
+        MW carries the squelch type but no tone number, and the CAT
+        reference has no command that stores one in a memory: CT/CN change
+        only the main side's working state (macOS 1.0.92, mailbox UID 1442:
+        three TSQL channels kept the radio's 100.0 Hz). 1.0.93 stored the
+        tone with AM, but AM copies the whole main side into the memory;
+        with the radio on its VFO it overwrote memory 1 with the VFO's
+        3.573 MHz DATA-U (mailbox UIDs 1459/1461). NewChirp now sends no
+        AM, MA, CT or CN while writing. The frequency, mode, shift and name
+        are written; a tone the radio holds differently is reported with
+        the write and the write continues.
         """
-        commands = self._tone_commands(memory)
-        previous = self._active_channel()
-        try:
-            self._send("MC0%05i;" % number)
-            for command in commands:
-                self._set(command)
-            try:
-                self._set("AM;")
-            except errors.RadioError:
-                self._set("MA;")
-                for command in commands:
-                    self._set(command)
-                self._set("AM;")
-        finally:
-            if previous:
-                self._send("MC%s;" % previous)
         if memory.tmode not in ("Tone", "TSQL", "DTCS"):
             return
         expected = (int(memory.dtcs) if memory.tmode == "DTCS"
                     else CTCSS_TONES[self._ctcss_index(memory.rtone)])
         stored = self._memory_tone(number, memory.tmode)
-        if stored != expected:
-            raise errors.RadioError(
-                "FTX-1 memory %i kept tone %s instead of %s after the "
-                "write" % (number, stored, expected))
+        if stored == expected:
+            return
+        shown = "%03i" % expected if memory.tmode == "DTCS" else expected
+        held = ("none" if stored is None else
+                "%03i" % stored if memory.tmode == "DTCS" else stored)
+        error = errors.RadioError(
+            "Channel %i was written, but its tone is still %s instead of "
+            "%s. The FTX-1 does not let NewChirp store a tone number over "
+            "CAT; set the tone on the radio" % (number, held, shown))
+        error.newchirp_skip_channel = True
+        raise error
 
     def set_memory(self, memory):
         number = int(memory.number)
@@ -456,14 +465,20 @@ class YaesuFTX1Radio(
         shift = "1" if memory.duplex == "+" else (
             "2" if memory.duplex == "-" else "0"
         )
-        mode = MODE_TO_RADIO.get(memory.mode, "4")
+        if memory.mode not in MODE_TO_RADIO:
+            raise errors.RadioError(
+                "The FTX-1 has no %s mode" % memory.mode)
+        mode = MODE_TO_RADIO[memory.mode]
+        current = self._memory_read(number)
+        if (current is not None
+                and RADIO_TO_MODE.get(current[23]) == memory.mode):
+            mode = current[23]
+        self._validate_tone(memory)
         tone_mode = TMODE_TO_MEMORY.get(memory.tmode, "0")
         self._memory_write(number, int(memory.freq), mode, tone_mode, shift)
-        if tone_mode != "0":
-            self._set_memory_tone(number, memory)
-        # The tag goes last: AM stores the whole main side into the memory.
         tag = str(memory.name).encode("ascii", errors="replace")[:12]
         self._set("MT%05i%-12s;" % (number, tag.decode("ascii")))
+        self._check_memory_tone(number, memory)
 
     @classmethod
     def match_model(cls, filedata, filename):

@@ -218,7 +218,10 @@ class RadioCommunicationTrace:
         upper = body.upper()
         # Five-digit reads (Yaesu FTX-1 "MR00001") used to show the first
         # three digits, "memory=000" (2026-12-12, mailbox UID 1442).
-        five = re.fullmatch(r"(MR)(\d{5})", upper)
+        # FTX-1 writes ("MW00001" + 9-digit frequency + clarifier sign)
+        # showed "memory=000" too (macOS 1.0.93, mailbox UID 1459).
+        five = (re.fullmatch(r"(MR)(\d{5})", upper)
+                or re.match(r"(MW)(\d{5})\d{9}[+-]", upper))
         if five:
             return "%s memory=%s" % five.groups()
         memory = re.match(r"^(M[WRA])\s*([01]?),?(\d{3})", upper)

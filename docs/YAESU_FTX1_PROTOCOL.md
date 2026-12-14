@@ -105,6 +105,15 @@ with `CN00;`/`CN01;`, and writes P8 with the MR/MW numbering. Whether `CT`/`CN`
 sent to a selected memory are stored in that memory (rather than only in its
 memory-tune state) is still unconfirmed on hardware.
 
+`CT`/`CN` only change the main side's working state (macOS 1.0.92, mailbox
+UID 1442), and `AM` copies the whole main side into the memory last
+selected with `MC`. `MC` does not switch the main side to memory mode, so
+with the radio on its VFO, `AM` wrote the VFO's frequency and mode into
+memory 1 (macOS 1.0.93, mailbox UIDs 1459/1461). There is no CAT command
+that stores only a tone number in a memory. NewChirp now sends no `AM`,
+`MA`, `CT` or `CN` while writing and reports channels whose stored tone
+differs.
+
 Yaesu's documented 50-entry CTCSS table and 104-entry DCS table are included
 in the driver.
 
@@ -112,7 +121,7 @@ in the driver.
 
 - frequency
 - memory name
-- FM, NFM, AM, USB, LSB, and CW modes
+- every MR/MW mode code (P6); an unchanged mode keeps its own code
 - standard band-dependent repeater shift
 - CTCSS encode-only, CTCSS encode/decode, and DCS
 

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T07:44:55Z"
+timestamp: "2026-12-14T12:04:39Z"
 concept_id: chirp_bridge/keep_list_index
 language: python
 ---
@@ -45,7 +45,7 @@ own index. The shared module-level list stays unchanged.
 | `raw` | `—` | `—` |
 
 ## Source
-Lines 1919–1940 in `chirp_bridge.py`
+Lines 1922–1943 in `chirp_bridge.py`
 
 ## Relationships
 

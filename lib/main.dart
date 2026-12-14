@@ -5098,6 +5098,10 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           duration: const Duration(seconds: 12),
+          // Flutter keeps a snack bar with an action open until it is
+          // dismissed unless persist is false; the write banner then covered
+          // the buttons below it (UV-PRO, mailbox UID 1449).
+          persist: false,
           content: Text(
             context.l10n.writeDoneSnack(
               channelsToWrite.length,

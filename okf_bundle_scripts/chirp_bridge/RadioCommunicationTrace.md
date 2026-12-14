@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T07:44:55Z"
+timestamp: "2026-12-14T12:04:39Z"
 concept_id: chirp_bridge/RadioCommunicationTrace
 language: python
 ---
@@ -37,7 +37,7 @@ Keep a bounded, privacy-safe view of recent serial exchanges.
 - `format`
 
 ## Source
-Lines 122–414 in `chirp_bridge.py`
+Lines 122–417 in `chirp_bridge.py`
 
 ## Relationships
 

@@ -771,6 +771,10 @@ class UploadHandshakeTest(unittest.TestCase):
         trace.begin(b"MR00001;")
         trace.received(b"?;")
         self.assertIn("MR memory=00001", trace.format())
+        # 1.0.93 FTX-1 write (mailbox UID 1459) showed "MW memory=000".
+        trace = bridge.RadioCommunicationTrace()
+        trace.begin(b"MW00001146940000+000000411001;")
+        self.assertIn("MW memory=00001", trace.format())
 
     def test_trace_shows_short_binary_identification_reply(self):
         """2026-11-21 RT22 report: the rejected 8-byte ID was not shown."""
