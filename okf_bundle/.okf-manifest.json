@@ -5,7 +5,7 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1797159557374682984,
+      "mtime_ns": 1797274679227635057,
       "hash": "40750e56ba3615fecca3dfab4abc70f10f704e9e0e97a1117fe419d17402a1b0",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
@@ -149,7 +149,7 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1797159557256682635,
+      "mtime_ns": 1797274679104635821,
       "hash": "6a490b5fae00456823dd0764abc710ea498deb1c770a198ba07c1063d37c58b0",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
@@ -287,7 +287,7 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1797159557290682735,
+      "mtime_ns": 1797274679142635585,
       "hash": "e40a747ceeb2ffeff8d3a83a95d66203884d7b8a0f65ce074cf4622a2ecca584",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
@@ -425,7 +425,7 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1797159557339682881,
+      "mtime_ns": 1797274679194635262,
       "hash": "feaeff5c086f3b6b2639a8f8009c19a75bce7f221138a68e73ff4358a5504ef2",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
@@ -1299,8 +1299,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1797274670736687939,
-      "hash": "dc4c9ac36d5fbfe2b9bd79981577ad633f44233ae95be46790b1457cb9cb3f5a",
+      "mtime_ns": 1797275175208751887,
+      "hash": "0b61d8c90df1588d92acdc2e32145847297cb527f58b17d5bfec8201323f8ca3",
       "concept_ids": [
         "main",
         "main/WindowCloseListener",
@@ -2222,7 +2222,7 @@
       "type": "Module",
       "resource": "services/quick_write_store.dart",
       "render_hash": "stale",
-      "edge_hash": "c706aadf17a4eb2a61d0766a8bf190f0d706f766091c1133039a777414b6fb7c",
+      "edge_hash": "91765d4c94bc4156185aeeeb77fe48ecde3ae256af13e611e8020e251d514c16",
       "enriched": false
     },
     "services/quick_write_store/QuickWriteStore": {
@@ -11946,5 +11946,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-14T18:57:58Z"
+  "generated_at": "2026-12-14T19:06:24Z"
 }
