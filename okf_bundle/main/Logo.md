@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:51:30Z"
+timestamp: "2026-12-14T18:57:50Z"
 concept_id: main/Logo
 language: dart
 ---
@@ -27,7 +27,7 @@ class _Logo
 - `build`
 
 ## Source
-Lines 8718–8732 in `main.dart`
+Lines 8722–8736 in `main.dart`
 
 ## Relationships
 

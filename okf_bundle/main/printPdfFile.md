@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:51:30Z"
+timestamp: "2026-12-14T18:57:50Z"
 concept_id: main/printPdfFile
 language: dart
 ---
@@ -31,7 +31,7 @@ Open [pdf] in the PDF viewer (Windows, or no printers) or send it to a
 chosen CUPS printer.
 
 ## Source
-Lines 7057–7062 in `main.dart`
+Lines 7061–7066 in `main.dart`
 
 ## Relationships
 

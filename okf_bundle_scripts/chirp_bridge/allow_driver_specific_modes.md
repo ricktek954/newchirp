@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T07:44:55Z"
+timestamp: "2026-12-14T12:04:39Z"
 concept_id: chirp_bridge/allow_driver_specific_modes
 language: python
 ---
@@ -30,7 +30,7 @@ def _allow_driver_specific_modes()
 Permit declared radio modes rejected by CHIRP's shared memory map.
 
 ## Source
-Lines 1191–1198 in `chirp_bridge.py`
+Lines 1194–1201 in `chirp_bridge.py`
 
 ## Relationships
 

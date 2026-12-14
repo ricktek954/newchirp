@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:51:30Z"
+timestamp: "2026-12-14T18:57:50Z"
 concept_id: main/SearchableRegionField
 language: dart
 ---
@@ -27,7 +27,7 @@ class _SearchableRegionField
 - `build`
 
 ## Source
-Lines 10289–10368 in `main.dart`
+Lines 10293–10372 in `main.dart`
 
 ## Relationships
 

@@ -45,6 +45,14 @@ wrote 25 zero bytes, read the bit back and stopped the write with
 "Read-back mismatch on memory 0" (2026-12-10 report, mailbox UID 1390).
 A slot the driver already reads as empty (RX frequency 0) is now left
 alone: nothing is written to it.
+
+Read-back: the same radio sets that bit (the record's "sign" flag) on
+every record it stores, not only on empty ones. Erasing an occupied slot
+(sent 18 00 ... 00, got ... 04 ...) and writing a channel (byte 13 sent 80,
+got 84) both stopped as "Read-back mismatch" on macOS/Windows 1.0.93
+(2026-12-13, mailbox UIDs 1450-1452), leaving a channel group half written.
+The write, erase and restore checks now compare records with that one bit
+masked; every other byte must still match exactly.
 """
 
 import logging
@@ -64,6 +72,11 @@ WRITABLE_SOFT_VERS = frozenset({btech_uvpro.TESTED_SOFT_VER, 150})
 MAX_SKIPPED_BYTES = 256
 CONNECT_SETTLE_SECONDS = 0.2
 CONNECT_ATTEMPTS = 3
+
+# Byte 13 bit 0x04 ("sign") is set by firmware 0.9.6 on every stored
+# record; see the module notes.
+RADIO_SET_FLAG_BYTE = 13
+RADIO_SET_FLAG_MASK = 0x04
 
 _original_connect = btech_uvpro.BTECHUVPRORadio._connect
 _original_erase_locked = btech_uvpro.BTECHUVPRORadio._erase_memory_locked
@@ -160,6 +173,54 @@ def _erase_memory_locked(self, number):
     return _original_erase_locked(self, number)
 
 
+def _same_record(sent, got):
+    """True when @got matches @sent apart from the radio-set flag."""
+    if sent is None or got is None or len(sent) != len(got):
+        return False
+    if len(sent) <= RADIO_SET_FLAG_BYTE:
+        return bytes(sent) == bytes(got)
+    keep = 0xFF & ~RADIO_SET_FLAG_MASK
+    return (bytes(sent[:RADIO_SET_FLAG_BYTE])
+            == bytes(got[:RADIO_SET_FLAG_BYTE])
+            and sent[RADIO_SET_FLAG_BYTE] & keep
+            == got[RADIO_SET_FLAG_BYTE] & keep
+            and bytes(sent[RADIO_SET_FLAG_BYTE + 1:])
+            == bytes(got[RADIO_SET_FLAG_BYTE + 1:]))
+
+
+def _write_verify(self, number, before, rec):
+    """CHIRP's write, read-back and restore, comparing with _same_record."""
+    self._memcache.pop(number, None)
+    if _same_record(rec, before):
+        LOG.info('Memory %i unchanged on radio; write skipped', number)
+        return
+    try:
+        self._write_raw(number, rec)
+        status, after = self._read_raw(number)
+        if status != btech_uvpro.STATUS_SUCCESS or not _same_record(
+                rec, after):
+            raise errors.RadioError(
+                'Read-back mismatch on memory %i: sent %s got %s'
+                % (number, rec.hex(' '),
+                   after.hex(' ') if after else 'status %i' % status))
+    except errors.RadioError as e:
+        msg = str(e)
+        try:
+            self._write_raw(number, before)
+            status, again = self._read_raw(number)
+            if _same_record(before, again):
+                msg += '; original record restored and verified'
+            else:
+                msg += ('; RESTORE NOT VERIFIED; read the channel '
+                        'before another edit')
+        except errors.RadioError as e2:
+            msg += ('; restore failed (%s); read the channel before '
+                    'another edit' % e2)
+        LOG.error(msg)
+        raise errors.RadioError(msg)
+    LOG.info('Memory %i written and verified', number)
+
+
 class _WritableFirmwareWarningFilter(logging.Filter):
     """Drop CHIRP's "writes are blocked" warning for firmware NewChirp
     writes; it appeared in 0.9.6 error reports as if writes were blocked
@@ -176,6 +237,7 @@ class _WritableFirmwareWarningFilter(logging.Filter):
 
 btech_uvpro.BTECHUVPRORadio._check_writable = _check_writable
 btech_uvpro.BTECHUVPRORadio._erase_memory_locked = _erase_memory_locked
+btech_uvpro.BTECHUVPRORadio._write_verify = _write_verify
 btech_uvpro.LOG.addFilter(_WritableFirmwareWarningFilter())
 btech_uvpro.BTECHUVPRORadio._read_frame = _read_frame_resyncing
 btech_uvpro.BTECHUVPRORadio._connect = _connect_with_retries

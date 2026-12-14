@@ -722,13 +722,16 @@ Last updated: 2026-11-20
 - Protocol notes: `docs/YAESU_FTX1_PROTOCOL.md`
 - Transport: documented Yaesu CAT serial, auto-baud from 4800 through 115200
   on reads and writes
-- Implemented: 999 live memories, frequency, 12-character name, FM/NFM/AM/
-  USB/LSB/CW mode, standard repeater shift, CTCSS and DCS
+- Implemented: 999 live memories, frequency, 12-character name, every
+  MR/MW mode code (LSB, USB, CW-U/L, FM, FM-N, AM, AM-N, RTTY-L/U, DATA-L/U,
+  DATA-FM(-N), PSK, C4FM; a channel whose mode is unchanged is written back
+  with its own code), standard repeater shift, CTCSS/DCS squelch type.
+  Tone numbers are read but cannot be stored over CAT (see 2026-12-14)
 - Not represented: nonstandard repeater splits and optional signalling
 - Evidence: Yaesu FTX-1 CAT reference and public `cat-ftx1` commit
   `e77b599dbb27eff5b4bd49c01a689989cfcc9495`
 - Driver SHA-256:
-  `e71c2f5d92c8c11cd9a2bab9a0873b44c68f3a6b85569546db22ba7b684b8772`
+  `7dbd9266722371e1a8cf1d1eeafce26783fee89742e240d01fbc24defb44ed35`
 - Hardware validation: none
 - 1.0.48 field correction: active-channel selection now reads with `MC0;`
   and sends `MC0nnnnn;` without waiting for a nonexistent response.
@@ -770,7 +773,28 @@ Last updated: 2026-11-20
   reads the tone back (`MC` + `CN0x;`) before continuing. Trace labels now
   show five-digit reads whole (`MR memory=00001`, not `memory=000`). Web
   Programmer changed the same way. Not yet hardware-confirmed.
-- Next milestone: tone write and read-back on hardware after a power cycle
+- 2026-12-14 AM withdrawn (field report, macOS 1.0.93, mailbox UIDs
+  1459/1461): with the radio on its VFO at 3.573 MHz DATA-U, the first
+  write selected memory 1 with `MC`, sent `CT`/`CN` and `AM`; `MC` does not
+  put the main side into memory mode, so `AM` copied the VFO into memory 1
+  (3.573 MHz, DATA-U, no tone). The tone check stopped the write there.
+  Writes now send no `AM`, `MA`, `CT` or `CN`: `MW` writes frequency, mode,
+  squelch type and shift, `MT` the tag, then the tone number is read back
+  and a channel holding another tone is listed with the write ("set the
+  tone on the radio") while the write continues. The same read showed
+  DATA-U as FM: the driver knew six of the seventeen MR mode codes and
+  read the rest as FM, so a write would have turned them into FM. All codes
+  are now read (an unknown one stops the read), and an unchanged mode is
+  written back with the radio's own code. `MW` trace labels show five
+  digits. Web Programmer changed the same way (radio mode code kept in
+  byte 29 of its browser image). Affected builds: macOS 1.0.93, Windows
+  1.0.93, Linux 1.0.95 and the Web Programmer deployed 2026-12-13.
+- Known limitation: tone numbers cannot be stored over CAT. Upstream CHIRP's
+  clone-mode FTX-1 driver (block commands A0R/A0W over the Enhanced COM
+  Port at 38400) stores the whole channel record including the tone.
+- Next milestone: decide whether to move tone writing to the block
+  transport; confirm on hardware that a write leaves the VFO and untouched
+  memories alone
 - Precedence (2026-11-28): upstream CHIRP after the pin adds a clone-mode
   `Yaesu_FTX-1` driver with the same ID. NewChirp's live CAT driver keeps
   the ID and replaces it on any pin (`test/newchirp_precedence_test.py`).
@@ -3310,9 +3334,19 @@ Last updated: 2026-11-20
   - Driver SHA-256
     `a043bfd27076aad24288700bb4ff500902ab68d79b762cffce029b358be2fec0`.
     Tests: `test/btech_uvpro_compat_test.py`,
-    `test/chirp_bridge_upload_test.py`. Hardware validation: none.
-- Next milestone: the reporter writes one channel on firmware 0.9.6, then
-  reads it back after a power cycle (core write confirmation).
+  `test/chirp_bridge_upload_test.py`.
+- 2026-12-13 hardware (Windows 1.0.93, mailbox UID 1449): the reporter's
+  0.9.6 write succeeded. Rearranging a channel group then failed (UIDs
+  1450-1453): the radio sets byte 13 bit 0x04 (`sign`) on every record it
+  stores, so writing a channel (sent `80`, got `84`) and erasing an
+  occupied slot both stopped as "Read-back mismatch", leaving the group
+  half written (old channels looked duplicated). The write, erase and
+  restore checks now ignore that one bit; every other byte must match.
+  Driver SHA-256
+  `a7929ddb05a737ccb7281273eef63493d3f540b3cc32f779c847cfa9578381bc`.
+- Next milestone: the reporter rewrites a channel group with fewer
+  channels, then reads it back after a power cycle (core write
+  confirmation).
 
 ### AnyTone 5888UV
 

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-14 12:17:17",
+  "kind": "bug",
+  "manufacturer": "Radioddity",
+  "model": "GM-30",
+  "occurred_at": "2026-12-13",
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1456",
+  "status": "awaiting_user",
+  "summary": "Enter programming failed Resp b''; radio silent from the first command. Cable/port/seating.",
+  "title": "Windows 1.0.93 COM3: no answer to PSEARCH",
+  "uid": "w-20261214-c1cd"
+}

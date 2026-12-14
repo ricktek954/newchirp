@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14 12:17:28",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:UID 1461",
+  "item": "w-20261213-3e6e",
+  "occurred_at": "2026-12-14",
+  "summary": "1.0.93 AM approach withdrawn: AM copies the VFO when the main side is not in memory mode (w-20261214-4118). No CAT command stores a tone number; upstream CHIRP's block-transport FTX-1 driver stores the full record"
+}

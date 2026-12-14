@@ -145,11 +145,14 @@ def _dev_info(soft_ver):
 class ChannelStoreLink(FakeLink):
     """Answers READ_RF_CH and WRITE_RF_CH from stored 25-byte records."""
 
-    def __init__(self, dev_info, corrupt_writes=False):
+    def __init__(self, dev_info, corrupt_writes=False, sets_sign=False):
         super().__init__([])
         self.dev_info = dev_info
         self.records = {n: bytes([n]) + bytes(24) for n in range(30)}
         self.corrupt_writes = corrupt_writes
+        # Firmware 0.9.6 sets byte 13 bit 0x04 on every record it stores
+        # (2026-12-13, mailbox UIDs 1450-1452).
+        self.sets_sign = sets_sign
 
     def write(self, data):
         data = bytes(data)
@@ -166,6 +169,8 @@ class ChannelStoreLink(FakeLink):
                 # Corrupt only the first write; the restore lands intact.
                 self.corrupt_writes = False
                 stored[-1] ^= 0xFF
+            if self.sets_sign:
+                stored[13] |= 0x04
             self.records[body[0]] = bytes(stored)
             self.buffer += _frame(14, bytes([0, body[0]]))
         else:
@@ -269,6 +274,38 @@ class BTECHUVPROFirmwareWriteTest(unittest.TestCase):
 
         self.assertTrue(radio.get_memory(4).empty)
         self.assertEqual(link.records[4], bytes([4]) + bytes(24))
+
+    def test_096_radio_set_flag_does_not_fail_writes_or_erases(self):
+        """2026-12-13 reports (mailbox UIDs 1450-1452): the radio set byte
+        13 bit 0x04 on a written channel (sent 80, got 84) and on an erased
+        occupied slot, and both stopped as "Read-back mismatch"."""
+        link = ChannelStoreLink(_dev_info(150), sets_sign=True)
+        radio = self.driver.BTECHUVPRORadio(link)
+
+        radio.set_memory(self._memory(1))
+        self.assertEqual(radio.get_memory(1).name, "GMRS 15R")
+        self.assertEqual(link.records[1][13] & 0x04, 0x04)
+        radio.erase_memory(1)
+        self.assertTrue(radio.get_memory(1).empty)
+        # Writing the same channel again is recognised as unchanged.
+        radio.set_memory(self._memory(2))
+        writes = len([w for w in link.written if w[6:8] == b"\x00\x0e"])
+        radio.set_memory(self._memory(2))
+        self.assertEqual(
+            len([w for w in link.written if w[6:8] == b"\x00\x0e"]), writes)
+
+    def test_other_byte_differences_still_fail_and_restore(self):
+        link = ChannelStoreLink(_dev_info(150), corrupt_writes=True,
+                                sets_sign=True)
+        radio = self.driver.BTECHUVPRORadio(link)
+        original = link.records[5]
+
+        with self.assertRaises(self.errors.RadioError) as caught:
+            radio.set_memory(self._memory(5))
+
+        self.assertIn("Read-back mismatch", str(caught.exception))
+        self.assertIn("restored and verified", str(caught.exception))
+        self.assertEqual(link.records[5][:13], original[:13])
 
     def test_memory_outside_the_group_is_refused(self):
         radio = self.driver.BTECHUVPRORadio(ChannelStoreLink(_dev_info(150)))

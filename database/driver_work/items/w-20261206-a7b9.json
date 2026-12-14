@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-06 20:26:07",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "Windows desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "desktop:74b70368a",
+  "status": "released",
+  "summary": "Unsigned Inno Setup installer, SHA-256 3f79ba1411def2a0e3aa8461558d5fb4cb43f39ae53faffb747e0a7d917c5037, size 51466561 bytes; public HTTP 200; API reports 1.0.89.",
+  "title": "Windows 1.0.89 published (FTX-1 un-erasable channel preservation, pinned settings write bar)",
+  "uid": "w-20261206-a7b9"
+}

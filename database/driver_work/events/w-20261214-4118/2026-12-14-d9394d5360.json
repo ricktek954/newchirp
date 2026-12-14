@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14 12:17:27",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:c4263b1",
+  "item": "w-20261214-4118",
+  "occurred_at": "2026-12-14",
+  "summary": "Web Programmer: same change; radio mode code kept in browser image byte 29"
+}

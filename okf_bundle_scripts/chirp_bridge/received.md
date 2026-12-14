@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T07:44:55Z"
+timestamp: "2026-12-14T12:04:39Z"
 concept_id: chirp_bridge/received
 language: python
 ---
@@ -31,7 +31,7 @@ def received(self, data)
 | `data` | `—` | `—` |
 
 ## Source
-Lines 258–272 in `chirp_bridge.py`
+Lines 261–275 in `chirp_bridge.py`
 
 ## Relationships
 

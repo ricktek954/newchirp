@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T07:44:55Z"
+timestamp: "2026-12-14T12:04:39Z"
 concept_id: chirp_bridge/finish_pending
 language: python
 ---
@@ -29,7 +29,7 @@ def _finish_pending(self)
 | `self` | `—` | `—` |
 
 ## Source
-Lines 297–389 in `chirp_bridge.py`
+Lines 300–392 in `chirp_bridge.py`
 
 ## Relationships
 

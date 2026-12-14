@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:51:30Z"
+timestamp: "2026-12-14T18:57:50Z"
 concept_id: main/settingsMessage
 language: dart
 ---
@@ -35,7 +35,7 @@ Widget_settingsMessage({
 Centered icon, title, text and optional button for the settings page's empty/error states.
 
 ## Source
-Lines 7839–7844 in `main.dart`
+Lines 7843–7848 in `main.dart`
 
 ## Relationships
 

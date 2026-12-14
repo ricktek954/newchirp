@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-14 12:17:16",
+  "kind": "enhancement",
+  "manufacturer": "BTECH",
+  "model": "UV-PRO",
+  "occurred_at": "2026-12-13",
+  "priority": "low",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1452",
+  "status": "open",
+  "summary": "Reporter requests (UID 1452). Current live driver works one channel group at a time.",
+  "title": "Edit channel-group names; read/write every group in one operation",
+  "uid": "w-20261214-36a3"
+}

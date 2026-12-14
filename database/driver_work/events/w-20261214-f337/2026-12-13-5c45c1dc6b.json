@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14 12:17:16",
+  "details": "Flutter SnackBar persist defaults to true when it has an action; duration ignored (Windows 1.0.93 screenshot).",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1449",
+  "item": "w-20261214-f337",
+  "occurred_at": "2026-12-13",
+  "summary": "Write-done banner with Undo never closes and covers buttons"
+}

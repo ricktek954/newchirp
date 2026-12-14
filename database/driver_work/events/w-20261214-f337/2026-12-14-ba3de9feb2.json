@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14 12:17:29",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:ae1d6b703",
+  "item": "w-20261214-f337",
+  "occurred_at": "2026-12-14",
+  "summary": "persist: false on the write-done snack bar"
+}

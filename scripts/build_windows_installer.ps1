@@ -127,6 +127,7 @@ function Test-BundledChirpDrivers {
   }
 
   Write-Host "==> verifying bundled CHIRP drivers"
+  $env:PYTHONDONTWRITEBYTECODE = "1"
   & $Python $Bridge --source $Bundle --vendor $Vendor.FullName --newchirp-driver-dir (Join-Path $Bundle "newchirp_drivers") list-models | Out-Null
   if ($LASTEXITCODE -ne 0) {
     throw "Bundled CHIRP driver verification failed. Ensure the selected CHIRP snapshot supports every driver in drivers\."
@@ -177,7 +178,15 @@ if (-not $SkipBundle) {
   Invoke-Native $BashPath @($ScriptPosix, "--bundle-dir", $BundlePosix)
 }
 
+function Remove-PythonBytecodeCache {
+  param([string]$Bundle)
+
+  Get-ChildItem $Bundle -Recurse -Force -Directory -Filter __pycache__ -ErrorAction SilentlyContinue | Remove-Item -Recurse -Force
+  Get-ChildItem $Bundle -Recurse -Force -File -Filter *.pyc -ErrorAction SilentlyContinue | Remove-Item -Force
+}
+
 Test-BundledChirpDrivers $BundleDir
+Remove-PythonBytecodeCache $BundleDir
 
 if ($Configuration.ToLower() -ne "debug") {
   $VcRuntimeDir = Find-VcRuntimeDir
