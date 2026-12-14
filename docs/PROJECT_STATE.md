@@ -8,6 +8,26 @@ release requirements.
 
 ## Resume here
 
+- Windows `1.0.94` is live from source commit `6c3f2d1c2`. The unsigned
+  installer is `build/NewChirp-Installer-1.0.94.exe`, size
+  `51,488,127` bytes, SHA-256
+  `d0a9f4eef9c9278089ec5a0fd7be6977441a216cc3057ddf4b6f6a9b95064e9c`.
+  Installer metadata is `1.0.94.0` / `1.0.94`; the release app reports
+  `1.0.94+94`, and the AOT binary contains `1.0.94`. Since 1.0.93, FTX-1
+  stops copying the VFO into memories with AM and keeps every radio mode
+  code; UV-PRO ignores the radio-set flag on read-back; and the write banner
+  closes. The bundle contains Python `3.13.15`, CHIRP `f28d9202`, 92
+  `newchirp_*.py` files, no NewChirp modules under `chirp\drivers`, no Python
+  bytecode caches, all five frequency-reference PDFs, and a passing driver
+  gate with 84 NewChirp IDs, 670 models across 76 vendors, and zero problems.
+  App launch smoke passed. `flutter analyze lib test` is clean; the full
+  Flutter suite passed 293 tests with the four established Windows
+  module-sandbox failures and one temp-directory cleanup failure; the Quick
+  write suite passed 3/3; the full Python suite ran 914 tests with five
+  Windows temp-file permission errors, two Windows path-separator assertions,
+  and four fixture skips. Server, public-download, and local SHA-256 matched;
+  the public download returned HTTP 200; and the Windows platform manifest
+  reports `1.0.94`. Ledger item: `w-20261214-4d21`.
 - Windows `1.0.93` is live from source commit `77c2fc328`. The unsigned
   installer is `build/NewChirp-Installer-1.0.93.exe`, size
   `51,482,836` bytes, SHA-256
@@ -2486,7 +2506,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.94+94` (macOS `1.0.94`; Windows `1.0.93`;
+- Checked-out source version: `1.0.94+94` (macOS `1.0.94`; Windows `1.0.94`;
   Linux `1.0.95`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
@@ -2502,8 +2522,20 @@ Latest public artifacts reported by
 | Platform | Version |
 |---|---:|
 | macOS | 1.0.94 |
-| Windows | 1.0.93 |
+| Windows | 1.0.94 |
 | Linux | 1.0.95 |
+
+Windows `1.0.94` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.94.exe`
+- Size: `51,488,127` bytes
+- SHA-256:
+  `d0a9f4eef9c9278089ec5a0fd7be6977441a216cc3057ddf4b6f6a9b95064e9c`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.94`
 
 Windows `1.0.93` artifact:
 
