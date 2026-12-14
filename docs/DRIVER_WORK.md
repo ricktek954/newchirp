@@ -586,6 +586,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261126-7766 bug | awaiting_user | normal:** Read succeeds but channel map decode fails: list index out of range
   1.0.74 Windows read the full image (28246 wire bytes) then the stock icx90 get_memory indexed a table with an out-of-range bitfield (mode 2 bits/3 values, tone mode 3/4, step 4/13, tones 6/50, DTCS 8/104). No image attached. Lookups are now bounded and logged so one channel cannot stop the list; the image is needed to identify the field.
   Source: `email` mailbox:UID 1017
+- **#w-20261214-2c42 bug | awaiting_user | normal:** IC-T90A write of a CHIRP-saved image: radio answered E6 01 (rejected) after all 362 blocks
+  Windows 1.0.93 COM5. Opened Icom_IC-T90_20261212.img saved by CHIRP after edits, wrote 167 channels; every data frame echoed, E5 end frame, radio replied E6 01 and showed an error. Wire format matches stock CHIRP icf. First write report on the current NewChirp transport (Tony's 1.0.45 write predates it). Need the .img, whether CHIRP writes the same file, the radio's message, and a NewChirp read-edit-write test.
+  Source: `email` mailbox:UID1468
 - **#54 maintenance | experimental | normal:** Current driver status
   Transport: NewChirp ICF clone transport, 9600 8N1. Read: Four identity attempts; checksum-validated contiguous full image; invisible-slot guard. Write: NewChirp clone-in boundary, 362 32-byte blocks, required `E6 00`. Settings: Stock ICX90 decoder. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:78
@@ -1567,6 +1570,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261210-4039 bug | fix_committed | normal:** Read stops with 'index out of range': page arrived 2 bytes short after 0.55 s
   Windows 1.0.91 COM3: after a 249-channel CSV write, two reads stopped near 0x0F00 with a 69/71-byte page; the bridge's 0.25 s read timeout cut off a radio pause. Image SHA-256 30bde5c45517cae75878ec2631cbc9685b1aa230032313070aebf7bf064422cc.
   Source: `email` mailbox:UID 1379
+
+### KG-935G Plus
+
+- **#w-20261214-8d70 bug | fix_committed | normal:** CSV power in watts ignored: new channels written Low, existing kept old power
+  macOS 1.0.93. Bridge apply_json matched power only by exact level label (L/M/H); numeric watts never matched, so mem.power stayed as the slot had it and the KG-935G driver defaults None to Low. Now matches label, case-insensitive word/prefix, and watts to the nearest level (in dBm); an unknown value is listed as an adjusted channel with the radio's levels.
+  Source: `email` mailbox:UID1471
 
 ### KG-Q10H
 

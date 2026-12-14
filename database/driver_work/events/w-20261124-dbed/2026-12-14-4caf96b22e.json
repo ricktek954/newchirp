@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14 19:17:04",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID1467",
+  "item": "w-20261124-dbed",
+  "occurred_at": "2026-12-14",
+  "summary": "Windows 1.0.93 COM4 (same owner as UID 1339): blocks to 0x0B00 read, 0x0C00 fill (5A 00), 0x0D00 checksum mismatch every try (fc/5c, f2/07, 14/5c); data looks like live RAM, absent from the OEM DAT"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14 19:17:05",
+  "details": "Windows 1.0.93 COM5. Opened Icom_IC-T90_20261212.img saved by CHIRP after edits, wrote 167 channels; every data frame echoed, E5 end frame, radio replied E6 01 and showed an error. Wire format matches stock CHIRP icf. First write report on the current NewChirp transport (Tony's 1.0.45 write predates it). Need the .img, whether CHIRP writes the same file, the radio's message, and a NewChirp read-edit-write test.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID1468",
+  "item": "w-20261214-2c42",
+  "occurred_at": "2026-12-14",
+  "summary": "IC-T90A write of a CHIRP-saved image: radio answered E6 01 (rejected) after all 362 blocks"
+}
