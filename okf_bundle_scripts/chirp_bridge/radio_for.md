@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-14T12:04:39Z"
+timestamp: "2026-12-14T19:12:54Z"
 concept_id: chirp_bridge/radio_for
 language: python
 ---
@@ -41,7 +41,7 @@ def radio_for(directory, model, port, progress_range = (0.0, 1.0), image = None,
 | `channel_zone` | `—` | `None` |
 
 ## Source
-Lines 2862–2935 in `chirp_bridge.py`
+Lines 2921–2994 in `chirp_bridge.py`
 
 ## Relationships
 

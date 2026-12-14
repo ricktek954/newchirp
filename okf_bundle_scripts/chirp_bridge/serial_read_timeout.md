@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-14T12:04:39Z"
+timestamp: "2026-12-14T19:12:54Z"
 concept_id: chirp_bridge/serial_read_timeout
 language: python
 ---
@@ -29,7 +29,7 @@ def serial_read_timeout(radio_class)
 | `radio_class` | `—` | `—` |
 
 ## Source
-Lines 2406–2424 in `chirp_bridge.py`
+Lines 2465–2483 in `chirp_bridge.py`
 
 ## Relationships
 

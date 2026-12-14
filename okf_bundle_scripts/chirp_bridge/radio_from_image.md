@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-14T12:04:39Z"
+timestamp: "2026-12-14T19:12:54Z"
 concept_id: chirp_bridge/radio_from_image
 language: python
 ---
@@ -40,7 +40,7 @@ Build a driver instance backed only by a saved radio image.
 | `image` | `—` | `—` |
 
 ## Source
-Lines 3016–3020 in `chirp_bridge.py`
+Lines 3075–3079 in `chirp_bridge.py`
 
 ## Relationships
 

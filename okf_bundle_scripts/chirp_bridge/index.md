@@ -80,6 +80,7 @@
 - [manual_send_ready_message](manual_send_ready_message.md) — Ready cue for a radio that starts the clone from its own key.
 - [mapping_model_allows_multiple](mapping_model_allows_multiple.md)
 - [mapping_payload](mapping_payload.md) — Describe CHIRP's bank/zone models for an image or channel owner.
+- [match_power_level](match_power_level.md) — The radio's power level for a channel's power text, or None.
 - [memory_json](memory_json.md)
 - [memory_with_extras](memory_with_extras.md) — Load a channel plus CHIRP's metadata-backed fields such as comments.
 - [memory_with_new_extras](memory_with_new_extras.md) — Reload a slot after giving it the incoming channel's basic fields.

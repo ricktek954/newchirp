@@ -2038,12 +2038,55 @@ def _tone_in_use(target, item):
     return False
 
 
-def apply_json(radio, mem, item, dropped_extras=None):
+_WATTS = re.compile(r"^\s*(\d+(?:\.\d+)?|\.\d+)\s*(?:w|watts?)?\s*$", re.I)
+
+
+def match_power_level(levels, text):
+    """The radio's power level for a channel's power text, or None.
+
+    CSV files name power in many ways: the driver's own label ("H"), a word
+    ("High" for a radio labelled "H"), or watts ("5", "5.0W"; upstream
+    CHIRP's CSV export). Only exact labels used to match, so a KG-935G Plus
+    CSV with watts left every new channel at the driver's default Low
+    (2026-12-14 report, mailbox UID 1471).
+    """
+    levels = list(levels or [])
+    text = str(text or "").strip()
+    if not levels or not text:
+        return None
+    for level in levels:
+        if str(level) == text:
+            return level
+    folded = text.casefold()
+    for level in levels:
+        if str(level).casefold() == folded:
+            return level
+    prefixed = [
+        level for level in levels
+        if str(level).casefold().startswith(folded)
+        or folded.startswith(str(level).casefold())
+    ]
+    if len(prefixed) == 1:
+        return prefixed[0]
+    watts = _WATTS.match(text)
+    if watts and float(watts.group(1)) > 0:
+        from chirp import chirp_common
+        # A CHIRP PowerLevel's float() is dBm, so compare in dBm.
+        target = chirp_common.watts_to_dBm(float(watts.group(1)))
+        try:
+            return min(levels, key=lambda level: abs(float(level) - target))
+        except (TypeError, ValueError):
+            return None
+    return None
+
+
+def apply_json(radio, mem, item, dropped_extras=None, notes=None):
     """Apply a channel's JSON fields to a memory; return the locked fields.
 
     With a dropped_extras list, an extra value the slot does not accept is
     left as the radio has it and recorded as (label, value) instead of
-    stopping the write.
+    stopping the write. Notes about values NewChirp could not use go in
+    notes when given.
     """
     from chirp import chirp_common
     from chirp.settings import InvalidValueError
@@ -2085,10 +2128,17 @@ def apply_json(radio, mem, item, dropped_extras=None):
             continue
         set_mem(target, value)
     if item.get("power"):
-        for level in radio.get_features().valid_power_levels:
-            if str(level) == item["power"]:
-                set_mem("power", level)
-                break
+        levels = radio.get_features().valid_power_levels
+        level = match_power_level(levels, item["power"])
+        if level is not None:
+            set_mem("power", level)
+        elif levels:
+            if notes is not None:
+                notes.append(
+                    "Power %r is not one of this radio's levels (%s); the "
+                    "channel kept its current power"
+                    % (str(item["power"]), ", ".join(str(x) for x in levels))
+                )
     extra_values = {
         field["name"]: field.get("value")
         for field in item.get("extras", [])
@@ -2311,12 +2361,16 @@ def prepare_upload_channels(radio, items, progress_callback=None):
         if location is not None:
             try:
                 dropped_extras = []
+                power_notes = []
                 try:
-                    locked_fields = apply_json(radio, mem, item)
+                    locked_fields = apply_json(
+                        radio, mem, item, notes=power_notes)
                 except InvalidValueError:
                     mem = memory_with_new_extras(radio, location, item)
+                    power_notes = []
                     try:
-                        locked_fields = apply_json(radio, mem, item)
+                        locked_fields = apply_json(
+                            radio, mem, item, notes=power_notes)
                     except InvalidValueError:
                         # The slot still rejects a value: an extra copied
                         # from another kind of channel, e.g. the DMR-only
@@ -2325,8 +2379,10 @@ def prepare_upload_channels(radio, items, progress_callback=None):
                         # radio's value for that setting instead of
                         # stopping the whole write.
                         mem = memory_with_new_extras(radio, location, item)
+                        power_notes = []
                         locked_fields = apply_json(
-                            radio, mem, item, dropped_extras
+                            radio, mem, item, dropped_extras,
+                            notes=power_notes,
                         )
                 (
                     errors,
@@ -2334,6 +2390,9 @@ def prepare_upload_channels(radio, items, progress_callback=None):
                     normalized_fields,
                     normalization_notes,
                 ) = normalize_upload_memory(radio, mem)
+                if power_notes:
+                    normalized_fields.append("power")
+                    normalization_notes.extend(power_notes)
                 for label, value in dropped_extras:
                     normalized_fields.append(label)
                     normalization_notes.append(

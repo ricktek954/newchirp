@@ -2634,8 +2634,9 @@ Last updated: 2026-11-20
   `5afb8f37a3a28a0882b98eb8d340e6caec64f1b8b53b742426cac52ca3b89434`
 - Transport: KPG-76D `PROGRAM` session at 9600 8N2 with the OEM
   9600/19200/4800/2400/1200 fallback order, `M0863` identity, `NRK`
-  tuning record, `0x7C` memory-session request, 256-byte `R` blocks,
-  additive checksums, fill responses, three-attempt recovery, and `E` exit
+  tuning record, `0x7C` memory-session request, 256-byte blocks asked for
+  by number (`R`, `T` for 0x50-0x53) in KPG-76D's block set, additive
+  checksums, fill responses, three-attempt recovery, and `E` exit
 - 0x7C memory session: 3 s read timeout per try (KPG-76D 0x403110) and up to
   three tries in the same session, as KPG-76D's Retry button does
   (0x4037b0 -> 0x402ff0, MessageBoxA 0x15). 2026-11-25 Linux 1.0.75 report
@@ -2669,6 +2670,15 @@ Last updated: 2026-11-20
   and **New Experimental Radio Support** from website source `be979f0`
   (`index-CbTrONP8.js`). The read-only `kenwood-tk863g` Web Programmer
   profile is included.
+- 2026-12-14 (mailbox UID 1467, Windows 1.0.93, same `0x0D00` failure):
+  KPG-76D asks for blocks by number (`52 00 0D`, `0x402580`), not byte
+  address (`52 0D 00`), and reads only block 0, blocks 1-2, the channel
+  blocks named at `0x5C`/`0x5E` when byte `0x40` is not `FF`, `0x50`-`0x53`
+  with `T`, and `0x58`-`0x7F` (`0x403a10`). The DAT image starts at 0x40,
+  not 0x70 (`0x406d10`), so channels are at radio `0x0320` and the identity
+  at `0x5900`. Driver and Web Programmer now match; older saved images are
+  moved back. Offline-tested; no physical read yet. Driver SHA-256
+  `49131ebf0d316102fc02f85cf9286fc1be37e3ceeceeeffcd8224e36ef4d4401`.
 - 2026-12-08 (mailbox UID 1339, second owner, Windows 1.0.90): the same
   block `0x0D00` checksum mismatch after the `0x0C00` fill block, with a
   different checksum on each run, and `0x15` in reply to the NAK. A `0x15`

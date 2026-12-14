@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-14T12:04:39Z"
+timestamp: "2026-12-14T19:12:54Z"
 concept_id: chirp_bridge/apply_json
 language: python
 ---
@@ -22,7 +22,7 @@ Apply a channel's JSON fields to a memory; return the locked fields.
 ## Signature
 
 ```python
-def apply_json(radio, mem, item, dropped_extras = None)
+def apply_json(radio, mem, item, dropped_extras = None, notes = None)
 ```
 
 ## Docstring
@@ -31,7 +31,8 @@ Apply a channel's JSON fields to a memory; return the locked fields.
 
 With a dropped_extras list, an extra value the slot does not accept is
 left as the radio has it and recorded as (label, value) instead of
-stopping the write.
+stopping the write. Notes about values NewChirp could not use go in
+notes when given.
 
 ## Parameters
 
@@ -45,14 +46,17 @@ stopping the write.
 
 | `dropped_extras` | `—` | `None` |
 
+| `notes` | `—` | `None` |
+
 ## Source
-Lines 2041–2117 in `chirp_bridge.py`
+Lines 2083–2167 in `chirp_bridge.py`
 
 ## Relationships
 
 | Type | Target |
 |------|--------|
 | related | [chirp_bridge](/chirp_bridge.md) |
+| calls | [match_power_level](/chirp_bridge/match_power_level.md) |
 | calls | [coerce_setting_value](/chirp_bridge/coerce_setting_value.md) |
 | calls | [_valid_ctcss](/chirp_bridge/valid_ctcss.md) |
 | calls | [_tone_in_use](/chirp_bridge/tone_in_use.md) |

@@ -266,8 +266,8 @@
     },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1797249879063322912,
-      "hash": "28acf6d05858263c99d04d471a328ebd8f8b470872d816fb9f997faee0092ca7",
+      "mtime_ns": 1797275574908656751,
+      "hash": "22bb6ee5330d74f88c881922bc3bfd09c651c083169e3e76a2f3553406810713",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -337,6 +337,7 @@
         "chirp_bridge/apply_setting_changes",
         "chirp_bridge/valid_ctcss",
         "chirp_bridge/tone_in_use",
+        "chirp_bridge/match_power_level",
         "chirp_bridge/apply_json",
         "chirp_bridge/nearest_programmable_frequency",
         "chirp_bridge/channel_validation_message",
@@ -393,7 +394,7 @@
       "type": "Module",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "d80ae5069ebd41874115506140a98c24bea56b2cb889d288fe313375a12aeee6",
+      "edge_hash": "9956172ccb481cfacbbdb0245a169afa088d17d3465d3a2fd692026190e04ea5",
       "enriched": false
     },
     "chirp_bridge/emit_progress": {
@@ -481,7 +482,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "9ce5095c07be8e8c0bc4ac8c617d2fe45be2fa87522aefa5d5b033a0784f6b5f",
+      "edge_hash": "b8a8adf0f9f9d0b8ea6442526a22f5be5ec0fdd6a23e21af7072d0e4c116a468",
       "enriched": false
     },
     "chirp_bridge/open_serial": {
@@ -2723,7 +2724,15 @@
       "render_hash": "stale",
       "edge_hash": "007fa519f7d3440898aee63c886ee478714dc1a21cbac3d58ed12bfb99a48e6f",
       "enriched": false
+    },
+    "chirp_bridge/match_power_level": {
+      "concept_id": "chirp_bridge/match_power_level",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "4a01d065cd323f8f3ffd0f18d133ef03ca139d35093437765bb3a2ff36e198f8",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-14T12:04:40Z"
+  "generated_at": "2026-12-14T19:12:55Z"
 }

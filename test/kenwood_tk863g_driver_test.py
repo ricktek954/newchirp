@@ -16,8 +16,12 @@ SOURCE = chirp_source()
 PYTHON_VENDOR = ROOT / "assets/python/pyserial-3.5-py2.py3-none-any.whl"
 
 MEM_SIZE = 0x8000
-CHANNEL_OFFSET = 0x02F0
-IDENTITY_OFFSET = 0x58D0
+CHANNEL_OFFSET = 0x0320
+IDENTITY_OFFSET = 0x5900
+# Blocks KPG-76D 0x403a10 reads for the synthetic image (channel range 3-3).
+CPS_BLOCKS = (
+    [0, 1, 2, 3] + list(range(0x50, 0x54)) + list(range(0x58, 0x80))
+)
 MODEL = "Kenwood_TK-863G"
 
 
@@ -58,6 +62,10 @@ def _channel_record(number, rx, tx, name, tone=1738, wide=True):
 
 def _synthetic_image():
     image = bytearray(b"\xFF" * MEM_SIZE)
+    # Block 0 names the channel blocks (u16 at 0x5C and 0x5E) and byte 0x40
+    # turns that range on, as in the owner's KPG-76D DAT.
+    image[0x40] = 0x01
+    image[0x5C:0x60] = b"\x03\x00\x03\x00"
     image[IDENTITY_OFFSET:IDENTITY_OFFSET + 7] = b"TK-863G"
     image[CHANNEL_OFFSET:CHANNEL_OFFSET + 0x20] = _channel_record(
         1,
@@ -75,10 +83,21 @@ def _synthetic_image():
 
 
 def _dat_image():
-    header = bytearray(b"\xFF" * 0x70)
+    # KPG-76D 0x406d10: 0x40-byte header, radio image, 0x30-byte trailer.
+    header = bytearray(b"\xFF" * 0x40)
     header[:6] = b"KPG76D"
-    header[12:17] = b"M0863"
-    return bytes(header) + _synthetic_image()
+    header[10:20] = b"V1.00M0863"
+    trailer = b"\xEE" * 0x30
+    return bytes(header) + _synthetic_image() + trailer
+
+
+def _read_image(image):
+    """What a KPG-76D-style read leaves: blocks it skips stay FF."""
+    result = bytearray(b"\xFF" * MEM_SIZE)
+    for block in CPS_BLOCKS:
+        start = block * 0x100
+        result[start:start + 0x100] = image[start:start + 0x100]
+    return bytes(result)
 
 
 class FakeKpg76Serial:
@@ -103,6 +122,7 @@ class FakeKpg76Serial:
         self._rx = bytearray()
         self.writes = []
         self.addresses = []
+        self.commands = []
         self._first_block = True
 
     @staticmethod
@@ -133,9 +153,14 @@ class FakeKpg76Serial:
             self._rx.extend(b"\x06")
         elif data == b"E":
             self._rx.extend(b"\x06")
-        elif len(data) == 3 and data[:1] == b"R":
-            address = struct.unpack(">H", data[1:])[0]
+        elif len(data) == 3 and data[:1] in (b"R", b"T"):
+            # KPG-76D asks for a block number: 52 00 0D is block 0x0D.
+            block = struct.unpack(">H", data[1:])[0]
+            if block >= 0x80:
+                raise AssertionError("byte address on the wire: %r" % data)
+            address = block * 0x100
             self.addresses.append(address)
+            self.commands.append(data[:1])
             payload = self.image[address:address + 0x100].ljust(
                 0x100, b"\xFF"
             )
@@ -234,7 +259,9 @@ class KenwoodTK863GDriverTest(unittest.TestCase):
         with self.assertRaisesRegex(Exception, "TK-863G"):
             radio.process_mmap()
 
-    def test_fragmented_read_uses_all_256_byte_blocks(self):
+    def test_fragmented_read_asks_for_the_cps_blocks_by_number(self):
+        """KPG-76D 0x403a10/0x402580: block numbers on the wire, only the
+        blocks it reads, "T" for 0x50-0x53 (mailbox UID 1467)."""
         image = _synthetic_image()
         serial = FakeKpg76Serial(image, chunk_size=3)
         radio = self.radio_class(serial)
@@ -243,13 +270,47 @@ class KenwoodTK863GDriverTest(unittest.TestCase):
         with mock.patch("time.sleep", return_value=None):
             radio.sync_in()
 
-        self.assertEqual(radio.get_mmap().get_packed(), image)
-        self.assertEqual(len(serial.addresses), 128)
-        self.assertEqual(serial.addresses[0], 0)
-        self.assertEqual(serial.addresses[1], 0x100)
-        self.assertEqual(serial.addresses[-1], 0x7F00)
+        self.assertEqual(radio.get_mmap().get_packed(), _read_image(image))
+        self.assertEqual(
+            serial.addresses, [b * 0x100 for b in CPS_BLOCKS]
+        )
+        self.assertIn(b"R\x00\x03", serial.writes)
+        self.assertIn(b"T\x00\x50", serial.writes)
+        self.assertIn(b"R\x00\x7f", serial.writes)
+        self.assertNotIn(b"R\x0d\x00", serial.writes)
+        self.assertEqual(
+            [c for a, c in zip(serial.addresses, serial.commands)
+             if 0x5000 <= a <= 0x5300],
+            [b"T"] * 4,
+        )
         self.assertEqual(serial.writes[0], b"PROGRAM")
         self.assertEqual(serial.writes[-1], b"E")
+        self.assertEqual(radio.get_memory(1).name, "REPEATER")
+        self.assertEqual(radio.get_memory(2).name, "DIRECT")
+
+    def test_channel_range_off_reads_only_fixed_blocks(self):
+        image = bytearray(_synthetic_image())
+        image[0x40] = 0xFF
+        serial = FakeKpg76Serial(bytes(image))
+        radio = self.radio_class(serial)
+        radio.status_fn = lambda _status: None
+        with mock.patch("time.sleep", return_value=None):
+            radio.sync_in()
+        self.assertNotIn(0x300, serial.addresses)
+        self.assertEqual(serial.addresses[:3], [0, 0x100, 0x200])
+
+    def test_image_saved_by_an_earlier_build_is_moved_back(self):
+        """Earlier builds took the DAT image from 0x70, 0x30 bytes late."""
+        old = _synthetic_image()[0x30:] + b"\xEE" * 0x30
+        self.assertTrue(self.radio_class.match_model(old, "old.img"))
+        radio = self.radio_class(FakeKpg76Serial(old))
+        radio._mmap = self.memmap.MemoryMapBytes(old)
+        radio.process_mmap()
+        self.assertEqual(radio.get_memory(1).name, "REPEATER")
+        self.assertEqual(
+            radio.get_mmap().get_packed()[0x30:],
+            _synthetic_image()[0x30:],
+        )
 
     def test_slow_memory_session_reply_gets_the_cps_timeout(self):
         """INBOX:943: no reply to 0x7C within the old 1 s window."""
@@ -261,7 +322,7 @@ class KenwoodTK863GDriverTest(unittest.TestCase):
         with mock.patch("time.sleep", return_value=None) as sleep:
             radio.sync_in()
 
-        self.assertEqual(radio.get_mmap().get_packed(), image)
+        self.assertEqual(radio.get_mmap().get_packed(), _read_image(image))
         # No three-second idle before 0x7C: KPG-76D's 3000 is a timeout.
         self.assertNotIn(mock.call(3), sleep.call_args_list)
         self.assertEqual(serial.timeout, 1)
@@ -279,7 +340,7 @@ class KenwoodTK863GDriverTest(unittest.TestCase):
         with mock.patch("time.sleep", return_value=None):
             radio.sync_in()
 
-        self.assertEqual(radio.get_mmap().get_packed(), image)
+        self.assertEqual(radio.get_mmap().get_packed(), _read_image(image))
         self.assertEqual(serial.writes.count(b"\x7c"), 3)
 
     def test_memory_session_gives_up_after_three_tries_with_the_bytes(self):
@@ -304,7 +365,7 @@ class KenwoodTK863GDriverTest(unittest.TestCase):
         with mock.patch("time.sleep", return_value=None):
             radio.sync_in()
 
-        self.assertEqual(radio.get_mmap().get_packed(), image)
+        self.assertEqual(radio.get_mmap().get_packed(), _read_image(image))
         self.assertIn(b"\x15", serial.writes)
         self.assertEqual(serial.addresses.count(0), 2)
 
@@ -326,7 +387,7 @@ class KenwoodTK863GDriverTest(unittest.TestCase):
         radio.status_fn = lambda _status: None
         with mock.patch("time.sleep", return_value=None):
             radio.sync_in()
-        self.assertEqual(radio.get_mmap().get_packed(), image)
+        self.assertEqual(radio.get_mmap().get_packed(), _read_image(image))
         self.assertEqual(serial.addresses.count(0), 2)
 
     def test_block_that_never_checks_out_reports_its_data(self):

@@ -63,7 +63,7 @@ second 500 ms wait for ACK.
 | Tuning information | `NRK` | `4E` + 32 data bytes + checksum | Byte 33 is the low eight bits of the sum of bytes 1-32 |
 | Start memory session | `7C`, sent right after the tuning record | 2 bytes | Read timeout set to 3,000 ms first (SetCommTimeouts, not a pause); CPS reads both bytes before continuing |
 | Acknowledge memory session | `06` | `06` | Read timeout set to 500 ms; exact ACK required |
-| Read block | `52` + address as big-endian u16 | See below | Repeat through `0x7F00` |
+| Read block | `52` (or `54` for 0x50-0x53) + block number as big-endian u16 | See below | Only the blocks listed below |
 | Leave programming mode | `45` (`E`) | `06` | One ACK |
 
 `TUNING ` is a separate CPS tuning UI command. It is not sent by the codeplug
@@ -74,8 +74,16 @@ read path; codeplug reads use `NRK`, then `0x7C`.
 Request:
 
 ```text
-52 <address:u16be>
+52 <block number:u16be>     e.g. 52 00 0D for the block at 0x0D00
+54 <block number:u16be>     blocks 0x50-0x53
 ```
+
+`0x402580` puts its address argument on the wire as two bytes, high then
+low, and `0x403a10` passes the loop counter (0, 1, 2 ...), not
+`counter * 0x100`. Builds before 2026-12-14 sent `52 0D 00`; the radio
+answers that from other memory, which is why block `0x0D00` failed its
+checksum with a different value on each run (mailbox UIDs 1190, 1339,
+1467) while the data looked like live RAM.
 
 Data response:
 
@@ -90,7 +98,16 @@ Data response:
   repeats it across all 256 bytes.
 - A failed data checksum sends `0x15`, waits for its ACK, and retries the
   request. The CPS allows three total attempts.
-- The CPS requests every 256-byte block from address zero through `0x7F00`.
+- The CPS reads block 0 first, then only these blocks, in order
+  (`0x403a10`):
+  - blocks 1-2;
+  - the channel blocks from the u16 at `0x5C` to the u16 at `0x5E`
+    (little-endian), only when byte `0x40` is not `FF`;
+  - blocks `0x50`-`0x53` with `T` (`54`);
+  - blocks `0x58`-`0x7F`.
+- Other blocks are never read; the CPS keeps what its open document holds
+  there (it copies `0x4b184c` into the transfer buffer `0x4a984c` first).
+  NewChirp leaves them `FF`.
 
 ### Write framing recovered but disabled
 
@@ -108,16 +125,21 @@ validated on hardware.
 
 ## DAT and memory layout
 
-The OEM DAT is 0x8070 bytes:
+The OEM DAT is 0x8070 bytes (`0x406d10` reads 0x40, then 0x8000 into the
+image buffer, then 0x30 into `0x4a17ec`):
 
 ```text
-0x0000-0x006F  KPG-76D DAT wrapper
-0x0070-0x806F  0x8000-byte radio image
+0x0000-0x003F  KPG-76D DAT header
+0x0040-0x803F  0x8000-byte radio image
+0x8040-0x806F  0x30-byte trailer
 ```
 
-The first image bytes contain KPG-76D metadata. The channel table is at radio
-offset `0x02F0` and contains 128 consecutive 32-byte records. The radio
-identity `TK-863G` is at image offset `0x58D0`.
+The channel table is at radio offset `0x0320` and contains 128 consecutive
+32-byte records. The radio identity `TK-863G` is at radio offset `0x5900`.
+Builds before 2026-12-14 took the image from DAT offset 0x70 and so used
+`0x02F0` and `0x58D0`; NewChirp moves an image saved that way back to radio
+addresses. In the uploader's DAT, byte `0x40` is `01` and the channel range
+is block 3 to block 3, the block holding its two channels.
 
 Channel record:
 

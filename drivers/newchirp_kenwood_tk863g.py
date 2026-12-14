@@ -11,7 +11,9 @@ The transport and memory map were recovered from Kenwood KPG-76D 1.00.
 KPG-76D uses 9,600-baud 8N2 serial framing (``"9600,N,8,2"`` passed to
 ``BuildCommDCB``; the baud probe only rewrites the speed), a ``PROGRAM``
 session, an ``M0863`` model identity, the ``NRK`` tuning record, 256-byte
-``R`` blocks, and additive byte checksums.
+blocks requested by block number (``52 00 nn``; ``54 00 nn`` for 0x50-0x53),
+and additive byte checksums. It reads only the blocks listed in
+``_cps_read_blocks``.
 
 Uploads remain disabled until the complete write map has been validated
 on a physical radio.
@@ -33,16 +35,28 @@ PROGRAM = b"PROGRAM"
 MODEL_ID = b"M0863"
 RADIO_ID = b"TK-863G"
 MEM_SIZE = 0x8000
-DAT_HEADER_SIZE = 0x70
-DAT_SIZE = DAT_HEADER_SIZE + MEM_SIZE
+# KPG-76D 0x406d10 loads a DAT as a 0x40-byte header, the 0x8000-byte radio
+# image (0x4a984c) and a 0x30-byte trailer (0x4a17ec).
+DAT_HEADER_SIZE = 0x40
+DAT_TRAILER_SIZE = 0x30
+DAT_SIZE = DAT_HEADER_SIZE + MEM_SIZE + DAT_TRAILER_SIZE
 DAT_MAGIC = b"KPG76D"
 BLOCK_SIZE = 0x100
 BLOCK_COUNT = MEM_SIZE // BLOCK_SIZE
-CHANNEL_OFFSET = 0x02F0
+CHANNEL_OFFSET = 0x0320
 CHANNEL_COUNT = 128
 CHANNEL_SIZE = 0x20
-IDENTITY_OFFSET = 0x58D0
+IDENTITY_OFFSET = 0x5900
 IDENTITY_SIZE = 7
+# Builds before 2026-12-14 took the DAT image from offset 0x70, so their
+# saved images start 0x30 bytes into the radio image.
+LEGACY_SHIFT = 0x30
+# KPG-76D 0x403a10 block selection, from the block 0 it reads first.
+CHANNEL_RANGE_FLAG = 0x40
+CHANNEL_RANGE_FIRST = 0x5C
+CHANNEL_RANGE_LAST = 0x5E
+READ_CMD = 0x52  # "R"
+TUNE_READ_CMD = 0x54  # "T", used by KPG-76D for blocks 0x50-0x53
 VALID_BANDS = [(450_000_000, 490_000_000)]
 NAME_LENGTH = 8
 
@@ -227,13 +241,46 @@ def _open_clone_session(radio):
     return identity, tuning, readiness
 
 
-def _read_block(radio, address):
+def _cps_read_blocks(block0):
+    """Blocks KPG-76D 0x403a10 reads after block 0, with their command.
+
+    The loop counter (not a byte address) goes on the wire. KPG-76D reads
+    blocks 1-2, the channel blocks named by the u16 range at 0x5C/0x5E when
+    byte 0x40 is not FF, 0x50-0x53 with "T", and 0x58-0x7F. Every other
+    block keeps what the CPS already holds; NewChirp leaves it FF.
+    """
+    first = int.from_bytes(
+        block0[CHANNEL_RANGE_FIRST:CHANNEL_RANGE_FIRST + 2], "little"
+    )
+    last = int.from_bytes(
+        block0[CHANNEL_RANGE_LAST:CHANNEL_RANGE_LAST + 2], "little"
+    )
+    use_range = block0[CHANNEL_RANGE_FLAG] != 0xFF
+    blocks = []
+    for block in range(BLOCK_COUNT):
+        if (
+            1 <= block <= 2
+            or (use_range and first <= block <= last)
+            or 0x50 <= block <= 0x53
+            or 0x58 <= block <= 0x7F
+        ):
+            command = TUNE_READ_CMD if 0x50 <= block <= 0x53 else READ_CMD
+            blocks.append((block, command))
+    return blocks
+
+
+def _read_block(radio, block, command=READ_CMD):
+    address = block * BLOCK_SIZE
     last_error = None
     bad_blocks = []
     for attempt in range(1, 4):
         try:
             _reset_input(radio)
-            radio.pipe.write(b"R" + struct.pack(">H", address))
+            # KPG-76D 0x402580 sends the command, then the block number as
+            # a big-endian u16: 52 00 0D for block 0x0D. Earlier builds sent
+            # 52 0D 00, which the radio answers from other memory (the
+            # changing 0x0D00 checksums in mailbox UIDs 1190, 1339, 1467).
+            radio.pipe.write(bytes((command,)) + struct.pack(">H", block))
             status = _read_exact(
                 radio, 1, "reading memory at 0x%04X" % address
             )
@@ -326,13 +373,18 @@ def _download(radio):
 
         status = chirp_common.Status()
         status.msg = "Cloning from TK-863G"
-        status.max = BLOCK_COUNT
-        for block in range(BLOCK_COUNT):
+        block0 = _read_block(radio, 0)
+        memory[:BLOCK_SIZE] = block0
+        blocks = _cps_read_blocks(block0)
+        status.max = len(blocks) + 1
+        status.cur = 1
+        radio.status_fn(status)
+        for block, command in blocks:
             address = block * BLOCK_SIZE
             memory[address:address + BLOCK_SIZE] = _read_block(
-                radio, address
+                radio, block, command
             )
-            status.cur = block + 1
+            status.cur += 1
             radio.status_fn(status)
     finally:
         if getattr(radio, "_clone_session_open", False):
@@ -388,9 +440,21 @@ def _channel_record(image, number):
     return bytes(image[start:start + CHANNEL_SIZE])
 
 
+def _has_identity(raw, offset=IDENTITY_OFFSET):
+    return raw[offset:offset + IDENTITY_SIZE] == RADIO_ID
+
+
 def _unwrap_image(raw):
     if len(raw) == DAT_SIZE and raw[:6] == DAT_MAGIC:
-        return raw[DAT_HEADER_SIZE:]
+        return raw[DAT_HEADER_SIZE:DAT_HEADER_SIZE + MEM_SIZE]
+    if (
+        len(raw) == MEM_SIZE
+        and not _has_identity(raw)
+        and _has_identity(raw, IDENTITY_OFFSET - LEGACY_SHIFT)
+    ):
+        # An image saved from a DAT by an earlier build: move it back to
+        # radio addresses. Its first 0x30 bytes were never kept.
+        return b"\xFF" * LEGACY_SHIFT + raw[:MEM_SIZE - LEGACY_SHIFT]
     return raw
 
 
@@ -422,7 +486,7 @@ class KenwoodTK863GRadio(
         )
         prompts.info = (
             "Use a Kenwood KPG-76-compatible programming cable. KPG-76D "
-            "uses 9,600 baud, 8 data bits, even parity, and 2 stop bits. "
+            "uses 9,600 baud, 8 data bits, no parity, and 2 stop bits. "
             "Close the OEM CPS before starting the NewChirp read."
         )
         prompts.pre_download = (
@@ -436,12 +500,7 @@ class KenwoodTK863GRadio(
     @classmethod
     def match_model(cls, filedata, filename):
         raw = _unwrap_image(bytes(filedata))
-        return (
-            len(raw) == MEM_SIZE
-            and raw[
-                IDENTITY_OFFSET:IDENTITY_OFFSET + IDENTITY_SIZE
-            ] == RADIO_ID
-        )
+        return len(raw) == MEM_SIZE and _has_identity(raw)
 
     def get_features(self):
         rf = chirp_common.RadioFeatures()
@@ -475,9 +534,7 @@ class KenwoodTK863GRadio(
                 "TK-863G image is %i bytes; expected %i"
                 % (len(raw), MEM_SIZE)
             )
-        if raw[
-            IDENTITY_OFFSET:IDENTITY_OFFSET + IDENTITY_SIZE
-        ] != RADIO_ID:
+        if not _has_identity(raw):
             raise errors.RadioError(
                 "Image does not contain the TK-863G radio identity"
             )

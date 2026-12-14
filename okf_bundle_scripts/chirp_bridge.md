@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-14T12:04:39Z"
+timestamp: "2026-12-14T19:12:54Z"
 concept_id: chirp_bridge
 language: python
 ---
@@ -73,6 +73,7 @@ Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 | related | [apply_setting_changes](/chirp_bridge/apply_setting_changes.md) |
 | related | [_valid_ctcss](/chirp_bridge/valid_ctcss.md) |
 | related | [_tone_in_use](/chirp_bridge/tone_in_use.md) |
+| related | [match_power_level](/chirp_bridge/match_power_level.md) |
 | related | [apply_json](/chirp_bridge/apply_json.md) |
 | related | [nearest_programmable_frequency](/chirp_bridge/nearest_programmable_frequency.md) |
 | related | [channel_validation_message](/chirp_bridge/channel_validation_message.md) |
