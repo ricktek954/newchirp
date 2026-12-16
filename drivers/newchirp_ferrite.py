@@ -865,7 +865,9 @@ class FerriteRT950ProRadio(
             fields[8] = 0
         else:
             fields[8] = 0
-        if memory.power and str(memory.power) in POWERS:
+        # Ferrite levels carry no watts, so they are 0 dBm and test false;
+        # "if memory.power" skipped every power change (mailbox UID 1476).
+        if memory.power is not None and str(memory.power) in POWERS:
             fields[9] = POWERS.index(str(memory.power))
         if memory.skip == "S":
             flags |= FLAG_SKIP

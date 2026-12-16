@@ -215,6 +215,11 @@ Last updated: 2026-11-20
   discards a reply byte other than `06` and resends `PROGRAMCOLORPROU` on a
   1 s timer up to five times; a UV-32 answered `40` first (INBOX:915). The
   v2-firmware hint stays limited to models with a v2 profile.
+- 2026-12-16: when the port answers the handshake with readable text, the
+  error now quotes it and explains that the port belongs to another device
+  or the radio runs firmware that prints status on the cable. A UV-32 port
+  sent `#st m=0 f=00dda248 rssi=` (145.250 MHz status) to all five tries
+  (mailbox UID 1481). No protocol change; diagnosis only.
 - Protocol notes: `docs/BAOFENG_UV5RM_PLUS_PROTOCOL.md`
 - Official CPS:
   `BAOFENG_UV-5RM_Plus_CPS_20240327.zip`, SHA-256
@@ -392,7 +397,7 @@ Last updated: 2026-11-20
 
 - Maintained compatibility: `drivers/newchirp_th9800_compat.py`
 - Driver SHA-256:
-  `365a174b491d89ec6baf2146ffe10929606cbd901694afe7956799558b83b231`
+  `14fdf1a983e3a39ad67530b8743a7acbec39e60fdde0aa9bb5281658fa5cfe1d`
 - Transport: TYT clone serial at 38400 8N1. Reads follow TYT's programming
   software v2.0.8 (Radioddity `TYT_TH-9800_Software_20220829.zip`, SHA-256
   `c2612848652ad73b1f49e4f34b6cff7f42c9ef1c2170d4c4646a86cc89e23b8a`;
@@ -416,6 +421,16 @@ Last updated: 2026-11-20
   build; the 2026-11-06 reporter retests the download and, if it succeeds,
   compares one edited channel against the radio display before an
   upload/re-read cycle
+- Write path (2026-12-14, mailbox UID 1474): a write stopped at block
+  0x2500 when the radio answered `C1`, an `A` with its top bit set, after 72
+  good blocks. TYT CPS v2.0.8 (`FUN_0043c0d2`, "Write" dialog
+  `FUN_00430f9d`) clears the input before each `W` block and sends `ENDW`
+  when a block is refused; the override now does both. It also accepts up
+  to three `C1` replies per write (blocks carry no checksum, so `A` proves
+  no more than `C1`) and then stops, naming the cable. The CPS writes
+  0x0060-0xF3FF and 0xFF00-0xFFFF; CHIRP's 0x0100-0xF3FF range is kept.
+  Offline-tested, including the reporter's image; not hardware-validated.
+  The Web Programmer TH-9800 write accepts `C1` the same way.
 
 ### Yaesu VX-6
 
@@ -636,18 +651,28 @@ Last updated: 2026-11-20
   channel banks, bitmap and zones and adds a DMR CRC bit (channel byte 34
   bit 3), settings differences and two extra blocks.
 - Implemented: 4000 conventional channels (128 per bank), frequency/offset,
-  FM/NFM/DMR, four power levels named as in the user manual (Low, Mid, High,
-  Super High; no wattages published), name, CTCSS/DCS, color code, time slot,
+  FM/NFM/DMR, four power levels named as the official CPS shows them (Low, Mid,
+  High, Turbo; the user manual says "super high"; no wattages published), name, CTCSS/DCS, color code, time slot,
   TX contact, RX group, receive-only, talkaround, and 250 zones.
 - Read/write policy: read-only (`NEWCHIRP_WRITE_DISABLED`); `sync_out`
   refuses before any radio I/O. Web Programmer profile `anytone-at-d168uv`
   is read-only too. "No answer to PROGRAM" explains the USB-C data cable and
   the VirtualCOM driver shipped with the CPS.
-- Driver SHA-256: `493ec86c406d951e2e6e4d69de72ca0357adf0cc8bc6e2c625ca0c41c0f085f9`
+- Driver SHA-256: `ec7f5c1795a97f840300321e788f0b876519fac990cae521e891066485fc39a0`
 - Request: owner of an AT-D168UV offered to test (mailbox UID 1266).
 - Hardware validation: none
 - Next milestone: a physical read compared with the official CPS, then a
   controlled single-channel write and read-back before enabling writes
+- CPS comparison (2026-12-16, mailbox UIDs 1488/1491): after a factory
+  reset, NewChirp's read of 8 channels matches the owner's CPS v1.07
+  channel export in name, RX/TX frequency, bandwidth, tones and power.
+  CPS mixed channels read by their transmit side ("A+D TX A" as FM,
+  "D+A TX D" as DMR); CHIRP has no mixed mode. The top level is now
+  labelled Turbo as in the CPS. The owner's CSV had no power because the
+  bridge blanked label-only levels (fixed with the Ferrite report).
+  Opening a saved image by file name left it empty (the shared D578 base
+  reset its image after CHIRP loaded it); fixed. Next: a controlled
+  single-channel write and read-back before enabling writes.
 
 ### AnyTone AT-D878UVII Plus
 
@@ -702,7 +727,7 @@ Last updated: 2026-11-20
   D578UVIII Plus codeplug commit
   `65ec2c0700fdaae027536aeaa90f92bf116386ee`
 - Driver SHA-256:
-  `d760e08ed0866cce18ef575a13532656baa177d376a7ca74336373294d2eb7ea`
+  `c1405f878dd8fbabf986029eb551f75373f6b2ca882acce1b136b5af26f852a5`
 - 2026-11-23 channel-bank correction: QDMR computes `0x00800000 + (i / 128)
   * 0x40000 + (i % 128) * 0x40` for the D868UV/D878UV/D578UV codeplugs
   (`d868uv_codeplug.cc:1618`, `d578uv_codeplug.cc:3415`); the driver used
@@ -1528,6 +1553,11 @@ Last updated: 2026-11-20
   the same way; written channels are read back.
 - Physical-radio validation: none yet. Next milestone: one owner's full
   read and a one-channel write that reads back after a power cycle.
+- Power levels (2026-12-15, mailbox UID 1476): Ferrite's levels carry no
+  watts, so CHIRP rates them 0 dBm, which tests false. The bridge sent every
+  channel's power as blank (the app showed Low) and the driver skipped
+  every power change on write. Both now test `is not None`; the reporter's
+  image reads 85 High and 60 Low channels as stored. Offline-tested.
 
 ### Radtel RT-950 Pro, Bajeton BJ-9000 with nicFW950
 
@@ -1720,7 +1750,7 @@ Last updated: 2026-11-20
   `TDH3_GMRS` settings path
 - Maintained file: `drivers/newchirp_tdh3.py`
 - Driver SHA-256:
-  `d8b668d0d1f92dcca36f35546a223c38b52413e5fa8e978cbabaa5738546fcdb`
+  `71d7d18c8a64700c78118307423156163e2b450cefd6e8a00923dd6055cf6757`
 - Experimental prompt: added 2026-12-12 so the desktop warning matches the
   website's experimental label (`scripts/check_website_catalog.py`).
 - Transport: OEM-confirmed TD-H3 clone serial at 38400 8N1; the framing
@@ -1748,6 +1778,14 @@ Last updated: 2026-11-20
 - Hardware validation: none for the invalid-value normalization.
 - Next milestone: the reporter confirms that brightness displays as level 5
   and the PF1 short-press Monitor setting writes successfully.
+- Damaged channel records (2026-12-15, mailbox UID 1485): a
+  TD-H3-HAM read stopped on channel 90, whose record
+  had lost a byte after the RX frequency (TX frequency ending `FF`, TX tone
+  read as 476.5 Hz). A tone that is not a real CTCSS tone or DCS code now
+  reads as none, and a TX frequency that is not valid BCD reads as TX off,
+  so the channel loads with its RX frequency and a later write cannot
+  transmit on a garbage frequency. Offline-tested on the reporter's image and
+  a synthetic record; the Web Programmer decodes the same way.
 
 ### Baofeng GM-21 firmware variants
 
@@ -2693,7 +2731,7 @@ Last updated: 2026-11-20
 - Maintained driver: `drivers/newchirp_kenwood_tk270g.py`; the
   `NewChirpTK270G` class supersedes CHIRP's `Kenwood_TK-270G` registration.
 - Driver SHA-256:
-  `8b430cfbb4a40650878733770961c9c1b4f159b2925cfbb81866596301825b7b`
+  `3c0bb1ad22bf94d32ba5cf687d7604028fdad375d79c7d73c0c7a04e83dd97b4`
 - Transport: pinned CHIRP Kenwood Series 60G clone serial at 9600 with even
   parity and one stop bit. KPG-56D statically configures `9600,N,8,2`; the
   live serial setting remains unchanged pending an OEM capture or physical
@@ -3409,7 +3447,7 @@ Last updated: 2026-11-20
   populated sample ICF SHA-256
   `eb3dd05b5e4add4bcfeeddb6de8e86f1e2c6cdb2785469b71750891d608ddb9a`.
 - Driver SHA-256:
-  `386b548ae536aa3ab99a3b965c1c1ee32eb25bed4d7147a4c5cfa2cc39395cee`
+  `63c9c6566c6b74bd17da63b592ee21b1ce039800bea22c27e3b9879c7fb3bb67`
 - Read/write state: read enabled; write path built from the CS-41S write
   capture but disabled (`NEWCHIRP_WRITE_DISABLED`, Web Programmer
   `readOnly`) until a NewChirp read has worked on the radio and the 9600
@@ -3484,9 +3522,19 @@ Last updated: 2026-11-20
   place 12.5 kHz channels such as 476.4375 MHz. Frequencies are now used
   as stored, and all 128 slots (93 in use) decode identically from both
   images. Driver SHA-256
-  `386b548ae536aa3ab99a3b965c1c1ee32eb25bed4d7147a4c5cfa2cc39395cee`.
+  `63c9c6566c6b74bd17da63b592ee21b1ce039800bea22c27e3b9879c7fb3bb67`.
   The Web Programmer decodes frequencies directly and was unaffected.
   Writing stays disabled.
+- Channel flags (2026-12-15, mailbox UID 1479, the owner's CS-41S backup
+  and his account of the CPS settings): flag `0x10` is scan inclusion
+  (clear only on the skipped channel 5 / CB-R05 / channel 35 slots) and the
+  TX frequency's top bit inhibits transmit (data channels 22 and 23 and
+  every unused slot). Both now read and write as skip and TX off; writing
+  without the bit would have enabled transmit on 22/23. The Australian
+  80-channel model is narrowband only, so channels read as NFM (no
+  bandwidth bit exists). `0x08` is set on every simplex and no repeater
+  record; its meaning is unproven and it is preserved. The owner's backup
+  round-trips byte for byte. Web Programmer decodes the same flags.
 
 ### Midland MXT295
 

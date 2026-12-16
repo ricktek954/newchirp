@@ -88,6 +88,27 @@ def _echo_error(radio):
         "and read again. The radio was not changed." % radio.MODEL)
 
 
+def _looks_like_text(data):
+    """A run of printable ASCII, such as a firmware status line."""
+    data = bytes(data or b"")
+    if len(data) < 8:
+        return False
+    printable = sum(32 <= byte < 127 or byte in (10, 13) for byte in data)
+    return printable >= len(data) * 0.9
+
+
+def _status_text_error(radio, text):
+    shown = bytes(text).decode("ascii", "replace").strip()[:40]
+    return errors.RadioError(
+        "The device on this port is sending text (\"%s\") instead of "
+        "answering the %s programming command. A stock %s does not do that: "
+        "the port may belong to another device, or the radio may be running "
+        "modified firmware that prints its status on the cable. Check that "
+        "this is the programming cable's port, turn the radio off and on, "
+        "and read again. The radio was not changed." % (
+            shown, radio.MODEL, radio.MODEL))
+
+
 def _scan_for_ack(radio, first, fingerprint):
     """Discard non-ACK bytes after ``first`` like the CPS handshake."""
     seen = bytearray(first)
@@ -111,6 +132,7 @@ def _do_ident(radio):
     # the user only saw "No response from radio".
     replies = []
     echoed = []
+    texts = []
     original_sendmagic = baofeng_uv17Pro._sendmagic
     fingerprint = bytes(radio._fingerprint)
 
@@ -126,6 +148,10 @@ def _do_ident(radio):
             if len(seen) >= ECHO_PREFIX and seen[:ECHO_PREFIX] == bytes(
                     magic[:ECHO_PREFIX]):
                 echoed.append(seen)
+            elif _looks_like_text(seen):
+                # 2026-12-15 UV-32 report, mailbox UID 1481: the port sent
+                # "#st m=0 f=00dda248 rssi=" (145.250 MHz status) five times.
+                texts.append(seen)
         return reply
 
     baofeng_uv17Pro._sendmagic = recording_sendmagic
@@ -154,6 +180,8 @@ def _do_ident(radio):
         raise _v2_firmware_error(radio)
     if echoed:
         raise _echo_error(radio) from last_error
+    if texts:
+        raise _status_text_error(radio, texts[-1]) from last_error
     raise last_error
 
 

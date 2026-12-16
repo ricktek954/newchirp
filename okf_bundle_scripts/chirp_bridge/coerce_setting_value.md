@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-14T19:12:54Z"
+timestamp: "2026-12-16T13:45:17Z"
 concept_id: chirp_bridge/coerce_setting_value
 language: python
 ---
@@ -42,7 +42,7 @@ integer when applying the value.
 | `value` | `—` | `—` |
 
 ## Source
-Lines 1905–1919 in `chirp_bridge.py`
+Lines 1909–1923 in `chirp_bridge.py`
 
 ## Relationships
 

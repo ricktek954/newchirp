@@ -67,6 +67,19 @@ SETTINGS_MAGIC_OFFSET = 4
 
 FLAG_ACTIVE = 0x40
 FLAG_DUPLEX = 0x20
+# From the owner's CS-41S backup (2026-12-15, mailbox UID 1479), read with
+# the owner's account of the CPS settings:
+# - 0x10 is scan inclusion. It is clear only on the emergency pair (channel
+#   5 and its CB-R05 / channel 35 slots), which the owner skips; every other
+#   live channel has it.
+# - The TX frequency's top bit inhibits transmit. It is set on the data
+#   channels 22 and 23 (476.950 / 476.975 MHz), where ACMA forbids voice,
+#   and on every unused slot. Writing a channel without it would have
+#   enabled transmit there.
+# 0x08 is set on every simplex record and on none of the repeater records;
+# its meaning is unproven, so it is preserved, like the tone words.
+FLAG_SCAN = 0x10
+TX_INHIBIT = 0x80000000
 TONE_OFF_BYTES = b"\x80\x00"
 
 VALID_BANDS = [(450000000, 520000000)]
@@ -452,13 +465,15 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
         rf = chirp_common.RadioFeatures()
         rf.memory_bounds = (1, max(1, self._channel_count))
         rf.valid_bands = list(VALID_BANDS)
-        rf.valid_modes = ["FM"]
+        # The Australian 80-channel model ("IC-41S 15092011 Icom Aust") is
+        # narrowband only; the record has no bandwidth bit to edit.
+        rf.valid_modes = ["NFM"]
         rf.has_mode = False
         rf.valid_tmodes = [""]
         rf.has_ctone = False
         rf.has_dtcs = False
         rf.has_offset = False
-        rf.valid_duplexes = ["", "split"]
+        rf.valid_duplexes = ["", "split", "off"]
         rf.can_odd_split = True
         rf.has_tuning_step = False
         rf.valid_tuning_steps = list(TUNING_STEPS)
@@ -466,7 +481,7 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
         rf.has_settings = False
         rf.valid_name_length = 8
         rf.valid_characters = chirp_common.CHARSET_UPPER_NUMERIC + "-./"
-        rf.valid_skips = [""]
+        rf.valid_skips = ["", "S"]
         return rf
 
     def process_mmap(self):
@@ -530,9 +545,13 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
         # read (2026-12-10, mailbox UID 1383).
         mem.freq = rx_freq
         mem.name = _decode_name(raw[12:20])
-        mem.mode = "FM"
+        mem.mode = "NFM"
+        mem.skip = "" if flags & FLAG_SCAN else "S"
 
-        if (
+        if tx_freq & TX_INHIBIT:
+            mem.duplex = "off"
+            mem.offset = 0
+        elif (
             flags & FLAG_DUPLEX
             and _valid_frequency(tx_freq)
             and tx_freq != rx_freq
@@ -567,8 +586,15 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
                 )
 
             flags |= FLAG_ACTIVE
+            if mem.skip == "S":
+                flags &= ~FLAG_SCAN
+            else:
+                flags |= FLAG_SCAN
             tx_freq = mem.freq
-            if mem.duplex == "split":
+            if mem.duplex == "off":
+                tx_freq = mem.freq | TX_INHIBIT
+                flags &= ~FLAG_DUPLEX
+            elif mem.duplex == "split":
                 tx_freq = mem.offset
                 if not _valid_frequency(tx_freq):
                     raise errors.RadioError(

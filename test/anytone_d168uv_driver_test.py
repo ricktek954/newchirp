@@ -51,7 +51,7 @@ class AnyToneD168UVTest(unittest.TestCase):
         features = self.d168(None).get_features()
         self.assertEqual(
             [str(level) for level in features.valid_power_levels],
-            ["Low", "Mid", "High", "Super High"],
+            ["Low", "Mid", "High", "Turbo"],
         )
         self.assertEqual(features.memory_bounds[1], 4000)
 
@@ -65,7 +65,7 @@ class AnyToneD168UVTest(unittest.TestCase):
         self.assertEqual(radio._channel_address(129), CHANNEL_129)
         self.assertEqual((bank_two.freq, bank_two.name),
                          (145_500_000, "BANK TWO"))
-        self.assertEqual(str(bank_two.power), "Super High")
+        self.assertEqual(str(bank_two.power), "Turbo")
         zones = radio.get_bank_model().get_mappings()
         self.assertEqual(zones[0].get_name(), "Mississippi")
         self.assertEqual(radio._model_name, "D168UV")

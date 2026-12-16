@@ -153,6 +153,30 @@ class UV5RMPlusHandshakeTest(unittest.TestCase):
 
         self.assertEqual(serial.writes[0], magic)
 
+    def test_uv32_status_text_is_explained(self):
+        # 2026-12-15 report, mailbox UID 1481: every PROGRAMCOLOR attempt
+        # got a status line, "#st m=0 f=00dda248 rssi=", not an ACK.
+        from chirp import errors
+
+        text = b"#st m=0 f=00dda248 rssi="
+        # The radio streams status lines continuously.
+        stream = text * (self.compat.HANDSHAKE_RETRIES + 1)
+        serial = _SequenceSerial([bytes((b,)) for b in stream])
+        radio = self.radio_module.UV32(serial)
+
+        with mock.patch.object(self.compat.time, "sleep"):
+            with self.assertRaisesRegex(errors.RadioError,
+                                        "sending text") as caught:
+                self.radio_module._do_ident(radio)
+
+        self.assertIn("#st m=0", str(caught.exception))
+        self.assertIn("was not changed", str(caught.exception))
+
+    def test_short_stray_bytes_are_not_called_text(self):
+        self.assertFalse(self.compat._looks_like_text(b"\x40"))
+        self.assertFalse(self.compat._looks_like_text(bytes(range(24))))
+        self.assertTrue(self.compat._looks_like_text(b"#st m=0 f=00dd"))
+
     def test_mini_echo_only_explains_the_plug(self):
         from chirp import errors
 

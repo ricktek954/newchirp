@@ -70,12 +70,14 @@ _BASE = _sibling("newchirp_anytone_d878uvii")
 
 
 # The user manual names four levels ("super high, high, middle and low");
-# it gives no wattages, so none are claimed here.
+# the official CPS v1.07 labels the top one "Turbo", as the owner's channel
+# export shows (2026-12-16, mailbox UID 1491), and so does NewChirp's
+# D578/D878 family. Neither gives wattages, so none are claimed here.
 D168_POWER_LEVELS = [
     chirp_common.PowerLevel("Low"),
     chirp_common.PowerLevel("Mid"),
     chirp_common.PowerLevel("High"),
-    chirp_common.PowerLevel("Super High"),
+    chirp_common.PowerLevel("Turbo"),
 ]
 
 

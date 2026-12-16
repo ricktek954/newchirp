@@ -222,5 +222,81 @@ def _download(radio, memsize=0x10000, blocksize=0x80):
     return _memmap.MemoryMapBytes(data)
 
 
+# Write path, from the same CPS routine (FUN_0043c0d2, "Write" dialog
+# FUN_00430f9d): before each "W" block the CPS clears the input buffer, and
+# when the radio answers anything but "A" it sends "ENDW" so the radio leaves
+# programming mode, then stops. CHIRP did neither. The CPS writes
+# 0x0060-0xF3FF and 0xFF00-0xFFFF; CHIRP's 0x0100-0xF3FF range is kept.
+#
+# One deliberate difference: a reply of 0xC1 is "A" with its top bit set,
+# a corrupted acknowledgement rather than a refusal (2026-12-14 report,
+# mailbox UID 1474: 72 blocks acknowledged, then "C1" at 0x2500, in the
+# middle of the channel area). Write blocks carry no checksum, so a clean
+# "A" proves no more about the data than "C1" does. Accept a few, then
+# stop and blame the cable.
+CORRUPT_ACK = b"\xC1"
+CORRUPT_ACK_LIMIT = 3
+
+
+def _set_program_date(radio):
+    from datetime import date
+    today = date.today()
+    info = radio._memobj.info
+    info.prog_yr = today.year
+    info.prog_mon = today.month
+    info.prog_day = today.day
+
+
+def _upload(radio, memsize=0xF400, blocksize=0x80):
+    """Upload to the TH-9800 the way TYT's CPS does."""
+    data = _identify(radio)
+    radio.pipe.timeout = 1
+    if data != radio._mmap[0:radio._mmap_offset]:
+        raise _errors.RadioError(
+            "Model mismatch: \n%s\n%s" % (
+                _util.hexprint(data),
+                _util.hexprint(radio._mmap[0:radio._mmap_offset])))
+    # The CPS (and CHIRP) record today's date as the last program date.
+    _set_program_date(radio)
+
+    corrupt_acks = 0
+    offset = 0x0100
+    for addr in range(offset, memsize, blocksize):
+        mapaddr = addr + radio._mmap_offset - offset
+        msg = struct.pack(">cHB", b"W", addr, blocksize)
+        msg += radio._mmap[mapaddr:(mapaddr + blocksize)]
+        _discard_input(radio.pipe)
+        radio.pipe.write(msg)
+        ack = radio.pipe.read(1)
+        if ack == CORRUPT_ACK and corrupt_acks < CORRUPT_ACK_LIMIT:
+            corrupt_acks += 1
+            _LOG.warning("TH-9800 block 0x%04X acknowledged as C1 (A with "
+                         "bit 7 set); cable noise", addr)
+            ack = b"A"
+        if ack != b"A":
+            radio.pipe.write(b"ENDW")
+            if ack == CORRUPT_ACK:
+                raise _errors.RadioError(
+                    "The radio's acknowledgements keep arriving garbled "
+                    "(C1 instead of A, %i times by block 0x%04X). That is "
+                    "noise on the programming cable. Blocks before 0x%04X "
+                    "were written. Check the cable's plug, try another USB "
+                    "port or cable, then read the radio and write again." % (
+                        corrupt_acks + 1, addr, addr))
+            raise _errors.RadioError(
+                "Radio did not ack block 0x%04X (%s). Blocks before it "
+                "were written; read the radio and write again." % (
+                    addr, ack.hex() if ack else "no reply"))
+        if radio.status_fn:
+            status = chirp_common.Status()
+            status.cur = addr
+            status.max = memsize
+            status.msg = "Cloning to radio"
+            radio.status_fn(status)
+
+    radio.pipe.write(b"ENDW")
+
+
 th9800._identify = _identify
 th9800._download = _download
+th9800._upload = _upload

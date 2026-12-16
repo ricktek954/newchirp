@@ -70,6 +70,24 @@ class UploadPowerLevelTest(unittest.TestCase):
         for text in ("", "Turbo", "-", "5 dBm"):
             self.assertIsNone(match(levels, text), text)
 
+    def test_super_high_and_turbo_are_the_same_level(self):
+        from chirp import chirp_common
+        match = self.bridge.match_power_level
+        levels = [chirp_common.PowerLevel(name)
+                  for name in ("Low", "Mid", "High", "Turbo")]
+        self.assertEqual(str(match(levels, "Super High")), "Turbo")
+        self.assertEqual(str(match(levels, "super  high")), "Turbo")
+
+    def test_label_only_level_is_reported_by_name(self):
+        # A level without watts is 0 dBm and tests false; memory_json
+        # blanked it (Ferrite and AT-D168UV CSVs had no power).
+        from chirp import chirp_common
+        memory = chirp_common.Memory()
+        memory.number = 1
+        memory.freq = 146520000
+        memory.power = chirp_common.PowerLevel("Turbo")
+        self.assertEqual(self.bridge.memory_json(memory)["power"], "Turbo")
+
     def test_csv_in_watts_sets_each_channels_power(self):
         radio = self._radio()
         slots = self._empty_slots(radio, 5)

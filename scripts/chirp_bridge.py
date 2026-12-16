@@ -1400,7 +1400,11 @@ def memory_json(mem):
         "mode": mem.mode,
         "step": mem.tuning_step,
         "skip": mem.skip,
-        "power": str(mem.power or ""),
+        # A level without watts is 0 dBm, and CHIRP treats a 0 dBm
+        # PowerLevel as false: "mem.power or" blanked every channel's
+        # power for Ferrite and other label-only drivers, so the app showed
+        # Low (2026-12-15 RT-950 Pro Ferrite report, mailbox UID 1476).
+        "power": str(mem.power) if mem.power is not None else "",
         "comment": mem.comment,
         "extras": extra_fields_json(mem),
     }
@@ -2038,6 +2042,7 @@ def _tone_in_use(target, item):
     return False
 
 
+_POWER_SYNONYMS = {"super high": "turbo", "turbo": "super high"}
 _WATTS = re.compile(r"^\s*(\d+(?:\.\d+)?|\.\d+)\s*(?:w|watts?)?\s*$", re.I)
 
 
@@ -2061,6 +2066,13 @@ def match_power_level(levels, text):
     for level in levels:
         if str(level).casefold() == folded:
             return level
+    # AnyTone's manuals say "Super High" where its CPS and NewChirp say
+    # "Turbo" (AT-D168UV, mailbox UID 1491).
+    synonym = _POWER_SYNONYMS.get(" ".join(folded.split()))
+    if synonym:
+        for level in levels:
+            if str(level).casefold() == synonym:
+                return level
     prefixed = [
         level for level in levels
         if str(level).casefold().startswith(folded)

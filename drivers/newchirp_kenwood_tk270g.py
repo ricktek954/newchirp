@@ -170,7 +170,7 @@ class NewChirpTK270G(tk760g.TK270G_Radios):
                 _mem.name[index] = "\x20"
 
         _mem.power = tk760g.POWER_LEVELS.index(
-            mem.power or tk760g.POWER_LEVELS[0]
+            mem.power if mem.power is not None else tk760g.POWER_LEVELS[0]
         )
         _mem.wide = tk760g.MODES.index(mem.mode)
         self._set_scan(mem.number - 1, mem.skip)

@@ -244,6 +244,35 @@ Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPola
       expect(rows[1].mode, 'NFM');
     });
 
+    // 2026-12-16 report (mailbox UID 1487): RadioReference.com's
+    // frequency download was rejected as "not in CHIRP format".
+    test('RadioReference frequency download imports', () {
+      const source =
+          'Frequency Output,Frequency Input,FCC Callsign,Agency/Category,'
+          'Description,Alpha Tag,PL Output Tone,PL Input Tone,Mode,'
+          'Class Station Use\n'
+          '155.47500,,KA1234,Statewide,Nationwide Law Enforcement,NLEEC,'
+          'CSQ,156.7 PL,FMN,BM\n'
+          '453.25000,458.25000,WQ1234,Fire,Fire Dispatch,FD Disp,'
+          '023 DPL,023 DPL,FM,RM\n'
+          '154.43000,,,Fire,Fireground,,136.5 PL,136.5 PL,FMN,M\n'
+          '851.01250,806.01250,,County,Sheriff Trunked,SO Main,'
+          'NAC 293,NAC 293,P25,RM\n';
+      final rows = ChirpCsv.decode(source);
+      expect(rows.map((c) => c.name), ['NLEEC', 'FD Disp', 'Fireground']);
+      expect(rows[0].frequency, 155.475);
+      expect(rows[0].mode, 'NFM');
+      expect(rows[0].tone, 'Tone');
+      expect(rows[0].txTone, 156.7);
+      expect(rows[0].comment, 'Nationwide Law Enforcement');
+      expect(rows[1].duplex, '+');
+      expect(rows[1].offset, closeTo(5.0, 1e-9));
+      expect(rows[1].tone, 'DTCS');
+      expect(rows[1].dtcs, 23);
+      expect(rows[1].mode, 'FM');
+      expect(rows[2].tone, 'TSQL');
+      expect(rows[2].rxTone, 136.5);
+    });
     test('rows without a receive frequency are skipped', () {
       final rows = ChirpCsv.decode(
         '$reporterHeader\nEmpty,,,FM,,,,\nOK,462.5625,,FM,,,,\n',
