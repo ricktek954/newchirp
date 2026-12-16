@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 10:37:39",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mobile:17d9493",
+  "item": "w-20261124-70d9",
+  "occurred_at": "2026-12-16",
+  "summary": "Mobile: before PROGRAMCOLORPROU, UV-17-family radios with an FF31 characteristic get the OEM module step (challenge/key, AT+BAUD?, AT+BAUD=7 + AT+RST and one reconnect if needed); silent modules continue unchanged. Offline tests only."
+}
