@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 10:54:24",
+  "details": "",
+  "event_type": "note",
+  "external_ref": "mobile:91672ec",
+  "item": "w-20261202-dba0",
+  "occurred_at": "2026-12-16",
+  "summary": "iOS 1.0.24 (35) built with the FF31 module step; IPA SHA-256 5a4b1970…dd70, Apple Distribution signed; not yet uploaded to TestFlight"
+}
