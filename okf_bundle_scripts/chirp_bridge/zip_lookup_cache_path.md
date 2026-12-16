@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-16T13:45:17Z"
+timestamp: "2026-12-16T14:51:44Z"
 concept_id: chirp_bridge/zip_lookup_cache_path
 language: python
 ---
@@ -29,7 +29,7 @@ def zip_lookup_cache_path(zip_code)
 | `zip_code` | `—` | `—` |
 
 ## Source
-Lines 3621–3624 in `chirp_bridge.py`
+Lines 3638–3641 in `chirp_bridge.py`
 
 ## Relationships
 

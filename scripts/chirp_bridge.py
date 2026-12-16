@@ -2767,22 +2767,35 @@ def live_snapshot_radio(directory, model, image_path):
     return radio
 
 
-def live_memory_matches(expected, actual):
-    """Compare fields that every live radio must retain after a write."""
+def live_memory_matches(expected, actual, features=None):
+    """Compare fields that every live radio must retain after a write.
+
+    With the radio's features, a field the radio cannot store (a name on a
+    radio without names, a tone or duplex on one without them) is not
+    compared. 2026-12-13 IC-7200 report (mailbox UIDs 1463, 1472): four
+    named channels were stored correctly but reported as "did not retain"
+    because the IC-7200 has no names and reads them back blank.
+    """
     if actual is None:
         return False
     if expected.empty or actual.empty:
         return expected.empty == actual.empty
+    has_name = getattr(features, "has_name", True)
+    has_duplex = bool(getattr(features, "valid_duplexes", True))
+    has_tones = bool(getattr(features, "valid_tmodes", True))
     if (
         int(expected.freq) != int(actual.freq)
         or expected.mode != actual.mode
-        or expected.duplex != actual.duplex
-        or str(expected.name).rstrip() != str(actual.name).rstrip()
+        or (has_duplex and expected.duplex != actual.duplex)
+        or (has_name
+            and str(expected.name).rstrip() != str(actual.name).rstrip())
     ):
         return False
-    if expected.duplex in ("+", "-", "split"):
+    if has_duplex and expected.duplex in ("+", "-", "split"):
         if int(expected.offset) != int(actual.offset):
             return False
+    if not has_tones:
+        return True
     if expected.tmode != actual.tmode:
         return False
     if expected.tmode in ("Tone", "TSQL", "Cross"):
@@ -2856,6 +2869,10 @@ def verify_live_write(live_radio, memories, cleared):
     """Read back live memories so a rejected write cannot report success."""
     failures = []
     unreadable = []
+    try:
+        features = live_radio.get_features()
+    except Exception:
+        features = None
 
     def check(number, matches, label):
         result = _live_readback(live_radio, number, matches)
@@ -2868,7 +2885,7 @@ def verify_live_write(live_radio, memories, cleared):
         check(
             expected.number,
             lambda actual, expected=expected: live_memory_matches(
-                expected, actual),
+                expected, actual, features),
             "channel %i" % expected.number,
         )
     for number in cleared:

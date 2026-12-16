@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-16T13:45:17Z"
+timestamp: "2026-12-16T14:51:44Z"
 concept_id: chirp_bridge/mapping_model_allows_multiple
 language: python
 ---
@@ -29,7 +29,7 @@ def mapping_model_allows_multiple(model)
 | `model` | `—` | `—` |
 
 ## Source
-Lines 3195–3201 in `chirp_bridge.py`
+Lines 3212–3218 in `chirp_bridge.py`
 
 ## Relationships
 

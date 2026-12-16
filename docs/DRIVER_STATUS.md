@@ -3198,9 +3198,24 @@ Last updated: 2026-11-20
 - Evidence: 2026-11-02 NewChirp 1.0.34 report from [redacted-email] on
   Windows COM3. The radio returned repeated 19-byte CI-V `1A 00` status
   responses before the parser error.
+- Write record (2026-12-16, mailbox UIDs 1463, 1472): the IC-7200 `1A 00`
+  record is 19 bytes (Icom IC-7200 Advanced Instructions p. 11-6): channel
+  number, split (`00`/`10`), then a receive block (frequency, mode, filter,
+  data mode) and the same block again, used for transmit when split is on.
+  CHIRP edits the P2 template into each written channel, so every channel
+  kept P2's frequency in its transmit block. The override now copies the
+  receive block into the transmit block when split is off, as the manual
+  recommends. The Web Programmer sends the same 19-byte record (it sent 12
+  bytes for a new channel) and clears with the number and one `FF`.
+- Readback (same report): channels 196-199 were stored but reported as
+  "did not retain" because they had names and the IC-7200 stores none. The
+  bridge's live readback now skips names, duplex and tones on radios that
+  cannot store them (`live_memory_matches`, all live radios).
 - Driver SHA-256:
-  `375110fc403edb71a475d7573a63ea456c4ea79179495071b5acbd47058cd4c7`
-- Hardware validation: none for this override
+  `59f4d9aa4ec0026452f80fd255b4aa9c96ab541fd10706e0c0e382442f39e82d`
+- Hardware validation: read confirmed on the radio's own USB port (Linux
+  1.0.95); writes to channels after the last used one kept on the radio
+  (reporter, UID 1472). The corrected transmit block is offline-tested only.
 - Next milestone: reporter retests a complete IC-7200 read, then verifies one
   controlled channel edit and read-back
 

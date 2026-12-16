@@ -552,7 +552,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261210-c390 bug | closed | normal:** Linux 1.0.93: interface echoes but the radio never answers 1A 00
   Debian 13, /dev/ttyUSB0: every echo probe returned the 6-byte echo; 1A 00 memory requests got the 9-byte echo plus one byte at 19200, 9600 and 4800, then Timeout. Points to the radio's CI-V address/baud settings; an earlier owner's radio answered 1A 00.
   Source: `email` mailbox:UID 1381
-- **#w-20261214-6b5d bug | awaiting_user | normal:** Linux 1.0.95: write acknowledged but channels 196-199 not kept
+- **#w-20261214-6b5d bug | fix_committed | normal:** Linux 1.0.95: write acknowledged but channels 196-199 not kept
   Built-in USB (CP210x) read 41 channels; write of 45 reported channels 196-199 not retained; write trace empty. Same owner: FTDI CI-V cable gives fragmented replies, PL2303 echo only (UIDs 1458, 1460).
   Source: `email` mailbox:UID 1463, 1458, 1460
 - **#52 maintenance | experimental | normal:** Current driver status
