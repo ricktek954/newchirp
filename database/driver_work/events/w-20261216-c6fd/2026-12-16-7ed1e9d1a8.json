@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:58:03",
+  "details": "Reply to mailbox UID 1474",
+  "event_type": "email",
+  "external_ref": "mail:<179742940355.91281.7256144190187826365@newchirp.net>",
+  "item": "w-20261216-c6fd",
+  "occurred_at": "2026-12-16",
+  "summary": "Replied to reporter: garbled ACK explained, fix in next Windows update, workaround given"
+}

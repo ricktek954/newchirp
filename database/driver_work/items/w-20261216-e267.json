@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-16 13:52:31",
+  "kind": "bug",
+  "manufacturer": "QYT",
+  "model": "KT8900",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1484",
+  "status": "closed",
+  "summary": "Windows 1.0.94: one 8-byte command, no answer. Reply-To domain has no mail server, so no reply possible.",
+  "title": "No response on COM7; reporter address undeliverable",
+  "uid": "w-20261216-e267"
+}

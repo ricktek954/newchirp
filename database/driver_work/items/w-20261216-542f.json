@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-16 13:52:31",
+  "kind": "bug",
+  "manufacturer": "Bajeton",
+  "model": "BJ-9000",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1490",
+  "status": "awaiting_user",
+  "summary": "Linux 1.0.96 /dev/ttyUSB0: two 7-byte requests, silence. Check port, cable seating and that nicFW 950 is installed.",
+  "title": "nicFW950 read on Linux: no answer (Serial timeout 0 of 2 bytes)",
+  "uid": "w-20261216-542f"
+}

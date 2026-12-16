@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:52:50",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:c1e9613",
+  "item": "w-20261216-255f",
+  "occurred_at": "2026-12-16",
+  "summary": "Web Programmer TD-H8/H3 decode hardened the same way"
+}

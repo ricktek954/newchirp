@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:52:54",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1473",
+  "item": "w-20261214-98ae",
+  "occurred_at": "2026-12-16",
+  "summary": "Owner: group shuffle and shorter-group write now work perfectly on firmware 0.9.6; asks to copy reference-list frequencies into a group (mailbox UID 1473)"
+}

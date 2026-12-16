@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:58:03",
+  "details": "Reply to mailbox UID 1476",
+  "event_type": "email",
+  "external_ref": "mail:<179742940613.91281.3395325834153838100@newchirp.net>",
+  "item": "w-20261216-d0d7",
+  "occurred_at": "2026-12-16",
+  "summary": "Replied to reporter: power display/write bug fixed for next Windows update"
+}

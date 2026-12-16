@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-16 13:52:31",
+  "kind": "bug",
+  "manufacturer": "Radtel",
+  "model": "RT-880G",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1489",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.94 COM4: two 5-byte commands, no answer; notes say the radio is a 5RH Pro.",
+  "title": "Wrong model: a 5RH Pro read with the RT-880G profile",
+  "uid": "w-20261216-363d"
+}

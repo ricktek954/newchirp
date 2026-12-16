@@ -95,6 +95,14 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Windows 1.0.80: Retevis RT22 works; Arcshell AR-5 not listed (CHIRP alias of BF-888, listed in the picker since 57077570b). BF-888 reads on COM3 ran ~10 s then 'COM3 not available'.
   Source: `mailbox UID 1326` 
 
+## Bajeton
+
+### BJ-9000
+
+- **#w-20261216-542f bug | awaiting_user | normal:** nicFW950 read on Linux: no answer (Serial timeout 0 of 2 bytes)
+  Linux 1.0.96 /dev/ttyUSB0: two 7-byte requests, silence. Check port, cable seating and that nicFW 950 is installed.
+  Source: `email` mailbox:UID 1490
+
 ## Baofeng
 
 ### 5RH Pro
@@ -171,6 +179,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-97fd bug | awaiting_user | normal:** Second write right after a completed write: no answer to PROGRAMBF
   macOS 1.0.80: reads and a 34-channel write OK; 90-channel write ~2 min later got no reply to the start command. Likely radio not ready; asked to power-cycle and retry.
   Source: `email` mailbox:UID 1169
+- **#w-20261216-d04a enhancement | fix_committed | normal:** Import RadioReference.com frequency CSV
+  Rejected as not CHIRP format: Frequency Output/Input, Alpha Tag, PL Output/Input Tone, Mode columns.
+  Source: `email` mailbox:UID 1487
 
 ### BF-V12D
 
@@ -306,6 +317,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261202-dba0 bug | fix_committed | normal:** iOS Bluetooth: connects as 'walkie-talkie' but radio does not answer the read within 3 s
   iOS app connected to the UV-32 (firmware 0.29, hardware 1.00) Bluetooth module 'walkie-talkie'; Read radio failed: 'did not respond within 3 seconds'. Asked for app version and whether another app ever read it over Bluetooth.
   Source: `mailbox` UID 1194
+- **#w-20261216-8dc3 bug | awaiting_user | normal:** Handshake answered with status text '#st m=0 f=00dda248 rssi='
+  Windows 1.0.94 COM15: four PROGRAMCOLOR tries without ACK, fifth got a text status line (145.250 MHz). Not stock UV-32 behaviour: other device or modified firmware.
+  Source: `email` mailbox:UID 1481
 
 ### UV-3R
 
@@ -514,6 +528,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261128-ac5c bug | fix_committed | normal:** First physical read: cable echoes the identify frame, radio silent
   Windows 1.0.77 COM3: "Icom identify (10 bytes) | echo only". The attached image is our CS-41S sample (SHA-256 eb3dd05b...), not the radio. CS-41S user manual: connect the cable to [SP] first, then power on with [VOL]; NewChirp prompts said the opposite order. Prompts fixed; ask the owner to retry in that order.
   Source: `email` mailbox:UID 1090
+- **#w-20261216-037f enhancement | fix_committed | normal:** Scan skip, TX inhibit (ch 22/23) and narrowband from the CS-41S backup
+  Owner compared CHIRP CSV with his ICF: skip blank, data channels 22/23 import as normal simplex, all channels FM. Backup: 0x10 = scan, TX bit 31 = inhibit; 0x08 tracks simplex, not bandwidth.
+  Source: `email` mailbox:UID 1479
 - **#58 maintenance | experimental | normal:** Current driver status
   Transport: Legacy Icom clone serial, 9600 8N1. Read: Yes, hardware pending. Write: Yes, experimental. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:82
@@ -1173,6 +1190,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-a24a bug | awaiting_user | normal:** No response on COM1 (built-in port, not the CH340 cable)
   Windows 1.0.66: user installed CH340 driver but selected COM1; one 8-byte magic, no reply. Setup issue.
   Source: `email INBOX:946` 
+- **#w-20261216-e267 bug | closed | normal:** No response on COM7; reporter address undeliverable
+  Windows 1.0.94: one 8-byte command, no answer. Reply-To domain has no mail server, so no reply possible.
+  Source: `email` mailbox:UID 1484
 
 ## Radioddity
 
@@ -1282,6 +1302,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261212-f8a7 bug | fix_committed | normal:** Write stops at the first zone block: no ACK within stock's 1 s
   Windows 1.0.92 COM9: read 151 channels; write sent 4 settings + 48 channel blocks, first zone block (0x92/0) unacknowledged, 'Failed to send block to radio at 0000'; next read got no response (UID 1426). Same owner as the DM-32UV UIDs 1378/1421/1422. Image SHA-256 93df7b7fedc9d3b340a3e2499dc2c0375ed73a2d188b2a3e81dd51de93693a2f.
   Source: `email` mailbox:UID 1424, 1426
+- **#w-20261216-363d bug | awaiting_user | normal:** Wrong model: a 5RH Pro read with the RT-880G profile
+  Windows 1.0.94 COM4: two 5-byte commands, no answer; notes say the radio is a 5RH Pro.
+  Source: `email` mailbox:UID 1489
 
 ### RT-950
 
@@ -1315,6 +1338,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261203-d96b bug | awaiting_user | normal:** nicFW950: COM3 reserved; UK CB CSV not in CHIRP format
   Windows 10, 1.0.82: COM3 held by another program; UK_CB_FM_.csv has no Frequency column (other CSVs opened)
   Source: `email` mailbox:UID1214
+- **#w-20261216-d0d7 bug | fix_committed | normal:** Ferrite: power always shows/writes Low
+  Windows 1.0.94. Image stores 85 High / 60 Low; label-only PowerLevels are 0 dBm and test false: bridge blanked power, driver skipped power changes.
+  Source: `email` mailbox:UID 1476
 - **#w-20261120-36d6 enhancement | released | normal:** Stock-firmware RT-950 Pro over Bluetooth
   Add experimental read-only Android Bluetooth support for the stock RT-950 Pro. The stock CPS 1.3.3 exposes a BT Write switch at function-settings byte 29; iOS/Android programming is advertised but the exact BLE wire behavior still requires app or hardware evidence. Bluetooth writes remain disabled.
   Source: `email` INBOX:854
@@ -1442,6 +1468,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Adapter is found by scan; connect fails with universal_ble operationNotSupported (GATT 0x06 request not supported) on three devices, while ODMaster connects. Which step (subscribe ff21, handshake write ff22, MTU) is unknown; need the Bluetooth diagnostics report.
   Source: `email` mailbox:UID 1078
 
+### TD-H3
+
+- **#w-20261216-255f bug | fix_committed | normal:** Read stops on channel 90: '476.5' is not a valid rtone (damaged record)
+  TD-H3-HAM, Windows 1.0.94. Channel 90 record lost a byte after RX: TX freq 002526FF, TX tone FF46.
+  Source: `email` mailbox:UID 1485
+
 ### TD-H3 family
 
 - **#39 maintenance | experimental | normal:** Current driver status
@@ -1459,6 +1491,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#40 maintenance | experimental | normal:** Current driver status
   Transport: ODMaster-verified TD-H8 G4 clone serial, 38,400 8N1. Read: Normal, HAM, and GMRS G4 identities; 151-channel physical read. Write: Official 170-page map, offline-tested. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:64
+
+### TD-H8-HAM
+
+- **#w-20261216-569e bug | awaiting_user | normal:** 1.0.22: G4 radio (TDH84GEH) read with the G3 profile, 'Unsupported model'
+  Windows 1.0.22. Ident TDH84GEH is the TD-H8-HAM G4, supported since; update and choose TD-H8-HAM G4.
+  Source: `email` mailbox:UID 1480
 
 ### TD-H9
 
@@ -1521,6 +1559,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-d465 bug | closed | normal:** macOS: read attempted on a Bluetooth earbuds port (cu.soundcoreLiberty4Pro)
   1.0.87, macOS 27.2.1. No response on /dev/cu.soundcoreLiberty4Pro; setup (wrong port). Reporter says it worked before the update.
   Source: `email` mailbox UID 1303
+- **#w-20261216-c6fd bug | fix_committed | high:** Write stops at block 0x2500: radio answered C1 (A with bit 7 set)
+  Windows 1.0.94 COM10: 72 W blocks ACKed, then C1 at 0x2500. CHIRP upload stops on any non-A and sends no ENDW.
+  Source: `email` mailbox:UID 1474
 - **#65 maintenance | experimental | normal:** Current driver status
   Transport: TYT clone serial, 38400 8N1. Read: Reserved tone values no longer abort the read. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:89
