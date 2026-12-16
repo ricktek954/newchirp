@@ -45,6 +45,12 @@ RADIO_TO_MODE = {
     "H": "DN",
     "I": "DN",
 }
+# P6 codes the CAT reference lists as "-" (no mode). A memory can hold one:
+# 2026-12-16 report (Windows 1.0.94, mailbox UID 1500) stopped the whole
+# read at memory 53 with mode code '0'. Such a memory reads as "Auto" and is
+# left as the radio has it unless it is edited.
+UNDEFINED_MODE_CODES = ("0", "G", "J")
+UNDEFINED_MODE = "Auto"
 # The code written for a channel whose mode changed.
 MODE_TO_RADIO = {
     "LSB": "1",
@@ -215,7 +221,7 @@ class YaesuFTX1Radio(
         rf.has_cross = False
         rf.can_odd_split = False
         rf.valid_name_length = 12
-        rf.valid_modes = list(MODE_TO_RADIO)
+        rf.valid_modes = list(MODE_TO_RADIO) + [UNDEFINED_MODE]
         rf.valid_tmodes = ["", "Tone", "TSQL", "DTCS"]
         rf.valid_duplexes = ["", "+", "-"]
         rf.valid_bands = [
@@ -359,11 +365,14 @@ class YaesuFTX1Radio(
 
         memory.freq = frequency
         code = response[23]
-        if code not in RADIO_TO_MODE:
+        if code in UNDEFINED_MODE_CODES:
+            memory.mode = UNDEFINED_MODE
+        elif code not in RADIO_TO_MODE:
             raise errors.RadioError(
                 "FTX-1 memory %i has mode code %r, which NewChirp does not "
                 "know" % (number, code))
-        memory.mode = RADIO_TO_MODE[code]
+        else:
+            memory.mode = RADIO_TO_MODE[code]
         shift = response[-1]
         offset = _standard_offset(frequency)
         if shift in ("1", "2") and offset:
@@ -462,6 +471,9 @@ class YaesuFTX1Radio(
                 raise error
             return
 
+        if memory.mode == UNDEFINED_MODE:
+            self._keep_undefined_mode(number, memory)
+            return
         shift = "1" if memory.duplex == "+" else (
             "2" if memory.duplex == "-" else "0"
         )
@@ -479,6 +491,33 @@ class YaesuFTX1Radio(
         tag = str(memory.name).encode("ascii", errors="replace")[:12]
         self._set("MT%05i%-12s;" % (number, tag.decode("ascii")))
         self._check_memory_tone(number, memory)
+
+    def _keep_undefined_mode(self, number, memory):
+        """Leave a memory with no mode as it is, or report it if edited.
+
+        MW needs a mode, and writing one the radio did not have would change
+        the channel, so an unedited memory is not written at all.
+        """
+        current = self.get_memory(number)
+        unchanged = (
+            not current.empty
+            and current.mode == UNDEFINED_MODE
+            and int(current.freq) == int(memory.freq)
+            and current.duplex == memory.duplex
+            and current.tmode == memory.tmode
+            and str(current.name).rstrip() == str(memory.name).rstrip()
+            and (memory.tmode not in ("Tone", "TSQL")
+                 or abs(float(current.rtone) - float(memory.rtone)) < 0.05)
+            and (memory.tmode != "DTCS"
+                 or int(current.dtcs) == int(memory.dtcs))
+        )
+        if unchanged:
+            return
+        error = errors.RadioError(
+            "Channel %i has no mode on the radio (Auto), so NewChirp left "
+            "it as it is. Choose its mode to write your changes" % number)
+        error.newchirp_skip_channel = True
+        raise error
 
     @classmethod
     def match_model(cls, filedata, filename):

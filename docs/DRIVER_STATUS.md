@@ -756,7 +756,7 @@ Last updated: 2026-11-20
 - Evidence: Yaesu FTX-1 CAT reference and public `cat-ftx1` commit
   `e77b599dbb27eff5b4bd49c01a689989cfcc9495`
 - Driver SHA-256:
-  `7dbd9266722371e1a8cf1d1eeafce26783fee89742e240d01fbc24defb44ed35`
+  `c3d15b3ce997ac2c49ae52672428e957d68c9d97433b07fea98e14bb18283461`
 - Hardware validation: none
 - 1.0.48 field correction: active-channel selection now reads with `MC0;`
   and sends `MC0nnnnn;` without waiting for a nonexistent response.
@@ -825,6 +825,16 @@ Last updated: 2026-11-20
   the ID and replaces it on any pin (`test/newchirp_precedence_test.py`).
   Upstream FTX-1 image files cannot be opened by the CAT driver; opening
   one now explains that instead of failing with a NoneType error.
+- 2026-12-16 memory without a mode (field report, Windows 1.0.94, mailbox
+  UID 1500): the read stopped at memory 53 with "mode code '0', which
+  NewChirp does not know". The CAT reference lists MR/MW P6 codes `0`, `G`
+  and `J` as "-" (no mode). Such a memory now reads as mode Auto and is not
+  rewritten while unedited; an edited Auto channel is skipped and reported
+  ("Choose its mode"), since MW needs a mode. The Web Programmer shows it
+  with its band's usual mode (FM from 30 MHz, else USB), keeps the record
+  when unedited (the tag is still written) and writes the shown mode when
+  edited. Yaesu publishes no free FTX-1 programming software (RT Systems
+  YPS-FTX1 is paid), so the CAT reference is the evidence. Offline-tested.
 
 ### Yaesu FT-991
 

@@ -389,10 +389,46 @@ class YaesuFTX1Test(unittest.TestCase):
         from chirp import errors
 
         serial = FakeFTX1Serial()
-        serial.memories[7] = {"freq": 7_000_000, "mode": "G", "shift": "0",
+        serial.memories[7] = {"freq": 7_000_000, "mode": "Z", "shift": "0",
                               "name": "", "tmode": "", "ctcss": 12, "dcs": 0}
         with self.assertRaisesRegex(errors.RadioError, "mode code"):
             self.radio_class(serial).get_memory(7)
+
+    def test_memory_without_a_mode_reads_and_is_left_alone(self):
+        # Field report (Windows 1.0.94, mailbox UID 1500): memory 53 had
+        # mode code '0' ("-" in the CAT reference) and stopped the read.
+        from chirp import errors
+
+        serial = FakeFTX1Serial()
+        for number, code in ((53, "0"), (54, "G"), (55, "J")):
+            serial.memories[number] = {
+                "freq": 7_200_000, "mode": code, "shift": "0",
+                "name": "NOMODE", "tmode": "", "ctcss": 12, "dcs": 0}
+        radio = self.radio_class(serial)
+        self.assertIn("Auto", radio.get_features().valid_modes)
+        for number in (53, 54, 55):
+            self.assertEqual(radio.get_memory(number).mode, "Auto")
+
+        memory = radio.get_memory(53)
+        serial.commands.clear()
+        radio.set_memory(memory)
+        # Reads (MR, the MT00053; tag query, CN) only: no MW, tag write,
+        # AM or MA.
+        self.assertFalse([c for c in serial.commands
+                          if c.startswith(("MW", "AM", "MA"))
+                          or (c.startswith("MT") and len(c) > 8)])
+        self.assertEqual(serial.memories[53]["mode"], "0")
+
+        memory.freq = 7_150_000
+        with self.assertRaisesRegex(errors.RadioError, "no mode") as caught:
+            radio.set_memory(memory)
+        self.assertTrue(caught.exception.newchirp_skip_channel)
+        self.assertEqual(serial.memories[53]["freq"], 7_200_000)
+
+        memory.mode = "LSB"
+        radio.set_memory(memory)
+        self.assertEqual(serial.memories[53]["mode"], "1")
+        self.assertEqual(serial.memories[53]["freq"], 7_150_000)
 
     def test_write_does_not_wait_for_set_answers(self):
         # Field report (1.0.79, mailbox UID 1107): ID answered, AI0 and MW
