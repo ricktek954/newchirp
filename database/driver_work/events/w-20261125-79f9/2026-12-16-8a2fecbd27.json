@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 17:49:26",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1512",
+  "item": "w-20261125-79f9",
+  "occurred_at": "2026-12-16",
+  "summary": "Third report: UV-K1 on factory firmware (new radio), Windows 10, 1.0.94, COM8: Windows first refused COM8 as reserved by another program, then all five hellos got 0 bytes; shown as 'Unable to determine the F4HWN firmware version'"
+}

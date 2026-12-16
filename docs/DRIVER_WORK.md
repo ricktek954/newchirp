@@ -308,7 +308,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261123-23e2 bug | released | normal:** PROGRAMCOLORPROU answered 0x40; stopped as 'Unexpected response'
   Windows 1.0.67. BF-UVs Pro CPS v1.4.7 discards non-ACK bytes and resends the handshake every 1 s up to 5 times.
   Source: `email` INBOX:915
-- **#w-20261124-70d9 bug | awaiting_user | normal:** Android Bluetooth: connects but cannot read
+- **#w-20261124-70d9 bug | released | normal:** Android Bluetooth: connects but cannot read
   Forum topic 59 posts 208-210: first device failed with UniversalBle unknown error 147; second device connected GATT (trace truncated by the forum after the 1800/1801 services); user reports it connected but cannot read. Need the full Bluetooth diagnostics.
   Source: `forum topic 59 (INBOX:942/944/945)` 
 - **#w-20261124-91a3 bug | awaiting_user | normal:** COM13 replies do not look like a UV-32 (repeating pattern, then '-' bytes)

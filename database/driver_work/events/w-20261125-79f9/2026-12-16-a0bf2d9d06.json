@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 17:49:27",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:ba2b166ab",
+  "item": "w-20261125-79f9",
+  "occurred_at": "2026-12-16",
+  "summary": "A hello with no reply at all now reads 'The radio did not answer' with the power/cable/port checks instead of the F4HWN version message"
+}
