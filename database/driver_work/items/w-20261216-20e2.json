@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox:UID 1500",
-  "status": "investigating",
+  "status": "fix_committed",
   "summary": "MR P6 '0' (CAT reference: '-', no mode) aborted the whole read. Now reads as Auto; unedited memory left as is; edited Auto channel skipped and reported. Web Programmer shows band's usual mode.",
   "title": "Windows 1.0.94: read stops at memory 53 with mode code '0'",
   "uid": "w-20261216-20e2"

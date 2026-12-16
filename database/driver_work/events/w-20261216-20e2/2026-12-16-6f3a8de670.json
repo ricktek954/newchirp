@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 15:17:49",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:d3673a71b",
+  "item": "w-20261216-20e2",
+  "occurred_at": "2026-12-16",
+  "summary": "Undefined mode codes read as Auto; unedited memory left alone"
+}

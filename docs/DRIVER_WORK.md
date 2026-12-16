@@ -1796,6 +1796,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261214-4118 bug | fix_committed | critical:** 1.0.93 AM tone step copied the VFO into memory 1; DATA-U read as FM
   macOS 1.0.93: radio on VFO 3.573 DATA-U; write of 102 channels sent MC0 00001, CT, CN, AM; AM stored the VFO into memory 1 (3.573, DATA-U, no tone); tone check stopped the write. Read mapped unknown mode codes (DATA-U etc.) to FM. Same code in Windows 1.0.93, Linux 1.0.95 and the Web Programmer.
   Source: `email` mailbox:UID 1459, 1461
+- **#w-20261216-20e2 bug | fix_committed | high:** Windows 1.0.94: read stops at memory 53 with mode code '0'
+  MR P6 '0' (CAT reference: '-', no mode) aborted the whole read. Now reads as Auto; unedited memory left as is; edited Auto channel skipped and reported. Web Programmer shows band's usual mode.
+  Source: `email` mailbox:UID 1500
 - **#3 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu CAT serial, 4800-115200 auto-baud. Read: 999 live memories. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:27
