@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 15:53:36",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1504/1505",
+  "item": "w-20261124-70d9",
+  "occurred_at": "2026-12-16",
+  "summary": "Android 1.0.36: module key accepted; AT+BAUD? answered with 21-prefixed keys (speed unknown); second challenge 'Module ready'; a lone 00 arrives 3 s later, and every PROGRAMCOLORPROU sent 9+ s after connect still gets only 00"
+}
