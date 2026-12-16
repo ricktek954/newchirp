@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 15:05:14",
+  "details": "Reply to mailbox UID 1472",
+  "event_type": "email",
+  "external_ref": "mail:<179743348984.19544.3996157594729906056@newchirp.net>",
+  "item": "w-20261214-6b5d",
+  "occurred_at": "2026-12-16",
+  "summary": "Replied to reporter: 196-199 were stored, false readback failure from names; fix in next update; asked whether channels had names"
+}

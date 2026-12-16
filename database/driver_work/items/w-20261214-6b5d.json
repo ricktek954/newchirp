@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox:UID 1463, 1458, 1460",
-  "status": "fix_committed",
+  "status": "awaiting_user",
   "summary": "Built-in USB (CP210x) read 41 channels; write of 45 reported channels 196-199 not retained; write trace empty. Same owner: FTDI CI-V cable gives fragmented replies, PL2303 echo only (UIDs 1458, 1460).",
   "title": "Linux 1.0.95: write acknowledged but channels 196-199 not kept",
   "uid": "w-20261214-6b5d"
