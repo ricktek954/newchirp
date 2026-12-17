@@ -86,6 +86,7 @@ Last updated: 2026-12-17
 | AnyTone AT-D578UVIII Plus | `drivers/newchirp_anytone_d578uviii.py` | D578UV CPS serial, 115200 8N1 | 4000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | TYT MD-UV380 | `drivers/newchirp_tyt_mduv380.py` | ST DfuSe USB 0483:DF11 + libusb | 3000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | Abbree AR-8118 (alias Hiroyasu IC-980Pro) | `drivers/newchirp_abbree_ar8118.py` | USB HID raw reports, product `ASER-471` (`scripts/newchirp_usb_hid.py`) | 240 channels, VFO/settings blocks kept | Channel write from static CPS analysis, offline-tested | Hidden | Experimental; read hardware-confirmed in the Web Programmer, write untested |
+| Hiroyasu CQ-7373 | `drivers/newchirp_hiroyasu_cq7373.py` | USB-C, USB device 0483:5770 opened by the CPS like a serial port (inferred USB CDC virtual serial port); 32-byte block read/write, no checksum | 1000 channels; settings kept as read | Whole-image write from static CPS analysis, offline-tested | Hidden | Experimental; not tried on a radio |
 | Baofeng UV-9G | Pinned CHIRP `baofeng_wp970i.py` with `drivers/newchirp_uv9g.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Stock CHIRP driver | Invalid service calibration values are read-only and preserved | Experimental compatibility override |
 | Baofeng UV-9R | `drivers/newchirp_uv9r.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Retry for missing write ACK | Stock CHIRP driver | Experimental |
 | TIDRADIO TD-H3 family | `drivers/newchirp_tdh3.py` | OEM-verified TD-H3 clone serial, 38400 8N1 | Invalid brightness normalized; five-attempt identity probe | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
@@ -4418,6 +4419,52 @@ Last updated: 2026-12-17
   password is refused.
 - Next milestone: an owner's desktop read, then a one-channel write that
   reads back correctly after a power cycle; then an IC-980Pro read.
+
+### Hiroyasu CQ-7373
+
+- Maintained driver: `drivers/newchirp_hiroyasu_cq7373.py` (registered as
+  `Hiroyasu_CQ-7373`, experimental prompt). Web Programmer profile
+  `hiroyasu-cq-7373` (Web Serial) with the same policy.
+- Protocol notes: `docs/HIROYASU_CQ7373_PROTOCOL.md`. Not the IC-980Pro
+  family: no HID, different commands and memory map, despite the shared
+  Hiroyasu USB-C cable.
+- Transport: the CPS opens USB device `vid_0483&pid_5770` through
+  GUID_DEVINTERFACE_USB_DEVICE and uses ReadFile/WriteFile/ClearCommError,
+  which points to a USB CDC-ACM virtual serial port. NewChirp uses the normal
+  serial path (no new transport); baud ignored, DTR and RTS low as in the
+  CPS. Inferred, not observed.
+- Session: no handshake or checksum. `R 0340` password block first (A5 at
+  +0x18 / +0x19 = write / read password; refused), then `52 FF 00 lo hi 20`
+  -> 0x26-byte reply (header echo checked on bytes 1-3, data at 6) for every
+  32-byte block 0x0300-0xBFFF except 0x1F00-0x2FFF (1376 blocks). Write
+  sends `57 FF 00 lo hi 20` + 32 bytes per block in the same order, each
+  answered by `06` (CPS waits 500 ms; NewChirp 1.5 s), no retry; then
+  `00 FF FF 00 00 00`.
+- Implemented: 1000 channels at 0x3040 (32 bytes): RX/TX little-endian BCD
+  (10 Hz), TX-prohibit bit as duplex "off", CTCSS/DCS per direction with
+  DCS polarity, Low/Middle/High power, 12.5/20/25 kHz spacing (NFM/FM plus
+  a spacing extra), PTT-ID, busy lockout, scan skip, 10-character name.
+  Unknown bits, settings, VFO and other records are kept as read.
+- Frequency rules: 108-616 MHz as in the CPS (`[modelV]`/`[modelU]`),
+  multiples of 2.5 or 6.25 kHz; the radio limits transmit bands itself.
+- Read/write policy: read and whole-image write as the CPS does. A write
+  needs an image read from a radio (settings block present) and is refused
+  for a password-locked radio or image. Writes are behind the experimental
+  prompt.
+- Evidence: `hiroyasu-cq-7373-eng-cps-setup-v1.00.zip`
+  `ba9d319a589bd15e0084a4bad85edeb6ce3949699406771b87269856b0d46b2b`
+  (installer `2761a3ad71bd05c64761010f3b77919f9d7fa24ff56b3b3e7406ffe3b66a4754`,
+  `CPS.exe` `d2fb5fae21c78b9bc88324397a596988a76d605873ce3a493ceb7f8598338da2`).
+  Ghidra 12.2 headless, static only; never run.
+- Driver SHA-256: `c9a74cbc1e2585aa288812eb45912be9539fcdcf810e408a25fd3708f176ea61`
+  (offline tests: `test/hiroyasu_cq7373_driver_test.py`).
+- Hardware validation: none. Offline tests use a simulated radio only.
+- Known limitations: settings are not edited; transport class unconfirmed;
+  radios with a CPS password are refused; watts for the three power levels
+  are nominal labels.
+- Next milestone: an owner confirms the radio appears as a USB serial port
+  (or sends its USB device listing), then a full read, then a one-channel
+  write that reads back correctly after a power cycle.
 
 ## Reusable NewChirp transport work
 
