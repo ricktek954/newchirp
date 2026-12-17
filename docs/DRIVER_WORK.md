@@ -1107,6 +1107,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261217-5fb0 release | released | normal:** macOS 1.0.96 published (roadmap drivers: UV-K10 Pro write/.dat, F4HWN 4.x, UV-K60 Plus, Metis, RT97L GMRS, D168UV, RT-950, HD2, ID-5200, NR40, UV-32 WaveX, IC-41S write, AR-8118/IC-980Pro, TK-350/359)
   Universal signed, notarized and stapled DMG from source commit e985c164b. Notarization 593bc195-a9a1-4fe9-a7c3-e4c228c8b340; SHA-256 3114598c50228a789bd463abb9ac4b65b82b759b2fdd69bbc6eda63bd6457078, 84116193 bytes; local, server and public hashes match; API reports 1.0.96. check_bundle_drivers -B ok on arm64 and x64 (77 vendors, 679 models); Gatekeeper accepted DMG and mounted app; 1093+ Python tests and the Flutter suite passed on the merged tree.
   Source: `release` desktop:e985c164b
+- **#w-20261217-3882 release | released | normal:** macOS 1.0.97 published (UV-PRO 1-30 numbering, in-row channel editing, MA1 scan-list editing, Hiroyasu CQ-7373)
+  Universal signed, notarized and stapled DMG from source commit 3d2dfcda0. Notarization 7a3c4c25-1a2f-4e8c-9be9-c887499f0f00; SHA-256 2bc2228fadb913200c700bfb6832527eec088b37fc82e4cf61bf935a8364b8a6, 84146371 bytes; local and server hashes match; API reports 1.0.97. check_bundle_drivers -B ok on arm64 and x64 (77 vendors, 680 models); Gatekeeper accepted the DMG; Flutter suite and merged Python tests passed.
+  Source: `release` desktop:3d2dfcda0
 
 ### Upstream CHIRP
 

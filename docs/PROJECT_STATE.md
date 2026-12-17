@@ -205,6 +205,17 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.97` is uploaded from source commit `3d2dfcda0` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.96 (offline-tested only): BTECH UV-PRO channels
+  numbered 1-30 like the BTECH app (old images shift on open); in-row
+  channel editing (right-click quick set, F2 inline name/frequency/offset);
+  Retevis MA1 (A9305B) ScanList 1-10 editing; experimental Hiroyasu CQ-7373
+  read/write driver. Verification: analyzer clean; Flutter suite passes;
+  embedded `1.0.97` / `97`; `check_bundle_drivers.py -B` ok on arm64 and
+  x64 (77 vendors, 680 models); Gatekeeper accepted; notarization
+  `7a3c4c25-1a2f-4e8c-9be9-c887499f0f00`; local and server SHA-256
+  `2bc2228fadb913200c700bfb6832527eec088b37fc82e4cf61bf935a8364b8a6`.
 - macOS `1.0.96` is uploaded from source commit `e985c164b` (version bump
   on the roadmap merges) as a universal, signed, notarized and stapled DMG;
   `/api/releases/latest?platform=macos` reports it. Since 1.0.95 (all
@@ -2558,9 +2569,9 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.96 |
-| Windows | 1.0.94 |
-| Linux | 1.0.95 |
+| macOS | 1.0.97 |
+| Windows | 1.0.96 |
+| Linux | 1.0.97 |
 
 Windows `1.0.94` artifact:
 
