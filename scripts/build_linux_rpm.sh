@@ -91,6 +91,11 @@ BuildArch:      $RPM_ARCH
 AutoReqProv:    no
 Requires:       glibc, gtk3, glib2, libstdc++, libgcc, $GL_REQUIRES
 
+# The bundled Python runtime is already stripped upstream. rpmbuild's default
+# post-install strip pass corrupts its symbol versioning.
+%global debug_package %{nil}
+%global __os_install_post %{nil}
+
 %description
 NewChirp is a Flutter desktop channel editor that uses the CHIRP driver tree for radio hardware compatibility.
 
