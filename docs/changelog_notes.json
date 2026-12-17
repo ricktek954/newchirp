@@ -1,0 +1,455 @@
+{
+  "_about": [
+    "Curated, user-facing release notes for the public change log (newchirp.net/changelog).",
+    "scripts/export_changelog.py merges these with the release items in the driver ledger",
+    "and writes the website's catalog/changelog.json. Edit the wording here, then re-run the",
+    "export. Releases without a ledger release item must give a date and at least one",
+    "evidence ref: ledger:<work id> (the item must mention '<Platform> <version>'),",
+    "desktop:<commit> (must exist in git) or doc:<repo path> (must exist and mention it).",
+    "Note types: radio (new or newly writable radios), feature, fix.",
+    "Never put reporter names, email addresses, mailbox UIDs, ledger ids or internal paths",
+    "in summary or note text; the export refuses them."
+  ],
+  "releases": [
+    {
+      "platform": "macos",
+      "version": "1.0.96",
+      "summary": "A large batch of new and extended radio drivers from the roadmap. All of them are experimental until owners confirm them on a radio.",
+      "notes": [
+        {"type": "radio", "text": "Quansheng UV-K10 Pro: channel writes, and the manufacturer software's .dat files now open."},
+        {"type": "radio", "text": "Quansheng UV-K5 with F4HWN 4.x firmware gets its own profile."},
+        {"type": "radio", "text": "Quansheng UV-K60 Plus and Moonraker Metis can now write."},
+        {"type": "radio", "text": "Retevis RT97L GMRS support."},
+        {"type": "radio", "text": "AnyTone AT-D168UV: controlled channel writes."},
+        {"type": "radio", "text": "Radtel RT-950 on stock firmware: writes with a read-back check."},
+        {"type": "radio", "text": "Read-only support for the Ailunce HD2, Icom ID-5200 and Retevis NR40."},
+        {"type": "radio", "text": "Baofeng UV-32 with WaveX 9.0 firmware: read and write."},
+        {"type": "radio", "text": "Icom IC-41S: writes using the radio's normal-speed clone mode."},
+        {"type": "radio", "text": "Abbree AR-8118 writes over its USB connection, and the Hiroyasu IC-980Pro is listed as an alias."},
+        {"type": "radio", "text": "Kenwood TK-350 and TK-359: QT/DQT tones, adding and deleting channels, and on the TK-359 channel names and TX off."}
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.0.95",
+      "notes": [
+        {"type": "feature", "text": "Import channel lists exported as CSV from RadioReference."},
+        {"type": "fix", "text": "QYT KT-8900D: all three power levels are available."},
+        {"type": "fix", "text": "TIDRADIO TD-H9: AM can be set per channel."},
+        {"type": "fix", "text": "Icom IC-7100: DV channels and variable-length memory records read correctly."},
+        {"type": "fix", "text": "Baofeng DM-32UV: a write no longer stops when the last zone is removed."},
+        {"type": "fix", "text": "Yaesu FTX-1: no more \"Unknown file format\" after a write, and undefined mode codes are handled."},
+        {"type": "fix", "text": "Yaesu VX-5 and other Yaesu clone-mode radios recover when the radio's key is pressed too early."},
+        {"type": "fix", "text": "Kenwood TK-863G (KPG-76D): block reads fixed."},
+        {"type": "fix", "text": "Icom IC-41S scan skip and TX inhibit, and IC-7200 named-channel verification."},
+        {"type": "fix", "text": "Clearer messages for a garbled UV-5RH echo, TH-UVF8D acknowledgement errors, and a UV-K1/UV-K5 that does not answer."}
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.0.94",
+      "date": "2026-12-14",
+      "evidence": ["desktop:05806b6e9", "doc:docs/PROJECT_STATE.md"],
+      "summary": "Hotfix for the Yaesu FTX-1.",
+      "notes": [
+        {"type": "fix", "text": "Yaesu FTX-1: writes no longer copy the VFO into memory 001, channels whose tone the radio did not keep are reported, and all radio mode codes are read and kept."},
+        {"type": "fix", "text": "BTECH UV-PRO: the write read-back check ignores a flag the radio sets itself."},
+        {"type": "fix", "text": "The write-complete banner with Undo now closes on its own."}
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.0.93",
+      "date": "2026-12-13",
+      "evidence": ["desktop:18743262a", "doc:docs/PROJECT_STATE.md"],
+      "notes": [
+        {"type": "radio", "text": "New experimental Retevis RA89R driver."},
+        {"type": "radio", "text": "TIDRADIO TD-H9 GMRS is no longer experimental."},
+        {"type": "feature", "text": "Channels the radio cannot hold are flagged and left out before upload, with an explanation for each."},
+        {"type": "feature", "text": "A serial write that stalls now times out with a message about the cable."},
+        {"type": "fix", "text": "Wouxun KG-UV8D tones are stored the way the Wouxun software stores them."},
+        {"type": "fix", "text": "Yaesu FTX-1 memory tones are stored and verified."},
+        {"type": "fix", "text": "Retevis RT-880G waits for each write acknowledgement."},
+        {"type": "fix", "text": "Radioddity GA-510 V2 identifies correctly and reports V2 errors clearly."},
+        {"type": "fix", "text": "AnyTone 5888UV reads blank slots as empty."},
+        {"type": "fix", "text": "BTECH UV-PRO firmware 0.9.6 writes and Icom IC-41S 12.5 kHz channels fixed."},
+        {"type": "fix", "text": "The Mac's built-in Bluetooth port is no longer offered as a radio port."}
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.0.92",
+      "notes": [
+        {"type": "fix", "text": "Icom IC-7410 and other CI-V radios can write when the template memory is empty."},
+        {"type": "fix", "text": "BTECH UV-PRO writes on firmware 0.9.6, with read-back and restore."},
+        {"type": "fix", "text": "Snapshots of a live radio reopen with the right radio model."},
+        {"type": "fix", "text": "Baofeng DM-32UV keeps the radio's TX admit setting on analog channels."},
+        {"type": "fix", "text": "Wouxun KG-935G family waits longer for each read."},
+        {"type": "fix", "text": "Hint for a Baofeng 5RH Pro whose display goes dark during programming."}
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.0.91",
+      "notes": [
+        {"type": "fix", "text": "Icom IC-41S reads accept the radio's model identifier."},
+        {"type": "fix", "text": "Yaesu FT-991A modes use CHIRP's names, so DATA-USB no longer stops a read."},
+        {"type": "fix", "text": "Baofeng 5RH Pro family retries a refused connection at the speed that answered."},
+        {"type": "fix", "text": "Kenwood TK-863G asks for a block again when the radio refuses it."},
+        {"type": "fix", "text": "The Wouxun volume hint also appears for \"Failed to read full block\"."}
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.0.90",
+      "notes": [
+        {"type": "fix", "text": "Yaesu FT-991 and FT-991A accept any receive frequency; a channel the radio cannot hold is skipped and listed while the write continues."},
+        {"type": "fix", "text": "Yaesu VX-3 channels can belong to several banks."},
+        {"type": "fix", "text": "AnyTone AT-778UV clears stale input before starting to program."}
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.0.89",
+      "notes": [
+        {"type": "fix", "text": "Yaesu FTX-1 keeps a stored channel it cannot erase and finishes the write, listing the kept channel."},
+        {"type": "feature", "text": "The Write settings bar stays pinned below the radio settings list."}
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.0.88",
+      "notes": [
+        {"type": "feature", "text": "Tabs reopen when NewChirp starts, and quitting asks first when a tab has unsaved changes or a transfer is running. A reopened radio tab must be read again before writing."},
+        {"type": "fix", "text": "TYT TH-9800 programming is paced and retried the way TYT's own software does it."}
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.0.87",
+      "date": "2026-12-06",
+      "evidence": ["desktop:0a1a19889", "doc:docs/PROJECT_STATE.md"],
+      "notes": [
+        {"type": "radio", "text": "Yaesu FT-991 support."},
+        {"type": "radio", "text": "Icom IC-41S: read-only support."},
+        {"type": "feature", "text": "Channel comments are kept per zone on radios with zones, such as the Baofeng 5RH Pro."},
+        {"type": "feature", "text": "CSV import accepts separate receive and transmit frequency and tone columns."},
+        {"type": "fix", "text": "AnyTone AT-778UV reads erased channels as empty."},
+        {"type": "fix", "text": "Kenwood TM-V71 live writes retry the read-back check."},
+        {"type": "fix", "text": "BTECH UV-PRO recovers from stray bytes and retries identification."}
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.0.86",
+      "notes": [
+        {"type": "radio", "text": "Baofeng K67 Pro: channel-table writes."},
+        {"type": "radio", "text": "AnyTone AT-D168UV: experimental read-only driver."},
+        {"type": "fix", "text": "MA1 A9305B scan-skip setting fixed, with read-only scan lists."},
+        {"type": "fix", "text": "Icom IC-41S connection timing and Radioddity GA-510 V2 connection order fixed."},
+        {"type": "fix", "text": "Hint for US-model Yaesu FT-857 and FT-817 radios."}
+      ]
+    },
+    {
+      "platform": "macos",
+      "version": "1.0.85",
+      "notes": [
+        {"type": "feature", "text": "Quick write skips routine write summaries while keeping every safety stop."},
+        {"type": "feature", "text": "Every write first saves a backup image of the radio, and Undo can restore it."},
+        {"type": "radio", "text": "Pxton PX-999S listed as an alias of the BF-T20FRS."},
+        {"type": "fix", "text": "UV-K5 family skips a programming cable's echo."},
+        {"type": "fix", "text": "A CSV with an unused 0.0 tone no longer stops a write."},
+        {"type": "fix", "text": "TH-350 receive tone 00 00 reads as no tone."}
+      ]
+    },
+
+    {
+      "platform": "windows",
+      "version": "1.0.94",
+      "notes": [
+        {"type": "fix", "text": "Yaesu FTX-1: writes no longer copy the VFO into memory 001, and all radio mode codes are kept."},
+        {"type": "fix", "text": "BTECH UV-PRO: the write read-back check ignores a flag the radio sets itself."},
+        {"type": "fix", "text": "The write-complete banner closes on its own."}
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.0.93",
+      "notes": [
+        {"type": "radio", "text": "New experimental Retevis RA89R driver."},
+        {"type": "radio", "text": "TIDRADIO TD-H9 GMRS is no longer experimental."},
+        {"type": "feature", "text": "Channels imported from CSV files or repeater searches are checked against the radio before upload, with an explanation for each one it cannot hold."},
+        {"type": "fix", "text": "Wouxun KG-UV8D tone writes, AnyTone 5888UV blank slots, Retevis RT-880G write pacing and Radioddity GA-510 V2 identification fixed."},
+        {"type": "fix", "text": "BTECH UV-PRO firmware 0.9.6 writes, and snapshots of a live radio reopen correctly."},
+        {"type": "fix", "text": "Icom IC-41S 12.5 kHz channels and Icom IC-7410 writes with an empty template memory."},
+        {"type": "fix", "text": "Baofeng DM-32UV keeps the radio's TX admit setting."}
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.0.91",
+      "notes": [
+        {"type": "fix", "text": "Icom IC-41S identifies correctly."},
+        {"type": "fix", "text": "Yaesu FT-991A modes use CHIRP's names, so DATA-USB no longer stops a read."},
+        {"type": "fix", "text": "Baofeng 5RH Pro family connection retry."},
+        {"type": "fix", "text": "Kenwood TK-863G asks for a block again when the radio refuses it."}
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.0.90",
+      "notes": [
+        {"type": "fix", "text": "Yaesu FT-991 and FT-991A accept any receive frequency; a channel the radio cannot hold is skipped and listed while the write continues."},
+        {"type": "fix", "text": "Yaesu VX-3 channels can belong to several banks."},
+        {"type": "fix", "text": "AnyTone AT-778UV clears stale input before starting to program."}
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.0.89",
+      "notes": [
+        {"type": "fix", "text": "Yaesu FTX-1 keeps a stored channel it cannot erase and finishes the write."},
+        {"type": "feature", "text": "The Write settings bar stays pinned below the radio settings list."}
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.0.88",
+      "date": "2026-12-06",
+      "evidence": ["desktop:01e7878ee", "doc:docs/PROJECT_STATE.md"],
+      "notes": [
+        {"type": "feature", "text": "Tabs reopen when NewChirp starts, and quitting asks first when a tab has unsaved changes."},
+        {"type": "fix", "text": "TYT TH-9800 programming is paced and retried the way TYT's own software does it."}
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.0.87",
+      "date": "2026-12-06",
+      "evidence": ["desktop:0568ae948", "doc:docs/PROJECT_STATE.md"],
+      "notes": [
+        {"type": "radio", "text": "Yaesu FT-991 support."},
+        {"type": "radio", "text": "Icom IC-41S: read-only support."},
+        {"type": "feature", "text": "Channel comments are kept per zone."},
+        {"type": "feature", "text": "CSV import accepts separate receive and transmit frequency and tone columns."},
+        {"type": "fix", "text": "AnyTone AT-778UV erased channels, Kenwood TM-V71 live-write read-back and BTECH UV-PRO stray-byte recovery."}
+      ]
+    },
+    {
+      "platform": "windows",
+      "version": "1.0.86",
+      "date": "2026-12-05",
+      "evidence": ["desktop:22370095c", "doc:docs/PROJECT_STATE.md"],
+      "notes": [
+        {"type": "radio", "text": "AnyTone AT-D168UV: experimental read-only driver."},
+        {"type": "radio", "text": "Baofeng K67 Pro: channel-table writes."},
+        {"type": "feature", "text": "Quick write, with a backup image saved before every write."},
+        {"type": "fix", "text": "MA1 A9305B, Icom IC-41S, Radioddity GA-510 V2 and Yaesu FT-857 fixes."}
+      ]
+    },
+
+    {
+      "platform": "linux",
+      "version": "1.0.87",
+      "notes": [
+        {"type": "feature", "text": "Quick write skips routine write summaries while keeping every safety stop."},
+        {"type": "feature", "text": "Every write first saves a backup image of the radio (the newest 20 are kept), and Undo can restore it."},
+        {"type": "radio", "text": "Pxton PX-999S listed as an alias of the BF-T20FRS."},
+        {"type": "fix", "text": "UV-K5 family skips a programming cable's echo."},
+        {"type": "fix", "text": "A spreadsheet CSV with an unused 0.0 tone no longer stops a write."},
+        {"type": "fix", "text": "TH-350 receive tone 00 00 reads as no tone."}
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "1.0.86",
+      "notes": [
+        {"type": "feature", "text": "Document tabs: open several radios or files at once and copy channels between them."},
+        {"type": "radio", "text": "Read-only profiles for the Moonraker Metis, QYT KT-780 Plus, Quansheng UV-K10 Pro and UV-K5 with IJV VN3 firmware."},
+        {"type": "radio", "text": "Baofeng UV-5RM Plus v2 is detected automatically."},
+        {"type": "fix", "text": "Retevis RA79 reads without the optional calibration blocks."},
+        {"type": "fix", "text": "Yaesu FTX-1 tone reads and memory tone codes fixed; FT-991A and FTX-1 writes find the CAT speed."},
+        {"type": "fix", "text": "The Cmd/Ctrl+T shortcut works, and the zone count ignores the empty spare zone."}
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "1.0.85",
+      "notes": [
+        {"type": "fix", "text": "Icom IC-41S sends the same start-up sequence as Icom's CS-41S software."},
+        {"type": "fix", "text": "Baofeng 5RH Pro retries short read blocks."},
+        {"type": "radio", "text": "Kenwood TK-359: experimental frequency-only writes."},
+        {"type": "fix", "text": "Yaesu FT-60: a write that only hears the cable's echo now explains the [MONI] --RX-- step."}
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "1.0.84",
+      "notes": [
+        {"type": "fix", "text": "A whole-number RX frequency filter matches the entire MHz; decimal filters stay exact."},
+        {"type": "fix", "text": "The channel table and filters stay visible when nothing matches."}
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "1.0.83",
+      "notes": [
+        {"type": "radio", "text": "CHIRP's alias models, such as the Radioddity QB25 and Baofeng UV-82III, are listed in the radio picker."},
+        {"type": "fix", "text": "TYT MD-UV380 is found again after its USB address changes during an update."},
+        {"type": "fix", "text": "List settings with out-of-range values are kept as-is instead of failing."},
+        {"type": "fix", "text": "Abbree AR-8118 connection sequence updated."}
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "1.0.82",
+      "notes": [
+        {"type": "fix", "text": "Yaesu FTX-1 writes fixed and verified by reading each memory back."},
+        {"type": "fix", "text": "TYT MD-UV380: GMRS and narrow channels upload with a supported tuning step."},
+        {"type": "fix", "text": "Wouxun KG-UV9D Plus family waits as long as the Wouxun software to identify."}
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "1.0.81",
+      "notes": [
+        {"type": "fix", "text": "NewChirp's own drivers now always take precedence over CHIRP's for the same radio in installed builds."}
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "1.0.80",
+      "notes": [
+        {"type": "radio", "text": "Updated CHIRP drivers, adding the BTECH UV-PRO, Kenwood TH-K20 and TM-D750, Yaesu FTM-150E and Zastone ZT-D9000."},
+        {"type": "fix", "text": "Kenwood TK-359 6.25 kHz channels, name order and TX display fixed."},
+        {"type": "fix", "text": "TYT MD-UV380 firmware-mode writes and Baofeng DM-32UV short reads fixed."},
+        {"type": "fix", "text": "CSV files whose rows are each wrapped in quotes now import."}
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "1.0.79",
+      "notes": [
+        {"type": "fix", "text": "Quansheng TK11 logs in the way the manufacturer's software does before uploading."},
+        {"type": "fix", "text": "Kenwood TK-350: 5 kHz channels and CTCSS tone writes."},
+        {"type": "fix", "text": "Baofeng UV-5RM Pro and 5RH Pro connect the way the manufacturer's software does."}
+      ]
+    },
+    {
+      "platform": "linux",
+      "version": "1.0.78",
+      "notes": [
+        {"type": "feature", "text": "Channels are decoded one at a time, so one unreadable slot is reported instead of failing the whole list."},
+        {"type": "feature", "text": "Bug reports can attach the radio image."},
+        {"type": "radio", "text": "Kenwood TK-350: experimental writes, with CTCSS tones kept."},
+        {"type": "fix", "text": "Baofeng UV-5RM Pro connection fallback, and the Find Repeaters results list scrolls on its own."}
+      ]
+    },
+
+    {
+      "platform": "android",
+      "version": "1.0.37",
+      "date": "2026-12-16",
+      "evidence": ["ledger:w-20261124-70d9"],
+      "notes": [
+        {"type": "fix", "text": "Baofeng UV-32 over Bluetooth: the module is unlocked before every read and write, and the connection is retried. An owner confirmed read, write and read-back after a power cycle."}
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.0.36",
+      "date": "2026-12-16",
+      "evidence": ["ledger:w-20261124-70d9"],
+      "notes": [
+        {"type": "fix", "text": "Baofeng UV-32 and related radios over Bluetooth: NewChirp prepares the radio's Bluetooth module the way Baofeng's own app does."}
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.0.34",
+      "date": "2026-12-06",
+      "evidence": ["ledger:w-20261206-0028"],
+      "notes": [
+        {"type": "fix", "text": "+ Channel opens a new channel in the first empty slot with a channel number you can change, and Cancel no longer adds a blank channel."}
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.0.33",
+      "date": "2026-12-05",
+      "evidence": ["ledger:w-20261205-101f"],
+      "notes": [
+        {"type": "fix", "text": "Programming cables with the newer Prolific PL2303GC chip are recognised."}
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.0.32",
+      "notes": [
+        {"type": "fix", "text": "Ferrite over Bluetooth sends the radio's PIN when a PIN-locked radio asks for it."}
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.0.31",
+      "notes": [
+        {"type": "radio", "text": "Radtel RT-950 Pro with Ferrite firmware: read and write over the radio's built-in Bluetooth."}
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.0.30",
+      "notes": [
+        {"type": "radio", "text": "CHIRP's alias models are listed in the radio picker."},
+        {"type": "fix", "text": "Driver fixes from the desktop app for the Baofeng 5RH Pro, Icom IC-41S, Kenwood TK-359, Yaesu FTX-1 and TYT MD-UV380."},
+        {"type": "fix", "text": "Baofeng UV-5R reads pause briefly after each acknowledgement."}
+      ]
+    },
+    {
+      "platform": "android",
+      "version": "1.0.29",
+      "date": "2026-11-29",
+      "evidence": ["ledger:w-20261128-ad06"],
+      "notes": [
+        {"type": "fix", "text": "TIDRADIO TD-BL1 Bluetooth adapter: fixed \"Operation not supported\" after connecting."}
+      ]
+    },
+
+    {
+      "platform": "ios",
+      "version": "1.0.24",
+      "date": "2026-12-16",
+      "evidence": ["ledger:w-20261202-dba0"],
+      "notes": [
+        {"type": "fix", "text": "Baofeng UV-32 and related radios over Bluetooth: NewChirp prepares the radio's Bluetooth module the way Baofeng's own app does."}
+      ]
+    },
+    {
+      "platform": "ios",
+      "version": "1.0.22",
+      "date": "2026-12-06",
+      "evidence": ["ledger:w-20261206-0028"],
+      "notes": [
+        {"type": "fix", "text": "+ Channel opens a new channel in the first empty slot with a channel number you can change, and Cancel no longer adds a blank channel."}
+      ]
+    },
+    {
+      "platform": "ios",
+      "version": "1.0.19",
+      "date": "2026-12-02",
+      "evidence": ["ledger:w-20261202-1326"],
+      "notes": [
+        {"type": "fix", "text": "Baofeng UV-5R reads pause briefly after each acknowledgement."}
+      ]
+    },
+    {
+      "platform": "ios",
+      "version": "1.0.18",
+      "date": "2026-11-29",
+      "evidence": ["ledger:w-20261128-ad06"],
+      "notes": [
+        {"type": "fix", "text": "TIDRADIO TD-BL1 Bluetooth adapter: fixed \"Operation not supported\" after connecting on iPhone and iPad."}
+      ]
+    }
+  ]
+}
