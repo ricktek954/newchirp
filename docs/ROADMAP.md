@@ -64,8 +64,6 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179707042509.9640.11418336673510784851@newchirp.net>`
 - **2026-12-14** BTECH UV-PRO (#w-20261214-36a3, enhancement, open): UV-PRO: noted editing channel-group names and reading/writing every group in one go as requests
   Ref: `mail:<179726833484.66289.6735315549122601148@newchirp.net>`
-- **2026-12-14** Icom IC-41S (#w-20261217-0527, enhancement, fix_committed): IC-41S: writing still off; will get in touch when it is ready to test
-  Ref: `mail:<179726838181.66478.12771561623084536052@newchirp.net>`
 - **2026-12-16** Baofeng BF-F8HP-PRO (#w-20261216-d04a, enhancement, fix_committed): Promised to email the reporter as soon as the Windows build with RadioReference CSV import is out
   Ref: `mail:<179744350264.87124.5129381489676515518@newchirp.net>`
 - **2026-12-16** BTECH UV-PRO (#w-20261217-7026, enhancement, open): UV-PRO: copying channels from the Frequency Reference lists into a channel group added to the list of requests
