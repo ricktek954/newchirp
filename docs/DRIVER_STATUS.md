@@ -114,7 +114,7 @@ Last updated: 2026-12-17
 | Icom ID-50 | `drivers/newchirp_icom_id50_id52.py` | Icom `IcomCloneFormat3` serial, 9600 8N1 | Yes, physical image verified | Disabled | Hidden | Experimental |
 | Icom ID-52 | `drivers/newchirp_icom_id50_id52.py` | Icom `IcomCloneFormat3` serial, 9600 8N1 | Yes, transport verified | Disabled | Hidden | Experimental |
 | Icom ID-5200 | `drivers/newchirp_icom_id5200.py` | Icom `IcomCloneFormat3` clone over USB, 9600 8N1, raw frames, 32-bit addresses, high-bit transform | 1000 memories + 4 call channels, groups as read-only banks; CS-5200 1.02 map, offline-tested | Disabled | Hidden | Experimental read-only |
-| Icom IC-41S | `drivers/newchirp_ic41s.py` | Legacy Icom clone serial, 9600 8N1 | Yes, hardware pending | Built from the CS-41S write capture (0x0100-0x197F, FB every 8 records); disabled until a NewChirp read works on hardware | Hidden | Experimental |
+| Icom IC-41S | `drivers/newchirp_ic41s.py` | Legacy Icom clone serial, 9600 8N1 | Yes, hardware-confirmed (matches CS-41S) | Experimental, enabled 2026-12-17: CS-41S normal-speed clone-in (E8 preamble, E3, 0x0100-0x197F, FB every 8 records, E5 with frame count); not yet confirmed on a radio | Hidden | Experimental |
 | Kenwood TM-D710P / TM-D710GP | `drivers/newchirp_tmd710.py` | CHIRP TM-D710/TM-D710G clone serial | Hardware-read via rear PC port on one TM-D710A | Hardware write succeeded with 8-character names | Stock driver | Identity compatibility; read-back pending |
 | Kenwood TM-V71A/E (clone mode) | `drivers/newchirp_tmv71.py` | MCP-2A clone serial, 8N1 RTS/CTS, probed baud, `0M PROGRAM` + 256-byte `R` blocks to 0x7EFF | Yes, replay-tested | Disabled | Body settings, Sky Command removed | Experimental read-only |
 | Alinco DR-735 (T/E/R/J) | Pinned CHIRP `alinco_dr735t.py` with `drivers/newchirp_alinco_dr735.py` | DR-735 Memory Editor serial, 38400 8N1, echoed `AL~` lines on the rear LEFT speaker jack | 1000 common + 414 extended channels, VFO/settings/DTMF blocks kept; replay-tested | 1000 common channels with per-model band check; extended channels read-only | Not exposed yet | Experimental; hardware pending |
@@ -3799,9 +3799,9 @@ Last updated: 2026-12-17
 - Image: model header `29280000`, map revision 1, 16-byte records. The
   radio clones `0x0000`-`0x197F` (6,528 bytes); CS-41S files are `0x7D80`
   bytes with zero padding. The driver accepts both.
-- Implemented: full-image read, RX frequency, exact split TX
-  frequency, eight-character names, empty channels, and channel-count-aware
-  memory bounds.
+- Implemented: full-image read, experimental write of `0x0100`-`0x197F`,
+  RX frequency, exact split TX frequency, eight-character names, empty
+  channels, scan skip, TX inhibit, and channel-count-aware memory bounds.
 - Preserved without editing: tone words, channel flag bits other than active
   and duplex, zone table, settings, scan lists, SelCall, and key assignments.
 - Evidence: official CS-41S Rev. 1.3 CPS ZIP SHA-256
@@ -3811,17 +3811,18 @@ Last updated: 2026-12-17
   populated sample ICF SHA-256
   `eb3dd05b5e4add4bcfeeddb6de8e86f1e2c6cdb2785469b71750891d608ddb9a`.
 - Driver SHA-256:
-  `63c9c6566c6b74bd17da63b592ee21b1ce039800bea22c27e3b9879c7fb3bb67`
-- Read/write state: read enabled; write path built from the CS-41S write
-  capture but disabled (`NEWCHIRP_WRITE_DISABLED`, Web Programmer
-  `readOnly`) until a NewChirp read has worked on the radio and the 9600
-  write and `Icom Inc.88` end frame are confirmed.
-- Hardware validation: none. Offline tests cover CPS image parsing, channel
-  editing, split operation, empty channels, model matching, and preservation
-  of unknown tone bytes.
-- Next milestone: a NewChirp read on the owner's radio compared with a
-  CS-41S read; then enable writing and verify one simplex and one split
-  channel after a power cycle.
+  `3a62afec391bbc49e9486282ff0d1c143ef904c848428fde02a56a854c5f94c8`
+- Read/write state: read enabled and hardware-confirmed; write enabled as
+  experimental (2026-12-17), following CS-41S's normal-speed clone-in
+  exactly. The Web Programmer profile is still `readOnly`.
+- Hardware validation: read confirmed (UID 1383, byte-identical to a
+  same-day CS-41S read; UID 1466 error-free). Write not yet tried on a
+  radio. Offline tests cover CPS image parsing, channel editing, split
+  operation, empty channels, model matching, preservation of unknown tone
+  bytes, and the write sequence against a fake radio.
+- Next milestone: an owner writes one changed simplex and one changed
+  split channel, power-cycles the radio, and reads both back; that
+  graduates the radio out of Experimental.
 - Website catalog: listed as experimental in New Experimental Radio Support.
 - First physical attempt (2026-11-28, ledger `w-20261128-ac5c`, mailbox
   UID 1090): the cable echoed the identify frame and the radio sent nothing.
@@ -3899,6 +3900,22 @@ Last updated: 2026-12-17
   bandwidth bit exists). `0x08` is set on every simplex and no repeater
   record; its meaning is unproven and it is preserved. The owner's backup
   round-trips byte for byte. Web Programmer decodes the same flags.
+- Write enabled (2026-12-17, ledger `w-20261217-0527`): Ghidra 12.2 on
+  `EX2928E.exe` (`1b47aae5...`) settled the two open questions.
+  The E5 suffix is the low byte of the E4 frame count as `%02X`
+  (`FUN_00434f34` state `0x0D`, counter `param_4[0x15]`; `FUN_004366a0`
+  checks the radio's the same way): 392 written frames give `88`, the
+  radio's 408 read frames `98`. The normal-speed write is the captured
+  transfer at 9600, preceded by CS-41S's fixed preamble (`FUN_00432f38`,
+  `0x432fac`-`0x4330f2`): `E8 29 28 00 00 01 '2' '7'` at 38400,
+  `E8 ... 55 '0' '1'` at 9600, `E8 ... 01 '2' '7'` at 38400, then E3 with
+  12 `FE` at 9600. The earlier note that the normal path discards its E8
+  frames was wrong; every CS-41S identify capture shows this preamble.
+  The driver sends exactly that, treats `FA` as a refusal (as CS-41S does),
+  and on local replay of the UID 1297 capture data produces the same
+  18,049 bytes of E4/E5 frames. These are the only E8 frames it sends;
+  the ADJ alignment form (`E8 29 28 01 00`) is never sent. Not yet
+  confirmed on a radio.
 
 ### Midland MXT295
 

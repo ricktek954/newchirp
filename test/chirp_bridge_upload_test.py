@@ -796,7 +796,7 @@ class UploadHandshakeTest(unittest.TestCase):
             "Ailunce_HD2",
             "AnyTone_AT-D878UVII_Plus",
             "Binqi_BQ-889_Analog_Probe",
-            "Connect_Systems_CS750", "Icom_IC-41S",
+            "Connect_Systems_CS750",
             "Icom_IC-F50V_F60V", "Icom_IC-F50V_F60V_Capture",
             "Icom_ID-50", "Icom_ID-52", "Icom_ID-5200",
             "Kenwood_TK-3401D",

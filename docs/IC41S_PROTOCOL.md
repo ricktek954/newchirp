@@ -54,17 +54,14 @@ FE x12  FE FE EE EF E3 29 28 00 00 FD     clone in (PC to radio)
 ```
 
 E4 data frames use other fill counts (`+0x18`, `+0x1C`; the speed setup sets
-`+0x18` to 0) and E5 has none. The static analysis found the `E8`
-speed-change frames in the same function built into a temporary string and
-discarded on the normal-speed path. The owner's captures (below) show
-CS-41S does send `E8` on the high-speed path; the normal-speed claim is
-still static-only, because no capture of CS-41S at normal speed exists.
-NewChirp sends the same E0/E2/E3 bytes (driver `_FillPipe`,
-`_id_query_with_model`) and leaves E4/E5 unchanged.
+both to 0) and E5 has none. The 2026-12-01 note that the normal-speed path
+builds its `E8` frames and discards them was wrong: see "E8 preamble"
+below. The speed setup stores them as the session's preamble (`+0x4C`,
+`FUN_00434afc`) at both speeds.
 
 The CPS serial settings are 9600 8N1 for normal cloning and 38400 8N1 for high
-speed. NewChirp uses normal speed only and never sends `E8` (see "E8 and
-clone speed"). The initial image reports model header `29280000`, map
+speed. NewChirp uses normal speed only. Its reads send no `E8`; its writes
+send CS-41S's fixed normal-speed `E8` preamble (see "E8 preamble"). The initial image reports model header `29280000`, map
 revision `1`, 16-byte ICF records, and a decoded image size of `0x7D80`
 bytes. That is the CS-41S file size, not the radio's: see "Clone size".
 
@@ -135,15 +132,46 @@ Resolved 2026-12-06 from the captures above:
 
 - The radio clones at 9600 without any `E8`: the ADJ session reads the full
   clone that way. High speed is optional, and NewChirp stays at 9600.
-- NewChirp never sends `E8`. It is the radio's adjustment command as well
-  as the speed switch, and its parameters other than `01` are alignment
-  registers; sending one by mistake could change the radio's calibration.
+- NewChirp's read sends no `E8` and has matched CS-41S byte for byte on the
+  owner's radio (UID 1383).
 - Neither DTR nor the fill decides whether the radio answers: ADJ holds DTR
   high and sends no fill, and the radio answers. The 1.0.84 failure fits the
   250 ms read timeout. Since 1.0.86 the driver clears DTR as CS-41S does and
   waits 1 s (`NEWCHIRP_READ_TIMEOUT`); either change alone may be enough.
 - The radio ignores the second model word in requests: CS-41S sends
   `29 28 00 00`, ADJ sends `29 28 01 00`, and both get the clone.
+
+## E8 preamble (EX2928E.exe, 2026-12-17)
+
+Ghidra 12.2 on `EX2928E.exe` (SHA-256 `1b47aae5…`), disassembly of
+`FUN_00432f38` at `0x432fac`-`0x4330f2`. It is called as
+`FUN_00432f38(session, high_speed, 0, direction)`: identify
+(`FUN_004332fc`) passes speed 0 and direction 0, clone-out
+(`FUN_00433190`) the user's speed and 0, clone-in (`FUN_00433230`) the
+user's speed and 1. The format arguments are the model word `0x2928`, 0,
+and two ASCII digits pushed as immediates:
+
+```text
+38400  FE x20 EE EF E8 29 28 00 00 01 '2' '7' FD      always
+ 9600  FE FE  EE EF E8 29 28 00 00 55 '0' d   FD      d = '1' clone-in
+normal speed:
+38400  FE x20 EE EF E8 29 28 00 00 01 '2' '7' FD      then 9600, 12 FE fill
+high speed:
+ 9600  FE x20 EE EF E8 29 28 00 00 01 '0' '9' FD      then 38400, 48 FE fill
+```
+
+Every capture agrees: identify sessions show the normal form with `'0' '0'`,
+and the write capture's last three sessions the high-speed form with
+`'0' '1'`. The radio answers none of these frames. `01` selects the clone
+speed (`'2' '7'` 9600, `'0' '9'` 38400) and `55` the direction. They carry
+model word `0000`; the ADJ program's alignment registers use
+`29 28 01 00`, and NewChirp never sends that form.
+
+For a write NewChirp sends the normal-speed preamble with `'0' '1'`,
+exactly as CS-41S does at normal speed, then E3 at 9600. It waits 0.2 s
+after each frame (CS-41S reopens the port for each, about 0.19 s apart in
+the captures) and discards the echo. Reads stay without a preamble, as
+they work on hardware.
 
 ## Clone size
 
@@ -180,19 +208,36 @@ identify passes (E8 speed probes, then E0/E1 at 9600) and the write:
 - **Pacing:** after E3 and after every eighth E4 the PC waits for the
   radio's single `FB` byte. The cable echoes everything; echoed frames never
   contain `FB`, because E4 data is ASCII hex.
-- **End frame:** the PC sends `Icom Inc.88`; the radio's own clone ends
-  with `Icom Inc.98`. Neither is a plain sum or XOR of the data. CHIRP's
-  other Icom drivers use a fixed suffix per model, but one capture cannot
-  prove `88` is fixed.
-- **Speed:** CS-41S wrote at 38400 after its E8 switch. NewChirp stays at
-  9600 and never sends E8; whether the radio accepts E3 at 9600 is not yet
-  shown. If no `FB` follows E3, NewChirp stops before sending any data.
+- **End frame:** `FEFE EE EF E5 "Icom Inc." %02X FD`, where the two hex
+  digits are the low byte of the number of E4 frames in the transfer
+  (`FUN_00434f34` state `0x0D` formats the counter `param_4[0x15]`, which
+  it increments per E4; `FUN_004366a0` checks the radio's E5 the same
+  way). 392 frames written give `88`; the radio's 408-frame clone gives
+  `98`, which is why every read ends `Icom Inc.98` even when the data
+  differs (UIDs 1269, 1383). So `88` is fixed for this write range, and the
+  driver computes it from the frame count.
+- **Answers:** after E3 and each group CS-41S reads bytes until `FB`; `FA`
+  stops the transfer with an error (states `0x0A`/`0x0C`). The final
+  `FE FE EF EE E6 00 FD` means success; anything else is an error (state
+  `0x0E`). CS-41S allows 2 s per answer; NewChirp waits 3 s.
+- **Speed:** CS-41S wrote at 38400 in the capture because the owner's copy
+  is set to high speed. Its normal-speed write is the same transfer at 9600
+  after the normal preamble (see "E8 preamble"); NewChirp uses that. If no
+  `FB` follows E3, NewChirp stops before sending any data.
+- **Header bytes:** CS-41S rebuilds the image from its document, so it
+  wrote zeros at `0x0100`-`0x0107` and `0x010A`-`0x010B`, where the radio's
+  own clone holds `ICOM Inc` and `29 28`; later reads show the radio's
+  values again. `0x0141` and `0x0148`-`0x014A` change with radio use.
+  NewChirp writes back what it read (or what a CS-41S file holds).
 
-The driver's write path (`_upload`) produces the same 392 E4 frames and E5
-frame as the capture, byte for byte, when given the captured data (checked
-locally 2026-12-06; the capture and image are private and not committed).
-Writing stays disabled until a NewChirp read has worked on the radio and
-the 9600 write and `88` suffix are confirmed.
+Replay check (2026-12-17): given the captured data, the driver's E4 and E5
+frames equal the capture's 18,049 bytes exactly, and its preamble equals
+the capture's identify preamble except for the direction digit, which
+matches the write session's `'0' '1'`. The capture and image are private
+and not committed.
+
+Writing is enabled as experimental from 2026-12-17. It has not been
+confirmed on a radio.
 
 ## Image layout
 
@@ -225,17 +270,16 @@ and eight-character private-channel names.
 
 ## Validation limits
 
-Physical evidence so far: the owner's CS-41S backup (UID 1159) and the
-2026-12-05 serial captures of CS-41S and CS-41S ADJ reading the radio and of
-CS-41S writing it (UID 1297). No NewChirp read has completed on hardware
-yet. The driver is experimental; its write path is built but disabled.
+Physical evidence so far: the owner's CS-41S backup (UID 1159), the
+2026-12-05 serial captures of CS-41S and CS-41S ADJ reading the radio and
+of CS-41S writing it (UID 1297), and a NewChirp read that matched a
+same-day CS-41S read byte for byte (UID 1383; error-free read on the
+Windows update, UID 1466). No NewChirp write has been tried on a radio.
 
 Next steps:
 
-1. A NewChirp read on the owner's radio (macOS 1.0.86+ for the 1 s wait;
-   the next builds for the clone-size fix), compared with a CS-41S read
-   made the same day.
-2. Done (UID 1297): the CS-41S write capture gave the range, pacing and
-   acknowledgements.
-3. Then enable writing, change one simplex and one split channel, and
-   verify both with a readback after a power cycle.
+1. Done (UID 1383): NewChirp read equals CS-41S read (0x0000-0x197F).
+2. Done (UID 1297, EX2928E.exe): range, pacing, answers, E8 preamble and
+   end frame.
+3. Write enabled (experimental, 2026-12-17). Change one simplex and one
+   split channel, write, power-cycle, and verify both with a readback.
