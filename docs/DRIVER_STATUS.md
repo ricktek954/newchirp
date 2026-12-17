@@ -125,6 +125,7 @@ Last updated: 2026-12-17
 | Retevis MA1 model A9305B | `drivers/newchirp_retevis_ma1_a9305b.py` | TYT addressed blocks, 9600 then 57600 8N1 | 1,000 channels | Yes, offline-tested | Hidden | Experimental |
 | Retevis RA89 | `drivers/newchirp_ra89.py` | OEM addressed blocks, 57,600 8N1, DTR/RTS on | 200 channels + core settings | Yes, offline-tested | Core settings and startup text | Experimental |
 | Retevis RA89R | `drivers/newchirp_ra89r.py` | OEM encoded frames with LRC, 57,600 8N1, DTR/RTS on, 512-byte blocks | 200 channels | Yes, offline-tested; whole 0x2F80 image like the CPS | None yet | Experimental |
+| Retevis NR40 | `drivers/newchirp_retevis_nr40.py` | RDTP frames (CHIRP HA1G family) from RetevisCps Client V1.3.8, 115200 8N1, CRC-16/ARC; handshake with blank model + empty read password, 17 region reads, exit type 0x6F | 128 channels (analog FM/NFM with CTCSS/DCS; DMR shown with color code, slot, contact, RX group as read-only extras), offline-tested only | Disabled | Hidden | Experimental read-only |
 | TYT TH-9800 | Pinned CHIRP `th9800.py` with `drivers/newchirp_th9800_compat.py` | TYT clone serial, 38400 8N1 | Reserved tone values no longer abort the read; handshake and block ACK paced and retried as TYT's CPS does | Stock CHIRP block format, CPS retry policy | Stock CHIRP driver (handshake retried) | Experimental compatibility override |
 | Icom ID-4100 / ID-5100 | Pinned CHIRP `id5100.py` with `drivers/newchirp_icom_id5100_tone_compat.py` | Icom clone serial | DTCS(T), pocket-beep TSQL/DTCS and undefined tone values no longer abort the read | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Yaesu FT-70D | Pinned CHIRP `ft70.py` with `drivers/newchirp_ft70_compat.py` | Yaesu clone serial, 38400 8N1 | Read resyncs on the `AH51G` ID block; checksum failures explain recovery | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
@@ -536,6 +537,44 @@ Last updated: 2026-12-17
   read-only, any well-formed identification.
 - Hardware: none. Next milestone: an owner's read; compare channels and
   names with the radio, record the fingerprint, then decide on writes.
+
+### Retevis NR40 (UHF DMR/analog, 128 channels)
+
+- Driver: `drivers/newchirp_retevis_nr40.py` (SHA-256 3fed8b38...),
+  ID `Retevis_NR40`. Read-only (`NEWCHIRP_WRITE_DISABLED`), radio settings
+  hidden. Ledger `w-20261217-d31c`; protocol notes in
+  `docs/RETEVIS_NR40_PROTOCOL.md`; offline tests in
+  `test/retevis_nr40_driver_test.py`.
+- Source: Retevis's official `NR40-Programming-Software.zip` (SHA-256
+  `c7bf6f9a...`), the multi-model .NET 8 "RetevisCps Client V1.3.8"
+  (`RetevisCps_Client_V1.3.8_X86.exe`, SHA-256 `7b80afb8...`), unpacked
+  from its single-file bundle and decompiled (`CpsHelper.dll` SHA-256
+  `0e7af4a4...`, class `NR40Cps` on `RDTP_RRCP_ReadAndWrite`). Static only
+  (E1) plus synthetic replay (E2).
+- Family: same RDTP frame and CRC as pinned CHIRP's `retevis_ha1g.py`
+  (hardware-proven for the HA1G); the NR40 handshake body, region types and
+  channel layout are its own, so no existing driver could be reused.
+- Read: handshake (type 0, 32 zero bytes + 00 + 8-byte empty read password,
+  reply must carry "NR40"), then the CPS's 17 region reads in its order,
+  then the exit frame (type 0x6F). Image = the CPS's `NewProgramData`
+  layout (191,550 bytes); returned region lengths go in image metadata.
+- Owner evidence: CPS-saved codeplug JSON from the radio (mailbox INBOX
+  UID 445, SHA-256 `c70bfb80...`; firmware V2.01.07BB, 400-470 MHz, 5
+  channels). It is a decoded table, not a raw image; the test fixtures use
+  the CPS encoder's field packing with synthetic values instead.
+- Write policy: disabled. The CPS rewrites 16 regions with lengths from
+  record counters, and its zone (292 vs 296 bytes) and settings (420 vs
+  436 bytes) lengths disagree with its own structures.
+- Known limitations: zones, scan lists, contacts, RX groups and settings
+  are not decoded; read passwords are not supported (reported as an
+  error); power watts are nominal (CPS shows only Low/High).
+- Web Programmer: `retevis-nr40`, Web Serial 115200 8N1, same RDTP
+  handshake and reads, read-only.
+- Hardware: none. Next milestone: an owner's read; compare channel names,
+  frequencies, tones, type, color code and slot with the radio and the CPS,
+  and record the returned region lengths from the image metadata. Then
+  plan writes (an OEM write capture would settle the zone/settings
+  lengths).
 
 ### Quansheng UV-K10 Pro (999 channels, APRS)
 
