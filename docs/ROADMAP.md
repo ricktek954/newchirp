@@ -52,7 +52,7 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179646331958.10565.3817764581081336877@newchirp.net>`
 - **2026-12-06** NewChirp Desktop (#w-20261206-d2f3, enhancement, open): Noted the suggestion to change a channel value directly in the table row
   Ref: `mail:<179655459992.82996.8585676207810414262@newchirp.net>`
-- **2026-12-06** NewChirp Website (#w-20261217-dad3, enhancement, fix_committed): Said a public change log would be useful and promised to look at adding one to the website
+- **2026-12-06** NewChirp Website (#w-20261217-dad3, enhancement, open): Said a public change log would be useful and promised to look at adding one to the website
   Ref: `mail:<179658544590.7002.9163909071023845956@newchirp.net>`
 - **2026-12-09** Quansheng UV-K5 (F4HWN 4.x) (#w-20261201-726a, enhancement, fix_committed): F4HWN v4.3 (second owner): added the report to the v4.3 request; will say when it is supported
   Ref: `mail:<179683373677.77057.15359302261454636794@newchirp.net>`
@@ -99,7 +99,7 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261217-ccfa, open, normal): Bluetooth programming on desktop (Windows/macOS/Linux)
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Web Programmer and desktop (#w-20261204-8025, fix_committed, normal): Expert mode: skip write confirmations, with a visible indicator
-- NewChirp Website (#w-20261217-dad3, fix_committed, normal): Public change log / release notes page
+- NewChirp Website (#w-20261217-dad3, open, normal): Public change log / release notes page
 - Pxton PX-999S (#w-20261201-7003, experimental, normal): Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed
 - Quansheng UV-K10 Pro (#w-20261217-1158, fix_committed, normal): Import/export Quansheng CPS .dat backups
 - Quansheng UV-K5 (F4HWN 4.x) (#w-20261201-726a, fix_committed, normal): F4HWN v4.3 on UV-K5 is read-only (no profile); egzumer profile refuses it

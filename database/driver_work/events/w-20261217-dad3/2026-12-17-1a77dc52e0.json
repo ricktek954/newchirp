@@ -1,9 +1,0 @@
-{
-  "created_at": "2026-12-17 19:41:56",
-  "details": "",
-  "event_type": "fix",
-  "external_ref": "desktop:fb9164603",
-  "item": "w-20261217-dad3",
-  "occurred_at": "2026-12-17",
-  "summary": "Change log: scripts/export_changelog.py + docs/changelog_notes.json produce the website's catalog/changelog.json (42 releases: macOS 1.0.85-1.0.96, Windows 1.0.86-1.0.94, Linux 1.0.78-1.0.87, Android 1.0.29-1.0.37, iOS 1.0.18-1.0.24); /changelog page on web branch changelog (web:d146b97). Not deployed."
-}
