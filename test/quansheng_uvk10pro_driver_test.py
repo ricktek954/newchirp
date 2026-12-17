@@ -1,14 +1,17 @@
-"""Offline tests for the read-only Quansheng UV-K10 Pro driver.
+"""Offline tests for the Quansheng UV-K10 Pro driver.
 
 The fake radio answers as Quansheng's CPS "UV-K10 Pro 0.57" expects
 (docs/QUANSHENG_UVK10PRO_PROTOCOL.md): XOR-masked AB CD ... DC BA frames,
-connect 700 -> 701, read 707 -> 708 with up to 128 data bytes.
+connect 700 -> 701, read 707 -> 708 with up to 128 data bytes, write
+709 -> 710 with a 128-byte data field, reboot 1501. Offline only: none of
+this proves the radio accepts a write.
 """
 
 import importlib.util
 from pathlib import Path
 import struct
 import sys
+import tempfile
 import unittest
 
 from chirp_test_source import chirp_source
@@ -54,11 +57,15 @@ def _image():
 
 
 class FakeK10:
-    def __init__(self, image=None, params=0, password=0, silent=False):
+    def __init__(self, image=None, params=0, password=0, silent=False,
+                 ignore_writes=False):
         from newchirp_quansheng_uvk10pro_mod import make_frame, parse_frame
         self.make_frame, self.parse_frame = make_frame, parse_frame
         self.image = image or _image()
         self.params, self.password, self.silent = params, password, silent
+        self.ignore_writes = ignore_writes
+        self.image = bytearray(self.image)
+        self.written = []
         self.rx = bytearray()
         self.requests = []
         self.timeout = 0.05
@@ -82,6 +89,17 @@ class FakeK10:
             reply = struct.pack("<HHIH2s", 708, 8 + length, address, length,
                                 b"\0\0") + self.image[address:address + length]
             self.rx.extend(self.make_frame(reply))
+        elif msg == 709:
+            msg_len, address, length, advance, _rsv, magic = \
+                struct.unpack_from("<HIHBBI", body, 2)
+            assert (msg_len, advance, magic) == (12, 0, self.magic)
+            assert len(body) == 4 + 12 + 128 and 0 < length <= 128
+            self.written.append((address, length))
+            if self.ignore_writes:
+                return len(data)
+            self.image[address:address + length] = body[16:16 + length]
+            self.rx.extend(self.make_frame(struct.pack("<HHI", 710, 4,
+                                                       address)))
         return len(data)
 
     def read(self, size):
@@ -157,15 +175,128 @@ class UVK10ProTest(unittest.TestCase):
         with self.assertRaisesRegex(Exception, "did not answer"):
             self._read(FakeK10(silent=True))
 
-    def test_read_only(self):
-        self.assertTrue(self.radio_class.NEWCHIRP_WRITE_DISABLED)
+    def setUp(self):
+        mod = sys.modules[self.radio_class.__module__]
+        self._delays = mod.PRE_REBOOT_DELAY, mod.POST_REBOOT_DELAY
+        mod.PRE_REBOOT_DELAY = mod.POST_REBOOT_DELAY = 0
+
+    def tearDown(self):
+        mod = sys.modules[self.radio_class.__module__]
+        mod.PRE_REBOOT_DELAY, mod.POST_REBOOT_DELAY = self._delays
+
+    def _write(self, radio, serial):
+        radio.set_pipe(serial)
+        radio.sync_out()
+        return [struct.unpack_from("<H", b)[0] for b in serial.requests]
+
+    def test_write_follows_cps_write_channel(self):
+        self.assertFalse(getattr(self.radio_class, "NEWCHIRP_WRITE_DISABLED",
+                                 False))
+        self.assertTrue(self.radio_class.get_prompts().experimental)
         radio = self._read(FakeK10())
-        features = radio.get_features()
-        self.assertEqual(features.memory_bounds, (1, 999))
-        with self.assertRaisesRegex(Exception, "read-only"):
-            radio.sync_out()
-        with self.assertRaisesRegex(Exception, "read-only"):
-            radio.set_memory(radio.get_memory(1))
+        mem = radio.get_memory(10)
+        mem.name = "PMR 2"
+        mem.freq = 446_018_750
+        radio.set_memory(mem)
+
+        serial = FakeK10()
+        msgs = self._write(radio, serial)
+        self.assertEqual(msgs[0], 700)
+        self.assertEqual(msgs[-1], 1501)
+        self.assertEqual(set(msgs[1:-1]), {709})
+        # Every used channel as one 64-byte write, then the 1024-byte
+        # table in eight 128-byte writes; nothing else.
+        self.assertEqual(serial.written,
+                         [(0, 64), (3 * 64, 64), (9 * 64, 64), (10 * 64, 64),
+                          (11 * 64, 64)] +
+                         [(FLAG_ADDR + n, 128) for n in range(0, 1024, 128)])
+        self.assertEqual(bytes(serial.image[FLAG_ADDR + 999:FLAG_ADDR + 1024]),
+                         bytes(range(7)) + b"\xFF" * 18)
+        # The stale record behind an empty slot is not rewritten.
+        self.assertIn(b"GHOST", bytes(serial.image[12 * 64:13 * 64]))
+
+        again = self._read(serial)
+        tenth = again.get_memory(10)
+        self.assertEqual((tenth.freq, tenth.name, tenth.tmode, tenth.ctone,
+                          tenth.mode, str(tenth.power), tenth.skip),
+                         (446_018_750, "PMR 2", "TSQL", 100.0, "NFM", "Low",
+                          "S"))
+        for number in (1, 4, 11, 12):
+            self.assertEqual(again.get_raw_memory(number),
+                             radio.get_raw_memory(number))
+
+    def test_new_and_deleted_channels(self):
+        radio = self._read(FakeK10())
+        mem = radio.get_memory(500)
+        mem.empty = False
+        mem.freq = 145_500_000
+        mem.duplex, mem.offset = "split", 435_500_000
+        mem.tmode, mem.cross_mode = "Cross", "DTCS->Tone"
+        mem.dtcs, mem.dtcs_polarity, mem.ctone = 754, "RN", 63.0
+        mem.mode, mem.name = "AM", "SAT"
+        radio.set_memory(mem)
+        radio.erase_memory(4)
+
+        serial = FakeK10()
+        self._write(radio, serial)
+        self.assertNotIn((3 * 64, 64), serial.written)
+        self.assertIn((499 * 64, 64), serial.written)
+        self.assertEqual(serial.image[FLAG_ADDR + 3], 0xFF)
+        self.assertEqual(serial.image[FLAG_ADDR + 499], 2)
+        record = bytes(serial.image[499 * 64:500 * 64])
+        self.assertEqual(struct.unpack_from("<II", record, 0),
+                         (14_550_000, 29_000_000))
+        # direction +, TX DCS 754 inverted, RX CTCSS 63.0, AM, high power,
+        # squelch 4, scan list 1 (skip off)
+        self.assertEqual((record[0x0A], record[0x0B], record[0x0C],
+                          record[0x15], record[0x10], record[0x16],
+                          record[0x17]), (1, 3, 1, 1, 1, 0, 4))
+        self.assertEqual(struct.unpack_from("<II", record, 0x28),
+                         (630, 0o754))
+        self.assertEqual(record[24:40], b"SAT".ljust(16, b"\0"))
+
+        again = self._read(serial)
+        self.assertTrue(again.get_memory(4).empty)
+        new = again.get_memory(500)
+        self.assertEqual((new.freq, new.duplex, new.offset, new.mode),
+                         (145_500_000, "+", 290_000_000, "AM"))
+
+    def test_rejects_out_of_band_and_stops_without_reply(self):
+        radio = self._read(FakeK10())
+        mem = radio.get_memory(1)
+        mem.freq = 80_000_000
+        self.assertTrue(radio.validate_memory(mem))
+        with self.assertRaises(Exception):
+            radio.set_memory(mem)
+        serial = FakeK10(ignore_writes=True)
+        with self.assertRaisesRegex(Exception, "did not confirm"):
+            self._write(radio, serial)
+        self.assertEqual(len(serial.written), 1)
+        self.assertNotIn(1501, [struct.unpack_from("<H", b)[0]
+                                for b in serial.requests])
+
+    def test_opens_cps_dat_backup(self):
+        dat = bytearray(b"\xFF" * 880640)
+        dat[:0x11400] = _image()
+        dat[FLAG_ADDR + 999:FLAG_ADDR + 1024] = bytes(range(7)) + b"\xFF" * 18
+        self.assertTrue(self.radio_class.match_model(bytes(dat), "x.dat"))
+        self.assertFalse(self.radio_class.match_model(_image(), "x.img"))
+        self.assertFalse(self.radio_class.match_model(bytes(dat[:-1]),
+                                                      "x.dat"))
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "UV-K10 Pro.dat"
+            path.write_bytes(bytes(dat))
+            radio = self.directory.get_radio_by_image(str(path))
+            self.assertIsInstance(radio, self.radio_class)
+            self.assertEqual(radio.get_memory(10).name, "PMR1")
+            serial = FakeK10()
+            self._write(radio, serial)
+            # Only channels and the table go to the radio, never the
+            # .dat's settings regions.
+            self.assertTrue(all(a < FLAG_ADDR + 1024
+                                for a, _length in serial.written))
+
+    def test_read_sends_only_reads(self):
         serial = FakeK10()
         self._read(serial)
         self.assertFalse([b for b in serial.requests

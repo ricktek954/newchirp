@@ -2539,7 +2539,8 @@ class _NewChirpHomeState extends State<NewChirpHome> {
   Future<void> _openLibraryFile() async {
     const type = XTypeGroup(
       label: 'CHIRP images, CSV, or MOTOTRBO XML',
-      extensions: ['csv', 'img', 'icf', 'itm', 'd72', 'xml'],
+      // 'dat': Quansheng UV-K10 Pro CPS backups, recognised by the driver.
+      extensions: ['csv', 'img', 'icf', 'itm', 'd72', 'xml', 'dat'],
     );
     final file = await openFile(acceptedTypeGroups: const [type]);
     if (file == null) return;

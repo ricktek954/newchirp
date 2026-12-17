@@ -5,7 +5,7 @@
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 
-"""Quansheng UV-K10 Pro (999 channels), read-only.
+"""Quansheng UV-K10 Pro (999 channels).
 
 Transport and layout recovered from Quansheng's own CPS, "UV-K10 Pro
 0.57" (docs/QUANSHENG_UVK10PRO_PROTOCOL.md):
@@ -17,13 +17,17 @@ Transport and layout recovered from Quansheng's own CPS, "UV-K10 Pro
   password flag, parameter version)
 - read: message 707 (u32 address, u16 length <= 128, magic) -> 708
   (address, length, data)
+- write: message 709 (u32 address, u16 length, magic, 128 data bytes) ->
+  710; then message 1501 reboots the radio
 - channel-in-use table at 0x11000 (999 bytes, band index 0-6, FF empty);
   64-byte channel records from 0x0000
 
 The CPS reads only the channels the table marks, so this driver does the
 same and stores a 0x11400-byte image (channels and table; everything else
-FF). Writing stays disabled until an owner's read has been checked
-against the radio.
+FF). Writing (experimental) follows the CPS's WriteChannel(): every
+channel the table marks, one 64-byte write each, then the 1024-byte table,
+then a reboot. Nothing outside 0x00000-0x113FF is written. A CPS backup
+(.dat, the CPS's raw 880,640-byte memory image) opens as an image.
 """
 
 import random
@@ -47,11 +51,20 @@ MSG_CONN_REQ = 700
 MSG_CONN_RSP = 701
 MSG_READ_REQ = 707
 MSG_READ_RSP = 708
+MSG_WRITE_REQ = 709
+MSG_WRITE_RSP = 710
+MSG_REBOOT_REQ = 1501
 
 CHANNELS = 999
 RECORD_SIZE = 64
 FLAG_ADDR = 0x11000
 IMAGE_SIZE = 0x11400
+# The CPS writes the in-use table as 1024 bytes: 999 channel bytes, the
+# seven VFO band indices 0-6 (GetChannelFlagParam) and FF padding.
+FLAG_WRITE_SIZE = 1024
+FLAG_TAIL = bytes(range(7)) + b"\xFF" * (FLAG_WRITE_SIZE - CHANNELS - 7)
+# main.CpsData: the CPS's whole memory image, saved as-is as a .dat file.
+DAT_SIZE = 880640
 BLOCK = 128
 EXPECTED_PARAMS_VERSION = 0
 
@@ -59,6 +72,12 @@ CONNECT_ATTEMPTS = 3
 CONNECT_TIMEOUT = 1.0
 READ_ATTEMPTS = 2
 READ_TIMEOUT = 2.0
+# protocol_struct.Write(): one attempt, 1 s for the 710 reply.
+WRITE_ATTEMPTS = 1
+WRITE_TIMEOUT = 1.0
+# wfm_progress: Thread.Sleep(1000), reboot, Thread.Sleep(500).
+PRE_REBOOT_DELAY = 1.0
+POST_REBOOT_DELAY = 0.5
 
 # Util.IsValidFreq in the CPS; the in-use table stores the index.
 BANDS = [(25_000_000, 76_000_000), (108_000_000, 136_000_000),
@@ -78,6 +97,18 @@ ENCRYPT_CHOICES = ["Off"] + ["%i" % n for n in range(1, 11)]
 APRS_PTT_CHOICES = ["Off", "Start", "End"]
 APRS_TX_CHOICES = ["Current channel"] + ["%i" % n for n in range(1, 9)]
 SQUELCH_CHOICES = ["%i" % n for n in range(0, 10)]
+# param_string.CtcssString / DcsString in the CPS: CHIRP's 50 tones plus
+# 63.0 Hz, and 107 DCS codes.
+CTCSS_TONES = [63.0] + list(chirp_common.TONES)
+DCS_CODES = [
+    17, 23, 25, 26, 31, 32, 36, 43, 47, 50, 51, 53, 54, 65, 71, 72, 73, 74,
+    114, 115, 116, 122, 125, 131, 132, 134, 143, 145, 152, 155, 156, 162,
+    165, 172, 174, 205, 212, 223, 225, 226, 243, 244, 245, 246, 251, 252,
+    255, 261, 263, 265, 266, 271, 274, 306, 311, 315, 325, 331, 332, 343,
+    346, 351, 356, 364, 365, 371, 411, 412, 413, 423, 431, 432, 445, 446,
+    452, 454, 455, 462, 464, 465, 466, 503, 506, 516, 523, 526, 532, 546,
+    565, 606, 612, 624, 627, 631, 632, 645, 654, 662, 664, 703, 712, 723,
+    731, 732, 734, 743, 754]
 
 
 def crc16_x25(data):
@@ -227,17 +258,65 @@ def _read_range(radio, image, start, length, status=None):
             radio.status_fn(status)
 
 
+def write_block(radio, address, data):
+    """One 709 write as protocol_struct.Write() sends it.
+
+    The data field is always 128 bytes (zero padded) and the header's
+    length field is 12, exactly as the CPS's MSG_CALMS_ParaWriteReq. The
+    CPS sends it once and accepts any 710 reply; so does this driver.
+    """
+    if not 0 < len(data) <= BLOCK:
+        raise errors.RadioError("Internal error: bad write length %i."
+                                % len(data))
+    body = struct.pack("<HHIHBBI", MSG_WRITE_REQ, 12, address, len(data),
+                       0, 0, radio._magic) + bytes(data).ljust(BLOCK, b"\x00")
+    reply, _heard = _exchange(radio, body, MSG_WRITE_RSP, WRITE_TIMEOUT,
+                              WRITE_ATTEMPTS)
+    if reply is None:
+        raise errors.RadioError(
+            "The %s did not confirm the write at address 0x%05x. The radio "
+            "may hold a mix of old and new channels: read it again, check, "
+            "and write once more." % (radio.MODEL, address))
+
+
+def reboot(radio):
+    body = struct.pack("<HH", MSG_REBOOT_REQ, 0)
+    radio.pipe.write(make_frame(body))
+
+
 def _dcs_code(value):
     return int("%o" % (value & 0x1FF))
 
 
+def _dcs_value(code):
+    # cps_convert.conver_qt_dcs: the three octal digits as a number
+    return int(str(code), 8)
+
+
+def band_index(freq_10hz):
+    """GetChnFreqRang(): first of the seven bands holding the frequency."""
+    for index, (low, high) in enumerate(BANDS):
+        if low // 10 <= freq_10hz <= high // 10:
+            return index
+    return None
+
+
+def is_dat_image(data):
+    """True for a UV-K10 Pro CPS .dat backup (raw CpsData)."""
+    if len(data) != DAT_SIZE:
+        return False
+    table = data[FLAG_ADDR:FLAG_ADDR + FLAG_WRITE_SIZE]
+    if table[CHANNELS:] != FLAG_TAIL:
+        return False
+    return all(b < 7 or b == 0xFF for b in table[:CHANNELS])
+
+
 @directory.register
 class QuanshengUVK10Pro(chirp_common.CloneModeRadio):
-    """Quansheng UV-K10 Pro (CPS 0.57), read-only."""
+    """Quansheng UV-K10 Pro (CPS 0.57); channel writing is experimental."""
     VENDOR = "Quansheng"
     MODEL = "UV-K10 Pro"
     BAUD_RATE = 38400
-    NEWCHIRP_WRITE_DISABLED = True
     WANTS_DTR = False
     WANTS_RTS = False
 
@@ -245,20 +324,27 @@ class QuanshengUVK10Pro(chirp_common.CloneModeRadio):
     def get_prompts(cls):
         prompts = chirp_common.RadioPrompts()
         prompts.experimental = (
-            "NewChirp's UV-K10 Pro support is new and read-only. The "
-            "connection and channel layout come from Quansheng's own "
-            "programming software (UV-K10 Pro 0.57) and have not been "
-            "checked on a radio yet. Please compare a few channels with the "
-            "radio after reading and send a report.")
+            "NewChirp's UV-K10 Pro support is new. Reading has been checked "
+            "on radios; writing channels follows Quansheng's own programming "
+            "software (UV-K10 Pro 0.57) but has not yet been confirmed on a "
+            "radio. Save a backup (Quansheng CPS .dat or a NewChirp image) "
+            "before writing. Only channels are written; radio settings, "
+            "scan lists, VFOs and APRS are left as they are.")
         prompts.pre_download = (
             "Connect the programming cable, turn the radio on, close the "
             "Quansheng CPS and any other program using the port, then click "
             "OK.")
+        prompts.pre_upload = (
+            "Connect the programming cable, turn the radio on, close the "
+            "Quansheng CPS and any other program using the port, then click "
+            "OK. The radio restarts by itself when the write is finished.")
         return prompts
 
     @classmethod
     def match_model(cls, filedata, filename):
-        return False
+        # A Quansheng CPS backup (.dat) is the CPS's raw memory image at
+        # radio addresses, so it opens directly.
+        return is_dat_image(filedata)
 
     def get_features(self):
         rf = chirp_common.RadioFeatures()
@@ -275,7 +361,10 @@ class QuanshengUVK10Pro(chirp_common.CloneModeRadio):
         rf.valid_tmodes = ["", "Tone", "TSQL", "DTCS", "Cross"]
         rf.valid_cross_modes = ["Tone->Tone", "DTCS->", "->DTCS", "Tone->DTCS",
                                 "DTCS->Tone", "->Tone", "DTCS->DTCS"]
-        rf.valid_duplexes = ["", "+", "-"]
+        rf.valid_tones = CTCSS_TONES
+        rf.valid_dtcs_codes = DCS_CODES
+        rf.valid_duplexes = ["", "+", "-", "split"]
+        rf.can_odd_split = True
         rf.valid_power_levels = POWER_LEVELS
         rf.valid_bands = BANDS
         rf.valid_name_length = 16
@@ -308,13 +397,12 @@ class QuanshengUVK10Pro(chirp_common.CloneModeRadio):
 
     def get_raw_memory(self, number):
         start = (number - 1) * RECORD_SIZE
-        return repr(self._mmap.get_packed()[start:start + RECORD_SIZE])
+        return repr(self._mmap.get(start, RECORD_SIZE))
 
     def get_memory(self, number):
-        data = self._mmap.get_packed()
         mem = chirp_common.Memory(number)
-        flag = data[FLAG_ADDR + number - 1]
-        record = data[(number - 1) * RECORD_SIZE:number * RECORD_SIZE]
+        flag = self._mmap.get(FLAG_ADDR + number - 1, 1)[0]
+        record = self._mmap.get((number - 1) * RECORD_SIZE, RECORD_SIZE)
         rx_freq = struct.unpack_from("<I", record, 0)[0]
         if flag >= 7 or rx_freq in (0, 0xFFFFFFFF):
             mem.empty = True
@@ -378,10 +466,178 @@ class QuanshengUVK10Pro(chirp_common.CloneModeRadio):
     def get_settings(self):
         return RadioSettings()
 
-    def sync_out(self):
-        raise errors.RadioError(
-            "%s support is read-only until a read has been checked against "
-            "a real radio." % self.MODEL)
+    def validate_memory(self, mem):
+        msgs = super().validate_memory(mem)
+        if mem.empty:
+            return msgs
+        tx = self._tx_freq(mem)
+        if band_index((tx + 5) // 10) is None:
+            msgs.append(chirp_common.ValidationError(
+                "Transmit frequency %s is outside the UV-K10 Pro's bands." %
+                chirp_common.format_freq(tx)))
+        return msgs
 
-    def set_memory(self, memory):
-        raise errors.RadioError("%s support is read-only." % self.MODEL)
+    @staticmethod
+    def _tx_freq(mem):
+        if mem.duplex == "+":
+            return mem.freq + mem.offset
+        if mem.duplex == "-":
+            return mem.freq - mem.offset
+        if mem.duplex == "split":
+            return mem.offset
+        return mem.freq
+
+    def set_memory(self, mem):
+        index = mem.number - 1
+        start = index * RECORD_SIZE
+        if mem.empty:
+            # The CPS marks the slot FF in the table and does not write the
+            # record; the image shows it as FF, like a CPS .dat.
+            self._mmap[FLAG_ADDR + index] = b"\xFF"
+            self._mmap[start] = b"\xFF" * RECORD_SIZE
+            return
+
+        old = self._mmap.get(start, RECORD_SIZE)
+        was_used = self._mmap.get(FLAG_ADDR + index, 1)[0] < 7 and \
+            struct.unpack_from("<I", old, 0)[0] not in (0, 0xFFFFFFFF)
+        if was_used:
+            # Keep every byte NewChirp does not edit (step, reserved
+            # bytes, APRS RX switch) as the radio had it.
+            record = bytearray(old)
+        else:
+            # cps_convert.convert_data() of the CPS's InitChannelInfo():
+            # zeros except high power, no scan list and squelch 4.
+            record = bytearray(RECORD_SIZE)
+            record[0x10] = 1
+            record[0x16] = 0xFF
+            record[0x17] = 4
+
+        rx = (mem.freq + 5) // 10
+        tx = (self._tx_freq(mem) + 5) // 10
+        band = band_index(rx)
+        if band is None or band_index(tx) is None:
+            raise errors.RadioError(
+                "Channel %i: frequency outside the UV-K10 Pro's bands." %
+                mem.number)
+        struct.pack_into("<I", record, 0x00, rx)
+        if tx == rx:
+            # Radios store simplex channels entered on the keypad with a
+            # leftover offset (UID 1401 image: 10 MHz, direction 0); keep
+            # it. The CPS itself writes 0, which the radio also accepts.
+            direction = 0
+            diff = struct.unpack_from("<I", old, 4)[0] if was_used else 0
+        elif tx > rx:
+            direction, diff = 1, tx - rx
+        else:
+            direction, diff = 2, rx - tx
+        struct.pack_into("<I", record, 0x04, diff)
+        record[0x0C] = direction
+
+        (txmode, txval, txpol), (rxmode, rxval, rxpol) = \
+            chirp_common.split_tone_encode(mem)
+
+        def tone(mode, value, pol):
+            if mode == "Tone":
+                return 1, int(round(value * 10))
+            if mode == "DTCS":
+                return (3 if pol == "R" else 2), _dcs_value(value)
+            return 0, 0
+
+        tx_type, tx_value = tone(txmode, txval, txpol)
+        rx_type, rx_value = tone(rxmode, rxval, rxpol)
+        record[0x0A], record[0x0B] = rx_type, tx_type
+        struct.pack_into("<II", record, 0x28, rx_value, tx_value)
+
+        if mem.mode == "AM":
+            record[0x15] = 1
+        elif mem.mode == "CW":
+            record[0x15] = 2
+        else:
+            record[0x15] = 0
+            record[0x0D] = 1 if mem.mode == "NFM" else 0
+
+        if mem.power in POWER_LEVELS:
+            record[0x10] = POWER_LEVELS.index(mem.power)
+
+        name = mem.name.rstrip()
+        old_name = old[24:40].split(b"\x00")[0].split(b"\xFF")[0]
+        if not (was_used and
+                old_name.decode("gb2312", "replace").rstrip() == name):
+            # The CPS writes the name in the Windows code page, zero
+            # padded; NewChirp writes new names as ASCII.
+            encoded = name.encode("ascii", "replace")[:16]
+            record[24:40] = encoded.ljust(16, b"\x00")
+
+        settings = {}
+        for setting in (mem.extra or []):
+            settings[setting.get_name()] = setting.value
+        lists = {
+            "squelch": (0x17, SQUELCH_CHOICES),
+            "encrypt": (0x0F, ENCRYPT_CHOICES),
+            "pttid": (0x14, PTTID_CHOICES),
+            "signal": (0x3C, SIGNAL_CHOICES),
+            "aprs_ptt": (0x08, APRS_PTT_CHOICES),
+            "aprs_tx": (0x09, APRS_TX_CHOICES),
+        }
+        for key, (offset, choices) in lists.items():
+            if key in settings and str(settings[key]) in choices:
+                record[offset] = choices.index(str(settings[key]))
+        for key, offset in (("busy", 0x11), ("reverse", 0x12),
+                            ("dtmf_decode", 0x13)):
+            if key in settings:
+                record[offset] = 1 if bool(settings[key]) else 0
+        if "scanlist" in settings and \
+                str(settings["scanlist"]) in SCANLIST_CHOICES:
+            choice = SCANLIST_CHOICES.index(str(settings["scanlist"]))
+            record[0x16] = 0xFF if choice == 33 else choice
+        # Skip decides whether the channel scans; the scan list setting
+        # picks which list.
+        if mem.skip == "S":
+            record[0x16] = 0xFF
+        elif record[0x16] == 0xFF:
+            record[0x16] = 0
+
+        self._mmap[start] = bytes(record)
+        self._mmap[FLAG_ADDR + index] = bytes([band])
+
+    def upload_plan(self):
+        """The (address, data) writes the CPS's WriteChannel() would send."""
+        data = bytearray(self._mmap.get_packed()[:IMAGE_SIZE])
+        writes = []
+        for index in range(CHANNELS):
+            if data[FLAG_ADDR + index] >= 7:
+                continue
+            start = index * RECORD_SIZE
+            record = bytes(data[start:start + RECORD_SIZE])
+            if struct.unpack_from("<I", record, 0)[0] in (0, 0xFFFFFFFF):
+                # Marked in use but holds no frequency: never send it.
+                data[FLAG_ADDR + index] = 0xFF
+                continue
+            writes.append((start, record))
+        table = bytes(data[FLAG_ADDR:FLAG_ADDR + CHANNELS]) + FLAG_TAIL
+        for offset in range(0, FLAG_WRITE_SIZE, BLOCK):
+            writes.append((FLAG_ADDR + offset, table[offset:offset + BLOCK]))
+        for address, block in writes:
+            in_channels = address + len(block) <= CHANNELS * RECORD_SIZE
+            in_table = (FLAG_ADDR <= address and
+                        address + len(block) <= FLAG_ADDR + FLAG_WRITE_SIZE)
+            if not (in_channels or in_table):
+                raise errors.RadioError(
+                    "Internal error: refusing to write 0x%05x." % address)
+        return writes
+
+    def sync_out(self):
+        writes = self.upload_plan()
+        status = chirp_common.Status()
+        status.msg = "Connecting to %s..." % self.MODEL
+        status.cur, status.max = 0, len(writes)
+        self.status_fn(status)
+        connect(self)
+        status.msg = "Cloning to %s..." % self.MODEL
+        for address, block in writes:
+            write_block(self, address, block)
+            status.cur += 1
+            self.status_fn(status)
+        time.sleep(PRE_REBOOT_DELAY)
+        reboot(self)
+        time.sleep(POST_REBOOT_DELAY)

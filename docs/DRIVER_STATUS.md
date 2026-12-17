@@ -41,7 +41,7 @@ Last updated: 2026-11-20
 | AnyTone AT-D878UVII Plus | `drivers/newchirp_anytone_d878uvii.py` | AnyTone D578UV/D878UV serial protocol, 115200 8N1 | Conventional channels and zones, offline-tested | Disabled | Hidden | Experimental read-only |
 | Quansheng UV-K5 with IJV firmware VN3.x | `drivers/newchirp_uvk5_ijv.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read), 38400 8N1 | 200 channels from IJV's own CHIRP module layout, offline-tested and decoded from an owner's V-N3.60 read; refuses VX3/VS3 and other firmware | Disabled | Hidden | Experimental read-only |
 | QYT KT-780 Plus VHF / UHF | `drivers/newchirp_qyt_kt780plus.py` | BTECH/QYT family serial from the QYT CPS: 9600 8N1, handshake 55 20 18 04 08 FF DC 02 (VHF) / 55 20 17 05 19 FF DC 02 (UHF), 50-byte ident, `06 53 AH AL 40` reads of 0x0000-0x3FFF | btech GMRS-50X1 channel layout (16-byte BCD records, names at 0x1000, High/Mid/Low), offline-tested only | Disabled | Hidden | Experimental read-only; layout unconfirmed |
-| Quansheng UV-K10 Pro | `drivers/newchirp_quansheng_uvk10pro.py` | Quansheng CPS 0.57 (.NET): 38400 8N1, XOR-masked `AB CD`/`DC BA` frames with CRC-16/X-25, connect 700/701, reads 707/708 of up to 128 bytes | 999 x 64-byte channels at 0x0000 and in-use table at 0x11000; the owner's CPS backup decodes to match his CSV export (offline only) | Disabled | Hidden | Experimental read-only; not yet read on a radio |
+| Quansheng UV-K10 Pro | `drivers/newchirp_quansheng_uvk10pro.py` | Quansheng CPS 0.57 (.NET): 38400 8N1, XOR-masked `AB CD`/`DC BA` frames with CRC-16/X-25, connect 700/701, reads 707/708 of up to 128 bytes, writes 709/710 (128-byte data field), reboot 1501 | 999 x 64-byte channels at 0x0000 and in-use table at 0x11000; reads checked on two radios (UIDs 1212, 1401); CPS .dat backups open as images | Experimental: channels and the in-use table only, as the CPS's WriteChannel(); offline only | Hidden | Experimental; read hardware-confirmed, channel write not yet tried on a radio |
 | Quansheng UV-K5 (V1) with Robzyl RO-KO 512K firmware | `drivers/newchirp_uvk5_roko512k.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read), 38400 8N1 | 999 channels from the firmware layout, offline-tested; refuses other firmware and 8 KB EEPROMs | Disabled | Hidden | Experimental read-only |
 | Yaesu FT-1D/2D/3D/5D clone family | `drivers/newchirp_yaesu_clone.py` | CHIRP Yaesu clone serial, 38400 8N1 | Completion-safe timeout; multi-bank mappings | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Yaesu FT-50 | Pinned CHIRP `ft50.py` with `drivers/newchirp_ft50_compat.py` | Yaesu clone serial, 9600 8N2 | Odd-split channels decode; reporter image verified | Hardware-tested name write and restore; channel clear fixed in both flag tables; odd-split channel write (all hardware-confirmed 2026-11-19) | Stock FT-50 settings | Supported; read and write hardware-confirmed 2026-11-19 |
@@ -535,26 +535,51 @@ Last updated: 2026-11-20
 
 ### Quansheng UV-K10 Pro (999 channels, APRS)
 
-- Driver: `drivers/newchirp_quansheng_uvk10pro.py` (SHA-256 4d14598f...),
-  ID `Quansheng_UV-K10_Pro`. Read-only (`NEWCHIRP_WRITE_DISABLED`),
-  radio settings hidden; per-channel extras (scan list, squelch, busy
-  lock, reverse, scrambler, PTT ID, signalling, APRS PTT/TX channel) are
-  shown. Ledger `w-20261202-d1b5`; protocol in
+- Driver: `drivers/newchirp_quansheng_uvk10pro.py` (SHA-256 c083a2c3...),
+  ID `Quansheng_UV-K10_Pro`. Channel write experimental (2026-12-17);
+  radio settings hidden and never written. Per-channel extras (scan list,
+  squelch, busy lock, reverse, scrambler, PTT ID, signalling, APRS
+  PTT/TX channel) are read and written. Ledger `w-20261202-d1b5` (driver)
+  and `w-20261217-1158` (.dat); protocol in
   `docs/QUANSHENG_UVK10PRO_PROTOCOL.md`.
 - Source: the owner's copy of Quansheng's CPS "UV-K10 Pro 0.57" (mailbox
-  UID 1202), a Setup Factory installer unpacked without running it and a
-  .NET program decompiled with ILSpy. Same XOR key and frame markers as
-  the UV-K5 but its own message set (32-bit addresses, per-session magic
+  UID 1202; installer SHA-256 acd62c9e..., `UV-K10 Pro.exe` aacae556...),
+  a Setup Factory installer unpacked without running it and a .NET
+  program decompiled with ILSpy (`wfm_progress.cs` WriteChannel/WriteBlock,
+  `protocol_struct.cs` Write/Reboot, `main.cs` GetCpsData,
+  `cps_convert.cs` convert_data). Same XOR key and frame markers as the
+  UV-K5 but its own message set (32-bit addresses, per-session magic
   code). Not compatible with any UV-K5 profile.
 - Read: connect, read the in-use table, then only the channels it marks,
   as the CPS does. Refuses radios with a CPS password set and any
   parameter version other than 0 (the only one this CPS accepts).
-- Evidence: the owner's backup (`UV-K10 Pro.dat`, the CPS's raw memory
-  image) decodes to 16 channels that match his CSV export field for field;
-  the other 983 are empty. Offline only; no serial capture.
-- Web Programmer: `quansheng-uv-k10-pro`, same transport, read-only.
-- Hardware: none. Next milestone: an owner's read; compare channels with
-  the radio, then settings and the write path (709/710, reboot 1501).
+- Write (experimental): connect (same checks), one 709 write of 64 bytes
+  for every channel the table marks, in order, then the 1024-byte table
+  (999 channel bytes, VFO band bytes 0-6, FF) in eight 128-byte writes,
+  wait 1 s, reboot (1501), wait 0.5 s: the CPS's WriteChannel() and the
+  end of its write sequence. One attempt per block and a 1 s wait for the
+  710 reply, like the CPS; the driver stops on the first missing reply.
+  It never writes outside 0x00000-0x113FF (settings, VFOs, scan lists,
+  APRS, picture, frequency lock and firmware are untouched). Records of
+  channels already on the radio keep every byte NewChirp does not edit.
+- `.dat` import: a CPS backup is the CPS's raw 880,640-byte image at radio
+  addresses; it opens from File > Open and can be written (channels only).
+  NewChirp does not export `.dat`: its read holds only channels, and a
+  `.dat` with blank settings written by the CPS would erase them.
+- Evidence: the owner's backup (`UV-K10 Pro.dat`, c66e35d7...) decodes to
+  16 channels that match his CSV export; re-encoding each of them gives
+  the CPS's bytes exactly, and the planned table write equals the CPS's
+  table. The second owner's NewChirp read (UID 1401, dab5ab49...)
+  re-encodes byte for byte. First physical reads: UID 1212 (16 channels
+  match the CPS, firmware 8.02.16) and UID 1401 (5 channels).
+- Known limitations: names are written as ASCII (existing Chinese names
+  are kept when unchanged); TX-off is not offered (the CPS has none); the
+  power level wattages are placeholders; CPS-password radios are refused.
+- Web Programmer: `quansheng-uv-k10-pro`, same transport, read-only
+  (needs updating to the write policy above).
+- Hardware: read confirmed on two radios; write not yet tried. Next
+  milestone: an owner writes one changed channel, power-cycles, reads
+  back and compares with the radio.
 
 ### Quansheng UV-K5 with IJV firmware VN3.x
 
