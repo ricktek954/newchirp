@@ -68,6 +68,7 @@ Last updated: 2026-12-17
 | KSUN UV-K60 rebrand | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Stock UV-K5-family profile | Stock UV-K5-family policy | Stock UV-K5-family policy | Experimental |
 | KSUN UV-K60 Plus | `drivers/newchirp_uvk60plus.py` | MH-580 clone serial, 38400 8N1 | Sparse `0x2A00` image, 199 channels | Full-image MH-580 write, offline-tested only | Hidden | Experimental; write not yet hardware-tested |
 | Connect Systems CS750 | `drivers/newchirp_cs750.py` | NewChirp raw SCSI/RAP; CPS `.rdb` import | Yes, untested hardware; Windows opens read-only | Disabled | Hidden | Experimental |
+| Baofeng UV-32 (WaveX 9.0 firmware) | `drivers/newchirp_uv32_wavex.py` | WaveX cable link: FF knock, `5A A5` frames with CRC-16/XMODEM, 115200 8N1 | Channel list (1000) + built-in list fallback + zone names, offline-tested; refuses every WaveX version but 9.0 | Channel list `0x1F0000` and zone names `0x1F8000` only, head last, offline-tested | Zone names | Experimental |
 | Baofeng GM-32 | `drivers/newchirp_gm32.py` | UV-32 clone serial, 115200 8N1 | Yes | Yes | Yes, including bank names | Experimental |
 | Baofeng DM-32UV | `drivers/newchirp_dm32uv.py` | CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS | Stock CHIRP driver; receive-only airband accepted | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Baofeng BF-V12D | `drivers/newchirp_baofeng_bfv12d.py` | CPS-derived P3107 clone serial, 9600 8N1 | Original-firmware sequence traced; hardware pending | Stock image/upload path | Stock channel decoder | Experimental |
@@ -212,6 +213,46 @@ Last updated: 2026-12-17
   `radio-did-not-respond` FAQ entry match. Whether the radio can be woken
   over the cable is not known. Driver SHA-256
   `40f181099ea31a0fdfc4f2e2fa8bdacb4d8d82311bfa2d0363fbc463746aa72f`.
+
+### Baofeng UV-32 with WaveX firmware
+
+- Maintained driver: `drivers/newchirp_uv32_wavex.py`
+  (`Baofeng_UV-32_WaveX`), shown as "Baofeng UV-32 (WaveX)". Protocol:
+  `docs/UV32_WAVEX_PROTOCOL.md`.
+- Source: WaveX 9.0 (GPL-3.0) at github.com/uv32-wavex/wavex-uv32 `678ec87f`
+  (`src/main.c` SHA-256
+  `7b61388070691d193400f272c14f50ad44cc9f31ba6da9266055599d313f488f`,
+  `src/chans.h` `f8030320b6a07cf7af02f603ed606d9ea63c73bec14a025ddfeb1b37c26a9ffe`)
+  and the project's web programmer (`radio.js`
+  `3577498ba16f98d6537d6cbbfd8285f3ff278517b372e875ae743cc57ac10f83`,
+  `channels.js` `29d92e838e142541594afe79ddab24c594af857b9c2cd0b80eae49b0a7e305cf`,
+  `myradio.js` `8546ed3901bed317e76b2fde54017665f20cc8d1dd859191916bc6380d77c0ff`).
+  Static reading only.
+- Transport: programming cable, 115200 8N1. 2048 `FF` bytes open the
+  radio's link from the home screen; frames `5A A5 cmd addr(3) len(2) data
+  crc16` with `H`, `V`, `R`, `E`, `W`, `Q`. Never sends the loader's
+  `AA 42` update frame, Bluetooth commands or `T` (theme).
+- Implemented: 1000 channels (frequency, offset/split, listen-only, name of
+  11 characters, Tone/TSQL/DTCS/Cross with DTCS polarity both ways, Auto/FM/
+  NFM/AM/USB, power Radio setting/Low/Mid/High, skip, zone 1-15, receive
+  tone from channel or the radio's Ch squelch setting) and the 15 zone
+  names. A radio still on the list built into its firmware is read from
+  the program (`CHTB`); an upload turns it into a sent list.
+- Read/write policy: WaveX 9.0 only (`V` reply 9.0); 8.4, 8.5 and later
+  versions are refused before any write. Upload refuses a pending `JRNL`
+  journal and foreign data in the list or zone area, erases and writes only
+  `0x1F0000-0x1F6D6F` and `0x1F8000` (zone names only when changed), head
+  last, then `Q` restarts the radio. Experimental prompt.
+- Stock UV-32 handshake: when the port answers with `#st ` text, the error
+  now names this profile (`drivers/newchirp_uv5rm_plus.py`).
+- Driver SHA-256: `1eff81b0c27cb668b005cce5dda9c1b47d009e73395b0e248b3f10afbdaf17fd`
+- Evidence: offline fake of the radio's `lk_run` (`test/uv32_wavex_driver_test.py`).
+  Owner reports mailbox UIDs 1481, 1498, 1507 (WaveX 9.0 status text on
+  the cable). Ledger `w-20261217-1743`, `w-20261216-8dc3`.
+- Hardware validation: none.
+- Next milestone: an owner on WaveX 9.0 reads, compares channels with the
+  radio, then changes one channel name, uploads, power-cycles and reads
+  back.
 
 ### Baofeng UV-5RM Plus and UV-5RH
 

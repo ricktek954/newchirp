@@ -166,11 +166,27 @@ class UV5RMPlusHandshakeTest(unittest.TestCase):
 
         with mock.patch.object(self.compat.time, "sleep"):
             with self.assertRaisesRegex(errors.RadioError,
-                                        "sending text") as caught:
+                                        "WaveX status text") as caught:
                 self.radio_module._do_ident(radio)
 
         self.assertIn("#st m=0", str(caught.exception))
+        # UIDs 1498/1507: the radio runs WaveX; point to its profile.
+        self.assertIn("Baofeng UV-32 (WaveX)", str(caught.exception))
         self.assertIn("was not changed", str(caught.exception))
+
+    def test_other_status_text_keeps_generic_explanation(self):
+        from chirp import errors
+
+        text = b"STATUS OK 145.250 MHz"
+        stream = text * (self.compat.HANDSHAKE_RETRIES + 1)
+        serial = _SequenceSerial([bytes((b,)) for b in stream])
+        radio = self.radio_module.UV32(serial)
+
+        with mock.patch.object(self.compat.time, "sleep"):
+            with self.assertRaisesRegex(errors.RadioError,
+                                        "sending text") as caught:
+                self.radio_module._do_ident(radio)
+        self.assertNotIn("WaveX", str(caught.exception))
 
     def test_short_stray_bytes_are_not_called_text(self):
         self.assertFalse(self.compat._looks_like_text(b"\x40"))

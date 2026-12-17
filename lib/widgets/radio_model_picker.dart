@@ -14,6 +14,8 @@ const Map<String, String> _modelPickerHints = {
   'Wouxun_KG-UV9GX': 'Also for the KG-UV9GX Plus (KG-UV9GX+); USB cable',
   'Quansheng_UV-K1_F4HWN_6.3':
       'Also for F4HWN 7.0 firmware (same memory layout)',
+  'Baofeng_UV-32_WaveX':
+      'For UV-32 radios running WaveX 9.0 firmware (wavexradio.com)',
   'Quansheng_UV-K5_IJV_N3':
       'For IJV custom firmware VN3.x (radio reports V-N3.xx); read-only',
   'QYT_KT-780_Plus_VHF': '256-channel VHF model; read-only for now',
@@ -37,6 +39,7 @@ const Map<String, String> officialRadioModelNames = {
   'Alinco_DR235T': 'Alinco DR-235T',
   'Alinco_DR435T': 'Alinco DR-435T',
   'Alinco_DR735T': 'Alinco DR-735T',
+  'Baofeng_UV-32_WaveX': 'Baofeng UV-32 (WaveX)',
 };
 
 /// Name shown to people: the manufacturer's official spelling (e.g. "DR-735T")

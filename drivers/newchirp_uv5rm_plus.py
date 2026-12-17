@@ -118,6 +118,15 @@ def _looks_like_text(data):
 
 def _status_text_error(radio, text):
     shown = bytes(text).decode("ascii", "replace").strip()[:40]
+    if b"#st " in bytes(text) and radio.MODEL == "UV-32":
+        # WaveX firmware prints "#st m=... f=... rssi=..." once a second on
+        # the cable (wavex-uv32 src/main.c). Mailbox UIDs 1481, 1498, 1507.
+        return errors.RadioError(
+            "The radio is sending WaveX status text (\"%s\") instead of "
+            "answering the UV-32 programming command. It runs WaveX "
+            "firmware, not Baofeng's. Choose the \"Baofeng UV-32 (WaveX)\" "
+            "model to program it, and leave the radio on its home screen. "
+            "The radio was not changed." % shown)
     return errors.RadioError(
         "The device on this port is sending text (\"%s\") instead of "
         "answering the %s programming command. A stock %s does not do that: "
