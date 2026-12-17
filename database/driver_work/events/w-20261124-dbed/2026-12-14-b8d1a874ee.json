@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14 19:17:04",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:2041afe2b14883ea1411d139227bb6c19ff4292c909c89599a812c475bafcfde",
+  "item": "w-20261124-dbed",
+  "occurred_at": "2026-12-14",
+  "summary": "KPG-76D 0x402580 sends cmd + block NUMBER as u16be (52 00 0D), and 0x403a10 passes the loop counter; driver sent 52 0D 00. 0x403a10 reads only block 0, 1-2, channel range u16 0x5C..0x5E when byte 0x40 != FF, 0x50-0x53 with T (54), 0x58-0x7F. 0x406d10 DAT = 0x40 header + 0x8000 image + 0x30 trailer, so channels are at radio 0x0320 and identity 0x5900 (driver used 0x70/0x02F0/0x58D0). Owner DAT: byte 0x40=01, range 3-3 = the block holding its 2 channels"
+}

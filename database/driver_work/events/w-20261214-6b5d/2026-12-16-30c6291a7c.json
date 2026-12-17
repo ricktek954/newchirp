@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 14:57:33",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:pending",
+  "item": "w-20261214-6b5d",
+  "occurred_at": "2026-12-16",
+  "summary": "Live readback skips fields the radio cannot store; IC-7200 TX block mirrors RX when split off; Web Programmer sends 19-byte records"
+}

@@ -182,7 +182,8 @@ def encode_channel(memory):
     encryption = _option_index(
         _extra_value(memory, "encryption", "Off"), _BASE.ENCRYPTION_OPTIONS)
     power = (_BASE.POWER_LEVELS.index(str(memory.power))
-             if memory.power and str(memory.power) in _BASE.POWER_LEVELS
+             if memory.power is not None
+             and str(memory.power) in _BASE.POWER_LEVELS
              else 0)
     record[12] = signalling
     record[13] = ptt_id

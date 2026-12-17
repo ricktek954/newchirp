@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:55:20",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:d439f6d21",
+  "item": "w-20261217-8976",
+  "occurred_at": "2026-12-17",
+  "summary": "DV = 0x17, variable-length replies, in-place DV/short-record writes, CI-V NG raises"
+}

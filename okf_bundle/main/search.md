@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-14T19:06:15Z"
+timestamp: "2026-12-17T12:11:28Z"
 concept_id: main/search
 language: dart
 ---
@@ -31,7 +31,7 @@ Runs the search with the chosen provider (a ZIP code in the filter box
 searches near that ZIP code).
 
 ## Source
-Lines 10670–10670 in `main.dart`
+Lines 10678–10678 in `main.dart`
 
 ## Relationships
 

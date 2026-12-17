@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 15:53:36",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mobile:2a6913a",
+  "item": "w-20261124-70d9",
+  "occurred_at": "2026-12-16",
+  "summary": "Mobile: re-send the FF31 challenge before every read/write, wait 1 s, and retry the BLE handshake up to 5 times 500 ms apart, as the OEM app's read()/write() and handshakeCode() do; USB unchanged. Offline tests only."
+}

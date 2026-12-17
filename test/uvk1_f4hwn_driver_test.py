@@ -194,6 +194,16 @@ class UVK1F4HWNDriverTest(unittest.TestCase):
             "F4HWN v6.3.0",
         )
 
+    def test_silent_radio_is_reported_as_no_answer(self):
+        class _Silent(_F4HWNFakeRadio):
+            def _reply_to_hello(self):
+                pass
+
+        radio = _Silent(self._image())
+        with self.assertRaisesRegex(Exception, "did not answer") as raised:
+            self.driver._f4hwn_sayhello(radio)
+        self.assertNotIn("F4HWN", str(raised.exception))
+
     def test_stock_uvk1_selection_routes_f4hwn_firmware(self):
         stock_class = self.directory.get_radio("Quansheng_UV-K1")
         f4hwn_fake = _F4HWNFakeRadio(self._image())

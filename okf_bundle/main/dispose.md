@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-14T19:06:15Z"
+timestamp: "2026-12-17T12:11:28Z"
 concept_id: main/dispose
 language: dart
 ---
@@ -23,7 +23,7 @@ voiddispose()
 ```
 
 ## Source
-Lines 13964–13964 in `main.dart`
+Lines 13972–13972 in `main.dart`
 
 ## Relationships
 

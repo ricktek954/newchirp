@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-17 11:34:11",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "FTX-1",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1529",
+  "status": "fix_committed",
+  "summary": "Windows 1.0.94 COM8: 91- and 148-channel RepeaterBook writes completed and verified; post-write readImage of the CSV snapshot had no model and live_snapshot_radio could not build a port-less FTX-1.",
+  "title": "'Unknown file format' after a successful write with skipped channels",
+  "uid": "w-20261217-e1b6"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-15 06:14:31",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/UV32_BLE_PROTOCOL.md",
+  "item": "w-20261124-70d9",
+  "occurred_at": "2026-12-15",
+  "summary": "REA of Baofeng's official UV-32 app programmer (KDH com.silictec.kdh.radio 1.4.7, APK a7857a17…): before PROGRAMCOLORPROU the app authenticates the BLE module on ff31 (20-byte challenge, key on ffe1), checks AT+BAUD? and sets AT+BAUD=7 (115200) + AT+RST if needed. NewChirp mobile skips this; likely cause of the lone 00 reply. Radio sequence otherwise matches CHIRP uv17Pro."
+}

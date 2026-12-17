@@ -244,6 +244,81 @@ class UploadHandshakeTest(unittest.TestCase):
 
         self.assertEqual(models[0]["mappings"][0]["name"], "Analog")
 
+    def _dm32uv_active(self, radio):
+        start, end = radio.get_features().memory_bounds
+        return {
+            location for location in range(start, end + 1)
+            if not radio.get_memory(location).empty
+        }
+
+    def test_dm32uv_moving_last_zones_channels_keeps_the_zone(self):
+        # Mailbox UID 1525: the write cleared the old slots of the last
+        # zone's channels first, the radio dropped that zone and its spare,
+        # and the unchanged empty spare ("3") stopped the write with
+        # "Bank 3 is no longer available".
+        radio = self.directory.get_radio_by_image(str(DM32UV_IMAGE))
+        models = bridge.mapping_payload(radio)
+        digital = models[0]["mappings"][1]
+        self.assertEqual(digital["channelLocations"], [10, 11, 12])
+        self.assertEqual(models[0]["mappings"][2]["channelLocations"], [])
+        for old, new in ((10, 30), (11, 31), (12, 32)):
+            memory = radio.get_memory(old)
+            memory.number = new
+            radio.set_memory(memory)
+            bridge.erase_memory_with_extras(radio, old)
+        self.assertEqual(radio._zone_count(), 1)
+        digital["channelLocations"] = [30, 31, 32]
+
+        updated = bridge.apply_mapping_payload(
+            radio, [models[0]], self._dm32uv_active(radio)
+        )
+
+        self.assertEqual(
+            [(entry["index"], entry["name"], entry["channelLocations"])
+             for entry in updated[0]["mappings"]],
+            [
+                ("1", "Analog", [1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 14]),
+                ("2", "Digital", [30, 31, 32]),
+                ("3", "New zone", []),
+            ],
+        )
+
+    def test_dm32uv_deleting_last_zones_channels_removes_the_zone(self):
+        radio = self.directory.get_radio_by_image(str(DM32UV_IMAGE))
+        models = bridge.mapping_payload(radio)
+        for location in (10, 11, 12):
+            bridge.erase_memory_with_extras(radio, location)
+        models[0]["mappings"][1]["channelLocations"] = []
+
+        updated = bridge.apply_mapping_payload(
+            radio, [models[0]], self._dm32uv_active(radio)
+        )
+
+        self.assertEqual(radio._zone_count(), 1)
+        # The removed zone is the spare again, without its old name.
+        self.assertEqual(
+            [(entry["index"], entry["name"], entry["channelLocations"])
+             for entry in updated[0]["mappings"]],
+            [
+                ("1", "Analog", [1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 14]),
+                ("2", "New zone", []),
+            ],
+        )
+
+    def test_dm32uv_zone_that_cannot_be_created_still_fails(self):
+        radio = self.directory.get_radio_by_image(str(DM32UV_IMAGE))
+        models = bridge.mapping_payload(radio)
+        models[0]["mappings"].append({
+            "index": "5",
+            "name": "Far",
+            "channelLocations": [1],
+            "nameEditable": True,
+        })
+        with self.assertRaisesRegex(RuntimeError, "Bank 5 is no longer"):
+            bridge.apply_mapping_payload(
+                radio, [models[0]], self._dm32uv_active(radio)
+            )
+
     def test_dm32uv_full_zone_explains_the_capacity_limit(self):
         radio = self.directory.get_radio_by_image(str(DM32UV_IMAGE))
         for location in range(15, 66):

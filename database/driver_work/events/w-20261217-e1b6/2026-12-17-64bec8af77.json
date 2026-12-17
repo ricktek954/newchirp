@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:55:19",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:d439f6d21",
+  "item": "w-20261217-e1b6",
+  "occurred_at": "2026-12-17",
+  "summary": "Post-write readImage passes the model; live snapshot loader falls back to a port-less instance"
+}

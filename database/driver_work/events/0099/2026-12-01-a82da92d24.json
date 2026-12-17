@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:38:49",
+  "details": "",
+  "event_type": "promise",
+  "external_ref": "mail:<179612846818.93970.18085143014956371134@newchirp.net>",
+  "item": "99",
+  "occurred_at": "2026-12-01",
+  "summary": "RT97L GMRS (repeat report on 1.0.80): working out the GMRS protocol; will write as soon as there is a read-only version to test"
+}

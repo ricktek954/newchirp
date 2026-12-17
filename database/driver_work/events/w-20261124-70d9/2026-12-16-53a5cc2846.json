@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 17:49:32",
+  "details": "Android 1.0.37: UV-32 Bluetooth read, then edited channels and wrote back successfully (mailbox UIDs 1511, 1513)",
+  "event_type": "hardware_test",
+  "external_ref": "",
+  "item": "w-20261124-70d9",
+  "occurred_at": "2026-12-16",
+  "summary": "reporter hardware test: pass"
+}

@@ -5037,8 +5037,16 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       nothingWritten = result.nothingWritten;
       writeSucceeded = true;
       final skippedChannels = changes.any((entry) => entry['skipped'] == true);
+      // A live radio's image is a CSV snapshot that the bridge can open
+      // only with its model; without it a write that skipped a channel
+      // ended with "Unknown file format" after the radio was written
+      // (FTX-1, Windows 1.0.94, mailbox UID 1529).
       final writtenImage = skippedChannels
-          ? await _bridge.readImage(_radioImage!, zone: _selectedZone)
+          ? await _bridge.readImage(
+              _radioImage!,
+              zone: _selectedZone,
+              model: writeModel,
+            )
           : null;
       final nameChanges = changes.where((entry) {
         final from = entry['nameFrom'];

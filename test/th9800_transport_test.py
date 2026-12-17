@@ -35,8 +35,14 @@ def _load_bridge():
 class FakeTH9800:
     """Answers like a TH-9800; can refuse chosen block ACKs a few times."""
 
-    def __init__(self, refuse=None, silent_handshakes=0, memory=None):
+    def __init__(self, refuse=None, silent_handshakes=0, memory=None,
+                 write_replies=None):
         self.memory = memory or bytes(i & 0xFF for i in range(0x10000))
+        # block address -> reply bytes to give for "W" blocks, in order
+        self.write_replies = {
+            addr: list(replies)
+            for addr, replies in (write_replies or {}).items()}
+        self.blocks_written = {}
         self.refuse = dict(refuse or {})  # block address -> refusals left
         self.silent_handshakes = silent_handshakes
         self.rx = bytearray()
@@ -49,6 +55,18 @@ class FakeTH9800:
         data = bytes(data)
         self.written.append(data)
         self.pending += data
+        if self.pending[:1] == b"W" and len(self.pending) >= 4:
+            _, addr, size = struct.unpack(">cHB", self.pending[:4])
+            if len(self.pending) < 4 + size:
+                return
+            self.blocks_written[addr] = self.pending[4:4 + size]
+            self.pending = self.pending[4 + size:]
+            replies = self.write_replies.get(addr)
+            self.rx += replies.pop(0) if replies else b"A"
+            return
+        if self.pending == b"ENDW":
+            self.pending = b""
+            return
         if self.pending.endswith(b"\x02PROGRA"):
             self.pending = b""
             if self.silent_handshakes:
@@ -155,6 +173,57 @@ class TH9800TransportTest(unittest.TestCase):
                                "HANDSHAKE_WAIT", 0.01):
             with self.assertRaises(self.errors.RadioNoResponse):
                 self._download(link)
+
+    def _radio_for_upload(self):
+        image = self._download(FakeTH9800())
+        radio = self.radio_class(image)
+        radio.status_fn = None
+        return radio
+
+    def _upload(self, link):
+        radio = self._radio_for_upload()
+        radio.pipe = link
+        self.th9800._upload(radio)
+        return radio
+
+    def test_upload_override_is_installed(self):
+        self.assertTrue(self.th9800._upload.__module__.endswith(
+            "newchirp_th9800_compat"))
+
+    def test_full_write_sends_every_block_and_ends(self):
+        link = FakeTH9800()
+        radio = self._upload(link)
+        self.assertEqual(sorted(link.blocks_written),
+                         list(range(0x0100, 0xF400, 0x80)))
+        image = radio.get_mmap().get_packed()
+        self.assertEqual(link.blocks_written[0x2500],
+                         image[0x2500 + 0x10 - 0x100:][:0x80])
+        self.assertEqual(link.written[-1], b"ENDW")
+
+    def test_garbled_ack_is_accepted(self):
+        # 2026-12-14 report, mailbox UID 1474: "C1" at block 0x2500.
+        link = FakeTH9800(write_replies={0x2500: [b"\xC1"]})
+        self._upload(link)
+        self.assertIn(0xF380, link.blocks_written)
+        self.assertEqual(link.written[-1], b"ENDW")
+
+    def test_repeated_garbled_acks_stop_the_write(self):
+        link = FakeTH9800(write_replies={
+            0x0100: [b"\xC1"], 0x0180: [b"\xC1"], 0x0200: [b"\xC1"],
+            0x0280: [b"\xC1"]})
+        with self.assertRaises(self.errors.RadioError) as caught:
+            self._upload(link)
+        self.assertIn("cable", str(caught.exception))
+        self.assertNotIn(0x0300, link.blocks_written)
+        self.assertEqual(link.written[-1], b"ENDW")
+
+    def test_refused_block_ends_the_session(self):
+        link = FakeTH9800(write_replies={0x2500: [b"\x15"]})
+        with self.assertRaises(self.errors.RadioError) as caught:
+            self._upload(link)
+        self.assertIn("0x2500", str(caught.exception))
+        self.assertNotIn(0x2580, link.blocks_written)
+        self.assertEqual(link.written[-1], b"ENDW")
 
 
 if __name__ == "__main__":

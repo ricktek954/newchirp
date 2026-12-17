@@ -9,6 +9,7 @@
 
 - [_applyTones](applyTones.md)
 - [_applyTransmit](applyTransmit.md)
+- [_digitalOnly](digitalOnly.md)
 - [_isNarrow](isNarrow.md)
 - [_key](key.md)
 - [_mode](mode.md)

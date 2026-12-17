@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:34:11",
+  "details": "macOS 1.0.94 cu.usbserial-1140: PROGRAM answered PG, identity 32 bytes, final A not acknowledged; tty port got 30 00. Attached image is a valid earlier TYT-F10 download. Likely connection; stock CHIRP same.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1519",
+  "item": "w-20261217-89bf",
+  "occurred_at": "2026-12-17",
+  "summary": "Read: 'Ack failed' after PG and 32-byte identity"
+}

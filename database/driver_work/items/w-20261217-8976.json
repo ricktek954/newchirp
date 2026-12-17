@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-17 11:34:12",
+  "kind": "bug",
+  "manufacturer": "Icom",
+  "model": "IC-7100",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1534",
+  "status": "fix_committed",
+  "summary": "Owner research (manual p.20-11/20-16): mode byte BCD 17 = DV; stock icomciv puts DV at 0x18. Memory replies 90-121 bytes; stock layout assumes 114. Stock writes rebuild from template and lose D-STAR call signs.",
+  "title": "DV (D-STAR) channels: mode 0x17 unknown and short memory replies crash the read",
+  "uid": "w-20261217-8976"
+}

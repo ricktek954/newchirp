@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:52:31",
+  "details": "Windows 1.0.94: one 8-byte command, no answer. Reply-To domain has no mail server, so no reply possible.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1484",
+  "item": "w-20261216-e267",
+  "occurred_at": "2026-12-16",
+  "summary": "No response on COM7; reporter address undeliverable"
+}

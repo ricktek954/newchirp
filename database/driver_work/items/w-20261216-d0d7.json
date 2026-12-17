@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-16 13:52:29",
+  "kind": "bug",
+  "manufacturer": "Radtel",
+  "model": "RT-950 Pro",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1476",
+  "status": "fix_committed",
+  "summary": "Windows 1.0.94. Image stores 85 High / 60 Low; label-only PowerLevels are 0 dBm and test false: bridge blanked power, driver skipped power changes.",
+  "title": "Ferrite: power always shows/writes Low",
+  "uid": "w-20261216-d0d7"
+}

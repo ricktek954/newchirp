@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:52:55",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1477",
+  "item": "w-20261203-1734",
+  "occurred_at": "2026-12-16",
+  "summary": "Windows 1.0.94 COM1: VFO-DW-SC timing message, no reply to the 06 ack; COM1 is likely the PC's own port (mailbox UID 1477)"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:55:18",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:d439f6d21",
+  "item": "w-20261217-4eff",
+  "occurred_at": "2026-12-17",
+  "summary": "apply_mapping_payload skips a vanished empty entry and re-resolves entries recreated by earlier zones"
+}

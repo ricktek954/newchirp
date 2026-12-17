@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-14T19:06:15Z"
+timestamp: "2026-12-17T12:11:28Z"
 concept_id: main/showUpdateAvailable
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_showUpdateAvailable_showUpdateAvailable
 Dialog offering the new version (install now or open the download page).
 
 ## Source
-Lines 5587–5587 in `main.dart`
+Lines 5595–5595 in `main.dart`
 
 ## Relationships
 

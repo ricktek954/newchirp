@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 14:57:27",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "evidence:IC-7200 Advanced Instructions p. 11-6",
+  "item": "w-20261214-6b5d",
+  "occurred_at": "2026-12-16",
+  "summary": "Root cause: channels 196-199 were stored; readback compared names the IC-7200 cannot store. Also every written channel kept P2's TX block (manual p. 11-6: 19-byte record, TX block should match when split off)"
+}

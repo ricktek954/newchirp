@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:52:48",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:e2c027080",
+  "item": "w-20261216-c6fd",
+  "occurred_at": "2026-12-16",
+  "summary": "REA TYT CPS v2.0.8 write (FUN_0043c0d2/FUN_00430f9d): purge before each W block, ENDW on refusal; accept up to 3 C1 replies then stop naming the cable; Web Programmer same (offline-tested incl. reporter image)"
+}

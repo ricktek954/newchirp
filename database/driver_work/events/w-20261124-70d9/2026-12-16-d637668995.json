@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 16:25:23",
+  "details": "",
+  "event_type": "build",
+  "external_ref": "mobile:c15f479",
+  "item": "w-20261124-70d9",
+  "occurred_at": "2026-12-16",
+  "summary": "Android 1.0.37 (36) built with the per-transfer module unlock and handshake retries; APK SHA-256 d5b21c45…3cfb, same signing key as 1.0.36"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:52:56",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1493",
+  "item": "w-20261211-3c14",
+  "occurred_at": "2026-12-16",
+  "summary": "Owner's old reply (RA89R not listed) was held in our queue by Microsoft's block and delivered 2026-12-16 07:18 via Postmark; he will try RA89 tonight. RA89R shipped in 1.0.94 (mailbox UID 1493)"
+}

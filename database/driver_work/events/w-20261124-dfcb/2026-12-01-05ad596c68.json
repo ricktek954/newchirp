@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:39:16",
+  "details": "",
+  "event_type": "promise_dropped",
+  "external_ref": "mail:<179612837330.93658.679245883329972155@newchirp.net>",
+  "item": "w-20261124-dfcb",
+  "occurred_at": "2026-12-01",
+  "summary": "Owner sent data; Sent reply 2026-12-03 (msgid 179631263235) declined: layout unsupported, keep using h9toolbox tools."
+}

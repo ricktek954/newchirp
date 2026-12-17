@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-16 13:52:30",
+  "kind": "enhancement",
+  "manufacturer": "Baofeng",
+  "model": "BF-F8HP-PRO",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1487",
+  "status": "fix_committed",
+  "summary": "Rejected as not CHIRP format: Frequency Output/Input, Alpha Tag, PL Output/Input Tone, Mode columns.",
+  "title": "Import RadioReference.com frequency CSV",
+  "uid": "w-20261216-d04a"
+}

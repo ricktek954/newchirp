@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-14T19:06:15Z"
+timestamp: "2026-12-17T12:11:28Z"
 concept_id: main/DocumentTab
 language: dart
 ---
@@ -51,7 +51,7 @@ _DocumentTab({
 ```
 
 ## Source
-Lines 9630–9658 in `main.dart`
+Lines 9638–9666 in `main.dart`
 
 ## Relationships
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:55:20",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:d439f6d21",
+  "item": "w-20261217-9ad5",
+  "occurred_at": "2026-12-17",
+  "summary": "TD-H9 reads/writes RX modulation byte 15 bits 0-1 (OEM CPS RxModel)"
+}

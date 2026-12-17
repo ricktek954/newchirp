@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-17 11:38:51",
+  "kind": "enhancement",
+  "manufacturer": "Quansheng",
+  "model": "UV-K10 Pro",
+  "occurred_at": "2026-12-03",
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "Sent:799",
+  "status": "open",
+  "summary": "",
+  "title": "Import/export Quansheng CPS .dat backups",
+  "uid": "w-20261217-1158"
+}

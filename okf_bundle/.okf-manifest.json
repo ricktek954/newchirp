@@ -5,7 +5,7 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1797274679227635057,
+      "mtime_ns": 1797509496262733852,
       "hash": "40750e56ba3615fecca3dfab4abc70f10f704e9e0e97a1117fe419d17402a1b0",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
@@ -149,7 +149,7 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1797274679104635821,
+      "mtime_ns": 1797509495978143778,
       "hash": "6a490b5fae00456823dd0764abc710ea498deb1c770a198ba07c1063d37c58b0",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
@@ -287,7 +287,7 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1797274679142635585,
+      "mtime_ns": 1797509496051734803,
       "hash": "e40a747ceeb2ffeff8d3a83a95d66203884d7b8a0f65ce074cf4622a2ecca584",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
@@ -425,7 +425,7 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1797274679194635262,
+      "mtime_ns": 1797509496199734136,
       "hash": "feaeff5c086f3b6b2639a8f8009c19a75bce7f221138a68e73ff4358a5504ef2",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
@@ -1096,8 +1096,8 @@
     },
     "services/rx_tx_csv.dart": {
       "path": "services/rx_tx_csv.dart",
-      "mtime_ns": 1796560086364363746,
-      "hash": "355b6b7ee6985c881b30e23211f232c0fa1019df8b251691303296fab432a5e2",
+      "mtime_ns": 1797509469788853112,
+      "hash": "234fa69b8a4213ca5c75e470bf61fed4a1cb2a937b20f82135f531e327886e2e",
       "concept_ids": [
         "services/rx_tx_csv/CsvTone",
         "services/rx_tx_csv/RxTxCsv",
@@ -1105,6 +1105,7 @@
         "services/rx_tx_csv/applyTransmit",
         "services/rx_tx_csv/cell",
         "services/rx_tx_csv/decode",
+        "services/rx_tx_csv/digitalOnly",
         "services/rx_tx_csv/find",
         "services/rx_tx_csv/isNarrow",
         "services/rx_tx_csv/key",
@@ -1299,8 +1300,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1797275175208751887,
-      "hash": "0b61d8c90df1588d92acdc2e32145847297cb527f58b17d5bfec8201323f8ca3",
+      "mtime_ns": 1797509488644768197,
+      "hash": "0ec63867f6b968d454b16dec42cc1032992844eecd006847580c91bb6f0664a7",
       "concept_ids": [
         "main",
         "main/WindowCloseListener",
@@ -9150,7 +9151,7 @@
       "type": "Module",
       "resource": "services/rx_tx_csv.dart",
       "render_hash": "stale",
-      "edge_hash": "4208ca14669d9353b7fba568f43b829a4c31df14eca0ede461e8b241ac1a7584",
+      "edge_hash": "63e116e9cb226cfb9ac4f9a23941c2953bf76308e3548a7984d5c7b15597222e",
       "enriched": false
     },
     "services/rx_tx_csv/RxTxCsv": {
@@ -11944,7 +11945,15 @@
       "render_hash": "stale",
       "edge_hash": "0b7afcc5fbe13832ed07de39bfb37244955ce76981f46310263e4cadfe196eaf",
       "enriched": false
+    },
+    "services/rx_tx_csv/digitalOnly": {
+      "concept_id": "services/rx_tx_csv/digitalOnly",
+      "type": "Function",
+      "resource": "services/rx_tx_csv.dart",
+      "render_hash": "stale",
+      "edge_hash": "f9e71489ff3b97f757099f4af5d6c9ffeee8f4257696711068657c274c9ac91a",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-14T19:06:24Z"
+  "generated_at": "2026-12-17T12:11:43Z"
 }

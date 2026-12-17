@@ -143,6 +143,46 @@ class _TDH8FourthGenMixin:
             )
 
 
+class _TDH9RxModulationMixin:
+    """Per-channel receive modulation (FM/AM) of the TD-H9.
+
+    TIDRADIO's TD-H9 CPS (``TIDRadioCPS__20260123.zip``, SHA-256
+    ``7fc35af4...6a03``, ``DMR/ChannelForm.ChannelOne.RxModel``) stores the
+    channel's "Rx Model" in bits 0-1 of the last byte of the 16-byte channel
+    record (``reserved & 3``; options ``FM,AM``), for any frequency. Stock
+    CHIRP calls that byte ``unused10``: it shows every 108-136 MHz channel as
+    AM regardless of the byte, and writes AM as the narrow-bandwidth bit with
+    the byte cleared, so the radio received FM (2026-12-17, mailbox UID 1533).
+    """
+
+    RX_MODULATION_AM = 1
+
+    def get_memory(self, number):
+        mem = super().get_memory(number)
+        if mem.empty or "mode" in mem.immutable:
+            return mem
+        _mem = self._get_mem(number)
+        if int(_mem.unused10) & 0x03 == self.RX_MODULATION_AM:
+            mem.mode = "AM"
+        else:
+            mem.mode = "NFM" if _mem.wide else "FM"
+        return mem
+
+    def set_memory(self, mem):
+        _mem = self._get_mem(mem.number)
+        was_empty = _mem.get_raw()[0] == 0xFF
+        old_flags = 0 if was_empty else int(_mem.unused10)
+        old_narrow = 0 if was_empty else int(_mem.wide)
+        super().set_memory(mem)
+        if mem.empty:
+            return
+        modulation = self.RX_MODULATION_AM if mem.mode == "AM" else 0
+        _mem.unused10 = (old_flags & 0xFC) | modulation
+        if mem.mode == "AM":
+            # AM has no FM/NFM choice in CHIRP; keep the stored bandwidth.
+            _mem.wide = old_narrow
+
+
 @directory.register
 @directory.detected_by(tdh8.TDH8)
 class TIDRadioTDH8FourthGenHAM(
@@ -173,7 +213,8 @@ class TIDRadioTDH8FourthGenGMRS(
 
 @directory.register
 @directory.detected_by(tdh8.TDH8)
-class TIDRadioTDH9(_TDH8FourthGenMixin, tdh8.TDH8_3rd_Gen):
+class TIDRadioTDH9(
+    _TDH9RxModulationMixin, _TDH8FourthGenMixin, tdh8.TDH8_3rd_Gen):
     """TIDRADIO TD-H9: a fourth-generation TD-H8 layout with its own ID.
 
     Evidence (2026-11-24, ledger ``w-20261124-dfcb``): ODMaster 2.6.4 reads
@@ -194,7 +235,8 @@ class TIDRadioTDH9(_TDH8FourthGenMixin, tdh8.TDH8_3rd_Gen):
 
 @directory.register
 @directory.detected_by(tdh8.TDH8)
-class TIDRadioTDH9HAM(_TDH8FourthGenMixin, tdh8.TDH8_3rd_Gen_HAM):
+class TIDRadioTDH9HAM(
+    _TDH9RxModulationMixin, _TDH8FourthGenMixin, tdh8.TDH8_3rd_Gen_HAM):
     """TIDRADIO TD-H9 HAM; ``TD-H9 Ham`` template matches ``TD-H8 4rd Ham``."""
 
     MODEL = "TD-H9-HAM"
@@ -204,7 +246,8 @@ class TIDRadioTDH9HAM(_TDH8FourthGenMixin, tdh8.TDH8_3rd_Gen_HAM):
 
 @directory.register
 @directory.detected_by(tdh8.TDH8)
-class TIDRadioTDH9GMRS(_TDH8FourthGenMixin, tdh8.TDH8_3rd_Gen_GMRS):
+class TIDRadioTDH9GMRS(
+    _TDH9RxModulationMixin, _TDH8FourthGenMixin, tdh8.TDH8_3rd_Gen_GMRS):
     """TIDRADIO TD-H9 GMRS; ``TD-H9 GMRS`` template matches ``TD-H8 4rd GMRS``."""
 
     MODEL = "TD-H9-GMRS"

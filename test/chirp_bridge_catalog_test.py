@@ -144,6 +144,24 @@ class LiveSnapshotReadImageTest(unittest.TestCase):
             )
             self.assertEqual(data["features"]["memoryStart"], 1)
 
+    def test_ftx1_snapshot_reopens_without_a_port(self):
+        """The FTX-1 refuses to be created without a port, so its tab did
+        not reopen and a write that skipped a channel ended with "Unknown
+        file format" after the radio was written (mailbox UID 1529)."""
+        with tempfile.TemporaryDirectory() as temp:
+            image = Path(temp) / "Yaesu_FTX-1.img"
+            image.write_text(self.SNAPSHOT.replace("\n0,", "\n148,", 1))
+            result = self._read(image, "--model", "Yaesu_FTX-1")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            data = json.loads(result.stdout)
+            self.assertEqual(data["model"], "Yaesu_FTX-1")
+            self.assertEqual(
+                [(c["location"], c["name"]) for c in data["channels"]],
+                [(148, "GMRS 15R")],
+            )
+            self.assertEqual(data["features"]["memoryEnd"], 999)
+            self.assertEqual(data["features"]["nameLength"], 12)
+
     def test_model_is_only_a_fallback_for_live_radios(self):
         with tempfile.TemporaryDirectory() as temp:
             image = Path(temp) / "snapshot.img"

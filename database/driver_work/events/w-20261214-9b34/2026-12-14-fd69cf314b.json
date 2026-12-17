@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14 19:17:06",
+  "details": "",
+  "event_type": "note",
+  "external_ref": "mailbox:UID1469",
+  "item": "w-20261214-9b34",
+  "occurred_at": "2026-12-14",
+  "summary": "Reply to UID 1464 bounced: mx01.gmx.net 550 mailbox unavailable, IP-reputation case r1601 for our server; reporter not reached"
+}

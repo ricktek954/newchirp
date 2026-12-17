@@ -1,11 +1,11 @@
 {
   "okf_version": "0.2",
   "manifest_version": 2,
-  "source_root": "/Volumes/RICKEXT/desktop/newchirp/scripts",
+  "source_root": "/home/rlopez/newchirp.net/scripts",
   "files": {
     "build_macos_dmg.py": {
       "path": "build_macos_dmg.py",
-      "mtime_ns": 1792753027569896057,
+      "mtime_ns": 1792753458974638894,
       "hash": "e624279571e421cd54757125bdf976d42233cf8a45bc400b912bde09bbd246e9",
       "concept_ids": [
         "build_macos_dmg/build_background",
@@ -16,7 +16,7 @@
     },
     "check_bundle_drivers.py": {
       "path": "check_bundle_drivers.py",
-      "mtime_ns": 1795865153049234210,
+      "mtime_ns": 1795865645022967793,
       "hash": "2cef3181863d93873a8c45b2df4dfe75cd2dc9e4b5bddcf5048b340a862b85b2",
       "concept_ids": [
         "check_bundle_drivers/digest",
@@ -26,7 +26,7 @@
     },
     "check_linux_release_abi.py": {
       "path": "check_linux_release_abi.py",
-      "mtime_ns": 1794748425231791025,
+      "mtime_ns": 1794684549201277265,
       "hash": "5c1e7c15252615df653bacb9d7e54d6e9017657d73d3462009e0fa63a2f3ad64",
       "concept_ids": [
         "check_linux_release_abi/check_roots",
@@ -43,7 +43,7 @@
     },
     "check_private_data.py": {
       "path": "check_private_data.py",
-      "mtime_ns": 1795034009325250997,
+      "mtime_ns": 1794997713629910298,
       "hash": "db09f722486206a9fc07a537b7e254276292433191a74d026143052efe0f6c01",
       "concept_ids": [
         "check_private_data/allowed_email",
@@ -54,7 +54,7 @@
     },
     "check_website_catalog.py": {
       "path": "check_website_catalog.py",
-      "mtime_ns": 1797080182296281800,
+      "mtime_ns": 1797159025970364725,
       "hash": "b5127196cfde339a8145474473f5be759a60ce495cf5e817249fc31b4861f501",
       "concept_ids": [
         "check_website_catalog/candidates",
@@ -72,48 +72,9 @@
         "check_website_catalog"
       ]
     },
-    "driver_work.py": {
-      "path": "driver_work.py",
-      "mtime_ns": 1795269282954991881,
-      "hash": "be5c6c6719066d70d1134eb18e9857dcc2ff89acf0b41bfb2fdd9ef100177c0c",
-      "concept_ids": [
-        "driver_work/StoreError",
-        "driver_work/add_event",
-        "driver_work/add_work",
-        "driver_work/connect",
-        "driver_work/digest",
-        "driver_work/display_path",
-        "driver_work/dump",
-        "driver_work/execute",
-        "driver_work/export_markdown",
-        "driver_work/file_timestamp",
-        "driver_work/find_work_id",
-        "driver_work/get_or_create_radio",
-        "driver_work/item_file_key",
-        "driver_work/main",
-        "driver_work/manufacturer_and_model",
-        "driver_work/migrate_from_sqlite",
-        "driver_work/new_uid",
-        "driver_work/persist",
-        "driver_work/print_work_rows",
-        "driver_work/query_work",
-        "driver_work/read_store",
-        "driver_work/rebuild_cache",
-        "driver_work/sanitize_reporter",
-        "driver_work/sanitize_tester",
-        "driver_work/show_work",
-        "driver_work/slug",
-        "driver_work/status_from_ledger",
-        "driver_work/store_records",
-        "driver_work/sync_driver_status",
-        "driver_work/today",
-        "driver_work/work_ref",
-        "driver_work"
-      ]
-    },
     "export_radio_catalog.py": {
       "path": "export_radio_catalog.py",
-      "mtime_ns": 1795853336084685436,
+      "mtime_ns": 1795862153958326776,
       "hash": "b2bb8e6f3a44d7e45522631888ac081194c2dea3e07c33ed233f40863f5b54c3",
       "concept_ids": [
         "export_radio_catalog/collect",
@@ -126,7 +87,7 @@
     },
     "generate_gmrs_frs_pdf.py": {
       "path": "generate_gmrs_frs_pdf.py",
-      "mtime_ns": 1787526889873622751,
+      "mtime_ns": 1791109641589702091,
       "hash": "df1a1f0a1b83f1e4347450ea7480e921a0268146a2aa1ad640f71d44348ff7ac",
       "concept_ids": [
         "generate_gmrs_frs_pdf/PdfWriter",
@@ -148,7 +109,7 @@
     },
     "generate_international_frequency_pdfs.py": {
       "path": "generate_international_frequency_pdfs.py",
-      "mtime_ns": 1795529775299191804,
+      "mtime_ns": 1795530135131873201,
       "hash": "7dd3b872a679e6a1f7e3481e85e82158ed73eeba716bc7d4a3b040f812d226a4",
       "concept_ids": [
         "generate_international_frequency_pdfs/draw_table",
@@ -160,7 +121,7 @@
     },
     "generate_repeater_counties.py": {
       "path": "generate_repeater_counties.py",
-      "mtime_ns": 1793439376655566408,
+      "mtime_ns": 1793443811375767137,
       "hash": "5b41696728c60fba0706a10867eadf154b89b4d803f0ed4e9038319bc7fe3c24",
       "concept_ids": [
         "generate_repeater_counties/dart_string",
@@ -173,7 +134,7 @@
     },
     "newchirp_mass_storage.py": {
       "path": "newchirp_mass_storage.py",
-      "mtime_ns": 1795034009326723783,
+      "mtime_ns": 1794997713630910284,
       "hash": "6f449f1034003a5e5a5584c1f96a5fc7759fb7f2fc5d19b2c82afb700f2f57cc",
       "concept_ids": [
         "newchirp_mass_storage/CS750Profile",
@@ -203,7 +164,7 @@
     },
     "newchirp_usb_dfu.py": {
       "path": "newchirp_usb_dfu.py",
-      "mtime_ns": 1796121638317702203,
+      "mtime_ns": 1796127878959676273,
       "hash": "b1580f7f518810e959c653ddd517c929caad1e25392820052b5430dca47b6b15",
       "concept_ids": [
         "newchirp_usb_dfu/DeviceDescriptor",
@@ -238,7 +199,7 @@
     },
     "upstream_review.py": {
       "path": "upstream_review.py",
-      "mtime_ns": 1795859248348394806,
+      "mtime_ns": 1795862153959326771,
       "hash": "02a2674cfb8bec5ae1a63d42a27da2a9fdab6df1c90d7fa4814cc8e59af25e00",
       "concept_ids": [
         "upstream_review/changed_files",
@@ -266,8 +227,8 @@
     },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1797249879063322912,
-      "hash": "28acf6d05858263c99d04d471a328ebd8f8b470872d816fb9f997faee0092ca7",
+      "mtime_ns": 1797509469839852882,
+      "hash": "6fdd2af9ee7fc804f0b0d21c7e373a48f53af7a95134fb909303562f2db53f72",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -337,6 +298,7 @@
         "chirp_bridge/apply_setting_changes",
         "chirp_bridge/valid_ctcss",
         "chirp_bridge/tone_in_use",
+        "chirp_bridge/match_power_level",
         "chirp_bridge/apply_json",
         "chirp_bridge/nearest_programmable_frequency",
         "chirp_bridge/channel_validation_message",
@@ -385,6 +347,48 @@
         "chirp_bridge/TracedSerial",
         "chirp_bridge/SubdeviceExtras"
       ]
+    },
+    "driver_work.py": {
+      "path": "driver_work.py",
+      "mtime_ns": 1797509469839852882,
+      "hash": "e71dd1d06ac8bf8bce2f17d57700ec0458ba78cb3dc8b9c41106d7688d84791b",
+      "concept_ids": [
+        "driver_work",
+        "driver_work/today",
+        "driver_work/display_path",
+        "driver_work/sanitize_reporter",
+        "driver_work/sanitize_tester",
+        "driver_work/connect",
+        "driver_work/manufacturer_and_model",
+        "driver_work/get_or_create_radio",
+        "driver_work/add_event",
+        "driver_work/add_work",
+        "driver_work/status_from_ledger",
+        "driver_work/sync_driver_status",
+        "driver_work/print_work_rows",
+        "driver_work/query_work",
+        "driver_work/show_work",
+        "driver_work/export_markdown",
+        "driver_work/open_promises",
+        "driver_work/roadmap_markdown",
+        "driver_work/export_roadmap",
+        "driver_work/work_ref",
+        "driver_work/find_work_id",
+        "driver_work/new_uid",
+        "driver_work/slug",
+        "driver_work/digest",
+        "driver_work/item_file_key",
+        "driver_work/file_timestamp",
+        "driver_work/dump",
+        "driver_work/read_store",
+        "driver_work/rebuild_cache",
+        "driver_work/store_records",
+        "driver_work/persist",
+        "driver_work/migrate_from_sqlite",
+        "driver_work/main",
+        "driver_work/execute",
+        "driver_work/StoreError"
+      ]
     }
   },
   "concepts": {
@@ -393,7 +397,7 @@
       "type": "Module",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "d80ae5069ebd41874115506140a98c24bea56b2cb889d288fe313375a12aeee6",
+      "edge_hash": "9956172ccb481cfacbbdb0245a169afa088d17d3465d3a2fd692026190e04ea5",
       "enriched": false
     },
     "chirp_bridge/emit_progress": {
@@ -481,7 +485,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "9ce5095c07be8e8c0bc4ac8c617d2fe45be2fa87522aefa5d5b033a0784f6b5f",
+      "edge_hash": "b8a8adf0f9f9d0b8ea6442526a22f5be5ec0fdd6a23e21af7072d0e4c116a468",
       "enriched": false
     },
     "chirp_bridge/open_serial": {
@@ -1689,7 +1693,7 @@
       "type": "Function",
       "resource": "check_linux_release_abi.py",
       "render_hash": "stale",
-      "edge_hash": "d2ed03cee45b437ce841485944a68d02df38809887fb343c4c42d539dfc2e36c",
+      "edge_hash": "7090400a60de4dc65acca286d679c3d645d0b0a6d1e10b70e2ec8c27aa2c9d10",
       "enriched": false
     },
     "check_linux_release_abi/main": {
@@ -1729,7 +1733,7 @@
       "type": "Module",
       "resource": "driver_work.py",
       "render_hash": "stale",
-      "edge_hash": "f60c43bdb5320f5c7a66476dd61518e85e5d4af88c27b4185276ec8e8db17703",
+      "edge_hash": "2c05984c5597a133dd4015389af9a864ce322bf8c6807d649271de17d1235146",
       "enriched": false
     },
     "driver_work/today": {
@@ -1737,7 +1741,7 @@
       "type": "Function",
       "resource": "driver_work.py",
       "render_hash": "stale",
-      "edge_hash": "e22d1b99bdb16f40ccd20c92840395b42949e79448adff8ea131511a0756041a",
+      "edge_hash": "8487df2a1367afc0c55de06128a66e326f05bb9e4021219eec49951870adb533",
       "enriched": false
     },
     "driver_work/display_path": {
@@ -1753,7 +1757,7 @@
       "type": "Function",
       "resource": "driver_work.py",
       "render_hash": "stale",
-      "edge_hash": "266ba75ee23004c674e4987defdcd7db619b2f7c06666dd063f468d855222567",
+      "edge_hash": "f52ecd8f531c2c7eff64c06bdaecbc89ef5e5258f08a36f483eb16d643d4e588",
       "enriched": false
     },
     "driver_work/manufacturer_and_model": {
@@ -1849,7 +1853,7 @@
       "type": "Function",
       "resource": "driver_work.py",
       "render_hash": "stale",
-      "edge_hash": "2897608199dcd699cc5a3f69c5353c8ae30ea7a13b3744fb3c82fe0cb7d77979",
+      "edge_hash": "ee56cbc1750fcc813c5a7d74d6edd7b5eb4b117c35dec896730061b854526ca3",
       "enriched": false
     },
     "check_private_data": {
@@ -2009,7 +2013,7 @@
       "type": "Function",
       "resource": "driver_work.py",
       "render_hash": "stale",
-      "edge_hash": "0b4c465c29c85aa17db0bb740abd86a93a025ed6535b419309a44354d6cfe1c5",
+      "edge_hash": "0e96236203e2da5be4a680df8ea1d2a55613ce7499043a32efa97c7bc026a83e",
       "enriched": false
     },
     "driver_work/work_ref": {
@@ -2723,7 +2727,39 @@
       "render_hash": "stale",
       "edge_hash": "007fa519f7d3440898aee63c886ee478714dc1a21cbac3d58ed12bfb99a48e6f",
       "enriched": false
+    },
+    "chirp_bridge/match_power_level": {
+      "concept_id": "chirp_bridge/match_power_level",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "4a01d065cd323f8f3ffd0f18d133ef03ca139d35093437765bb3a2ff36e198f8",
+      "enriched": false
+    },
+    "driver_work/open_promises": {
+      "concept_id": "driver_work/open_promises",
+      "type": "Function",
+      "resource": "driver_work.py",
+      "render_hash": "stale",
+      "edge_hash": "9a2d9e3b188ecf5f00499cb611a7120b6e6c2e565f518170df626ec30564d712",
+      "enriched": false
+    },
+    "driver_work/roadmap_markdown": {
+      "concept_id": "driver_work/roadmap_markdown",
+      "type": "Function",
+      "resource": "driver_work.py",
+      "render_hash": "stale",
+      "edge_hash": "0430d9a64aa5f8d330d61a6e4dbc68991fc43557205f854f85656d0ca7ac019a",
+      "enriched": false
+    },
+    "driver_work/export_roadmap": {
+      "concept_id": "driver_work/export_roadmap",
+      "type": "Function",
+      "resource": "driver_work.py",
+      "render_hash": "stale",
+      "edge_hash": "9583dd02c3ef8443b30a57f7faa61d62c67e87ddf20ac0c8cc60d767ef7a90df",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-14T12:04:40Z"
+  "generated_at": "2026-12-17T12:11:12Z"
 }

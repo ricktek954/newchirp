@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-14T19:06:15Z"
+timestamp: "2026-12-17T12:11:28Z"
 concept_id: main/toggle
 language: dart
 ---
@@ -30,7 +30,7 @@ voidtoggle()
 Opens or closes this menu.
 
 ## Source
-Lines 9574–9574 in `main.dart`
+Lines 9582–9582 in `main.dart`
 
 ## Relationships
 

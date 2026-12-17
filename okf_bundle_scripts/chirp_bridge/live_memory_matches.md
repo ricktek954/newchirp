@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-14T12:04:39Z"
+timestamp: "2026-12-17T12:11:09Z"
 concept_id: chirp_bridge/live_memory_matches
 language: python
 ---
@@ -22,12 +22,18 @@ Compare fields that every live radio must retain after a write.
 ## Signature
 
 ```python
-def live_memory_matches(expected, actual)
+def live_memory_matches(expected, actual, features = None)
 ```
 
 ## Docstring
 
 Compare fields that every live radio must retain after a write.
+
+With the radio's features, a field the radio cannot store (a name on a
+radio without names, a tone or duplex on one without them) is not
+compared. 2026-12-13 IC-7200 report (mailbox UIDs 1463, 1472): four
+named channels were stored correctly but reported as "did not retain"
+because the IC-7200 has no names and reads them back blank.
 
 ## Parameters
 
@@ -37,8 +43,10 @@ Compare fields that every live radio must retain after a write.
 
 | `actual` | `—` | `—` |
 
+| `features` | `—` | `None` |
+
 ## Source
-Lines 2699–2731 in `chirp_bridge.py`
+Lines 2773–2818 in `chirp_bridge.py`
 
 ## Relationships
 

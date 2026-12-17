@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 10:58:29",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "asc:0b4c35d9-041b-4c59-a443-a1e82b33c37c",
+  "item": "w-20261202-dba0",
+  "occurred_at": "2026-12-16",
+  "summary": "iOS 1.0.24 (35) uploaded to App Store Connect (delivery 0b4c35d9-041b-4c59-a443-a1e82b33c37c); needs App Store submission before the UID 1194 owner can test"
+}

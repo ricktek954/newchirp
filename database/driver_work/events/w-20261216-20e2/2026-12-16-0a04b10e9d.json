@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 15:39:45",
+  "details": "Mailbox UID 1500",
+  "event_type": "email",
+  "external_ref": "mail:<179743554843.33681.1120356265731424565@newchirp.net>",
+  "item": "w-20261216-20e2",
+  "occurred_at": "2026-12-16",
+  "summary": "Replied to reporter: memory 53 has no mode; fixed for next Windows update; workaround set mode on radio"
+}

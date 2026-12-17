@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:52:28",
+  "details": "Windows 1.0.94 COM10: 72 W blocks ACKed, then C1 at 0x2500. CHIRP upload stops on any non-A and sends no ENDW.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1474",
+  "item": "w-20261216-c6fd",
+  "occurred_at": "2026-12-16",
+  "summary": "Write stops at block 0x2500: radio answered C1 (A with bit 7 set)"
+}

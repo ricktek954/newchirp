@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:52:53",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:e2c027080",
+  "item": "w-20261216-d04a",
+  "occurred_at": "2026-12-16",
+  "summary": "RX/TX CSV decoder reads RadioReference columns, PL/DPL tones, FMN; skips P25/NXDN/digital rows"
+}

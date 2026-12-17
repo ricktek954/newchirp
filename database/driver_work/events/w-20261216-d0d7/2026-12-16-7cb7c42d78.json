@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:52:49",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:e2c027080",
+  "item": "w-20261216-d0d7",
+  "occurred_at": "2026-12-16",
+  "summary": "Bridge and Ferrite/RT-950 Pro/TK-270G power checks use 'is not None' (0 dBm label-only levels tested false)"
+}

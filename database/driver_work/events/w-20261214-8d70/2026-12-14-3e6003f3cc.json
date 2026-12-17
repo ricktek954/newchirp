@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-14 19:17:05",
+  "details": "macOS 1.0.93. Bridge apply_json matched power only by exact level label (L/M/H); numeric watts never matched, so mem.power stayed as the slot had it and the KG-935G driver defaults None to Low. Now matches label, case-insensitive word/prefix, and watts to the nearest level (in dBm); an unknown value is listed as an adjusted channel with the radio's levels.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID1471",
+  "item": "w-20261214-8d70",
+  "occurred_at": "2026-12-14",
+  "summary": "CSV power in watts ignored: new channels written Low, existing kept old power"
+}

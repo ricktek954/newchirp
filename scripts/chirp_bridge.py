@@ -1400,7 +1400,11 @@ def memory_json(mem):
         "mode": mem.mode,
         "step": mem.tuning_step,
         "skip": mem.skip,
-        "power": str(mem.power or ""),
+        # A level without watts is 0 dBm, and CHIRP treats a 0 dBm
+        # PowerLevel as false: "mem.power or" blanked every channel's
+        # power for Ferrite and other label-only drivers, so the app showed
+        # Low (2026-12-15 RT-950 Pro Ferrite report, mailbox UID 1476).
+        "power": str(mem.power) if mem.power is not None else "",
         "comment": mem.comment,
         "extras": extra_fields_json(mem),
     }
@@ -2038,12 +2042,63 @@ def _tone_in_use(target, item):
     return False
 
 
-def apply_json(radio, mem, item, dropped_extras=None):
+_POWER_SYNONYMS = {"super high": "turbo", "turbo": "super high"}
+_WATTS = re.compile(r"^\s*(\d+(?:\.\d+)?|\.\d+)\s*(?:w|watts?)?\s*$", re.I)
+
+
+def match_power_level(levels, text):
+    """The radio's power level for a channel's power text, or None.
+
+    CSV files name power in many ways: the driver's own label ("H"), a word
+    ("High" for a radio labelled "H"), or watts ("5", "5.0W"; upstream
+    CHIRP's CSV export). Only exact labels used to match, so a KG-935G Plus
+    CSV with watts left every new channel at the driver's default Low
+    (2026-12-14 report, mailbox UID 1471).
+    """
+    levels = list(levels or [])
+    text = str(text or "").strip()
+    if not levels or not text:
+        return None
+    for level in levels:
+        if str(level) == text:
+            return level
+    folded = text.casefold()
+    for level in levels:
+        if str(level).casefold() == folded:
+            return level
+    # AnyTone's manuals say "Super High" where its CPS and NewChirp say
+    # "Turbo" (AT-D168UV, mailbox UID 1491).
+    synonym = _POWER_SYNONYMS.get(" ".join(folded.split()))
+    if synonym:
+        for level in levels:
+            if str(level).casefold() == synonym:
+                return level
+    prefixed = [
+        level for level in levels
+        if str(level).casefold().startswith(folded)
+        or folded.startswith(str(level).casefold())
+    ]
+    if len(prefixed) == 1:
+        return prefixed[0]
+    watts = _WATTS.match(text)
+    if watts and float(watts.group(1)) > 0:
+        from chirp import chirp_common
+        # A CHIRP PowerLevel's float() is dBm, so compare in dBm.
+        target = chirp_common.watts_to_dBm(float(watts.group(1)))
+        try:
+            return min(levels, key=lambda level: abs(float(level) - target))
+        except (TypeError, ValueError):
+            return None
+    return None
+
+
+def apply_json(radio, mem, item, dropped_extras=None, notes=None):
     """Apply a channel's JSON fields to a memory; return the locked fields.
 
     With a dropped_extras list, an extra value the slot does not accept is
     left as the radio has it and recorded as (label, value) instead of
-    stopping the write.
+    stopping the write. Notes about values NewChirp could not use go in
+    notes when given.
     """
     from chirp import chirp_common
     from chirp.settings import InvalidValueError
@@ -2085,10 +2140,17 @@ def apply_json(radio, mem, item, dropped_extras=None):
             continue
         set_mem(target, value)
     if item.get("power"):
-        for level in radio.get_features().valid_power_levels:
-            if str(level) == item["power"]:
-                set_mem("power", level)
-                break
+        levels = radio.get_features().valid_power_levels
+        level = match_power_level(levels, item["power"])
+        if level is not None:
+            set_mem("power", level)
+        elif levels:
+            if notes is not None:
+                notes.append(
+                    "Power %r is not one of this radio's levels (%s); the "
+                    "channel kept its current power"
+                    % (str(item["power"]), ", ".join(str(x) for x in levels))
+                )
     extra_values = {
         field["name"]: field.get("value")
         for field in item.get("extras", [])
@@ -2311,12 +2373,16 @@ def prepare_upload_channels(radio, items, progress_callback=None):
         if location is not None:
             try:
                 dropped_extras = []
+                power_notes = []
                 try:
-                    locked_fields = apply_json(radio, mem, item)
+                    locked_fields = apply_json(
+                        radio, mem, item, notes=power_notes)
                 except InvalidValueError:
                     mem = memory_with_new_extras(radio, location, item)
+                    power_notes = []
                     try:
-                        locked_fields = apply_json(radio, mem, item)
+                        locked_fields = apply_json(
+                            radio, mem, item, notes=power_notes)
                     except InvalidValueError:
                         # The slot still rejects a value: an extra copied
                         # from another kind of channel, e.g. the DMR-only
@@ -2325,8 +2391,10 @@ def prepare_upload_channels(radio, items, progress_callback=None):
                         # radio's value for that setting instead of
                         # stopping the whole write.
                         mem = memory_with_new_extras(radio, location, item)
+                        power_notes = []
                         locked_fields = apply_json(
-                            radio, mem, item, dropped_extras
+                            radio, mem, item, dropped_extras,
+                            notes=power_notes,
                         )
                 (
                     errors,
@@ -2334,6 +2402,9 @@ def prepare_upload_channels(radio, items, progress_callback=None):
                     normalized_fields,
                     normalization_notes,
                 ) = normalize_upload_memory(radio, mem)
+                if power_notes:
+                    normalized_fields.append("power")
+                    normalization_notes.extend(power_notes)
                 for label, value in dropped_extras:
                     normalized_fields.append(label)
                     normalization_notes.append(
@@ -2684,11 +2755,14 @@ def live_snapshot_radio(directory, model, image_path):
         return None
     try:
         live_radio = radio_class(None)
-    except AttributeError:
+    except Exception:
         # Drivers such as the FT-991 talk to the radio as soon as they are
         # created, so without a port they stopped on pipe.timeout and the
-        # tab did not reopen (mailbox UID 1395). The snapshot needs only
-        # the driver's features; nothing here talks to the radio.
+        # tab did not reopen (mailbox UID 1395). The FTX-1 refuses a
+        # missing port with a RadioError, which stopped the tab restore and
+        # the check after a write that skipped a channel (mailbox UID
+        # 1529). The snapshot needs only the driver's features; nothing
+        # here talks to the radio.
         live_radio = radio_class.__new__(radio_class)
         live_radio.pipe = None
     radio = headless_live_adapter(live_radio)
@@ -2696,22 +2770,35 @@ def live_snapshot_radio(directory, model, image_path):
     return radio
 
 
-def live_memory_matches(expected, actual):
-    """Compare fields that every live radio must retain after a write."""
+def live_memory_matches(expected, actual, features=None):
+    """Compare fields that every live radio must retain after a write.
+
+    With the radio's features, a field the radio cannot store (a name on a
+    radio without names, a tone or duplex on one without them) is not
+    compared. 2026-12-13 IC-7200 report (mailbox UIDs 1463, 1472): four
+    named channels were stored correctly but reported as "did not retain"
+    because the IC-7200 has no names and reads them back blank.
+    """
     if actual is None:
         return False
     if expected.empty or actual.empty:
         return expected.empty == actual.empty
+    has_name = getattr(features, "has_name", True)
+    has_duplex = bool(getattr(features, "valid_duplexes", True))
+    has_tones = bool(getattr(features, "valid_tmodes", True))
     if (
         int(expected.freq) != int(actual.freq)
         or expected.mode != actual.mode
-        or expected.duplex != actual.duplex
-        or str(expected.name).rstrip() != str(actual.name).rstrip()
+        or (has_duplex and expected.duplex != actual.duplex)
+        or (has_name
+            and str(expected.name).rstrip() != str(actual.name).rstrip())
     ):
         return False
-    if expected.duplex in ("+", "-", "split"):
+    if has_duplex and expected.duplex in ("+", "-", "split"):
         if int(expected.offset) != int(actual.offset):
             return False
+    if not has_tones:
+        return True
     if expected.tmode != actual.tmode:
         return False
     if expected.tmode in ("Tone", "TSQL", "Cross"):
@@ -2785,6 +2872,10 @@ def verify_live_write(live_radio, memories, cleared):
     """Read back live memories so a rejected write cannot report success."""
     failures = []
     unreadable = []
+    try:
+        features = live_radio.get_features()
+    except Exception:
+        features = None
 
     def check(number, matches, label):
         result = _live_readback(live_radio, number, matches)
@@ -2797,7 +2888,7 @@ def verify_live_write(live_radio, memories, cleared):
         check(
             expected.number,
             lambda actual, expected=expected: live_memory_matches(
-                expected, actual),
+                expected, actual, features),
             "channel %i" % expected.number,
         )
     for number in cleared:
@@ -3120,6 +3211,11 @@ def mapping_payload(radio):
 # favourites bank (mailbox UID 1321).
 MULTI_MEMBERSHIP_BANK_MODELS = {"VX3BankModel"}
 
+# Bank models whose list grows and shrinks with the zones in use: zones are
+# numbered without gaps, one empty spare follows the last, and emptying the
+# last zone removes it (DM-32UV).
+GROWING_MAPPING_MODELS = {"DM32UVZoneModel"}
+
 
 def mapping_model_allows_multiple(model):
     from chirp import chirp_common
@@ -3205,15 +3301,19 @@ def apply_mapping_payload(radio, requested_models, active_locations):
         desired = {}
         for key, entry in requested_by_index.items():
             mapping = current_entries.get(key)
-            if mapping is None:
-                raise RuntimeError(
-                    "Bank %s is no longer available; reopen the radio image."
-                    % key
-                )
             requested_locations = [
                 int(location)
                 for location in entry.get("channelLocations", [])
             ]
+            if mapping is None and not requested_locations:
+                # Drivers with a growing zone list (DM-32UV) drop an empty
+                # last zone, and the spare after it, when the channel write
+                # deletes or moves that zone's only channel. An empty entry
+                # for a zone that is gone asks for nothing (mailbox UID 1525).
+                continue
+            # A missing entry that holds channels is looked up again when
+            # its channels are added: the zone it needs may be created by
+            # the zones before it.
             if len(requested_locations) != len(set(requested_locations)):
                 raise RuntimeError(
                     "Bank %s contains a duplicate channel." % entry.get("name")
@@ -3240,7 +3340,11 @@ def apply_mapping_payload(radio, requested_models, active_locations):
             desired[key] = {
                 "mapping": mapping,
                 "locations": locations,
-                "name": str(entry.get("name", mapping.get_name())),
+                "name": str(
+                    entry.get("name", "")
+                    if mapping is None
+                    else entry.get("name", mapping.get_name())
+                ),
             }
 
         if not current_state["multiple"]:
@@ -3272,6 +3376,8 @@ def apply_mapping_payload(radio, requested_models, active_locations):
 
         for key, entry in desired.items():
             mapping = entry["mapping"]
+            if mapping is None:
+                continue
             current_locations = {
                 int(memory.number)
                 for memory in model.get_mapping_memories(mapping)
@@ -3284,6 +3390,14 @@ def apply_mapping_payload(radio, requested_models, active_locations):
 
         for key, entry in desired.items():
             mapping = entry["mapping"]
+            if mapping is None:
+                mapping = _mapping_entries_by_index(model).get(key)
+                if mapping is None:
+                    raise RuntimeError(
+                        "Bank %s is no longer available; reopen the radio "
+                        "image." % key
+                    )
+                entry["mapping"] = mapping
             current_locations = {
                 int(memory.number)
                 for memory in model.get_mapping_memories(mapping)
@@ -3315,8 +3429,14 @@ def apply_mapping_payload(radio, requested_models, active_locations):
                             % (name, limit)
                         ) from exc
 
+        growing = type(model).__name__ in GROWING_MAPPING_MODELS
         for key, entry in desired.items():
             mapping = entry["mapping"]
+            if growing and not entry["locations"]:
+                # An empty entry here is the spare zone, or a zone the write
+                # just removed; naming it would leave a stale name in the
+                # radio's unused zone slot.
+                continue
             if (
                 entry["name"] != display_mapping_name(mapping.get_name())
                 and callable(getattr(mapping, "set_name", None))

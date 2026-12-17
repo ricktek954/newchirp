@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:34:12",
+  "details": "Owner research (manual p.20-11/20-16): mode byte BCD 17 = DV; stock icomciv puts DV at 0x18. Memory replies 90-121 bytes; stock layout assumes 114. Stock writes rebuild from template and lose D-STAR call signs.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1534",
+  "item": "w-20261217-8976",
+  "occurred_at": "2026-12-17",
+  "summary": "DV (D-STAR) channels: mode 0x17 unknown and short memory replies crash the read"
+}

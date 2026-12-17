@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:52:54",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "desktop:e2c027080",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-16",
+  "summary": "8 channels match the CPS export (name, RX/TX, bandwidth, tones, power); mixed A+D channels read by TX side; top level renamed Turbo as in CPS; CSV power blank was the label-only power bug; image opened by file name was empty (D578 base) - fixed"
+}

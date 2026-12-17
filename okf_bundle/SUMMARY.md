@@ -1,29 +1,29 @@
 ---
-description: 'Top-level OKF summary: 1294 concepts across 5 domains and 42 modules'
+description: 'Top-level OKF summary: 1295 concepts across 5 domains and 42 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-14T19:06:24Z'
+timestamp: '2026-12-17T12:11:43Z'
 title: okf_bundle — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle — Knowledge Summary
 
-> OKF v0.2 bundle | 1,294 concepts | 5 domains | 42 modules
+> OKF v0.2 bundle | 1,295 concepts | 5 domains | 42 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 1,129 |
+| Function | 1,130 |
 | Class | 113 |
 | Module | 42 |
 | Enum | 10 |
 
 | Language | Concepts |
 |----------|----------|
-| dart | 1,294 |
+| dart | 1,295 |
 
 ## Domain Map
 
@@ -53,7 +53,7 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 - [models/repeater_regions](models/repeater_regions/index.md) (5 concepts)
 - *…and 1 more modules*
 
-### [services](services/index.md) — 295 concepts
+### [services](services/index.md) — 296 concepts
 
 - [services/radio_bridge](services/radio_bridge/index.md) (58 concepts)
 - [services/module_sandbox](services/module_sandbox/index.md) (36 concepts)
@@ -62,7 +62,7 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 - [services/mototrbo_cps2_xml](services/mototrbo_cps2_xml/index.md) (17 concepts)
 - [services/update_checker](services/update_checker/index.md) (17 concepts)
 - [services/diagnostic_log](services/diagnostic_log/index.md) (15 concepts)
-- [services/channel_list_pdf](services/channel_list_pdf/index.md) (14 concepts)
+- [services/rx_tx_csv](services/rx_tx_csv/index.md) (15 concepts)
 - *…and 13 more modules*
 
 ### [widgets](widgets/index.md) — 65 concepts

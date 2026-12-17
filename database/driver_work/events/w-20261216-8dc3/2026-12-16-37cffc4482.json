@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:58:05",
+  "details": "Reply to mailbox UID 1481",
+  "event_type": "email",
+  "external_ref": "mail:<179742941561.91281.1448459227630956120@newchirp.net>",
+  "item": "w-20261216-8dc3",
+  "occurred_at": "2026-12-16",
+  "summary": "Replied to reporter: asked to confirm port and firmware (status text on port)"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 17:49:33",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:UID 1507",
+  "item": "w-20261216-8dc3",
+  "occurred_at": "2026-12-16",
+  "summary": "Firmware is WaveX 9.0 (wavexradio.com): free GPL-3.0 open-source UV-32 firmware with its own Web Serial and Bluetooth programmers; stock firmware cannot be restored once flashed (README). NewChirp support would need its protocol from the GitHub source"
+}

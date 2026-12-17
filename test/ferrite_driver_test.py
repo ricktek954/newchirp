@@ -228,6 +228,22 @@ class FerriteDriverTest(unittest.TestCase):
                 self.read_radio(FakeFerrite(self.d, channels, zones,
                                             **kwargs))
 
+    def test_power_levels_survive_bridge_and_write(self):
+        # Ferrite's levels carry no watts, so each is 0 dBm and tests false.
+        # The bridge then sent a blank power (shown as Low) and the driver
+        # skipped every power change (2026-12-15 report, mailbox UID 1476).
+        from chirp import chirp_common
+        channels, zones = self.sample()
+        radio = self.read_radio(FakeFerrite(self.d, channels, zones))
+        call = radio.get_memory(1)
+        self.assertEqual(self.bridge.memory_json(call)["power"], "High")
+        for name, stored in (("Mid", 1), ("Low", 0), ("High", 2)):
+            call.power = chirp_common.PowerLevel(name)
+            radio.set_memory(call)
+            record = self.d.RECORD.unpack(bytes(radio._record(1)))
+            self.assertEqual(record[9], stored)
+            self.assertEqual(str(radio.get_memory(1).power), name)
+
     def test_unchanged_channels_round_trip_byte_for_byte(self):
         channels, zones = self.sample()
         radio = self.read_radio(FakeFerrite(self.d, channels, zones))

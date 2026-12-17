@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:38:42",
+  "details": "",
+  "event_type": "created",
+  "external_ref": "Sent:282",
+  "item": "w-20261217-8b67",
+  "occurred_at": "2026-11-05",
+  "summary": "Enable writes on the stock-firmware RT-950 after a validated write/read-back sequence"
+}

@@ -6,6 +6,9 @@ import '../models/radio_channel.dart';
 ///
 ///   Channel Name,RX Frequency,TX Frequency,Mode,Bandwidth,RX Tone,TX Tone
 ///   No.,Channel Name,Channel Type,RX Frequency[MHz],TX Frequency[MHz],...
+///   Frequency Output,Frequency Input,FCC Callsign,Agency/Category,
+///     Description,Alpha Tag,PL Output Tone,PL Input Tone,Mode,...
+///     (RadioReference.com's frequency download)
 ///
 /// Headers match case-insensitively, ignoring spaces, punctuation and units
 /// in brackets. Duplex, offset and CHIRP's tone mode are worked out from the
@@ -34,6 +37,7 @@ class RxTxCsv {
     'alias',
     'label',
     'tag',
+    'alphatag',
   };
   static const _rxNames = {
     'rxfrequency',
@@ -43,6 +47,9 @@ class RxTxCsv {
     'receivefreq',
     'receive',
     'rxf',
+    // RadioReference: the repeater's output is what the radio receives.
+    'frequencyoutput',
+    'outputfrequency',
   };
   static const _txNames = {
     'txfrequency',
@@ -52,6 +59,8 @@ class RxTxCsv {
     'transmitfreq',
     'transmit',
     'txf',
+    'frequencyinput',
+    'inputfrequency',
   };
   static const _modeNames = {
     'mode',
@@ -81,6 +90,8 @@ class RxTxCsv {
     'rxctcssdcsdecode',
     'rxctcssdcsdec',
     'decoder',
+    'ploutputtone',
+    'outputtone',
   };
   static const _txToneNames = {
     'txtone',
@@ -97,6 +108,8 @@ class RxTxCsv {
     'txctcssdcsencode',
     'txctcssdcsenc',
     'encoder',
+    'plinputtone',
+    'inputtone',
   };
   static const _powerNames = {'power', 'txpower', 'powerlevel'};
   static const _commentNames = {
@@ -106,6 +119,7 @@ class RxTxCsv {
     'notes',
     'remark',
     'remarks',
+    'description',
   };
 
   /// Channels from [rows] when [header] has a receive-frequency column, or
@@ -136,11 +150,16 @@ class RxTxCsv {
     for (final row in rows) {
       final rx = parseFrequency(cell(row, rxColumn));
       if (rx == null) continue;
+      // RadioReference lists P25, NXDN and other digital systems alongside
+      // analog ones. No analog radio can use them, so leave them out
+      // (2026-12-16 report, mailbox UID 1487).
+      if (_digitalOnly(cell(row, modeColumn))) continue;
       final location = int.tryParse(cell(row, locationColumn)) ?? nextLocation;
       nextLocation = location + 1;
+      final name = cell(row, nameColumn);
       final channel = RadioChannel(
         location: location,
-        name: cell(row, nameColumn),
+        name: name.isEmpty ? cell(row, commentColumn) : name,
         frequency: rx,
         offset: 0,
         mode: _mode(cell(row, modeColumn), cell(row, bandwidthColumn)),
@@ -237,7 +256,15 @@ class RxTxCsv {
   /// A CTCSS tone ("67.0", "67", "CTCSS 67.0 Hz", "T67.0") or DCS code
   /// ("D023N", "D023I", "023N", "DCS 023", "023"); null for none.
   static CsvTone? parseTone(String text) {
-    final value = text.toUpperCase().replaceAll(RegExp(r'\s'), '');
+    var value = text.toUpperCase().replaceAll(RegExp(r'\s'), '');
+    // RadioReference writes "136.5 PL" and "023 DPL" (DCS normal), and
+    // "NAC 293", "RAN 1" or "CC 1" for digital systems (no analog tone).
+    if (RegExp(r'^(NAC|RAN|CC|TG)').hasMatch(value)) return null;
+    final dpl = RegExp(r'^([0-7]{3})DPL$').firstMatch(value);
+    if (dpl != null) value = 'D${dpl.group(1)}N';
+    if (value.endsWith('PL') && !value.endsWith('DPL')) {
+      value = value.substring(0, value.length - 2);
+    }
     if (_toneOff.contains(value.toLowerCase())) return null;
     final dcs = RegExp(
       r'^(?:(?:DCS|DTCS|CDCSS|DQT|D)-?)?([0-7]{3})([NIR])?$',
@@ -307,9 +334,27 @@ class RxTxCsv {
       return 'DMR';
     }
     if (mode == 'WFM' || mode == 'FMW' || mode == 'BROADCAST') return 'WFM';
-    final narrow = mode == 'NFM' || mode == 'NAM' || _isNarrow(bandwidthText);
+    final narrow =
+        mode == 'NFM' ||
+        mode == 'FMN' ||
+        mode == 'NAM' ||
+        _isNarrow(bandwidthText);
     if (mode.contains('AM')) return narrow ? 'NAM' : 'AM';
     return narrow ? 'NFM' : 'FM';
+  }
+
+  /// Digital-only systems no analog channel can carry: RadioReference's
+  /// P25, NXDN, TDMA, D-STAR, ProVoice and encrypted digital ("DE").
+  static bool _digitalOnly(String modeText) {
+    final mode = modeText.toUpperCase().replaceAll(RegExp(r'[\s-]'), '');
+    return mode.startsWith('P25') ||
+        mode.startsWith('NXDN') ||
+        mode == 'TDMA' ||
+        mode == 'DSTAR' ||
+        mode == 'PROVOICE' ||
+        mode == 'DE' ||
+        mode == 'DPMR' ||
+        mode == 'TETRA';
   }
 
   /// "Narrow", "N", "12.5", "12.5K", "12,5 kHz", "6.25" are narrow.

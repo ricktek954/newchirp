@@ -10,7 +10,7 @@ tags:
   - "domain:rx_tx_csv.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T20:39:52Z"
+timestamp: "2026-12-17T12:11:09Z"
 concept_id: services/rx_tx_csv/parseFrequency
 language: dart
 ---
@@ -24,7 +24,7 @@ doubleparseFrequencyparseFrequency
 ```
 
 ## Source
-Lines 170–170 in `services/rx_tx_csv.dart`
+Lines 189–189 in `services/rx_tx_csv.dart`
 
 ## Relationships
 

@@ -149,3 +149,43 @@ class TDH3DriverTest(unittest.TestCase):
         radio.set_settings(settings)
 
         self.assertEqual(int(radio._memobj.press.ssidekey1), 3)
+
+
+class TDH3CorruptRecordTest(unittest.TestCase):
+    """A record with a byte missing after RX must still load, with TX off."""
+
+    # Reporter's channel 90 (GMRS 18): the TX frequency lost its last byte,
+    # so every later field shifted and the TX tone read as 476.5 Hz.
+    CORRUPT = bytes.fromhex("00252646002526ffffffff46ffff7fff")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.directory = _load_bridge().load_chirp(
+            str(SOURCE),
+            str(PYTHON_VENDOR),
+            str(ROOT / "drivers"),
+        )
+
+    def test_corrupt_record_reads_with_rx_only(self):
+        for model in ("TIDRADIO_TD-H3", "TIDRADIO_TD-H3-HAM",
+                      "TIDRADIO_TD-H3-GMRS"):
+            with self.subTest(model=model):
+                radio = self.directory.get_radio(model)(str(TDH3_IMAGE))
+                radio._memobj.memory[90].set_raw(self.CORRUPT)
+                mem = radio.get_memory(90)
+                self.assertEqual(mem.freq, 462625000)
+                self.assertEqual(mem.duplex, "off")
+                self.assertEqual(mem.tmode, "")
+                radio.set_memory(mem)
+                raw = radio._memobj.memory[90].get_raw()
+                self.assertEqual(raw[4:8], b"\xff\xff\xff\xff")
+
+    def test_valid_tone_still_decodes(self):
+        radio = self.directory.get_radio("TIDRADIO_TD-H3")(str(TDH3_IMAGE))
+        self.assertEqual(radio._decode_tone(885), ("Tone", 88.5, None))
+        self.assertEqual(radio._decode_tone(8023), ("DTCS", 23, "N"))
+        self.assertEqual(radio._decode_tone(4765), ("", None, None))
+
+
+if __name__ == "__main__":
+    unittest.main()

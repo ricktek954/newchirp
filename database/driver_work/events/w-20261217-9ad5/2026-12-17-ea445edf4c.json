@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:34:12",
+  "details": "Windows 1.0.94: OEM CPS RxModel = byte 15 & 3 (FM/AM); stock tdh8 shows 108-136 MHz as AM and writes narrow FM. Image: ch 49-50 have the AM bit, ch 51-59 written by NewChirp do not.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1533",
+  "item": "w-20261217-9ad5",
+  "occurred_at": "2026-12-17",
+  "summary": "Airband channels set to AM receive FM: per-channel RX modulation byte not written"
+}

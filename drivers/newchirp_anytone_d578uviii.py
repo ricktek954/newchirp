@@ -306,11 +306,14 @@ class AnyToneD578UVIIIPlusRadio(
         return prompts
 
     def __init__(self, pipe):
-        super().__init__(pipe)
+        # Set these before CHIRP's constructor: given a file name it loads
+        # the image (process_mmap fills _sparse), and resetting _sparse
+        # afterwards left an opened image with no channels.
         self._sparse = None
         self._model_name = ""
         self._firmware = ""
         self._bands = 0
+        super().__init__(pipe)
 
     def get_features(self):
         rf = chirp_common.RadioFeatures()

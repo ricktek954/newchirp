@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:34:22",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID 1531",
+  "item": "w-20261211-3c14",
+  "occurred_at": "2026-12-17",
+  "summary": "Owner updated, RA89R read fine and the upload appears correct; power-cycle readback not yet confirmed"
+}

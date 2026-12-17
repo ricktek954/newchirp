@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 10:37:48",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mobile:17d9493",
+  "item": "w-20261202-dba0",
+  "occurred_at": "2026-12-16",
+  "summary": "Same shared Dart fix covers iOS: FF31 module step before PROGRAMCOLORPROU (see w-20261124-70d9). Offline tests only."
+}

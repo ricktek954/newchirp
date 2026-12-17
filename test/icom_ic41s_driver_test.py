@@ -376,6 +376,52 @@ class IcomIC41SDriverTest(unittest.TestCase):
         self.assertEqual(struct.unpack(">I", raw[0:4])[0], 0)
         self.assertEqual(struct.unpack("<H", raw[20:22])[0], 0x90)
 
+    def test_scan_skip_and_tx_inhibit_from_owner_backup(self):
+        """Owner's CS-41S backup (mailbox UID 1479): bit 0x10 clear on the
+        skipped emergency channels; TX top bit set on data channels 22/23."""
+        radio = self._radio(
+            [
+                _record(476525000, 476525000, "", flags=0x48),
+                _record(476525000, 477275000, "CB-R05", flags=0x60),
+                _record(476950000, 0x80000000 | 476950000, "", flags=0x58),
+                _record(476425000, 477175000, "CB-R01", flags=0x70),
+            ]
+        )
+        before = radio._mmap.get_packed()
+
+        skipped = radio.get_memory(1)
+        self.assertEqual((skipped.skip, skipped.duplex), ("S", ""))
+        self.assertEqual(radio.get_memory(2).skip, "S")
+        data = radio.get_memory(3)
+        self.assertEqual((data.duplex, data.skip, data.mode),
+                         ("off", "", "NFM"))
+        repeater = radio.get_memory(4)
+        self.assertEqual((repeater.duplex, repeater.skip),
+                         ("split", ""))
+
+        for number in range(1, 5):
+            radio.set_memory(radio.get_memory(number))
+        self.assertEqual(radio._mmap.get_packed(), before)
+
+    def test_tx_off_and_skip_are_written(self):
+        radio = self._radio([_record(476950000, 476950000, "DATA")])
+        memory = radio.get_memory(1)
+        memory.duplex = "off"
+        memory.skip = "S"
+        radio.set_memory(memory)
+
+        raw = radio._mmap[radio._channel_start:radio._channel_start + 22]
+        self.assertEqual(struct.unpack(">I", raw[4:8])[0],
+                         0x80000000 | 476950000)
+        self.assertEqual(struct.unpack("<H", raw[20:22])[0], 0x48)
+
+        memory.duplex = ""
+        memory.skip = ""
+        radio.set_memory(memory)
+        raw = radio._mmap[radio._channel_start:radio._channel_start + 22]
+        self.assertEqual(struct.unpack(">I", raw[4:8])[0], 476950000)
+        self.assertEqual(struct.unpack("<H", raw[20:22])[0], 0x58)
+
     def test_rejects_setting_out_of_band_frequency(self):
         from chirp import chirp_common, errors
 

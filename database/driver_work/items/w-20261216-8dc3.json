@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-16 13:52:29",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-32",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1481",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.94 COM15: four PROGRAMCOLOR tries without ACK, fifth got a text status line (145.250 MHz). Not stock UV-32 behaviour: other device or modified firmware.",
+  "title": "Handshake answered with status text '#st m=0 f=00dda248 rssi='",
+  "uid": "w-20261216-8dc3"
+}

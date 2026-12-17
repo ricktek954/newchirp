@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-16 13:52:53",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1491",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-16",
+  "summary": "Owner sent NewChirp report image after factory reset (1.0.96 Linux) plus same-state CPS v1.07 RDT and CSV export (mailbox UIDs 1488/1491)"
+}

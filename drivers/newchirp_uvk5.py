@@ -276,14 +276,18 @@ def _f4hwn_sayhello(serport):
         if attempt < HELLO_RETRIES - 1:
             time.sleep(0.08)
 
-    detail = (
-        " (reply %s)" % last_reply[:32].hex(" ")
-        if last_reply
-        else ""
-    )
+    if not last_reply:
+        # Stock and F4HWN firmware both answer this hello, so silence means
+        # the radio never heard it (mailbox UIDs 977, 1240, 1512).
+        raise errors.RadioError(
+            "The radio did not answer (no reply to %i attempts). Check that "
+            "it is switched on normally (not in flash mode), the programming "
+            "cable is pushed fully into the radio, and the selected port is "
+            "the cable's port." % HELLO_RETRIES
+        )
     raise errors.RadioError(
-        "Unable to determine the F4HWN firmware version after %i attempts%s"
-        % (HELLO_RETRIES, detail)
+        "Unable to determine the F4HWN firmware version after %i attempts "
+        "(reply %s)" % (HELLO_RETRIES, last_reply[:32].hex(" "))
     )
 
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:38:45",
+  "details": "",
+  "event_type": "promise",
+  "external_ref": "mail:<179508123185.45159.2671269446641428635@newchirp.net>",
+  "item": "98",
+  "occurred_at": "2026-11-19",
+  "summary": "UV-32: if the CSV came from Baofeng's software in another layout, send it and support will be looked at"
+}
