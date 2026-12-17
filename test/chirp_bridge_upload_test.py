@@ -793,11 +793,12 @@ class UploadHandshakeTest(unittest.TestCase):
             if getattr(cls, "NEWCHIRP_WRITE_DISABLED", False)
         )
         self.assertEqual(flagged, sorted([
+            "Ailunce_HD2",
             "AnyTone_AT-D878UVII_Plus",
             "Binqi_BQ-889_Analog_Probe",
             "Connect_Systems_CS750", "Icom_IC-41S",
             "Icom_IC-F50V_F60V", "Icom_IC-F50V_F60V_Capture",
-            "Icom_ID-50", "Icom_ID-52",
+            "Icom_ID-50", "Icom_ID-52", "Icom_ID-5200",
             "Kenwood_TK-3401D",
             "QYT_KT-780_Plus_UHF", "QYT_KT-780_Plus_VHF",
             "Quansheng_UV-K5_IJV_N3", "Quansheng_UV-K5_RO-KO_512K",
