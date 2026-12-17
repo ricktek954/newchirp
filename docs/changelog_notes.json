@@ -13,6 +13,18 @@
   "releases": [
     {
       "platform": "macos",
+      "version": "1.0.97",
+      "summary": "Faster channel editing from the table, plus UV-PRO, MA1 and a new experimental Hiroyasu radio.",
+      "notes": [
+        {"type": "feature", "text": "Right-click one or more channels to set power, mode, duplex, tone mode or scan straight from the channel table."},
+        {"type": "feature", "text": "Press F2, or right-click a name, frequency or offset cell, to edit it in the row."},
+        {"type": "radio", "text": "BTECH UV-PRO channels are numbered 1-30, the same as the BTECH app. Older saved images open with every channel in the same slot."},
+        {"type": "radio", "text": "Retevis MA1 (A9305B): scan-list membership (ScanList 1-10) can be edited (experimental)."},
+        {"type": "radio", "text": "Hiroyasu CQ-7373: new experimental read and write support."}
+      ]
+    },
+    {
+      "platform": "macos",
       "version": "1.0.96",
       "summary": "A large batch of new and extended radio drivers from the roadmap. All of them are experimental until owners confirm them on a radio.",
       "notes": [
