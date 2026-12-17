@@ -1443,7 +1443,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261205-f0e0 bug | released | normal:** Every channel shown as Skip; radio scans by OEM scan lists
   Owner compared NewChirp 1.0.84 with the CPS: all channels Skip, CPS ScanList1 holds ch40-45. CPS clears the 0x11A0/0xB680 bit for used channels (set = empty/skip); driver read it inverted. Scan lists at 0xAC00, per-channel u16 mask at 0xB700. CSV showed High power on ch1-22 (likely pre-fix export). Image offered only via Drive link.
   Source: `email` mailbox:UID 1260
-- **#w-20261217-1d9d enhancement | open | normal:** Edit scan-list membership (ScanList1..n)
+- **#w-20261217-1d9d enhancement | fix_committed | normal:** Edit scan-list membership (ScanList1..n)
   Source: `email` Sent:838
 - **#63 maintenance | experimental | normal:** Current driver status
   Transport: TYT addressed blocks, 9600 then 57600 8N1. Read: 1,000 channels. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.

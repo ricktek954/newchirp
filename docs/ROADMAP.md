@@ -48,7 +48,7 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179612846818.93970.18085143014956371134@newchirp.net>`
 - **2026-12-03** Radtel RT-950 Pro (#w-20261203-d96b, bug, awaiting_user): nicFW950 owner: attach the UK CB CSV and its format will be looked at
   Ref: `mail:<179631268647.33599.12707730831603536448@newchirp.net>`
-- **2026-12-05** Retevis MA1 model A9305B (#w-20261217-1d9d, enhancement, open): MA1 (A9305B): scan lists shown read-only; editing scan lists in NewChirp will come later
+- **2026-12-05** Retevis MA1 model A9305B (#w-20261217-1d9d, enhancement, fix_committed): MA1 (A9305B): scan lists shown read-only; editing scan lists in NewChirp will come later
   Ref: `mail:<179646331958.10565.3817764581081336877@newchirp.net>`
 - **2026-12-06** NewChirp Desktop (#w-20261206-d2f3, enhancement, open): Noted the suggestion to change a channel value directly in the table row
   Ref: `mail:<179655459992.82996.8585676207810414262@newchirp.net>`
@@ -104,7 +104,7 @@ close it with `--type promise_kept` (done, user told) or
 - Quansheng UV-K10 Pro (#w-20261217-1158, fix_committed, normal): Import/export Quansheng CPS .dat backups
 - Quansheng UV-K5 (F4HWN 4.x) (#w-20261201-726a, fix_committed, normal): F4HWN v4.3 on UV-K5 is read-only (no profile); egzumer profile refuses it
 - Radtel RT-950 (#w-20261217-8b67, fix_committed, normal): Enable writes on the stock-firmware RT-950 after a validated write/read-back sequence
-- Retevis MA1 model A9305B (#w-20261217-1d9d, open, normal): Edit scan-list membership (ScanList1..n)
+- Retevis MA1 model A9305B (#w-20261217-1d9d, fix_committed, normal): Edit scan-list membership (ScanList1..n)
 - Retevis RA89R (#w-20261211-3c14, pending_validation, normal): RA89R not in the model list
 - Wouxun KG-UV9PX (#w-20261128-a7f2, awaiting_user, normal): Import CSV with columns Name, RX Freq., TX Freq., Offset, Shift Dir., Op. Mode, Tone Mode, CTCSS
 - Yaesu FT-70D (#w-20261123-2df0, fix_committed, normal): Offer to shorten names longer than the radio allows
