@@ -82,7 +82,7 @@ Last updated: 2026-12-17
 | Baofeng GM-21 | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_baofeng_gm21.py` | UV-17-family serial; GM-5RH and UV-17Pro GPS handshakes | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | AnyTone 5888UV | `drivers/newchirp_anytone.py` | Stock AnyTone clone serial | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | AnyTone 778UV family (778UV, 778UV VOX, RT95, Micron UV, DBR2500, YCM04vus and VOX models) | `drivers/newchirp_anytone778uv_compat.py` | Stock AnyTone 778UV clone serial | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
-| BTECH UV-PRO | `drivers/newchirp_btech_uvpro_compat.py` | Stock GAIA over Bluetooth SPP | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP write path, allowed on firmware 0.9.3 and 0.9.6 with read-back verification | Experimental compatibility override |
+| BTECH UV-PRO | `drivers/newchirp_btech_uvpro_compat.py` | Stock GAIA over Bluetooth SPP | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP write path, allowed on firmware 0.9.3 and 0.9.6 with read-back verification; channels shown 1-30 like the BTECH app (radio index N - 1) | Experimental compatibility override |
 | AnyTone AT-D578UVIII Plus | `drivers/newchirp_anytone_d578uviii.py` | D578UV CPS serial, 115200 8N1 | 4000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | TYT MD-UV380 | `drivers/newchirp_tyt_mduv380.py` | ST DfuSe USB 0483:DF11 + libusb | 3000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | Abbree AR-8118 (alias Hiroyasu IC-980Pro) | `drivers/newchirp_abbree_ar8118.py` | USB HID raw reports, product `ASER-471` (`scripts/newchirp_usb_hid.py`) | 240 channels, VFO/settings blocks kept | Channel write from static CPS analysis, offline-tested | Hidden | Experimental; read hardware-confirmed in the Web Programmer, write untested |
@@ -3763,7 +3763,8 @@ Last updated: 2026-12-17
 
 - Maintainer: NewChirp compatibility override of CHIRP's
   `BTECHUVPRORadio._read_frame` and `_connect` (Bluetooth SPP link only;
-  commands, bodies and the write path are unchanged)
+  commands and bodies are unchanged), the 0.9.6 write/erase checks, and
+  the 1-30 channel numbering (see below)
 - Maintained file: `drivers/newchirp_btech_uvpro_compat.py`
 - Driver SHA-256: `a043bfd27076aad24288700bb4ff500902ab68d79b762cffce029b358be2fec0`
 - Issue (2026-12-06, Windows 1.0.86, COM13 Bluetooth SPP, firmware 0.9.6,
@@ -3838,6 +3839,28 @@ Last updated: 2026-12-17
   restore checks now ignore that one bit; every other byte must match.
   Driver SHA-256
   `a7929ddb05a737ccb7281273eef63493d3f540b3cc32f779c847cfa9578381bc`.
+- Channel numbering (2026-12-17, ledger `w-20261217-9a3f`): channels of
+  the active group are now shown as 1-30, as the BTECH app numbers them,
+  instead of CHIRP's 0-29 (`memory_bounds` (1, 30)). Memory N is radio
+  index N - 1; only the wire (READ_RF_CH body, WRITE_RF_CH record byte 0
+  and its acknowledgement, the erase record) uses the index, so the radio
+  is addressed exactly as before. Reads and writes outside 1-30 are
+  refused before anything is sent, and error messages name the number
+  shown. Live snapshots (`.img`), Undo backups and tab restores saved
+  before the change hold 0-29: the bridge's live adapter now writes a
+  `# NewChirp live snapshot: radio numbering` first line for this radio
+  (`NEWCHIRP_LEGACY_SNAPSHOT_OFFSET`) and moves an unmarked snapshot up by
+  one when it opens, so every channel keeps its radio slot. Known
+  limitation: a CSV library file saved from a UV-PRO tab before this
+  change still holds 0-29; its Location 0 is refused as outside 1-30 and
+  the rest would land one radio slot lower, so re-read the radio (or
+  renumber the file) before writing it. Copy/paste uses the target row
+  and is unaffected. No Web Programmer UV-PRO profile exists (catalog
+  listing only). Driver SHA-256
+  `fd6d18333f156f4806665499751f7e07f90b535e8f506d27634b4344ad646522`.
+  Tests: `test/btech_uvpro_compat_test.py` (`BTECHUVPRONumberingTest`,
+  `BTECHUVPROSnapshotNumberingTest`), `test/chirp_bridge_catalog_test.py`
+  (`LiveSnapshotReadImageTest`). Offline only; not hardware-confirmed.
 - Next milestone: the reporter rewrites a channel group with fewer
   channels, then reads it back after a power cycle (core write
   confirmation).

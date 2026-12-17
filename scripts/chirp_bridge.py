@@ -2,6 +2,7 @@
 """Small JSON boundary between NewChirp and the audited CHIRP driver tree."""
 import argparse
 import builtins
+import csv
 import glob
 import importlib.machinery
 import importlib.util
@@ -2598,6 +2599,11 @@ def live_refusal_message(exc, memory, start, end):
     )
 
 
+# First line of a live snapshot whose radio changed its channel numbering
+# (see HeadlessLiveAdapter._renumber_legacy_snapshot).
+LIVE_SNAPSHOT_NUMBERING_MARKER = "# NewChirp live snapshot: radio numbering"
+
+
 def headless_live_adapter(live_radio):
     """Give a live radio the file-backed interfaces NewChirp requires."""
     from chirp import chirp_common, errors
@@ -2728,9 +2734,58 @@ def headless_live_adapter(live_radio):
                     self.status_fn(status)
             verify_live_write(self._live_radio, written, [])
 
+        def _legacy_offset(self):
+            return int(getattr(
+                self._live_radio, "NEWCHIRP_LEGACY_SNAPSHOT_OFFSET", 0) or 0)
+
+        def _write_to(self, handle):
+            # A radio whose numbering changed marks its snapshots, so an
+            # older one (without the marker) can be renumbered on open.
+            if self._legacy_offset():
+                csv.writer(handle, delimiter=self.SEPCHAR).writerow(
+                    [LIVE_SNAPSHOT_NUMBERING_MARKER])
+            return super()._write_to(handle)
+
+        def _renumber_legacy_snapshot(self):
+            """Move a snapshot saved before the radio's numbering changed.
+
+            The BTECH UV-PRO was shown as 0-29 and is now 1-30 like the
+            BTECH app (ledger w-20261217-9a3f). Its older snapshots, Undo
+            backups and tab restores hold the old numbers; without this
+            every channel would open one slot early and be written to the
+            neighbouring radio channel.
+            """
+            marked = any(
+                text.strip() == LIVE_SNAPSHOT_NUMBERING_MARKER
+                for _, text in self._comments
+            )
+            self._comments = [
+                (index, text) for index, text in self._comments
+                if text.strip() != LIVE_SNAPSHOT_NUMBERING_MARKER
+            ]
+            offset = self._legacy_offset()
+            if marked or not offset:
+                return
+            start, end = self._features.memory_bounds
+            used = [memory for memory in self.memories if not memory.empty]
+            self._blank(False, max_memory=end)
+            for memory in used:
+                memory.number += offset
+                if not start <= memory.number <= end:
+                    raise errors.InvalidDataError(
+                        "Snapshot channel %i does not fit this radio's "
+                        "channels %i-%i"
+                        % (memory.number - offset, start - offset,
+                           end - offset))
+                self.memories[memory.number] = memory
+            self._comments = [
+                (index + offset if index >= 0 else index, text)
+                for index, text in self._comments
+            ]
+
         def load_mmap(self, filename):
             try:
-                return super().load_mmap(filename)
+                super().load_mmap(filename)
             except errors.InvalidDataError as exc:
                 if str(exc) != "No channels found":
                     raise
@@ -2739,6 +2794,7 @@ def headless_live_adapter(live_radio):
                 # CSV map to its full bounds so an upload can fill selected
                 # channels and erase the remaining slots.
                 self._grow(self._features.memory_bounds[1])
+            self._renumber_legacy_snapshot()
 
         def get_settings(self):
             return self._live_radio.get_settings()

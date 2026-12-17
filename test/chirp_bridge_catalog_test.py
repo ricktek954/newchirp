@@ -120,10 +120,14 @@ class LiveSnapshotReadImageTest(unittest.TestCase):
             self.assertEqual(data["model"], "BTECH_UV-PRO")
             self.assertEqual(
                 [(c["location"], c["name"]) for c in data["channels"]],
-                [(0, "GMRS 15R")],
+                # A snapshot saved while the UV-PRO was numbered 0-29
+                # opens in the same radio slot, now numbered 1-30 like the
+                # BTECH app (ledger w-20261217-9a3f).
+                [(1, "GMRS 15R")],
             )
             # The live radio's own limits, not the generic CSV ones.
-            self.assertEqual(data["features"]["memoryEnd"], 29)
+            self.assertEqual(data["features"]["memoryStart"], 1)
+            self.assertEqual(data["features"]["memoryEnd"], 30)
             self.assertEqual(data["features"]["nameLength"], 10)
 
     def test_ft991_snapshot_reopens_without_a_port(self):

@@ -53,6 +53,15 @@ got 84) both stopped as "Read-back mismatch" on macOS/Windows 1.0.93
 (2026-12-13, mailbox UIDs 1450-1452), leaving a channel group half written.
 The write, erase and restore checks now compare records with that one bit
 masked; every other byte must still match exactly.
+
+Numbering: CHIRP numbers the 30 channels of the active group 0-29. The
+BTECH app numbers them 1-30, and owners asked for the same numbers
+(ledger w-20261217-9a3f). NewChirp memory N is radio channel index N - 1:
+only the wire (READ_RF_CH body, WRITE_RF_CH record byte 0 and its
+acknowledgement) uses the index, so the radio is addressed exactly as
+before. Live snapshots saved before this change hold 0-29;
+NEWCHIRP_LEGACY_SNAPSHOT_OFFSET tells the bridge to move them up by one
+when it opens a snapshot without its numbering marker.
 """
 
 import logging
@@ -78,8 +87,15 @@ CONNECT_ATTEMPTS = 3
 RADIO_SET_FLAG_BYTE = 13
 RADIO_SET_FLAG_MASK = 0x04
 
+# First channel number shown (BTECH app numbering); radio index 0.
+FIRST_CHANNEL = 1
+LAST_CHANNEL = FIRST_CHANNEL + btech_uvpro.CHANNELS_PER_GROUP - 1
+
 _original_connect = btech_uvpro.BTECHUVPRORadio._connect
-_original_erase_locked = btech_uvpro.BTECHUVPRORadio._erase_memory_locked
+_original_get_features = btech_uvpro.BTECHUVPRORadio.get_features
+_original_read_raw = btech_uvpro.BTECHUVPRORadio._read_raw
+_original_write_raw = btech_uvpro.BTECHUVPRORadio._write_raw
+_original_apply = btech_uvpro.BTECHUVPRORadio._apply
 
 
 def _hex(data):
@@ -153,10 +169,42 @@ def _check_writable(self, number):
             'writes (%s)' % (soft_ver, ', '.join(
                 str(v) for v in sorted(WRITABLE_SOFT_VERS))))
     if not isinstance(number, int) or \
-            not 0 <= number < btech_uvpro.CHANNELS_PER_GROUP:
+            not FIRST_CHANNEL <= number <= LAST_CHANNEL:
         raise errors.RadioError(
-            'Writes refused: memory %r outside 0-%i'
-            % (number, btech_uvpro.CHANNELS_PER_GROUP - 1))
+            'Writes refused: memory %r outside %i-%i'
+            % (number, FIRST_CHANNEL, LAST_CHANNEL))
+
+
+def radio_index(number):
+    """Radio channel index (0-29) for NewChirp memory @number (1-30)."""
+    if not isinstance(number, int) or \
+            not FIRST_CHANNEL <= number <= LAST_CHANNEL:
+        raise errors.RadioError(
+            'Memory %r is outside %i-%i' % (number, FIRST_CHANNEL,
+                                            LAST_CHANNEL))
+    return number - FIRST_CHANNEL
+
+
+def _get_features(self):
+    rf = _original_get_features(self)
+    rf.memory_bounds = (FIRST_CHANNEL, LAST_CHANNEL)
+    return rf
+
+
+def _read_raw(self, number):
+    return _original_read_raw(self, radio_index(number))
+
+
+def _write_raw(self, number, rec):
+    # The radio acknowledges with the record's index, so CHIRP's check
+    # compares it with the index, not the number shown.
+    return _original_write_raw(self, radio_index(number), rec)
+
+
+def _apply(self, ch, mem):
+    ch = _original_apply(self, ch, mem)
+    ch.id = radio_index(mem.number)
+    return ch
 
 
 def _erase_memory_locked(self, number):
@@ -170,7 +218,13 @@ def _erase_memory_locked(self, number):
         LOG.info('Memory %i already empty on radio; erase skipped (%s)',
                  number, _hex(before))
         return None
-    return _original_erase_locked(self, number)
+    if status != btech_uvpro.STATUS_SUCCESS:
+        raise errors.RadioError('Refused: could not read memory %i '
+                                '(status %i)' % (number, status))
+    # Empty = channel index byte then 24 zero bytes (CHIRP's erase, with
+    # the radio index instead of the number shown).
+    self._write_verify(number, before,
+                       bytes([radio_index(number)]) + bytes(24))
 
 
 def _same_record(sent, got):
@@ -235,6 +289,11 @@ class _WritableFirmwareWarningFilter(logging.Filter):
         return True
 
 
+btech_uvpro.BTECHUVPRORadio.NEWCHIRP_LEGACY_SNAPSHOT_OFFSET = FIRST_CHANNEL
+btech_uvpro.BTECHUVPRORadio.get_features = _get_features
+btech_uvpro.BTECHUVPRORadio._read_raw = _read_raw
+btech_uvpro.BTECHUVPRORadio._write_raw = _write_raw
+btech_uvpro.BTECHUVPRORadio._apply = _apply
 btech_uvpro.BTECHUVPRORadio._check_writable = _check_writable
 btech_uvpro.BTECHUVPRORadio._erase_memory_locked = _erase_memory_locked
 btech_uvpro.BTECHUVPRORadio._write_verify = _write_verify
