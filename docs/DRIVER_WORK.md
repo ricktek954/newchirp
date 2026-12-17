@@ -540,7 +540,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### CQ7373
 
-- **#w-20261217-92f0 new_driver | open | normal:** Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
+- **#w-20261217-92f0 new_driver | fix_committed | normal:** Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
   Source: `email` Sent:222
 
 ### IC-980Pro

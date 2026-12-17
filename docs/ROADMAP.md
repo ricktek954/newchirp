@@ -14,7 +14,7 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<wDI6BxquykPDRm8Lm9@newchirp.net>`
 - **2026-10-27** NewChirp Desktop (#w-20261217-122d, enhancement, open): Accessibility for blind users (NVDA/JAWS): will work on making channel editing/pasting usable with screen readers (Sent 222/266)
   Ref: `mail:<H-08JINA1zfhIBgtdI@newchirp.net>`
-- **2026-11-02** Hiroyasu CQ7373 (#w-20261217-92f0, new_driver, open): Added the Hiroyasu CQ7373 to the radio-support request list; Sent 266 says the OEM archive will be inspected
+- **2026-11-02** Hiroyasu CQ7373 (#w-20261217-92f0, new_driver, fix_committed): Added the Hiroyasu CQ7373 to the radio-support request list; Sent 266 says the OEM archive will be inspected
   Ref: `mail:<179361513920.777421.14425965999755224047@newchirp.net>`
 - **2026-11-02** Radtel RT-950 Pro, Bajeton BJ-9000 with nicFW950 (#10, maintenance, hardware_tested): RT-950 Pro/BJ-9000 nicFW950 on Android: promised to send the download link once the Android build was live
   Ref: `mail:<1HlB3TmdVWf9IOfPD0@newchirp.net>`
@@ -118,7 +118,7 @@ close it with `--type promise_kept` (done, user told) or
 - AnyTone AT-D878UVII Plus (#w-20261123-2772, experimental, normal): Support the AT-D878UVII Plus (read-only first)
 - Baofeng K67 Pro (#68, experimental, high): CPS-derived read-only driver and Web Programmer profile
 - Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, fix_committed, normal): Baofeng UV-32 (WaveX firmware)
-- Hiroyasu CQ7373 (#w-20261217-92f0, open, normal): Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
+- Hiroyasu CQ7373 (#w-20261217-92f0, fix_committed, normal): Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
 - Hiroyasu IC-980Pro (#w-20261217-5d38, fix_committed, normal): Hiroyasu IC-980Pro (uses the Abbree AR-8118 software)
 - Icom IC-F60V (#w-20261119-dada, awaiting_user, normal): IC-F60V commercial VHF handheld support
 - Icom ID-5200 (#w-20261217-1ae2, fix_committed, normal): Icom ID-5200 support (owner sent .icf clone file)
