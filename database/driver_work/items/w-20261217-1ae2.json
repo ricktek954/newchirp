@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "Sent:224",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "",
   "title": "Icom ID-5200 support (owner sent .icf clone file)",
   "uid": "w-20261217-1ae2"

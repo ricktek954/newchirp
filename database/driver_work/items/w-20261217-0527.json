@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "Sent:973",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "",
   "title": "Enable IC-41S write (CS-41S write capture analysed)",
   "uid": "w-20261217-0527"

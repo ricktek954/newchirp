@@ -1,6 +1,6 @@
 # Kenwood KPG-23D / KPG-32D protocol notes
 
-Last updated: 2026-11-26 (channel layouts)
+Last updated: 2026-12-17 (channel tables, QT/DQT, names, TX off)
 
 ## Status
 
@@ -171,12 +171,12 @@ block, range from two bytes of the CPS's channel table), then 0x5380, then
   the 128th byte of the last block (`newchirp_kpg32_tail`, which the
   0x53FF-byte image cannot hold) in the image metadata; a write without
   them is refused.
-- Channel edits: existing channels only (no add/delete until the CPS
-  channel tables are traced). TK-350: RX/TX in 6.25 kHz steps, TX off as
-  word `FFFF` (KPG-23D's empty Transmit column), 4-character names.
-  TK-359: RX/TX frequencies only; renames and TX off are refused until the
-  name length and TX-off encoding are confirmed. Every encode must decode
-  back to the same value.
+- Channel edits (2026-11-26): existing channels only. TK-350: RX/TX in
+  6.25 or 5 kHz steps, TX off as word `FFFF` (KPG-23D's empty Transmit
+  column), 4-character names. TK-359: RX/TX frequencies only. Every encode
+  must decode back to the same value. Since 2026-12-17 both radios also
+  add, delete and rename channels, turn TX off and set QT/DQT tones as
+  traced in "Channel tables, QT/DQT, names and TX off" below.
 - TK-350 writing is enabled (2026-11-26) after the owner's read matched his
   channel plan; it graduates after one controlled write/read-back. The
   write waits for the identity `06` (as KPG-23D does) so a late reply cannot
@@ -221,9 +221,8 @@ the CPS's own sample files.
 - QT tones: little-endian words at record `+4` (Decode, receive) and `+6`
   (Encode, transmit). Bits 15-14 set = CTCSS, bits 13-0 = Hz x 10
   (`e8 c3` 100.0, `55 c4` 110.9, `07 c7` 179.9 in the KPG-23D samples);
-  `FFFF` = none. DQT encoding not yet identified. The owner's 2026-11-26
-  channel list (UK repeaters with 67.0-118.8 Hz access tones) is the check
-  for the next read.
+  `FFFF` = none. DQT: see "Channel tables, QT/DQT, names and TX off"
+  below (traced 2026-12-17).
 - Model/band record at `0x0D00`: `P350` + band digit — `1` 450-470, `2`
   470-490, `3` 490-520, `4` 400-430 MHz (TK-250 files carry `P250`).
 - Test frequencies (Edit > Test frequency): six RX/TX word pairs at
@@ -294,6 +293,152 @@ KPG-23D-saved values:
 
 The remaining record bytes contain signalling and channel options. They are
 preserved but not exposed until their UI labels and bit meanings are traced.
+
+## Channel tables, QT/DQT, names and TX off (traced 2026-12-17)
+
+Ledger items `w-20261127-dc5d` (TK-350 DQT), `w-20261127-75b5` (TK-350 add
+channels) and `w-20261217-8241` (TK-359 rename, TX off, add/delete).
+
+Method: same QEMU set-up as above (FreeDOS 1.4 floppy edition,
+`FD14-FloppyEdition.zip` SHA-256
+`45b1fa7c52dd996c3bfa5e352ffcd410781b952a6ad629f15a4c9ec4bbaefc5a`, from
+the official FreeDOS distribution), KPG23D.EXE 1.01 and KPG32D.EXE 1.00
+with the hashes above. Known values were typed into the programmers, the
+file was saved after each step, and consecutive files were diffed. This is
+OEM-file evidence: it shows what the programmers store, not yet what a
+radio does with it. The files made from Kenwood's samples are in
+`docs/evidence/kpg/` and the driver tests replay every step byte for byte.
+Steps made on an owner's TK-359 file (mailbox UID 1093) are recorded below
+by their bytes; that file stays out of Git.
+
+### TK-350 (KPG-23D 1.01)
+
+| File (`docs/evidence/kpg/`) | Step | SHA-256 |
+| --- | --- | --- |
+| `kpg23d_t1_dqt.u1f` | `sample.u1f`, ch1 TX 460.0125, Decode D023N, Encode D023I; ch2 TX 462.5625, D754N / D754I | `b27a5f67311154c711fbe1dc50c5c242758599f91ee6d244a22c4c90acf1d881` |
+| `kpg23d_t2_add.u1f` | ch1 Signal DTMF; ch3 added 461.000 simplex D411N / D411I "AB12"; group 2 ch4 (ch20) added 462.000 / 467.000 "G2C4" | `5b0f0091e5a1d085b950718606041c0823fc4a7ab68494ab31c5abc2480bf42c` |
+| `kpg23d_t3_del.u1f` | ch20 deleted (RX field cleared) | `9a3ed344161a9a50438144bf7aa124f7b8046b3b451e399b0bf606b692c82123` |
+| `kpg23d_t4_add5k.u1f` | ch4 added 461.005 simplex (5 kHz only) | `3a2caad213a9cb9bb45296b5b4da6d9dfd4783f17f599ec5453da552b7d6eb36` |
+| `kpg23d_t5_del5k.u1f` | ch4 deleted | `fab44ca9c94c1dda025c77c3b50163fb47b3fa9580d21d9406155f4bb048efaa` |
+| `kpg23d_t6_basic.usb` | Model changed to TK-350 (32ch), band Sp tune; ch16 449.100 and ch17 449.200 added | `6c9f8e3848a7c18be01d6d768f56074457737fa8bd52af9aa028d3698b4f0981` |
+| `kpg23d_t7_scn_2tone.usb` | ch2 Scn Del, Signal 2ToneA | `f32ad55001e70d1f63d00b934268782598cac64a559bf0edac43a6f7adc98a5d` |
+| `kpg23d_t8_g3c12.u1f` | from t5: group 3 ch12 (ch44) added 463.500 | `52d41e7ca675b703b2f551dd01539e37e44c361c8217b75e611c0c9ee4969975` |
+
+QT/DQT words (little-endian at record `+4` Decode and `+6` Encode):
+
+- QT: bits 15-13 `110`, bits 12-0 Hz x 10 (`e8 c3` = 100.0 Hz).
+- DQT: bits 15-12 `1110`; bits 11-0 hold the 12 bits `1 0 0 c8 ... c0`
+  (the code's three octal digits as 9 bits) **in reverse bit order**;
+  Inverse is the 12-bit complement. Saved values: D023N `81 ec`, D023I
+  `7e e3`, D754N `79 e3`, D754I `86 ec`, D411N `09 e9`, D411I `f6 e6`.
+- `FF FF` = none. KPG-23D asks for a TX frequency before it accepts an
+  Encode value, so TX-off channels have no Encode.
+- Bit 15 of the **Decode** word is the Signal option, not part of the tone:
+  Signal DTMF changed ch1's Decode from `81 ec` to `81 6c`; Signal 2ToneA
+  clears it and also bit 2 of option byte 12 (`ff` -> `fb`). "No tone with
+  signalling" is `ff 7f` (the radios' own test-channel table holds it).
+  NewChirp decodes the tone with bit 15 forced on and keeps the bit when it
+  rewrites the word.
+
+Channel tables:
+
+- Model record `0x0D00`: `P350` + band + type. Band `S` is "Sp tune",
+  UHF 327-550 MHz (the owner's radios are `P350S`). Type byte `0x0D05`:
+  `00` = Basic 32ch, `01` = Full 160ch. A Basic radio uses channels 1-32;
+  a Full radio has 10 groups of 16 (KPG-23D numbers channels 1-16 within
+  each group; NewChirp numbers them 1-160, group-major, as before).
+- There is no channel count. A channel exists when its RX word is not
+  `FFFF`. KPG-23D's erased record is `FF`*13, `E0`, `FF FF` (also after
+  deleting a 5 kHz channel whose byte 13 was `80`).
+- Scan bitmap `0x0D40` (20 bytes): channel n is bit `(n-1) % 8` of byte
+  `0x0D40 + (n-1) // 8`; set = Scn Del. A new channel gets Scn Add (bit
+  cleared); deleting a channel leaves its bit as it was.
+- Group bitmap `0x0D60`-`0x0D61` (Full 160ch only): group g is bit
+  `(g-1) % 8` of `0x0D60 + (g-1) // 8`; set = Group Del. Adding a channel
+  to an empty Del group sets it to Add; deleting a group's last channel
+  sets it to Del. Basic files keep `0x0D60` at `FF`.
+- New channel: byte 12 `FF` (Pwr Hi, Busy No, Shift No), byte 13 `E0` or
+  the step bits the frequencies need (6.25 kHz preferred when both fit, as
+  KPG-23D stored 461.000), default name = the channel number within its
+  group right-aligned in three places plus a space (`"  4 "`, `" 12 "`).
+- No other byte changed in any step, so adding ch121 on the owner's 120-ch
+  Full radio (group 8 already Add) or ch16-32 on his 15-channel Basic radio
+  touches only that record and its Scan bit.
+
+### TK-359 (KPG-32D 1.00)
+
+| File | Step | SHA-256 |
+| --- | --- | --- |
+| `kpg32d_a1_edit.fdt` (in Git) | `uhf359.fdt`; ch1 Decode D754N, Encode 100.0, name ABCD; ch2 TX deleted, Decode D754I; ch3 added 462.000 / 467.000, Decode 100.0, Encode D023N | `b889e9969651c03628d1d61415958ebeadc1d47d18deba0aeac3e38b8f19d186` |
+| `kpg32d_a2_gap.fdt` (in Git) | ch3 renamed XY; ch6 added 463.000 (ch4-5 left empty) | `1b8c6aed702c8e1d1f1f219d8a1f22c596f0204da0624b271b298eae30108fc0` |
+| `kpg32d_a8_ch12_108.fdt` (in Git) | from a1: ch12 463.500 and ch108 464.000 added | `a4c700b370de417d19e5040aae58aaf88388c0544f662da67794298f1567edcb` |
+| owner file, re-saved unchanged (local) | owner's TK-359 (UID 1093) loaded and saved | `a547e053510ca919ec92f601fe97d786754283f563dd3802d3c9a899c1bd4317` (identical to the input) |
+| owner file, ch10 TX edited (local) | ch10 TX 458.5625 | `e5271d96b160e41ca44f9d5512a1ad63c14a4c6467a4a5d0d3c2ec6a5fd00385` |
+| owner file, ch1 TX deleted (local) | | `46b38bc5443e982caf17feef4e9293e3f5209d30b5546aa31e235f5e8d13558b` |
+| owner file, ch1 deleted (local) | | `7be06994a92fc825d9e4bedcbb2d9cc5b78b87436f7ffd5825340c0cf4ddcb97` |
+| owner file, ch2 tones cleared (local) | | `a9b43fd61cd75a3ab7c117ea3b3b52fb8d54e166add290851c186bab565be0b0` |
+
+KPG-32D also displays the owner's file (UID 1093) with CH25/CH31/CH36 at
+118.8 Hz, CH05 151.4, CH06 210.7, CH07 D023N and CH08 D023I, which agrees
+with the decode below.
+
+Tones (big-endian words; record `+0` Decode, `+6` Encode):
+
+- Types in record `+5`: bits 1-0 Decode, bits 3-2 Encode; `00` none,
+  `01` QT, `10` DQT (`f6` = Decode DQT + Encode QT; `f9` the reverse). The
+  upper nibble is kept.
+- QT word: Hz x 10 (`03 e8` = 100.0, `04 a4` = 118.8).
+- DQT word: `0x0800` | the octal code as 9 bits, bit 15 set for Inverse
+  (`09 ec` D754N, `89 ec` D754I, `08 13` D023N, `88 13` D023I). This is
+  not the TK-350 encoding.
+- A cleared tone becomes `(old & 0x7000) | 0x8FFF` (`04 a4` -> `8f ff`);
+  a word that was never set stays `FF FF`.
+
+TX off (KPG-32D clears the Transmit field):
+
+- TX count `+8..9` = `FF FF`; RX flag bit 3 cleared (`ef` -> `e7`); Encode
+  type bits cleared; Encode word `(old & 0x7000) | 0x0FFF` (`ff ff` ->
+  `7f ff`, `04 a4` -> `0f ff`); TX flag `+0x0A` unchanged. Every channel on
+  both owners' radios has RX flag bit 3 set, and all of them transmit.
+
+Names: 4 characters at `+0x11..+0x14`, first character at `+0x14`; a
+shorter name is padded with `FF` in front (`XY` -> `ff ff 59 58`). A new
+channel's default name is the number followed by a space, right-aligned in
+three places (`" 3 "`, `"12 "`, `"108 "`). The owner's radios also hold
+text at `+0x0C..+0x10` (for example `RP1-1`, `TONE2`), which KPG-32D 1.00
+does not show; NewChirp keeps it.
+
+Channels in use: `0x050C` = lowest and `0x050D` = highest channel number
+in use (uhf359: `01 02`; after adding ch3 `01 03`; after adding ch6 with
+4-5 empty `01 06`; after deleting ch1 of the owner file `02 15`). Gaps are
+allowed. KPG-32D recomputes both bytes whenever a channel is edited, added
+or deleted, but not on load/save (the owner file re-saved unchanged keeps
+`01 03`). The radio uses only channels up to `0x050D`: the second owner's
+radio (UID 1093) holds 20 channels but `0x050D` = 3, and the owner sees
+only CH25/CH31/CH36 (ledger, UID 1237). This byte is also the "used channel
+range" KPG-32D's write routine (0x16782) reads.
+
+New channel record (KPG-32D): Decode word, RX flag `e6` | bit 3 (TX on) |
+bit 0 (step bit 16), RX count, `f0` | tone types, Encode word, TX count,
+TX flag `80`, `1f`, `FF`*5, name, `01`, `FF`*10. Deleted record: `FF`*5,
+`f3 7f`, `FF`*25 (the owner's radio already had one at channel 4).
+
+### Driver policy from these traces
+
+- TK-350: QT and DQT, Normal and Inverse, Decode and Encode independently
+  (CHIRP Tone/TSQL/DTCS/Cross); Signal bit kept. Add channels in empty
+  slots up to the model's 32 or 160, delete channels (never the last one),
+  Scn Del as CHIRP Skip, group bits maintained as KPG-23D does. Frequencies
+  that change must be in the band (Sp tune 327-550 MHz, otherwise
+  400-520 MHz as before); values already in the radio stay editable.
+- TK-359: QT/DQT as above, rename (4 characters), TX off and back on, add
+  and delete channels (never the last one), `0x050C`/`0x050D` recomputed
+  when a record changes. An unchanged write-back leaves the image
+  byte-identical, so it still sends nothing. Because KPG-32D recomputes the
+  range on any edit, the first real edit of the UID 1093 radio raises
+  `0x050D` from 3 to 21 and makes its channels 5-21 usable on the radio,
+  exactly as an edit in KPG-32D would.
+- 5 kHz TK-359 frequencies stay refused (encoding not traced).
 
 ## Driver policy
 

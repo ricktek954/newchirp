@@ -40,6 +40,10 @@ NOT_LISTED = {
         "only opens images saved by F4HWN's own CHIRP module; the radio is "
         "listed as UV-K1 (F4HWN 6.3)"
     ),
+    "Quansheng_UV-K5_F4HWN_4.x::UV-K5 (egzumer + f4hwn)": (
+        "only opens images saved by F4HWN's own 4.x CHIRP module; the radio "
+        "is listed as UV-K5 (F4HWN 4.x)"
+    ),
 }
 
 # Radios the website lists under a name that is not MODEL, "MODEL VARIANT" or

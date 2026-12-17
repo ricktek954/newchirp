@@ -6,14 +6,15 @@ import 'chirp_test_source.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('catalog exposes the read-only RT-950 driver', () async {
+  test('catalog exposes the experimental writable RT-950 driver', () async {
     final source = requireChirpSourceForTests();
     final bridge = RadioBridge(sourcePath: source, newDriversPath: 'drivers');
 
     expect(await bridge.models(), contains('Radtel_RT-950'));
     final instructions = await bridge.instructions('Radtel_RT-950');
-    expect(instructions.experimental, contains('read-only'));
+    expect(instructions.experimental, contains('reading and writing'));
+    expect(instructions.writeDisabled, isFalse);
     expect(instructions.info, contains('115200'));
-    expect(instructions.preDownload, contains('Do not attempt an upload'));
+    expect(instructions.preUpload, contains('keep a saved backup'));
   });
 }

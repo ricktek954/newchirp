@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "Sent:718",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "",
   "title": "TK-359: rename channels, TX off, add and delete channels",
   "uid": "w-20261217-8241"

@@ -8,7 +8,7 @@ manufacturer/model, use the driver ledger (`database/driver_work/`, queried
 through `scripts/driver_work.py`) as described in
 `database/README.md`. The generated readable timeline is `docs/DRIVER_WORK.md`.
 
-Last updated: 2026-11-20
+Last updated: 2026-12-17
 
 ## Status definitions
 
@@ -37,34 +37,38 @@ Last updated: 2026-11-20
 | Baofeng 5RX, UV-S9X3, BF-A58S and other `BaofengCommonHT` radios | `drivers/newchirp_baofeng_common_power.py` | Stock CHIRP serial | 5RX/UV-S9X3: power read from byte 14 bit 0 (set = Low), as the official Baofeng UV-5RX CPS 20231124 does (ZIP SHA-256 `4848128a68dcb0d2ddfa54c65ad43591718d8e9e3b62112691ff6cd60926590a`); other radios: an unrecognised value shows as High instead of failing the read (stock crashed logging a nonexistent `_mem.power`); a corrupt tone word (CTCSS not in the standard list, or a DCS index past the table, e.g. 5RX rxtone `0xFF30`) shows as no tone instead of failing the read | 5RX/UV-S9X3 write Low as 1 and High as 0 like the CPS (stock wrote Low as 2, which the CPS reads as High); a channel whose power or tones are not edited keeps its raw power and tone words | Stock CHIRP driver | Experimental compatibility override; CPS-derived, not hardware-confirmed |
 | QYT KT-8900D (and OTGSTUFF OTG Radio V1 alias) | `drivers/newchirp_qyt_kt8900d_power.py` | Stock CHIRP btech serial | Newer three-level radios store Low power as 2; stock offered only High/Low and failed each such channel with "list index out of range" (2026-12-16 report, mailbox UID 1524, MCU VC8192). When any used channel holds 2 the levels are High (0) / Mid (1) / Low (2), the DB25-G encoding and CHIRP issue #9960; otherwise stock High (0) / Low (1). An unknown raw 3 shows as High | Stock path with the chosen list; a channel whose power is not edited keeps its raw value | Stock CHIRP driver | Experimental compatibility override; not hardware-confirmed. Known limitations: a three-level radio with no Low channel still shows Mid as "Low" (stock behaviour); VFO A-D power settings still offer High/Low only |
 | TYT TH-UVF8D | `drivers/newchirp_tyt_uvf8d_ack.py` | Stock CHIRP serial, 9600 | Stock handshake (02 "PROGRAM" -> "PG", 02 -> 32-byte identity, "A" -> "A"); "Ack failed" now names the byte received (or no reply) and the start of the identity, and flags an identity that does not start "TYT-F10" (2026-12-16 report, mailbox UID 1519) | Stock CHIRP driver | Stock CHIRP driver | Diagnostic-only compatibility override; the exchange is unchanged |
-| AnyTone AT-D168UV | `drivers/newchirp_anytone_d168uv.py` | AnyTone D578UV/D878UV serial protocol over STM32 USB serial, 115200 8N1 | Conventional channels and zones, offline-tested | Disabled | Hidden | Experimental read-only |
+| Ailunce HD2 (V3 firmware) | `drivers/newchirp_ailunce_hd2.py` | Retevis RDTP frames (CRC-16/ARC) over the USB programming cable, 115200 8N1 | Channels, zones, DMR contact/RX group/radio ID/scan list names, offline-tested | Disabled | Information only (model, firmware, zone layout) | Experimental read-only |
+| AnyTone AT-D168UV | `drivers/newchirp_anytone_d168uv.py` | AnyTone D578UV/D878UV serial protocol over STM32 USB serial, 115200 8N1 | Conventional channels and zones; physical read matched CPS v1.07 (8 channels) | Controlled: existing channel records only, CPS write frame recovered statically, offline-tested | Hidden | Experimental; write awaiting owner test |
 | AnyTone AT-D878UVII Plus | `drivers/newchirp_anytone_d878uvii.py` | AnyTone D578UV/D878UV serial protocol, 115200 8N1 | Conventional channels and zones, offline-tested | Disabled | Hidden | Experimental read-only |
 | Quansheng UV-K5 with IJV firmware VN3.x | `drivers/newchirp_uvk5_ijv.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read), 38400 8N1 | 200 channels from IJV's own CHIRP module layout, offline-tested and decoded from an owner's V-N3.60 read; refuses VX3/VS3 and other firmware | Disabled | Hidden | Experimental read-only |
 | QYT KT-780 Plus VHF / UHF | `drivers/newchirp_qyt_kt780plus.py` | BTECH/QYT family serial from the QYT CPS: 9600 8N1, handshake 55 20 18 04 08 FF DC 02 (VHF) / 55 20 17 05 19 FF DC 02 (UHF), 50-byte ident, `06 53 AH AL 40` reads of 0x0000-0x3FFF | btech GMRS-50X1 channel layout (16-byte BCD records, names at 0x1000, High/Mid/Low), offline-tested only | Disabled | Hidden | Experimental read-only; layout unconfirmed |
-| Quansheng UV-K10 Pro | `drivers/newchirp_quansheng_uvk10pro.py` | Quansheng CPS 0.57 (.NET): 38400 8N1, XOR-masked `AB CD`/`DC BA` frames with CRC-16/X-25, connect 700/701, reads 707/708 of up to 128 bytes | 999 x 64-byte channels at 0x0000 and in-use table at 0x11000; the owner's CPS backup decodes to match his CSV export (offline only) | Disabled | Hidden | Experimental read-only; not yet read on a radio |
+| Quansheng UV-K10 Pro | `drivers/newchirp_quansheng_uvk10pro.py` | Quansheng CPS 0.57 (.NET): 38400 8N1, XOR-masked `AB CD`/`DC BA` frames with CRC-16/X-25, connect 700/701, reads 707/708 of up to 128 bytes, writes 709/710 (128-byte data field), reboot 1501 | 999 x 64-byte channels at 0x0000 and in-use table at 0x11000; reads checked on two radios (UIDs 1212, 1401); CPS .dat backups open as images | Experimental: channels and the in-use table only, as the CPS's WriteChannel(); offline only | Hidden | Experimental; read hardware-confirmed, channel write not yet tried on a radio |
 | Quansheng UV-K5 (V1) with Robzyl RO-KO 512K firmware | `drivers/newchirp_uvk5_roko512k.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read), 38400 8N1 | 999 channels from the firmware layout, offline-tested; refuses other firmware and 8 KB EEPROMs | Disabled | Hidden | Experimental read-only |
 | Yaesu FT-1D/2D/3D/5D clone family | `drivers/newchirp_yaesu_clone.py` | CHIRP Yaesu clone serial, 38400 8N1 | Completion-safe timeout; multi-bank mappings | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Yaesu FT-50 | Pinned CHIRP `ft50.py` with `drivers/newchirp_ft50_compat.py` | Yaesu clone serial, 9600 8N2 | Odd-split channels decode; reporter image verified | Hardware-tested name write and restore; channel clear fixed in both flag tables; odd-split channel write (all hardware-confirmed 2026-11-19) | Stock FT-50 settings | Supported; read and write hardware-confirmed 2026-11-19 |
-| Radtel RT-950 | `drivers/newchirp_rt950.py` | CHIRP-compatible serial, 115200 8N1 + RTS/XON | Yes, designed | Disabled | Hidden | Experimental |
+| Radtel RT-950 | `drivers/newchirp_rt950.py` | RT-950 CPS 1.3.0 clone serial, 115200 8N1 + RTS/DTR, no flow control | 960 channels + CPS map (249 blocks incl. APRS); read owner-confirmed (INBOX:423) | CPS 1.3.0 write path + channel read-back; model `BT-9000` only; physical write unconfirmed | Hidden | Experimental; write awaiting owner write/read-back test |
 | Radtel RT-950 Pro | `drivers/newchirp_rt950pro.py` | USB: RT-950 Pro CPS 1.3.3 clone serial, 115200 8N1 + RTS/DTR; Bluetooth: experimental raw FFE1 stream | 990 channels + full CPS map (272 blocks); USB old-map read hardware-confirmed; Bluetooth read unvalidated | USB: CPS write path, owner write confirmed; Bluetooth: refused | Hidden | Experimental; stock-firmware Bluetooth read pending hardware validation; Bluetooth write not implemented |
 | Radtel RT-880G | `drivers/newchirp_radtel_rt880g.py` | Stock CHIRP clone serial, 115200 8N1; write ACK wait from RT-880 CPS V1.10 | Stock CHIRP driver | Stock block order and bytes; waits up to 10 s per block ACK, never resends | Stock CHIRP driver | Experimental compatibility override |
 | Radtel RT-860 | `drivers/newchirp_rt860.py` | iRadio/Iradio clone serial, 115200 8N1 + DTR | 1,024 channels + 256 zones, offline-tested | Disabled | Hidden | Experimental |
 | Radtel RT-950 Pro, Bajeton BJ-9000 with nicFW950 | `drivers/newchirp_nicfw950.py` | nicFW serial, 38400 → 460800 8N1 | Yes | Changed blocks | Global settings and group names | Hardware-tested on one 6.00.16c unit; other versions/aliases experimental |
 | Radtel RT-950 Pro with Ferrite | `drivers/newchirp_ferrite.py` | Ferrite link protocol 1, COBS frames, 115200 8N1 | Yes (channels, zones) | Changed channels through the radio's own checks | Not exposed | Experimental; offline-tested only |
-| Retevis RT97L | `drivers/newchirp_rt97l.py` | Stock USB serial, 9600 8N1 + DTR/RTS | Yes, hardware pending | Disabled | Hidden | Experimental |
+| Retevis RT97L GMRS | `drivers/newchirp_rt97l.py` | Stock USB serial, 9600 8N1 + DTR/RTS; "PHOGR" request, `P3` identity, 8 x 32-byte reads (GMRS CPS 2025-04-21) | Yes, 16 channels; hardware pending | Experimental: OEM sequence, 16 x 16-byte records 0x00-0xFF, no retries, password kept from radio | Hidden (preserved) | Experimental |
+| Retevis RT97L | `drivers/newchirp_rt97l.py` | Same transport (Custom CPS 2025-06-13); Custom settings layout | Yes, 16 channels; hardware pending | Disabled | Hidden (preserved) | Experimental |
 | Kenwood TS-2000 | `drivers/newchirp_ts2000.py` | Kenwood live CAT serial, 9600 8N1 + RTS | Yes | Yes, longer write timeout | Standard | Hardware read verified; write retest pending |
 | Kenwood TH-D75 | `drivers/newchirp_thd75.py` | Kenwood clone CAT serial, 9600-57,600 baud | Yes, echo-tolerant | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Kenwood TK-3401D | `drivers/newchirp_kenwood_tk3401d.py` | KPG-171D clone serial, 9600 then 19200 baud | Yes, provisional record scan | Disabled | Hidden | Experimental |
-| Kenwood TK-350 | `drivers/newchirp_kenwood_kpg23.py` | KPG-23D clone serial, 4800 8N2, DTR on and RTS only while sending (BIOS INT 14h), 6-byte identity, 28 × 128-byte blocks from 0xF000, no exit command (KPG-23D 1.01 QEMU trace 2026-11-26) | Yes; owner's TK-350 reads 120 channels, 116 matching his UK 70 cm plan exactly (2026-11-26) | Experimental: traced KPG-23D write, existing channels only; owner's 1.0.76 writes completed on the radio (2026-11-27), 5 kHz channel encoding fixed after, awaiting a read-back of the fix | Hidden | Experimental |
-| Kenwood TK-359 | `drivers/newchirp_kenwood_kpg23.py` | KPG-32D clone serial, 9600 8N2, BIOS INT 14h lines, `PROGRAM`, 8-byte identity checked like the CPS, `S`/`X` blocks at 0x03AC00+offset with sum8 and NAK retry, `Z` + one fill byte for uniform blocks, `E` exit (KPG-32D 1.00 QEMU trace 2026-11-26) | Owner's TK-359s read on hardware (two radios, 20-22 channels, names and frequencies match; TX flags 0x00 and 0x80 both transmit, UIDs 1162/1163); write not yet confirmed on hardware | Experimental (frequency edits of existing channels; changed blocks only) | Hidden | Experimental; first owner write pending |
+| Kenwood TK-350 | `drivers/newchirp_kenwood_kpg23.py` | KPG-23D clone serial, 4800 8N2, DTR on and RTS only while sending (BIOS INT 14h), 6-byte identity, 28 × 128-byte blocks from 0xF000, no exit command (KPG-23D 1.01 QEMU trace 2026-11-26) | Yes; owner's TK-350 reads 120 channels, 116 matching his UK 70 cm plan exactly (2026-11-26) | Experimental: traced KPG-23D write; since 2026-12-17 add/delete channels (Basic 32 / Full 160), QT/DQT tones, Scan Del, from KPG-23D-saved files (not yet on a radio); owner's 1.0.76 writes completed on the radio (2026-11-27), 5 kHz channel encoding fixed after, awaiting a read-back of the fix | Hidden | Experimental |
+| Kenwood TK-359 | `drivers/newchirp_kenwood_kpg23.py` | KPG-32D clone serial, 9600 8N2, BIOS INT 14h lines, `PROGRAM`, 8-byte identity checked like the CPS, `S`/`X` blocks at 0x03AC00+offset with sum8 and NAK retry, `Z` + one fill byte for uniform blocks, `E` exit (KPG-32D 1.00 QEMU trace 2026-11-26) | Owner's TK-359s read on hardware (two radios, 20-22 channels, names and frequencies match; TX flags 0x00 and 0x80 both transmit, UIDs 1162/1163); write not yet confirmed on hardware | Experimental (changed blocks only; since 2026-12-17 rename, TX off, QT/DQT, add/delete channels and the 0x050C/0x050D in-use range, from KPG-32D-saved files, not yet on a radio) | Hidden | Experimental; first owner write pending |
 | Kenwood TK-863G | `drivers/newchirp_kenwood_tk863g.py` | KPG-76D clone serial, 9600 8N2 with OEM baud fallback | 128 channels + full 32 KiB image, offline-tested | Disabled | Hidden | Experimental read-only |
 | Quansheng TK11 / TK11(8) | Pinned CHIRP `tk11.py` with `drivers/newchirp_tk11_upload.py` | Quansheng framed serial, 38400 8N1 | Stock CHIRP decode; owner read on firmware 5.00.18 | Upload opens its own session like the CPS, checks each block, reboots | Stock CHIRP policy | Stock driver with NewChirp upload fix; write not yet confirmed |
-| Moonraker Metis | `drivers/newchirp_qyt_kt780plus.py` | QYT/btech mobile serial, 9600 8N1, KT-5000 handshake | 200 channels via QYT KT-5000 layout, offline-tested | Disabled | Hidden | Experimental (read-only) |
+| Moonraker Metis | `drivers/newchirp_qyt_kt780plus.py` | QYT/btech mobile serial, 9600 8N1, KT-5000 handshake; KT5500 CPS write sequence | 200 channels via QYT KT-5000 layout; owner read matched the radio | Channels only, 0x0000-0x30FF in CPS 16-byte blocks, offline-tested | Hidden | Experimental (write untested on hardware) |
 | Quansheng UV-K5 family | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Yes, firmware-ID retry | Stock CHIRP policy | Stock CHIRP policy | Experimental |
+| Quansheng UV-K5 with F4HWN firmware v4.x (also the UV-K1 / UV-K5 V3 v4.3.x port) | `drivers/newchirp_uvk5_f4hwn4.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read, 0x051D write), 38400 8N1 | 200 channels + 14 VFOs from F4HWN's own 4.x CHIRP module layout, offline-tested; two owners' F4HWN v4.3 reads decode cleanly | `0x0000-0x1CFF` only (never calibration or `0x1FF2` F4HWN settings), offline-tested | Hidden | Experimental; not hardware-confirmed |
 | Quansheng UV-K1 / UV-K5 V3 (F4HWN 6.3) | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | 1,024 channels + 14 VFOs, offline-tested | Program/configuration region only, offline-tested | Hidden | Experimental |
 | KSUN UV-K60 rebrand | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Stock UV-K5-family profile | Stock UV-K5-family policy | Stock UV-K5-family policy | Experimental |
-| KSUN UV-K60 Plus | `drivers/newchirp_uvk60plus.py` | MH-580 clone serial, 38400 8N1 | Sparse `0x2A00` image, offline-tested | Disabled | Hidden | Experimental read-only |
+| KSUN UV-K60 Plus | `drivers/newchirp_uvk60plus.py` | MH-580 clone serial, 38400 8N1 | Sparse `0x2A00` image, 199 channels | Full-image MH-580 write, offline-tested only | Hidden | Experimental; write not yet hardware-tested |
 | Connect Systems CS750 | `drivers/newchirp_cs750.py` | NewChirp raw SCSI/RAP; CPS `.rdb` import | Yes, untested hardware; Windows opens read-only | Disabled | Hidden | Experimental |
+| Baofeng UV-32 (WaveX 9.0 firmware) | `drivers/newchirp_uv32_wavex.py` | WaveX cable link: FF knock, `5A A5` frames with CRC-16/XMODEM, 115200 8N1 | Channel list (1000) + built-in list fallback + zone names, offline-tested; refuses every WaveX version but 9.0 | Channel list `0x1F0000` and zone names `0x1F8000` only, head last, offline-tested | Zone names | Experimental |
 | Baofeng GM-32 | `drivers/newchirp_gm32.py` | UV-32 clone serial, 115200 8N1 | Yes | Yes | Yes, including bank names | Experimental |
 | Baofeng DM-32UV | `drivers/newchirp_dm32uv.py` | CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS | Stock CHIRP driver; receive-only airband accepted | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Baofeng BF-V12D | `drivers/newchirp_baofeng_bfv12d.py` | CPS-derived P3107 clone serial, 9600 8N1 | Original-firmware sequence traced; hardware pending | Stock image/upload path | Stock channel decoder | Experimental |
@@ -81,6 +85,7 @@ Last updated: 2026-11-20
 | BTECH UV-PRO | `drivers/newchirp_btech_uvpro_compat.py` | Stock GAIA over Bluetooth SPP | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP write path, allowed on firmware 0.9.3 and 0.9.6 with read-back verification | Experimental compatibility override |
 | AnyTone AT-D578UVIII Plus | `drivers/newchirp_anytone_d578uviii.py` | D578UV CPS serial, 115200 8N1 | 4000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | TYT MD-UV380 | `drivers/newchirp_tyt_mduv380.py` | ST DfuSe USB 0483:DF11 + libusb | 3000 channels + zones | Yes, offline-tested | Hidden | Experimental |
+| Abbree AR-8118 (alias Hiroyasu IC-980Pro) | `drivers/newchirp_abbree_ar8118.py` | USB HID raw reports, product `ASER-471` (`scripts/newchirp_usb_hid.py`) | 240 channels, VFO/settings blocks kept | Channel write from static CPS analysis, offline-tested | Hidden | Experimental; read hardware-confirmed in the Web Programmer, write untested |
 | Baofeng UV-9G | Pinned CHIRP `baofeng_wp970i.py` with `drivers/newchirp_uv9g.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Stock CHIRP driver | Invalid service calibration values are read-only and preserved | Experimental compatibility override |
 | Baofeng UV-9R | `drivers/newchirp_uv9r.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Retry for missing write ACK | Stock CHIRP driver | Experimental |
 | TIDRADIO TD-H3 family | `drivers/newchirp_tdh3.py` | OEM-verified TD-H3 clone serial, 38400 8N1 | Invalid brightness normalized; five-attempt identity probe | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
@@ -110,7 +115,8 @@ Last updated: 2026-11-20
 | Icom IC-746PRO | `drivers/newchirp_icom_ic746pro.py` | Icom CI-V serial, 9600 8N1 | Stock IC-746 family logic | Stock IC-746 family logic | Stock IC-746 family logic | Experimental model profile |
 | Icom ID-50 | `drivers/newchirp_icom_id50_id52.py` | Icom `IcomCloneFormat3` serial, 9600 8N1 | Yes, physical image verified | Disabled | Hidden | Experimental |
 | Icom ID-52 | `drivers/newchirp_icom_id50_id52.py` | Icom `IcomCloneFormat3` serial, 9600 8N1 | Yes, transport verified | Disabled | Hidden | Experimental |
-| Icom IC-41S | `drivers/newchirp_ic41s.py` | Legacy Icom clone serial, 9600 8N1 | Yes, hardware pending | Built from the CS-41S write capture (0x0100-0x197F, FB every 8 records); disabled until a NewChirp read works on hardware | Hidden | Experimental |
+| Icom ID-5200 | `drivers/newchirp_icom_id5200.py` | Icom `IcomCloneFormat3` clone over USB, 9600 8N1, raw frames, 32-bit addresses, high-bit transform | 1000 memories + 4 call channels, groups as read-only banks; CS-5200 1.02 map, offline-tested | Disabled | Hidden | Experimental read-only |
+| Icom IC-41S | `drivers/newchirp_ic41s.py` | Legacy Icom clone serial, 9600 8N1 | Yes, hardware-confirmed (matches CS-41S) | Experimental, enabled 2026-12-17: CS-41S normal-speed clone-in (E8 preamble, E3, 0x0100-0x197F, FB every 8 records, E5 with frame count); not yet confirmed on a radio | Hidden | Experimental |
 | Kenwood TM-D710P / TM-D710GP | `drivers/newchirp_tmd710.py` | CHIRP TM-D710/TM-D710G clone serial | Hardware-read via rear PC port on one TM-D710A | Hardware write succeeded with 8-character names | Stock driver | Identity compatibility; read-back pending |
 | Kenwood TM-V71A/E (clone mode) | `drivers/newchirp_tmv71.py` | MCP-2A clone serial, 8N1 RTS/CTS, probed baud, `0M PROGRAM` + 256-byte `R` blocks to 0x7EFF | Yes, replay-tested | Disabled | Body settings, Sky Command removed | Experimental read-only |
 | Alinco DR-735 (T/E/R/J) | Pinned CHIRP `alinco_dr735t.py` with `drivers/newchirp_alinco_dr735.py` | DR-735 Memory Editor serial, 38400 8N1, echoed `AL~` lines on the rear LEFT speaker jack | 1000 common + 414 extended channels, VFO/settings/DTMF blocks kept; replay-tested | 1000 common channels with per-model band check; extended channels read-only | Not exposed yet | Experimental; hardware pending |
@@ -121,6 +127,7 @@ Last updated: 2026-11-20
 | Retevis MA1 model A9305B | `drivers/newchirp_retevis_ma1_a9305b.py` | TYT addressed blocks, 9600 then 57600 8N1 | 1,000 channels | Yes, offline-tested | Hidden | Experimental |
 | Retevis RA89 | `drivers/newchirp_ra89.py` | OEM addressed blocks, 57,600 8N1, DTR/RTS on | 200 channels + core settings | Yes, offline-tested | Core settings and startup text | Experimental |
 | Retevis RA89R | `drivers/newchirp_ra89r.py` | OEM encoded frames with LRC, 57,600 8N1, DTR/RTS on, 512-byte blocks | 200 channels | Yes, offline-tested; whole 0x2F80 image like the CPS | None yet | Experimental |
+| Retevis NR40 | `drivers/newchirp_retevis_nr40.py` | RDTP frames (CHIRP HA1G family) from RetevisCps Client V1.3.8, 115200 8N1, CRC-16/ARC; handshake with blank model + empty read password, 17 region reads, exit type 0x6F | 128 channels (analog FM/NFM with CTCSS/DCS; DMR shown with color code, slot, contact, RX group as read-only extras), offline-tested only | Disabled | Hidden | Experimental read-only |
 | TYT TH-9800 | Pinned CHIRP `th9800.py` with `drivers/newchirp_th9800_compat.py` | TYT clone serial, 38400 8N1 | Reserved tone values no longer abort the read; handshake and block ACK paced and retried as TYT's CPS does | Stock CHIRP block format, CPS retry policy | Stock CHIRP driver (handshake retried) | Experimental compatibility override |
 | Icom ID-4100 / ID-5100 | Pinned CHIRP `id5100.py` with `drivers/newchirp_icom_id5100_tone_compat.py` | Icom clone serial | DTCS(T), pocket-beep TSQL/DTCS and undefined tone values no longer abort the read | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Yaesu FT-70D | Pinned CHIRP `ft70.py` with `drivers/newchirp_ft70_compat.py` | Yaesu clone serial, 38400 8N1 | Read resyncs on the `AH51G` ID block; checksum failures explain recovery | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
@@ -207,6 +214,46 @@ Last updated: 2026-11-20
   `radio-did-not-respond` FAQ entry match. Whether the radio can be woken
   over the cable is not known. Driver SHA-256
   `40f181099ea31a0fdfc4f2e2fa8bdacb4d8d82311bfa2d0363fbc463746aa72f`.
+
+### Baofeng UV-32 with WaveX firmware
+
+- Maintained driver: `drivers/newchirp_uv32_wavex.py`
+  (`Baofeng_UV-32_WaveX`), shown as "Baofeng UV-32 (WaveX)". Protocol:
+  `docs/UV32_WAVEX_PROTOCOL.md`.
+- Source: WaveX 9.0 (GPL-3.0) at github.com/uv32-wavex/wavex-uv32 `678ec87f`
+  (`src/main.c` SHA-256
+  `7b61388070691d193400f272c14f50ad44cc9f31ba6da9266055599d313f488f`,
+  `src/chans.h` `f8030320b6a07cf7af02f603ed606d9ea63c73bec14a025ddfeb1b37c26a9ffe`)
+  and the project's web programmer (`radio.js`
+  `3577498ba16f98d6537d6cbbfd8285f3ff278517b372e875ae743cc57ac10f83`,
+  `channels.js` `29d92e838e142541594afe79ddab24c594af857b9c2cd0b80eae49b0a7e305cf`,
+  `myradio.js` `8546ed3901bed317e76b2fde54017665f20cc8d1dd859191916bc6380d77c0ff`).
+  Static reading only.
+- Transport: programming cable, 115200 8N1. 2048 `FF` bytes open the
+  radio's link from the home screen; frames `5A A5 cmd addr(3) len(2) data
+  crc16` with `H`, `V`, `R`, `E`, `W`, `Q`. Never sends the loader's
+  `AA 42` update frame, Bluetooth commands or `T` (theme).
+- Implemented: 1000 channels (frequency, offset/split, listen-only, name of
+  11 characters, Tone/TSQL/DTCS/Cross with DTCS polarity both ways, Auto/FM/
+  NFM/AM/USB, power Radio setting/Low/Mid/High, skip, zone 1-15, receive
+  tone from channel or the radio's Ch squelch setting) and the 15 zone
+  names. A radio still on the list built into its firmware is read from
+  the program (`CHTB`); an upload turns it into a sent list.
+- Read/write policy: WaveX 9.0 only (`V` reply 9.0); 8.4, 8.5 and later
+  versions are refused before any write. Upload refuses a pending `JRNL`
+  journal and foreign data in the list or zone area, erases and writes only
+  `0x1F0000-0x1F6D6F` and `0x1F8000` (zone names only when changed), head
+  last, then `Q` restarts the radio. Experimental prompt.
+- Stock UV-32 handshake: when the port answers with `#st ` text, the error
+  now names this profile (`drivers/newchirp_uv5rm_plus.py`).
+- Driver SHA-256: `1eff81b0c27cb668b005cce5dda9c1b47d009e73395b0e248b3f10afbdaf17fd`
+- Evidence: offline fake of the radio's `lk_run` (`test/uv32_wavex_driver_test.py`).
+  Owner reports mailbox UIDs 1481, 1498, 1507 (WaveX 9.0 status text on
+  the cable). Ledger `w-20261217-1743`, `w-20261216-8dc3`.
+- Hardware validation: none.
+- Next milestone: an owner on WaveX 9.0 reads, compares channels with the
+  radio, then changes one channel name, uploads, power-cycles and reads
+  back.
 
 ### Baofeng UV-5RM Plus and UV-5RH
 
@@ -513,7 +560,7 @@ Last updated: 2026-11-20
 
 ### QYT KT-780 Plus (VHF 256 channels, UHF 200 channels)
 
-- Driver: `drivers/newchirp_qyt_kt780plus.py` (SHA-256 c8aa178d...),
+- Driver: `drivers/newchirp_qyt_kt780plus.py` (SHA-256 27751005...),
   IDs `QYT_KT-780_Plus_VHF` and `QYT_KT-780_Plus_UHF`. Read-only
   (`NEWCHIRP_WRITE_DISABLED`), radio settings hidden. Ledger
   `w-20261202-fece`; protocol notes in `docs/QYT_KT780PLUS_PROTOCOL.md`.
@@ -533,28 +580,91 @@ Last updated: 2026-11-20
 - Hardware: none. Next milestone: an owner's read; compare channels and
   names with the radio, record the fingerprint, then decide on writes.
 
+### Retevis NR40 (UHF DMR/analog, 128 channels)
+
+- Driver: `drivers/newchirp_retevis_nr40.py` (SHA-256 3fed8b38...),
+  ID `Retevis_NR40`. Read-only (`NEWCHIRP_WRITE_DISABLED`), radio settings
+  hidden. Ledger `w-20261217-d31c`; protocol notes in
+  `docs/RETEVIS_NR40_PROTOCOL.md`; offline tests in
+  `test/retevis_nr40_driver_test.py`.
+- Source: Retevis's official `NR40-Programming-Software.zip` (SHA-256
+  `c7bf6f9a...`), the multi-model .NET 8 "RetevisCps Client V1.3.8"
+  (`RetevisCps_Client_V1.3.8_X86.exe`, SHA-256 `7b80afb8...`), unpacked
+  from its single-file bundle and decompiled (`CpsHelper.dll` SHA-256
+  `0e7af4a4...`, class `NR40Cps` on `RDTP_RRCP_ReadAndWrite`). Static only
+  (E1) plus synthetic replay (E2).
+- Family: same RDTP frame and CRC as pinned CHIRP's `retevis_ha1g.py`
+  (hardware-proven for the HA1G); the NR40 handshake body, region types and
+  channel layout are its own, so no existing driver could be reused.
+- Read: handshake (type 0, 32 zero bytes + 00 + 8-byte empty read password,
+  reply must carry "NR40"), then the CPS's 17 region reads in its order,
+  then the exit frame (type 0x6F). Image = the CPS's `NewProgramData`
+  layout (191,550 bytes); returned region lengths go in image metadata.
+- Owner evidence: CPS-saved codeplug JSON from the radio (mailbox INBOX
+  UID 445, SHA-256 `c70bfb80...`; firmware V2.01.07BB, 400-470 MHz, 5
+  channels). It is a decoded table, not a raw image; the test fixtures use
+  the CPS encoder's field packing with synthetic values instead.
+- Write policy: disabled. The CPS rewrites 16 regions with lengths from
+  record counters, and its zone (292 vs 296 bytes) and settings (420 vs
+  436 bytes) lengths disagree with its own structures.
+- Known limitations: zones, scan lists, contacts, RX groups and settings
+  are not decoded; read passwords are not supported (reported as an
+  error); power watts are nominal (CPS shows only Low/High).
+- Web Programmer: `retevis-nr40`, Web Serial 115200 8N1, same RDTP
+  handshake and reads, read-only.
+- Hardware: none. Next milestone: an owner's read; compare channel names,
+  frequencies, tones, type, color code and slot with the radio and the CPS,
+  and record the returned region lengths from the image metadata. Then
+  plan writes (an OEM write capture would settle the zone/settings
+  lengths).
+
 ### Quansheng UV-K10 Pro (999 channels, APRS)
 
-- Driver: `drivers/newchirp_quansheng_uvk10pro.py` (SHA-256 4d14598f...),
-  ID `Quansheng_UV-K10_Pro`. Read-only (`NEWCHIRP_WRITE_DISABLED`),
-  radio settings hidden; per-channel extras (scan list, squelch, busy
-  lock, reverse, scrambler, PTT ID, signalling, APRS PTT/TX channel) are
-  shown. Ledger `w-20261202-d1b5`; protocol in
+- Driver: `drivers/newchirp_quansheng_uvk10pro.py` (SHA-256 c083a2c3...),
+  ID `Quansheng_UV-K10_Pro`. Channel write experimental (2026-12-17);
+  radio settings hidden and never written. Per-channel extras (scan list,
+  squelch, busy lock, reverse, scrambler, PTT ID, signalling, APRS
+  PTT/TX channel) are read and written. Ledger `w-20261202-d1b5` (driver)
+  and `w-20261217-1158` (.dat); protocol in
   `docs/QUANSHENG_UVK10PRO_PROTOCOL.md`.
 - Source: the owner's copy of Quansheng's CPS "UV-K10 Pro 0.57" (mailbox
-  UID 1202), a Setup Factory installer unpacked without running it and a
-  .NET program decompiled with ILSpy. Same XOR key and frame markers as
-  the UV-K5 but its own message set (32-bit addresses, per-session magic
+  UID 1202; installer SHA-256 acd62c9e..., `UV-K10 Pro.exe` aacae556...),
+  a Setup Factory installer unpacked without running it and a .NET
+  program decompiled with ILSpy (`wfm_progress.cs` WriteChannel/WriteBlock,
+  `protocol_struct.cs` Write/Reboot, `main.cs` GetCpsData,
+  `cps_convert.cs` convert_data). Same XOR key and frame markers as the
+  UV-K5 but its own message set (32-bit addresses, per-session magic
   code). Not compatible with any UV-K5 profile.
 - Read: connect, read the in-use table, then only the channels it marks,
   as the CPS does. Refuses radios with a CPS password set and any
   parameter version other than 0 (the only one this CPS accepts).
-- Evidence: the owner's backup (`UV-K10 Pro.dat`, the CPS's raw memory
-  image) decodes to 16 channels that match his CSV export field for field;
-  the other 983 are empty. Offline only; no serial capture.
-- Web Programmer: `quansheng-uv-k10-pro`, same transport, read-only.
-- Hardware: none. Next milestone: an owner's read; compare channels with
-  the radio, then settings and the write path (709/710, reboot 1501).
+- Write (experimental): connect (same checks), one 709 write of 64 bytes
+  for every channel the table marks, in order, then the 1024-byte table
+  (999 channel bytes, VFO band bytes 0-6, FF) in eight 128-byte writes,
+  wait 1 s, reboot (1501), wait 0.5 s: the CPS's WriteChannel() and the
+  end of its write sequence. One attempt per block and a 1 s wait for the
+  710 reply, like the CPS; the driver stops on the first missing reply.
+  It never writes outside 0x00000-0x113FF (settings, VFOs, scan lists,
+  APRS, picture, frequency lock and firmware are untouched). Records of
+  channels already on the radio keep every byte NewChirp does not edit.
+- `.dat` import: a CPS backup is the CPS's raw 880,640-byte image at radio
+  addresses; it opens from File > Open and can be written (channels only).
+  NewChirp does not export `.dat`: its read holds only channels, and a
+  `.dat` with blank settings written by the CPS would erase them.
+- Evidence: the owner's backup (`UV-K10 Pro.dat`, c66e35d7...) decodes to
+  16 channels that match his CSV export; re-encoding each of them gives
+  the CPS's bytes exactly, and the planned table write equals the CPS's
+  table. The second owner's NewChirp read (UID 1401, dab5ab49...)
+  re-encodes byte for byte. First physical reads: UID 1212 (16 channels
+  match the CPS, firmware 8.02.16) and UID 1401 (5 channels).
+- Known limitations: names are written as ASCII (existing Chinese names
+  are kept when unchanged); TX-off is not offered (the CPS has none); the
+  power level wattages are placeholders; CPS-password radios are refused.
+- Web Programmer: `quansheng-uv-k10-pro`, same transport, read-only
+  (needs updating to the write policy above).
+- Hardware: read confirmed on two radios; write not yet tried. Next
+  milestone: an owner writes one changed channel, power-cycles, reads
+  back and compares with the radio.
 
 ### Quansheng UV-K5 with IJV firmware VN3.x
 
@@ -634,10 +744,56 @@ Last updated: 2026-11-20
 - Next milestone: a physical read from an upgraded radio, then a controlled
   single-channel write and read-back before enabling writes
 
+### Ailunce HD2 (V3 firmware)
+
+- Maintained driver: `drivers/newchirp_ailunce_hd2.py` (`Ailunce_HD2`);
+  protocol and field map: `docs/AILUNCE_HD2_PROTOCOL.md`
+- Credit: built from the contributor's MIT-licensed Massi CPS
+  (<https://github.com/massieffect/ailunce-hd2-cps>, commit
+  `735391dc2048feffd106f3fc9eb4b3dd5f7a62bd`; PROTOCOL.md, rdtp.ts,
+  layout.ts, hd2.ts); the driver header credits it and its MIT LICENSE. Ledger item
+  `w-20261201-d219`, mailbox UIDs 1160, 1175, 1186.
+- Transport: RDTP frames (`RDTP` 01 00x7, body length u16 LE, body,
+  CRC-16/ARC low byte first, FF) at 115200 8N1. Handshake `00 00 00 00 01
+  00` + `HD2  ` (32 bytes) + 9-byte read-password field; reads by data type
+  in 1024-byte pages (5 tries x 2.5 s); type-111 end request after every
+  session.
+- Official CPS evidence: `RetevisCps_Client_V1-4-7_X86_20261124134038257.exe`
+  (SHA-256 `a17bb4bd4ea99a4b3f673d01d5cc0fabf1c0159b17162323352a3779be183703`,
+  linked from ailunce.com), static analysis of `CpsHelper.dll`
+  (`HD2Cps`, `RDTP_RRCP_ReadAndWrite`, `HD2ReadUtil`) and
+  `RetevisCps.Model.dll` (`HD2_Channel`, `HD2_Zone`). It corrected three
+  points of the Massi field map: analog bandwidth (1 = 12.5 kHz, 3 = 25 kHz),
+  big-endian CTCSS/DCS words, and the big-endian TX-contact field. With
+  those, the contributor's sample read (SHA-256 `ccef0312...`, kept local)
+  decodes to standard tones on all 199 channels, and names, frequencies and
+  zones match his reference JSON (17 zones, MassiOS layout).
+- Implemented: 3000 channel slots (index-table order as in the CPS), name,
+  RX/TX frequency, FM/NFM/DMR, four power levels as the CPS names them
+  (Extra Low, Low, Middle, High; no wattages), CTCSS/DCS including cross
+  modes, and read-only extras: TX admit, squelch, scan list, color code,
+  time slot, TX contact, RX group list, radio ID, encryption on/off. Stock
+  16-channel zones; MassiOS 32-channel zones are detected and shown. A
+  non-standard tone is listed in the extras instead of being guessed.
+- Not read: settings (passwords), encryption keys, VFO, address book, quick
+  text, alarms, DTMF, FM. A radio with a read password is refused with a
+  message. HD2 V1 firmware (C7000 protocol) is not supported.
+- Read/write policy: read-only (`NEWCHIRP_WRITE_DISABLED`); `sync_out`,
+  `set_memory` and `set_settings` refuse before any radio I/O. Writes stay
+  off until the write acknowledgement and a single-type write are confirmed
+  (the official CPS rewrites every block, re-sending unanswered pages).
+- Driver SHA-256: `f9bb377db9bb67aa6dc01ebf729da4082a29ad3cd2d15ed9a3f9a9c11d18d9aa`
+- Hardware validation: none. The contributor's report covers his own
+  software, not this driver.
+- Next milestone: an owner reads the HD2 with NewChirp and compares
+  channels, tones and zones with the official CPS (E4); then trace a
+  channel/zone-only write before enabling writes.
+
 ### AnyTone AT-D168UV
 
 - Maintained driver: `drivers/newchirp_anytone_d168uv.py` (`AnyTone_AT-D168UV`),
-  a read-only subclass of the AT-D878UVII Plus driver
+  a subclass of the AT-D878UVII Plus driver with its own controlled write
+- Protocol notes: `docs/ANYTONE_D168UV_PROTOCOL.md`
 - Transport: the shared AnyTone session (`PROGRAM` -> `QX 06`, `02` -> `I` +
   model + bands + version + `06`, 16-byte `R`/`W` frames, `END`) at 115200
   8N1 over the radio's own STM32 USB serial port (USB-C). Accepted identity:
@@ -663,15 +819,37 @@ Last updated: 2026-11-20
   FM/NFM/DMR, four power levels named as the official CPS shows them (Low, Mid,
   High, Turbo; the user manual says "super high"; no wattages published), name, CTCSS/DCS, color code, time slot,
   TX contact, RX group, receive-only, talkaround, and 250 zones.
-- Read/write policy: read-only (`NEWCHIRP_WRITE_DISABLED`); `sync_out`
-  refuses before any radio I/O. Web Programmer profile `anytone-at-d168uv`
-  is read-only too. "No answer to PROGRAM" explains the USB-C data cable and
-  the VirtualCOM driver shipped with the CPS.
-- Driver SHA-256: `ec7f5c1795a97f840300321e788f0b876519fac990cae521e891066485fc39a0`
+- CPS write path (2026-12-17, static disassembly of `D168UV.exe`, never
+  run): write frame `57 addr[4 BE] 10 data[16] sum 06` built at
+  `0x5826d9`-`0x582a51`, checksum = low byte of bytes 1-21 (`0x5b6980`),
+  1-byte 06 reply, one frame at a time, "END" to close; the channel
+  encoder `0x555dc0` marks the channel bitmap plus, per used channel, the
+  64-byte record and the extension record at +0x2000; zones also write the
+  zone A/B channel table `0x02500100`. Details in the protocol notes.
+- Read/write policy: experimental controlled write. `sync_out` re-reads the
+  radio's channel bitmap and refuses (nothing written) unless it matches
+  the image, then writes only the 64-byte records of channels already in
+  the radio. Never written: channel bitmap, extension records (TX color
+  code, 5-tone IDs), zones, zone A/B table, scan lists, contacts,
+  settings. Unchanged field groups keep their bytes (mixed A+D types, CPS
+  defaults, D168-only bytes). Adding or deleting channels, zone edits and
+  color-code changes are refused with a message. No frame retries.
+  "No answer to PROGRAM" explains the USB-C data cable and the VirtualCOM
+  driver shipped with the CPS. Web Programmer profile `anytone-at-d168uv`
+  is still read-only (website not changed in this commit).
+- Fixed while adding the write (D168 only): power is matched by label (the
+  inherited D578 code compared label-only levels by dBm and would have
+  written every edited channel as Low); TSQL writes the same tone both
+  ways; DCS polarity follows CHIRP's TX-then-RX order; cross tone modes are
+  shown and written. The D578/D878 base still swaps DCS polarity and uses
+  the TX tone for TSQL; left unchanged here.
+- Driver SHA-256: `be61d54a25e4cfbbc31d7c325e35229307624f74c01e3bead3f48f11001c5e38`
 - Request: owner of an AT-D168UV offered to test (mailbox UID 1266).
-- Hardware validation: none
-- Next milestone: a physical read compared with the official CPS, then a
-  controlled single-channel write and read-back before enabling writes
+- Hardware validation: physical read matched the CPS (below); write not yet
+  run on a radio
+- Next milestone: owner test of one channel edit (CPS backup, NewChirp
+  read, edit, write, power cycle, NewChirp and CPS read-back); then
+  channel creation with the extension record, and zones
 - CPS comparison (2026-12-16, mailbox UIDs 1488/1491): after a factory
   reset, NewChirp's read of 8 channels matches the owner's CPS v1.07
   channel export in name, RX/TX frequency, bandwidth, tones and power.
@@ -1188,6 +1366,23 @@ Last updated: 2026-11-20
   words decoded as tones, and a channel holding `0x5750` (shown as "2235.2"
   by the CPS too) stopped the whole read; out-of-list tones now read as none
   (driver is read-only). Web Programmer decoder updated to match.
+- 2026-12-17 experimental write (ledger `w-20261217-8b67`, promise in
+  Sent:282 after the owner confirmed reads in INBOX:423): `WriteRadioData`
+  of the official CPS 1.3.0 traced statically (ILSpy decompilation, IL
+  checked for `SetCHOtherInfo_Parameter`). Same 249 blocks as the CPS read,
+  `0x57` (APRS `0x58`), one `0x06` per block, no resend, about four seconds
+  per ACK, `E` after the last ACK, no checksum. The read now includes the
+  APRS block (`0x54`), so images are `0xC180`; older `0xC100` images open but
+  cannot be edited or written. Unedited channels and settings blocks are
+  written back byte-for-byte; edited channels use the CPS encoder (byte 15
+  bit 1 always set, as the CPS does). A radio reporting `RT-950` (an RT-950
+  Pro, INBOX:309) is refused before any memory write. After `E`, NewChirp
+  waits two seconds, starts a new session and compares all 960 channel
+  records with what it wrote.
+- Correction: byte 15 bit 1 is not a transmit-disable flag (the CPS always
+  writes it set and ignores it on read). The "Transmit enabled" extra was
+  removed; TX off is Duplex "off" (empty TX frequency). PTT ID and signalling
+  group now use the CPS labels (OFF/BOT/EOT/BOTH, 1-15).
 - Protocol notes: `docs/RT950_PROTOCOL.md`
 - Evidence: official RT-950 CPS v1.3.0, native .NET metadata and CIL
 - CPS artifact SHA-256:
@@ -1198,7 +1393,9 @@ Last updated: 2026-11-20
   power, scan-skip, GB2312 names, and documented channel extras
 - Read strategy: 248 verified 128-byte blocks over CPS memory ranges through
   `0xC0FF`
-- Read/write state: read implemented; every write entry point is disabled
+- Read/write state: read implemented and confirmed by an owner with the
+  Radtel USB lead (INBOX:423); write implemented as experimental, offline
+  replay only (`test/rt950_driver_test.py`), no physical write yet
 - Hardware validation: a connected FTDI port opened but did not answer the
   RT-950 handshake, so no physical read has completed
 - Diagnostics: a 2026-10-31 macOS report received the expected one-byte ACK,
@@ -1223,10 +1420,12 @@ Last updated: 2026-11-20
   base-100 fields. A 2026-11-02 field report showed `462.575000` MHz rendered
   as `7.525460` MHz because the bytes were decoded in the wrong order.
 - Driver SHA-256:
-  `9c8380c52d4344619b0000bfb452480eb7b960ec8ccb9d3c6d1c4854b7721a89`
-- Next milestone: confirm the reported RT-950 model code, classify any
-  variant that does not answer the `BT-9000` handshake, then capture a
-  complete successful read and export a test image
+  `ab88ed02ec34495415c7acb2e0e63248f85644f406984a3a9478b75f889baa7b (2026-12-17 write)`
+- Next milestone: the owner reads, saves a backup, edits one empty channel,
+  writes, and confirms the automatic read-back, then power-cycles and reads
+  again (see the owner test steps in the 2026-12-17 handoff). A pass
+  graduates core read/write; a read-back difference keeps writes
+  experimental and needs the saved images
 
 ### Radtel RT-950 Pro
 
@@ -1246,8 +1445,8 @@ Last updated: 2026-11-20
   (8a815371) was reverted as unsupported by the CPS.
 - Maintained driver: `drivers/newchirp_rt950pro.py`
 - Protocol notes: `docs/RT950PRO_PROTOCOL.md`
-- Separation: distinct `Radtel_RT-950_Pro` model; the base RT-950 stays
-  read-only
+- Separation: distinct `Radtel_RT-950_Pro` model; the base RT-950 has its
+  own CPS 1.3.0 write path and refuses to write a radio reporting `RT-950`
 - Evidence: Radtel RT-950PRO CPS V1.3.3 (2026-06-22) from radtels.com.
   Archive SHA-256
   `96bf4f13089dd401e74f91d7a7c32d56d98300c1fb03daf2798b40d43fd5191f`;
@@ -1683,32 +1882,44 @@ Last updated: 2026-11-20
 - Next milestone: capture a `0x44010`-byte M100000 image from physical hardware
   and compare it byte-for-byte with a CPS export
 
-### Retevis RT97L
+### Retevis RT97L and RT97L GMRS
 
-- Maintained driver: `drivers/newchirp_rt97l.py`
+- Maintained driver: `drivers/newchirp_rt97l.py` (`Retevis_RT97L_GMRS`,
+  `Retevis_RT97L`)
 - Protocol notes: `docs/RT97L_PROTOCOL.md`
-- Evidence: public protocol analysis of the Windows RT97L programmer
-- Public analysis tree:
-  `378b6fb634edbd0b440c59fae201787b7473f599`
-- Transport: stock USB serial cable at 9600 8N1 with DTR and RTS asserted
-- Implemented: 256-byte live download and sixteen 16-byte channel records
-- Decoded: RX/TX frequencies, CTCSS/DCS, power, scan status, and read-only
-  per-channel squelch, channel mode, compand, scan-add, and channel-lock fields
-- Read/write state: download implemented with synthetic serial tests; every
-  write operation is disabled
-- Field diagnostic 2026-10-27: NewChirp 1.0.20 opened the selected RT97L and
-  COM port, but the radio returned no initial ACK. The published reference
-  implementation retries with an STX wake-up when the ACK is missing;
-  NewChirp 1.0.20 did not.
-- Handshake change: NewChirp now waits up to three seconds for the initial
-  ACK, then sends STX as a wake-up and waits up to one second. If ACK arrives,
-  it starts the normal STX/identifier handshake. This path has offline serial
-  coverage but no physical-radio confirmation.
-- Remaining uncertainty: the channel byte map is provisional, global settings
-  and password encoding are unknown, and no physical download has completed
-- Next milestone: confirm the wake-up path on a physical RT97L, compare a
-  complete physical image and official CPS export, then correct the channel
-  flags and settings byte map
+- Ledger: #99 (RT97L GMRS needs its own programming protocol)
+- Evidence (static REA of the official Retevis programmers, 2026-12-17):
+  `RT97L-Programming-Software-GMRS.zip`
+  `78dd810ce72281cf2f99c6440b843dd6ab6e629f748d28f8329a00780431ced4`
+  (`RT97L.exe` `d382a9aff607e95cac01375f5658504e4ea96e388c169103aeb48d5eb8d692b9`),
+  `RT97L-Programming-Software-Custom.zip`
+  `88139fa53a9b3558b3427581380a66e9d092f96a15ad979cbc775004ad0157d9`
+  (`RT97L.exe` `1d2cfd579eaaa0807b13c8b2476995cd79ea92b6fb353798cee3f1c7337988ca`),
+  GMRS manual `58760161ce2008c7880e4abbb848f7e460e9f6e92811ce9444a23ff7942eee5e`
+- Root cause of the field failures (2026-10-27, INBOX:786, UID 1129): the
+  radio answers only after the host sends the 7-byte programming request
+  `50 48 4F 47 52 92 25`; the old driver waited for an unsolicited ACK and
+  then sent STX. The old byte map (big-endian BCD, one-byte tone indexes,
+  squelch/lock fields) came from public notes and was wrong.
+- Transport: 9600 8N1, DTR/RTS on, input purged before every write; request
+  resent up to 6 times about 1 s apart (OEM timer); `02` -> 8-byte `P3...FF`
+  identity -> `06`/`06`; reads `R hi lo 20` -> `W hi lo 20` + 32 bytes, no
+  ACK after block 0, ACK/ACK after later blocks; `E` ends
+- Implemented: RX/TX frequency (little-endian BCD, 10 Hz), blank TX as
+  duplex off, CTCSS (tone x 10) and DCS (octal code, inverted bit) per
+  direction, High/Low power (22 W / 5 W), Wide/Narrow, per-channel scan add
+  (GMRS 0x4E-0x4F, Custom 0x3E-0x3F)
+- Read/write state: `RT97L GMRS` downloads and uploads (experimental);
+  upload sends the OEM sequence (block-0 read, then 16 `W` records covering
+  0x00-0xFF), one attempt per record, and always keeps the radio's password
+  bytes. `RT97L` (Custom layout) is download-only.
+- Settings: repeater menu settings live in spare record bytes; they are
+  preserved byte-for-byte and not exposed
+- Validation: replay tests only (`test/rt97l_driver_test.py`); no physical
+  read, OEM capture or write/read-back yet
+- Next milestone: an RT97L GMRS owner downloads with the new build and
+  compares the 16 channels with the Retevis GMRS programmer; then changes
+  one channel, uploads, power-cycles and downloads again
 
 ### Fixed-zone radios (StaticBankModel)
 
@@ -2310,18 +2521,35 @@ Last updated: 2026-11-20
 
 ### Moonraker Metis
 
-- Maintained driver: `drivers/newchirp_qyt_kt780plus.py` (`MoonrakerMetis`)
-- Protocol notes: `docs/MOONRAKER_METIS_PROTOCOL.md`
+- Maintained driver: `drivers/newchirp_qyt_kt780plus.py` (`MoonrakerMetis`,
+  SHA-256 `27751005b55f9db03e7741801065042286b8a8e5d4771f3008c74dab1b579da0`)
+- Ledger: `w-20261203-e693`. Protocol notes:
+  `docs/MOONRAKER_METIS_PROTOCOL.md`
 - Evidence: Moonraker's Metis software is QYT KT5500_CPS V22.08.12
-  (sha256 `77e2fa3e...`); its handshake is CHIRP's `MSTRING_KT5000`.
-  Static analysis only.
+  (`KT5500_CPS.exe` sha256
+  `77e2fa3e6521ae438c71c730a6fcbe05208cce32ead6f19d8e25bcc0d052ae8b`,
+  from `MOONRAKER_Metis_PC_Software.rar` sha256
+  `aea856b47dc4ed8470480b77743813b3c4f2fce1dbe21e3d00b542060a33c159`);
+  its handshake is CHIRP's `MSTRING_KT5000`. Write sequence from the CPS
+  write dialog (`FUN_0054c6b0`, `FUN_0054da00`), static analysis only.
+  Owner read through the Web Programmer (mailbox UID 1253, image with
+  `WP9114` at 0x3F70) and confirmation that it matches the radio (UID 1279).
 - Implemented: read of 0x0000-0x3FFF, channels decoded with CHIRP's QYT
-  KT-5000 layout; identification accepted as the CPS does (no `WP9114`
-  requirement) and kept as `metis_ident`.
-- Read/write policy: read-only (`NEWCHIRP_WRITE_DISABLED`); settings hidden.
-- Hardware validation: none.
-- Next milestone: an owner's read compared with the radio, plus the
-  identification bytes, before considering writes.
+  KT-5000 layout; identification accepted as the CPS does and kept as
+  `metis_ident`. Power 0 High, 1 Low (CPS), 2 Mid (radio menu; mapping
+  unconfirmed), 3 shown as High as the CPS does.
+- Read/write policy: experimental channel write. Writes 0x0000-0x30FF as
+  the CPS does (first block `58 00 00 10`+16, then `06 58 AH AL 10`+16,
+  one `06` per block, no retry, stop on the first missing ACK). Refuses an
+  image without `WP9114` at 0x3F70 and a radio whose identification
+  differs from the saved `metis_ident`. Nothing above 0x30FF is written.
+  Settings hidden. Re-encoding the owner's 200 channels changes no byte.
+- Hardware validation: read confirmed by an owner (UID 1279, Web
+  Programmer). Write: none.
+- Known limitations: Mid power mapping and per-level watts unconfirmed;
+  radio settings not editable; Web Programmer profile still read-only.
+- Next milestone: an owner writes one changed channel, power-cycles the
+  radio, and confirms it on the radio and in a fresh read.
 
 ### Quansheng UV-K5 family
 
@@ -2406,6 +2634,53 @@ Last updated: 2026-11-20
   channel, uploads it, reconnects, reads it back, and confirms the channel on
   the radio before wider write support is enabled.
 
+### Quansheng UV-K5 with F4HWN firmware v4.x
+
+- Maintained driver: `drivers/newchirp_uvk5_f4hwn4.py`
+  (`Quansheng_UV-K5_F4HWN_4.x`), model "UV-K5 (F4HWN 4.x)"
+- Protocol notes: `docs/QUANSHENG_UVK5_F4HWN4_PROTOCOL.md`
+- Identity: hello reply starting `F4HWN v4.` (owners report `F4HWN v4.3`,
+  mailbox UIDs 1145, 1333, 1420; the UV-K1 / UV-K5 V3 port reports
+  `F4HWN v4.3.x`). The stock UV-K5 and UV-K1 selections route these radios
+  here; the egzumer profile (which wants `EGZUMER `) and the F4HWN 6.3
+  profile name this profile in their errors.
+- Evidence: firmware source `armel/uv-k5-firmware-custom` tag `v4.3`
+  (tarball SHA-256
+  `a88a7b98ac41b0551cd21e5c37ab8e283207d98bea7e93273f00f1888b331bec`) and
+  `armel/uv-k1-k5v3-firmware-custom` tag `v4.3.2` (tarball SHA-256
+  `484560841439e7e11e950a8fbf6a92df05e0de76dd0293f8bf86f4006daf36e7`);
+  F4HWN's CHIRP module `uvk5_egzumer_f4hwn_ver_4_3_0.py` (SHA-256
+  `fb123e10f99efe89fecbc16ce732a4355b3a9528b511bbb9c4566137b90b534d`),
+  whose memory format is identical in the 4.0, 4.1, 4.2 and K1 4.3 modules.
+- Transport: stock UV-K5 framing, 38400 8N1; reads `0x0000-0x1FFF` in
+  0x80-byte blocks with reply ID, length and address checks.
+- Memory: 8 KB; 200 16-byte channels at `0x0000`, 14 VFOs at `0x0C80`,
+  attribute bytes at `0x0D60` (band, compander, scan lists 1-3), names at
+  `0x0F50`, calibration `0x1E00-0x1F8F`.
+- Implemented: channel and VFO read/write: frequency, offset/duplex, TX off,
+  CTCSS/DCS with polarity and cross modes, FM/NFM/AM/NAM/USB, 24 tuning
+  steps, eight power levels, 10-character name, TX lock, busy lockout,
+  reverse, PTT ID, DTMF decode (when the build has DTMF calling),
+  compander, scan lists 1-3. Images saved by F4HWN's own module
+  ("UV-K5 (egzumer + f4hwn)") open through an alias.
+- Read/write policy: requires `F4HWN v4.x` on read and write; writes only
+  `0x0000-0x1CFF` in 0x80-byte blocks, then resets. Calibration, build
+  options and the `0x1FF2-0x1FFF` F4HWN settings are never written. An image
+  NewChirp read from other firmware is refused before any write.
+- Known limitations: radio settings hidden; BYP/RAW demodulator channels
+  show as FM (kept unless the mode is changed); off-grid airband
+  frequencies show as the nearest channel, like the stock UV-K5 driver.
+- Hardware validation: none. Offline: synthetic serial replay tests
+  (`test/uvk5_f4hwn4_driver_test.py`) and decode plus channel round-trip of
+  two owners' F4HWN v4.3 reads (UID 1145 SHA-256
+  `31e979b7a4a4fe275b4d34a7bb2675e59e19c0dd96d579f02b4b2bbe1560ba60`, UID
+  1420 SHA-256
+  `b0077ac82f14f48f58b14d88fcf9fa978501929bad6705aed0d66849ac51d919`; not
+  committed). Ledger `w-20261201-726a`.
+- Next milestone: an owner reads with this profile and compares channels;
+  then edits one unused channel, writes, power-cycles, reads back and
+  confirms it on the radio.
+
 ### KSUN UV-K60 rebrand
 
 - Compatibility profile: `KSUNUVK60` in
@@ -2440,26 +2715,40 @@ Last updated: 2026-11-20
   identity, 32-byte `R <address:u16be> 20` reads, and `E` exit
 - Image: `0x2A00` bytes across `0x0000-0x1F40` and `0x2000-0x2A00`;
   the `0x1F40-0x2000` gap is preserved without a read
-- Implemented: complete raw-image retention, 128 channel records, BCD
-  RX/TX frequency decoding, offset direction, CTCSS, and the apparent
-  `0x2000` name table
-- Read/write policy: read-only. Uploads and channel mutation fail closed
-  because the option bytes, write fields, and checksum acceptance policy
-  remain unvalidated
-- Evidence: E1 static MH-580 call-path analysis and E2 synthetic replay.
-  The supplied OEM dump decodes correctly for its 17 active records, but it
-  does not match the separate 97-channel CSV snapshot
-- Driver SHA-256:
-  `e7a317a59d25f786453fb25dc108a18a3ecbdfaf62ec815518c6dee52e2647a8`
-- Website: experimental catalog entry and read-only Web Serial profile
-- Hardware validation: none
+- Implemented: complete raw-image retention; 199 channels (MH-580 grid);
+  RX/TX frequency, duplex/split, CTCSS and DCS on RX and TX with polarity,
+  High/Mid/Low power labels, Wide/Narrow, scan skip (map `0x1A20`), 8-byte
+  names at `0x0D40` (the `0x2000` table read before was the radio's default
+  `频道NNN` labels), and Busy Lock and PTT ID extras. In-use map `0x1A00`
+  decides which channels exist
+- Read/write policy (2026-12-17): experimental channel write. Upload sends
+  the whole image exactly as MH-580 does: `R 1B40` password block first
+  (refused unless it matches the image), then 32-byte `W` blocks
+  `0x0000-0x1F3F` and `0x2000-0x29FF` with a byte-sum checksum, one `06`
+  per block, no block retries, `E` only after the last block. New channels
+  and deletes use MH-580's exact bytes; edits keep every bit MH-580 does not
+  edit. Receive-only channels cannot be created (MH-580 cannot either).
+  No settings page
+- Evidence: E1 static Ghidra/objdump trace of `MH-580.exe` (receive state
+  machine `FUN_00415ce0`, password check `FUN_00410430`, timer `0x412060`,
+  grid `FUN_00413f40`, editor `FUN_00411210`, maps `FUN_00411f50`); E2
+  offline replay of the read and write sessions; E3 the three owner images
+  (UIDs 667, 878, 1431) round-trip byte-identically. Details in
+  `docs/KSUN_UVK60PLUS_PROTOCOL.md`
+- Driver SHA-256 (2026-12-17):
+  `4cf681e068d30b19d62dfb1c4919c6ad399517a107c10ef5ef28aa0613058f8b`
+- Website: experimental catalog entry; the Web Serial profile is still
+  read-only and needs the same write sequence before it can write
+- Hardware validation: reads confirmed by the owner (UIDs 878, 1431);
+  **no physical write yet**
 - 2026-11-22: the first same-state NewChirp read and MH-580 file agree on
   every byte both read, except that MH-580 blanks records 84-97, whose bits
-  are clear in the channel maps at `0x1A00`/`0x1A20`. NewChirp now treats
-  unmapped records as deleted (83 channels, as MH-580); the Web Programmer
-  does the same. Which map is the scan list is unproven.
-- Next milestone: a controlled single-channel write and read-back compared
-  with MH-580 before enabling writes
+  are clear in the in-use map. NewChirp shows 83 channels, as MH-580.
+- Known limitations: the meaning of MH-580's "SPEC" and "SPEC QT/DQT"
+  flags, Scramble, and byte 15 is preserved but not exposed; transmit power
+  in watts is unknown
+- Next milestone: owner writes one changed channel, power-cycles, reads
+  back, and compares with the saved image (see the protocol notes)
 
 ### Baofeng UV-9R
 
@@ -2684,16 +2973,56 @@ Last updated: 2026-11-20
   435.910 and the edit stored 353.020 / 344.010. Fixed in desktop and Web
   Programmer: decode by the bits, encode keeping the channel's step when the
   frequency fits it, otherwise setting the bits for the step it needs.
-- Known limitations: TK-350 CTCSS tones are decoded (QT words at record +4
-  decode / +6 encode, 0xC000 + Hz x 10) and kept on frequency edits, but
-  tone changes, DQT, power (byte 12 bits 7-6), busy lockout (byte 12 bit 4),
-  shift (byte 12 bit 5), signalling, scan (bitmap near 0x0D40) and settings
-  are not supported; adding channels to empty slots is refused until the
-  CPS's new-channel defaults are traced; TK-359 edits are frequency-only
-  (names, TX off, tones and new channels refused).
+- 2026-12-17 channel tables, QT/DQT, names and TX off (ledger
+  `w-20261127-dc5d`, `w-20261127-75b5`, `w-20261217-8241`; full notes in
+  `docs/KPG23_PROTOCOL.md`, "Channel tables, QT/DQT, names and TX off").
+  Evidence class: OEM-saved files. KPG-23D 1.01 and KPG-32D 1.00 (hashes
+  above) ran in FreeDOS 1.4 under QEMU (`FD14-FloppyEdition.zip`
+  `45b1fa7c...efc5a`); known values were typed in, each step saved and
+  diffed. Eleven files are in `docs/evidence/kpg/` (`kpg23d_t1`-`t8`,
+  `kpg32d_a1`, `a2`, `a8`) and the tests replay every step byte for byte;
+  five steps on the UID 1093 owner file are recorded by bytes and hashes
+  only.
+  - TK-350: DQT word = `111 0` + the 12 bits `1 0 0 <9-bit octal code>`
+    in reverse bit order, complemented for Inverse (D023N `81 ec`, D754N
+    `79 e3`); bit 15 of the Decode word is the Signal option and is kept.
+    `0x0D05` = model type (00 Basic 32ch, 01 Full 160ch), band `S` = Sp
+    tune 327-550 MHz (both owner radios). No channel count exists: a
+    channel is a record with an RX word; Scan bitmap `0x0D40` (set = Del,
+    cleared for a new channel), group bitmap `0x0D60` (Full only, Add when
+    a channel enters an empty group, Del when its last channel goes).
+    Erased record `FF`*13 `E0` `FF FF`. Default name `"%3d "` of the
+    channel number within its group.
+  - TK-359: tone types in `+5` (bits 1-0 Decode, 3-2 Encode; 01 QT, 10
+    DQT), QT word Hz x 10, DQT word `0x0800` | octal code, bit 15 Inverse.
+    TX off: TX count `FFFF`, RX flag bit 3 cleared, Encode cleared to
+    `(old & 0x7000) | 0x0FFF`. Names: first character at `+0x14`, `FF`
+    padding. `0x050C`/`0x050D` = lowest/highest channel in use, recomputed
+    by KPG-32D on every channel edit; the radio uses channels up to
+    `0x050D` only, which explains why the UID 1093/1237 owner sees three
+    channels (`0x050D` = 3) although 20 are stored. Deleted record `FF`*5
+    `f3 7f` `FF`*25; new record and default name `"%2d "` as in the notes.
+  - Driver: both radios add, delete (never the last channel), rename and
+    set QT/DQT (CHIRP Tone/TSQL/DTCS/Cross, both polarities); TK-359 TX off
+    and back on; TK-350 Skip = Scn Del and memory bounds from the model
+    type (32 or 160). Writing every unchanged channel back leaves all
+    three TK-350 owner images (UIDs 1055, 1066, 1250) and all three TK-359
+    owner images (UIDs 1054, 1093, 1237) byte-identical, so a no-op write
+    still sends nothing. The first real TK-359 edit recomputes `0x050D`,
+    as KPG-32D does, so the UID 1093 radio's channels 5-21 become usable.
+  - Offline validation: `kenwood_kpg23_driver_test` 47 tests pass.
+    Hardware: none of the new fields has been written to a radio yet.
+  - Driver SHA-256 `403e33f807f467a2d2feb2be2774f06a05f7a7866438a79c8e2f7fae2f36a0cf`.
+- Known limitations: power (TK-350 byte 12 bits 7-6), busy lockout,
+  shift, signalling (kept, not editable), TK-359 scan list, TK-359 5 kHz
+  frequencies and the settings pages are not supported. Text the owners'
+  TK-359s hold at record `+0x0C..+0x10` is kept but not shown.
 - Next milestone: TK-359 owner changes one channel's frequency, writes,
   power-cycles, reads back and confirms it on the radio (then graduate the
-  core read/write); TK-350 controlled write/read-back
+  core read/write); TK-350 controlled write/read-back; then one owner test
+  each of an added channel, a DQT channel and (TK-359) a renamed / TX-off
+  channel. The Web Programmer profiles need the same changes before the
+  owners can test there.
 
 ### Kenwood TK-863G
 
@@ -3171,16 +3500,36 @@ Last updated: 2026-11-20
   (8 ASCII, space padded), RX Hz u32 BE, TX Hz u32 BE (RX 0 = empty), two
   tone words at `0x10` (`0x8000` = none; values 0-50 seen, encoding
   unconfirmed), then flags/options.
-- Check: 7 of 8 listed channels match name and frequency. DECK 2 decodes
-  460.500 MHz; the owner listed 460.550. Asked the owner to confirm.
+- Check: all 8 listed channels match name and frequency. DECK 2 decodes
+  460.500 MHz; the owner first listed 460.550, then confirmed 460.500
+  (INBOX:848).
 - Policy: read-only (`NEWCHIRP_WRITE_DISABLED`, `set_memory` and
   `sync_out` refuse). Every field is immutable. Images without a valid
   directory are refused with a pointer to the capture profile.
 - Known limitations: tones, power, bandwidth, scan and zones are not shown.
 - Driver SHA-256: `2178d6c8219b156808b8b4ba268729528343f630061515454b50ab9a3b75768b`
 - Tests: `test/icom_f60v_driver_test.py` (5, synthetic image only).
-- Next milestone: owner confirms DECK 2 and sends tone settings for two
-  or three channels to decode the tone words; a desktop read on hardware.
+- Write status (2026-12-17): still read-only. The programmer for this
+  radio is Icom CS-F50V (there is no "CS-F60"; dealers also list a
+  "CS-F50V Non-MM" build for radio firmware 3.6 or earlier). Icom does not
+  publish it: the Icom America and Icom Japan firmware/software searches
+  return no result for CS-F50V, F50V or F60V, and it is sold only through
+  dealers. No copy reached the mailbox, so its clone-in path has not been
+  reverse engineered. Write is not enabled on a guess because the capture
+  shows real hazards: `0x000`-`0x0FF` holds what looks like per-radio
+  tuning tables (CHIRP's IC-F621-2 driver skips `0x000`-`0x0FF` on write),
+  the image is `0xDD2` bytes (not a whole number of 16-byte frames), and
+  the header at `0x110` stores the data length twice (`0x0DCA`), so the
+  radio may also check a sum or size the CS computes.
+- Evidence needed for write: a dealer-supplied CS-F50V installer
+  (static REA of its clone-in path: CLONE_IN command and model ID, the
+  address ranges and frame sizes it sends, the order, any header or
+  checksum it recomputes, the end frame and inter-frame timing), or a
+  serial capture of CS-F50V writing this radio. A `.icf` saved by CS-F50V
+  would also help map the remaining fields.
+- Next milestone: obtain CS-F50V from an owner or dealer; tone settings
+  for two or three channels to decode the tone words; a desktop read on
+  hardware.
 
 ### Icom CI-V unset tone compatibility
 
@@ -3337,6 +3686,43 @@ Last updated: 2026-11-20
   validate DTCS, reverse/cross tones, zones, settings, write encoding, and a
   controlled one-channel write/read-back before enabling uploads.
 - Website catalog: must be listed as experimental for both radios.
+
+### Icom ID-5200
+
+- Maintained driver: `drivers/newchirp_icom_id5200.py`; protocol and map in
+  `docs/ICOM_ID5200_PROTOCOL.md`. Ledger item `w-20261217-1ae2`.
+- Models: Icom ID-5200 (A version file seen; the E version uses the same
+  CS-5200 map). Model ID `45 37 00 01`.
+- Device help: connect the radio's USB port and close CS-5200 first.
+- Transport: ID-5100 family Icom clone protocol (`E0`/`E1` identity, `E2`
+  clone out, raw escaped `E4` frames with 32-bit addresses, `E5` end) with
+  the high-bit transform, 9600 8N1, no high-speed switch. The image must be
+  0x3F7C0 bytes and end with `IcomCloneFormat3`; anything else is refused.
+- Implemented: download, 1000 memory channels (frequency, duplex, offset,
+  FM/FM-N/AM/AM-N/DV, tuning step, scan skip, tone modes including TSQL-R,
+  DTCS-R and the four cross modes, repeater/TSQL tones, DTCS code and
+  polarity, D-STAR UR/RPT1/RPT2 and CSQL code, 16-character name), the four
+  call channels, and the 100 memory groups as read-only banks with slot
+  numbers (CS-5200 group and channel chains). CS-5200 `.icf` files open
+  directly. TRAIN1/TRAIN2, Auto step and digital squelch show as read-only
+  extra fields.
+- Read/write policy: read-only (`NEWCHIRP_WRITE_DISABLED`; `set_memory` and
+  `sync_out` refuse). The owner file has only factory channels, so the
+  encoder, byte-8 resolution flags, group and free-list updates and the
+  upload end frame are not verified.
+- Evidence: Icom CS-5200 1.02 `Cs5200_ver102.zip` SHA-256
+  `25fd0b014c51d0ced99a505f290708dc7cdca6437d73e1514b7d348a34200e7b`,
+  `CS5200.exe` SHA-256
+  `42f4c6c215722a107e16371188d653689f3259d30e7f7ebbfd3339ae7753c72f`
+  (static disassembly: channel encoder 0x403F40, decoder 0x402D9B, group
+  builder 0x447F34, frame parser 0x43BEA4, lookup tables 0x5635B0-0x563604);
+  owner CS-5200 file from INBOX UID 410, SHA-256
+  `bec30ad6334ee74a750c1260e7b0dea9cf966b3fe1310a08f5c341d8b6934824`
+  (radio Main CPU 1.10). Offline tests: `test/icom_id5200_driver_test.py`.
+- Hardware validation: none. Static, OEM-file and replay evidence only.
+- Next milestone: a NewChirp download from the owner's radio, then a CS-5200
+  file from a radio programmed with known test channels (see the protocol
+  document) to confirm field encodings before any write work.
 
 ### AnyTone 778UV family
 
@@ -3495,9 +3881,9 @@ Last updated: 2026-11-20
 - Image: model header `29280000`, map revision 1, 16-byte records. The
   radio clones `0x0000`-`0x197F` (6,528 bytes); CS-41S files are `0x7D80`
   bytes with zero padding. The driver accepts both.
-- Implemented: full-image read, RX frequency, exact split TX
-  frequency, eight-character names, empty channels, and channel-count-aware
-  memory bounds.
+- Implemented: full-image read, experimental write of `0x0100`-`0x197F`,
+  RX frequency, exact split TX frequency, eight-character names, empty
+  channels, scan skip, TX inhibit, and channel-count-aware memory bounds.
 - Preserved without editing: tone words, channel flag bits other than active
   and duplex, zone table, settings, scan lists, SelCall, and key assignments.
 - Evidence: official CS-41S Rev. 1.3 CPS ZIP SHA-256
@@ -3507,17 +3893,18 @@ Last updated: 2026-11-20
   populated sample ICF SHA-256
   `eb3dd05b5e4add4bcfeeddb6de8e86f1e2c6cdb2785469b71750891d608ddb9a`.
 - Driver SHA-256:
-  `63c9c6566c6b74bd17da63b592ee21b1ce039800bea22c27e3b9879c7fb3bb67`
-- Read/write state: read enabled; write path built from the CS-41S write
-  capture but disabled (`NEWCHIRP_WRITE_DISABLED`, Web Programmer
-  `readOnly`) until a NewChirp read has worked on the radio and the 9600
-  write and `Icom Inc.88` end frame are confirmed.
-- Hardware validation: none. Offline tests cover CPS image parsing, channel
-  editing, split operation, empty channels, model matching, and preservation
-  of unknown tone bytes.
-- Next milestone: a NewChirp read on the owner's radio compared with a
-  CS-41S read; then enable writing and verify one simplex and one split
-  channel after a power cycle.
+  `3a62afec391bbc49e9486282ff0d1c143ef904c848428fde02a56a854c5f94c8`
+- Read/write state: read enabled and hardware-confirmed; write enabled as
+  experimental (2026-12-17), following CS-41S's normal-speed clone-in
+  exactly. The Web Programmer profile is still `readOnly`.
+- Hardware validation: read confirmed (UID 1383, byte-identical to a
+  same-day CS-41S read; UID 1466 error-free). Write not yet tried on a
+  radio. Offline tests cover CPS image parsing, channel editing, split
+  operation, empty channels, model matching, preservation of unknown tone
+  bytes, and the write sequence against a fake radio.
+- Next milestone: an owner writes one changed simplex and one changed
+  split channel, power-cycles the radio, and reads both back; that
+  graduates the radio out of Experimental.
 - Website catalog: listed as experimental in New Experimental Radio Support.
 - First physical attempt (2026-11-28, ledger `w-20261128-ac5c`, mailbox
   UID 1090): the cable echoed the identify frame and the radio sent nothing.
@@ -3595,6 +3982,22 @@ Last updated: 2026-11-20
   bandwidth bit exists). `0x08` is set on every simplex and no repeater
   record; its meaning is unproven and it is preserved. The owner's backup
   round-trips byte for byte. Web Programmer decodes the same flags.
+- Write enabled (2026-12-17, ledger `w-20261217-0527`): Ghidra 12.2 on
+  `EX2928E.exe` (`1b47aae5...`) settled the two open questions.
+  The E5 suffix is the low byte of the E4 frame count as `%02X`
+  (`FUN_00434f34` state `0x0D`, counter `param_4[0x15]`; `FUN_004366a0`
+  checks the radio's the same way): 392 written frames give `88`, the
+  radio's 408 read frames `98`. The normal-speed write is the captured
+  transfer at 9600, preceded by CS-41S's fixed preamble (`FUN_00432f38`,
+  `0x432fac`-`0x4330f2`): `E8 29 28 00 00 01 '2' '7'` at 38400,
+  `E8 ... 55 '0' '1'` at 9600, `E8 ... 01 '2' '7'` at 38400, then E3 with
+  12 `FE` at 9600. The earlier note that the normal path discards its E8
+  frames was wrong; every CS-41S identify capture shows this preamble.
+  The driver sends exactly that, treats `FA` as a refusal (as CS-41S does),
+  and on local replay of the UID 1297 capture data produces the same
+  18,049 bytes of E4/E5 frames. These are the only E8 frames it sends;
+  the ADJ alignment form (`E8 29 28 01 00`) is never sent. Not yet
+  confirmed on a radio.
 
 ### Midland MXT295
 
@@ -3909,6 +4312,61 @@ Last updated: 2026-11-20
   `Tone->Tone`, and the bridge ignores an invalid cross mode on channels that
   are not Cross. Tests: `chirp_csv_test.dart`, `chirp_bridge_upload_test.py`.
 
+### Abbree AR-8118 and Hiroyasu IC-980Pro
+
+- Maintained driver: `drivers/newchirp_abbree_ar8118.py` (registered as
+  `Abbree_AR-8118`; `Hiroyasu IC-980Pro` is a CHIRP alias of it)
+- USB transport: `scripts/newchirp_usb_hid.py` (`NEWCHIRP_TRANSPORT =
+  "usb_hid"`, port `usb-hid:ASER-471`), using the operating system's own
+  HID API through ctypes: Linux hidraw, Windows hid.dll/setupapi, macOS
+  IOKit. No new bundled dependency.
+- Protocol notes: `docs/ABBREE_AR8118_PROTOCOL.md`
+- Transport: one output report (report ID 0, zero padded) per command, one
+  input report per reply. "PROGR81\xff" -> "S" (3 attempts), `R C000`/`R
+  C010` ID block (a programming password is refused), `R hi lo len` ->
+  `W hi lo len` + data, `W hi lo len` + data -> `06`, "E" to end.
+- Implemented: 240 channels; RX/TX frequency (TX 0 = receive only, shown as
+  duplex "off"), CTCSS/DCS per direction with DCS polarity, wide/narrow,
+  High/Low power, scan add, 10-character name, busy lock and compander.
+  Byte 12 bits 0-2, byte 13 bits 0 and 2-3, the scrambler byte and every
+  VFO and settings byte are kept as read.
+- Frequency rules: 136-174 MHz and 400-470 MHz (the CPS `_config.ini`; the
+  radio refuses airband, mailbox UID 1229), multiples of 5 or 6.25 kHz.
+- Read/write policy: read follows the CPS (ID block, bitmap, 0xA000-0xA05F,
+  0xB000-0xB0BF as in the GMRS and IC-980Pro CPS, used channels). Write
+  follows the CPS `Write` order: used channels, bitmap, 0xA000-0xA05F,
+  0xB000-0xB0BF (0xB0B0 only when it was read), with the CPS write time
+  stamp at 0xB000. 0xC000 (password) is never written. Each frame must be
+  answered by `06`; a refusal or a 5 s timeout stops the write with no
+  retry and sends "E".
+- Evidence: Abbree `GMRS AR-8118 Programming Software.rar` SHA-256
+  `2b9e552a9fe2c8df303b0cd15cf2816eedc9b9891c70006c879df9763e8c5dcd`
+  (`app/SF-8118.exe`
+  `e4ff298ff75334d4d8f200153c1795419859b4b51b88c805a1ea35db2a0e024f`);
+  dual-band `8118_136-174M_400-470M.rar`
+  `9f94cedfce439bc820c4cf7574844bb6ece154de15fe06e35d4e8b67d14ffd68`
+  (clean inner `8118.exe`
+  `48f29ab2c4bd02d50d8e6756d341e2cb11a13ce2311ea87ba1d35fdc23958cc3`;
+  the outer copy is worm-infected and was never run); Hiroyasu
+  `Hiroyasu_IC-980Pro_Official_Version.zip`
+  `1bb3a8d7c95a98e8b2e599c27b6fa1a52247a09ce2452e1c27375a2884944f85`
+  (`app/Hiroyasu IC-980Pro.exe`
+  `4a19c91b56c9ad51bc5f544ee26712f54b2dd0a255f0a908091b10619f81b754`).
+  Ghidra 12.2 headless, static only.
+- IC-980Pro: same HID identity, handshake, session and channel layout as
+  the GMRS AR-8118 CPS; its CPS maps one more settings byte (0xB088), which
+  NewChirp keeps as read. Listed as an alias with the same policy.
+- Driver SHA-256: `64e2b586de65fc7f2f4ff71573720483a01fe966bbcd73e31dc8ba2ea3909acc`
+- USB transport SHA-256: `3263851fb4429fd1ef5cd89e468427e770a0debfe3b81e862156694b337cdc5b`
+- Hardware validation: AR-8118 (GMRS) full read through the Web Programmer
+  on Windows, 2026-12-01 (mailbox UID 1184). The desktop HID transport, the
+  write, and any IC-980Pro operation are untested.
+- Known limitations: settings are not edited; Linux needs read/write access
+  to the radio's hidraw node (udev rule); a radio with a programming
+  password is refused.
+- Next milestone: an owner's desktop read, then a one-channel write that
+  reads back correctly after a power cycle; then an IC-980Pro read.
+
 ## Reusable NewChirp transport work
 
 The CS750 is the first expected consumer of a transport layer that should not
@@ -3926,6 +4384,12 @@ be tied to CHIRP:
 
 The transport and RAP codec are offline-tested. A physical read is still
 required before enabling writes.
+
+`scripts/newchirp_usb_hid.py` is the raw-report USB HID transport (Linux
+hidraw, Windows hid.dll, macOS IOKit through ctypes; no extra package). It
+matches devices by HID product string, listed in its `KNOWN_PRODUCTS`, and
+appears in the bridge's `list-interfaces` as `usb-hid:<product>`. The
+Abbree AR-8118 is its first user.
 
 ## Documentation requirements for every new driver
 

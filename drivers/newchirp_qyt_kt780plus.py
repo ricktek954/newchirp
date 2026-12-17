@@ -32,6 +32,13 @@ MSTRING_KT5000, so the Metis reads with the QYT KT-5000 layout. The CPS
 does not check CHIRP's KT-5000 fingerprint (WP9114), so this profile
 accepts any identification the CPS would and records it
 (docs/MOONRAKER_METIS_PROTOCOL.md).
+
+Metis writes (experimental) follow the KT5500 CPS write dialog
+(FUN_0054c6b0 starts it, FUN_0054da00 runs it): after the handshake the
+CPS writes 0x0000-0x30FF in 16-byte blocks, the first as
+58 00 00 10 + 16 bytes and every later one as 06 58 AH AL 10 + 16 bytes,
+each only after the radio answers 06, and stops at block 0x310. Nothing
+above 0x30FF (band limits, fingerprint, calibration) is written.
 """
 
 import struct
@@ -47,6 +54,12 @@ IDENT_ATTEMPTS = 3
 IDENT_TIMEOUT = 3.0
 READ_TIMEOUT = 2.0
 RETRY_DELAY = 0.75
+# KT5500 CPS write dialog: blocks 0..0x30F of 16 bytes (end 0x310 set in
+# FUN_0054c6b0), one ACK (06) per block.
+METIS_WRITE_END = 0x3100
+METIS_WRITE_BLOCK = 0x10
+WRITE_ACK_TIMEOUT = 2.0
+METIS_FINGERPRINT_OFFSET = 0x3F70
 
 
 def _send(radio, payload):
@@ -149,6 +162,54 @@ def _download(radio, ident_key):
     radio.process_mmap()
 
 
+def _metis_upload(radio):
+    """Write 0x0000-0x30FF exactly as the KT5500 CPS does."""
+    data = radio.get_mmap().get_packed()
+    if len(data) < 0x4000:
+        raise errors.RadioError(
+            "This Moonraker Metis image is incomplete (%i bytes). Read the "
+            "radio again before writing." % len(data))
+    fingerprint = data[METIS_FINGERPRINT_OFFSET:METIS_FINGERPRINT_OFFSET + 6]
+    # The owner's read (mailbox UID 1253) carries KT-5000's WP9114 here.
+    if fingerprint != btech.KT5000_fp:
+        raise errors.RadioError(
+            "This image does not look like a Moonraker Metis read (model "
+            "code %r at 0x%04X). Read the radio with NewChirp, edit that "
+            "image and write it back." % (
+                bytes(fingerprint), METIS_FINGERPRINT_OFFSET))
+    status = chirp_common.Status()
+    status.msg = "Connecting to %s..." % radio.MODEL
+    status.cur, status.max = 0, METIS_WRITE_END // METIS_WRITE_BLOCK
+    radio.status_fn(status)
+    ident = _identify(radio)
+    saved = (radio.metadata or {}).get("metis_ident")
+    if saved and saved != ident.hex():
+        raise errors.RadioError(
+            "The radio identified itself differently from the radio this "
+            "image was read from, so nothing was written. Read this radio "
+            "first, then make the changes in that image and write it.")
+    time.sleep(0.1)
+    radio.pipe.timeout = WRITE_ACK_TIMEOUT
+    for index, address in enumerate(
+            range(0, METIS_WRITE_END, METIS_WRITE_BLOCK)):
+        block = data[address:address + METIS_WRITE_BLOCK]
+        frame = struct.pack(">BHB", ord("X"), address, METIS_WRITE_BLOCK)
+        # The CPS sends the first block without the leading ACK.
+        _send(radio, (b"\x06" if index else b"") + frame + block)
+        ack = _read_exact(radio, 1, WRITE_ACK_TIMEOUT)
+        if ack != b"\x06":
+            raise errors.RadioError(
+                "The %s did not acknowledge block 0x%04X (%s). The write "
+                "stopped there: channels after that point were not "
+                "changed. Turn the radio off and on, then read it and "
+                "write again." % (
+                    radio.MODEL, address,
+                    "no reply" if not ack else "reply %s" % ack.hex()))
+        status.cur = index + 1
+        status.msg = "Cloning to %s..." % radio.MODEL
+        radio.status_fn(status)
+
+
 class _KT780PlusBase(btech.BTechGMRS):
     VENDOR = "QYT"
     NEWCHIRP_WRITE_DISABLED = True
@@ -243,34 +304,51 @@ class MoonrakerMetis(btech.KT5000):
     """Moonraker Metis, UK VHF/UHF mini mobile (QYT KT5500 CPS V22.08.12).
 
     Same handshake and 200-channel color-mobile layout as CHIRP's QYT
-    KT-5000; read-only until an owner's read is compared with the radio.
+    KT-5000. An owner's read matched the radio (mailbox UID 1279); channel
+    writes follow the KT5500 CPS and are experimental until an owner
+    confirms one on the radio.
     """
     VENDOR = "Moonraker"
     MODEL = "Metis"
-    NEWCHIRP_WRITE_DISABLED = True
-    # The KT5500 CPS accepts any identification ending in 0x55; the
-    # Metis's fingerprint is unknown, so do not require KT-5000's WP9114.
+    NEWCHIRP_WRITE_DISABLED = False
+    # The KT5500 CPS accepts any identification ending in 0x55, so the
+    # handshake does not look for KT-5000's WP9114. Writes check it in the
+    # image instead (0x3F70, never written).
     _fileid = []
     _timeout = 1.5
     WANTS_DTR = False
     WANTS_RTS = False
     XON_XOFF = False
+    # Raw power value = list index. The KT5500 CPS offers HIGH (0) and LOW
+    # (1) and shows any other value as HIGH (0x476b2b: byte 14 & 7, LOW
+    # only when 1). The radio's own menu has HIGH/MID/LOW, and an owner's
+    # read (UID 1253) holds a 2, so 2 is shown as Mid (unconfirmed).
     _power_levels = [chirp_common.PowerLevel("High", watts=25),
-                     chirp_common.PowerLevel("Low", watts=5)]
+                     chirp_common.PowerLevel("Low", watts=5),
+                     chirp_common.PowerLevel("Mid", watts=10)]
 
     @classmethod
     def get_prompts(cls):
         prompts = super().get_prompts()
         prompts.experimental = (
-            "NewChirp's Moonraker Metis support is new and read-only. The "
-            "connection sequence comes from Moonraker's own programming "
-            "software (QYT KT5500), and the channel layout follows the QYT "
-            "KT-5000 it matches. Please compare a few channels with the "
-            "radio after reading and send a report.")
+            "NewChirp's Moonraker Metis support is new. Reading has been "
+            "confirmed on a real radio; writing channels is experimental. "
+            "The connection sequence and the write follow Moonraker's own "
+            "programming software (QYT KT5500), and the channel layout "
+            "follows the QYT KT-5000 it matches. Radio settings are not "
+            "editable yet. Please report how a write goes.")
         prompts.pre_download = (
             "Connect the programming cable to the radio, turn it on, close "
             "the Moonraker/QYT software and any other program using the "
             "port, then click OK.")
+        prompts.pre_upload = (
+            "Before writing, save a copy of the image you read from this "
+            "radio, so you can write it back if needed. Write only an image "
+            "that NewChirp read from this Metis. Connect the programming "
+            "cable, turn the radio on, close the Moonraker/QYT software and "
+            "any other program using the port, then click OK. Do not "
+            "disconnect the cable or turn off the radio until the write "
+            "finishes.")
         return prompts
 
     @classmethod
@@ -278,16 +356,16 @@ class MoonrakerMetis(btech.KT5000):
         return False
 
     def get_memory(self, number):
-        btech.POWER_LEVELS = self._power_levels
+        # The 2-bit field can also hold 3, which the CPS shows as HIGH.
+        btech.POWER_LEVELS = self._power_levels + [self._power_levels[0]]
         return super().get_memory(number)
+
+    def set_memory(self, memory):
+        btech.POWER_LEVELS = self._power_levels
+        return super().set_memory(memory)
 
     def sync_in(self):
         _download(self, "metis_ident")
 
     def sync_out(self):
-        raise errors.RadioError(
-            "Moonraker Metis support is read-only until a read has been "
-            "checked against a real radio.")
-
-    def set_memory(self, memory):
-        raise errors.RadioError("Moonraker Metis support is read-only.")
+        _metis_upload(self)

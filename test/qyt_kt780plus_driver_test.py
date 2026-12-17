@@ -1,8 +1,10 @@
-"""Offline tests for the read-only QYT KT-780 Plus driver.
+"""Offline tests for the QYT KT-780 Plus and Moonraker Metis drivers.
 
 The fake radio answers as QYT's CPS expects (docs/QYT_KT780PLUS_PROTOCOL.md):
 50-byte identification after the eight-byte handshake, then
-06 58 AH AL 40 + 64 bytes for each 06 53 AH AL 40 read.
+06 58 AH AL 40 + 64 bytes for each 06 53 AH AL 40 read. For Metis writes
+it answers 06 to each 16-byte write block, as the KT5500 CPS expects
+(docs/MOONRAKER_METIS_PROTOCOL.md).
 """
 
 import importlib.util
@@ -46,11 +48,23 @@ def _image():
     return bytes(image)
 
 
+def _metis_image():
+    image = bytearray(_image())
+    # The owner's Metis read (mailbox UID 1253) stores "no tone" as 0000.
+    image[8:10] = b"\x00\x00"
+    image[0x3F70:0x3F76] = b"WP9114"
+    return bytes(image)
+
+
 class FakeKT780:
-    def __init__(self, magic, image=None, ident_last=0x55):
+    def __init__(self, magic, image=None, ident_last=0x55, ident_byte=0,
+                 ack_until=None):
         self.magic = magic
         self.image = image or _image()
         self.ident_last = ident_last
+        self.ident_byte = ident_byte
+        self.ack_until = ack_until
+        self.written = bytearray(self.image)
         self.rx = bytearray()
         self.writes = []
         self.timeout = 1
@@ -65,8 +79,18 @@ class FakeKT780:
         self.writes.append(data)
         if data == self.magic:
             ident = bytearray(49)
+            ident[0] = self.ident_byte
             ident[0x30] = self.ident_last
             self.rx.extend(b"\x06" + bytes(ident))
+        elif data[:1] == b"X" or data[:2] == b"\x06X":
+            frame = data[1:] if data[:1] == b"\x06" else data
+            address, length = struct.unpack(">HB", frame[1:4])
+            payload = frame[4:]
+            assert length == len(payload) == 0x10, data.hex()
+            if self.ack_until is not None and address >= self.ack_until:
+                return len(data)
+            self.written[address:address + length] = payload
+            self.rx.extend(b"\x06")
         elif data[:2] == b"\x06S":
             address, length = struct.unpack(">HB", data[2:5])
             self.rx.extend(b"\x06X" + struct.pack(">HB", address, length)
@@ -151,29 +175,106 @@ class MoonrakerMetisTest(unittest.TestCase):
     setUpClass = classmethod(KT780PlusTest.setUpClass.__func__)
     _read = KT780PlusTest._read
 
+    def _read_metis(self, serial=None):
+        return self._read(
+            self.metis, serial or FakeKT780(METIS_MAGIC, _metis_image()))
+
+    def _write(self, radio, serial):
+        radio.set_pipe(serial)
+        with mock.patch("time.sleep", return_value=None):
+            radio.sync_out()
+
     def test_metis_reads_with_kt5000_handshake_and_layout(self):
-        self.assertTrue(self.metis.NEWCHIRP_WRITE_DISABLED)
-        serial = FakeKT780(METIS_MAGIC)
-        radio = self._read(self.metis, serial)
+        self.assertFalse(self.metis.NEWCHIRP_WRITE_DISABLED)
+        serial = FakeKT780(METIS_MAGIC, _metis_image())
+        radio = self._read_metis(serial)
         self.assertEqual(serial.writes[0], METIS_MAGIC)
         self.assertEqual(len([w for w in serial.writes if w[:2] == b"\x06S"]),
                          0x4000 // 0x40)
-        # The fake's identification has no KT-5000 "WP9114" fingerprint;
-        # the KT5500 CPS does not require one, and neither does NewChirp.
+        # The KT5500 CPS does not check an identification fingerprint, and
+        # neither does the NewChirp read.
         self.assertIn("metis_ident", radio.metadata)
         features = radio.get_features()
         self.assertEqual(features.memory_bounds, (0, 199))
+        self.assertFalse(features.has_settings)
         memory = radio.get_memory(0)
         self.assertEqual((memory.freq, memory.tmode, memory.rtone),
                          (146520000, "Tone", 100.0))
         self.assertTrue(memory.name.startswith("SIMPLX"))
         self.assertTrue(radio.get_memory(1).empty)
-        with self.assertRaisesRegex(Exception, "read-only"):
-            radio.sync_out()
-        with self.assertRaisesRegex(Exception, "read-only"):
-            radio.set_memory(memory)
         with self.assertRaisesRegex(Exception, "did not answer"):
             self._read(self.metis, FakeKT780(VHF_MAGIC))
+
+    def test_metis_power_values_match_cps_and_radio_menu(self):
+        radio = self._read_metis()
+        names = [str(level) for level in radio.get_features()
+                 .valid_power_levels]
+        self.assertEqual(names, ["High", "Low", "Mid"])
+        memory = radio.get_memory(0)
+        for raw, expected in ((0, "High"), (1, "Low"), (2, "Mid"),
+                              (3, "High")):
+            radio._memobj.memory[0].power = raw
+            self.assertEqual(str(radio.get_memory(0).power), expected)
+        memory.power = radio.get_features().valid_power_levels[2]
+        radio.set_memory(memory)
+        self.assertEqual(int(radio._memobj.memory[0].power), 2)
+
+    def test_unchanged_channels_round_trip_byte_for_byte(self):
+        radio = self._read_metis()
+        before = radio.get_mmap().get_packed()
+        for number in range(0, 200):
+            radio.set_memory(radio.get_memory(number))
+        self.assertEqual(radio.get_mmap().get_packed(), before)
+
+    def test_metis_write_follows_kt5500_cps(self):
+        radio = self._read_metis()
+        memory = radio.get_memory(1)
+        memory.freq = 433500000
+        memory.name = "UHFSPX"
+        radio.set_memory(memory)
+        image = radio.get_mmap().get_packed()
+        serial = FakeKT780(METIS_MAGIC, _metis_image())
+        self._write(radio, serial)
+        self.assertEqual(serial.writes[0], METIS_MAGIC)
+        frames = serial.writes[1:]
+        self.assertEqual(len(frames), 0x3100 // 0x10)
+        # First block without the leading ACK, the rest with it.
+        self.assertEqual(frames[0][:4], bytes.fromhex("58 00 00 10"))
+        self.assertEqual(len(frames[0]), 20)
+        for index, frame in enumerate(frames[1:], start=1):
+            self.assertEqual(frame[:5], b"\x06X" + struct.pack(
+                ">HB", index * 0x10, 0x10))
+            self.assertEqual(len(frame), 21)
+        self.assertEqual(bytes(serial.written[:0x3100]), image[:0x3100])
+        # Nothing above 0x30FF (band limits, fingerprint) is written.
+        self.assertEqual(bytes(serial.written[0x3100:]),
+                         _metis_image()[0x3100:])
+        self.assertFalse([w for w in serial.writes if w[:2] == b"\x06S"])
+
+    def test_write_stops_at_first_missing_ack_without_retry(self):
+        radio = self._read_metis()
+        serial = FakeKT780(METIS_MAGIC, _metis_image(), ack_until=0x0200)
+        with mock.patch.object(
+                sys.modules[self.metis.__module__], "WRITE_ACK_TIMEOUT", 0.05):
+            with self.assertRaisesRegex(Exception, "block 0x0200"):
+                self._write(radio, serial)
+        self.assertEqual(serial.writes[-1][:5],
+                         b"\x06X" + struct.pack(">HB", 0x0200, 0x10))
+        self.assertEqual(len(serial.writes), 1 + 0x200 // 0x10 + 1)
+
+    def test_write_refuses_foreign_image_and_other_radio(self):
+        radio = self._read_metis()
+        radio._mmap[0x3F70] = b"X"
+        serial = FakeKT780(METIS_MAGIC, _metis_image())
+        with self.assertRaisesRegex(Exception, "does not look like"):
+            self._write(radio, serial)
+        self.assertEqual(serial.writes, [])
+
+        radio = self._read_metis()
+        other = FakeKT780(METIS_MAGIC, _metis_image(), ident_byte=0x01)
+        with self.assertRaisesRegex(Exception, "identified itself"):
+            self._write(radio, other)
+        self.assertEqual(other.writes, [METIS_MAGIC])
 
 
 if __name__ == "__main__":

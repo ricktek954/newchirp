@@ -793,24 +793,24 @@ class UploadHandshakeTest(unittest.TestCase):
             if getattr(cls, "NEWCHIRP_WRITE_DISABLED", False)
         )
         self.assertEqual(flagged, sorted([
-            "AnyTone_AT-D168UV", "AnyTone_AT-D878UVII_Plus",
+            "Ailunce_HD2",
+            "AnyTone_AT-D878UVII_Plus",
             "Binqi_BQ-889_Analog_Probe",
-            "Connect_Systems_CS750", "Icom_IC-41S",
+            "Connect_Systems_CS750",
             "Icom_IC-F50V_F60V", "Icom_IC-F50V_F60V_Capture",
-            "Icom_ID-50", "Icom_ID-52",
-            "KSUN_UV-K60-Plus", "Kenwood_TK-3401D",
+            "Icom_ID-50", "Icom_ID-52", "Icom_ID-5200",
+            "Kenwood_TK-3401D",
             "QYT_KT-780_Plus_UHF", "QYT_KT-780_Plus_VHF",
-            "Quansheng_UV-K10_Pro",
             "Quansheng_UV-K5_IJV_N3", "Quansheng_UV-K5_RO-KO_512K",
             "Kenwood_TK-863G", "Kenwood_TM-V71_CloneMode",
-            "Moonraker_Metis",
-            "Radioddity_DB35-G", "Radtel_RT-860", "Radtel_RT-950",
-            "Retevis_RT97L",
+            "Radioddity_DB35-G", "Radtel_RT-860",
+            "Retevis_NR40", "Retevis_RT97L",
         ]))
         # Writable subclasses must not inherit the flag.
         for model in ("Radtel_RT-950_Pro_nicFW950", "Radtel_RT-950_Pro",
-                      "AnyTone_AT-D578UVIII_Plus",
-                      "Baofeng_K67_Pro_CPS_V1.1.2"):
+                      "Radtel_RT-950",
+                      "AnyTone_AT-D578UVIII_Plus", "AnyTone_AT-D168UV",
+                      "Baofeng_K67_Pro_CPS_V1.1.2", "Moonraker_Metis"):
             self.assertFalse(getattr(
                 directory.get_radio(model), "NEWCHIRP_WRITE_DISABLED", False))
 
@@ -1081,7 +1081,9 @@ class UploadHandshakeTest(unittest.TestCase):
             command="download",
             model="Quansheng_UV-K5_egzumer",
         )
-        self.assertTrue(old.startswith("Firmware version is not supported"))
+        # F4HWN v4.x keeps the 8 KB UV-K5 map: its own NewChirp profile.
+        self.assertTrue(old.startswith("This radio runs F4HWN v4.3"))
+        self.assertIn('"Quansheng UV-K5 (F4HWN 4.x)"', old)
 
     def test_send_key_no_response_explains_the_timing(self):
         message = bridge.bridge_error_message(

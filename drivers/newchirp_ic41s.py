@@ -171,8 +171,10 @@ FILLED_COMMANDS = (0xE0, 0xE2, 0xE3)
 
 
 # CS-41S Rev. 1.3 writing the owner's radio (serial-monitor capture
-# cs41WRITE.txt, mailbox UID 1297, 2026-12-05):
+# cs41WRITE.txt, mailbox UID 1297, 2026-12-05), with the normal-speed path
+# taken from EX2928E.exe (Ghidra 12.2, 2026-12-17):
 #
+#   E8 preamble      -> three fixed frames, no answer (WRITE_PREAMBLE)
 #   E3 clone-in      -> radio answers FB about 280 ms later
 #   E4 0x0100-0x197F -> 392 16-byte records, ascending, in groups of eight;
 #                       the radio answers FB after each group (49 groups)
@@ -185,11 +187,52 @@ WRITE_START = 0x0100
 WRITE_STOP = RADIO_SIZE
 WRITE_GROUP = 8
 ACK = 0xFB
-WRITE_END_FRAME = b"Icom Inc.88"
+# CS-41S treats FA in place of FB as a refusal and stops (FUN_00434f34,
+# states 0x0A/0x0C).
+NAK = 0xFA
+END_PREFIX = b"Icom Inc."
 CLONE_OK = 0xE6
 # Seconds to wait for each FB and for the E6 result. CS-41S gets FB within
-# 0.3 s at 38400; eight 46-byte frames take about 0.4 s to send at 9600.
+# 0.3 s; eight 46-byte frames take about 0.4 s to send at 9600. CS-41S
+# itself allows 2 s per answer (FUN_00433230 -> FUN_00434bc4(2000)).
 ACK_TIMEOUT = 3.0
+
+# The E5 suffix is the number of E4 frames in the transfer, as two hex
+# digits of its low byte: FUN_00434f34 state 0x0D formats "%02X" with the
+# frame counter it increments for every E4 (param_4[0x15]), and
+# FUN_004366a0 checks the radio's E5 the same way. 392 frames written ->
+# "88" (capture UID 1297); 408 frames read -> "98" (every radio read in
+# UIDs 1269, 1271 and 1383, whatever the data).
+def _end_frame(frames):
+    return END_PREFIX + b"%02X" % (frames & 0xFF)
+
+
+# Before E3, CS-41S plays a fixed E8 preamble (FUN_00432f38, built at
+# 0x432fac-0x4330f2; its arguments are the model word 2928, 0, and two
+# ASCII digits pushed as immediates):
+#
+#   38400  20 x FE, EE EF E8 29 28 00 00 01 '2' '7' FD
+#    9600  FE FE EE EF E8 29 28 00 00 55 '0' d FD     d = '1' clone-in,
+#                                                     '0' clone-out
+#   then at normal speed (the high-speed path sends 01 '0' '9' at 9600
+#   and moves to 38400 instead):
+#   38400  20 x FE, EE EF E8 29 28 00 00 01 '2' '7' FD
+#
+# after which the port returns to 9600 and E3 follows with 12 FE. The
+# capture shows the same frames, each in its own port session about
+# 0.19 s apart, and the radio answers none of them. CS-41S plays this
+# preamble before every identify, read and write. These are the only E8
+# frames NewChirp sends: fixed bytes, word 0000. The ADJ program's
+# alignment registers use E8 29 28 01 00 and are never sent.
+NORMAL_BAUD = 9600
+PREAMBLE_BAUD = 38400
+PREAMBLE_GAP = 0.2
+_E8_PREFIX = b"\xee\xef\xe8" + MODEL_ID
+WRITE_PREAMBLE = (
+    (PREAMBLE_BAUD, b"\xfe" * 20 + _E8_PREFIX + b"\x0127\xfd"),
+    (NORMAL_BAUD, b"\xfe\xfe" + _E8_PREFIX + b"\x5501\xfd"),
+    (PREAMBLE_BAUD, b"\xfe" * 20 + _E8_PREFIX + b"\x0127\xfd"),
+)
 
 
 def _read_byte(pipe, deadline):
@@ -201,17 +244,16 @@ def _read_byte(pipe, deadline):
 
 
 def _wait_for_ack(pipe, timeout=ACK_TIMEOUT):
-    """Wait for the radio's FB, skipping the cable's echo of our frames.
+    """Wait for the radio's FB or FA, skipping the cable's echo.
 
-    Echoed E3/E4 frames never contain FB: E4 data is ASCII hex.
+    Returns ACK, NAK, or None on timeout. Echoed E3/E4/E5 frames never
+    contain FB or FA: E4 data is ASCII hex.
     """
     deadline = time.monotonic() + timeout
     while True:
         byte = _read_byte(pipe, deadline)
-        if byte is None:
-            return False
-        if byte == ACK:
-            return True
+        if byte is None or byte in (ACK, NAK):
+            return byte
 
 
 def _wait_for_result(pipe, timeout=ACK_TIMEOUT):
@@ -297,11 +339,14 @@ def _upload(radio):
         raise errors.RadioError("%s; nothing was written" % error)
 
     _discard_input(radio.pipe)
+    _send_write_preamble(radio.pipe)
     icf.send_clone_frame(radio, icf.CMD_CLONE_IN, MODEL_ID, raw=True)
-    if not _wait_for_ack(radio.pipe):
+    answer = _wait_for_ack(radio.pipe)
+    if answer != ACK:
         raise errors.RadioError(
-            "The IC-41S did not accept the write request; nothing was "
-            "written. Turn the radio off and on and try again.")
+            "The IC-41S %s the write request; nothing was written. Turn "
+            "the radio off and on and try again."
+            % ("refused" if answer == NAK else "did not accept"))
 
     status = chirp_common.Status()
     status.msg = "Cloning to radio"
@@ -314,16 +359,19 @@ def _upload(radio):
             icf.send_clone_frame(radio, icf.CMD_CLONE_DAT, chunk,
                                  raw=False, checksum=True)
         last = addresses[min(group + WRITE_GROUP, len(addresses)) - 1]
-        if not _wait_for_ack(radio.pipe):
+        answer = _wait_for_ack(radio.pipe)
+        if answer != ACK:
             raise errors.RadioError(
-                "The IC-41S stopped answering after address 0x%04X. Its "
-                "channels may be partly written: write again, or restore "
-                "your backup image." % last)
+                "The IC-41S %s after address 0x%04X. Its channels may be "
+                "partly written: write again, or restore your backup "
+                "image." % ("refused the data" if answer == NAK
+                            else "stopped answering", last))
         if radio.status_fn:
             status.cur = last + BLOCK_SIZE
             radio.status_fn(status)
 
-    icf.send_clone_frame(radio, icf.CMD_CLONE_END, WRITE_END_FRAME, raw=True)
+    icf.send_clone_frame(radio, icf.CMD_CLONE_END,
+                         _end_frame(len(addresses)), raw=True)
     result = _wait_for_result(radio.pipe)
     if result is None:
         raise errors.RadioError(
@@ -333,6 +381,21 @@ def _upload(radio):
         raise errors.RadioError(
             "The IC-41S rejected the write (status %02X). Read it back and "
             "check the channels before using it." % result)
+
+
+def _send_write_preamble(pipe):
+    """Send CS-41S's normal-speed clone-in preamble, then return to 9600."""
+    try:
+        for baud, frame in WRITE_PREAMBLE:
+            pipe.baudrate = baud
+            pipe.write(frame)
+            flush = getattr(pipe, "flush", None)
+            if flush is not None:
+                flush()
+            time.sleep(PREAMBLE_GAP)
+            _discard_input(pipe)
+    finally:
+        pipe.baudrate = NORMAL_BAUD
 
 
 class _FillPipe:
@@ -351,6 +414,14 @@ class _FillPipe:
     def __getattr__(self, name):
         return getattr(self._pipe, name)
 
+    def __setattr__(self, name, value):
+        # The write preamble changes the port speed; it must reach the
+        # real port, not this wrapper.
+        if name == "_pipe":
+            object.__setattr__(self, name, value)
+        else:
+            setattr(self._pipe, name, value)
+
 
 @directory.register
 class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
@@ -363,14 +434,10 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
     _memsize = RADIO_SIZE
     _endframe = END_FRAME
     _ranges = [(0x0000, RADIO_SIZE, BLOCK_SIZE)]
-    # The write path follows the CS-41S capture (UID 1297), but stays off
-    # until a NewChirp read has worked on a real radio, and because two
-    # details are unconfirmed: CS-41S wrote at 38400 after its E8 speed
-    # switch, while NewChirp writes at 9600 and never sends E8 (an unanswered
-    # E3 aborts before any data is sent); and whether the E5 suffix "88" is
-    # fixed or depends on the data (CHIRP's other Icom drivers use a fixed
-    # suffix per model).
-    NEWCHIRP_WRITE_DISABLED = True
+    # Writing follows CS-41S's normal-speed clone-in (capture UID 1297 and
+    # EX2928E.exe, see _upload): E8 preamble, E3 at 9600, 0x0100-0x197F in
+    # groups of eight with FB, E5 with the frame count. Experimental until
+    # an owner's write reads back correctly after a power cycle.
     _can_hispeed = False
     _raw_frames = False
     _highbit_flip = False
@@ -382,9 +449,9 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
     # RTS set and DTR cleared, and the radio's E1 identify reply starts
     # about 300 ms after the E0 request. NewChirp waited 250 ms and saw only
     # the cable echo. CS-41S ADJ reads the same radio with DTR set, so the
-    # wait is the likely cause; DTR follows CS-41S anyway. NewChirp stays at
-    # 9600 and never sends E8, which is also the radio's alignment command
-    # (docs/IC41S_PROTOCOL.md, "E8 and clone speed").
+    # wait is the likely cause; DTR follows CS-41S anyway. NewChirp clones at
+    # 9600. Reads send no E8; writes send only CS-41S's fixed normal-speed
+    # E8 preamble (docs/IC41S_PROTOCOL.md, "E8 preamble").
     WANTS_DTR = False
     WANTS_RTS = True
     NEWCHIRP_READ_TIMEOUT = 1.0
@@ -406,12 +473,11 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
     def get_prompts(cls):
         prompts = chirp_common.RadioPrompts()
         prompts.experimental = (
-            "Icom IC-41S support is experimental. The clone transport and "
-            "22-byte channel records were recovered from CS-41S Cloning "
-            "Software Rev. 1.3, but this driver has not been validated on "
-            "physical hardware. NewChirp reads the radio only for now; "
-            "writing stays disabled until a NewChirp read has been checked "
-            "against CS-41S. Save the unedited image as a backup.\n"
+            "Icom IC-41S support is experimental. Reads have matched "
+            "CS-41S byte for byte on a real radio. Writing sends exactly "
+            "what CS-41S Rev. 1.3 sends, but it has not yet been confirmed "
+            "on a radio. Read first, save the unedited image as a backup, "
+            "and read the radio back after writing.\n"
         )
         prompts.info = (
             "Use an Icom OPC-478/U/UC programming cable in the [SP] jack. "
@@ -433,8 +499,10 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
         prompts.pre_upload = (
             "Experimental IC-41S write. Keep the backup image from your first "
             "unedited download. Do not disconnect the cable or turn off the "
-            "radio during the transfer. Read the radio back afterward and "
-            "verify every channel before relying on it."
+            "radio during the transfer (about 25 seconds). NewChirp writes "
+            "channels and settings from 0x0100 on, as CS-41S does, and "
+            "never the radio's alignment block. Turn the radio off and on, "
+            "read it back, and check every channel before relying on it."
         )
         return prompts
 

@@ -252,7 +252,8 @@ class KenwoodKPG23DriverTest(unittest.TestCase):
             self.assertIn("backup", prompts.experimental)
             self.assertIn("off and on", prompts.pre_upload)
             self.assertIn("Read this radio first", prompts.pre_upload)
-        self.assertIn("frequencies", self.tk359.get_prompts().experimental)
+        self.assertIn("deleted", self.tk359.get_prompts().experimental)
+        self.assertIn("DQT", self.tk350.get_prompts().experimental)
 
     def test_tk350_channel_layout_and_frequency_decode(self):
         radio = self._radio_from_image(self.tk350, _synthetic_image())
@@ -641,7 +642,7 @@ class KenwoodKPG23DriverTest(unittest.TestCase):
             record = bytearray(base)
             record[4:6] = bytes.fromhex(decode)
             record[6:8] = bytes.fromhex(encode)
-            record[2:4] = record[0:2]   # give it a TX word
+            record[2:4] = bytes.fromhex("826f")   # TX 460.0125, simplex
             image[(number - 1) * 16:number * 16] = record
         radio = self._radio_from_image(self.tk350, image)
         one = radio.get_memory(1)
@@ -692,8 +693,8 @@ class KenwoodKPG23DriverTest(unittest.TestCase):
         self.assertEqual(radio.get_mmap().get_packed()[68:72],
                          bytes.fromhex("b8cbffff"))
         five = radio.get_memory(5)
-        five.tmode, five.cross_mode = "DTCS", "Tone->Tone"
-        with self.assertRaisesRegex(Exception, "CTCSS tones only"):
+        five.tmode, five.dtcs = "DTCS", 17
+        with self.assertRaisesRegex(Exception, "DQT code 017"):
             radio.set_memory(five)
 
     def test_tk350_write_matches_kpg23d_trace(self):
@@ -773,11 +774,6 @@ class KenwoodKPG23DriverTest(unittest.TestCase):
             again = radio.get_memory(2)
             self.assertEqual((again.duplex, again.offset), (duplex, 1_600_000))
         memory = radio.get_memory(2)
-        empty = radio.get_memory(5)
-        empty.empty = False
-        empty.freq = 460_000_000
-        with self.assertRaisesRegex(Exception, "existing channels"):
-            radio.set_memory(empty)
         memory.freq = 460_001_000
         with self.assertRaisesRegex(Exception, "6.25 kHz"):
             radio.set_memory(memory)
@@ -785,6 +781,7 @@ class KenwoodKPG23DriverTest(unittest.TestCase):
     def _tk359_radio_after_read(self, fill_blank=True):
         image = bytearray(b"\xFF" * 0x53FF)
         image[0x0500:0x0508] = bytes.fromhex("00 81 31 39 35 33 30 50")
+        image[0x050C:0x050E] = b"\x01\x02"   # in-use range, ch1-2
         image[0x3400:0x3420] = self.TK359_CH1
         image[0x3420:0x3440] = self.TK359_CH2
         image[0x5390:0x5394] = b"TAIL"
@@ -860,15 +857,14 @@ class KenwoodKPG23DriverTest(unittest.TestCase):
         self.assertEqual((memory.freq, memory.duplex, memory.offset),
                          (469_900_000, "+", 100_000))
 
-    def test_bridge_reports_nothing_written_and_a_refused_delete(self):
-        radio, serial = self._tk359_radio_after_read()
+    def _bridge_upload(self, radio, serial, keep, cleared):
         serial.close = lambda: None
-        keep = self.bridge.memory_json(radio.get_memory(1))
+        items = [self.bridge.memory_json(radio.get_memory(n)) for n in keep]
         with tempfile.TemporaryDirectory() as temp:
             image = Path(temp) / "radio.img"
             channels = Path(temp) / "channels.json"
             radio.save_mmap(str(image))
-            channels.write_text(json.dumps([keep]), encoding="utf-8")
+            channels.write_text(json.dumps(items), encoding="utf-8")
             arguments = [
                 "chirp_bridge.py",
                 "--source", str(SOURCE),
@@ -879,8 +875,7 @@ class KenwoodKPG23DriverTest(unittest.TestCase):
                 "--port", "COM_TEST",
                 "--image", str(image),
                 "--channels", str(channels),
-                # Channel 2 was deleted in the app; 3-250 are unused slots.
-                "--cleared", ",".join(str(n) for n in range(2, 251)),
+                "--cleared", ",".join(str(n) for n in cleared),
             ]
             with (
                 mock.patch.object(sys, "argv", arguments),
@@ -890,25 +885,343 @@ class KenwoodKPG23DriverTest(unittest.TestCase):
                 redirect_stdout(io.StringIO()) as output,
             ):
                 self.bridge.main()
-        result = json.loads(output.getvalue().strip().splitlines()[-1])
+        return json.loads(output.getvalue().strip().splitlines()[-1])
+
+    def test_bridge_reports_nothing_written(self):
+        # Mailbox UIDs 1196/1197: an unchanged write must not contact the
+        # radio; erasing the unused slots 3-250 changes nothing.
+        radio, serial = self._tk359_radio_after_read()
+        result = self._bridge_upload(radio, serial, [1, 2], range(3, 251))
         self.assertTrue(result["nothingWritten"])
         self.assertEqual(serial.writes, [])
-        self.assertEqual(
-            [(entry["location"], entry.get("deleteRefused"))
-             for entry in result["skipped"]],
-            [(2, True)])
-        self.assertIn("deleting", result["skipped"][0]["reason"])
+        self.assertEqual(result["skipped"], [])
 
-    def test_tk359_rejects_renames_and_tx_off_until_confirmed(self):
-        radio, _serial = self._tk359_radio_after_read()
-        memory = radio.get_memory(1)
-        memory.name = "NEW"
-        with self.assertRaisesRegex(Exception, "Renaming"):
+    def test_bridge_deletes_a_tk359_channel_like_kpg32d(self):
+        radio, serial = self._tk359_radio_after_read()
+        result = self._bridge_upload(radio, serial, [1], range(2, 251))
+        self.assertFalse(result["nothingWritten"])
+        self.assertEqual(result["skipped"], [])
+        # The record block and the in-use range block (0x050D: 2 -> 1).
+        self.assertEqual(serial.frames, [("X", 0x0500), ("X", 0x3400)])
+        image = serial.image[:0x53FF]
+        self.assertEqual(image[0x3420:0x3440], self.driver.TK359_DELETED)
+        self.assertEqual(image[0x050C:0x050E], b"\x01\x01")
+        reread = self._radio_from_image(self.tk359, image)
+        self.assertTrue(reread.get_memory(2).empty)
+        self.assertEqual(reread.get_memory(1).freq, 460_012_500)
+
+    # --- channel tables, names, TX off and DQT (QEMU saves, 2026-12-17) ---
+
+    EVIDENCE = ROOT / "docs/evidence/kpg"
+
+    def _evidence(self, name):
+        return (self.EVIDENCE / name).read_bytes()
+
+    def test_tk350_dqt_words_match_kpg23d(self):
+        word = self.driver._kpg23_tone_word
+        decode = self.driver._kpg23_tone
+        cases = {("DTCS", 23, "N"): "81ec", ("DTCS", 23, "R"): "7ee3",
+                 ("DTCS", 754, "N"): "79e3", ("DTCS", 754, "R"): "86ec",
+                 ("DTCS", 411, "N"): "09e9", ("DTCS", 411, "R"): "f6e6",
+                 ("Tone", 100.0, None): "e8c3"}
+        for spec, raw in cases.items():
+            self.assertEqual(struct.pack("<H", word(spec)).hex(), raw, spec)
+            self.assertEqual(decode(bytes.fromhex(raw)), spec, spec)
+        for code in self.driver.chirp_common.DTCS_CODES:
+            for polarity in "NR":
+                spec = ("DTCS", code, polarity)
+                self.assertEqual(
+                    decode(struct.pack("<H", word(spec))), spec)
+        # Signal DTMF clears bit 15 of the Decode word only (t2_add.u1f).
+        self.assertEqual(decode(bytes.fromhex("816c"), decode=True),
+                         ("DTCS", 23, "N"))
+        self.assertIsNone(decode(bytes.fromhex("816c")))
+        self.assertEqual(decode(bytes.fromhex("ff7f"), decode=True),
+                         self.driver.NO_TONE)
+
+    def test_tk350_reads_kpg23d_saved_dqt_and_signal(self):
+        radio = self._radio_from_image(
+            self.tk350, self._evidence("kpg23d_t2_add.u1f"))
+        one = radio.get_memory(1)   # D023N decode / D023I encode, DTMF
+        self.assertEqual((one.tmode, one.dtcs, one.dtcs_polarity),
+                         ("DTCS", 23, "RN"))
+        two = radio.get_memory(2)   # D754N / D754I
+        self.assertEqual((two.tmode, two.dtcs, two.dtcs_polarity),
+                         ("DTCS", 754, "RN"))
+        three = radio.get_memory(3)   # D411N / D411I, name AB12, added
+        self.assertEqual((three.freq, three.duplex, three.name),
+                         (461_000_000, "", "AB12"))
+        self.assertEqual((three.dtcs, three.dtcs_polarity), (411, "RN"))
+        twenty = radio.get_memory(20)   # group 2 channel 4
+        self.assertEqual((twenty.freq, twenty.offset, twenty.name),
+                         (462_000_000, 5_000_000, "G2C4"))
+        self.assertEqual(radio.get_features().memory_bounds, (1, 160))
+
+    def test_tk350_tone_edit_keeps_the_signal_bit(self):
+        radio = self._radio_from_image(
+            self.tk350, self._evidence("kpg23d_t2_add.u1f"))
+        one = radio.get_memory(1)
+        one.tmode, one.cross_mode = "Cross", "DTCS->Tone"
+        one.dtcs, one.ctone = 754, 100.0
+        one.dtcs_polarity = "NN"
+        radio.set_memory(one)
+        record = radio.get_mmap().get_packed()[0:16]
+        # Decode 100.0 with bit 15 still clear (Signal DTMF), encode D754N.
+        self.assertEqual(record[4:8].hex(), "e843" + "79e3")
+        again = radio.get_memory(1)
+        self.assertEqual((again.tmode, again.cross_mode, again.dtcs,
+                          again.ctone), ("Cross", "DTCS->Tone", 754, 100.0))
+
+    def _replay(self, radio_class, before, after, edit):
+        image = before if isinstance(before, bytes) else self._evidence(before)
+        radio = self._radio_from_image(radio_class, image)
+        edit(radio)
+        got = radio.get_mmap().get_packed()
+        want = self._evidence(after)
+        self.assertEqual([hex(i) for i in range(len(want))
+                          if got[i] != want[i]], [], after)
+
+    def test_tk350_add_and_delete_match_kpg23d_files(self):
+        def add(radio):
+            memory = radio.get_memory(3)
+            memory.empty = False
+            memory.freq, memory.duplex, memory.offset = 461_000_000, "", 0
+            memory.tmode, memory.dtcs, memory.dtcs_polarity = (
+                "DTCS", 411, "RN")
+            memory.name = "AB12"
             radio.set_memory(memory)
-        memory = radio.get_memory(1)
-        memory.duplex = "off"
-        with self.assertRaisesRegex(Exception, "TX off"):
+            memory = radio.get_memory(20)
+            memory.empty = False
+            memory.freq, memory.duplex, memory.offset = (
+                462_000_000, "+", 5_000_000)
+            memory.name = "G2C4"
             radio.set_memory(memory)
+
+        # Between t1 and t2 ch1's Signal was also set to DTMF in KPG-23D
+        # (bit 15 of its Decode word), which NewChirp does not edit.
+        image = bytearray(self._evidence("kpg23d_t1_dqt.u1f"))
+        image[5] &= 0x7F
+        self._replay(self.tk350, bytes(image), "kpg23d_t2_add.u1f", add)
+        self._replay(self.tk350, "kpg23d_t2_add.u1f", "kpg23d_t3_del.u1f",
+                     lambda radio: radio.erase_memory(20))
+
+        def add_5k(radio):
+            memory = radio.get_memory(4)
+            memory.empty = False
+            memory.freq, memory.duplex = 461_005_000, ""
+            radio.set_memory(memory)
+        self._replay(self.tk350, "kpg23d_t3_del.u1f", "kpg23d_t4_add5k.u1f",
+                     add_5k)
+        self._replay(self.tk350, "kpg23d_t4_add5k.u1f",
+                     "kpg23d_t5_del5k.u1f", lambda radio: radio.erase_memory(4))
+
+        def add_group3(radio):
+            memory = radio.get_memory(44)
+            memory.empty = False
+            memory.freq, memory.duplex = 463_500_000, ""
+            radio.set_memory(memory)
+        self._replay(self.tk350, "kpg23d_t5_del5k.u1f",
+                     "kpg23d_t8_g3c12.u1f", add_group3)
+
+    def test_tk350_basic_32ch_sp_tune_adds_channels_16_and_17(self):
+        # The owner's 15-channel radio is "P350S" + 00: Basic 32ch, Sp tune
+        # (mailbox UIDs 1066/1098).
+        before = bytearray(self._evidence("kpg23d_t6_basic.usb"))
+        for number in (16, 17):
+            offset = (number - 1) * 16
+            before[offset:offset + 16] = self.driver.TK350_BLANK
+        before[0x0D41] |= 0x80
+        before[0x0D42] |= 0x01
+        radio = self._radio_from_image(self.tk350, bytes(before))
+        rf = radio.get_features()
+        self.assertEqual(rf.memory_bounds, (1, 32))
+        self.assertEqual(rf.valid_bands, [(327_000_000, 550_000_001)])
+        for number, freq in ((16, 449_100_000), (17, 449_200_000)):
+            memory = radio.get_memory(number)
+            memory.empty = False
+            memory.freq, memory.duplex = freq, ""
+            radio.set_memory(memory)
+        self.assertEqual(radio.get_mmap().get_packed(),
+                         self._evidence("kpg23d_t6_basic.usb"))
+        with self.assertRaises(Exception):
+            radio.get_memory(33)
+
+    def test_tk350_scan_del_reads_and_writes_the_bitmap(self):
+        radio = self._radio_from_image(
+            self.tk350, self._evidence("kpg23d_t7_scn_2tone.usb"))
+        self.assertEqual(radio.get_memory(2).skip, "S")
+        self.assertEqual(radio.get_memory(1).skip, "")
+        memory = radio.get_memory(2)
+        memory.skip = ""
+        radio.set_memory(memory)
+        self.assertEqual(radio.get_mmap().get_packed()[0x0D40], 0xF0)
+
+    def test_tk350_unchanged_channels_write_back_byte_identical(self):
+        for name in ("kpg23d_t2_add.u1f", "kpg23d_t7_scn_2tone.usb",
+                     "sample.u1f"):
+            image = self._evidence(name)
+            radio = self._radio_from_image(self.tk350, image)
+            for number in range(1, radio.get_features().memory_bounds[1] + 1):
+                radio.set_memory(radio.get_memory(number))
+            self.assertEqual(radio.get_mmap().get_packed(), image, name)
+
+    def test_tk350_keeps_one_channel(self):
+        image = bytearray(b"\xFF" * MEM_SIZE)
+        image[0:16] = self.TK350_U1F_CH1
+        image[0x0D00:0x0D06] = b"P3501\x01"
+        radio = self._radio_from_image(self.tk350, bytes(image))
+        with self.assertRaisesRegex(Exception, "at least one"):
+            radio.erase_memory(1)
+
+    def test_tk350_new_channel_must_be_in_band(self):
+        radio = self._radio_from_image(
+            self.tk350, self._evidence("kpg23d_t2_add.u1f"))
+        memory = radio.get_memory(5)
+        memory.empty = False
+        memory.freq, memory.duplex = 380_000_000, ""
+        with self.assertRaisesRegex(Exception, "outside"):
+            radio.set_memory(memory)
+
+    def test_tk359_tone_words_match_kpg32d(self):
+        word = self.driver._kpg32_tone_word
+        tone = self.driver._kpg32_tone
+        cases = {("DTCS", 754, "N"): (0x09EC, 2),
+                 ("DTCS", 754, "R"): (0x89EC, 2),
+                 ("DTCS", 23, "N"): (0x0813, 2),
+                 ("DTCS", 23, "R"): (0x8813, 2),
+                 ("Tone", 100.0, None): (0x03E8, 1),
+                 ("Tone", 118.8, None): (0x04A4, 1)}
+        for spec, (raw, kind) in cases.items():
+            self.assertEqual(word(spec, 0xFFFF), (raw, kind), spec)
+            self.assertEqual(tone(raw, kind), spec, spec)
+        # Clearing a tone: (old & 0x7000) | 0x8FFF (owner record, KPG-32D).
+        self.assertEqual(word(self.driver.NO_TONE, 0x04A4), (0x8FFF, 0))
+        self.assertEqual(word(self.driver.NO_TONE, 0xFFFF), (0xFFFF, 0))
+
+    def test_tk359_reads_kpg32d_saved_tones_tx_off_and_names(self):
+        radio = self._radio_from_image(
+            self.tk359, self._evidence("kpg32d_a2_gap.fdt"))
+        one = radio.get_memory(1)   # Decode D754N, Encode 100.0, ABCD
+        self.assertEqual((one.tmode, one.cross_mode, one.rtone, one.rx_dtcs,
+                          one.dtcs_polarity, one.name),
+                         ("Cross", "Tone->DTCS", 100.0, 754, "NN", "ABCD"))
+        two = radio.get_memory(2)   # TX deleted, Decode D754I
+        self.assertEqual((two.duplex, two.tmode, two.cross_mode, two.rx_dtcs,
+                          two.dtcs_polarity),
+                         ("off", "Cross", "->DTCS", 754, "NR"))
+        three = radio.get_memory(3)
+        self.assertEqual((three.freq, three.offset, three.tmode,
+                          three.cross_mode, three.dtcs, three.ctone,
+                          three.name),
+                         (462_000_000, 5_000_000, "Cross", "DTCS->Tone", 23,
+                          100.0, "XY"))
+        self.assertTrue(radio.get_memory(4).empty)
+        six = radio.get_memory(6)
+        self.assertEqual((six.freq, six.duplex, six.name, six.tmode),
+                         (463_000_000, "", "6", ""))
+
+    def test_tk359_edits_match_kpg32d_files(self):
+        def edit_a1(radio):
+            one = radio.get_memory(1)
+            one.tmode, one.cross_mode = "Cross", "Tone->DTCS"
+            one.rtone, one.rx_dtcs, one.dtcs_polarity = 100.0, 754, "NN"
+            one.name = "ABCD"
+            radio.set_memory(one)
+            two = radio.get_memory(2)
+            two.duplex = "off"
+            two.tmode, two.cross_mode = "Cross", "->DTCS"
+            two.rx_dtcs, two.dtcs_polarity = 754, "NR"
+            radio.set_memory(two)
+            three = radio.get_memory(3)
+            three.empty = False
+            three.freq, three.duplex, three.offset = (
+                462_000_000, "+", 5_000_000)
+            three.tmode, three.cross_mode = "Cross", "DTCS->Tone"
+            three.dtcs, three.ctone, three.dtcs_polarity = 23, 100.0, "NN"
+            radio.set_memory(three)
+        self._replay(self.tk359, "uhf359.fdt", "kpg32d_a1_edit.fdt", edit_a1)
+
+        def edit_a2(radio):
+            three = radio.get_memory(3)
+            three.name = "XY"
+            radio.set_memory(three)
+            six = radio.get_memory(6)
+            six.empty = False
+            six.freq, six.duplex = 463_000_000, ""
+            radio.set_memory(six)
+        self._replay(self.tk359, "kpg32d_a1_edit.fdt", "kpg32d_a2_gap.fdt",
+                     edit_a2)
+
+        def edit_a8(radio):
+            for number, freq in ((12, 463_500_000), (108, 464_000_000)):
+                memory = radio.get_memory(number)
+                memory.empty = False
+                memory.freq, memory.duplex = freq, ""
+                radio.set_memory(memory)
+        self._replay(self.tk359, "kpg32d_a1_edit.fdt",
+                     "kpg32d_a8_ch12_108.fdt", edit_a8)
+
+    def test_tk359_delete_tx_off_and_clear_tones_like_kpg32d(self):
+        # Before/after bytes from KPG-32D edits of an owner's file (mailbox
+        # UID 1093; the file itself stays out of Git): TX deleted on ch1,
+        # ch1 deleted, ch2's tones cleared.
+        record = bytes.fromhex(
+            "04a4ef1a5cf504a41a5c801fffffffffff3532484301ffffffffffffffffffff")
+        image = bytearray(b"\xFF" * 0x53FF)
+        image[0x0500:0x0510] = bytes.fromhex(
+            "00813139353330500000affa0103ffff")
+        image[0x3400:0x3420] = record
+        image[0x3420:0x3440] = record
+        radio = self._radio_from_image(self.tk359, bytes(image))
+        one = radio.get_memory(1)
+        one.duplex = "off"
+        radio.set_memory(one)
+        packed = radio.get_mmap().get_packed()
+        self.assertEqual(packed[0x3400:0x3410].hex(),
+                         "04a4e71a5cf10fffffff801fffffffff")
+        self.assertEqual(packed[0x050C:0x050E], b"\x01\x02",
+                         "range recomputed after an edit")
+        radio.erase_memory(1)
+        packed = radio.get_mmap().get_packed()
+        self.assertEqual(packed[0x3400:0x3420], self.driver.TK359_DELETED)
+        self.assertEqual(packed[0x050C:0x050E], b"\x02\x02")
+        two = radio.get_memory(2)
+        two.tmode = ""
+        radio.set_memory(two)
+        self.assertEqual(radio.get_mmap().get_packed()[0x3420:0x3428].hex(),
+                         "8fffef1a5cf08fff")
+        with self.assertRaisesRegex(Exception, "at least one"):
+            radio.erase_memory(2)
+        # TX back on: RX flag bit 3 set again and the TX count written.
+        two = radio.get_memory(2)
+        two.duplex = "off"
+        radio.set_memory(two)
+        two = radio.get_memory(2)
+        two.duplex, two.offset = "+", 5_000_000
+        radio.set_memory(two)
+        again = radio.get_memory(2)
+        self.assertEqual((again.duplex, again.offset), ("+", 5_000_000))
+        self.assertEqual(radio.get_mmap().get_packed()[0x3422] & 0x08, 0x08)
+
+    def test_tk359_unchanged_write_back_is_byte_identical(self):
+        for name in ("uhf359.fdt", "kpg32d_a2_gap.fdt",
+                     "kpg32d_a8_ch12_108.fdt"):
+            image = self._evidence(name)
+            radio = self._radio_from_image(self.tk359, image)
+            for number in range(1, 251):
+                radio.set_memory(radio.get_memory(number))
+            self.assertEqual(radio.get_mmap().get_packed(), image, name)
+        # Real-radio records whose in-use range (0x050D) is below their
+        # channel numbers: an unchanged write must not change the range.
+        image = bytearray(b"\xFF" * 0x53FF)
+        image[0x050C:0x050E] = b"\x01\x03"
+        for number, record in self.TK359_REAL_2.items():
+            offset = 0x3400 + (number - 1) * 0x20
+            image[offset:offset + 0x20] = bytes.fromhex(record)
+        radio = self._radio_from_image(self.tk359, bytes(image))
+        for number in self.TK359_REAL_2:
+            radio.set_memory(radio.get_memory(number))
+        self.assertEqual(radio.get_mmap().get_packed(), bytes(image))
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "Sent:953",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "",
   "title": "UV-K60 Plus write support (from KSUN MH-580 software)",
   "uid": "w-20261217-8038"

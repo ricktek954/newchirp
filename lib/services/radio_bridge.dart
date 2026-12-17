@@ -1258,6 +1258,9 @@ class RadioBridge {
     final usbDfu = File('${runtime.path}/newchirp_usb_dfu.py');
     final usbDfuData = await _loadAssetBytes('scripts/newchirp_usb_dfu.py');
     await usbDfu.writeAsBytes(usbDfuData, flush: true);
+    final usbHid = File('${runtime.path}/newchirp_usb_hid.py');
+    final usbHidData = await _loadAssetBytes('scripts/newchirp_usb_hid.py');
+    await usbHid.writeAsBytes(usbHidData, flush: true);
     return file.path;
   }
 

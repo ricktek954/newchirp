@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 12:53:03",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:12cad5b6e",
+  "item": "w-20261126-044a",
+  "occurred_at": "2026-12-17",
+  "summary": "Desktop USB HID transport + AR-8118 driver with experimental channel write; never writes 0xC000, refuses password radios; offline-tested only"
+}

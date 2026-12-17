@@ -1,9 +1,17 @@
 # Abbree AR-8118 programming protocol
 
-Status: **static analysis**, plus one physical-radio observation
-(2026-11-29, mailbox UID 1123, Web Programmer on Windows Chrome/Edge): the
-radio enumerates as HID product `ASER-471` and answers "PROGR81\xff" with
-"S" (it beeps), then stays silent when sent `02`. No full read yet.
+Status: **read confirmed on a radio; write from static analysis only.**
+
+- 2026-11-29 (mailbox UID 1123): the radio enumerates as HID product
+  `ASER-471` and answers "PROGR81\xff" with "S" (it beeps), then stays
+  silent when sent `02`.
+- 2026-12-01 (mailbox UID 1184): full read of a GMRS AR-8118 through the
+  Web Programmer (37 channels, GMRS plan correct).
+- 2026-12-17: write path, settings range and the Hiroyasu IC-980Pro CPS
+  recovered statically (below). The desktop driver
+  `drivers/newchirp_abbree_ar8118.py` and the HID transport
+  `scripts/newchirp_usb_hid.py` implement both. No write has been tried on
+  a radio yet.
 
 The AR-8118 is a 25 W VHF/UHF mobile. A third-party manual (PA0SNY, mailbox
 UID 1050) says it is functionally the same as the Hiroyasu IC-980 Pro, the
@@ -18,9 +26,10 @@ Copies are archived in ~/Downloads.
 | Package | SHA-256 | Contents |
 |---|---|---|
 | `8118_136-174M_400-470M.rar` ("UV Dual Band AR-8118") | `9f94cedfce439bc820c4cf7574844bb6ece154de15fe06e35d4e8b67d14ffd68` | Two copies of `8118.exe` and `_config.ini`. **The outer `8118.exe` (SHA-256 `8db617348fdc0cca396074952b640a575e3316f63645c8979cff51e85975f62e`) is infected with the Synaptics/XRed worm** (xred.mooo.com, Synaptics.rar, EXEVSNX). The inner folder's `8118.exe` and both `._cache_8118.exe` files are the clean original (SHA-256 `48f29ab2c4bd02d50d8e6756d341e2cb11a13ce2311ea87ba1d35fdc23958cc3`). |
-| `GMRS AR-8118 Programming Software.rar` ("GMRS AR-8118") | `2b9e552a9fe2c8df303b0cd15cf2816eedc9b9891c70006c879df9763e8c5dcd` | Inno Setup 5.5.0 installer `SF-8118.exe`, which unpacks to `app/SF-8118.exe` (SHA-256 `e4ff298ff75334d4d8f200153c1795419859b4b51b88c805a1ea35db2a0e024f`). No infection markers. |
+| `GMRS AR-8118 Programming Software.rar` ("GMRS AR-8118") | `2b9e552a9fe2c8df303b0cd15cf2816eedc9b9891c70006c879df9763e8c5dcd` | Inno Setup 5.5.0 installer `SF-8118.exe` (SHA-256 `26e194f3fbd93a1300b90cd62d7d4f8eab959490683ed1f4e1bce437087970e6`), which unpacks to `app/SF-8118.exe` (SHA-256 `e4ff298ff75334d4d8f200153c1795419859b4b51b88c805a1ea35db2a0e024f`) and `app/_config.ini` (`31a1b719734bfa431ed22607c92e61d5f33426f66b12dd39eb6a9608a24f7773`). No infection markers. |
+| `Hiroyasu_IC-980Pro_Official_Version.zip` (Hiroyasu IC-980Pro CPS, dated 2024-04-20) | `1bb3a8d7c95a98e8b2e599c27b6fa1a52247a09ce2452e1c27375a2884944f85` | Downloaded 2026-12-17 from the link Hiroyasu's Facebook support group publishes (vriezenet.nl/downloads/; the owner's notes, mailbox UID 1148). No download on a Hiroyasu website was found. Inno Setup 5.5.0 installer `Hiroyasu IC-980Pro.exe` (`447cd8d76084646a29945617bb15398b59119f548602f1a79fd4db453890aeed`), which unpacks to `app/Hiroyasu IC-980Pro.exe` (`4a19c91b56c9ad51bc5f544ee26712f54b2dd0a255f0a908091b10619f81b754`) and `app/_config.ini` (`f1a45175dae3fd02097321063112b1f553e0e85c18332d29217020ec36d6e054`). Not run; archived in ~/Downloads. |
 
-Both programs are Borland C++ Builder applications with the same protocol
+All three programs are Borland C++ Builder applications with the same protocol
 constants. The clean dual-band `8118.exe` was decompiled with Ghidra 12.2
 headless. Published method names come from the VCL method table (for
 example `ProgramStartClick` 0x41BE60, `Agr_HidWrite` 0x41BF54,
@@ -82,22 +91,59 @@ NewChirp should also check the address and length.
 
 ## Read and write order (CPS)
 
-Read (`Read` 0x41DDB0):
+Read (`Read` 0x41DDB0 in 8118.exe):
 
 1. 0x0000-0x001F in 0x10-byte blocks: the channel-used bitmap.
 2. 0xA000-0xA05F in 0x10-byte blocks: VFO A at 0xA000, VFO B at 0xA030.
-3. 0xB000-0xB0AF in 0x10-byte blocks (the CPS loops while address < 0xB0AA):
-   settings, including band limits at 0xB048-0xB057.
+3. 0xB000 onward in 0x10-byte blocks: settings, including band limits at
+   0xB048-0xB057. The dual-band 8118.exe loops while address < 0xB0AA
+   (11 blocks, to 0xB0AF). The GMRS SF-8118 (`Read` 0x41E0B8) and the
+   Hiroyasu IC-980Pro (`Read` 0x41E3E0) loop while address < 0xB0B6
+   (12 blocks, to 0xB0BF): they add a 10-character power-on text at 0xB0AB
+   (used when 0xB0B5 = 1, instead of the 8-character text at 0xB006) and a
+   setting at 0xB0AA. The owner's GMRS radio holds "WELCO..." at 0xB0AB
+   (UID 1184), so it has the newer layout. NewChirp reads 12 blocks.
 4. Only the channels marked used in the bitmap, each a 0x1A-byte read.
 
-Write (`Write` 0x41DBFC) sends the used channels first, then the bitmap,
-0xA000-0xA05F, 0xB000-0xB0AF, and 0xC000-0xC00F only when a flag is set.
-Unused channels are not written.
+Write (`Write` 0x41DBFC in 8118.exe; 0x41DF04 SF-8118; 0x41E22C IC-980Pro).
+Before the first frame the CPS rebuilds its whole 64 KB buffer from the
+edited fields (`FUN_0041c6f8`: zero fill, bitmap, every used channel, VFOs,
+settings, a write time stamp), then runs the same session as a read:
+
+1. "PROGR81\xff" -> "S", then `R C000`/`R C010` (the ID and password block;
+   `Timer_RxTimer` state 3 runs in every mode). A password stops the
+   session unless the user enters it.
+2. State 4 sends the frames one at a time. Each frame is
+   `57 hi lo len` + `len` data bytes in one output report
+   (`FUN_0041f9d0`); it sets the expected reply length to 1 and waits for
+   one byte `06` (the byte at 0x519CD2). Anything else, or 5000 ms of
+   silence, ends the session with an error. There is no retry, no checksum
+   and no delay between frames beyond the 3 ms poll timer.
+3. Order: every used channel 1-240 (0x1A bytes each, ascending), then the
+   bitmap 0x0000-0x001F, 0xA000-0xA05F, then 0xB000 to the read limit above,
+   and 0xC000-0xC00F only when the user changed the password
+   (`DAT_0057a9a3`). Unused channels are never written: the bitmap alone
+   hides them.
+4. `45` ("E", 0x519CD5), Sleep(10), done. The radio sends nothing back.
+
+The time stamp at 0xB000-0xB005 is year (big endian), month, day, hour and
+minute of the write (the owner's radio holds `07 EA 08 03 12 0A`).
+
+NewChirp follows this exactly, with three deliberate differences:
+
+- Settings bytes the CPS does not map are written back as read, instead of
+  the CPS's zero fill (for example 0xB0AA-0xB0AF when the older 8118.exe
+  writes a newer radio).
+- The 0xB0B0 block is written only when it was read (an image saved by the
+  Web Programmer, which reads only 11 settings blocks, has it as 0xFF).
+- 0xC000 is never written, and a radio with a password is refused.
 
 **Channel address** for channel n (1-240):
 `0x1000 + (n // 31) * 0x1000 + (n % 31) * 0x1A`.
-Channels 241 and 242 always count as used (probably VFO or call channels;
-not yet confirmed).
+`FUN_0041b490` treats channels 241 and 242 as used, but the read and write
+loops stop at 240, so neither is ever transferred. The real radio's bitmap
+also has bits 248-255 set (UID 1184); NewChirp keeps every bit above 240 as
+read.
 
 **Bitmap:** channel n is used when `bitmap[n >> 3] & (1 << (n & 7))` is set.
 
@@ -113,7 +159,7 @@ not yet confirmed).
 | 13 | bit 0: unknown toggle; bit 1: compander; bits 2-3: encryption; bit 4: 1 = wide, 0 = narrow; bit 5: 1 = high power, 0 = low; bit 7: 1 = scan add |
 | 14 | bits 0-3: scrambler (0 = off) |
 | 15 | bits 4-5: RX tone type; bits 6-7: TX tone type |
-| 16-25 | Name, 10 bytes |
+| 16-25 | Name, 10 bytes, zero padded (`FUN_00410960` clears the 10 bytes before copying the edited text) |
 
 **Frequency entry:** the CPS rounds to 5 kHz when the value divides evenly,
 otherwise to 6.25 kHz. It clamps to the radio's band limits:
@@ -126,10 +172,39 @@ clamps to 134-520 MHz.
 
 **Tone type** (2 bits):
 
-- 0: off; the word is `FFFF`.
+- 0: off. The radio's own channels hold `0000` here (UID 1184); NewChirp
+  writes `0000`.
 - 1: CTCSS; the word is Hz × 10. The CPS accepts 30.0-259.9.
 - 2: DCS normal; the word is `0x2800 +` the three-digit octal code.
 - 3: DCS inverted; same encoding as normal.
+
+**Channel encoding in the CPS pack routine** (`FUN_0041c6f8`, identical in
+all three programs): bytes 0-3 and 4-7 from the RX/TX frequency fields,
+8-9 RX tone word, 10-11 TX tone word, 12-14 copied from the channel's three
+flag bytes, 15 = TX type << 6 | RX type << 4 | the low nibble kept. A TX
+frequency of 0 is a receive-only channel (GMRS 8-14 and the NOAA channels
+on the owner's radio).
+
+## Hiroyasu IC-980Pro
+
+The IC-980Pro CPS is the same program as Abbree's GMRS SF-8118 under
+another title:
+
+- Same HID identity (product `ASER-471`, manufacturer `ASER _HID`) and the
+  same handshake and command bytes (`PROGR81`, `P3207`, `PROCODE`,
+  `SROAPP`, `R`/`W`/`E`/`06`). The CPS cannot tell the two radios apart and
+  neither can NewChirp.
+- `Read`, `Write`, `Timer_RxTimer`, `ShowRead`, `ProgramStartClick` and
+  `Agr_HidWrite` decompile to the same code once addresses are normalised.
+- The channel pack/unpack routines are identical. The settings pack
+  differs in one byte: the IC-980Pro CPS also maps 0xB088. NewChirp keeps
+  that byte as read, so the round trip is the same.
+- Its `_config.ini` adds only `AgrOption=0`; it has no [Band] section.
+
+So NewChirp lists the IC-980Pro as an alias of the AR-8118 driver with the
+same experimental read/write policy. A write confirmed on either radio
+exercises the same code path; the alias still needs its own read report
+before anyone calls it hardware-tested.
 
 ## Third-party file-format cross-check
 
@@ -156,11 +231,14 @@ This is community file-format evidence, not radio evidence.
 
 ## Still to confirm on a radio
 
-- The USB VID/PID and the HID report sizes.
-- The exact reply to "PROGR81": only its first byte is checked.
-- The meaning of channels 241/242, of byte 12 bits 0-2 and byte 13 bit 0,
-  and whether byte 13 bits 2-3 are encryption or "Special DCS".
-- The settings layout at 0xA000 and 0xB000 beyond the band limits.
-- Whether the GMRS model uses the same layout. Its CPS uses the same
-  protocol constants, but its band limits and GMRS channel rules have not
-  been compared.
+- A write, read back after a power cycle (the first desktop write).
+- The desktop HID transport on Windows, macOS and Linux (the confirmed read
+  used the browser's WebHID). Linux needs read/write access to the radio's
+  `/dev/hidraw*` node.
+- The USB VID/PID and the HID report sizes (the CPS and NewChirp use the
+  sizes the operating system reports; 64 bytes if it reports none).
+- The meaning of byte 12 bits 0-2 and byte 13 bit 0, and whether byte 13
+  bits 2-3 are encryption or "Special DCS". NewChirp keeps them as read.
+- The settings layout at 0xA000 and 0xB000 beyond the band limits and the
+  power-on text. Settings are not edited yet.
+- A read from an IC-980Pro.

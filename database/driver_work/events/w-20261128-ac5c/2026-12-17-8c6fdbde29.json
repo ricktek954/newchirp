@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 12:53:02",
+  "details": "",
+  "event_type": "note",
+  "external_ref": "desktop:2b3daebfb",
+  "item": "w-20261128-ac5c",
+  "occurred_at": "2026-12-17",
+  "summary": "Earlier claim that the normal path discards E8 corrected; NewChirp 12-10 read byte-identical to same-day CS-41S read over 0x0000-0x197F (UID 1383)"
+}

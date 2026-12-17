@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 13:02:55",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:bdae5c1",
+  "item": "w-20261217-8b67",
+  "occurred_at": "2026-12-17",
+  "summary": "Web Programmer profile matches the desktop transport and read/write policy (experimental, fake-transport tests only)"
+}

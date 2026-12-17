@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 13:08:58",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:6446e9266",
+  "item": "w-20261127-75b5",
+  "occurred_at": "2026-12-17",
+  "summary": "TK-350 add/delete channels (and Sp tune band limits)"
+}

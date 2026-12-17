@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "Sent:282",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "",
   "title": "Enable writes on the stock-firmware RT-950 after a validated write/read-back sequence",
   "uid": "w-20261217-8b67"

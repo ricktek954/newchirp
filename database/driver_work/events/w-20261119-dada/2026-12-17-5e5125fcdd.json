@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 12:19:32",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "desktop:5dec551c1",
+  "item": "w-20261119-dada",
+  "occurred_at": "2026-12-17",
+  "summary": "Write REA blocked: CS-F50V (the F50V/F60V programmer; no CS-F60 exists) is dealer-only with no Icom download. Capture shows tuning data at 0x000-0x0FF, a 0xDD2-byte image and a length header at 0x110; write stays disabled until CS-F50V, a CS write capture or .icf files are obtained"
+}

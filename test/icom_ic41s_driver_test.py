@@ -154,21 +154,25 @@ class FakeIC41SWriteSerial:
     E5 gets E6 <status>. The written records are kept by address.
     """
 
-    def __init__(self, ack_clone_in=True, result=0x00, stop_after=None):
+    def __init__(self, ack_clone_in=True, result=0x00, stop_after=None,
+                 nak_after=None):
         self.timeout = 0.05
         self.baudrate = 9600
         self._rx = bytearray()
         self.writes = []
+        self.sent = []  # (baud, bytes) for each write
         self.records = {}
         self.end_payload = None
         self.ack_clone_in = ack_clone_in
         self.result = result
         self.stop_after = stop_after
+        self.nak_after = nak_after
         self._since_ack = 0
 
     def write(self, data):
         data = bytes(data)
         self.writes.append(data)
+        self.sent.append((self.baudrate, data))
         self._rx.extend(data)  # cable echo
         frame = data.lstrip(b"\xfe")
         if len(frame) < 3:
@@ -184,6 +188,10 @@ class FakeIC41SWriteSerial:
             address, size = struct.unpack(">HB", raw[:3])
             self.records[address] = raw[3:3 + size]
             self._since_ack += 1
+            if self.nak_after is not None and \
+                    len(self.records) >= self.nak_after:
+                self._rx.append(0xFA)
+                return len(data)
             if self.stop_after is not None and \
                     len(self.records) >= self.stop_after:
                 return len(data)
@@ -231,18 +239,20 @@ class IcomIC41SDriverTest(unittest.TestCase):
         radio.process_mmap()
         return radio
 
-    def test_driver_is_registered_as_experimental_read_only(self):
+    def test_driver_is_registered_as_experimental_and_writable(self):
         self.assertEqual(self.radio_class.__name__, "IcomIC41SRadio")
         self.assertEqual(self.radio_class.get_model(), MODEL_ID)
         # The radio clones 0x0000-0x197F (owner captures, UIDs 1269/1271).
         self.assertEqual(self.radio_class._ranges, [(0, 0x1980, 16)])
-        # No CS-41S write has been captured.
-        self.assertTrue(self.radio_class.NEWCHIRP_WRITE_DISABLED)
+        # Write follows the CS-41S capture (UID 1297) and EX2928E.exe.
+        self.assertFalse(getattr(
+            self.radio_class, "NEWCHIRP_WRITE_DISABLED", False))
         self.assertFalse(self.radio_class._can_hispeed)
         self.assertFalse(self.radio_class._raw_frames)
         prompts = self.radio_class.get_prompts()
         self.assertIn("experimental", prompts.experimental.lower())
-        self.assertIn("reads the radio only", prompts.experimental)
+        self.assertIn("not yet been confirmed", prompts.experimental)
+        self.assertIn("alignment block", prompts.pre_upload)
 
     def test_serial_lines_and_wait_match_the_cs41s_capture(self):
         # CS-41S capture (UIDs 1269, 1271): SET_RTS, CLR_DTR, and the E1
@@ -622,10 +632,56 @@ class IcomIC41SDriverTest(unittest.TestCase):
             self.assertEqual(data, bytes(image[address:address + 16]))
         self.assertEqual(serial.end_payload, b"Icom Inc.88")
         commands = _commands(serial.writes)
-        self.assertEqual(commands[:2], [0xE0, 0xE3])
+        self.assertEqual(commands[:5], [0xE0, 0xE8, 0xE8, 0xE8, 0xE3])
         self.assertEqual(commands[-1], 0xE5)
-        self.assertNotIn(0xE8, commands)
-        self.assertEqual(serial.writes[1][:13], b"\xfe" * 13)
+        e3 = [d for d in serial.writes if _commands([d]) == [0xE3]][0]
+        self.assertEqual(e3, b"\xfe" * 14 + bytes.fromhex(
+            "eeefe329280000fd"))
+
+    def test_write_preamble_matches_cs41s_byte_for_byte(self):
+        # cs41WRITE.txt (UID 1297) port sessions 9-11 hold the high-speed
+        # variant; the normal-speed one is FUN_00432f38 in EX2928E.exe:
+        # 01 '2' '7' at 38400, 55 '0' '1' at 9600, 01 '2' '7' at 38400,
+        # then E3 at 9600 with 12 FE of fill.
+        serial = FakeIC41SWriteSerial()
+        self._writer(serial).sync_out()
+
+        e8 = [(baud, data) for baud, data in serial.sent
+              if _commands([data]) == [0xE8]]
+        self.assertEqual(e8, [
+            (38400, b"\xfe" * 20 + bytes.fromhex(
+                "eeefe8292800000132 37fd".replace(" ", ""))),
+            (9600, bytes.fromhex("fefeeeefe829280000553031fd")),
+            (38400, b"\xfe" * 20 + bytes.fromhex(
+                "eeefe82928000001 3237fd".replace(" ", ""))),
+        ])
+        # Nothing but the preamble leaves at 38400.
+        for baud, data in serial.sent:
+            if _commands([data]) != [0xE8]:
+                self.assertEqual(baud, 9600)
+        self.assertEqual(serial.baudrate, 9600)
+        # Never the ADJ program's alignment form (model words 2928 0100).
+        for data in serial.writes:
+            self.assertNotIn(bytes.fromhex("e829280100"), data)
+
+    def test_end_frame_carries_the_frame_count(self):
+        # EX2928E.exe formats the E5 suffix from its E4 frame counter:
+        # 392 frames written -> 88, the radio's 408 frames read -> 98.
+        self.assertEqual(self.driver._end_frame(392), b"Icom Inc.88")
+        self.assertEqual(self.driver._end_frame(408), b"Icom Inc.98")
+
+    def test_refused_data_group_stops_the_write(self):
+        from chirp import errors
+
+        serial = FakeIC41SWriteSerial(nak_after=8)
+        radio = self._writer(serial)
+        with mock.patch.object(self.driver, "ACK_TIMEOUT", 0.05):
+            with self.assertRaises(errors.RadioError) as caught:
+                radio.sync_out()
+
+        self.assertIn("refused the data", str(caught.exception))
+        self.assertEqual(len(serial.records), 8)
+        self.assertNotIn(0xE5, _commands(serial.writes))
 
     def test_write_never_sends_the_alignment_block(self):
         serial = FakeIC41SWriteSerial()

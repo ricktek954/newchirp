@@ -165,7 +165,9 @@ class RT950ProDriverTest(unittest.TestCase):
         radio = self.radio_class(None)
         self.assertEqual(radio.get_features().memory_bounds, (1, 990))
         self.assertFalse(self.radio_class.NEWCHIRP_WRITE_DISABLED)
-        self.assertTrue(self.base_class.NEWCHIRP_WRITE_DISABLED)
+        # The base RT-950 has its own CPS 1.3.0 write path (experimental).
+        self.assertFalse(self.base_class.NEWCHIRP_WRITE_DISABLED)
+        self.assertEqual(self.base_class._memsize, 0xC180)
 
     def test_read_follows_the_cps_block_order(self):
         serial = FakeRT950ProSerial(self._radio_memory(), b"APRS" + b"\xff" * 124)

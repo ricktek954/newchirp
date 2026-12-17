@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 14:05:12",
+  "details": "",
+  "event_type": "validation_requested",
+  "external_ref": "mail:<179751628710.61499.4196511477250499820@newchirp.net>",
+  "item": "w-20261201-726a",
+  "occurred_at": "2026-12-17",
+  "summary": "Asked owner for a read and a one-channel write/read-back after power cycle"
+}

@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox:UID 1067",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "Owner requests DCS/DQT tones. QT words with bits 15-14 != 11 are DQT and not decoded; needs KPG-23D trace of the DQT word encoding before writes.",
   "title": "DQT (DCS) tone read/write",
   "uid": "w-20261127-dc5d"
