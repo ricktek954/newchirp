@@ -793,7 +793,7 @@ class UploadHandshakeTest(unittest.TestCase):
             if getattr(cls, "NEWCHIRP_WRITE_DISABLED", False)
         )
         self.assertEqual(flagged, sorted([
-            "AnyTone_AT-D168UV", "AnyTone_AT-D878UVII_Plus",
+            "AnyTone_AT-D878UVII_Plus",
             "Binqi_BQ-889_Analog_Probe",
             "Connect_Systems_CS750", "Icom_IC-41S",
             "Icom_IC-F50V_F60V", "Icom_IC-F50V_F60V_Capture",
@@ -807,7 +807,7 @@ class UploadHandshakeTest(unittest.TestCase):
         ]))
         # Writable subclasses must not inherit the flag.
         for model in ("Radtel_RT-950_Pro_nicFW950", "Radtel_RT-950_Pro",
-                      "AnyTone_AT-D578UVIII_Plus",
+                      "AnyTone_AT-D578UVIII_Plus", "AnyTone_AT-D168UV",
                       "Baofeng_K67_Pro_CPS_V1.1.2", "Moonraker_Metis"):
             self.assertFalse(getattr(
                 directory.get_radio(model), "NEWCHIRP_WRITE_DISABLED", False))
