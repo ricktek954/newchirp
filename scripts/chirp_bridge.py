@@ -1015,7 +1015,14 @@ def bridge_error_message(exc, command=None, model=None, port=None):
         reported = re.search(
             r"firmware=(F4HWN v(\d+)\.[^\s|]*)", RADIO_TRACE.format()
         )
-        if reported and int(reported.group(2)) >= 5:
+        if reported and int(reported.group(2)) == 4:
+            message = (
+                "This radio runs %s. Select \"Quansheng UV-K5 (F4HWN "
+                "4.x)\" instead of %s; that profile reads and writes "
+                "F4HWN v4.x. The egzumer and stock UV-K5 profiles cannot "
+                "write it." % (reported.group(1), model or "this model")
+            )
+        elif reported and int(reported.group(2)) >= 5:
             message = (
                 "This radio runs %s, firmware for the UV-K1 / UV-K5 V3 with "
                 "its own memory layout. Select \"Quansheng UV-K1 (F4HWN "
@@ -1162,9 +1169,21 @@ def _load_module(module_path, directory):
             try:
                 with open(module_path, encoding="utf-8",
                           errors="replace") as handle:
-                    is_f4hwn = "F4HWN" in handle.read()
+                    text = handle.read()
+                    is_f4hwn = "F4HWN" in text
             except OSError:
+                text = ""
                 is_f4hwn = False
+            if is_f4hwn and "egzumer + f4hwn" in text.lower():
+                # F4HWN's v4.x module ("UV-K5 (egzumer + f4hwn)").
+                raise RuntimeError(
+                    "Could not load %s: F4HWN's CHIRP module needs the wx "
+                    "GUI toolkit, which NewChirp does not include. You do "
+                    "not need it: choose the built-in \"Quansheng UV-K5 "
+                    "(F4HWN 4.x)\" radio to read the radio, or open an image "
+                    "saved by F4HWN's module directly."
+                    % os.path.basename(module_path)
+                ) from exc
             if is_f4hwn:
                 # F4HWN's module needs wx; NewChirp has the same v6.3 map
                 # built in and opens that module's saved images.

@@ -294,7 +294,12 @@ def _f4hwn_sayhello(serport):
 def _f4hwn_require_firmware(firmware):
     if not _f4hwn_firmware_supported(firmware):
         reported = str(firmware or "")
-        if reported.upper().startswith("F4HWN"):
+        if reported.upper().startswith("F4HWN V4."):
+            hint = (
+                "F4HWN v4.x uses the original 8 KB UV-K5 memory layout; "
+                "select \"Quansheng UV-K5 (F4HWN 4.x)\" instead."
+            )
+        elif reported.upper().startswith("F4HWN"):
             hint = (
                 "NewChirp supports F4HWN v6.3.x and v7.0.x; this F4HWN "
                 "version's memory layout is not supported yet. Do not use the "
@@ -867,6 +872,13 @@ def _detect_uvk1_profile(cls, pipe):
     firmware = _f4hwn_sayhello(pipe)
     if _f4hwn_firmware_supported(firmware):
         return QuanshengUVK1F4HWN63
+    if str(firmware or "").upper().startswith("F4HWN V4."):
+        # F4HWN v4.3.x for the UV-K1 / UV-K5 V3 keeps the 8 KB UV-K5 map
+        # (drivers/newchirp_uvk5_f4hwn4.py).
+        try:
+            return directory.get_radio("Quansheng_UV-K5_F4HWN_4.x")
+        except Exception:  # pragma: no cover - driver folder incomplete
+            pass
     return cls
 
 

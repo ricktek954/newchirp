@@ -61,6 +61,7 @@ Last updated: 2026-11-20
 | Quansheng TK11 / TK11(8) | Pinned CHIRP `tk11.py` with `drivers/newchirp_tk11_upload.py` | Quansheng framed serial, 38400 8N1 | Stock CHIRP decode; owner read on firmware 5.00.18 | Upload opens its own session like the CPS, checks each block, reboots | Stock CHIRP policy | Stock driver with NewChirp upload fix; write not yet confirmed |
 | Moonraker Metis | `drivers/newchirp_qyt_kt780plus.py` | QYT/btech mobile serial, 9600 8N1, KT-5000 handshake | 200 channels via QYT KT-5000 layout, offline-tested | Disabled | Hidden | Experimental (read-only) |
 | Quansheng UV-K5 family | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Yes, firmware-ID retry | Stock CHIRP policy | Stock CHIRP policy | Experimental |
+| Quansheng UV-K5 with F4HWN firmware v4.x (also the UV-K1 / UV-K5 V3 v4.3.x port) | `drivers/newchirp_uvk5_f4hwn4.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read, 0x051D write), 38400 8N1 | 200 channels + 14 VFOs from F4HWN's own 4.x CHIRP module layout, offline-tested; two owners' F4HWN v4.3 reads decode cleanly | `0x0000-0x1CFF` only (never calibration or `0x1FF2` F4HWN settings), offline-tested | Hidden | Experimental; not hardware-confirmed |
 | Quansheng UV-K1 / UV-K5 V3 (F4HWN 6.3) | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | 1,024 channels + 14 VFOs, offline-tested | Program/configuration region only, offline-tested | Hidden | Experimental |
 | KSUN UV-K60 rebrand | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Stock UV-K5-family profile | Stock UV-K5-family policy | Stock UV-K5-family policy | Experimental |
 | KSUN UV-K60 Plus | `drivers/newchirp_uvk60plus.py` | MH-580 clone serial, 38400 8N1 | Sparse `0x2A00` image, offline-tested | Disabled | Hidden | Experimental read-only |
@@ -2430,6 +2431,53 @@ Last updated: 2026-11-20
 - Next milestone: reporter downloads and saves an image, edits one unused
   channel, uploads it, reconnects, reads it back, and confirms the channel on
   the radio before wider write support is enabled.
+
+### Quansheng UV-K5 with F4HWN firmware v4.x
+
+- Maintained driver: `drivers/newchirp_uvk5_f4hwn4.py`
+  (`Quansheng_UV-K5_F4HWN_4.x`), model "UV-K5 (F4HWN 4.x)"
+- Protocol notes: `docs/QUANSHENG_UVK5_F4HWN4_PROTOCOL.md`
+- Identity: hello reply starting `F4HWN v4.` (owners report `F4HWN v4.3`,
+  mailbox UIDs 1145, 1333, 1420; the UV-K1 / UV-K5 V3 port reports
+  `F4HWN v4.3.x`). The stock UV-K5 and UV-K1 selections route these radios
+  here; the egzumer profile (which wants `EGZUMER `) and the F4HWN 6.3
+  profile name this profile in their errors.
+- Evidence: firmware source `armel/uv-k5-firmware-custom` tag `v4.3`
+  (tarball SHA-256
+  `a88a7b98ac41b0551cd21e5c37ab8e283207d98bea7e93273f00f1888b331bec`) and
+  `armel/uv-k1-k5v3-firmware-custom` tag `v4.3.2` (tarball SHA-256
+  `484560841439e7e11e950a8fbf6a92df05e0de76dd0293f8bf86f4006daf36e7`);
+  F4HWN's CHIRP module `uvk5_egzumer_f4hwn_ver_4_3_0.py` (SHA-256
+  `fb123e10f99efe89fecbc16ce732a4355b3a9528b511bbb9c4566137b90b534d`),
+  whose memory format is identical in the 4.0, 4.1, 4.2 and K1 4.3 modules.
+- Transport: stock UV-K5 framing, 38400 8N1; reads `0x0000-0x1FFF` in
+  0x80-byte blocks with reply ID, length and address checks.
+- Memory: 8 KB; 200 16-byte channels at `0x0000`, 14 VFOs at `0x0C80`,
+  attribute bytes at `0x0D60` (band, compander, scan lists 1-3), names at
+  `0x0F50`, calibration `0x1E00-0x1F8F`.
+- Implemented: channel and VFO read/write: frequency, offset/duplex, TX off,
+  CTCSS/DCS with polarity and cross modes, FM/NFM/AM/NAM/USB, 24 tuning
+  steps, eight power levels, 10-character name, TX lock, busy lockout,
+  reverse, PTT ID, DTMF decode (when the build has DTMF calling),
+  compander, scan lists 1-3. Images saved by F4HWN's own module
+  ("UV-K5 (egzumer + f4hwn)") open through an alias.
+- Read/write policy: requires `F4HWN v4.x` on read and write; writes only
+  `0x0000-0x1CFF` in 0x80-byte blocks, then resets. Calibration, build
+  options and the `0x1FF2-0x1FFF` F4HWN settings are never written. An image
+  NewChirp read from other firmware is refused before any write.
+- Known limitations: radio settings hidden; BYP/RAW demodulator channels
+  show as FM (kept unless the mode is changed); off-grid airband
+  frequencies show as the nearest channel, like the stock UV-K5 driver.
+- Hardware validation: none. Offline: synthetic serial replay tests
+  (`test/uvk5_f4hwn4_driver_test.py`) and decode plus channel round-trip of
+  two owners' F4HWN v4.3 reads (UID 1145 SHA-256
+  `31e979b7a4a4fe275b4d34a7bb2675e59e19c0dd96d579f02b4b2bbe1560ba60`, UID
+  1420 SHA-256
+  `b0077ac82f14f48f58b14d88fcf9fa978501929bad6705aed0d66849ac51d919`; not
+  committed). Ledger `w-20261201-726a`.
+- Next milestone: an owner reads with this profile and compares channels;
+  then edits one unused channel, writes, power-cycles, reads back and
+  confirms it on the radio.
 
 ### KSUN UV-K60 rebrand
 

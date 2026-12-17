@@ -1080,7 +1080,9 @@ class UploadHandshakeTest(unittest.TestCase):
             command="download",
             model="Quansheng_UV-K5_egzumer",
         )
-        self.assertTrue(old.startswith("Firmware version is not supported"))
+        # F4HWN v4.x keeps the 8 KB UV-K5 map: its own NewChirp profile.
+        self.assertTrue(old.startswith("This radio runs F4HWN v4.3"))
+        self.assertIn('"Quansheng UV-K5 (F4HWN 4.x)"', old)
 
     def test_send_key_no_response_explains_the_timing(self):
         message = bridge.bridge_error_message(
