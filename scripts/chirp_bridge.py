@@ -3001,6 +3001,10 @@ def radio_for(
         from newchirp_usb_dfu import DfuTransport
 
         handle = DfuTransport(port)
+    elif transport_kind == "usb_hid":
+        from newchirp_usb_hid import HidTransport
+
+        handle = HidTransport(port)
     else:
         handle = TracedSerial(open_serial(radio_class, port), RADIO_TRACE)
         # Drop bytes left from an earlier attempt before anything is asked
@@ -3995,6 +3999,12 @@ def main():
                 from newchirp_usb_dfu import list_devices as list_dfu_devices
 
                 interfaces.extend(list_dfu_devices())
+            except Exception:
+                pass
+            try:
+                from newchirp_usb_hid import list_devices as list_hid_devices
+
+                interfaces.extend(list_hid_devices())
             except Exception:
                 pass
             print(json.dumps({"interfaces": interfaces}))

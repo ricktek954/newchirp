@@ -85,6 +85,7 @@ Last updated: 2026-12-17
 | BTECH UV-PRO | `drivers/newchirp_btech_uvpro_compat.py` | Stock GAIA over Bluetooth SPP | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP write path, allowed on firmware 0.9.3 and 0.9.6 with read-back verification | Experimental compatibility override |
 | AnyTone AT-D578UVIII Plus | `drivers/newchirp_anytone_d578uviii.py` | D578UV CPS serial, 115200 8N1 | 4000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | TYT MD-UV380 | `drivers/newchirp_tyt_mduv380.py` | ST DfuSe USB 0483:DF11 + libusb | 3000 channels + zones | Yes, offline-tested | Hidden | Experimental |
+| Abbree AR-8118 (alias Hiroyasu IC-980Pro) | `drivers/newchirp_abbree_ar8118.py` | USB HID raw reports, product `ASER-471` (`scripts/newchirp_usb_hid.py`) | 240 channels, VFO/settings blocks kept | Channel write from static CPS analysis, offline-tested | Hidden | Experimental; read hardware-confirmed in the Web Programmer, write untested |
 | Baofeng UV-9G | Pinned CHIRP `baofeng_wp970i.py` with `drivers/newchirp_uv9g.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Stock CHIRP driver | Invalid service calibration values are read-only and preserved | Experimental compatibility override |
 | Baofeng UV-9R | `drivers/newchirp_uv9r.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Retry for missing write ACK | Stock CHIRP driver | Experimental |
 | TIDRADIO TD-H3 family | `drivers/newchirp_tdh3.py` | OEM-verified TD-H3 clone serial, 38400 8N1 | Invalid brightness normalized; five-attempt identity probe | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
@@ -4271,6 +4272,61 @@ Last updated: 2026-12-17
   `Tone->Tone`, and the bridge ignores an invalid cross mode on channels that
   are not Cross. Tests: `chirp_csv_test.dart`, `chirp_bridge_upload_test.py`.
 
+### Abbree AR-8118 and Hiroyasu IC-980Pro
+
+- Maintained driver: `drivers/newchirp_abbree_ar8118.py` (registered as
+  `Abbree_AR-8118`; `Hiroyasu IC-980Pro` is a CHIRP alias of it)
+- USB transport: `scripts/newchirp_usb_hid.py` (`NEWCHIRP_TRANSPORT =
+  "usb_hid"`, port `usb-hid:ASER-471`), using the operating system's own
+  HID API through ctypes: Linux hidraw, Windows hid.dll/setupapi, macOS
+  IOKit. No new bundled dependency.
+- Protocol notes: `docs/ABBREE_AR8118_PROTOCOL.md`
+- Transport: one output report (report ID 0, zero padded) per command, one
+  input report per reply. "PROGR81\xff" -> "S" (3 attempts), `R C000`/`R
+  C010` ID block (a programming password is refused), `R hi lo len` ->
+  `W hi lo len` + data, `W hi lo len` + data -> `06`, "E" to end.
+- Implemented: 240 channels; RX/TX frequency (TX 0 = receive only, shown as
+  duplex "off"), CTCSS/DCS per direction with DCS polarity, wide/narrow,
+  High/Low power, scan add, 10-character name, busy lock and compander.
+  Byte 12 bits 0-2, byte 13 bits 0 and 2-3, the scrambler byte and every
+  VFO and settings byte are kept as read.
+- Frequency rules: 136-174 MHz and 400-470 MHz (the CPS `_config.ini`; the
+  radio refuses airband, mailbox UID 1229), multiples of 5 or 6.25 kHz.
+- Read/write policy: read follows the CPS (ID block, bitmap, 0xA000-0xA05F,
+  0xB000-0xB0BF as in the GMRS and IC-980Pro CPS, used channels). Write
+  follows the CPS `Write` order: used channels, bitmap, 0xA000-0xA05F,
+  0xB000-0xB0BF (0xB0B0 only when it was read), with the CPS write time
+  stamp at 0xB000. 0xC000 (password) is never written. Each frame must be
+  answered by `06`; a refusal or a 5 s timeout stops the write with no
+  retry and sends "E".
+- Evidence: Abbree `GMRS AR-8118 Programming Software.rar` SHA-256
+  `2b9e552a9fe2c8df303b0cd15cf2816eedc9b9891c70006c879df9763e8c5dcd`
+  (`app/SF-8118.exe`
+  `e4ff298ff75334d4d8f200153c1795419859b4b51b88c805a1ea35db2a0e024f`);
+  dual-band `8118_136-174M_400-470M.rar`
+  `9f94cedfce439bc820c4cf7574844bb6ece154de15fe06e35d4e8b67d14ffd68`
+  (clean inner `8118.exe`
+  `48f29ab2c4bd02d50d8e6756d341e2cb11a13ce2311ea87ba1d35fdc23958cc3`;
+  the outer copy is worm-infected and was never run); Hiroyasu
+  `Hiroyasu_IC-980Pro_Official_Version.zip`
+  `1bb3a8d7c95a98e8b2e599c27b6fa1a52247a09ce2452e1c27375a2884944f85`
+  (`app/Hiroyasu IC-980Pro.exe`
+  `4a19c91b56c9ad51bc5f544ee26712f54b2dd0a255f0a908091b10619f81b754`).
+  Ghidra 12.2 headless, static only.
+- IC-980Pro: same HID identity, handshake, session and channel layout as
+  the GMRS AR-8118 CPS; its CPS maps one more settings byte (0xB088), which
+  NewChirp keeps as read. Listed as an alias with the same policy.
+- Driver SHA-256: `64e2b586de65fc7f2f4ff71573720483a01fe966bbcd73e31dc8ba2ea3909acc`
+- USB transport SHA-256: `3263851fb4429fd1ef5cd89e468427e770a0debfe3b81e862156694b337cdc5b`
+- Hardware validation: AR-8118 (GMRS) full read through the Web Programmer
+  on Windows, 2026-12-01 (mailbox UID 1184). The desktop HID transport, the
+  write, and any IC-980Pro operation are untested.
+- Known limitations: settings are not edited; Linux needs read/write access
+  to the radio's hidraw node (udev rule); a radio with a programming
+  password is refused.
+- Next milestone: an owner's desktop read, then a one-channel write that
+  reads back correctly after a power cycle; then an IC-980Pro read.
+
 ## Reusable NewChirp transport work
 
 The CS750 is the first expected consumer of a transport layer that should not
@@ -4288,6 +4344,12 @@ be tied to CHIRP:
 
 The transport and RAP codec are offline-tested. A physical read is still
 required before enabling writes.
+
+`scripts/newchirp_usb_hid.py` is the raw-report USB HID transport (Linux
+hidraw, Windows hid.dll, macOS IOKit through ctypes; no extra package). It
+matches devices by HID product string, listed in its `KNOWN_PRODUCTS`, and
+appears in the bridge's `list-interfaces` as `usb-hid:<product>`. The
+Abbree AR-8118 is its first user.
 
 ## Documentation requirements for every new driver
 
