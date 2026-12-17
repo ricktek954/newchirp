@@ -8,6 +8,33 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.97` is live from source commit `8afa979b9`. Since `1.0.96`
+  it adds experimental writes for Abbree AR-8118, Baofeng UV-32 WaveX 9.0,
+  Quansheng UV-K5 F4HWN v4.x and UV-K10 Pro, KSUN UV-K60 Plus, Moonraker
+  Metis, AnyTone AT-D168UV, RT-950, IC-41S, and RT97L GMRS; read-only
+  drivers for Ailunce HD2, Icom ID-5200, and Retevis NR40; Kenwood
+  TK-350/TK-359 DQT tones, add/delete, rename, and TX-off; IC-7200
+  named-channel verification and split-mode TX matching; FTX-1
+  undefined-mode handling; TK-863G KPG-76D block reads and CSV power
+  matching; TH-9800, TD-H3, UV-32, and CSV fixes; Linux display-backend
+  selection; bundled Ubuntu 20.04 libusb-1.0; and an RPM packaging fix that
+  preserves the pre-stripped bundled Python runtime. Verification: analyzer
+  clean; all 300 Flutter tests passed in a full serial run with the bundled
+  Python 3.13 runtime; 1107 bundled Python tests passed with five
+  fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the
+  bundle-driver gate loaded 679 models across 77 vendors with zero problems
+  and preserved all 91 NewChirp IDs; all four packages embed version `1.0.97`
+  and CHIRP `f28d9202`, contain Python `3.13.15`, `libusb-1.0.so.0`, 100
+  driver modules in the dedicated folder, no NewChirp modules under
+  `chirp/drivers`, and no GLVND/EGL/GLES loaders; DEB, RPM, and AppImage
+  Xvfb smoke tests and AppImage host launches under Wayland and X11 passed;
+  local, server, and public SHA-256 values matched; production secrets
+  passed before and after upload; all public downloads returned HTTP 200;
+  and the Linux platform manifest reports `1.0.97`. Package SHA-256 values:
+  `8333e5834f39922e02812ce6f83b5d45baedf5a9fff2b127df12955c8fc4015d`,
+  `0e1cf705aaeef04192127bf74e7cbe3bd32cb6e3fecd48a925e4d164d59cccd3`,
+  `b58098e76f2f0f63eac391b325647c76e2c949d135b0b3124b4b00652018c618`,
+  and `65114110dfbb52a0e997ec3af7ffea75763c6ccb1f79fda44c561f5ef99efcc2`.
 - Linux `1.0.96` is live from source commit `06206a534`. Since `1.0.95`
   it stops FTX-1 writes from copying the VFO into memories with AM, preserves
   every radio mode code and reports tone mismatches without stopping the
@@ -2684,6 +2711,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.97` artifact source commit: `8afa979b9`
 - Linux `1.0.96` artifact source commit: `06206a534`
 - Linux `1.0.95` artifact source commit: `f4e9153a8`
 - Linux `1.0.94` artifact source commit: `10315c1b9`
@@ -2713,8 +2741,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.96+96` (macOS `1.0.95`; Windows `1.0.94`;
-  Linux `1.0.96`)
+- Checked-out source version: `1.0.97+97` (macOS `1.0.95`; Windows `1.0.94`;
+  Linux `1.0.97`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -2730,7 +2758,7 @@ Latest public artifacts reported by
 |---|---:|
 | macOS | 1.0.95 |
 | Windows | 1.0.94 |
-| Linux | 1.0.96 |
+| Linux | 1.0.97 |
 
 Windows `1.0.94` artifact:
 
