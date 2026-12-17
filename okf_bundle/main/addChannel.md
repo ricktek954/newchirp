@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T12:11:28Z"
+timestamp: "2026-12-17T14:14:37Z"
 concept_id: main/addChannel
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_addChannel_addChannel
 Adds a channel where the user chooses and opens it in the editor.
 
 ## Source
-Lines 4071–4071 in `main.dart`
+Lines 4072–4072 in `main.dart`
 
 ## Relationships
 

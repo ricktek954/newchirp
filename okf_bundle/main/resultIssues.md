@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T12:11:28Z"
+timestamp: "2026-12-17T14:14:37Z"
 concept_id: main/resultIssues
 language: dart
 ---
@@ -30,7 +30,7 @@ List_resultIssues_resultIssues
 Problems that would stop [result] being stored on the selected radio.
 
 ## Source
-Lines 10982–10982 in `main.dart`
+Lines 10983–10983 in `main.dart`
 
 ## Relationships
 

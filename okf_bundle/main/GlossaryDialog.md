@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T12:11:28Z"
+timestamp: "2026-12-17T14:14:37Z"
 concept_id: main/GlossaryDialog
 language: dart
 ---
@@ -27,7 +27,7 @@ class _GlossaryDialog
 - `createState`
 
 ## Source
-Lines 9180–9185 in `main.dart`
+Lines 9181–9186 in `main.dart`
 
 ## Relationships
 

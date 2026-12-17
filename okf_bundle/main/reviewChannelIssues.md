@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T12:11:28Z"
+timestamp: "2026-12-17T14:14:37Z"
 concept_id: main/reviewChannelIssues
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_reviewChannelIssues_reviewChannelIssues
 Selects [channel] and scrolls to it so its problems can be fixed.
 
 ## Source
-Lines 2882–2882 in `main.dart`
+Lines 2883–2883 in `main.dart`
 
 ## Relationships
 

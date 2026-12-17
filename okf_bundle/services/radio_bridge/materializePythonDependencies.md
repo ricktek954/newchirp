@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:50:25Z"
+timestamp: "2026-12-17T14:13:08Z"
 concept_id: services/radio_bridge/materializePythonDependencies
 language: dart
 ---
@@ -31,7 +31,7 @@ Future_materializePythonDependencies_materializePythonDependencies
 Writes the bundled pyserial wheel into [runtime] (Python imports it from there).
 
 ## Source
-Lines 1265–1265 in `services/radio_bridge.dart`
+Lines 1268–1268 in `services/radio_bridge.dart`
 
 ## Relationships
 

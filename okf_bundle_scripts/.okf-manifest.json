@@ -52,24 +52,46 @@
         "check_private_data"
       ]
     },
-    "check_website_catalog.py": {
-      "path": "check_website_catalog.py",
-      "mtime_ns": 1797159025970364725,
-      "hash": "b5127196cfde339a8145474473f5be759a60ce495cf5e817249fc31b4861f501",
+    "driver_work.py": {
+      "path": "driver_work.py",
+      "mtime_ns": 1797509469839852882,
+      "hash": "e71dd1d06ac8bf8bce2f17d57700ec0458ba78cb3dc8b9c41106d7688d84791b",
       "concept_ids": [
-        "check_website_catalog/candidates",
-        "check_website_catalog/chirp_source",
-        "check_website_catalog/key",
-        "check_website_catalog/load_bridge",
-        "check_website_catalog/main",
-        "check_website_catalog/mislabeled_radios",
-        "check_website_catalog/missing_radios",
-        "check_website_catalog/newchirp_radios",
-        "check_website_catalog/skipped",
-        "check_website_catalog/website_catalog",
-        "check_website_catalog/website_catalog_from_models",
-        "check_website_catalog/website_entry",
-        "check_website_catalog"
+        "driver_work/StoreError",
+        "driver_work/add_event",
+        "driver_work/add_work",
+        "driver_work/connect",
+        "driver_work/digest",
+        "driver_work/display_path",
+        "driver_work/dump",
+        "driver_work/execute",
+        "driver_work/export_markdown",
+        "driver_work/export_roadmap",
+        "driver_work/file_timestamp",
+        "driver_work/find_work_id",
+        "driver_work/get_or_create_radio",
+        "driver_work/item_file_key",
+        "driver_work/main",
+        "driver_work/manufacturer_and_model",
+        "driver_work/migrate_from_sqlite",
+        "driver_work/new_uid",
+        "driver_work/open_promises",
+        "driver_work/persist",
+        "driver_work/print_work_rows",
+        "driver_work/query_work",
+        "driver_work/read_store",
+        "driver_work/rebuild_cache",
+        "driver_work/roadmap_markdown",
+        "driver_work/sanitize_reporter",
+        "driver_work/sanitize_tester",
+        "driver_work/show_work",
+        "driver_work/slug",
+        "driver_work/status_from_ledger",
+        "driver_work/store_records",
+        "driver_work/sync_driver_status",
+        "driver_work/today",
+        "driver_work/work_ref",
+        "driver_work"
       ]
     },
     "export_radio_catalog.py": {
@@ -225,10 +247,36 @@
         "upstream_review"
       ]
     },
+    "newchirp_usb_hid.py": {
+      "path": "newchirp_usb_hid.py",
+      "mtime_ns": 1797516788826714849,
+      "hash": "3263851fb4429fd1ef5cd89e468427e770a0debfe3b81e862156694b337cdc5b",
+      "concept_ids": [
+        "newchirp_usb_hid",
+        "newchirp_usb_hid/port_for",
+        "newchirp_usb_hid/product_for",
+        "newchirp_usb_hid/output_report_length",
+        "newchirp_usb_hid/linux_devices",
+        "newchirp_usb_hid/init",
+        "newchirp_usb_hid/write_report",
+        "newchirp_usb_hid/read_report",
+        "newchirp_usb_hid/close",
+        "newchirp_usb_hid/platform_devices",
+        "newchirp_usb_hid/matches",
+        "newchirp_usb_hid/list_devices",
+        "newchirp_usb_hid/open",
+        "newchirp_usb_hid/write",
+        "newchirp_usb_hid/discard_input",
+        "newchirp_usb_hid/reset_input_buffer",
+        "newchirp_usb_hid/HidError",
+        "newchirp_usb_hid/LinuxHid",
+        "newchirp_usb_hid/HidTransport"
+      ]
+    },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1797509469839852882,
-      "hash": "6fdd2af9ee7fc804f0b0d21c7e373a48f53af7a95134fb909303562f2db53f72",
+      "mtime_ns": 1797516788825714852,
+      "hash": "e3a6b72dec81b80d175811b57485b129d6761e498c3bf2c7d2553aa2b05c5600",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -348,46 +396,24 @@
         "chirp_bridge/SubdeviceExtras"
       ]
     },
-    "driver_work.py": {
-      "path": "driver_work.py",
-      "mtime_ns": 1797509469839852882,
-      "hash": "e71dd1d06ac8bf8bce2f17d57700ec0458ba78cb3dc8b9c41106d7688d84791b",
+    "check_website_catalog.py": {
+      "path": "check_website_catalog.py",
+      "mtime_ns": 1797516788822714863,
+      "hash": "ff4389f7ef022e4fb9f2040ce59d75e32e8a89e9db641f59853fb50e485c3bf5",
       "concept_ids": [
-        "driver_work",
-        "driver_work/today",
-        "driver_work/display_path",
-        "driver_work/sanitize_reporter",
-        "driver_work/sanitize_tester",
-        "driver_work/connect",
-        "driver_work/manufacturer_and_model",
-        "driver_work/get_or_create_radio",
-        "driver_work/add_event",
-        "driver_work/add_work",
-        "driver_work/status_from_ledger",
-        "driver_work/sync_driver_status",
-        "driver_work/print_work_rows",
-        "driver_work/query_work",
-        "driver_work/show_work",
-        "driver_work/export_markdown",
-        "driver_work/open_promises",
-        "driver_work/roadmap_markdown",
-        "driver_work/export_roadmap",
-        "driver_work/work_ref",
-        "driver_work/find_work_id",
-        "driver_work/new_uid",
-        "driver_work/slug",
-        "driver_work/digest",
-        "driver_work/item_file_key",
-        "driver_work/file_timestamp",
-        "driver_work/dump",
-        "driver_work/read_store",
-        "driver_work/rebuild_cache",
-        "driver_work/store_records",
-        "driver_work/persist",
-        "driver_work/migrate_from_sqlite",
-        "driver_work/main",
-        "driver_work/execute",
-        "driver_work/StoreError"
+        "check_website_catalog",
+        "check_website_catalog/chirp_source",
+        "check_website_catalog/load_bridge",
+        "check_website_catalog/newchirp_radios",
+        "check_website_catalog/website_catalog",
+        "check_website_catalog/website_catalog_from_models",
+        "check_website_catalog/key",
+        "check_website_catalog/candidates",
+        "check_website_catalog/website_entry",
+        "check_website_catalog/skipped",
+        "check_website_catalog/missing_radios",
+        "check_website_catalog/mislabeled_radios",
+        "check_website_catalog/main"
       ]
     }
   },
@@ -421,7 +447,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "90714545415439407ad6494bf69933ed01f40c9e33db15cae9651452f146fcd7",
+      "edge_hash": "17983c36c42edb6153b31a8cb469046b71426dd0f71d3f09d91f4c0c8ac90998",
       "enriched": false
     },
     "chirp_bridge/memory_json": {
@@ -501,7 +527,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "357a01a19bd972671906856d2a80f7bd2750ca7937fd985297f3f13d8f797a80",
+      "edge_hash": "0dce7671e4538a30118d011b397d91a3656282f2301c364aa2bc524bee38072f",
       "enriched": false
     },
     "chirp_bridge/radio_from_image": {
@@ -1693,7 +1719,7 @@
       "type": "Function",
       "resource": "check_linux_release_abi.py",
       "render_hash": "stale",
-      "edge_hash": "7090400a60de4dc65acca286d679c3d645d0b0a6d1e10b70e2ec8c27aa2c9d10",
+      "edge_hash": "813a1a00527e5a5075170935663aed48a5f1ec4593cce82a478ca1150c0343b7",
       "enriched": false
     },
     "check_linux_release_abi/main": {
@@ -2759,7 +2785,159 @@
       "render_hash": "stale",
       "edge_hash": "9583dd02c3ef8443b30a57f7faa61d62c67e87ddf20ac0c8cc60d767ef7a90df",
       "enriched": false
+    },
+    "newchirp_usb_hid": {
+      "concept_id": "newchirp_usb_hid",
+      "type": "Module",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "f45b496a177fd8488ef112f0b6696ae375c27524e76290ea26f80a76cc9cb0a8",
+      "enriched": false
+    },
+    "newchirp_usb_hid/port_for": {
+      "concept_id": "newchirp_usb_hid/port_for",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "b42d92c342cd5a7854fb0a7971f171ad05c353117bc176c30ef0a489d4195ca7",
+      "enriched": false
+    },
+    "newchirp_usb_hid/product_for": {
+      "concept_id": "newchirp_usb_hid/product_for",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "f77a1b252b64add9fd8d37ec0468c0e6656349d60ea4f4dccfb9d8890b1a7148",
+      "enriched": false
+    },
+    "newchirp_usb_hid/output_report_length": {
+      "concept_id": "newchirp_usb_hid/output_report_length",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "9663c801b69f3e0575e17dcd344e404d93c6954deaf4062236dc123a7a4c2ce3",
+      "enriched": false
+    },
+    "newchirp_usb_hid/linux_devices": {
+      "concept_id": "newchirp_usb_hid/linux_devices",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "6580fa03d9978a7ce4ba5b756ea604321740549c0bfdba6aa7aa696db6c3346a",
+      "enriched": false
+    },
+    "newchirp_usb_hid/init": {
+      "concept_id": "newchirp_usb_hid/init",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "23fd20bba11bd79a99a6cd2a97b2758e16954cb30f260d5ec86bfc9d86e05f40",
+      "enriched": false
+    },
+    "newchirp_usb_hid/write_report": {
+      "concept_id": "newchirp_usb_hid/write_report",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "85447e42623a26b7ba2bd710cc3519fe267be1f5eb5a6da1365364b9f4a828ae",
+      "enriched": false
+    },
+    "newchirp_usb_hid/read_report": {
+      "concept_id": "newchirp_usb_hid/read_report",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "31d857d08cf72965da01a2bc36a98a623cb56a0758e93adfec9f779a47fc39fa",
+      "enriched": false
+    },
+    "newchirp_usb_hid/close": {
+      "concept_id": "newchirp_usb_hid/close",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "cb4667bf791264f1840d237ac13425222357f7222bccb892770416dbf642f4a4",
+      "enriched": false
+    },
+    "newchirp_usb_hid/platform_devices": {
+      "concept_id": "newchirp_usb_hid/platform_devices",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "6480fff9e7b92de45c6b75fdd667cbea58922210e5be6628261c320a048d59b5",
+      "enriched": false
+    },
+    "newchirp_usb_hid/matches": {
+      "concept_id": "newchirp_usb_hid/matches",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "048b9b8501973db0fd217eed2a0177fb34d3c33f243fbc1c38c5ce9a054d7d80",
+      "enriched": false
+    },
+    "newchirp_usb_hid/list_devices": {
+      "concept_id": "newchirp_usb_hid/list_devices",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "b1631e06b035f19f6b7eef80a6fcbb9084349414e387ba24ea2410d73b359954",
+      "enriched": false
+    },
+    "newchirp_usb_hid/open": {
+      "concept_id": "newchirp_usb_hid/open",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "63136f4e2a7470f517b989ce09fa57409812ca540187fc0d468fc8a205ca800d",
+      "enriched": false
+    },
+    "newchirp_usb_hid/write": {
+      "concept_id": "newchirp_usb_hid/write",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "c16f66b9aa99ed76bfa89bffcf5cd905220753c33c120282b07a74fe93d4bdb9",
+      "enriched": false
+    },
+    "newchirp_usb_hid/discard_input": {
+      "concept_id": "newchirp_usb_hid/discard_input",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "322fa5f8b29b647aab536b44bf91c68ad7f45674bf3324b57f264a8a40178ca2",
+      "enriched": false
+    },
+    "newchirp_usb_hid/reset_input_buffer": {
+      "concept_id": "newchirp_usb_hid/reset_input_buffer",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "5a709ef62754d4f6b8e508bc1b6419cb12b769525d2ec60b294704415bebc2df",
+      "enriched": false
+    },
+    "newchirp_usb_hid/HidError": {
+      "concept_id": "newchirp_usb_hid/HidError",
+      "type": "Class",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "b709703fc388ca42beb3c4bc4d7ef1503beb2e26a3aa89abaa4b5218ebc28649",
+      "enriched": false
+    },
+    "newchirp_usb_hid/LinuxHid": {
+      "concept_id": "newchirp_usb_hid/LinuxHid",
+      "type": "Class",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "b02d9b71b237cc44cd479c5b7068b502a4cf31b6eeaa83b2faa8356de537550e",
+      "enriched": false
+    },
+    "newchirp_usb_hid/HidTransport": {
+      "concept_id": "newchirp_usb_hid/HidTransport",
+      "type": "Class",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "fb80e71ab019adff349050364b4385fd5dc378bc5aa91e8b8b02b3322a553337",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-17T12:11:12Z"
+  "generated_at": "2026-12-17T14:13:10Z"
 }

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T12:11:28Z"
+timestamp: "2026-12-17T14:14:37Z"
 concept_id: main/reviewAllChannelIssues
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_reviewAllChannelIssues_reviewAllChannelIssues
 Lists every channel that needs attention; picking one opens its editor.
 
 ## Source
-Lines 2983–2983 in `main.dart`
+Lines 2984–2984 in `main.dart`
 
 ## Relationships
 

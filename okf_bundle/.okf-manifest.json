@@ -988,8 +988,8 @@
     },
     "services/radio_bridge.dart": {
       "path": "services/radio_bridge.dart",
-      "mtime_ns": 1797159025829365609,
-      "hash": "d6cd68de0c09661efdfec6c56ee6a1305a73148c8f8fe001d8c9790adbf285c4",
+      "mtime_ns": 1797516788820714869,
+      "hash": "196c65d3a62e63cab9515d5b8a7a542fba89c1bfcca6fff20077aaf58a5d604c",
       "concept_ids": [
         "services/radio_bridge/RadioBridge",
         "services/radio_bridge/RadioBridgeException",
@@ -1264,8 +1264,8 @@
     },
     "widgets/radio_model_picker.dart": {
       "path": "widgets/radio_model_picker.dart",
-      "mtime_ns": 1796326878119703554,
-      "hash": "995d1efb27f7d2a30de0ee077681e95345553e38c3da4eeed3762fbff434250d",
+      "mtime_ns": 1797516788820714869,
+      "hash": "2f9bfe64763714368bb1ca6e6806ac9884f507e84ab289609c25b93704d38cdf",
       "concept_ids": [
         "widgets/radio_model_picker/ModelChoice",
         "widgets/radio_model_picker/ModelEntry",
@@ -1300,8 +1300,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1797509488644768197,
-      "hash": "0ec63867f6b968d454b16dec42cc1032992844eecd006847580c91bb6f0664a7",
+      "mtime_ns": 1797516877998400341,
+      "hash": "ae6005c7e8620500ffeca9c53f8189ec958c46c5f7b457ed63b8af7bcb2bc65f",
       "concept_ids": [
         "main",
         "main/WindowCloseListener",
@@ -11955,5 +11955,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-17T12:11:43Z"
+  "generated_at": "2026-12-17T14:14:45Z"
 }
