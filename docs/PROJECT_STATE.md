@@ -205,6 +205,26 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.95` is uploaded from source commit `18fd6d349` (version bump
+  on `d439f6d21`) as a universal, signed, notarized and stapled DMG;
+  `/api/releases/latest?platform=macos` reports it. Since 1.0.94: QYT
+  KT-8900D three power levels; TD-H9 per-channel AM; IC-7100 DV (0x17) and
+  variable-length memory records; DM-32UV write no longer stops when the
+  last zone disappears; FTX-1 post-write "Unknown file format" fixed; VX-5
+  and other Yaesu clone radios recover from an early key press; UV-5RH
+  garbled-echo and TH-UVF8D Ack errors explained; TK-863G KPG-76D block
+  reads; RadioReference CSV import; IC-41S scan skip/TX inhibit; IC-7200
+  named-channel verify; FTX-1 undefined mode codes; UV-K1/UV-K5 no-answer
+  message. Built with the Flutter SDK at `/Volumes/RICKEXT/flutter` (3.47.8),
+  whose pins move `intl`, `matcher` and `meta` patch versions; the
+  committed `pubspec.lock` was left as the Windows build wrote it.
+  Verification: analyzer clean; 299 Flutter tests; 972 Python tests;
+  embedded `1.0.95` / `95`; arm64 and x86_64; CHIRP f28d9202;
+  `check_bundle_drivers.py -B` ok on both runtimes (76 vendors); Gatekeeper
+  accepted DMG and mounted app; notarization
+  `13ec490e-d9b6-476c-b78a-6a5684f0aa55`; local, server and public SHA-256
+  `8efb276fd3820b3a66a1b6836f80c08168b004f2b080455690bd95f42977b1c1`.
+  Ledger item `w-20261217-7bb8`.
 - macOS `1.0.94` is a hotfix uploaded from source commit `05806b6e9` (version
   bump only) as a universal, signed, notarized and stapled DMG;
   `/api/releases/latest?platform=macos` reports it. Since 1.0.93: FTX-1
@@ -2521,7 +2541,7 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.94 |
+| macOS | 1.0.95 |
 | Windows | 1.0.94 |
 | Linux | 1.0.95 |
 

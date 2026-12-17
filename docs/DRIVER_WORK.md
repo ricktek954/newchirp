@@ -1101,6 +1101,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261210-45dc release | released | normal:** macOS 1.0.92 published (IC-7410 write, UV-PRO 0.9.6 writes, live snapshot reopen, DM-32UV TX admit, KG-935G timeout)
   Universal DMG, notarization 5f6ff35e-03d6-4f24-a6d9-ed2e0b40c9aa, SHA-256 d8d65763f5fd9b5886e8730b9f2466b875635c01cd8087ea0ea92ba6f2c14b3d; API reports 1.0.92.
   Source: `release` desktop:e145c910d
+- **#w-20261217-7bb8 release | released | normal:** macOS 1.0.95 published (KT-8900D power, TD-H9 AM, IC-7100 DV, DM-32UV zones, FTX-1 post-write, VX-5 early key, TK-863G, RadioReference CSV)
+  Universal signed, notarized and stapled DMG from source commit 18fd6d349. Notarization 13ec490e-d9b6-476c-b78a-6a5684f0aa55; SHA-256 8efb276fd3820b3a66a1b6836f80c08168b004f2b080455690bd95f42977b1c1, 84009879 bytes; local, server and public hashes match; API reports 1.0.95. check_bundle_drivers -B ok on arm64 and x64 (76 vendors); Gatekeeper accepted DMG and mounted app; 299 Flutter tests, 972 Python tests.
+  Source: `release` desktop:18fd6d349
 
 ### Upstream CHIRP
 
