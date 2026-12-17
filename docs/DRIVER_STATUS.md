@@ -37,6 +37,7 @@ Last updated: 2026-12-17
 | Baofeng 5RX, UV-S9X3, BF-A58S and other `BaofengCommonHT` radios | `drivers/newchirp_baofeng_common_power.py` | Stock CHIRP serial | 5RX/UV-S9X3: power read from byte 14 bit 0 (set = Low), as the official Baofeng UV-5RX CPS 20231124 does (ZIP SHA-256 `4848128a68dcb0d2ddfa54c65ad43591718d8e9e3b62112691ff6cd60926590a`); other radios: an unrecognised value shows as High instead of failing the read (stock crashed logging a nonexistent `_mem.power`); a corrupt tone word (CTCSS not in the standard list, or a DCS index past the table, e.g. 5RX rxtone `0xFF30`) shows as no tone instead of failing the read | 5RX/UV-S9X3 write Low as 1 and High as 0 like the CPS (stock wrote Low as 2, which the CPS reads as High); a channel whose power or tones are not edited keeps its raw power and tone words | Stock CHIRP driver | Experimental compatibility override; CPS-derived, not hardware-confirmed |
 | QYT KT-8900D (and OTGSTUFF OTG Radio V1 alias) | `drivers/newchirp_qyt_kt8900d_power.py` | Stock CHIRP btech serial | Newer three-level radios store Low power as 2; stock offered only High/Low and failed each such channel with "list index out of range" (2026-12-16 report, mailbox UID 1524, MCU VC8192). When any used channel holds 2 the levels are High (0) / Mid (1) / Low (2), the DB25-G encoding and CHIRP issue #9960; otherwise stock High (0) / Low (1). An unknown raw 3 shows as High | Stock path with the chosen list; a channel whose power is not edited keeps its raw value | Stock CHIRP driver | Experimental compatibility override; not hardware-confirmed. Known limitations: a three-level radio with no Low channel still shows Mid as "Low" (stock behaviour); VFO A-D power settings still offer High/Low only |
 | TYT TH-UVF8D | `drivers/newchirp_tyt_uvf8d_ack.py` | Stock CHIRP serial, 9600 | Stock handshake (02 "PROGRAM" -> "PG", 02 -> 32-byte identity, "A" -> "A"); "Ack failed" now names the byte received (or no reply) and the start of the identity, and flags an identity that does not start "TYT-F10" (2026-12-16 report, mailbox UID 1519) | Stock CHIRP driver | Stock CHIRP driver | Diagnostic-only compatibility override; the exchange is unchanged |
+| Ailunce HD2 (V3 firmware) | `drivers/newchirp_ailunce_hd2.py` | Retevis RDTP frames (CRC-16/ARC) over the USB programming cable, 115200 8N1 | Channels, zones, DMR contact/RX group/radio ID/scan list names, offline-tested | Disabled | Information only (model, firmware, zone layout) | Experimental read-only |
 | AnyTone AT-D168UV | `drivers/newchirp_anytone_d168uv.py` | AnyTone D578UV/D878UV serial protocol over STM32 USB serial, 115200 8N1 | Conventional channels and zones; physical read matched CPS v1.07 (8 channels) | Controlled: existing channel records only, CPS write frame recovered statically, offline-tested | Hidden | Experimental; write awaiting owner test |
 | AnyTone AT-D878UVII Plus | `drivers/newchirp_anytone_d878uvii.py` | AnyTone D578UV/D878UV serial protocol, 115200 8N1 | Conventional channels and zones, offline-tested | Disabled | Hidden | Experimental read-only |
 | Quansheng UV-K5 with IJV firmware VN3.x | `drivers/newchirp_uvk5_ijv.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read), 38400 8N1 | 200 channels from IJV's own CHIRP module layout, offline-tested and decoded from an owner's V-N3.60 read; refuses VX3/VS3 and other firmware | Disabled | Hidden | Experimental read-only |
@@ -660,6 +661,51 @@ Last updated: 2026-12-17
 - Hardware validation: none
 - Next milestone: a physical read from an upgraded radio, then a controlled
   single-channel write and read-back before enabling writes
+
+### Ailunce HD2 (V3 firmware)
+
+- Maintained driver: `drivers/newchirp_ailunce_hd2.py` (`Ailunce_HD2`);
+  protocol and field map: `docs/AILUNCE_HD2_PROTOCOL.md`
+- Credit: built from the contributor's MIT-licensed Massi CPS
+  (<https://github.com/massieffect/ailunce-hd2-cps>, commit
+  `735391dc2048feffd106f3fc9eb4b3dd5f7a62bd`; PROTOCOL.md, rdtp.ts,
+  layout.ts, hd2.ts); the driver header credits it and its MIT LICENSE. Ledger item
+  `w-20261201-d219`, mailbox UIDs 1160, 1175, 1186.
+- Transport: RDTP frames (`RDTP` 01 00x7, body length u16 LE, body,
+  CRC-16/ARC low byte first, FF) at 115200 8N1. Handshake `00 00 00 00 01
+  00` + `HD2  ` (32 bytes) + 9-byte read-password field; reads by data type
+  in 1024-byte pages (5 tries x 2.5 s); type-111 end request after every
+  session.
+- Official CPS evidence: `RetevisCps_Client_V1-4-7_X86_20261124134038257.exe`
+  (SHA-256 `a17bb4bd4ea99a4b3f673d01d5cc0fabf1c0159b17162323352a3779be183703`,
+  linked from ailunce.com), static analysis of `CpsHelper.dll`
+  (`HD2Cps`, `RDTP_RRCP_ReadAndWrite`, `HD2ReadUtil`) and
+  `RetevisCps.Model.dll` (`HD2_Channel`, `HD2_Zone`). It corrected three
+  points of the Massi field map: analog bandwidth (1 = 12.5 kHz, 3 = 25 kHz),
+  big-endian CTCSS/DCS words, and the big-endian TX-contact field. With
+  those, the contributor's sample read (SHA-256 `ccef0312...`, kept local)
+  decodes to standard tones on all 199 channels, and names, frequencies and
+  zones match his reference JSON (17 zones, MassiOS layout).
+- Implemented: 3000 channel slots (index-table order as in the CPS), name,
+  RX/TX frequency, FM/NFM/DMR, four power levels as the CPS names them
+  (Extra Low, Low, Middle, High; no wattages), CTCSS/DCS including cross
+  modes, and read-only extras: TX admit, squelch, scan list, color code,
+  time slot, TX contact, RX group list, radio ID, encryption on/off. Stock
+  16-channel zones; MassiOS 32-channel zones are detected and shown. A
+  non-standard tone is listed in the extras instead of being guessed.
+- Not read: settings (passwords), encryption keys, VFO, address book, quick
+  text, alarms, DTMF, FM. A radio with a read password is refused with a
+  message. HD2 V1 firmware (C7000 protocol) is not supported.
+- Read/write policy: read-only (`NEWCHIRP_WRITE_DISABLED`); `sync_out`,
+  `set_memory` and `set_settings` refuse before any radio I/O. Writes stay
+  off until the write acknowledgement and a single-type write are confirmed
+  (the official CPS rewrites every block, re-sending unanswered pages).
+- Driver SHA-256: `f9bb377db9bb67aa6dc01ebf729da4082a29ad3cd2d15ed9a3f9a9c11d18d9aa`
+- Hardware validation: none. The contributor's report covers his own
+  software, not this driver.
+- Next milestone: an owner reads the HD2 with NewChirp and compares
+  channels, tones and zones with the official CPS (E4); then trace a
+  channel/zone-only write before enabling writes.
 
 ### AnyTone AT-D168UV
 
