@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 12:53:01",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:183e5cee4",
+  "item": "w-20261216-8dc3",
+  "occurred_at": "2026-12-17",
+  "summary": "Stock UV-32 handshake error now points '#st ' WaveX status text to Baofeng UV-32 (WaveX)"
+}

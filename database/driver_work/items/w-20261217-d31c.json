@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "Sent:279",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "",
   "title": "Retevis NR40 support (owner sent codeplug and CPS link)",
   "uid": "w-20261217-d31c"

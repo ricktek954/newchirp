@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 12:52:54",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:0f8b45564",
+  "item": "w-20261217-8038",
+  "occurred_at": "2026-12-17",
+  "summary": "Experimental UV-K60 Plus channel write following MH-580; refuses radios whose password block differs; offline-tested"
+}

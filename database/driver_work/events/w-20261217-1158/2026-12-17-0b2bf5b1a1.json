@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 12:35:17",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:6d704b86f",
+  "item": "w-20261217-1158",
+  "occurred_at": "2026-12-17",
+  "summary": "CPS .dat backups open as UV-K10 Pro images (File > Open accepts .dat); .dat export intentionally not offered (would blank settings)"
+}

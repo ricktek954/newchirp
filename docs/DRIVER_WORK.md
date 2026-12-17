@@ -14,7 +14,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### AR8118
 
-- **#w-20261126-044a new_driver | awaiting_user | normal:** Support request: Abbree AR8118
+- **#w-20261126-044a new_driver | fix_committed | normal:** Support request: Abbree AR8118
   Requested via a Baofeng 5RM bug report (no other details). Not in CHIRP (Abbree AR-518/AR-63/AR-730/AR-869 are) and no public CPS found. Asked for label photo/FCC ID, firmware, and the programming software that came with it.
   Source: `email` mailbox:UID 1035
 
@@ -22,7 +22,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### HD2
 
-- **#w-20261201-d219 new_driver | awaiting_user | normal:** Ailunce HD2 stock-firmware driver from contributor's MIT open-source CPS
+- **#w-20261201-d219 new_driver | fix_committed | normal:** Ailunce HD2 stock-firmware driver from contributor's MIT open-source CPS
   Contributor's TypeScript CPS (MIT) reads/writes the full HD2 codeplug on stock V3.1.9 with power-cycle read-back. Protocol documented in PROTOCOL.md (CRC-16/ARC byte-swapped). Plan: protocol layer read-only first, then capture-documented field map.
   Source: `email` mailbox:UID 1160
 
@@ -62,7 +62,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### AT-D168UV
 
-- **#w-20261205-b3b9 new_driver | awaiting_user | normal:** Support the AT-D168UV (read-only first)
+- **#w-20261205-b3b9 new_driver | fix_committed | normal:** Support the AT-D168UV (read-only first)
   Owner offered to test (UID 1266). Shared AnyTone session over STM32 USB serial; D878UV channel/zone map. Evidence: official D168UV CPS 1.07 (address constants), QDMR fb9c96af D168UVCodeplug/AnytoneSTM32Interface. Read-only until a physical read and write/read-back.
   Source: `email` mailbox:UID 1266
 
@@ -320,13 +320,13 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261202-dba0 bug | fix_committed | normal:** iOS Bluetooth: connects as 'walkie-talkie' but radio does not answer the read within 3 s
   iOS app connected to the UV-32 (firmware 0.29, hardware 1.00) Bluetooth module 'walkie-talkie'; Read radio failed: 'did not respond within 3 seconds'. Asked for app version and whether another app ever read it over Bluetooth.
   Source: `mailbox` UID 1194
-- **#w-20261216-8dc3 bug | awaiting_user | normal:** Handshake answered with status text '#st m=0 f=00dda248 rssi='
+- **#w-20261216-8dc3 bug | fix_committed | normal:** Handshake answered with status text '#st m=0 f=00dda248 rssi='
   Windows 1.0.94 COM15: four PROGRAMCOLOR tries without ACK, fifth got a text status line (145.250 MHz). Not stock UV-32 behaviour: other device or modified firmware.
   Source: `email` mailbox:UID 1481
 
 ### UV-32 (WaveX firmware)
 
-- **#w-20261217-1743 new_driver | open | normal:** Baofeng UV-32 (WaveX firmware)
+- **#w-20261217-1743 new_driver | fix_committed | normal:** Baofeng UV-32 (WaveX firmware)
   Source: `email` Sent:1023
 
 ### UV-3R
@@ -545,7 +545,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-980Pro
 
-- **#w-20261217-5d38 new_driver | open | normal:** Hiroyasu IC-980Pro (uses the Abbree AR-8118 software)
+- **#w-20261217-5d38 new_driver | fix_committed | normal:** Hiroyasu IC-980Pro (uses the Abbree AR-8118 software)
   Source: `email` Sent:781
 
 ## Icom
@@ -558,7 +558,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261216-037f enhancement | fix_committed | normal:** Scan skip, TX inhibit (ch 22/23) and narrowband from the CS-41S backup
   Owner compared CHIRP CSV with his ICF: skip blank, data channels 22/23 import as normal simplex, all channels FM. Backup: 0x10 = scan, TX bit 31 = inhibit; 0x08 tracks simplex, not bandwidth.
   Source: `email` mailbox:UID 1479
-- **#w-20261217-0527 enhancement | open | normal:** Enable IC-41S write (CS-41S write capture analysed)
+- **#w-20261217-0527 enhancement | fix_committed | normal:** Enable IC-41S write (CS-41S write capture analysed)
   Source: `email` Sent:973
 - **#58 maintenance | experimental | normal:** Current driver status
   Transport: Legacy Icom clone serial, 9600 8N1. Read: Yes, hardware pending. Write: Yes, experimental. Settings: Hidden. Ledger status: Experimental.
@@ -671,7 +671,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### ID-5200
 
-- **#w-20261217-1ae2 new_driver | open | normal:** Icom ID-5200 support (owner sent .icf clone file)
+- **#w-20261217-1ae2 new_driver | fix_committed | normal:** Icom ID-5200 support (owner sent .icf clone file)
   Source: `email` Sent:224
 
 ## Kenwood
@@ -802,7 +802,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-K60 Plus
 
-- **#w-20261217-8038 enhancement | open | normal:** UV-K60 Plus write support (from KSUN MH-580 software)
+- **#w-20261217-8038 enhancement | fix_committed | normal:** UV-K60 Plus write support (from KSUN MH-580 software)
   Source: `email` Sent:953
 - **#21 maintenance | experimental | normal:** Current driver status
   Transport: MH-580 clone serial, 38400 8N1. Read: Sparse `0x2A00` image, offline-tested. Write: Disabled. Settings: Hidden. Ledger status: Experimental read-only.
@@ -826,7 +826,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### Metis
 
-- **#w-20261203-e693 new_driver | awaiting_user | normal:** Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)
+- **#w-20261203-e693 new_driver | fix_committed | normal:** Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)
   Forum post 2026-11-30: Moonraker and QYT CPS do not run on Linux (Wine). Moonraker's software is QYT KT5500_CPS V22.08.12; handshake = CHIRP MSTRING_KT5000. Read-only profile; needs an owner read.
   Source: `forum` forum:Programming Moonraker Metis (2026-11-30)
 
@@ -1194,9 +1194,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-K10 Pro
 
-- **#w-20261217-1158 enhancement | open | normal:** Import/export Quansheng CPS .dat backups
+- **#w-20261217-1158 enhancement | fix_committed | normal:** Import/export Quansheng CPS .dat backups
   Source: `email` Sent:799
-- **#w-20261202-d1b5 new_driver | awaiting_user | normal:** UV-K10 Pro support request; owner sent CPS 0.57, .dat backup and CSV export
+- **#w-20261202-d1b5 new_driver | fix_committed | normal:** UV-K10 Pro support request; owner sent CPS 0.57, .dat backup and CSV export
   Zip: UV-K10 Pro 0.57.exe, UV-K10 Pro.dat (880640 bytes), channel CSV export, Bluetooth app doc (CN). Not yet analysed; CPS runs only in a VM.
   Source: `email` mailbox:UID 1202
 
@@ -1211,7 +1211,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-K5 (F4HWN 4.x)
 
-- **#w-20261201-726a enhancement | open | normal:** F4HWN v4.3 on UV-K5 is read-only (no profile); egzumer profile refuses it
+- **#w-20261201-726a enhancement | fix_committed | normal:** F4HWN v4.3 on UV-K5 is read-only (no profile); egzumer profile refuses it
   Windows 1.0.80: firmware F4HWN v4.3; stock and unsupported profiles make the image read-only, egzumer refuses the firmware. Needs an F4HWN 4.x profile from F4HWN's own CHIRP module (static REA).
   Source: `email` mailbox:UID 1145
 
@@ -1373,7 +1373,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### RT-950
 
-- **#w-20261217-8b67 enhancement | open | normal:** Enable writes on the stock-firmware RT-950 after a validated write/read-back sequence
+- **#w-20261217-8b67 enhancement | fix_committed | normal:** Enable writes on the stock-firmware RT-950 after a validated write/read-back sequence
   Source: `email` Sent:282
 - **#7 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP-compatible serial, 115200 8N1 + RTS/XON. Read: Yes, designed. Write: Disabled. Settings: Hidden. Ledger status: Experimental.
@@ -1448,7 +1448,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### NR40
 
-- **#w-20261217-d31c new_driver | open | normal:** Retevis NR40 support (owner sent codeplug and CPS link)
+- **#w-20261217-d31c new_driver | fix_committed | normal:** Retevis NR40 support (owner sent codeplug and CPS link)
   Source: `email` Sent:279
 
 ### RA25
@@ -1513,7 +1513,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### RT97L GMRS
 
-- **#99 new_driver | investigating | high:** RT97L GMRS needs its own programming protocol
+- **#99 new_driver | fix_committed | high:** RT97L GMRS needs its own programming protocol
   Windows 1.0.58: RT97L driver gets no ACK even after STX wake-up. Reporter says the GMRS RT97L uses different OEM software and the standard RT97L Custom software cannot connect either. Reporter uploaded the GMRS programming software and a 2048-byte data file through the site file drop.
   Source: `email` INBOX:786; file drops 9-11
 

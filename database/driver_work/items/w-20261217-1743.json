@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "Sent:1023",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "",
   "title": "Baofeng UV-32 (WaveX firmware)",
   "uid": "w-20261217-1743"

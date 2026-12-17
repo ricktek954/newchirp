@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 12:52:53",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:d1f14fbd3",
+  "item": "w-20261201-726a",
+  "occurred_at": "2026-12-17",
+  "summary": "New Quansheng UV-K5 (F4HWN 4.x) profile: hello must start 'F4HWN v4.', read 0x0000-0x1FFF, write channels/settings 0x0000-0x1CFF in 0x80 blocks then reset; offline-tested"
+}

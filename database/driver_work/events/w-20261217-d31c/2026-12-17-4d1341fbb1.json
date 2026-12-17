@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 12:52:59",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:54207df9a",
+  "item": "w-20261217-d31c",
+  "occurred_at": "2026-12-17",
+  "summary": "Read-only Retevis NR40 driver from the official Retevis CPS (RDTP, 115200 8N1) (docs/RETEVIS_NR40_PROTOCOL.md)"
+}
