@@ -59,7 +59,7 @@ Last updated: 2026-11-20
 | Kenwood TK-359 | `drivers/newchirp_kenwood_kpg23.py` | KPG-32D clone serial, 9600 8N2, BIOS INT 14h lines, `PROGRAM`, 8-byte identity checked like the CPS, `S`/`X` blocks at 0x03AC00+offset with sum8 and NAK retry, `Z` + one fill byte for uniform blocks, `E` exit (KPG-32D 1.00 QEMU trace 2026-11-26) | Owner's TK-359s read on hardware (two radios, 20-22 channels, names and frequencies match; TX flags 0x00 and 0x80 both transmit, UIDs 1162/1163); write not yet confirmed on hardware | Experimental (frequency edits of existing channels; changed blocks only) | Hidden | Experimental; first owner write pending |
 | Kenwood TK-863G | `drivers/newchirp_kenwood_tk863g.py` | KPG-76D clone serial, 9600 8N2 with OEM baud fallback | 128 channels + full 32 KiB image, offline-tested | Disabled | Hidden | Experimental read-only |
 | Quansheng TK11 / TK11(8) | Pinned CHIRP `tk11.py` with `drivers/newchirp_tk11_upload.py` | Quansheng framed serial, 38400 8N1 | Stock CHIRP decode; owner read on firmware 5.00.18 | Upload opens its own session like the CPS, checks each block, reboots | Stock CHIRP policy | Stock driver with NewChirp upload fix; write not yet confirmed |
-| Moonraker Metis | `drivers/newchirp_qyt_kt780plus.py` | QYT/btech mobile serial, 9600 8N1, KT-5000 handshake | 200 channels via QYT KT-5000 layout, offline-tested | Disabled | Hidden | Experimental (read-only) |
+| Moonraker Metis | `drivers/newchirp_qyt_kt780plus.py` | QYT/btech mobile serial, 9600 8N1, KT-5000 handshake; KT5500 CPS write sequence | 200 channels via QYT KT-5000 layout; owner read matched the radio | Channels only, 0x0000-0x30FF in CPS 16-byte blocks, offline-tested | Hidden | Experimental (write untested on hardware) |
 | Quansheng UV-K5 family | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Yes, firmware-ID retry | Stock CHIRP policy | Stock CHIRP policy | Experimental |
 | Quansheng UV-K5 with F4HWN firmware v4.x (also the UV-K1 / UV-K5 V3 v4.3.x port) | `drivers/newchirp_uvk5_f4hwn4.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read, 0x051D write), 38400 8N1 | 200 channels + 14 VFOs from F4HWN's own 4.x CHIRP module layout, offline-tested; two owners' F4HWN v4.3 reads decode cleanly | `0x0000-0x1CFF` only (never calibration or `0x1FF2` F4HWN settings), offline-tested | Hidden | Experimental; not hardware-confirmed |
 | Quansheng UV-K1 / UV-K5 V3 (F4HWN 6.3) | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | 1,024 channels + 14 VFOs, offline-tested | Program/configuration region only, offline-tested | Hidden | Experimental |
@@ -514,7 +514,7 @@ Last updated: 2026-11-20
 
 ### QYT KT-780 Plus (VHF 256 channels, UHF 200 channels)
 
-- Driver: `drivers/newchirp_qyt_kt780plus.py` (SHA-256 c8aa178d...),
+- Driver: `drivers/newchirp_qyt_kt780plus.py` (SHA-256 27751005...),
   IDs `QYT_KT-780_Plus_VHF` and `QYT_KT-780_Plus_UHF`. Read-only
   (`NEWCHIRP_WRITE_DISABLED`), radio settings hidden. Ledger
   `w-20261202-fece`; protocol notes in `docs/QYT_KT780PLUS_PROTOCOL.md`.
@@ -2336,18 +2336,35 @@ Last updated: 2026-11-20
 
 ### Moonraker Metis
 
-- Maintained driver: `drivers/newchirp_qyt_kt780plus.py` (`MoonrakerMetis`)
-- Protocol notes: `docs/MOONRAKER_METIS_PROTOCOL.md`
+- Maintained driver: `drivers/newchirp_qyt_kt780plus.py` (`MoonrakerMetis`,
+  SHA-256 `27751005b55f9db03e7741801065042286b8a8e5d4771f3008c74dab1b579da0`)
+- Ledger: `w-20261203-e693`. Protocol notes:
+  `docs/MOONRAKER_METIS_PROTOCOL.md`
 - Evidence: Moonraker's Metis software is QYT KT5500_CPS V22.08.12
-  (sha256 `77e2fa3e...`); its handshake is CHIRP's `MSTRING_KT5000`.
-  Static analysis only.
+  (`KT5500_CPS.exe` sha256
+  `77e2fa3e6521ae438c71c730a6fcbe05208cce32ead6f19d8e25bcc0d052ae8b`,
+  from `MOONRAKER_Metis_PC_Software.rar` sha256
+  `aea856b47dc4ed8470480b77743813b3c4f2fce1dbe21e3d00b542060a33c159`);
+  its handshake is CHIRP's `MSTRING_KT5000`. Write sequence from the CPS
+  write dialog (`FUN_0054c6b0`, `FUN_0054da00`), static analysis only.
+  Owner read through the Web Programmer (mailbox UID 1253, image with
+  `WP9114` at 0x3F70) and confirmation that it matches the radio (UID 1279).
 - Implemented: read of 0x0000-0x3FFF, channels decoded with CHIRP's QYT
-  KT-5000 layout; identification accepted as the CPS does (no `WP9114`
-  requirement) and kept as `metis_ident`.
-- Read/write policy: read-only (`NEWCHIRP_WRITE_DISABLED`); settings hidden.
-- Hardware validation: none.
-- Next milestone: an owner's read compared with the radio, plus the
-  identification bytes, before considering writes.
+  KT-5000 layout; identification accepted as the CPS does and kept as
+  `metis_ident`. Power 0 High, 1 Low (CPS), 2 Mid (radio menu; mapping
+  unconfirmed), 3 shown as High as the CPS does.
+- Read/write policy: experimental channel write. Writes 0x0000-0x30FF as
+  the CPS does (first block `58 00 00 10`+16, then `06 58 AH AL 10`+16,
+  one `06` per block, no retry, stop on the first missing ACK). Refuses an
+  image without `WP9114` at 0x3F70 and a radio whose identification
+  differs from the saved `metis_ident`. Nothing above 0x30FF is written.
+  Settings hidden. Re-encoding the owner's 200 channels changes no byte.
+- Hardware validation: read confirmed by an owner (UID 1279, Web
+  Programmer). Write: none.
+- Known limitations: Mid power mapping and per-level watts unconfirmed;
+  radio settings not editable; Web Programmer profile still read-only.
+- Next milestone: an owner writes one changed channel, power-cycles the
+  radio, and confirms it on the radio and in a fresh read.
 
 ### Quansheng UV-K5 family
 
