@@ -113,6 +113,7 @@ Last updated: 2026-12-17
 | Icom IC-746PRO | `drivers/newchirp_icom_ic746pro.py` | Icom CI-V serial, 9600 8N1 | Stock IC-746 family logic | Stock IC-746 family logic | Stock IC-746 family logic | Experimental model profile |
 | Icom ID-50 | `drivers/newchirp_icom_id50_id52.py` | Icom `IcomCloneFormat3` serial, 9600 8N1 | Yes, physical image verified | Disabled | Hidden | Experimental |
 | Icom ID-52 | `drivers/newchirp_icom_id50_id52.py` | Icom `IcomCloneFormat3` serial, 9600 8N1 | Yes, transport verified | Disabled | Hidden | Experimental |
+| Icom ID-5200 | `drivers/newchirp_icom_id5200.py` | Icom `IcomCloneFormat3` clone over USB, 9600 8N1, raw frames, 32-bit addresses, high-bit transform | 1000 memories + 4 call channels, groups as read-only banks; CS-5200 1.02 map, offline-tested | Disabled | Hidden | Experimental read-only |
 | Icom IC-41S | `drivers/newchirp_ic41s.py` | Legacy Icom clone serial, 9600 8N1 | Yes, hardware pending | Built from the CS-41S write capture (0x0100-0x197F, FB every 8 records); disabled until a NewChirp read works on hardware | Hidden | Experimental |
 | Kenwood TM-D710P / TM-D710GP | `drivers/newchirp_tmd710.py` | CHIRP TM-D710/TM-D710G clone serial | Hardware-read via rear PC port on one TM-D710A | Hardware write succeeded with 8-character names | Stock driver | Identity compatibility; read-back pending |
 | Kenwood TM-V71A/E (clone mode) | `drivers/newchirp_tmv71.py` | MCP-2A clone serial, 8N1 RTS/CTS, probed baud, `0M PROGRAM` + 256-byte `R` blocks to 0x7EFF | Yes, replay-tested | Disabled | Body settings, Sky Command removed | Experimental read-only |
@@ -3564,6 +3565,43 @@ Last updated: 2026-12-17
   validate DTCS, reverse/cross tones, zones, settings, write encoding, and a
   controlled one-channel write/read-back before enabling uploads.
 - Website catalog: must be listed as experimental for both radios.
+
+### Icom ID-5200
+
+- Maintained driver: `drivers/newchirp_icom_id5200.py`; protocol and map in
+  `docs/ICOM_ID5200_PROTOCOL.md`. Ledger item `w-20261217-1ae2`.
+- Models: Icom ID-5200 (A version file seen; the E version uses the same
+  CS-5200 map). Model ID `45 37 00 01`.
+- Device help: connect the radio's USB port and close CS-5200 first.
+- Transport: ID-5100 family Icom clone protocol (`E0`/`E1` identity, `E2`
+  clone out, raw escaped `E4` frames with 32-bit addresses, `E5` end) with
+  the high-bit transform, 9600 8N1, no high-speed switch. The image must be
+  0x3F7C0 bytes and end with `IcomCloneFormat3`; anything else is refused.
+- Implemented: download, 1000 memory channels (frequency, duplex, offset,
+  FM/FM-N/AM/AM-N/DV, tuning step, scan skip, tone modes including TSQL-R,
+  DTCS-R and the four cross modes, repeater/TSQL tones, DTCS code and
+  polarity, D-STAR UR/RPT1/RPT2 and CSQL code, 16-character name), the four
+  call channels, and the 100 memory groups as read-only banks with slot
+  numbers (CS-5200 group and channel chains). CS-5200 `.icf` files open
+  directly. TRAIN1/TRAIN2, Auto step and digital squelch show as read-only
+  extra fields.
+- Read/write policy: read-only (`NEWCHIRP_WRITE_DISABLED`; `set_memory` and
+  `sync_out` refuse). The owner file has only factory channels, so the
+  encoder, byte-8 resolution flags, group and free-list updates and the
+  upload end frame are not verified.
+- Evidence: Icom CS-5200 1.02 `Cs5200_ver102.zip` SHA-256
+  `25fd0b014c51d0ced99a505f290708dc7cdca6437d73e1514b7d348a34200e7b`,
+  `CS5200.exe` SHA-256
+  `42f4c6c215722a107e16371188d653689f3259d30e7f7ebbfd3339ae7753c72f`
+  (static disassembly: channel encoder 0x403F40, decoder 0x402D9B, group
+  builder 0x447F34, frame parser 0x43BEA4, lookup tables 0x5635B0-0x563604);
+  owner CS-5200 file from INBOX UID 410, SHA-256
+  `bec30ad6334ee74a750c1260e7b0dea9cf966b3fe1310a08f5c341d8b6934824`
+  (radio Main CPU 1.10). Offline tests: `test/icom_id5200_driver_test.py`.
+- Hardware validation: none. Static, OEM-file and replay evidence only.
+- Next milestone: a NewChirp download from the owner's radio, then a CS-5200
+  file from a radio programmed with known test channels (see the protocol
+  document) to confirm field encodings before any write work.
 
 ### AnyTone 778UV family
 
