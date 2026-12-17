@@ -56,7 +56,7 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179658544590.7002.9163909071023845956@newchirp.net>`
 - **2026-12-09** Quansheng UV-K5 (F4HWN 4.x) (#w-20261201-726a, enhancement, fix_committed): F4HWN v4.3 (second owner): added the report to the v4.3 request; will say when it is supported
   Ref: `mail:<179683373677.77057.15359302261454636794@newchirp.net>`
-- **2026-12-10** BTECH UV-PRO (#w-20261217-9a3f, enhancement, open): UV-PRO: noted the suggestion to number channels 1-30 like the BTECH app
+- **2026-12-10** BTECH UV-PRO (#w-20261217-9a3f, enhancement, fix_committed): UV-PRO: noted the suggestion to number channels 1-30 like the BTECH app
   Ref: `mail:<179693474568.96007.8189077636802422597@newchirp.net>`
 - **2026-12-12** Quansheng UV-K10 Pro (#w-20261202-d1b5, new_driver, fix_committed): UV-K10 Pro (second owner): will say when writing is ready to test
   Ref: `mail:<179707035854.9230.7662135859484816294@newchirp.net>`
@@ -80,7 +80,7 @@ close it with `--type promise_kept` (done, user told) or
 - Baofeng BF-F8HP-PRO (#w-20261216-d04a, fix_committed, normal): Import RadioReference.com frequency CSV
 - BTECH UV-PRO (#w-20261214-36a3, open, low): Edit channel-group names; read/write every group in one operation
 - BTECH UV-PRO (#w-20261217-7026, open, normal): Copy channels from Frequency Reference lists into a channel group
-- BTECH UV-PRO (#w-20261217-9a3f, open, normal): Show UV-PRO channels as 1-30 to match the BTECH app
+- BTECH UV-PRO (#w-20261217-9a3f, fix_committed, normal): Show UV-PRO channels as 1-30 to match the BTECH app
 - Icom IC-41S (#w-20261216-037f, fix_committed, normal): Scan skip, TX inhibit (ch 22/23) and narrowband from the CS-41S backup
 - Icom IC-41S (#w-20261217-0527, fix_committed, normal): Enable IC-41S write (CS-41S write capture analysed)
 - Kenwood TK-350 (#w-20261127-75b5, fix_committed, normal): Add channels to empty slots (ch121+, 15-channel radio ch16)

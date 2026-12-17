@@ -512,7 +512,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261214-36a3 enhancement | open | low:** Edit channel-group names; read/write every group in one operation
   Reporter requests (UID 1452). Current live driver works one channel group at a time.
   Source: `email` mailbox:UID 1452
-- **#w-20261217-9a3f enhancement | open | normal:** Show UV-PRO channels as 1-30 to match the BTECH app
+- **#w-20261217-9a3f enhancement | fix_committed | normal:** Show UV-PRO channels as 1-30 to match the BTECH app
   Source: `email` Sent:929
 - **#w-20261217-7026 enhancement | open | normal:** Copy channels from Frequency Reference lists into a channel group
   Source: `email` Sent:1000
