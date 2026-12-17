@@ -198,6 +198,40 @@ class UV5RMPlusHandshakeTest(unittest.TestCase):
         self.assertEqual(serial.writes,
                          [magic] * self.compat.HANDSHAKE_RETRIES)
 
+    def test_uv5rh_garbled_echo_explains_the_plug(self):
+        # 2026-12-16 UV-5RH reports, mailbox UIDs 1528/1535: the same
+        # mostly-zero burst answered every PROGRAMBFNORMALU.
+        from chirp import errors
+
+        burst = bytes.fromhex("20 00 48 00 00 00 08 08 00 02 00 10 02 00")
+        replies = []
+        for _attempt in range(self.compat.HANDSHAKE_RETRIES):
+            replies += [bytes((b,)) for b in burst] + [b""]
+        serial = _SequenceSerial(replies)
+        radio = self.radio_module.UV5RH(serial)
+
+        with mock.patch.object(self.compat.time, "sleep"):
+            with self.assertRaisesRegex(errors.RadioError,
+                                        "garbled copy") as caught:
+                self.radio_module._do_ident(radio)
+
+        self.assertIn("plug", str(caught.exception))
+        self.assertIn("was not changed", str(caught.exception))
+        self.assertEqual(serial.writes,
+                         [b"PROGRAMBFNORMALU"] *
+                         self.compat.HANDSHAKE_RETRIES)
+
+    def test_garbled_echo_needs_a_command_sized_zero_burst(self):
+        magic = b"PROGRAMBFNORMALU"
+        garbled = self.compat._looks_like_garbled_echo
+        self.assertTrue(garbled(
+            bytes.fromhex("20 00 00 00 00 08 00 00 00 00 10 00"), magic))
+        self.assertFalse(garbled(b"\x00", magic))
+        self.assertFalse(garbled(b"\x00" * 40, magic))
+        self.assertFalse(garbled(b"#st m=0 f=00dd", magic))
+        self.assertFalse(garbled(bytes.fromhex("e0 4e e0 4e e0 4e e0 4e"),
+                                 magic))
+
     def test_uv32_0x41_reply_is_not_called_v2_firmware(self):
         from chirp import errors
 

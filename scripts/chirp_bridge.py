@@ -2755,11 +2755,14 @@ def live_snapshot_radio(directory, model, image_path):
         return None
     try:
         live_radio = radio_class(None)
-    except AttributeError:
+    except Exception:
         # Drivers such as the FT-991 talk to the radio as soon as they are
         # created, so without a port they stopped on pipe.timeout and the
-        # tab did not reopen (mailbox UID 1395). The snapshot needs only
-        # the driver's features; nothing here talks to the radio.
+        # tab did not reopen (mailbox UID 1395). The FTX-1 refuses a
+        # missing port with a RadioError, which stopped the tab restore and
+        # the check after a write that skipped a channel (mailbox UID
+        # 1529). The snapshot needs only the driver's features; nothing
+        # here talks to the radio.
         live_radio = radio_class.__new__(radio_class)
         live_radio.pipe = None
     radio = headless_live_adapter(live_radio)
@@ -3208,6 +3211,11 @@ def mapping_payload(radio):
 # favourites bank (mailbox UID 1321).
 MULTI_MEMBERSHIP_BANK_MODELS = {"VX3BankModel"}
 
+# Bank models whose list grows and shrinks with the zones in use: zones are
+# numbered without gaps, one empty spare follows the last, and emptying the
+# last zone removes it (DM-32UV).
+GROWING_MAPPING_MODELS = {"DM32UVZoneModel"}
+
 
 def mapping_model_allows_multiple(model):
     from chirp import chirp_common
@@ -3293,15 +3301,19 @@ def apply_mapping_payload(radio, requested_models, active_locations):
         desired = {}
         for key, entry in requested_by_index.items():
             mapping = current_entries.get(key)
-            if mapping is None:
-                raise RuntimeError(
-                    "Bank %s is no longer available; reopen the radio image."
-                    % key
-                )
             requested_locations = [
                 int(location)
                 for location in entry.get("channelLocations", [])
             ]
+            if mapping is None and not requested_locations:
+                # Drivers with a growing zone list (DM-32UV) drop an empty
+                # last zone, and the spare after it, when the channel write
+                # deletes or moves that zone's only channel. An empty entry
+                # for a zone that is gone asks for nothing (mailbox UID 1525).
+                continue
+            # A missing entry that holds channels is looked up again when
+            # its channels are added: the zone it needs may be created by
+            # the zones before it.
             if len(requested_locations) != len(set(requested_locations)):
                 raise RuntimeError(
                     "Bank %s contains a duplicate channel." % entry.get("name")
@@ -3328,7 +3340,11 @@ def apply_mapping_payload(radio, requested_models, active_locations):
             desired[key] = {
                 "mapping": mapping,
                 "locations": locations,
-                "name": str(entry.get("name", mapping.get_name())),
+                "name": str(
+                    entry.get("name", "")
+                    if mapping is None
+                    else entry.get("name", mapping.get_name())
+                ),
             }
 
         if not current_state["multiple"]:
@@ -3360,6 +3376,8 @@ def apply_mapping_payload(radio, requested_models, active_locations):
 
         for key, entry in desired.items():
             mapping = entry["mapping"]
+            if mapping is None:
+                continue
             current_locations = {
                 int(memory.number)
                 for memory in model.get_mapping_memories(mapping)
@@ -3372,6 +3390,14 @@ def apply_mapping_payload(radio, requested_models, active_locations):
 
         for key, entry in desired.items():
             mapping = entry["mapping"]
+            if mapping is None:
+                mapping = _mapping_entries_by_index(model).get(key)
+                if mapping is None:
+                    raise RuntimeError(
+                        "Bank %s is no longer available; reopen the radio "
+                        "image." % key
+                    )
+                entry["mapping"] = mapping
             current_locations = {
                 int(memory.number)
                 for memory in model.get_mapping_memories(mapping)
@@ -3403,8 +3429,14 @@ def apply_mapping_payload(radio, requested_models, active_locations):
                             % (name, limit)
                         ) from exc
 
+        growing = type(model).__name__ in GROWING_MAPPING_MODELS
         for key, entry in desired.items():
             mapping = entry["mapping"]
+            if growing and not entry["locations"]:
+                # An empty entry here is the spare zone, or a zone the write
+                # just removed; naming it would leave a stale name in the
+                # radio's unused zone slot.
+                continue
             if (
                 entry["name"] != display_mapping_name(mapping.get_name())
                 and callable(getattr(mapping, "set_name", None))

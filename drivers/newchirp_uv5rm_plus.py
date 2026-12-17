@@ -78,14 +78,33 @@ def _v2_firmware_error(radio):
         V2_DRIVER_IDS.get(radio.MODEL))
 
 
-def _echo_error(radio):
+def _echo_error(radio, garbled=False):
     return errors.RadioError(
-        "NewChirp is hearing its own programming command back instead of an "
+        "NewChirp is hearing %s instead of an "
         "answer from the %s. That happens when the cable's plug is not all "
         "the way into the radio, or the radio is off. Turn the radio off, "
         "push the plug in firmly until it clicks (the radio's case is "
         "tight, so it takes more force than expected), turn the radio on, "
-        "and read again. The radio was not changed." % radio.MODEL)
+        "and read again. The radio was not changed." % (
+            "a garbled copy of its own programming command" if garbled
+            else "its own programming command back", radio.MODEL))
+
+
+def _looks_like_garbled_echo(data, magic):
+    """A burst about as long as the command, mostly 0x00 with stray bits.
+
+    2026-12-16 UV-5RH reports, mailbox UIDs 1528/1535 (CH340 on COM3):
+    every PROGRAMBFNORMALU drew the same burst at once, e.g. 20 00 48 00
+    00 00 08 08 00 02 00 10 02 00, across reads, writes and six hours. A
+    receive line held low that only twitches while NewChirp transmits is
+    the cable hearing its own command, not the radio (which never sent
+    0x06).
+    """
+    data = bytes(data or b"")
+    if not len(magic) // 2 <= len(data) <= len(magic) + 2:
+        return False
+    return (data.count(0) * 2 >= len(data)
+            and all(bin(byte).count("1") <= 2 for byte in data))
 
 
 def _looks_like_text(data):
@@ -132,6 +151,7 @@ def _do_ident(radio):
     # the user only saw "No response from radio".
     replies = []
     echoed = []
+    garbled = []
     texts = []
     original_sendmagic = baofeng_uv17Pro._sendmagic
     fingerprint = bytes(radio._fingerprint)
@@ -148,6 +168,8 @@ def _do_ident(radio):
             if len(seen) >= ECHO_PREFIX and seen[:ECHO_PREFIX] == bytes(
                     magic[:ECHO_PREFIX]):
                 echoed.append(seen)
+            elif _looks_like_garbled_echo(seen, magic):
+                garbled.append(seen)
             elif _looks_like_text(seen):
                 # 2026-12-15 UV-32 report, mailbox UID 1481: the port sent
                 # "#st m=0 f=00dda248 rssi=" (145.250 MHz status) five times.
@@ -180,6 +202,8 @@ def _do_ident(radio):
         raise _v2_firmware_error(radio)
     if echoed:
         raise _echo_error(radio) from last_error
+    if garbled and len(garbled) == len(replies):
+        raise _echo_error(radio, garbled=True) from last_error
     if texts:
         raise _status_text_error(radio, texts[-1]) from last_error
     raise last_error

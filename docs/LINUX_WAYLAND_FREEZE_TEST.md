@@ -118,3 +118,22 @@ An existing `GDK_BACKEND` is respected, and `NEWCHIRP_WAYLAND=1` keeps the
 native Wayland backend. The startup diagnostics entry records `session` and
 `gdkBackend` on Linux. This covers every Linux package format because they
 all start the same binary.
+
+## Narrowed to NVIDIA (2026-12-17)
+
+Sending every Wayland session to XWayland (1.0.74 to 1.0.96) left HiDPI
+screens unscaled on KDE: Plasma's default "Apply scaling themselves" for X11
+apps draws XWayland windows at 1x, so Flutter text was microscopic on a
+Framework laptop under Kubuntu 26.04 (UID 1523, diagnostics
+`session: wayland`, `gdkBackend: x11`).
+
+`linux/runner/main.cc` now chooses XWayland only when the proprietary NVIDIA
+driver is loaded (`/sys/module/nvidia` or `/proc/driver/nvidia/version`), the
+only setup where the freeze was seen. Other Wayland sessions use native
+Wayland, which scales correctly. `NEWCHIRP_X11=1` forces XWayland on any
+Wayland session; `NEWCHIRP_WAYLAND=1` and an explicit `GDK_BACKEND` still
+win. When XWayland is chosen and `GDK_SCALE` is unset, the runner reads
+`Xft.dpi` and sets `GDK_SCALE` to the nearest whole scale (144 dpi or more
+becomes 2x), so NVIDIA HiDPI laptops are readable too. The decisions live in
+`linux/runner/display_backend.h` and are checked by
+`test/linux_display_backend_test.py`. Not yet run on Linux hardware.
