@@ -46,11 +46,11 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179567561963.92565.1699716391803220003@newchirp.net>`
 - **2026-11-27** Baofeng UV-5RM Pro (#w-20261125-2905, new_driver, hardware_tested): UV-5RM Pro: same fix in the next Windows desktop release; promised to say when it is out
   Ref: `mail:<179579132674.79328.13972046675712673063@newchirp.net>`
-- **2026-11-27** Kenwood TK-350 (#w-20261127-dc5d, enhancement, open): TK-350 DQT/DCS tones: on the list; will say when NewChirp can write them (repeated in Sent 704)
+- **2026-11-27** Kenwood TK-350 (#w-20261127-dc5d, enhancement, fix_committed): TK-350 DQT/DCS tones: on the list; will say when NewChirp can write them (repeated in Sent 704)
   Ref: `mail:<179579130632.79156.3988517437683625866@newchirp.net>`
-- **2026-11-27** Kenwood TK-350 (#w-20261127-75b5, enhancement, open): TK-350 adding channels to empty slots: on the list; Sent 726 promised to say when ready to test (repeated Sent 829)
+- **2026-11-27** Kenwood TK-350 (#w-20261127-75b5, enhancement, fix_committed): TK-350 adding channels to empty slots: on the list; Sent 726 promised to say when ready to test (repeated Sent 829)
   Ref: `mail:<179579130632.79156.3988517437683625866@newchirp.net>`
-- **2026-11-28** Kenwood TK-359 (#w-20261217-8241, enhancement, open): TK-359: adding channels is on the list; Sent 772 says names, turning TX off and adding/deleting channels come later
+- **2026-11-28** Kenwood TK-359 (#w-20261217-8241, enhancement, fix_committed): TK-359: adding channels is on the list; Sent 772 says names, turning TX off and adding/deleting channels come later
   Ref: `mail:<179586177685.69862.9610911932732625331@newchirp.net>`
 - **2026-11-28** Quansheng UV-K5 family (#w-20261128-260c, bug, awaiting_user): UV-K5 firmware V-N3.40: asked for the image and source to add support
   Ref: `mail:<179585295643.19081.15136950110698177322@newchirp.net>`
@@ -119,9 +119,9 @@ close it with `--type promise_kept` (done, user told) or
 - BTECH UV-PRO (#w-20261217-9a3f, open, normal): Show UV-PRO channels as 1-30 to match the BTECH app
 - Icom IC-41S (#w-20261216-037f, fix_committed, normal): Scan skip, TX inhibit (ch 22/23) and narrowband from the CS-41S backup
 - Icom IC-41S (#w-20261217-0527, fix_committed, normal): Enable IC-41S write (CS-41S write capture analysed)
-- Kenwood TK-350 (#w-20261127-75b5, open, normal): Add channels to empty slots (ch121+, 15-channel radio ch16)
-- Kenwood TK-350 (#w-20261127-dc5d, open, normal): DQT (DCS) tone read/write
-- Kenwood TK-359 (#w-20261217-8241, open, normal): TK-359: rename channels, TX off, add and delete channels
+- Kenwood TK-350 (#w-20261127-75b5, fix_committed, normal): Add channels to empty slots (ch121+, 15-channel radio ch16)
+- Kenwood TK-350 (#w-20261127-dc5d, fix_committed, normal): DQT (DCS) tone read/write
+- Kenwood TK-359 (#w-20261217-8241, fix_committed, normal): TK-359: rename channels, TX off, add and delete channels
 - KSUN UV-K60 Plus (#w-20261217-8038, fix_committed, normal): UV-K60 Plus write support (from KSUN MH-580 software)
 - NewChirp Android app (#w-20261210-0aed, open, normal): Save and reopen full radio images (.img) on Android
 - NewChirp Android app (#w-20261217-7519, open, normal): Publish the Android app on Google Play
