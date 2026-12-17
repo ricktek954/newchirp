@@ -16,14 +16,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<H-08JINA1zfhIBgtdI@newchirp.net>`
 - **2026-11-02** Hiroyasu CQ7373 (#w-20261217-92f0, new_driver, open): Added the Hiroyasu CQ7373 to the radio-support request list; Sent 266 says the OEM archive will be inspected
   Ref: `mail:<179361513920.777421.14425965999755224047@newchirp.net>`
-- **2026-11-02** Icom ID-5200 (#w-20261217-1ae2, new_driver, fix_committed): Icom ID-5200: offered to add support once the codeplug format is known (asked for .icf, firmware, method)
-  Ref: `mail:<179361513985.777421.7442973902293590361@newchirp.net>`
 - **2026-11-02** Radtel RT-950 Pro, Bajeton BJ-9000 with nicFW950 (#10, maintenance, hardware_tested): RT-950 Pro/BJ-9000 nicFW950 on Android: promised to send the download link once the Android build was live
   Ref: `mail:<1HlB3TmdVWf9IOfPD0@newchirp.net>`
-- **2026-11-05** Radtel RT-950 (#w-20261217-8b67, enhancement, fix_committed): RT-950 (stock Radtel firmware): will let the owner know when there is a safe write test to try
-  Ref: `mail:<179388103347.2949322.10488829237115155326@newchirp.net>`
-- **2026-11-05** Retevis NR40 (#w-20261217-d31c, new_driver, fix_committed): Retevis NR40: may be possible to add; if evidence is sent it goes in the driver queue
-  Ref: `mail:<179388103253.2949322.5301980848382588379@newchirp.net>`
 - **2026-11-12** Yaesu FTM-7250D (#w-20261217-9fe8, enhancement, open): FTM-7250D: FM-broadcast station names/frequencies recorded as a future feature
   Ref: `mail:<Pmib9-aPYDlYx0FBp4@newchirp.net>`
 - **2026-11-16** NewChirp Android app (#w-20261217-7519, enhancement, open): Said the Android app may go on Google Play; Sent 811 (same owner) promised to announce when it reaches Google Play
@@ -34,8 +28,6 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179508123185.45159.2671269446641428635@newchirp.net>`
 - **2026-11-19** Icom IC-F60V (#w-20261119-dada, new_driver, awaiting_user): IC-F60V: added to the list, promised a read-only driver and then (Sent 556) to say when writing is ready to test
   Ref: `mail:<179512368769.86536.11487167090424115926@newchirp.net>`
-- **2026-11-19** Retevis RT97L GMRS (#99, new_driver, fix_committed): RT97L GMRS: said GMRS support is being worked on from the OEM software; will say when there is a read-only test
-  Ref: `mail:<179508123182.45159.17028160281287127312@newchirp.net>`
 - **2026-11-20** Icom IC-9700 (#w-20261120-8a28, bug, fix_committed): IC-9700 430-band switch fix: promised to say when the update is out
   Ref: `mail:<179516599058.10257.13296998389533343614@newchirp.net>`
 - **2026-11-22** Baofeng UV-5R Mini (#w-20261122-e807, bug, released): UV-5R Mini block-retry fix: promised to say when the release is out
@@ -46,38 +38,18 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179567561963.92565.1699716391803220003@newchirp.net>`
 - **2026-11-27** Baofeng UV-5RM Pro (#w-20261125-2905, new_driver, hardware_tested): UV-5RM Pro: same fix in the next Windows desktop release; promised to say when it is out
   Ref: `mail:<179579132674.79328.13972046675712673063@newchirp.net>`
-- **2026-11-27** Kenwood TK-350 (#w-20261127-dc5d, enhancement, fix_committed): TK-350 DQT/DCS tones: on the list; will say when NewChirp can write them (repeated in Sent 704)
-  Ref: `mail:<179579130632.79156.3988517437683625866@newchirp.net>`
-- **2026-11-27** Kenwood TK-350 (#w-20261127-75b5, enhancement, fix_committed): TK-350 adding channels to empty slots: on the list; Sent 726 promised to say when ready to test (repeated Sent 829)
-  Ref: `mail:<179579130632.79156.3988517437683625866@newchirp.net>`
-- **2026-11-28** Kenwood TK-359 (#w-20261217-8241, enhancement, fix_committed): TK-359: adding channels is on the list; Sent 772 says names, turning TX off and adding/deleting channels come later
-  Ref: `mail:<179586177685.69862.9610911932732625331@newchirp.net>`
 - **2026-11-28** Quansheng UV-K5 family (#w-20261128-260c, bug, awaiting_user): UV-K5 firmware V-N3.40: asked for the image and source to add support
   Ref: `mail:<179585295643.19081.15136950110698177322@newchirp.net>`
 - **2026-11-29** Wouxun KG-UV9PX (#w-20261128-a7f2, enhancement, awaiting_user): KG-UV9PX: would like to add import for the owner's CSV layout (asked for the file and source program)
   Ref: `mail:<179593837577.12769.7908588934676539158@newchirp.net>`
-- **2026-12-01** Abbree AR8118 (#w-20261126-044a, new_driver, fix_committed): Abbree AR-8118: writing is the next step; promised careful test steps when it is ready
-  Ref: `mail:<179617092111.12929.3181724688448355402@newchirp.net>`
-- **2026-12-01** Ailunce HD2 (#w-20261201-d219, new_driver, fix_committed): Ailunce HD2: glad to look at it, start from the contributor's protocol notes (read-only first)
-  Ref: `mail:<179612842009.93805.7454918710751437487@newchirp.net>`
 - **2026-12-01** Baofeng UV-5R Plus (#w-20261201-bf42, bug, awaiting_user): TD-BL-1 Bluetooth with UV-5R Plus on the phone: looking at Bluetooth ACK timing, will say when there is a build to try
   Ref: `mail:<179615064387.82985.5603796018225406431@newchirp.net>`
-- **2026-12-01** Hiroyasu IC-980Pro (#w-20261217-5d38, new_driver, fix_committed): Promised (again, 'as promised') to add the Hiroyasu IC-980Pro to the list
-  Ref: `mail:<179617092111.12929.3181724688448355402@newchirp.net>`
-- **2026-12-01** Quansheng UV-K5 (F4HWN 4.x) (#w-20261201-726a, enhancement, fix_committed): F4HWN v4.3 on UV-K5 (first owner): opened an item to add F4HWN 4.x
-  Ref: `mail:<179612852347.94140.3869301080229849086@newchirp.net>`
 - **2026-12-01** Retevis RT97L GMRS (#99, new_driver, fix_committed): RT97L GMRS (repeat report on 1.0.80): working out the GMRS protocol; will write as soon as there is a read-only version to test
   Ref: `mail:<179612846818.93970.18085143014956371134@newchirp.net>`
-- **2026-12-03** Quansheng UV-K10 Pro (#w-20261202-d1b5, new_driver, fix_committed): UV-K10 Pro: settings and writing come after the read; Quansheng .dat format is on the list; will write again when there is something new to test
-  Ref: `mail:<179631263731.33277.697422218850949364@newchirp.net>`
-- **2026-12-03** Quansheng UV-K10 Pro (#w-20261217-1158, enhancement, fix_committed): Quansheng CPS .dat backup format support is on the list
-  Ref: `mail:<179631263731.33277.697422218850949364@newchirp.net>`
 - **2026-12-03** Radtel RT-950 Pro (#w-20261203-d96b, bug, awaiting_user): nicFW950 owner: attach the UK CB CSV and its format will be looked at
   Ref: `mail:<179631268647.33599.12707730831603536448@newchirp.net>`
 - **2026-12-05** Retevis MA1 model A9305B (#w-20261217-1d9d, enhancement, open): MA1 (A9305B): scan lists shown read-only; editing scan lists in NewChirp will come later
   Ref: `mail:<179646331958.10565.3817764581081336877@newchirp.net>`
-- **2026-12-06** Moonraker Metis (#w-20261203-e693, new_driver, fix_committed): Moonraker Metis: will say when writing is available (repeated Sent 880)
-  Ref: `mail:<179658806152.45136.4877345657125668678@newchirp.net>`
 - **2026-12-06** NewChirp Desktop (#w-20261206-d2f3, enhancement, open): Noted the suggestion to change a channel value directly in the table row
   Ref: `mail:<179655459992.82996.8585676207810414262@newchirp.net>`
 - **2026-12-06** NewChirp Website (#w-20261217-dad3, enhancement, open): Said a public change log would be useful and promised to look at adding one to the website
@@ -90,18 +62,12 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179707035854.9230.7662135859484816294@newchirp.net>`
 - **2026-12-12** Quansheng UV-K5 (F4HWN 4.x) (#w-20261201-726a, enhancement, fix_committed): F4HWN v4.3 (third owner): on the list, will say when ready to test
   Ref: `mail:<179707042509.9640.11418336673510784851@newchirp.net>`
-- **2026-12-13** KSUN UV-K60 Plus (#w-20261217-8038, enhancement, fix_committed): KSUN UV-K60 Plus: writing not built yet; will write back when there is a version to try
-  Ref: `mail:<179714884489.89579.2218256849639929525@newchirp.net>`
 - **2026-12-14** BTECH UV-PRO (#w-20261214-36a3, enhancement, open): UV-PRO: noted editing channel-group names and reading/writing every group in one go as requests
   Ref: `mail:<179726833484.66289.6735315549122601148@newchirp.net>`
 - **2026-12-14** Icom IC-41S (#w-20261217-0527, enhancement, fix_committed): IC-41S: writing still off; will get in touch when it is ready to test
   Ref: `mail:<179726838181.66478.12771561623084536052@newchirp.net>`
-- **2026-12-16** AnyTone AT-D168UV (#w-20261205-b3b9, new_driver, fix_committed): AT-D168UV: controlled write next; will say when the update that allows it is ready
-  Ref: `mail:<179742942511.91281.2150407501233235612@newchirp.net>`
 - **2026-12-16** Baofeng BF-F8HP-PRO (#w-20261216-d04a, enhancement, fix_committed): Promised to email the reporter as soon as the Windows build with RadioReference CSV import is out
   Ref: `mail:<179744350264.87124.5129381489676515518@newchirp.net>`
-- **2026-12-16** Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, new_driver, fix_committed): Said WaveX firmware support for the UV-32 could be added later; added it to the list (no date promised)
-  Ref: `mail:<179744350025.87124.9490428573358682375@newchirp.net>`
 - **2026-12-16** BTECH UV-PRO (#w-20261217-7026, enhancement, open): UV-PRO: copying channels from the Frequency Reference lists into a channel group added to the list of requests
   Ref: `mail:<179742940096.91281.1141347182329521381@newchirp.net>`
 - **2026-12-16** Trivox Trivox (RT-950 Pro rebrand) (#w-20261217-c552, new_driver, open): Trivox: if a read with the RT-950 Pro profile works, will add the Trivox to the list
