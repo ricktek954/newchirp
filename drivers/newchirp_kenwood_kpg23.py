@@ -5,20 +5,23 @@
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 
-"""Experimental read-only drivers for Kenwood KPG-23D/KPG-32D radios.
+"""Experimental drivers for Kenwood KPG-23D/KPG-32D radios (TK-350/TK-359).
 
 Both sessions were traced from the OEM DOS programmers in QEMU (see
 docs/KPG23_PROTOCOL.md).  Channel layouts were checked against files saved by
-the same programmers with known frequencies typed in (2026-11-26):
+the same programmers with known values typed in (2026-11-26, 2026-12-17):
 
-- TK-350 (KPG-23D): 16-byte records from offset 0, RX/TX words in 6.25 kHz
-  steps, four-character name at +8, model/band record ``P350<band>`` at
-  0x0D00.
+- TK-350 (KPG-23D): 16-byte records from offset 0, RX/TX words in 6.25 or
+  5 kHz steps (record byte 13), QT/DQT words at +4/+6, four-character name
+  at +8, model record ``P350<band><type>`` at 0x0D00 (Basic 32ch / Full
+  160ch), Scan bitmap at 0x0D40, group bitmap at 0x0D60.
 - TK-359 (KPG-32D): 32-byte records from 0x3400; each frequency is a flag
-  byte (bit 7 = 6.25 kHz steps, else 5 kHz; bit 0 = step bit 16) and a
-  big-endian 16-bit step count; name at +0x12.
+  byte (bit 0 = step bit 16) and a big-endian 16-bit count of 6.25 kHz
+  steps; QT/DQT words at +0/+6 with their types at +5; name at +0x11 stored
+  last character first; channels in use at 0x050C/0x050D.
 
-Uploads remain disabled until a physical write/read-back is validated.
+Writes follow the traced OEM sessions and stay experimental until an owner
+confirms a write/read-back on a radio.
 """
 
 from __future__ import annotations
@@ -631,37 +634,181 @@ def _channel_record(image, number):
     return bytes(image[offset:offset + CHANNEL_SIZE])
 
 
-def _kpg23_tone(raw):
-    """QT tone word (little-endian) at record +4 (Decode) / +6 (Encode).
+# ---------------------------------------------------------------------------
+# QT/DQT tones.  Both encodings come from files saved by the OEM programmers
+# in QEMU with known values typed in (2026-12-17, docs/KPG23_PROTOCOL.md,
+# "Tones"); tone specs are CHIRP's (mode, value, polarity) tuples as used by
+# chirp_common.split_tone_encode/decode.
 
-    KPG-23D-saved values: e8 c3 = 100.0 Hz (SAMPLE.V1B), 55 c4 = 110.9 Hz
-    and 07 c7 = 179.9 Hz (VARFF.V1B), b8 cb = 300.0 (a bogus entry the CPS
-    showed as 300.0): bits 15-14 set mark CTCSS, bits 13-0 are Hz x 10.
-    FFFF is no tone. Anything else (DQT) is not decoded yet.
+NO_TONE = ("", None, None)
+# KPG-23D: bit 15 of the Decode word is the channel's Signal option
+# (cleared for DTMF or 2-tone), not part of the tone.
+TK350_SIGNAL_BIT = 0x8000
+
+
+def _dtcs_value(code):
+    """CHIRP DTCS code (754) -> its 9-bit octal value (0o754)."""
+    return int(str(int(code)), 8)
+
+
+def _dtcs_code(value):
+    return int("%o" % value)
+
+
+def _reverse12(value):
+    result = 0
+    for bit in range(12):
+        if value & (1 << bit):
+            result |= 1 << (11 - bit)
+    return result
+
+
+def _kpg23_tone(raw, decode=False):
+    """QT/DQT word (little-endian) at record +4 (Decode) / +6 (Encode).
+
+    QT: bits 15-13 = 110, bits 12-0 = Hz x 10 (e8 c3 = 100.0 Hz in
+    SAMPLE.V1B). DQT: bits 15-13 = 111, bit 12 clear, bits 11-0 = the 12
+    bits 1 0 0 c8..c0 (code in octal digits) stored in reverse order,
+    complemented for Inverse. KPG-23D saved D023N 81 ec, D023I 7e e3,
+    D754N 79 e3, D754I 86 ec, D411N 09 e9, D411I f6 e6. FFFF = none.
+    Returns a tone spec, or None for a value NewChirp does not decode.
     """
     word = raw[0] | (raw[1] << 8)
+    if decode:
+        word |= TK350_SIGNAL_BIT
     if word == 0xFFFF:
-        return None
-    if word & 0xC000 == 0xC000:
-        tone = (word & 0x3FFF) / 10.0
+        return NO_TONE
+    if word & 0xF000 == 0xE000:
+        low = word & 0x0FFF
+        polarity = "N" if low & 0x001 else "R"
+        bits = _reverse12(low if polarity == "N" else low ^ 0x0FFF)
+        if bits & 0xE00 != 0x800:
+            return None
+        code = _dtcs_code(bits & 0x1FF)
+        if code not in chirp_common.ALL_DTCS_CODES:
+            return None
+        return ("DTCS", code, polarity)
+    if word & 0xE000 == 0xC000:
+        tone = (word & 0x1FFF) / 10.0
         if tone in chirp_common.TONES:
-            return tone
-    return False
+            return ("Tone", tone, None)
+    return None
 
 
-def _kpg23_tone_word(tone):
-    """QT word for a CTCSS tone in Hz (inverse of _kpg23_tone); FFFF = none."""
-    if tone is None:
+def _kpg23_tone_word(spec):
+    """QT/DQT word for a tone spec (inverse of _kpg23_tone); FFFF = none."""
+    mode, value, polarity = spec
+    if not mode:
         return 0xFFFF
-    if tone not in chirp_common.TONES:
-        raise errors.RadioError("%.1f Hz is not a standard CTCSS tone" % tone)
-    return 0xC000 | int(round(tone * 10))
+    if mode == "Tone":
+        if value not in chirp_common.TONES:
+            raise errors.RadioError(
+                "%.1f Hz is not a standard CTCSS tone" % value)
+        return 0xC000 | int(round(value * 10))
+    if mode == "DTCS":
+        if value not in chirp_common.DTCS_CODES:
+            raise errors.RadioError("DQT code %03i is not supported" % value)
+        low = _reverse12(0x800 | _dtcs_value(value))
+        if polarity == "R":
+            low ^= 0x0FFF
+        return 0xE000 | low
+    raise errors.RadioError("Unsupported tone mode %s" % mode)
+
+
+def _kpg32_tone(word, kind):
+    """KPG-32D tone word with its 2-bit type from record +5.
+
+    Types (bits 1-0 Decode, 3-2 Encode): 00 none, 01 QT, 10 DQT. QT words
+    are Hz x 10 (04 a4 = 118.8); DQT words are 0x0800 | the octal code,
+    bit 15 set for Inverse (08 13 = D023N, 88 13 = D023I, 09 ec = D754N),
+    from files KPG-32D 1.00 saved in QEMU and an owner's TK-359 that
+    KPG-32D displays with the same tones.
+    """
+    if kind == 0:
+        return NO_TONE
+    if kind == 1:
+        tone = word / 10.0
+        if word < 0x1000 and tone in chirp_common.TONES:
+            return ("Tone", tone, None)
+        return None
+    if kind == 2 and word & 0x7E00 == 0x0800:
+        code = _dtcs_code(word & 0x1FF)
+        if code in chirp_common.ALL_DTCS_CODES:
+            return ("DTCS", code, "R" if word & 0x8000 else "N")
+    return None
+
+
+def _kpg32_tone_word(spec, old_word):
+    """(word, type) for a KPG-32D tone spec.
+
+    KPG-32D clears a tone to (old & 0x7000) | 0x8FFF (04 a4 -> 8f ff); a
+    word that was never set stays FF FF.
+    """
+    mode, value, polarity = spec
+    if not mode:
+        return (old_word & 0x7000) | 0x8FFF, 0
+    if mode == "Tone":
+        if value not in chirp_common.TONES:
+            raise errors.RadioError(
+                "%.1f Hz is not a standard CTCSS tone" % value)
+        return int(round(value * 10)), 1
+    if mode == "DTCS":
+        if value not in chirp_common.DTCS_CODES:
+            raise errors.RadioError("DQT code %03i is not supported" % value)
+        return (0x0800 | _dtcs_value(value)
+                | (0x8000 if polarity == "R" else 0)), 2
+    raise errors.RadioError("Unsupported tone mode %s" % mode)
 
 
 def _decode_name(raw):
     value = raw.split(b"\xff", 1)[0].split(b"\x00", 1)[0]
     value = value.strip(b" ")
     return value.decode("ascii", "replace")
+
+
+def _apply_tones(memory, tx_spec, rx_spec, context):
+    """Set CHIRP tone fields; an undecoded value is shown as no tone."""
+    if tx_spec is None or rx_spec is None:
+        LOG.info("%s has a QT/DQT value NewChirp does not decode yet; it is "
+                 "kept unless the channel's tones are changed", context)
+    chirp_common.split_tone_decode(
+        memory, tx_spec or NO_TONE, rx_spec or NO_TONE)
+
+
+def _wanted_tones(memory, tx_off):
+    """(encode, decode) specs for a channel; no encode when TX is off."""
+    tx_spec, rx_spec = chirp_common.split_tone_encode(memory)
+    tx_spec = tuple(tx_spec) if tx_spec[0] else NO_TONE
+    rx_spec = tuple(rx_spec) if rx_spec[0] else NO_TONE
+    if tx_off:
+        tx_spec = NO_TONE
+    return tx_spec, rx_spec
+
+
+VALID_TMODES = ["", "Tone", "TSQL", "DTCS", "Cross"]
+VALID_CROSS_MODES = ["Tone->Tone", "->Tone", "Tone->", "DTCS->", "->DTCS",
+                     "Tone->DTCS", "DTCS->Tone", "DTCS->DTCS"]
+
+# KPG-23D channel tables (files saved in QEMU 2026-12-17):
+#   Model record 0x0D00 "P350" + band + type: band "S" = Sp tune
+#   (327-550 MHz); type 00 = Basic 32ch, 01 = Full 160ch (10 groups of 16).
+#   0x0D40: Scan bitmap, channel n = bit (n-1)%8 of 0x0D40+(n-1)//8,
+#   set = Scn Del; KPG-23D clears it for a new channel and leaves it on
+#   delete. 0x0D60: Full 160ch group bitmap, group g = bit (g-1)%8 of
+#   0x0D60+(g-1)//8, set = Del; KPG-23D clears it when a channel is added to
+#   an empty group and sets it when a group's last channel is deleted.
+TK350_TYPE_OFFSET = 0x0D05
+TK350_TYPES = {0x00: 32, 0x01: 160}
+TK350_SCAN_BITMAP = 0x0D40
+TK350_GROUP_BITMAP = 0x0D60
+TK350_GROUP_SIZE = 16
+# A slot KPG-23D erased: FF words with option byte 13 = E0.
+TK350_BLANK = b"\xff" * 13 + b"\xe0" + b"\xff\xff"
+TK350_SP_TUNE = (327_000_000, 550_000_001)
+
+
+def _bit(image, base, index):
+    return bool(image[base + index // 8] & (1 << (index % 8)))
 
 
 class _KenwoodKPG23Base(
@@ -683,7 +830,9 @@ class _KenwoodKPG23Base(
     _channel_count = MAX_CHANNELS
     _image_name = "KPG-23D"
     _session_open = False
-    _edit_note = "Only existing channels can be edited."
+    _edit_note = (
+        "Channels can be added, edited and deleted as KPG-23D does it, "
+        "including DQT (DCS) tones.")
 
     @classmethod
     def get_prompts(cls):
@@ -720,31 +869,47 @@ class _KenwoodKPG23Base(
         )
         return prompts
 
+    def _image(self):
+        mmap = getattr(self, "_mmap", None)
+        return mmap.get_packed() if mmap is not None else None
+
+    def _tk350_type(self):
+        image = self._image()
+        if image is None or len(image) <= TK350_TYPE_OFFSET:
+            return None
+        return image[TK350_TYPE_OFFSET]
+
+    def _slot_count(self):
+        """Channels the radio's model holds (KPG-23D: Basic 32 / Full 160)."""
+        return TK350_TYPES.get(self._tk350_type(), self._channel_count)
+
     def get_features(self):
         rf = chirp_common.RadioFeatures()
-        rf.memory_bounds = (1, self._channel_count)
+        rf.memory_bounds = (1, self._slot_count())
         rf.has_bank = False
-        rf.has_cross = False
-        rf.has_ctone = False
-        rf.has_dtcs = False
-        rf.has_dtcs_polarity = False
+        rf.has_cross = True
+        rf.has_ctone = True
+        rf.has_dtcs = True
+        rf.has_dtcs_polarity = True
         rf.has_name = True
         rf.has_offset = True
-        rf.has_rx_dtcs = False
+        rf.has_rx_dtcs = True
         rf.has_settings = False
         rf.has_tuning_step = False
         rf.valid_bands = list(VALID_BANDS)
+        image = self._image()
+        if image is not None and image[TK350_MODEL_OFFSET + 4:
+                                       TK350_MODEL_OFFSET + 5] == b"S":
+            # KPG-23D "Sp tune" band: UHF 327-550 MHz (2026-12-17).
+            rf.valid_bands = [TK350_SP_TUNE]
         rf.valid_characters = VALID_CHARS
         rf.valid_duplexes = ["", "+", "-", "off"]
         rf.valid_modes = list(VALID_MODES)
         rf.valid_name_length = 4
-        rf.valid_tmodes = [""]
-        if self._protocol == "kpg23":
-            # TK-350 QT tones are decoded (CTCSS only; see _kpg23_tone).
-            rf.valid_tmodes = ["", "Tone", "TSQL", "Cross"]
-            rf.valid_cross_modes = ["Tone->Tone", "->Tone"]
-            rf.has_ctone = True
-            rf.has_cross = True
+        rf.valid_tmodes = list(VALID_TMODES)
+        rf.valid_cross_modes = list(VALID_CROSS_MODES)
+        rf.valid_dtcs_codes = list(chirp_common.DTCS_CODES)
+        rf.valid_skips = ["", "S"]
         rf.valid_tuning_steps = []
         return rf
 
@@ -791,13 +956,16 @@ class _KenwoodKPG23Base(
             self._mmap.get_packed(), number
         ).hex(" ")
 
-    def get_memory(self, number):
-        if not 1 <= number <= self._channel_count:
+    def _check_number(self, number):
+        if not 1 <= number <= self.get_features().memory_bounds[1]:
             raise errors.InvalidMemoryLocation(
                 "%s channel must be between 1 and %i"
-                % (self.MODEL, self._channel_count)
-            )
-        record = _channel_record(self._mmap.get_packed(), number)
+                % (self.MODEL, self.get_features().memory_bounds[1]))
+
+    def get_memory(self, number):
+        self._check_number(number)
+        image = self._mmap.get_packed()
+        record = _channel_record(image, number)
         memory = chirp_common.Memory()
         memory.number = number
         if record == b"\xff" * CHANNEL_SIZE:
@@ -826,13 +994,18 @@ class _KenwoodKPG23Base(
             )
             return memory
 
-        self._decode_tones(memory, record)
+        _apply_tones(memory, _kpg23_tone(record[6:8]),
+                     _kpg23_tone(record[4:6], decode=True),
+                     "%s channel %i (%s)" % (self.MODEL, number,
+                                             record[4:8].hex()))
+        if _bit(image, TK350_SCAN_BITMAP, number - 1):
+            memory.skip = "S"
+        memory.name = _decode_name(record[8:12])
+        memory.mode = "NFM"
         if tx_word == 0xFFFF:
             # KPG-23D shows these channels with an empty Transmit column.
             memory.duplex = "off"
             memory.offset = 0
-            memory.name = _decode_name(record[8:12])
-            memory.mode = "NFM"
             return memory
         tx_step, tx_anchor = self._tx_step(options)
         tx_frequency = _frequency(tx_word, tx_anchor, tx_step)
@@ -846,8 +1019,6 @@ class _KenwoodKPG23Base(
         else:
             memory.duplex = ""
             memory.offset = 0
-        memory.name = _decode_name(record[8:12])
-        memory.mode = "NFM"
         return memory
 
     @staticmethod
@@ -857,65 +1028,6 @@ class _KenwoodKPG23Base(
     @staticmethod
     def _tx_step(options):
         return _tk350_step(options, TX_STEP_BIT, TX_BASE_450, TX_BASE_450_5K)
-
-    @classmethod
-    def _tone_pair(cls, memory):
-        """(transmit/encode Hz, receive/decode Hz) for a channel; None = no tone.
-
-        Mirrors _decode_tones: Tone = encode only, TSQL = the same tone both
-        ways, Cross "Tone->Tone" = encode rtone / decode ctone, "->Tone" =
-        decode only.
-        """
-        mode = memory.tmode
-        if mode == "":
-            return None, None
-        if mode == "Tone":
-            return memory.rtone, None
-        if mode == "TSQL":
-            return memory.ctone, memory.ctone
-        if mode == "Cross" and memory.cross_mode == "Tone->Tone":
-            return memory.rtone, memory.ctone
-        if mode == "Cross" and memory.cross_mode == "->Tone":
-            return None, memory.ctone
-        raise errors.RadioError(
-            "%s channels support CTCSS tones only (Tone, TSQL, or Cross "
-            "Tone->Tone / ->Tone)" % cls.MODEL)
-
-    @staticmethod
-    def _decode_tones(memory, record):
-        decode = _kpg23_tone(record[4:6])   # receive (QT decode)
-        encode = _kpg23_tone(record[6:8])   # transmit (QT encode)
-        if decode is False or encode is False:
-            LOG.info("TK-350 channel %i has a QT/DQT value NewChirp does "
-                     "not decode yet (%s)", memory.number, record[4:8].hex())
-            decode = None if decode is False else decode
-            encode = None if encode is False else encode
-        if encode and decode and encode == decode:
-            memory.tmode = "TSQL"
-            memory.ctone = memory.rtone = encode
-        elif encode and decode:
-            memory.tmode = "Cross"
-            memory.cross_mode = "Tone->Tone"
-            memory.rtone, memory.ctone = encode, decode
-        elif encode:
-            memory.tmode = "Tone"
-            memory.rtone = encode
-        elif decode:
-            memory.tmode = "Cross"
-            memory.cross_mode = "->Tone"
-            memory.ctone = decode
-
-    def _check_edit(self, memory):
-        """Only existing channels can be edited until more is traced."""
-        if memory is None:
-            raise errors.RadioError("%s channel edit is missing" % self.MODEL)
-        current = self.get_memory(memory.number)
-        if current.empty or memory.empty:
-            raise errors.RadioError(
-                "Adding or deleting %s channels is disabled until the CPS's "
-                "channel tables are traced; edit existing channels only."
-                % self.MODEL)
-        return current
 
     @staticmethod
     def _tx_frequency(memory):
@@ -927,21 +1039,99 @@ class _KenwoodKPG23Base(
             return None
         return memory.freq
 
+    def _check_band(self, memory, tx, current):
+        """New or changed frequencies must be in the radio's band.
+
+        Values already in the radio (an owner's out-of-band test channel)
+        stay editable, as before.
+        """
+        kept = set()
+        if not current.empty:
+            kept = {current.freq, self._tx_frequency(current)}
+        for frequency in (memory.freq, tx):
+            if frequency is None or frequency in kept:
+                continue
+            if not any(low <= frequency < high
+                       for low, high in self.get_features().valid_bands):
+                raise errors.RadioError(
+                    "%.4f MHz is outside the %s's band"
+                    % (frequency / 1e6, self.MODEL))
+
+    def _used_channels(self):
+        image = self._mmap.get_packed()
+        return [number for number in range(1, self._slot_count() + 1)
+                if _channel_record(image, number)[0:2] != b"\xff\xff"]
+
+    def _set_bit(self, base, index, value):
+        offset = base + index // 8
+        byte = self._mmap.get_packed()[offset]
+        mask = 1 << (index % 8)
+        new = (byte | mask) if value else (byte & ~mask & 0xFF)
+        if new != byte:
+            self._mmap[offset] = bytes((new,))
+
+    def _group_is_empty(self, group):
+        first = group * TK350_GROUP_SIZE + 1
+        image = self._mmap.get_packed()
+        return all(_channel_record(image, number)[0:2] == b"\xff\xff"
+                   for number in range(first, first + TK350_GROUP_SIZE))
+
+    def _delete(self, number):
+        if self._used_channels() == [number]:
+            raise errors.RadioError(
+                "The %s must keep at least one channel." % self.MODEL)
+        offset = (number - 1) * CHANNEL_SIZE
+        # KPG-23D: the record goes back to its erased form; the Scan bit is
+        # left alone; an emptied group is set to Del (Full 160ch only).
+        self._mmap[offset] = TK350_BLANK
+        if self._tk350_type() == 0x01:
+            group = (number - 1) // TK350_GROUP_SIZE
+            if self._group_is_empty(group):
+                self._set_bit(TK350_GROUP_BITMAP, group, True)
+
     def set_memory(self, memory):
-        current = self._check_edit(memory)
-        offset = (memory.number - 1) * CHANNEL_SIZE
-        wanted = self._tone_pair(memory)
-        if wanted != self._tone_pair(current):
+        if memory is None:
+            raise errors.RadioError("%s channel edit is missing" % self.MODEL)
+        self._check_number(memory.number)
+        number = memory.number
+        current = self.get_memory(number)
+        if memory.empty:
+            if not current.empty:
+                self._delete(number)
+            return
+        tx = self._tx_frequency(memory)
+        self._check_band(memory, tx, current)
+        offset = (number - 1) * CHANNEL_SIZE
+        model_type = self._tk350_type()
+        new = current.empty
+        if new:
+            if model_type not in TK350_TYPES:
+                raise errors.RadioError(
+                    "This %s image has an unknown model type (%s at 0x0D05); "
+                    "edit existing channels only." % (
+                        self.MODEL, "none" if model_type is None
+                        else "%02X" % model_type))
+            group = (number - 1) // TK350_GROUP_SIZE
+            group_was_empty = (model_type == 0x01
+                               and self._group_is_empty(group))
+            self._mmap[offset] = TK350_BLANK
+
+        wanted = _wanted_tones(memory, tx is None)
+        if new or wanted != _wanted_tones(current, current.duplex == "off"):
             # Only rewrite the QT words when the tones really changed, so an
-            # undecoded DQT value survives a frequency-only edit.
+            # undecoded value survives a frequency-only edit. The Decode
+            # word keeps its Signal bit (bit 15).
             encode, decode = wanted
+            old_decode = struct.unpack(
+                "<H", self._mmap.get_packed()[offset + 4:offset + 6])[0]
+            decode_word = ((_kpg23_tone_word(decode) & ~TK350_SIGNAL_BIT)
+                           | (old_decode & TK350_SIGNAL_BIT))
             self._mmap[offset + 4] = struct.pack(
-                "<HH", _kpg23_tone_word(decode), _kpg23_tone_word(encode))
+                "<HH", decode_word, _kpg23_tone_word(encode))
         options = self._mmap.get_packed()[offset + STEP_OPTION_OFFSET]
         rx_word, rx_625 = _tk350_word(
             memory.freq, bool(options & RX_STEP_BIT),
             RX_BASE_450, RX_BASE_450_5K)
-        tx = self._tx_frequency(memory)
         tx_word, tx_625 = 0xFFFF, bool(options & TX_STEP_BIT)
         if tx is not None:
             tx_word, tx_625 = _tk350_word(
@@ -957,9 +1147,20 @@ class _KenwoodKPG23Base(
             TX_STEP_BIT if tx_625 else 0)
         self._mmap[offset] = struct.pack("<HH", rx_word, tx_word)
         self._mmap[offset + STEP_OPTION_OFFSET] = bytes([options])
-        # Names: four characters, space padded like KPG-23D ("CH1 ").
-        name = (memory.name or "").upper()[:4].ljust(4)
-        self._mmap[offset + 8] = name.encode("ascii", "replace")
+        # Names: four characters, space padded ("CH1 "). A new channel with
+        # no name gets KPG-23D's default, the channel number in its group
+        # right-aligned in three places ("  4 ", " 12 ").
+        name = (memory.name or "").strip().upper()[:4]
+        if new and not name:
+            shown = (number - 1) % TK350_GROUP_SIZE + 1 if (
+                model_type == 0x01) else number
+            self._mmap[offset + 8] = ("%3d " % shown).encode("ascii")
+        elif new or name != current.name.upper():
+            self._mmap[offset + 8] = name.ljust(4).encode("ascii", "replace")
+        if new or (memory.skip == "S") != (current.skip == "S"):
+            self._set_bit(TK350_SCAN_BITMAP, number - 1, memory.skip == "S")
+        if new and group_was_empty:
+            self._set_bit(TK350_GROUP_BITMAP, group, False)
 
 
 @directory.register
@@ -989,6 +1190,19 @@ class KenwoodTK350Radio(_KenwoodKPG23Base):
     _exit_command = b""
 
 
+# KPG-32D channel bookkeeping (files saved in QEMU 2026-12-17):
+#   0x050C / 0x050D: lowest / highest channel in use. The radio uses
+#   channels up to 0x050D only (an owner's TK-359 with 0x050D = 3 showed
+#   three channels although 20 records were filled). KPG-32D recomputes both
+#   whenever a channel is edited, added or deleted; gaps are allowed.
+#   Deleted record: FF*5 F3 7F FF*25. New record: see TK359_NEW.
+TK359_RANGE_OFFSET = 0x050C
+TK359_DELETED = b"\xff" * 5 + b"\xf3\x7f" + b"\xff" * 25
+TK359_NEW = (b"\xff\xff\xe6\xff\xff\xf0\xff\xff\xff\xff\x80\x1f"
+             + b"\xff" * 5 + b"\xff" * 4 + b"\x01" + b"\xff" * 10)
+TK359_TX_ON = 0x08       # RX flag bit 3: cleared by KPG-32D for TX off
+
+
 @directory.register
 class KenwoodTK359Radio(_KenwoodKPG23Base):
     """Kenwood TK-359 stored by the Kenwood KPG-32D programmer."""
@@ -1000,8 +1214,8 @@ class KenwoodTK359Radio(_KenwoodKPG23Base):
     # images byte-identical. Only blocks changed since the read are sent.
     NEWCHIRP_WRITE_DISABLED = False
     _edit_note = (
-        "Only the receive and transmit frequencies of existing channels can "
-        "be changed; names and TX off stay as read.")
+        "Channels can be added, renamed, edited (including TX off and "
+        "QT/DQT tones) and deleted as KPG-32D does it.")
     # KPG-32D 1.00: 9600 8N2 (INT 14h init E7), PROGRAM/06, 02 -> 8-byte
     # identity checked back to front ("P0359" + band + 81), 06/06, then
     # S 03 <hi+AC> <lo> 80 -> X <same> + 128 bytes + sum8, 06/06, E/06.
@@ -1014,26 +1228,35 @@ class KenwoodTK359Radio(_KenwoodKPG23Base):
 
     # KPG-32D channel records (checked 2026-11-26 against SAMPLE.FDT, a
     # TK-259 file showing 150/151/152 MHz, and a TK-359 450-470 MHz file
-    # saved by KPG-32D with 460.0125/465.000 and 455.500/455.500 typed in):
-    #   +0x02 RX flag, +0x03 RX step count (big-endian)
-    #   +0x08 TX step count (big-endian), +0x0A TX flag
-    #   +0x11 name, 4 bytes stored last character first (a real TK-359
-    #   holds "OPEN" as "NEPO"; mailbox UID 1054, 2026-11-28)
-    # Steps are 6.25 kHz; RX flag bit 0 = step bit 16. Flag bit 7 is not a
-    # step-size bit: two owners' TK-359s (mailbox UIDs 1054, 1093) store
-    # RX/TX words with it clear that only decode in band at 6.25 kHz
-    # (460.100/460.000, 450.100/450.000, 469.900/470.000 test pairs). Its
-    # meaning is unknown, so writes leave the flag bytes as read.
+    # saved by KPG-32D with 460.0125/465.000 and 455.500/455.500 typed in;
+    # tones, TX off and names checked 2026-12-17):
+    #   +0x00 Decode word, +0x05 tone types (bits 1-0 Decode, 3-2 Encode),
+    #   +0x06 Encode word (see _kpg32_tone)
+    #   +0x02 RX flag (bit 0 = step bit 16, bit 3 = TX on), +0x03 RX step
+    #   count (big-endian)
+    #   +0x08 TX step count (big-endian, FFFF = TX off), +0x0A TX flag
+    #   +0x11 name, 4 bytes stored last character first, FF after a short
+    #   name (a real TK-359 holds "OPEN" as "NEPO"; KPG-32D "XY" as FF FF
+    #   "YX")
+    # Steps are 6.25 kHz. Flag bit 7 is not a step-size bit: two owners'
+    # TK-359s (mailbox UIDs 1054, 1093) store RX/TX words with it clear
+    # that only decode in band at 6.25 kHz. Its meaning is unknown, so
+    # writes leave the flag bytes as read.
     CHANNEL_BASE = 0x3400
     RECORD_SIZE = 0x20
     NAME_OFFSET = 0x11
     NAME_LENGTH = 4
+
+    def _slot_count(self):
+        return self._channel_count
 
     def get_features(self):
         rf = super().get_features()
         # CHIRP treats the upper edge as exclusive for TX, so it refused the
         # 469.900/470.000 MHz test pair a TK-359 holds (mailbox UID 1196).
         rf.valid_bands = [(406_000_000, 470_000_001)]
+        # KPG-32D's scan list is not traced yet.
+        rf.valid_skips = [""]
         return rf
 
     def _record(self, number):
@@ -1051,11 +1274,12 @@ class KenwoodTK359Radio(_KenwoodKPG23Base):
             steps |= 0x10000
         return steps * 6_250
 
+    @staticmethod
+    def _tx_is_off(record):
+        return record[8:10] == b"\xff\xff" or not record[2] & TK359_TX_ON
+
     def get_memory(self, number):
-        if not 1 <= number <= self._channel_count:
-            raise errors.InvalidMemoryLocation(
-                "%s channel must be between 1 and %i"
-                % (self.MODEL, self._channel_count))
+        self._check_number(number)
         record = self._record(number)
         memory = chirp_common.Memory()
         memory.number = number
@@ -1071,18 +1295,27 @@ class KenwoodTK359Radio(_KenwoodKPG23Base):
                      self.MODEL, number, memory.freq)
             memory.empty = True
             return memory
-        tx_frequency = memory.freq
-        if record[8:11] != b"\xff\xff\xff":
-            tx_frequency = self._kpg32_frequency(
-                record[10], (record[8] << 8) | record[9], False)
         band_low, band_high = self.get_features().valid_bands[0]
-        if not band_low <= tx_frequency <= band_high:
+        if self._tx_is_off(record):
             memory.duplex = "off"
             memory.offset = 0
         else:
-            offset = tx_frequency - memory.freq
-            memory.duplex = "+" if offset > 0 else "-" if offset < 0 else ""
-            memory.offset = abs(offset)
+            tx_frequency = self._kpg32_frequency(
+                record[10], (record[8] << 8) | record[9], False)
+            if not band_low <= tx_frequency <= band_high:
+                memory.duplex = "off"
+                memory.offset = 0
+            else:
+                offset = tx_frequency - memory.freq
+                memory.duplex = ("+" if offset > 0
+                                 else "-" if offset < 0 else "")
+                memory.offset = abs(offset)
+        types = record[5]
+        _apply_tones(
+            memory,
+            _kpg32_tone((record[6] << 8) | record[7], (types >> 2) & 0x03),
+            _kpg32_tone((record[0] << 8) | record[1], types & 0x03),
+            "%s channel %i (%s)" % (self.MODEL, number, record[0:8].hex()))
         raw_name = record[self.NAME_OFFSET:self.NAME_OFFSET + self.NAME_LENGTH]
         name = bytearray()
         for byte in reversed(raw_name):
@@ -1102,29 +1335,86 @@ class KenwoodTK359Radio(_KenwoodKPG23Base):
                 "KPG-32D encoding for 5 kHz channels is not traced yet")
         return flag, frequency // 6_250
 
+    def _used_channels(self):
+        return [number for number in range(1, self._channel_count + 1)
+                if self._record(number)[2:5] != b"\xff\xff\xff"]
+
+    def _store(self, number, record):
+        """Write a changed record and KPG-32D's in-use range (0x050C/D)."""
+        if bytes(record) == self._record(number):
+            return
+        offset = self.CHANNEL_BASE + (number - 1) * self.RECORD_SIZE
+        self._mmap[offset] = bytes(record)
+        used = self._used_channels()
+        self._mmap[TK359_RANGE_OFFSET] = bytes((min(used), max(used)))
+
     def set_memory(self, memory):
-        current = self._check_edit(memory)
-        if (memory.name or "").strip() != current.name:
-            raise errors.RadioError(
-                "Renaming TK-359 channels is disabled until the name length "
-                "is confirmed on a radio; change frequencies only.")
-        record = bytearray(self._record(memory.number))
+        if memory is None:
+            raise errors.RadioError("%s channel edit is missing" % self.MODEL)
+        self._check_number(memory.number)
+        number = memory.number
+        current = self.get_memory(number)
+        if memory.empty:
+            if current.empty:
+                return
+            if self._used_channels() == [number]:
+                raise errors.RadioError(
+                    "The %s must keep at least one channel." % self.MODEL)
+            self._store(number, TK359_DELETED)
+            return
+        tx = self._tx_frequency(memory)
+        self._check_band(memory, tx, current)
+        new = current.empty
+        record = bytearray(TK359_NEW if new else self._record(number))
+
         rx_flag, rx_steps = self._kpg32_encode(memory.freq, record[2])
         rx_flag = (rx_flag & 0xFE) | ((rx_steps >> 16) & 0x01)
-        record[2:5] = bytes((rx_flag, (rx_steps >> 8) & 0xFF, rx_steps & 0xFF))
-        tx = self._tx_frequency(memory)
+        record[3:5] = bytes(((rx_steps >> 8) & 0xFF, rx_steps & 0xFF))
         if tx is None:
-            raise errors.RadioError(
-                "Turning TX off on a TK-359 channel is disabled until the "
-                "KPG-32D encoding for it is confirmed.")
-        tx_flag, tx_steps = self._kpg32_encode(tx, record[10])
-        record[8:10] = bytes(((tx_steps >> 8) & 0xFF, tx_steps & 0xFF))
-        record[10] = tx_flag
+            if not self._tx_is_off(record) or new:
+                # KPG-32D: TX count FFFF, RX flag bit 3 cleared, no Encode
+                # type, Encode word (old & 0x7000) | 0x0FFF; TX flag kept.
+                old_encode = (record[6] << 8) | record[7]
+                record[8:10] = b"\xff\xff"
+                encode = (old_encode & 0x7000) | 0x0FFF
+                record[6:8] = bytes((encode >> 8, encode & 0xFF))
+                record[5] &= 0xF3
+            rx_flag &= ~TK359_TX_ON & 0xFF
+        else:
+            tx_flag, tx_steps = self._kpg32_encode(tx, record[10])
+            record[8:10] = bytes(((tx_steps >> 8) & 0xFF, tx_steps & 0xFF))
+            record[10] = 0x80 if tx_flag == 0xFF else tx_flag
+            rx_flag |= TK359_TX_ON
+        record[2] = rx_flag
         if (self._kpg32_frequency(record[2], (record[3] << 8) | record[4],
                                   record[2] & 0x01) != memory.freq or
-                self._kpg32_frequency(record[10], (record[8] << 8) | record[9],
-                                      False) != tx):
+                (tx is not None and self._kpg32_frequency(
+                    record[10], (record[8] << 8) | record[9], False) != tx)):
             raise errors.RadioError(
-                "TK-359 cannot store RX %i / TX %i Hz" % (memory.freq, tx))
-        offset = self.CHANNEL_BASE + (memory.number - 1) * self.RECORD_SIZE
-        self._mmap[offset] = bytes(record)
+                "TK-359 cannot store RX %i / TX %s Hz" % (memory.freq, tx))
+
+        wanted = _wanted_tones(memory, tx is None)
+        if new or wanted != _wanted_tones(current, current.duplex == "off"):
+            encode, decode = wanted
+            word, kind = _kpg32_tone_word(
+                decode, (record[0] << 8) | record[1])
+            record[0:2] = bytes((word >> 8, word & 0xFF))
+            types = (record[5] & 0xFC) | kind
+            if tx is not None:
+                word, kind = _kpg32_tone_word(
+                    encode, (record[6] << 8) | record[7])
+                record[6:8] = bytes((word >> 8, word & 0xFF))
+                types = (types & 0xF3) | (kind << 2)
+            record[5] = types
+
+        # KPG-32D's default name for a new channel is the number followed by
+        # a space, right-aligned in three places (" 3 ", "12 ", "108 ").
+        name = (memory.name or "").strip().upper()[:self.NAME_LENGTH]
+        if new and not name:
+            name = ("%2d " % number)[:self.NAME_LENGTH]
+        if new or name != current.name.upper():
+            raw = bytearray(b"\xff" * self.NAME_LENGTH)
+            for index, char in enumerate(name):
+                raw[self.NAME_LENGTH - 1 - index] = ord(char)
+            record[self.NAME_OFFSET:self.NAME_OFFSET + self.NAME_LENGTH] = raw
+        self._store(number, record)

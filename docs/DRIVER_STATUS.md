@@ -57,8 +57,8 @@ Last updated: 2026-12-17
 | Kenwood TS-2000 | `drivers/newchirp_ts2000.py` | Kenwood live CAT serial, 9600 8N1 + RTS | Yes | Yes, longer write timeout | Standard | Hardware read verified; write retest pending |
 | Kenwood TH-D75 | `drivers/newchirp_thd75.py` | Kenwood clone CAT serial, 9600-57,600 baud | Yes, echo-tolerant | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Kenwood TK-3401D | `drivers/newchirp_kenwood_tk3401d.py` | KPG-171D clone serial, 9600 then 19200 baud | Yes, provisional record scan | Disabled | Hidden | Experimental |
-| Kenwood TK-350 | `drivers/newchirp_kenwood_kpg23.py` | KPG-23D clone serial, 4800 8N2, DTR on and RTS only while sending (BIOS INT 14h), 6-byte identity, 28 × 128-byte blocks from 0xF000, no exit command (KPG-23D 1.01 QEMU trace 2026-11-26) | Yes; owner's TK-350 reads 120 channels, 116 matching his UK 70 cm plan exactly (2026-11-26) | Experimental: traced KPG-23D write, existing channels only; owner's 1.0.76 writes completed on the radio (2026-11-27), 5 kHz channel encoding fixed after, awaiting a read-back of the fix | Hidden | Experimental |
-| Kenwood TK-359 | `drivers/newchirp_kenwood_kpg23.py` | KPG-32D clone serial, 9600 8N2, BIOS INT 14h lines, `PROGRAM`, 8-byte identity checked like the CPS, `S`/`X` blocks at 0x03AC00+offset with sum8 and NAK retry, `Z` + one fill byte for uniform blocks, `E` exit (KPG-32D 1.00 QEMU trace 2026-11-26) | Owner's TK-359s read on hardware (two radios, 20-22 channels, names and frequencies match; TX flags 0x00 and 0x80 both transmit, UIDs 1162/1163); write not yet confirmed on hardware | Experimental (frequency edits of existing channels; changed blocks only) | Hidden | Experimental; first owner write pending |
+| Kenwood TK-350 | `drivers/newchirp_kenwood_kpg23.py` | KPG-23D clone serial, 4800 8N2, DTR on and RTS only while sending (BIOS INT 14h), 6-byte identity, 28 × 128-byte blocks from 0xF000, no exit command (KPG-23D 1.01 QEMU trace 2026-11-26) | Yes; owner's TK-350 reads 120 channels, 116 matching his UK 70 cm plan exactly (2026-11-26) | Experimental: traced KPG-23D write; since 2026-12-17 add/delete channels (Basic 32 / Full 160), QT/DQT tones, Scan Del, from KPG-23D-saved files (not yet on a radio); owner's 1.0.76 writes completed on the radio (2026-11-27), 5 kHz channel encoding fixed after, awaiting a read-back of the fix | Hidden | Experimental |
+| Kenwood TK-359 | `drivers/newchirp_kenwood_kpg23.py` | KPG-32D clone serial, 9600 8N2, BIOS INT 14h lines, `PROGRAM`, 8-byte identity checked like the CPS, `S`/`X` blocks at 0x03AC00+offset with sum8 and NAK retry, `Z` + one fill byte for uniform blocks, `E` exit (KPG-32D 1.00 QEMU trace 2026-11-26) | Owner's TK-359s read on hardware (two radios, 20-22 channels, names and frequencies match; TX flags 0x00 and 0x80 both transmit, UIDs 1162/1163); write not yet confirmed on hardware | Experimental (changed blocks only; since 2026-12-17 rename, TX off, QT/DQT, add/delete channels and the 0x050C/0x050D in-use range, from KPG-32D-saved files, not yet on a radio) | Hidden | Experimental; first owner write pending |
 | Kenwood TK-863G | `drivers/newchirp_kenwood_tk863g.py` | KPG-76D clone serial, 9600 8N2 with OEM baud fallback | 128 channels + full 32 KiB image, offline-tested | Disabled | Hidden | Experimental read-only |
 | Quansheng TK11 / TK11(8) | Pinned CHIRP `tk11.py` with `drivers/newchirp_tk11_upload.py` | Quansheng framed serial, 38400 8N1 | Stock CHIRP decode; owner read on firmware 5.00.18 | Upload opens its own session like the CPS, checks each block, reboots | Stock CHIRP policy | Stock driver with NewChirp upload fix; write not yet confirmed |
 | Moonraker Metis | `drivers/newchirp_qyt_kt780plus.py` | QYT/btech mobile serial, 9600 8N1, KT-5000 handshake; KT5500 CPS write sequence | 200 channels via QYT KT-5000 layout; owner read matched the radio | Channels only, 0x0000-0x30FF in CPS 16-byte blocks, offline-tested | Hidden | Experimental (write untested on hardware) |
@@ -2973,16 +2973,56 @@ Last updated: 2026-12-17
   435.910 and the edit stored 353.020 / 344.010. Fixed in desktop and Web
   Programmer: decode by the bits, encode keeping the channel's step when the
   frequency fits it, otherwise setting the bits for the step it needs.
-- Known limitations: TK-350 CTCSS tones are decoded (QT words at record +4
-  decode / +6 encode, 0xC000 + Hz x 10) and kept on frequency edits, but
-  tone changes, DQT, power (byte 12 bits 7-6), busy lockout (byte 12 bit 4),
-  shift (byte 12 bit 5), signalling, scan (bitmap near 0x0D40) and settings
-  are not supported; adding channels to empty slots is refused until the
-  CPS's new-channel defaults are traced; TK-359 edits are frequency-only
-  (names, TX off, tones and new channels refused).
+- 2026-12-17 channel tables, QT/DQT, names and TX off (ledger
+  `w-20261127-dc5d`, `w-20261127-75b5`, `w-20261217-8241`; full notes in
+  `docs/KPG23_PROTOCOL.md`, "Channel tables, QT/DQT, names and TX off").
+  Evidence class: OEM-saved files. KPG-23D 1.01 and KPG-32D 1.00 (hashes
+  above) ran in FreeDOS 1.4 under QEMU (`FD14-FloppyEdition.zip`
+  `45b1fa7c...efc5a`); known values were typed in, each step saved and
+  diffed. Eleven files are in `docs/evidence/kpg/` (`kpg23d_t1`-`t8`,
+  `kpg32d_a1`, `a2`, `a8`) and the tests replay every step byte for byte;
+  five steps on the UID 1093 owner file are recorded by bytes and hashes
+  only.
+  - TK-350: DQT word = `111 0` + the 12 bits `1 0 0 <9-bit octal code>`
+    in reverse bit order, complemented for Inverse (D023N `81 ec`, D754N
+    `79 e3`); bit 15 of the Decode word is the Signal option and is kept.
+    `0x0D05` = model type (00 Basic 32ch, 01 Full 160ch), band `S` = Sp
+    tune 327-550 MHz (both owner radios). No channel count exists: a
+    channel is a record with an RX word; Scan bitmap `0x0D40` (set = Del,
+    cleared for a new channel), group bitmap `0x0D60` (Full only, Add when
+    a channel enters an empty group, Del when its last channel goes).
+    Erased record `FF`*13 `E0` `FF FF`. Default name `"%3d "` of the
+    channel number within its group.
+  - TK-359: tone types in `+5` (bits 1-0 Decode, 3-2 Encode; 01 QT, 10
+    DQT), QT word Hz x 10, DQT word `0x0800` | octal code, bit 15 Inverse.
+    TX off: TX count `FFFF`, RX flag bit 3 cleared, Encode cleared to
+    `(old & 0x7000) | 0x0FFF`. Names: first character at `+0x14`, `FF`
+    padding. `0x050C`/`0x050D` = lowest/highest channel in use, recomputed
+    by KPG-32D on every channel edit; the radio uses channels up to
+    `0x050D` only, which explains why the UID 1093/1237 owner sees three
+    channels (`0x050D` = 3) although 20 are stored. Deleted record `FF`*5
+    `f3 7f` `FF`*25; new record and default name `"%2d "` as in the notes.
+  - Driver: both radios add, delete (never the last channel), rename and
+    set QT/DQT (CHIRP Tone/TSQL/DTCS/Cross, both polarities); TK-359 TX off
+    and back on; TK-350 Skip = Scn Del and memory bounds from the model
+    type (32 or 160). Writing every unchanged channel back leaves all
+    three TK-350 owner images (UIDs 1055, 1066, 1250) and all three TK-359
+    owner images (UIDs 1054, 1093, 1237) byte-identical, so a no-op write
+    still sends nothing. The first real TK-359 edit recomputes `0x050D`,
+    as KPG-32D does, so the UID 1093 radio's channels 5-21 become usable.
+  - Offline validation: `kenwood_kpg23_driver_test` 47 tests pass.
+    Hardware: none of the new fields has been written to a radio yet.
+  - Driver SHA-256 `403e33f807f467a2d2feb2be2774f06a05f7a7866438a79c8e2f7fae2f36a0cf`.
+- Known limitations: power (TK-350 byte 12 bits 7-6), busy lockout,
+  shift, signalling (kept, not editable), TK-359 scan list, TK-359 5 kHz
+  frequencies and the settings pages are not supported. Text the owners'
+  TK-359s hold at record `+0x0C..+0x10` is kept but not shown.
 - Next milestone: TK-359 owner changes one channel's frequency, writes,
   power-cycles, reads back and confirms it on the radio (then graduate the
-  core read/write); TK-350 controlled write/read-back
+  core read/write); TK-350 controlled write/read-back; then one owner test
+  each of an added channel, a DQT channel and (TK-359) a renamed / TX-off
+  channel. The Web Programmer profiles need the same changes before the
+  owners can test there.
 
 ### Kenwood TK-863G
 

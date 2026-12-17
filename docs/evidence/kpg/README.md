@@ -14,3 +14,27 @@ typed in, and a byte log of a KPG-32D write against a simulated radio. See
 The KPG-23D write log was overwritten during a follow-up NAK test; its
 results (26 blocks, 0xFC00-0xFCFF skipped, byte-identical) are recorded in
 `docs/KPG23_PROTOCOL.md` and the driver ledger.
+
+## 2026-12-17: channel tables, QT/DQT, names, TX off
+
+Saved by KPG-23D 1.01 / KPG-32D 1.00 in QEMU, each step from the previous
+file (hashes and steps in `docs/KPG23_PROTOCOL.md`, "Channel tables,
+QT/DQT, names and TX off"). `test/kenwood_kpg23_driver_test.py` replays
+every step through the driver and compares the result byte for byte.
+
+| File | What it is |
+| --- | --- |
+| `kpg23d_t1_dqt.u1f` | DQT D023N/D023I, D754N/D754I |
+| `kpg23d_t2_add.u1f` | Signal DTMF on ch1; ch3 and ch20 (group 2) added; D411N/D411I |
+| `kpg23d_t3_del.u1f` | ch20 deleted |
+| `kpg23d_t4_add5k.u1f` | ch4 added at 461.005 (5 kHz) |
+| `kpg23d_t5_del5k.u1f` | ch4 deleted |
+| `kpg23d_t6_basic.usb` | Model TK-350 (32ch), Sp tune; ch16 and ch17 added |
+| `kpg23d_t7_scn_2tone.usb` | ch2 Scn Del and Signal 2ToneA |
+| `kpg23d_t8_g3c12.u1f` | from t5: group 3 ch12 (ch44) added |
+| `kpg32d_a1_edit.fdt` | from `uhf359.fdt`: QT/DQT, rename ABCD, TX off, ch3 added |
+| `kpg32d_a2_gap.fdt` | ch3 renamed XY, ch6 added (gap at 4-5) |
+| `kpg32d_a8_ch12_108.fdt` | from a1: ch12 and ch108 added (default names) |
+
+Steps on an owner's TK-359 file (mailbox UID 1093) are recorded in the
+protocol notes by their bytes and hashes only; the files stay local.
