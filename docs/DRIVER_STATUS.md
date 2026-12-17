@@ -3171,16 +3171,36 @@ Last updated: 2026-11-20
   (8 ASCII, space padded), RX Hz u32 BE, TX Hz u32 BE (RX 0 = empty), two
   tone words at `0x10` (`0x8000` = none; values 0-50 seen, encoding
   unconfirmed), then flags/options.
-- Check: 7 of 8 listed channels match name and frequency. DECK 2 decodes
-  460.500 MHz; the owner listed 460.550. Asked the owner to confirm.
+- Check: all 8 listed channels match name and frequency. DECK 2 decodes
+  460.500 MHz; the owner first listed 460.550, then confirmed 460.500
+  (INBOX:848).
 - Policy: read-only (`NEWCHIRP_WRITE_DISABLED`, `set_memory` and
   `sync_out` refuse). Every field is immutable. Images without a valid
   directory are refused with a pointer to the capture profile.
 - Known limitations: tones, power, bandwidth, scan and zones are not shown.
 - Driver SHA-256: `2178d6c8219b156808b8b4ba268729528343f630061515454b50ab9a3b75768b`
 - Tests: `test/icom_f60v_driver_test.py` (5, synthetic image only).
-- Next milestone: owner confirms DECK 2 and sends tone settings for two
-  or three channels to decode the tone words; a desktop read on hardware.
+- Write status (2026-12-17): still read-only. The programmer for this
+  radio is Icom CS-F50V (there is no "CS-F60"; dealers also list a
+  "CS-F50V Non-MM" build for radio firmware 3.6 or earlier). Icom does not
+  publish it: the Icom America and Icom Japan firmware/software searches
+  return no result for CS-F50V, F50V or F60V, and it is sold only through
+  dealers. No copy reached the mailbox, so its clone-in path has not been
+  reverse engineered. Write is not enabled on a guess because the capture
+  shows real hazards: `0x000`-`0x0FF` holds what looks like per-radio
+  tuning tables (CHIRP's IC-F621-2 driver skips `0x000`-`0x0FF` on write),
+  the image is `0xDD2` bytes (not a whole number of 16-byte frames), and
+  the header at `0x110` stores the data length twice (`0x0DCA`), so the
+  radio may also check a sum or size the CS computes.
+- Evidence needed for write: a dealer-supplied CS-F50V installer
+  (static REA of its clone-in path: CLONE_IN command and model ID, the
+  address ranges and frame sizes it sends, the order, any header or
+  checksum it recomputes, the end frame and inter-frame timing), or a
+  serial capture of CS-F50V writing this radio. A `.icf` saved by CS-F50V
+  would also help map the remaining fields.
+- Next milestone: obtain CS-F50V from an owner or dealer; tone settings
+  for two or three channels to decode the tone words; a desktop read on
+  hardware.
 
 ### Icom CI-V unset tone compatibility
 
