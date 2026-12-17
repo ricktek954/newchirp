@@ -8,7 +8,7 @@ manufacturer/model, use the driver ledger (`database/driver_work/`, queried
 through `scripts/driver_work.py`) as described in
 `database/README.md`. The generated readable timeline is `docs/DRIVER_WORK.md`.
 
-Last updated: 2026-11-20
+Last updated: 2026-12-17
 
 ## Status definitions
 
@@ -51,7 +51,8 @@ Last updated: 2026-11-20
 | Radtel RT-860 | `drivers/newchirp_rt860.py` | iRadio/Iradio clone serial, 115200 8N1 + DTR | 1,024 channels + 256 zones, offline-tested | Disabled | Hidden | Experimental |
 | Radtel RT-950 Pro, Bajeton BJ-9000 with nicFW950 | `drivers/newchirp_nicfw950.py` | nicFW serial, 38400 → 460800 8N1 | Yes | Changed blocks | Global settings and group names | Hardware-tested on one 6.00.16c unit; other versions/aliases experimental |
 | Radtel RT-950 Pro with Ferrite | `drivers/newchirp_ferrite.py` | Ferrite link protocol 1, COBS frames, 115200 8N1 | Yes (channels, zones) | Changed channels through the radio's own checks | Not exposed | Experimental; offline-tested only |
-| Retevis RT97L | `drivers/newchirp_rt97l.py` | Stock USB serial, 9600 8N1 + DTR/RTS | Yes, hardware pending | Disabled | Hidden | Experimental |
+| Retevis RT97L GMRS | `drivers/newchirp_rt97l.py` | Stock USB serial, 9600 8N1 + DTR/RTS; "PHOGR" request, `P3` identity, 8 x 32-byte reads (GMRS CPS 2025-04-21) | Yes, 16 channels; hardware pending | Experimental: OEM sequence, 16 x 16-byte records 0x00-0xFF, no retries, password kept from radio | Hidden (preserved) | Experimental |
+| Retevis RT97L | `drivers/newchirp_rt97l.py` | Same transport (Custom CPS 2025-06-13); Custom settings layout | Yes, 16 channels; hardware pending | Disabled | Hidden (preserved) | Experimental |
 | Kenwood TS-2000 | `drivers/newchirp_ts2000.py` | Kenwood live CAT serial, 9600 8N1 + RTS | Yes | Yes, longer write timeout | Standard | Hardware read verified; write retest pending |
 | Kenwood TH-D75 | `drivers/newchirp_thd75.py` | Kenwood clone CAT serial, 9600-57,600 baud | Yes, echo-tolerant | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Kenwood TK-3401D | `drivers/newchirp_kenwood_tk3401d.py` | KPG-171D clone serial, 9600 then 19200 baud | Yes, provisional record scan | Disabled | Hidden | Experimental |
@@ -1709,32 +1710,44 @@ Last updated: 2026-11-20
 - Next milestone: capture a `0x44010`-byte M100000 image from physical hardware
   and compare it byte-for-byte with a CPS export
 
-### Retevis RT97L
+### Retevis RT97L and RT97L GMRS
 
-- Maintained driver: `drivers/newchirp_rt97l.py`
+- Maintained driver: `drivers/newchirp_rt97l.py` (`Retevis_RT97L_GMRS`,
+  `Retevis_RT97L`)
 - Protocol notes: `docs/RT97L_PROTOCOL.md`
-- Evidence: public protocol analysis of the Windows RT97L programmer
-- Public analysis tree:
-  `378b6fb634edbd0b440c59fae201787b7473f599`
-- Transport: stock USB serial cable at 9600 8N1 with DTR and RTS asserted
-- Implemented: 256-byte live download and sixteen 16-byte channel records
-- Decoded: RX/TX frequencies, CTCSS/DCS, power, scan status, and read-only
-  per-channel squelch, channel mode, compand, scan-add, and channel-lock fields
-- Read/write state: download implemented with synthetic serial tests; every
-  write operation is disabled
-- Field diagnostic 2026-10-27: NewChirp 1.0.20 opened the selected RT97L and
-  COM port, but the radio returned no initial ACK. The published reference
-  implementation retries with an STX wake-up when the ACK is missing;
-  NewChirp 1.0.20 did not.
-- Handshake change: NewChirp now waits up to three seconds for the initial
-  ACK, then sends STX as a wake-up and waits up to one second. If ACK arrives,
-  it starts the normal STX/identifier handshake. This path has offline serial
-  coverage but no physical-radio confirmation.
-- Remaining uncertainty: the channel byte map is provisional, global settings
-  and password encoding are unknown, and no physical download has completed
-- Next milestone: confirm the wake-up path on a physical RT97L, compare a
-  complete physical image and official CPS export, then correct the channel
-  flags and settings byte map
+- Ledger: #99 (RT97L GMRS needs its own programming protocol)
+- Evidence (static REA of the official Retevis programmers, 2026-12-17):
+  `RT97L-Programming-Software-GMRS.zip`
+  `78dd810ce72281cf2f99c6440b843dd6ab6e629f748d28f8329a00780431ced4`
+  (`RT97L.exe` `d382a9aff607e95cac01375f5658504e4ea96e388c169103aeb48d5eb8d692b9`),
+  `RT97L-Programming-Software-Custom.zip`
+  `88139fa53a9b3558b3427581380a66e9d092f96a15ad979cbc775004ad0157d9`
+  (`RT97L.exe` `1d2cfd579eaaa0807b13c8b2476995cd79ea92b6fb353798cee3f1c7337988ca`),
+  GMRS manual `58760161ce2008c7880e4abbb848f7e460e9f6e92811ce9444a23ff7942eee5e`
+- Root cause of the field failures (2026-10-27, INBOX:786, UID 1129): the
+  radio answers only after the host sends the 7-byte programming request
+  `50 48 4F 47 52 92 25`; the old driver waited for an unsolicited ACK and
+  then sent STX. The old byte map (big-endian BCD, one-byte tone indexes,
+  squelch/lock fields) came from public notes and was wrong.
+- Transport: 9600 8N1, DTR/RTS on, input purged before every write; request
+  resent up to 6 times about 1 s apart (OEM timer); `02` -> 8-byte `P3...FF`
+  identity -> `06`/`06`; reads `R hi lo 20` -> `W hi lo 20` + 32 bytes, no
+  ACK after block 0, ACK/ACK after later blocks; `E` ends
+- Implemented: RX/TX frequency (little-endian BCD, 10 Hz), blank TX as
+  duplex off, CTCSS (tone x 10) and DCS (octal code, inverted bit) per
+  direction, High/Low power (22 W / 5 W), Wide/Narrow, per-channel scan add
+  (GMRS 0x4E-0x4F, Custom 0x3E-0x3F)
+- Read/write state: `RT97L GMRS` downloads and uploads (experimental);
+  upload sends the OEM sequence (block-0 read, then 16 `W` records covering
+  0x00-0xFF), one attempt per record, and always keeps the radio's password
+  bytes. `RT97L` (Custom layout) is download-only.
+- Settings: repeater menu settings live in spare record bytes; they are
+  preserved byte-for-byte and not exposed
+- Validation: replay tests only (`test/rt97l_driver_test.py`); no physical
+  read, OEM capture or write/read-back yet
+- Next milestone: an RT97L GMRS owner downloads with the new build and
+  compares the 16 channels with the Retevis GMRS programmer; then changes
+  one channel, uploads, power-cycles and downloads again
 
 ### Fixed-zone radios (StaticBankModel)
 
