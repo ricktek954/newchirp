@@ -25,7 +25,6 @@ from chirp.settings import (
     RadioSetting,
     RadioSettingGroup,
     RadioSettingValueBoolean,
-    RadioSettingValueString,
 )
 
 
@@ -85,11 +84,21 @@ CHANNEL_SECTIONS = (
     },
 )
 
-# Per-channel scan-list membership: one big-endian u16 per channel (bit n =
-# ScanList n+1), CPS ConCH_ScanlistAddr/ConOneCH_ScanlistDatCt
-# (ChinfDetail::SaveCurrenScanList). The ten lists themselves are 256-byte
-# blocks at 0xAC00 (32-byte name, then u16 channel entries padded with FF).
-SCAN_LIST_MASKS = 0xB700
+# Scan lists, from the CPS ScanList editor (TM-70WPlus.exe, class
+# 扫描_区域列表 and Class1.GetCurChDataZoneScanPro): ten 256-byte records at
+# ConScanlistAddr 0xAC00. Bytes 0-31 hold the list name (GBK, space padded);
+# bytes 32-255 hold big-endian u16 member slots, each a zero-based channel
+# index, padded with FFFF. The editor only reads the first 100 slots, keeps
+# members in user order with no gaps, appends new members after the last
+# one, and removes a member by shifting later slots left. There is no count
+# byte and no checksum. The CPS channel dialog (ChinfDetail) also keeps a
+# separate u16 flag word per channel at ConCH_ScanlistAddr 0xB700; the list
+# editor never touches it, so NewChirp preserves it byte-for-byte too.
+SCAN_LIST_BASE = 0xAC00
+SCAN_LIST_SIZE = 0x100
+SCAN_LIST_MEMBERS = 0x20
+SCAN_LIST_MAX_MEMBERS = 100
+SCAN_LIST_EMPTY = 0xFFFF
 SCAN_LIST_COUNT = 10
 
 POWER_LEVELS = [
@@ -265,6 +274,59 @@ def _extra_enabled(memory, name):
         return bool(memory.extra[name].value)
     except (AttributeError, KeyError, TypeError):
         return False
+
+
+def _scan_list_offset(list_index):
+    return SCAN_LIST_BASE + list_index * SCAN_LIST_SIZE + SCAN_LIST_MEMBERS
+
+
+def _scan_list_slots(image, list_index):
+    raw = bytes(
+        image.get(_scan_list_offset(list_index), 2 * SCAN_LIST_MAX_MEMBERS)
+    )
+    return list(struct.unpack(">%iH" % SCAN_LIST_MAX_MEMBERS, raw))
+
+
+def _scan_list_has(image, list_index, number):
+    return (number - 1) in _scan_list_slots(image, list_index)
+
+
+def _check_scan_list_room(image, list_index, number):
+    """Return the slot the CPS would append to; raise if the list is full."""
+    slots = _scan_list_slots(image, list_index)
+    used = [i for i, value in enumerate(slots) if value != SCAN_LIST_EMPTY]
+    position = used[-1] + 1 if used else 0
+    if (number - 1) not in slots and position >= SCAN_LIST_MAX_MEMBERS:
+        raise errors.InvalidValueError(
+            "ScanList %i already holds %i channels, the most the "
+            "MA1-A9305B CPS supports"
+            % (list_index + 1, SCAN_LIST_MAX_MEMBERS)
+        )
+    return position
+
+
+def _set_scan_list_member(image, list_index, number, member):
+    """Add or remove one channel the way the CPS ScanList editor does."""
+    slots = _scan_list_slots(image, list_index)
+    channel = number - 1
+    if member:
+        if channel in slots:
+            return
+        position = _check_scan_list_room(image, list_index, number)
+        slots[position] = channel
+    else:
+        if channel not in slots:
+            return
+        kept = [value for value in slots if value != channel]
+        slots = kept + [SCAN_LIST_EMPTY] * (len(slots) - len(kept))
+    image.set(
+        _scan_list_offset(list_index),
+        struct.pack(">%iH" % SCAN_LIST_MAX_MEMBERS, *slots),
+    )
+
+
+def _scan_list_setting_name(list_index):
+    return "scanlist%i" % (list_index + 1)
 
 
 def _handshake(radio):
@@ -526,7 +588,8 @@ class RetevisMA1A9305BRadio(
         prompts.experimental = (
             "Retevis MA1-A9305B support is experimental. The serial "
             "transport, block checksums, channel records, names, power, "
-            "bandwidth, tones, and skip flags were recovered from the "
+            "bandwidth, tones, skip flags, and ScanList 1-10 membership were "
+            "recovered from the "
             "official Retevis MA1-A9305B CPS V1.0, but this implementation "
             "has not been validated on a physical radio. Read the radio and "
             "save an unedited backup before writing. The driver preserves "
@@ -718,33 +781,51 @@ class RetevisMA1A9305BRadio(
                 RadioSettingValueBoolean(bool(raw[12] & 0x02)),
             )
         )
-        scan_lists = RadioSettingValueString(
-            0, 40, self._scan_lists_text(number), autopad=False
-        )
-        scan_lists.set_mutable(False)
-        mem.extra.append(
-            RadioSetting("scan_lists", "Scan lists (OEM CPS)", scan_lists)
-        )
+        for list_index in range(SCAN_LIST_COUNT):
+            mem.extra.append(
+                RadioSetting(
+                    _scan_list_setting_name(list_index),
+                    "ScanList %i" % (list_index + 1),
+                    RadioSettingValueBoolean(
+                        _scan_list_has(self._mmap, list_index, number)
+                    ),
+                )
+            )
         return mem
 
-    def _scan_lists_text(self, number):
-        offset = SCAN_LIST_MASKS + 2 * (number - 1)
-        if offset + 2 > len(self._mmap):
-            return "None"
-        mask = struct.unpack(">H", bytes(self._mmap.get(offset, 2)))[0]
-        if mask == 0xFFFF:
-            return "None"
-        lists = [
-            str(bit + 1) for bit in range(SCAN_LIST_COUNT) if mask & (1 << bit)
-        ]
-        return ", ".join(lists) if lists else "None"
+    def _apply_scan_lists(self, memory):
+        wanted = {}
+        for list_index in range(SCAN_LIST_COUNT):
+            name = _scan_list_setting_name(list_index)
+            try:
+                wanted[list_index] = bool(memory.extra[name].value)
+            except (AttributeError, KeyError, TypeError):
+                # Memories pasted from other radios carry no list choice;
+                # keep the channel's current membership.
+                continue
+        # Check every addition first so a full list changes nothing.
+        for list_index, member in wanted.items():
+            if member:
+                _check_scan_list_room(self._mmap, list_index, memory.number)
+        for list_index, member in wanted.items():
+            _set_scan_list_member(
+                self._mmap, list_index, memory.number, member
+            )
 
     def set_memory(self, memory):
         section, index = _section_for_channel(memory.number)
         if memory.empty:
             _set_bit(self._mmap, section["active"], index, False)
             _set_bit(self._mmap, section["skip"], index, True)
+            # The CPS ScanList editor drops members whose channel is empty.
+            for list_index in range(SCAN_LIST_COUNT):
+                _set_scan_list_member(
+                    self._mmap, list_index, memory.number, False
+                )
             return
+
+        # Scan lists go first: a full list raises before anything changes.
+        self._apply_scan_lists(memory)
 
         _offset, raw = _record(self._mmap, memory.number)
         if not _bit_is_set(self._mmap, section["active"], index):

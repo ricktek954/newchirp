@@ -1576,7 +1576,7 @@ Last updated: 2026-12-17
 - Maintained A9305B driver:
   `drivers/newchirp_retevis_ma1_a9305b.py`
 - Driver SHA-256:
-  `f3c50edacd24bd72d72905d4c78ae2ce2bc3fb8a4ccf8f4838fc497b19c4d606`
+  `c7c5a230e8cdd90e3832487cb418521751bae9fc9eda75861fe0ef03b665f85e`
 - Official CPS evidence:
   `MA1-A9305B Programming Software-V1.0.zip`, downloaded from Retevis'
   official software page. Archive SHA-256:
@@ -1616,13 +1616,38 @@ Last updated: 2026-12-17
   Scanning itself uses ten scan lists (`0xAC00`, 256 bytes each: 32-byte
   name, then u16 channel entries padded with `FF`) and a per-channel
   big-endian u16 membership mask at `0xB700` (bit n = ScanList n+1). The
-  mask is shown read-only as "Scan lists (OEM CPS)"; both are preserved.
+  mask was shown read-only as "Scan lists (OEM CPS)" (superseded below).
   Driver SHA-256
   `f3c50edacd24bd72d72905d4c78ae2ce2bc3fb8a4ccf8f4838fc497b19c4d606`.
+- A9305B scan-list editing (2026-12-17, ledger w-20261217-1d9d; ilspycmd
+  decompilation of the same `TM-70WPlus.exe`, classes `扫描_区域列表`
+  (ScanList editor), `Class1.GetCurChDataZoneScanPro` and
+  `ChinfDetail.SaveCurrenScanList`): each of the ten ScanList records at
+  `0xAC00 + 256*(n-1)` holds a 32-byte GBK name padded with spaces, then
+  112 big-endian u16 slots. A slot is a zero-based channel index; `FFFF` is
+  empty. The editor reads only the first 100 slots, keeps members gapless in
+  user order, appends a new member after the last one, removes a member by
+  shifting later slots left, and drops members whose channel is empty. There
+  is no count byte and no checksum. The per-channel u16 at `0xB700` is a
+  separate flag word that only the CPS channel dialog writes; the list editor
+  never updates it, and the dialog's own row arithmetic (`ch/32` rows of 32
+  bytes) aliases channels 17-32 with 33-48 and so on, so it is not a
+  reliable membership record. NewChirp now edits membership through ten
+  per-channel booleans, ScanList 1-10, read from and written to the list
+  records exactly as the editor does. It writes only slots 0-99 of each
+  record, never the list names, slots 100-111, or the `0xB700` flag words
+  (preserved byte-for-byte), refuses a 101st member before changing
+  anything, keeps a channel's membership when a memory without these extras
+  is pasted, and removes an erased channel from every list. Which of the two
+  structures the radio firmware scans by is not proven statically; the list
+  records are what the CPS ScanList editor manages. Offline-tested only, not
+  hardware-confirmed. List names are not editable yet. Driver SHA-256
+  `c7c5a230e8cdd90e3832487cb418521751bae9fc9eda75861fe0ef03b665f85e`.
 - A9305B implemented fields: receive/transmit frequency, duplex and
   odd-split, FM/NFM/AM/NAM, three power levels, 16-character names,
   CTCSS/DCS with polarity and cross modes, tuning step, scan skip,
-  transmit inhibit, talk-around, and reverse. Unknown channel bits,
+  transmit inhibit, talk-around, reverse, and ScanList 1-10 membership
+  (offline-tested only). Unknown channel bits,
   signalling fields, factory/calibration data, and unproven settings bytes
   are preserved.
 - A9305B channel byte 12 is split into four two-bit fields. Bits 0-1 are
@@ -1649,7 +1674,9 @@ Last updated: 2026-12-17
   bitmaps, model fingerprinting, complete binary and ASCII-hex read framing,
   short response packets, opaque read checksums, write-side block checksums,
   complete write framing, and the reported power/bandwidth table. The focused
-  A9305B suite runs 14 tests.
+  A9305B suite runs 20 tests, including scan-list set/clear round trips that
+  check the CPS slot encoding and that no byte outside the edited channel and
+  list-member slots changes.
 - Hardware validation: the OEM software successfully read and wrote the radio
   from two Windows 11 PCs with two different USB cables. Zoran's 2026-11-01
   NewChirp 1.0.33 read reached every protocol stage, but reported a 214-byte
@@ -1666,7 +1693,9 @@ Last updated: 2026-12-17
 - Radio version: `M V136`
 - Next milestone: complete an unedited physical read, save the raw backup,
   compare it with a CPS-exported image, then perform one channel edit,
-  read-back, and restore test.
+  read-back, and restore test. For scan lists: add one channel to a list in
+  NewChirp, write, confirm the CPS ScanList editor shows it and the radio
+  scans it after a power cycle.
 
 ### Retevis RA89R
 
