@@ -64,7 +64,7 @@ Last updated: 2026-11-20
 | Quansheng UV-K5 with F4HWN firmware v4.x (also the UV-K1 / UV-K5 V3 v4.3.x port) | `drivers/newchirp_uvk5_f4hwn4.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read, 0x051D write), 38400 8N1 | 200 channels + 14 VFOs from F4HWN's own 4.x CHIRP module layout, offline-tested; two owners' F4HWN v4.3 reads decode cleanly | `0x0000-0x1CFF` only (never calibration or `0x1FF2` F4HWN settings), offline-tested | Hidden | Experimental; not hardware-confirmed |
 | Quansheng UV-K1 / UV-K5 V3 (F4HWN 6.3) | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | 1,024 channels + 14 VFOs, offline-tested | Program/configuration region only, offline-tested | Hidden | Experimental |
 | KSUN UV-K60 rebrand | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Stock UV-K5-family profile | Stock UV-K5-family policy | Stock UV-K5-family policy | Experimental |
-| KSUN UV-K60 Plus | `drivers/newchirp_uvk60plus.py` | MH-580 clone serial, 38400 8N1 | Sparse `0x2A00` image, offline-tested | Disabled | Hidden | Experimental read-only |
+| KSUN UV-K60 Plus | `drivers/newchirp_uvk60plus.py` | MH-580 clone serial, 38400 8N1 | Sparse `0x2A00` image, 199 channels | Full-image MH-580 write, offline-tested only | Hidden | Experimental; write not yet hardware-tested |
 | Connect Systems CS750 | `drivers/newchirp_cs750.py` | NewChirp raw SCSI/RAP; CPS `.rdb` import | Yes, untested hardware; Windows opens read-only | Disabled | Hidden | Experimental |
 | Baofeng GM-32 | `drivers/newchirp_gm32.py` | UV-32 clone serial, 115200 8N1 | Yes | Yes | Yes, including bank names | Experimental |
 | Baofeng DM-32UV | `drivers/newchirp_dm32uv.py` | CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS | Stock CHIRP driver; receive-only airband accepted | Stock CHIRP driver | Stock CHIRP driver | Experimental |
@@ -2513,26 +2513,40 @@ Last updated: 2026-11-20
   identity, 32-byte `R <address:u16be> 20` reads, and `E` exit
 - Image: `0x2A00` bytes across `0x0000-0x1F40` and `0x2000-0x2A00`;
   the `0x1F40-0x2000` gap is preserved without a read
-- Implemented: complete raw-image retention, 128 channel records, BCD
-  RX/TX frequency decoding, offset direction, CTCSS, and the apparent
-  `0x2000` name table
-- Read/write policy: read-only. Uploads and channel mutation fail closed
-  because the option bytes, write fields, and checksum acceptance policy
-  remain unvalidated
-- Evidence: E1 static MH-580 call-path analysis and E2 synthetic replay.
-  The supplied OEM dump decodes correctly for its 17 active records, but it
-  does not match the separate 97-channel CSV snapshot
-- Driver SHA-256:
-  `e7a317a59d25f786453fb25dc108a18a3ecbdfaf62ec815518c6dee52e2647a8`
-- Website: experimental catalog entry and read-only Web Serial profile
-- Hardware validation: none
+- Implemented: complete raw-image retention; 199 channels (MH-580 grid);
+  RX/TX frequency, duplex/split, CTCSS and DCS on RX and TX with polarity,
+  High/Mid/Low power labels, Wide/Narrow, scan skip (map `0x1A20`), 8-byte
+  names at `0x0D40` (the `0x2000` table read before was the radio's default
+  `频道NNN` labels), and Busy Lock and PTT ID extras. In-use map `0x1A00`
+  decides which channels exist
+- Read/write policy (2026-12-17): experimental channel write. Upload sends
+  the whole image exactly as MH-580 does: `R 1B40` password block first
+  (refused unless it matches the image), then 32-byte `W` blocks
+  `0x0000-0x1F3F` and `0x2000-0x29FF` with a byte-sum checksum, one `06`
+  per block, no block retries, `E` only after the last block. New channels
+  and deletes use MH-580's exact bytes; edits keep every bit MH-580 does not
+  edit. Receive-only channels cannot be created (MH-580 cannot either).
+  No settings page
+- Evidence: E1 static Ghidra/objdump trace of `MH-580.exe` (receive state
+  machine `FUN_00415ce0`, password check `FUN_00410430`, timer `0x412060`,
+  grid `FUN_00413f40`, editor `FUN_00411210`, maps `FUN_00411f50`); E2
+  offline replay of the read and write sessions; E3 the three owner images
+  (UIDs 667, 878, 1431) round-trip byte-identically. Details in
+  `docs/KSUN_UVK60PLUS_PROTOCOL.md`
+- Driver SHA-256 (2026-12-17):
+  `4cf681e068d30b19d62dfb1c4919c6ad399517a107c10ef5ef28aa0613058f8b`
+- Website: experimental catalog entry; the Web Serial profile is still
+  read-only and needs the same write sequence before it can write
+- Hardware validation: reads confirmed by the owner (UIDs 878, 1431);
+  **no physical write yet**
 - 2026-11-22: the first same-state NewChirp read and MH-580 file agree on
   every byte both read, except that MH-580 blanks records 84-97, whose bits
-  are clear in the channel maps at `0x1A00`/`0x1A20`. NewChirp now treats
-  unmapped records as deleted (83 channels, as MH-580); the Web Programmer
-  does the same. Which map is the scan list is unproven.
-- Next milestone: a controlled single-channel write and read-back compared
-  with MH-580 before enabling writes
+  are clear in the in-use map. NewChirp shows 83 channels, as MH-580.
+- Known limitations: the meaning of MH-580's "SPEC" and "SPEC QT/DQT"
+  flags, Scramble, and byte 15 is preserved but not exposed; transmit power
+  in watts is unknown
+- Next milestone: owner writes one changed channel, power-cycles, reads
+  back, and compares with the saved image (see the protocol notes)
 
 ### Baofeng UV-9R
 
