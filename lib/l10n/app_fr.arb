@@ -669,5 +669,17 @@
   "repeaterRadioCompatibility": "Radio sélectionnée : {radio}. Modes pris en charge : {modes}. Les résultats incompatibles sont désactivés et indiquent la raison.",
   "currentRadio": "radio actuelle",
   "repeaterCompatibilityUnchecked": "La compatibilité avec la radio n'a pas encore été vérifiée. Chargez une image de la radio pour vérifier ces résultats.",
-  "repeaterNotCompatible": "Incompatible : {issues}"
+  "repeaterNotCompatible": "Incompatible : {issues}",
+  "quickSetPower": "Définir la puissance",
+  "quickSetMode": "Définir le mode",
+  "quickSetDuplex": "Définir le duplex",
+  "quickSetToneMode": "Définir le mode de tonalité",
+  "quickSetScan": "Définir le balayage",
+  "quickSetSelected": "{field} sur {count} canaux",
+  "quickSetRejectedTitle": "Modification non appliquée",
+  "inlineEditName": "Modifier le nom dans la ligne",
+  "inlineEditFrequency": "Modifier la fréquence RX dans la ligne",
+  "inlineEditOffset": "Modifier le décalage / la fréquence TX dans la ligne",
+  "inlineEditNumber": "Saisissez un nombre en MHz, par exemple 146.520000.",
+  "rowEditTooltip": "Double-cliquez pour modifier le canal. F2 ou Entrée modifie le nom dans la ligne ; clic droit pour définir la puissance, le mode et plus."
 }

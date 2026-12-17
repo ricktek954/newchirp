@@ -936,6 +936,119 @@ class _NewChirpHomeState extends State<NewChirpHome> {
 
   /// Opens the bulk editor for two or more selected channels and applies the
   /// fields the user changed to all of them (one undo step).
+  /// Everything the channel editors check before saving [channel]: the
+  /// radio's limits plus the Midland and GM-32 rules their editors enforce.
+  List<String> _fieldEditIssues(RadioChannel channel) => [
+    ..._channelIssues(channel),
+    if (showsMidlandChannelNumbers(_model))
+      ...midlandGmrsIssues(_model, channel),
+    if (isBaofengGm32(_model)) ...gm32ChannelIssues(_model, channel),
+  ];
+
+  /// Applies one field change made in the channel table (row menu or a cell
+  /// edited in place) to the channels at [locations].
+  ///
+  /// Uses the editors' save path: the GM-32 rules, one undo step for all
+  /// channels, the dirty flag and the library statistics. A change that would
+  /// add a new problem to any channel is refused and nothing changes; the
+  /// problems are returned. Problems a channel already had do not block the
+  /// edit (they stay flagged in the table, as after the full editor).
+  List<String> _applyChannelFieldEdit(
+    Iterable<int> locations,
+    void Function(RadioChannel channel) change,
+  ) {
+    final targets = locations.toSet();
+    final proposed = <RadioChannel>[];
+    final problems = <String>[];
+    for (final before in _channels) {
+      if (before.cleared || !targets.contains(before.location)) continue;
+      final after = before.copy()..location = before.location;
+      change(after);
+      if (isBaofengGm32(_model)) applyGm32Rules(after);
+      if (!_bulkChannelDraftChanged(before, after)) continue;
+      final existing = _fieldEditIssues(before).toSet();
+      final added = _fieldEditIssues(
+        after,
+      ).where((issue) => !existing.contains(issue)).toList();
+      if (added.isNotEmpty) {
+        problems.add(
+          '${context.l10n.uiChannel(channelNumberLabel(_model, after.location))}: '
+          '${added.join(' ')}',
+        );
+      }
+      proposed.add(after);
+    }
+    if (problems.isNotEmpty || proposed.isEmpty) return problems;
+    _recordHistory(preserveMultiSelection: true);
+    setState(() {
+      for (final channel in proposed) {
+        final index = _channels.indexWhere(
+          (existing) => existing.location == channel.location,
+        );
+        if (index >= 0) _channels[index] = channel;
+      }
+      _dirty = true;
+      _markChannelLibraryDirty();
+    });
+    _diagnosticLog.record(
+      'library',
+      'Edited channels in the table',
+      context: {'count': proposed.length, 'radio': _model ?? ''},
+    );
+    return const [];
+  }
+
+  /// Row menu quick set: puts [value] in [field] on every selected channel.
+  void _quickSetSelectedChannels(_QuickSetField field, String value) {
+    final locations = _selectedChannelLocations;
+    if (locations.isEmpty) return;
+    final problems = _applyChannelFieldEdit(
+      locations,
+      (channel) => _applyQuickSetValue(channel, field, value),
+    );
+    if (problems.isNotEmpty) {
+      unawaited(
+        showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(context.l10n.quickSetRejectedTitle),
+            content: SingleChildScrollView(child: Text(problems.join('\n\n'))),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(context.l10n.ok),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+  }
+
+  /// A cell typed into in the table: name, receive frequency or offset.
+  /// Returns why the text was refused, or null once it is applied.
+  String? _editChannelCellInRow(int location, String columnId, String text) {
+    final l10n = context.l10n;
+    void Function(RadioChannel) change;
+    switch (columnId) {
+      case 'NAME':
+        change = (channel) => channel.name = text;
+      case 'RX FREQUENCY':
+      case 'OFFSET / TX FREQ':
+        final value = double.tryParse(text.trim());
+        if (value == null || !value.isFinite || value < 0) {
+          return l10n.inlineEditNumber;
+        }
+        change = columnId == 'RX FREQUENCY'
+            ? (channel) => channel.frequency = value
+            : (channel) => channel.offset = value;
+      default:
+        return null;
+    }
+    final problems = _applyChannelFieldEdit({location}, change);
+    return problems.isEmpty ? null : problems.join('\n');
+  }
+
   Future<void> _showBulkChannelEditor() async {
     final selectedLocations = _selectedChannelLocations;
     if (selectedLocations.length < 2) return;
@@ -6945,6 +7058,8 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                             onInsertEmptyBefore: _insertEmptySlotBefore,
                             onRemoveEmpty: _removeEmptySlot,
                             onBulkEdit: _showBulkChannelEditor,
+                            onQuickSet: _quickSetSelectedChannels,
+                            onInlineEdit: _editChannelCellInRow,
                             reorderEnabled:
                                 _query.isEmpty &&
                                 !_columnFilters.values.any(
@@ -12293,6 +12408,8 @@ class _ChannelTable extends StatefulWidget {
     required this.onInsertEmptyBefore,
     required this.onRemoveEmpty,
     required this.onBulkEdit,
+    required this.onQuickSet,
+    required this.onInlineEdit,
     required this.reorderEnabled,
     required this.reorderDisabledMessage,
     required this.onOpen,
@@ -12322,6 +12439,13 @@ class _ChannelTable extends StatefulWidget {
   final ValueChanged<int> onInsertEmptyBefore;
   final ValueChanged<int> onRemoveEmpty;
   final VoidCallback onBulkEdit;
+
+  /// Sets one field on every selected channel (row menu quick set).
+  final void Function(_QuickSetField field, String value) onQuickSet;
+
+  /// Applies text typed into a cell; returns a problem (nothing changed) or null.
+  final String? Function(int location, String columnId, String text)
+  onInlineEdit;
   final bool reorderEnabled;
   final String reorderDisabledMessage;
   final ValueChanged<int> onOpen;
@@ -12338,10 +12462,112 @@ class _ChannelTableState extends State<_ChannelTable> {
   final Map<String, double> _resizeStartWidth = {};
   final Map<String, TextEditingController> _filterControllers = {};
 
+  /// Takes keyboard focus when a row is clicked so F2 / Enter reach the table.
+  final _tableFocus = FocusNode(debugLabel: 'channel-table');
+
+  /// The cell being typed into, if any.
+  ({int location, String column})? _editing;
+
+  /// Starts editing [columnId] of the channel at [location] in its row.
+  void startInlineEdit(int location, String columnId) {
+    final channel = widget.entries
+        .where((entry) => entry.key == location)
+        .firstOrNull
+        ?.value;
+    if (channel == null ||
+        !_canEditInRow(widget.radioModel, channel, columnId)) {
+      return;
+    }
+    setState(() => _editing = (location: location, column: columnId));
+  }
+
+  /// Ends the cell edit and gives focus back to the table.
+  void _stopInlineEdit() {
+    if (_editing == null) return;
+    setState(() => _editing = null);
+    _tableFocus.requestFocus();
+  }
+
+  /// Commits typed text through the parent. On success with Tab, moves to the
+  /// next (or previous) editable cell in the same row.
+  String? _commitInlineEdit(
+    int location,
+    String columnId,
+    String text, {
+    required int move,
+    required bool blur,
+  }) {
+    final error = widget.onInlineEdit(location, columnId, text);
+    if (error != null) {
+      ScaffoldMessenger.maybeOf(context)
+        ?..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text(error), behavior: SnackBarBehavior.floating),
+        );
+      if (blur && mounted) setState(() => _editing = null);
+      return error;
+    }
+    if (!mounted) return null;
+    if (move != 0) {
+      final channel = widget.entries
+          .where((entry) => entry.key == location)
+          .firstOrNull
+          ?.value;
+      final columns = _inlineEditableColumns;
+      var index = columns.indexOf(columnId);
+      for (var step = 0; step < columns.length && channel != null; step++) {
+        index = (index + move) % columns.length;
+        if (index < 0) index += columns.length;
+        if (_canEditInRow(widget.radioModel, channel, columns[index])) {
+          setState(
+            () => _editing = (location: location, column: columns[index]),
+          );
+          return null;
+        }
+      }
+    }
+    if (blur) {
+      setState(() => _editing = null);
+    } else {
+      _stopInlineEdit();
+    }
+    return null;
+  }
+
+  /// F2 or Enter on the table starts editing the selected channel's name.
+  KeyEventResult _handleTableKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent || _editing != null) {
+      return KeyEventResult.ignored;
+    }
+    final key = event.logicalKey;
+    if (key != LogicalKeyboardKey.f2 &&
+        key != LogicalKeyboardKey.enter &&
+        key != LogicalKeyboardKey.numpadEnter) {
+      return KeyEventResult.ignored;
+    }
+    if (widget.selectedLocations.length > 1) return KeyEventResult.ignored;
+    final channel = widget.entries
+        .where((entry) => entry.key == widget.selected)
+        .firstOrNull
+        ?.value;
+    if (channel == null || channel.cleared) return KeyEventResult.ignored;
+    startInlineEdit(widget.selected, 'NAME');
+    return KeyEventResult.handled;
+  }
+
   /// Keeps the filter text boxes in sync with the filter values from the parent.
   @override
   void didUpdateWidget(covariant _ChannelTable oldWidget) {
     super.didUpdateWidget(oldWidget);
+    final editing = _editing;
+    if (editing != null &&
+        !widget.entries.any(
+          (entry) =>
+              entry.key == editing.location &&
+              _canEditInRow(widget.radioModel, entry.value, editing.column),
+        )) {
+      _editing = null;
+    }
     final ids = {...oldWidget.filterValues.keys, ...widget.filterValues.keys};
     for (final id in ids) {
       final value = widget.filterValues[id] ?? '';
@@ -12388,17 +12614,83 @@ class _ChannelTableState extends State<_ChannelTable> {
   void dispose() {
     _horizontalController.dispose();
     _verticalController.dispose();
+    _tableFocus.dispose();
     for (final controller in _filterControllers.values) {
       controller.dispose();
     }
     super.dispose();
   }
 
-  /// Right-click menu for a row (copy, cut, paste, insert, delete...).
-  void _showRowMenu(BuildContext context, int index, Offset position) {
+  /// Second menu listing the radio's values for a quick-set [field]; the
+  /// value every selected channel already has is checked.
+  Future<void> _showQuickSetMenu(
+    BuildContext context,
+    _QuickSetField field,
+    Map<String, String> choices,
+    Offset position,
+  ) async {
+    final selected = widget.entries
+        .where(
+          (entry) =>
+              widget.selectedLocations.contains(entry.key) &&
+              !entry.value.cleared,
+        )
+        .map((entry) => _quickSetValue(entry.value, field))
+        .toSet();
+    final shared = selected.length == 1 ? selected.first : null;
+    final value = await showMenu<String>(
+      context: context,
+      position: RelativeRect.fromLTRB(
+        position.dx,
+        position.dy,
+        position.dx,
+        position.dy,
+      ),
+      items: [
+        for (final choice in choices.entries)
+          CheckedPopupMenuItem<String>(
+            key: ValueKey('quick-set-${field.name}-${choice.key}'),
+            value: choice.key,
+            checked: choice.key == shared,
+            child: Text(choice.value),
+          ),
+      ],
+    );
+    if (value != null && mounted) widget.onQuickSet(field, value);
+  }
+
+  /// Right-click menu for a row (quick set, edit in row, copy, cut, paste,
+  /// insert, delete...). [columnId] is the column under the pointer.
+  void _showRowMenu(
+    BuildContext context,
+    int index,
+    Offset position, {
+    String? columnId,
+  }) {
     final isCleared = widget.entries.any(
       (entry) => entry.key == index && entry.value.cleared,
     );
+    final rowChannel = widget.entries
+        .where((entry) => entry.key == index)
+        .firstOrNull
+        ?.value;
+    final l10n = context.l10n;
+    final quickSets = <_QuickSetField, Map<String, String>>{
+      if (!isCleared)
+        for (final field in _QuickSetField.values)
+          field: _quickSetChoices(
+            l10n,
+            field,
+            widget.capabilities,
+            widget.radioModel,
+          ),
+    }..removeWhere((_, choices) => choices.length < 2);
+    final inlineColumn =
+        columnId != null &&
+            rowChannel != null &&
+            _canEditInRow(widget.radioModel, rowChannel, columnId)
+        ? columnId
+        : null;
     if (!widget.selectedLocations.contains(index)) {
       widget.onSelect(index, _ChannelSelectionMode.replace);
     }
@@ -12423,6 +12715,39 @@ class _ChannelTableState extends State<_ChannelTable> {
                 : 'Properties',
           ),
         ),
+        if (inlineColumn != null && !multiSelected)
+          PopupMenuItem(
+            key: const ValueKey('row-menu-edit-in-row'),
+            value: 30,
+            child: Text(switch (inlineColumn) {
+              'NAME' => l10n.inlineEditName,
+              'RX FREQUENCY' => l10n.inlineEditFrequency,
+              _ => l10n.inlineEditOffset,
+            }),
+          ),
+        if (quickSets.isNotEmpty) ...[
+          const PopupMenuDivider(),
+          for (final field in quickSets.keys)
+            PopupMenuItem(
+              key: ValueKey('row-menu-quick-set-${field.name}'),
+              value: 20 + field.index,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      multiSelected
+                          ? l10n.quickSetSelected(
+                              _quickSetLabel(l10n, field),
+                              widget.selectedLocations.length,
+                            )
+                          : _quickSetLabel(l10n, field),
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right, size: 18),
+                ],
+              ),
+            ),
+        ],
         const PopupMenuDivider(),
         PopupMenuItem(
           value: 0,
@@ -12479,7 +12804,19 @@ class _ChannelTableState extends State<_ChannelTable> {
         ),
       ],
     ).then((value) {
+      if (!mounted || value == null) return;
+      if (value >= 20 && value < 20 + _QuickSetField.values.length) {
+        final field = _QuickSetField.values[value - 20];
+        final choices = quickSets[field];
+        if (choices != null && context.mounted) {
+          unawaited(_showQuickSetMenu(context, field, choices, position));
+        }
+        return;
+      }
       switch (value) {
+        case 30:
+          if (inlineColumn != null) startInlineEdit(index, inlineColumn);
+          break;
         case 7:
           if (multiSelected) {
             widget.onBulkEdit();
@@ -12816,6 +13153,21 @@ class _ChannelTableState extends State<_ChannelTable> {
     );
   }
 
+  /// Id of the column at [dx] (row-local x), or null over the drag handle.
+  String? _columnAt(
+    double dx,
+    List<_ChannelColumn> columns,
+    double dragHandleWidth,
+  ) {
+    var left = dragHandleWidth;
+    if (dx < left) return null;
+    for (final column in columns) {
+      if (dx < left + column.width) return column.id;
+      left += column.width;
+    }
+    return null;
+  }
+
   /// One table row: drag handle plus a cell per column, highlighted when selected.
   Widget _channelRow(
     BuildContext context,
@@ -12844,6 +13196,9 @@ class _ChannelTableState extends State<_ChannelTable> {
           behavior: HitTestBehavior.opaque,
           onPointerDown: (event) {
             if (event.buttons & kSecondaryMouseButton != 0) return;
+            // Clicks inside the cell being edited belong to its text box.
+            if (_editing?.location == entry.key) return;
+            if (!_tableFocus.hasFocus) _tableFocus.requestFocus();
             final keyboard = HardwareKeyboard.instance;
             final mode = keyboard.isShiftPressed
                 ? _ChannelSelectionMode.range
@@ -12853,16 +13208,28 @@ class _ChannelTableState extends State<_ChannelTable> {
             widget.onSelect(entry.key, mode);
           },
           child: GestureDetector(
-            onSecondaryTapDown: (details) =>
-                _showRowMenu(context, entry.key, details.globalPosition),
+            onSecondaryTapDown: (details) => _showRowMenu(
+              context,
+              entry.key,
+              details.globalPosition,
+              columnId: _columnAt(
+                details.localPosition.dx,
+                columns,
+                dragHandleWidth,
+              ),
+            ),
             child: Tooltip(
               message: isCleared
                   ? context.l10n.uiEmptyMemorySlotDoubleClickTo
                   : needsAttention
                   ? context.l10n.channelIssuesDoubleClick(issues.join('\n'))
-                  : context.l10n.uiDoubleClickToEditChannel,
+                  : context.l10n.rowEditTooltip,
               child: InkWell(
-                onDoubleTap: () => widget.onOpen(entry.key),
+                // Double-click keeps opening the full editor; while a cell is
+                // edited in this row it selects text in the box instead.
+                onDoubleTap: _editing?.location == entry.key
+                    ? null
+                    : () => widget.onOpen(entry.key),
                 child: Container(
                   key: ValueKey('channel-row-${entry.key}'),
                   height: 45,
@@ -12978,41 +13345,73 @@ class _ChannelTableState extends State<_ChannelTable> {
                                         ),
                                       ),
                                     ),
-                                  Expanded(
-                                    child: Text(
-                                      isCleared
-                                          ? column.label == '#'
-                                                ? column.value(entry.value)
-                                                : column.label == 'NAME'
-                                                ? context.l10n.uiEmptySlot
-                                                : '—'
-                                          : column.value(entry.value),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontWeight: column.label == 'NAME'
-                                            ? isCleared
-                                                  ? FontWeight.w400
-                                                  : FontWeight.w600
-                                            : FontWeight.w400,
-                                        fontStyle:
-                                            isCleared && column.label == 'NAME'
-                                            ? FontStyle.italic
+                                  if (_editing?.location == entry.key &&
+                                      _editing?.column == column.id)
+                                    Expanded(
+                                      child: _InlineCellEditor(
+                                        key: ValueKey(
+                                          'inline-edit-${entry.key}-${column.id}',
+                                        ),
+                                        initialText: _inlineEditText(
+                                          entry.value,
+                                          column.id,
+                                        ),
+                                        numeric: column.id != 'NAME',
+                                        maxLength: column.id == 'NAME'
+                                            ? widget.capabilities?.nameLength
                                             : null,
-                                        color: isCleared
-                                            ? Colors.black38
-                                            : column.label == '#'
-                                            ? Colors.black54
-                                            : null,
-                                        fontFeatures:
-                                            column.label == 'RX FREQUENCY'
-                                            ? const [
-                                                FontFeature.tabularFigures(),
-                                              ]
-                                            : null,
+                                        onCommit:
+                                            (
+                                              text, {
+                                              required move,
+                                              required blur,
+                                            }) => _commitInlineEdit(
+                                              entry.key,
+                                              column.id,
+                                              text,
+                                              move: move,
+                                              blur: blur,
+                                            ),
+                                        onCancel: _stopInlineEdit,
+                                      ),
+                                    )
+                                  else
+                                    Expanded(
+                                      child: Text(
+                                        isCleared
+                                            ? column.label == '#'
+                                                  ? column.value(entry.value)
+                                                  : column.label == 'NAME'
+                                                  ? context.l10n.uiEmptySlot
+                                                  : '—'
+                                            : column.value(entry.value),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontWeight: column.label == 'NAME'
+                                              ? isCleared
+                                                    ? FontWeight.w400
+                                                    : FontWeight.w600
+                                              : FontWeight.w400,
+                                          fontStyle:
+                                              isCleared &&
+                                                  column.label == 'NAME'
+                                              ? FontStyle.italic
+                                              : null,
+                                          color: isCleared
+                                              ? Colors.black38
+                                              : column.label == '#'
+                                              ? Colors.black54
+                                              : null,
+                                          fontFeatures:
+                                              column.label == 'RX FREQUENCY'
+                                              ? const [
+                                                  FontFeature.tabularFigures(),
+                                                ]
+                                              : null,
+                                        ),
                                       ),
                                     ),
-                                  ),
                                 ],
                               ),
                             ),
@@ -13037,142 +13436,419 @@ class _ChannelTableState extends State<_ChannelTable> {
     final tableWidth =
         dragHandleWidth +
         columns.fold<double>(0, (sum, column) => sum + column.width);
-    return LayoutBuilder(
-      builder: (context, constraints) => Scrollbar(
-        key: const ValueKey('channel-vertical-scrollbar'),
-        controller: _verticalController,
-        thumbVisibility: true,
-        scrollbarOrientation: ScrollbarOrientation.right,
-        notificationPredicate: (notification) =>
-            notification.metrics.axis == Axis.vertical,
-        child: Scrollbar(
-          key: const ValueKey('channel-horizontal-scrollbar'),
-          controller: _horizontalController,
+    return Focus(
+      focusNode: _tableFocus,
+      onKeyEvent: _handleTableKey,
+      child: LayoutBuilder(
+        builder: (context, constraints) => Scrollbar(
+          key: const ValueKey('channel-vertical-scrollbar'),
+          controller: _verticalController,
           thumbVisibility: true,
-          scrollbarOrientation: ScrollbarOrientation.bottom,
+          scrollbarOrientation: ScrollbarOrientation.right,
           notificationPredicate: (notification) =>
-              notification.metrics.axis == Axis.horizontal,
-          child: SingleChildScrollView(
+              notification.metrics.axis == Axis.vertical,
+          child: Scrollbar(
+            key: const ValueKey('channel-horizontal-scrollbar'),
             controller: _horizontalController,
-            scrollDirection: Axis.horizontal,
-            child: SizedBox(
-              width: tableWidth,
-              height: constraints.maxHeight,
-              child: Column(
-                children: [
-                  ColoredBox(
-                    color: const Color(0xFFF3F6F4),
-                    child: Row(
-                      children: [
-                        SizedBox(
-                          width: dragHandleWidth,
-                          child: Tooltip(
-                            message: context.l10n.uiDragRowsToRearrangeChannels,
-                            child: Icon(
-                              Icons.drag_indicator,
-                              size: 18,
-                              color: Colors.black45,
-                            ),
-                          ),
-                        ),
-                        for (final column in columns)
-                          _headerCell(column, columns),
-                      ],
-                    ),
-                  ),
-                  ColoredBox(
-                    color: const Color(0xFFFAFCFB),
-                    child: Row(
-                      children: [
-                        const SizedBox(
-                          width: dragHandleWidth,
-                          height: 38,
-                          child: Icon(
-                            Icons.filter_alt_outlined,
-                            size: 16,
-                            color: Colors.black45,
-                          ),
-                        ),
-                        for (final column in columns)
+            thumbVisibility: true,
+            scrollbarOrientation: ScrollbarOrientation.bottom,
+            notificationPredicate: (notification) =>
+                notification.metrics.axis == Axis.horizontal,
+            child: SingleChildScrollView(
+              controller: _horizontalController,
+              scrollDirection: Axis.horizontal,
+              child: SizedBox(
+                width: tableWidth,
+                height: constraints.maxHeight,
+                child: Column(
+                  children: [
+                    ColoredBox(
+                      color: const Color(0xFFF3F6F4),
+                      child: Row(
+                        children: [
                           SizedBox(
-                            width: column.width,
-                            height: 38,
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(6, 4, 6, 4),
-                              child: TextField(
-                                key: ValueKey(
-                                  'channel-column-filter-${column.id}',
-                                ),
-                                controller: _filterControllers.putIfAbsent(
-                                  column.id,
-                                  () => TextEditingController(
-                                    text: widget.filterValues[column.id] ?? '',
-                                  ),
-                                ),
-                                onChanged: (value) =>
-                                    widget.onFilterChanged(column.id, value),
-                                style: const TextStyle(fontSize: 11),
-                                decoration: InputDecoration(
-                                  isDense: true,
-                                  hintText: context.l10n.uiFilter,
-                                  contentPadding: EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                    vertical: 7,
-                                  ),
-                                  border: OutlineInputBorder(),
-                                ),
+                            width: dragHandleWidth,
+                            child: Tooltip(
+                              message:
+                                  context.l10n.uiDragRowsToRearrangeChannels,
+                              child: Icon(
+                                Icons.drag_indicator,
+                                size: 18,
+                                color: Colors.black45,
                               ),
                             ),
                           ),
-                      ],
+                          for (final column in columns)
+                            _headerCell(column, columns),
+                        ],
+                      ),
                     ),
-                  ),
-                  Expanded(
-                    child: widget.entries.isEmpty
-                        ? const _EmptyLibrary()
-                        : ListView.builder(
-                            controller: _verticalController,
-                            itemExtent: 45,
-                            itemCount: widget.entries.length,
-                            itemBuilder: (context, index) {
-                              final entry = widget.entries[index];
-                              final previous = index > 0
-                                  ? widget.entries[index - 1].value
-                                  : null;
-                              final next = index + 1 < widget.entries.length
-                                  ? widget.entries[index + 1].value
-                                  : null;
-                              final bank = widget.bankLabels[entry.key];
-                              final previousBank = previous == null
-                                  ? null
-                                  : widget.bankLabels[previous.location];
-                              return _channelRow(
-                                context,
-                                entry,
-                                columns,
-                                dragHandleWidth,
-                                startsEmptyGroup:
-                                    entry.value.cleared &&
-                                    (previous == null || !previous.cleared),
-                                endsEmptyGroup:
-                                    entry.value.cleared &&
-                                    (next == null || !next.cleared),
-                                startsBank:
-                                    bank != null &&
-                                    !entry.value.cleared &&
-                                    bank != previousBank,
-                              );
-                            },
+                    ColoredBox(
+                      color: const Color(0xFFFAFCFB),
+                      child: Row(
+                        children: [
+                          const SizedBox(
+                            width: dragHandleWidth,
+                            height: 38,
+                            child: Icon(
+                              Icons.filter_alt_outlined,
+                              size: 16,
+                              color: Colors.black45,
+                            ),
                           ),
-                  ),
-                  const SizedBox(height: 10),
-                ],
+                          for (final column in columns)
+                            SizedBox(
+                              width: column.width,
+                              height: 38,
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(6, 4, 6, 4),
+                                child: TextField(
+                                  key: ValueKey(
+                                    'channel-column-filter-${column.id}',
+                                  ),
+                                  controller: _filterControllers.putIfAbsent(
+                                    column.id,
+                                    () => TextEditingController(
+                                      text:
+                                          widget.filterValues[column.id] ?? '',
+                                    ),
+                                  ),
+                                  onChanged: (value) =>
+                                      widget.onFilterChanged(column.id, value),
+                                  style: const TextStyle(fontSize: 11),
+                                  decoration: InputDecoration(
+                                    isDense: true,
+                                    hintText: context.l10n.uiFilter,
+                                    contentPadding: EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 7,
+                                    ),
+                                    border: OutlineInputBorder(),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: widget.entries.isEmpty
+                          ? const _EmptyLibrary()
+                          : ListView.builder(
+                              controller: _verticalController,
+                              itemExtent: 45,
+                              itemCount: widget.entries.length,
+                              itemBuilder: (context, index) {
+                                final entry = widget.entries[index];
+                                final previous = index > 0
+                                    ? widget.entries[index - 1].value
+                                    : null;
+                                final next = index + 1 < widget.entries.length
+                                    ? widget.entries[index + 1].value
+                                    : null;
+                                final bank = widget.bankLabels[entry.key];
+                                final previousBank = previous == null
+                                    ? null
+                                    : widget.bankLabels[previous.location];
+                                return _channelRow(
+                                  context,
+                                  entry,
+                                  columns,
+                                  dragHandleWidth,
+                                  startsEmptyGroup:
+                                      entry.value.cleared &&
+                                      (previous == null || !previous.cleared),
+                                  endsEmptyGroup:
+                                      entry.value.cleared &&
+                                      (next == null || !next.cleared),
+                                  startsBank:
+                                      bank != null &&
+                                      !entry.value.cleared &&
+                                      bank != previousBank,
+                                );
+                              },
+                            ),
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                ),
               ),
             ),
           ),
         ),
       ),
     );
+  }
+}
+
+/// Dropdown choices from the radio's own list, or [fallback] when the radio
+/// reports none. An empty stored value is labelled [emptyLabel] (or None).
+Map<String, String> _radioChoices(
+  AppLocalizations l10n,
+  List<String>? values,
+  Map<String, String> fallback, {
+  String? emptyLabel,
+}) {
+  if (values == null || values.isEmpty) return fallback;
+  return {
+    for (final value in values)
+      value: value.isEmpty ? emptyLabel ?? l10n.choiceNone : value,
+  };
+}
+
+/// Tone modes the radio allows (shared by the editor and the row menu).
+Map<String, String> _toneModeChoices(
+  AppLocalizations l10n,
+  RadioCapabilities? capabilities,
+) => _radioChoices(l10n, capabilities?.toneModes, {
+  '': l10n.choiceNone,
+  'Tone': 'Tone',
+  'TSQL': l10n.choiceToneSquelch,
+  'DTCS': 'DTCS',
+  'Cross': 'Cross',
+});
+
+/// Duplex settings the radio allows (shared by the editor and the row menu).
+Map<String, String> _duplexChoices(
+  AppLocalizations l10n,
+  RadioCapabilities? capabilities,
+) => _radioChoices(l10n, capabilities?.duplexes, {
+  '': l10n.choiceSimplex,
+  '+': l10n.choicePlusShift,
+  '-': l10n.choiceMinusShift,
+  'split': l10n.choiceSplit,
+  'off': l10n.choiceTxOff,
+}, emptyLabel: l10n.choiceSimplex);
+
+/// Modulation modes the radio allows (shared by the editor and the row menu).
+Map<String, String> _modeChoices(
+  AppLocalizations l10n,
+  RadioCapabilities? capabilities,
+) => _radioChoices(l10n, capabilities?.modes, {
+  'FM': 'FM',
+  'NFM': 'NFM',
+  'AM': 'AM',
+  'DMR': 'DMR (MOTOTRBO)',
+  'DV': l10n.choiceDigitalVoice,
+});
+
+/// Channel fields the row menu can set on every selected channel at once.
+enum _QuickSetField { power, mode, duplex, toneMode, scan }
+
+/// Values offered for a quick-set [field]: the same lists the channel editor
+/// shows for this radio. Empty when the field cannot be set from the row
+/// (no power levels reported, or a radio whose duplex is fixed per channel).
+Map<String, String> _quickSetChoices(
+  AppLocalizations l10n,
+  _QuickSetField field,
+  RadioCapabilities? capabilities,
+  String? radioModel,
+) => switch (field) {
+  _QuickSetField.power =>
+    capabilities?.powers.isNotEmpty == true
+        ? _radioChoices(l10n, capabilities!.powers, const {})
+        : const {},
+  _QuickSetField.mode => _modeChoices(l10n, capabilities),
+  _QuickSetField.duplex =>
+    showsMidlandChannelNumbers(radioModel) || isBaofengGm32(radioModel)
+        ? const {}
+        : _duplexChoices(l10n, capabilities),
+  _QuickSetField.toneMode => _toneModeChoices(l10n, capabilities),
+  _QuickSetField.scan => scanChoices(capabilities?.skips),
+};
+
+/// Row-menu label for a quick-set [field].
+String _quickSetLabel(AppLocalizations l10n, _QuickSetField field) =>
+    switch (field) {
+      _QuickSetField.power => l10n.quickSetPower,
+      _QuickSetField.mode => l10n.quickSetMode,
+      _QuickSetField.duplex => l10n.quickSetDuplex,
+      _QuickSetField.toneMode => l10n.quickSetToneMode,
+      _QuickSetField.scan => l10n.quickSetScan,
+    };
+
+/// The stored value of a quick-set [field] on [channel].
+String _quickSetValue(RadioChannel channel, _QuickSetField field) =>
+    switch (field) {
+      _QuickSetField.power => channel.power,
+      _QuickSetField.mode => channel.mode,
+      _QuickSetField.duplex => channel.duplex,
+      _QuickSetField.toneMode => channel.tone,
+      _QuickSetField.scan => channel.skip,
+    };
+
+/// Sets a quick-set [field] on [channel] the way the editor's dropdown does.
+void _applyQuickSetValue(
+  RadioChannel channel,
+  _QuickSetField field,
+  String value,
+) {
+  switch (field) {
+    case _QuickSetField.power:
+      channel.power = value;
+    case _QuickSetField.mode:
+      channel.mode = value;
+    case _QuickSetField.duplex:
+      channel.duplex = value;
+    case _QuickSetField.toneMode:
+      channel.tone = value;
+    case _QuickSetField.scan:
+      channel.skip = value;
+  }
+}
+
+/// Column ids that can be typed into in the row (F2 / right-click), in Tab order.
+const _inlineEditableColumns = ['NAME', 'RX FREQUENCY', 'OFFSET / TX FREQ'];
+
+/// Whether [columnId] of [channel] can be typed into directly in the table.
+/// Midland and GM-32 radios derive frequencies from channel numbers, so only
+/// their names are edited in the row; the offset needs an active duplex.
+bool _canEditInRow(String? radioModel, RadioChannel channel, String columnId) {
+  if (channel.cleared) return false;
+  final fixedFrequencies =
+      showsMidlandChannelNumbers(radioModel) || isBaofengGm32(radioModel);
+  return switch (columnId) {
+    'NAME' => true,
+    'RX FREQUENCY' => !fixedFrequencies,
+    'OFFSET / TX FREQ' =>
+      !fixedFrequencies && channel.duplex.isNotEmpty && channel.duplex != 'off',
+    _ => false,
+  };
+}
+
+/// Starting text of the row editor for [columnId] (the stored value).
+String _inlineEditText(RadioChannel channel, String columnId) =>
+    switch (columnId) {
+      'NAME' => channel.name,
+      'RX FREQUENCY' => channel.frequency.toStringAsFixed(6),
+      'OFFSET / TX FREQ' => channel.offset.toStringAsFixed(6),
+      _ => '',
+    };
+
+/// Text box shown in a table cell while the cell is edited in the row.
+/// Enter commits, Esc cancels, Tab / Shift+Tab commit and move to the next
+/// editable cell, and clicking elsewhere commits.
+class _InlineCellEditor extends StatefulWidget {
+  const _InlineCellEditor({
+    super.key,
+    required this.initialText,
+    required this.numeric,
+    required this.maxLength,
+    required this.onCommit,
+    required this.onCancel,
+  });
+
+  final String initialText;
+  final bool numeric;
+  final int? maxLength;
+
+  /// Applies the text; returns a problem to show (the box stays open) or null.
+  /// [move] is 1 or -1 when Tab or Shift+Tab ended the edit, else 0.
+  final String? Function(String text, {required int move, required bool blur})
+  onCommit;
+  final VoidCallback onCancel;
+
+  @override
+  State<_InlineCellEditor> createState() => _InlineCellEditorState();
+}
+
+class _InlineCellEditorState extends State<_InlineCellEditor> {
+  late final TextEditingController _controller;
+  late final FocusNode _focusNode;
+  String? _error;
+  bool _done = false;
+
+  /// Creates the box with the whole value selected and takes focus.
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialText)
+      ..selection = TextSelection(
+        baseOffset: 0,
+        extentOffset: widget.initialText.length,
+      );
+    _focusNode = FocusNode(onKeyEvent: _handleKey)
+      ..addListener(_handleFocusChange);
+  }
+
+  /// Esc cancels; Tab / Shift+Tab commit and move.
+  KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    if (event.logicalKey == LogicalKeyboardKey.escape) {
+      _done = true;
+      widget.onCancel();
+      return KeyEventResult.handled;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.tab) {
+      _commit(move: HardwareKeyboard.instance.isShiftPressed ? -1 : 1);
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
+  /// Clicking away commits (a rejected value is dropped; the table explains why).
+  void _handleFocusChange() {
+    if (!_focusNode.hasFocus && !_done) _commit(blur: true);
+  }
+
+  /// Sends the text to the table; keeps the box open if it was rejected.
+  void _commit({int move = 0, bool blur = false}) {
+    if (_done) return;
+    final error = widget.onCommit(_controller.text, move: move, blur: blur);
+    if (error == null || blur) {
+      _done = true;
+      return;
+    }
+    setState(() => _error = error);
+    _focusNode.requestFocus();
+  }
+
+  /// Frees the box.
+  @override
+  void dispose() {
+    _done = true;
+    _focusNode.dispose();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  /// Compact text box sized to the cell, outlined in red after a rejection.
+  @override
+  Widget build(BuildContext context) {
+    final error = _error;
+    final field = TextField(
+      controller: _controller,
+      focusNode: _focusNode,
+      autofocus: true,
+      style: const TextStyle(fontSize: 13),
+      keyboardType: widget.numeric
+          ? const TextInputType.numberWithOptions(decimal: true)
+          : TextInputType.text,
+      inputFormatters: [
+        if (widget.maxLength != null && widget.maxLength! > 0)
+          LengthLimitingTextInputFormatter(widget.maxLength),
+      ],
+      // Keep focus on Enter so a rejected value can be corrected.
+      onEditingComplete: () {},
+      onSubmitted: (_) => _commit(),
+      decoration: InputDecoration(
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+        border: const OutlineInputBorder(),
+        enabledBorder: error == null
+            ? null
+            : const OutlineInputBorder(
+                borderSide: BorderSide(color: Color(0xFFB3261E)),
+              ),
+        focusedBorder: error == null
+            ? null
+            : const OutlineInputBorder(
+                borderSide: BorderSide(color: Color(0xFFB3261E), width: 2),
+              ),
+      ),
+    );
+    if (error == null) return field;
+    return Tooltip(message: error, child: field);
   }
 }
 
@@ -13260,21 +13936,9 @@ class _ChannelEditor extends StatelessWidget {
       List<String>? values,
       Map<String, String> fallback, {
       String? emptyLabel,
-    }) {
-      if (values == null || values.isEmpty) return fallback;
-      return {
-        for (final value in values)
-          value: value.isEmpty ? emptyLabel ?? context.l10n.choiceNone : value,
-      };
-    }
+    }) => _radioChoices(context.l10n, values, fallback, emptyLabel: emptyLabel);
 
-    final toneModes = choices(capabilities?.toneModes, {
-      '': context.l10n.choiceNone,
-      'Tone': 'Tone',
-      'TSQL': context.l10n.choiceToneSquelch,
-      'DTCS': 'DTCS',
-      'Cross': 'Cross',
-    });
+    final toneModes = _toneModeChoices(context.l10n, capabilities);
     final availableTones = capabilities?.tones.isNotEmpty == true
         ? capabilities!.tones
         : standardCtcssTones;
@@ -13488,13 +14152,7 @@ class _ChannelEditor extends StatelessWidget {
                               )
                             : gm32
                             ? gm32DuplexChoices(channel)
-                            : choices(capabilities?.duplexes, {
-                                '': context.l10n.choiceSimplex,
-                                '+': context.l10n.choicePlusShift,
-                                '-': context.l10n.choiceMinusShift,
-                                'split': context.l10n.choiceSplit,
-                                'off': context.l10n.choiceTxOff,
-                              }, emptyLabel: context.l10n.choiceSimplex),
+                            : _duplexChoices(context.l10n, capabilities),
                         onValue: (v) => onChanged(() {
                           channel.duplex = v;
                           if (midland) channel.offset = v == '+' ? 5 : 0;
@@ -13640,13 +14298,7 @@ class _ChannelEditor extends StatelessWidget {
                         value: channel.mode,
                         choices: narrowLow
                             ? const {'NFM': 'NFM'}
-                            : choices(capabilities?.modes, {
-                                'FM': 'FM',
-                                'NFM': 'NFM',
-                                'AM': 'AM',
-                                'DMR': 'DMR (MOTOTRBO)',
-                                'DV': context.l10n.choiceDigitalVoice,
-                              }),
+                            : _modeChoices(context.l10n, capabilities),
                         onValue: (v) => onChanged(() => channel.mode = v),
                       ),
                     ),
@@ -13686,7 +14338,11 @@ class _ChannelEditor extends StatelessWidget {
                     value: channel.power,
                     choices: narrowLow
                         ? const {'Low': 'Low'}
-                        : choices(capabilities!.powers, const {}),
+                        : _radioChoices(
+                            context.l10n,
+                            capabilities!.powers,
+                            const {},
+                          ),
                     onValue: (v) => onChanged(() => channel.power = v),
                   ),
                 ],

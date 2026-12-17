@@ -1704,5 +1704,27 @@
         "type": "String"
       }
     }
-  }
+  },
+  "quickSetPower": "Set power",
+  "quickSetMode": "Set mode",
+  "quickSetDuplex": "Set duplex",
+  "quickSetToneMode": "Set tone mode",
+  "quickSetScan": "Set scan",
+  "quickSetSelected": "{field} on {count} channels",
+  "@quickSetSelected": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickSetRejectedTitle": "Change not applied",
+  "inlineEditName": "Edit name in row",
+  "inlineEditFrequency": "Edit RX frequency in row",
+  "inlineEditOffset": "Edit offset / TX frequency in row",
+  "inlineEditNumber": "Enter a number in MHz, for example 146.520000.",
+  "rowEditTooltip": "Double-click to edit channel. F2 or Enter edits the name in the row; right-click to set power, mode and more."
 }
