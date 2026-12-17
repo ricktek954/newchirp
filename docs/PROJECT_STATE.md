@@ -205,6 +205,23 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.96` is uploaded from source commit `e985c164b` (version bump
+  on the roadmap merges) as a universal, signed, notarized and stapled DMG;
+  `/api/releases/latest?platform=macos` reports it. Since 1.0.95 (all
+  experimental, offline-tested only): UV-K10 Pro write and CPS `.dat` open;
+  UV-K5 F4HWN 4.x profile; UV-K60 Plus write; Moonraker Metis write; RT97L
+  GMRS driver; AT-D168UV controlled write; stock RT-950 write with
+  read-back; read-only Ailunce HD2, Icom ID-5200 and Retevis NR40; Baofeng
+  UV-32 (WaveX 9.0) read/write; IC-41S write (CS-41S normal-speed
+  clone-in); desktop USB HID transport with Abbree AR-8118 write and the
+  Hiroyasu IC-980Pro alias; TK-350/TK-359 QT/DQT tones, add/delete, TK-359
+  rename and TX off. Verification: analyzer clean; Flutter suite and 1093
+  Python tests pass; embedded `1.0.96` / `96`; arm64 and x86_64;
+  `check_bundle_drivers.py -B` ok on both runtimes (77 vendors, 679
+  models); Gatekeeper accepted DMG and mounted app; notarization
+  `593bc195-a9a1-4fe9-a7c3-e4c228c8b340`; local, server and public SHA-256
+  `3114598c50228a789bd463abb9ac4b65b82b759b2fdd69bbc6eda63bd6457078`.
+  Ledger item `w-20261217-5fb0`. The IC-41S owner note waits on this build.
 - macOS `1.0.95` is uploaded from source commit `18fd6d349` (version bump
   on `d439f6d21`) as a universal, signed, notarized and stapled DMG;
   `/api/releases/latest?platform=macos` reports it. Since 1.0.94: QYT
@@ -2541,7 +2558,7 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.95 |
+| macOS | 1.0.96 |
 | Windows | 1.0.94 |
 | Linux | 1.0.95 |
 

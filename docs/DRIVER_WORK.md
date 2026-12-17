@@ -1104,6 +1104,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261217-7bb8 release | released | normal:** macOS 1.0.95 published (KT-8900D power, TD-H9 AM, IC-7100 DV, DM-32UV zones, FTX-1 post-write, VX-5 early key, TK-863G, RadioReference CSV)
   Universal signed, notarized and stapled DMG from source commit 18fd6d349. Notarization 13ec490e-d9b6-476c-b78a-6a5684f0aa55; SHA-256 8efb276fd3820b3a66a1b6836f80c08168b004f2b080455690bd95f42977b1c1, 84009879 bytes; local, server and public hashes match; API reports 1.0.95. check_bundle_drivers -B ok on arm64 and x64 (76 vendors); Gatekeeper accepted DMG and mounted app; 299 Flutter tests, 972 Python tests.
   Source: `release` desktop:18fd6d349
+- **#w-20261217-5fb0 release | released | normal:** macOS 1.0.96 published (roadmap drivers: UV-K10 Pro write/.dat, F4HWN 4.x, UV-K60 Plus, Metis, RT97L GMRS, D168UV, RT-950, HD2, ID-5200, NR40, UV-32 WaveX, IC-41S write, AR-8118/IC-980Pro, TK-350/359)
+  Universal signed, notarized and stapled DMG from source commit e985c164b. Notarization 593bc195-a9a1-4fe9-a7c3-e4c228c8b340; SHA-256 3114598c50228a789bd463abb9ac4b65b82b759b2fdd69bbc6eda63bd6457078, 84116193 bytes; local, server and public hashes match; API reports 1.0.96. check_bundle_drivers -B ok on arm64 and x64 (77 vendors, 679 models); Gatekeeper accepted DMG and mounted app; 1093+ Python tests and the Flutter suite passed on the merged tree.
+  Source: `release` desktop:e985c164b
 
 ### Upstream CHIRP
 
