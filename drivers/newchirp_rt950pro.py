@@ -27,11 +27,6 @@ import sys
 import time
 
 from chirp import chirp_common, directory, errors, memmap
-from chirp.settings import (
-    RadioSettingGroup,
-    RadioSettingValueList,
-    RadioSettingValueString,
-)
 
 
 LOG = logging.getLogger(__name__)
@@ -96,9 +91,9 @@ PRO_SEGMENTS = (
     (0x54, 0x58, 0x0000, 0x0080, APRS_IMAGE_OFFSET),  # APRS
 )
 
-PRO_PTT_ID_OPTIONS = ("OFF", "BOT", "EOT", "BOTH")
-PRO_SIGNALLING_GROUPS = tuple(str(n) for n in range(1, 16))
-FHSS_DIGITS = "0123456789ABCDEF"
+PRO_PTT_ID_OPTIONS = _BASE.PTT_ID_OPTIONS
+PRO_SIGNALLING_GROUPS = _BASE.SIGNALLING_GROUPS
+FHSS_DIGITS = _BASE.FHSS_DIGITS
 
 
 def _pro_blocks():
@@ -107,111 +102,13 @@ def _pro_blocks():
             yield read_cmd, write_cmd, source + offset, target + offset
 
 
-def _encode_frequency(hz):
-    """SetFreq_StrToHex: 10 Hz units, four little-endian BCD pairs."""
-    value = int(round(hz / 10))
-    out = bytearray(4)
-    for index in range(4):
-        pair = value % 100
-        value //= 100
-        out[index] = ((pair // 10) << 4) | (pair % 10)
-    if value:
-        raise errors.InvalidValueError("Frequency %i Hz is out of range" % hz)
-    return bytes(out)
-
-
-def _encode_tone(mode, value, polarity):
-    """SetSubaudio_StrToHex: CTCSS tone*10 LE; DCS table index + 1."""
-    if mode == "Tone":
-        word = int(round(float(value) * 10))
-        return bytes((word & 0xFF, word >> 8))
-    if mode == "DTCS":
-        index = _BASE.DCS_CODES.index(int(value))
-        if polarity == "R":
-            index += len(_BASE.DCS_CODES)
-        return bytes((index + 1, 0))
-    return b"\x00\x00"
-
-
-def _extra_value(memory, name, default):
-    for setting in memory.extra or []:
-        if setting.get_name() == name:
-            return setting.value
-    return default
-
-
-def _option_index(value, options, default=0):
-    text = str(value)
-    return options.index(text) if text in options else default
-
-
 def encode_channel(memory):
-    """KDH.RWDataOperation.SetCHInfo_Parameter for one 32-byte record."""
-    record = bytearray(b"\xFF" * 32)
-    if memory.empty:
-        return bytes(record)
+    """KDH.RWDataOperation.SetCHInfo_Parameter (Pro CPS 1.3.3).
 
-    rx = int(memory.freq)
-    duplex = memory.duplex or ""
-    if duplex == "off":
-        tx = None                       # CPS: empty TX frequency = TX off
-    elif duplex == "+":
-        tx = rx + int(memory.offset)
-    elif duplex == "-":
-        tx = rx - int(memory.offset)
-    elif duplex == "split":
-        tx = int(memory.offset)
-    else:
-        tx = rx
-    record[0:4] = _encode_frequency(rx)
-    if tx is not None:
-        record[4:8] = _encode_frequency(tx)
-
-    (tx_mode, tx_value, tx_pol), (rx_mode, rx_value, rx_pol) = (
-        chirp_common.split_tone_encode(memory)
-    )
-    record[8:10] = _encode_tone(rx_mode, rx_value, rx_pol)
-    record[10:12] = _encode_tone(tx_mode, tx_value, tx_pol)
-
-    signalling = _option_index(
-        _extra_value(memory, "signalling_group", "1"), PRO_SIGNALLING_GROUPS)
-    ptt_id = _option_index(
-        _extra_value(memory, "ptt_id", "OFF"), PRO_PTT_ID_OPTIONS)
-    scramble = _option_index(
-        _extra_value(memory, "scramble", "Off"), _BASE.SCRAMBLE_OPTIONS)
-    encryption = _option_index(
-        _extra_value(memory, "encryption", "Off"), _BASE.ENCRYPTION_OPTIONS)
-    power = (_BASE.POWER_LEVELS.index(str(memory.power))
-             if memory.power is not None
-             and str(memory.power) in _BASE.POWER_LEVELS
-             else 0)
-    record[12] = signalling
-    record[13] = ptt_id
-    record[14] = (scramble << 4) | power
-    record[15] = (
-        (int(bool(_extra_value(memory, "hopping", False))) << 7)
-        | (int(memory.mode in ("NFM", "NAM")) << 6)
-        | (encryption << 4)
-        | (int(bool(_extra_value(memory, "bcl", False))) << 3)
-        | (int(memory.skip != "S") << 2)
-        | int(memory.mode in ("AM", "NAM"))
-    )
-
-    code = str(_extra_value(memory, "fhss_code", "") or "").upper()
-    if code:
-        if (len(code) != 6 or any(c not in FHSS_DIGITS for c in code)
-                or code[0] not in "01234567"):
-            # GetFHSSCode_HexToStr keeps only three bits of the first digit.
-            raise errors.InvalidValueError(
-                "FHSS code must be six hexadecimal digits starting 0-7")
-        record[16] = int(code[4:6], 16)
-        record[17] = int(code[2:4], 16)
-        record[18] = int(code[0:2], 16)
-        record[19] = 0xA0
-
-    name = (memory.name or "").encode("gb2312", errors="replace")[:12]
-    record[20:20 + len(name)] = name
-    return bytes(record)
+    Same record rules as the base RT-950 CPS, except that the Pro encoder
+    leaves byte 15 bit 1 clear.
+    """
+    return _BASE.encode_channel(memory, cps_tx_bit=False)
 
 
 @directory.register
@@ -300,40 +197,10 @@ class RT950ProRadio(_BASE.RT950Radio):
             mem.empty = True
             mem.immutable = ["empty"]
             return mem
-        mem = super().get_memory(number)
-        # The Pro CPS has no per-channel TX-enable flag (it masks byte 15
-        # with % 2); transmit is disabled by an empty TX frequency, shown as
-        # duplex "off". Use the CPS labels for PTT ID and signalling group,
-        # and let the FHSS code be edited as the CPS allows.
-        rebuilt = RadioSettingGroup("Extra", "extra")
-        for setting in mem.extra:
-            name = setting.get_name()
-            if name == "tx_enabled":
-                continue
-            if name == "ptt_id":
-                setting = _BASE._extra(
-                    "ptt_id", "PTT ID",
-                    RadioSettingValueList(
-                        PRO_PTT_ID_OPTIONS,
-                        current_index=min(int(setting.value), 3)),
-                    "Sends the PTT ID at the beginning (BOT), end (EOT) or "
-                    "both ends of each transmission.")
-            elif name == "signalling_group":
-                setting = _BASE._extra(
-                    "signalling_group", "Signalling group",
-                    RadioSettingValueList(
-                        PRO_SIGNALLING_GROUPS,
-                        current_index=min(int(setting.value), 14)),
-                    "Selects the channel's signalling group (1-15).")
-            elif name == "fhss_code":
-                setting = _BASE._extra(
-                    "fhss_code", "FHSS code",
-                    RadioSettingValueString(
-                        0, 6, str(setting.value), autopad=False),
-                    "Six hexadecimal digits used by frequency-hopping mode.")
-            rebuilt.append(setting)
-        mem.extra = rebuilt
-        return mem
+        # The base decoder already uses the CPS labels for PTT ID and
+        # signalling group, omits the TX-enable bit the CPS ignores, and
+        # lets the FHSS code be edited as the CPS allows.
+        return super().get_memory(number)
 
     def set_memory(self, memory):
         if not 1 <= memory.number <= self._channel_count:

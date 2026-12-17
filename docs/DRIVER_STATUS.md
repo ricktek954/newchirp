@@ -45,7 +45,7 @@ Last updated: 2026-12-17
 | Quansheng UV-K5 (V1) with Robzyl RO-KO 512K firmware | `drivers/newchirp_uvk5_roko512k.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read), 38400 8N1 | 999 channels from the firmware layout, offline-tested; refuses other firmware and 8 KB EEPROMs | Disabled | Hidden | Experimental read-only |
 | Yaesu FT-1D/2D/3D/5D clone family | `drivers/newchirp_yaesu_clone.py` | CHIRP Yaesu clone serial, 38400 8N1 | Completion-safe timeout; multi-bank mappings | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Yaesu FT-50 | Pinned CHIRP `ft50.py` with `drivers/newchirp_ft50_compat.py` | Yaesu clone serial, 9600 8N2 | Odd-split channels decode; reporter image verified | Hardware-tested name write and restore; channel clear fixed in both flag tables; odd-split channel write (all hardware-confirmed 2026-11-19) | Stock FT-50 settings | Supported; read and write hardware-confirmed 2026-11-19 |
-| Radtel RT-950 | `drivers/newchirp_rt950.py` | CHIRP-compatible serial, 115200 8N1 + RTS/XON | Yes, designed | Disabled | Hidden | Experimental |
+| Radtel RT-950 | `drivers/newchirp_rt950.py` | RT-950 CPS 1.3.0 clone serial, 115200 8N1 + RTS/DTR, no flow control | 960 channels + CPS map (249 blocks incl. APRS); read owner-confirmed (INBOX:423) | CPS 1.3.0 write path + channel read-back; model `BT-9000` only; physical write unconfirmed | Hidden | Experimental; write awaiting owner write/read-back test |
 | Radtel RT-950 Pro | `drivers/newchirp_rt950pro.py` | USB: RT-950 Pro CPS 1.3.3 clone serial, 115200 8N1 + RTS/DTR; Bluetooth: experimental raw FFE1 stream | 990 channels + full CPS map (272 blocks); USB old-map read hardware-confirmed; Bluetooth read unvalidated | USB: CPS write path, owner write confirmed; Bluetooth: refused | Hidden | Experimental; stock-firmware Bluetooth read pending hardware validation; Bluetooth write not implemented |
 | Radtel RT-880G | `drivers/newchirp_radtel_rt880g.py` | Stock CHIRP clone serial, 115200 8N1; write ACK wait from RT-880 CPS V1.10 | Stock CHIRP driver | Stock block order and bytes; waits up to 10 s per block ACK, never resends | Stock CHIRP driver | Experimental compatibility override |
 | Radtel RT-860 | `drivers/newchirp_rt860.py` | iRadio/Iradio clone serial, 115200 8N1 + DTR | 1,024 channels + 256 zones, offline-tested | Disabled | Hidden | Experimental |
@@ -1238,6 +1238,23 @@ Last updated: 2026-12-17
   words decoded as tones, and a channel holding `0x5750` (shown as "2235.2"
   by the CPS too) stopped the whole read; out-of-list tones now read as none
   (driver is read-only). Web Programmer decoder updated to match.
+- 2026-12-17 experimental write (ledger `w-20261217-8b67`, promise in
+  Sent:282 after the owner confirmed reads in INBOX:423): `WriteRadioData`
+  of the official CPS 1.3.0 traced statically (ILSpy decompilation, IL
+  checked for `SetCHOtherInfo_Parameter`). Same 249 blocks as the CPS read,
+  `0x57` (APRS `0x58`), one `0x06` per block, no resend, about four seconds
+  per ACK, `E` after the last ACK, no checksum. The read now includes the
+  APRS block (`0x54`), so images are `0xC180`; older `0xC100` images open but
+  cannot be edited or written. Unedited channels and settings blocks are
+  written back byte-for-byte; edited channels use the CPS encoder (byte 15
+  bit 1 always set, as the CPS does). A radio reporting `RT-950` (an RT-950
+  Pro, INBOX:309) is refused before any memory write. After `E`, NewChirp
+  waits two seconds, starts a new session and compares all 960 channel
+  records with what it wrote.
+- Correction: byte 15 bit 1 is not a transmit-disable flag (the CPS always
+  writes it set and ignores it on read). The "Transmit enabled" extra was
+  removed; TX off is Duplex "off" (empty TX frequency). PTT ID and signalling
+  group now use the CPS labels (OFF/BOT/EOT/BOTH, 1-15).
 - Protocol notes: `docs/RT950_PROTOCOL.md`
 - Evidence: official RT-950 CPS v1.3.0, native .NET metadata and CIL
 - CPS artifact SHA-256:
@@ -1248,7 +1265,9 @@ Last updated: 2026-12-17
   power, scan-skip, GB2312 names, and documented channel extras
 - Read strategy: 248 verified 128-byte blocks over CPS memory ranges through
   `0xC0FF`
-- Read/write state: read implemented; every write entry point is disabled
+- Read/write state: read implemented and confirmed by an owner with the
+  Radtel USB lead (INBOX:423); write implemented as experimental, offline
+  replay only (`test/rt950_driver_test.py`), no physical write yet
 - Hardware validation: a connected FTDI port opened but did not answer the
   RT-950 handshake, so no physical read has completed
 - Diagnostics: a 2026-10-31 macOS report received the expected one-byte ACK,
@@ -1273,10 +1292,12 @@ Last updated: 2026-12-17
   base-100 fields. A 2026-11-02 field report showed `462.575000` MHz rendered
   as `7.525460` MHz because the bytes were decoded in the wrong order.
 - Driver SHA-256:
-  `9c8380c52d4344619b0000bfb452480eb7b960ec8ccb9d3c6d1c4854b7721a89`
-- Next milestone: confirm the reported RT-950 model code, classify any
-  variant that does not answer the `BT-9000` handshake, then capture a
-  complete successful read and export a test image
+  `ab88ed02ec34495415c7acb2e0e63248f85644f406984a3a9478b75f889baa7b (2026-12-17 write)`
+- Next milestone: the owner reads, saves a backup, edits one empty channel,
+  writes, and confirms the automatic read-back, then power-cycles and reads
+  again (see the owner test steps in the 2026-12-17 handoff). A pass
+  graduates core read/write; a read-back difference keeps writes
+  experimental and needs the saved images
 
 ### Radtel RT-950 Pro
 
@@ -1296,8 +1317,8 @@ Last updated: 2026-12-17
   (8a815371) was reverted as unsupported by the CPS.
 - Maintained driver: `drivers/newchirp_rt950pro.py`
 - Protocol notes: `docs/RT950PRO_PROTOCOL.md`
-- Separation: distinct `Radtel_RT-950_Pro` model; the base RT-950 stays
-  read-only
+- Separation: distinct `Radtel_RT-950_Pro` model; the base RT-950 has its
+  own CPS 1.3.0 write path and refuses to write a radio reporting `RT-950`
 - Evidence: Radtel RT-950PRO CPS V1.3.3 (2026-06-22) from radtels.com.
   Archive SHA-256
   `96bf4f13089dd401e74f91d7a7c32d56d98300c1fb03daf2798b40d43fd5191f`;
