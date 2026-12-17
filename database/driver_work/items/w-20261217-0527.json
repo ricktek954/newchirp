@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-17 11:38:57",
+  "kind": "enhancement",
+  "manufacturer": "Icom",
+  "model": "IC-41S",
+  "occurred_at": "2026-12-14",
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "Sent:973",
+  "status": "open",
+  "summary": "",
+  "title": "Enable IC-41S write (CS-41S write capture analysed)",
+  "uid": "w-20261217-0527"
+}

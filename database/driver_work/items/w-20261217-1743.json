@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-17 11:38:59",
+  "kind": "new_driver",
+  "manufacturer": "Baofeng",
+  "model": "UV-32 (WaveX firmware)",
+  "occurred_at": "2026-12-16",
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "Sent:1023",
+  "status": "open",
+  "summary": "",
+  "title": "Baofeng UV-32 (WaveX firmware)",
+  "uid": "w-20261217-1743"
+}

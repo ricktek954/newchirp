@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:41:39",
+  "details": "Found while porting the TD-H9 AM fix: the USB-serial web path had power/narrow masks reversed vs CHIRP (fixed there); lib/tid-hid-web.ts uses the same reversed masks and byte-13 PTT-ID/hop/busy-lock order. Needs checking against the 2026 TIDRADIO CPS before changing.",
+  "event_type": "created",
+  "external_ref": "web:lib/tid-hid-web.ts",
+  "item": "w-20261217-1857",
+  "occurred_at": "2026-12-17",
+  "summary": "Web tid-hid-web.ts may read byte 13/14 bits reversed (power 0x0c, narrow 0x10)"
+}

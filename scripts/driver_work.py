@@ -25,6 +25,15 @@ DEFAULT_DB = ROOT / "database" / "driver_work.sqlite3"
 SCHEMA = ROOT / "database" / "schema.sql"
 DEFAULT_STATUS = ROOT / "docs" / "DRIVER_STATUS.md"
 DEFAULT_EXPORT = ROOT / "docs" / "DRIVER_WORK.md"
+DEFAULT_ROADMAP = ROOT / "docs" / "ROADMAP.md"
+# Roadmap events. A "promise" records something we told a user we would do
+# later (support a radio or feature, email them when a build ships). Each
+# "promise_kept" or "promise_dropped" event on the same item closes the
+# promise with the same --ref, or else the item's oldest open promise.
+PROMISE_EVENT = "promise"
+PROMISE_CLOSERS = {"promise_kept", "promise_dropped"}
+ROADMAP_KINDS = ("new_driver", "enhancement")
+ROADMAP_DONE = {"released", "closed", "hardware_tested"}
 
 WORK_KINDS = {
     "new_driver",
@@ -604,6 +613,132 @@ def export_markdown(database, output):
         print(path)
 
 
+def open_promises(database):
+    """Return (item row, promise event) pairs that are still open."""
+    events = database.execute(
+        """
+        SELECT e.work_item_id, e.event_type, e.summary, e.details,
+               e.external_ref, e.occurred_at
+        FROM work_events e
+        WHERE e.event_type = ? OR e.event_type IN (%s)
+        ORDER BY e.work_item_id, e.occurred_at, e.id
+        """ % ",".join("?" * len(PROMISE_CLOSERS)),
+        (PROMISE_EVENT, *sorted(PROMISE_CLOSERS)),
+    ).fetchall()
+    # Event ids for one date depend on store file order, so collect every
+    # promise first and then apply the closers.
+    pending = {}
+    for event in events:
+        if event["event_type"] == PROMISE_EVENT:
+            pending.setdefault(event["work_item_id"], []).append(event)
+    for event in events:
+        if event["event_type"] == PROMISE_EVENT:
+            continue
+        queue = pending.get(event["work_item_id"], [])
+        # A closer citing a promise's reference closes that promise;
+        # otherwise it closes the oldest promise made on or before it.
+        match = next(
+            (index for index, promise in enumerate(queue)
+             if event["external_ref"]
+             and promise["external_ref"] == event["external_ref"]),
+            None,
+        )
+        if match is None:
+            match = next(
+                (index for index, promise in enumerate(queue)
+                 if promise["occurred_at"] <= event["occurred_at"]),
+                None,
+            )
+        if match is not None:
+            queue.pop(match)
+    items = {
+        row["work_id"]: row
+        for row in database.execute(
+            "SELECT work_id, work_ref, manufacturer, model, kind, title,"
+            " status FROM work_overview"
+        )
+    }
+    result = []
+    for work_id, queue in pending.items():
+        for event in queue:
+            result.append((items[work_id], event))
+    result.sort(key=lambda pair: (pair[1]["occurred_at"],
+                                  pair[0]["manufacturer"].casefold(),
+                                  pair[0]["model"].casefold()))
+    return result
+
+
+def roadmap_markdown(database):
+    lines = [
+        "# NewChirp roadmap",
+        "",
+        "Generated from `database/driver_work/` by "
+        "`python3 scripts/driver_work.py export`. Do not edit by hand.",
+        "",
+        "Everything we have told a user we would do later, plus every open",
+        "request for a new radio or feature. Record a promise with",
+        "`driver_work.py event <id> --type promise --summary \"...\" "
+        "--ref mail:<Message-ID>`;",
+        "close it with `--type promise_kept` (done, user told) or",
+        "`--type promise_dropped` (decided against, user told).",
+        "",
+        "## Open promises to users",
+        "",
+    ]
+    promises = open_promises(database)
+    if not promises:
+        lines.append("None.")
+    for item, event in promises:
+        lines.append(
+            "- **%s** %s %s (#%s, %s, %s): %s"
+            % (
+                event["occurred_at"],
+                item["manufacturer"],
+                item["model"],
+                item["work_ref"],
+                item["kind"],
+                item["status"],
+                event["summary"],
+            )
+        )
+        if event["external_ref"]:
+            lines.append("  Ref: `%s`" % event["external_ref"])
+    lines.extend(["", "## Requested radios and features"])
+    rows = database.execute(
+        """
+        SELECT work_ref, manufacturer, model, kind, title, status, priority
+        FROM work_overview
+        WHERE kind IN (%s) AND status NOT IN (%s)
+        ORDER BY kind, manufacturer COLLATE NOCASE, model COLLATE NOCASE,
+                 work_ref
+        """ % (",".join("?" * len(ROADMAP_KINDS)),
+               ",".join("?" * len(ROADMAP_DONE))),
+        (*ROADMAP_KINDS, *sorted(ROADMAP_DONE)),
+    ).fetchall()
+    if not rows:
+        lines.extend(["", "None."])
+    current = None
+    for row in rows:
+        if row["kind"] != current:
+            current = row["kind"]
+            heading = ("New radios" if current == "new_driver"
+                       else "Features and enhancements")
+            lines.extend(["", "### " + heading, ""])
+        lines.append(
+            "- %s %s (#%s, %s, %s): %s"
+            % (row["manufacturer"], row["model"], row["work_ref"],
+               row["status"], row["priority"], row["title"])
+        )
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def export_roadmap(database, output=DEFAULT_ROADMAP):
+    path = Path(output)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(roadmap_markdown(database), encoding="utf-8")
+    print(path)
+
+
 def work_ref(database, work_id):
     row = database.execute(
         "SELECT COALESCE(uid, CAST(id AS TEXT)) AS ref FROM work_items"
@@ -1054,6 +1189,8 @@ def main():
     try:
         if args.command == "rebuild":
             export_markdown(database, args.output)
+            if args.output != "-":
+                export_roadmap(database)
             return
         _execute(args, database)
         if store_mode and args.command in MUTATING_COMMANDS:
@@ -1119,6 +1256,8 @@ def _execute(args, database):
         return
     if args.command == "export":
         export_markdown(database, args.output)
+        if args.output != "-":
+            export_roadmap(database)
         return
     work_id = find_work_id(database, args.work)
     if args.command == "event":

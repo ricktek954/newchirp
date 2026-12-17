@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:55:18",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:d439f6d21",
+  "item": "w-20261217-89bf",
+  "occurred_at": "2026-12-17",
+  "summary": "Ack failed names the byte received and the identity start (drivers/newchirp_tyt_uvf8d_ack.py)"
+}

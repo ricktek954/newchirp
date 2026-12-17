@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-17 11:34:12",
+  "kind": "bug",
+  "manufacturer": "NewChirp",
+  "model": "Linux desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1523",
+  "status": "fix_committed",
+  "summary": "Kubuntu 26.04 Wayland, Framework 13, 1.0.96 .deb: runner forces GDK_BACKEND=x11 on every Wayland session (added for KWin+NVIDIA freeze, w-20261121-ab4d); KDE draws XWayland apps at 1x.",
+  "title": "KDE Wayland HiDPI: UI not scaled (forced XWayland at 1x)",
+  "uid": "w-20261217-6a30"
+}

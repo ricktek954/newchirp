@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:55:21",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:d439f6d21",
+  "item": "w-20261217-6a30",
+  "occurred_at": "2026-12-17",
+  "summary": "X11 forced on Wayland only with the NVIDIA driver; NEWCHIRP_X11 override; GDK_SCALE from Xft.dpi"
+}

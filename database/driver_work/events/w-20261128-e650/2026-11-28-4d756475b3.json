@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:39:09",
+  "details": "",
+  "event_type": "promise_kept",
+  "external_ref": "mail:<179585296692.19154.14317533387131112716@newchirp.net>",
+  "item": "w-20261128-e650",
+  "occurred_at": "2026-11-28",
+  "summary": "Sent 734: fix out in macOS 1.0.80 (the e650 fix shipped in macOS 1.0.78)."
+}

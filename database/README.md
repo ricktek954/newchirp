@@ -130,6 +130,20 @@ python3 scripts/driver_work.py status 71 pending_validation
 python3 scripts/driver_work.py export
 ```
 
+## Roadmap and promises
+
+`python3 scripts/driver_work.py export` also writes `docs/ROADMAP.md`:
+
+- **Open promises to users:** every `promise` event not yet closed by a
+  later `promise_kept` or `promise_dropped` event on the same item. A closer
+  closes the promise with the same `--ref`, or else the oldest open one.
+- **Requested radios and features:** every `new_driver` and `enhancement`
+  item whose status is not `released`, `closed` or `hardware_tested`.
+
+Record a promise whenever a reply says something may be supported later or
+that we will tell the user when it ships; cite the reply's Message-ID with
+`--ref mail:<Message-ID>`.
+
 ## Status policy
 
 - `open`: reported or planned, no active investigation yet.

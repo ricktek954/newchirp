@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:39:15",
+  "details": "",
+  "event_type": "promise_dropped",
+  "external_ref": "mail:<newchirp-triage-546-111f033f3461@newchirp.net>",
+  "item": "w-20261121-ab4d",
+  "occurred_at": "2026-11-12",
+  "summary": "Reporter never sent data (no INBOX reply); another owner reads and writes 01.049 (events on w-20261121-ab4d, 2026-11-26)."
+}

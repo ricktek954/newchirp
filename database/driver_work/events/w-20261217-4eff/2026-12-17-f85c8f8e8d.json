@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:34:11",
+  "details": "macOS 1.0.94, DM32.NRFB.01.050: image has zones HAM Repeaters and Repeaters (ch 19 only); clearing slot 19 removes the zone, then the unchanged spare 'New zone' entry 3 is missing in apply_mapping_payload.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1525",
+  "item": "w-20261217-4eff",
+  "occurred_at": "2026-12-17",
+  "summary": "Write stops: 'Bank 3 is no longer available' when the last zone's only channel is moved or deleted"
+}

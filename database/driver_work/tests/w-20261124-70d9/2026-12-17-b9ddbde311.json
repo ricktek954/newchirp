@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-17 11:55:29",
+  "details": "Android 1.0.37 Bluetooth: read, write, power-cycle readback kept changes (mailbox UID 1516)",
+  "item": "w-20261124-70d9",
+  "result": "pass",
+  "tested_at": "2026-12-17",
+  "tester": "reporter"
+}

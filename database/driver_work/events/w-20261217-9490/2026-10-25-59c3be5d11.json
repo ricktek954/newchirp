@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:38:38",
+  "details": "",
+  "event_type": "promise",
+  "external_ref": "mail:<wDI6BxquykPDRm8Lm9@newchirp.net>",
+  "item": "w-20261217-9490",
+  "occurred_at": "2026-10-25",
+  "summary": "Said a C/C++ bridge will replace the Python runtime and legacy drivers will be converted to it"
+}

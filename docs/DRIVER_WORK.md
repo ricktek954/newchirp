@@ -227,6 +227,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261211-a94a bug | awaiting_user | normal:** Single 06 reply to PSEARCH, then silence (COM4, after PTT+SK2 power-on)
   Windows 1.0.92: one PSEARCH answered with 06 only after 5 s, the rest silent. Owner tried powering on with PTT+SK2 (bootloader keys) and mentions using 'Wavex' with this cable.
   Source: `email` mailbox:UID 1417
+- **#w-20261217-4eff bug | fix_committed | normal:** Write stops: 'Bank 3 is no longer available' when the last zone's only channel is moved or deleted
+  macOS 1.0.94, DM32.NRFB.01.050: image has zones HAM Repeaters and Repeaters (ch 19 only); clearing slot 19 removes the zone, then the unchanged spare 'New zone' entry 3 is missing in apply_mapping_payload.
+  Source: `email` mailbox:UID 1525
 - **#24 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS. Read: Stock CHIRP driver; receive-only airband accepted. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:48
@@ -321,6 +324,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Windows 1.0.94 COM15: four PROGRAMCOLOR tries without ACK, fifth got a text status line (145.250 MHz). Not stock UV-32 behaviour: other device or modified firmware.
   Source: `email` mailbox:UID 1481
 
+### UV-32 (WaveX firmware)
+
+- **#w-20261217-1743 new_driver | open | normal:** Baofeng UV-32 (WaveX firmware)
+  Source: `email` Sent:1023
+
 ### UV-3R
 
 - **#w-20261125-e5ec bug | released | normal:** Silent radio reports a Python 'cannot access local variable e' error
@@ -395,6 +403,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-5RH
 
+- **#w-20261217-eb68 bug | fix_committed | normal:** Handshake answered by a garbled echo of PROGRAMBFNORMALU ('Unexpected response')
+  Windows 1.0.94 COM3: five tries each got 20 00 48 00 00 00 08 08 00 02 00 10 02 00 (14 bytes) - our own command smeared, no 06. Plug/power/cable; offline-built image, radio never read. Error now says so.
+  Source: `email` mailbox:UID 1528,1535
 - **#29 maintenance | experimental | normal:** Current driver status
   Transport: UV-17-family serial, 115200 8N1 + DTR/RTS. Read: OEM-style handshake retry; stock channel decode. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:53
@@ -501,6 +512,10 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261214-36a3 enhancement | open | low:** Edit channel-group names; read/write every group in one operation
   Reporter requests (UID 1452). Current live driver works one channel group at a time.
   Source: `email` mailbox:UID 1452
+- **#w-20261217-9a3f enhancement | open | normal:** Show UV-PRO channels as 1-30 to match the BTECH app
+  Source: `email` Sent:929
+- **#w-20261217-7026 enhancement | open | normal:** Copy channels from Frequency Reference lists into a channel group
+  Source: `email` Sent:1000
 
 ## Connect Systems
 
@@ -521,6 +536,18 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   1.0.77, macOS 12.7.6. On 2026-11-27 the same cable read and wrote the radio twice as Baofeng DM-32UV (firmware DM32.00.01.048). Choosing Explorer_QRZ-1 sends the TYT handshake, which the radio ignores. Model choice.
   Source: `email` mailbox UID 1299
 
+## Hiroyasu
+
+### CQ7373
+
+- **#w-20261217-92f0 new_driver | open | normal:** Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
+  Source: `email` Sent:222
+
+### IC-980Pro
+
+- **#w-20261217-5d38 new_driver | open | normal:** Hiroyasu IC-980Pro (uses the Abbree AR-8118 software)
+  Source: `email` Sent:781
+
 ## Icom
 
 ### IC-41S
@@ -531,6 +558,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261216-037f enhancement | fix_committed | normal:** Scan skip, TX inhibit (ch 22/23) and narrowband from the CS-41S backup
   Owner compared CHIRP CSV with his ICF: skip blank, data channels 22/23 import as normal simplex, all channels FM. Backup: 0x10 = scan, TX bit 31 = inhibit; 0x08 tracks simplex, not bandwidth.
   Source: `email` mailbox:UID 1479
+- **#w-20261217-0527 enhancement | open | normal:** Enable IC-41S write (CS-41S write capture analysed)
+  Source: `email` Sent:973
 - **#58 maintenance | experimental | normal:** Current driver status
   Transport: Legacy Icom clone serial, 9600 8N1. Read: Yes, hardware pending. Write: Yes, experimental. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:82
@@ -543,6 +572,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261210-75fa bug | awaiting_user | normal:** IC-7100 read with the IC-7000 model selected
   Windows 1.0.92 COM23: Icom IC-7000 selected (address 70), notes say IC-7100; no CI-V echo or reply. COM22 not present first. Asked to select IC-7100.
   Source: `email` mailbox:UID 1387
+- **#w-20261217-8976 bug | fix_committed | normal:** DV (D-STAR) channels: mode 0x17 unknown and short memory replies crash the read
+  Owner research (manual p.20-11/20-16): mode byte BCD 17 = DV; stock icomciv puts DV at 0x18. Memory replies 90-121 bytes; stock layout assumes 114. Stock writes rebuild from template and lose D-STAR call signs.
+  Source: `email` mailbox:UID 1534
 - **#53 maintenance | experimental | normal:** Current driver status
   Transport: Icom CI-V serial, auto-baud. Read: Opaque mode bytes decode read-only. Write: Disabled for opaque channels. Settings: Stock IC-7100 settings. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:77
@@ -637,6 +669,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: Icom `IcomCloneFormat3` serial, 9600 8N1. Read: Yes, transport verified. Write: Disabled. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:81
 
+### ID-5200
+
+- **#w-20261217-1ae2 new_driver | open | normal:** Icom ID-5200 support (owner sent .icf clone file)
+  Source: `email` Sent:224
+
 ## Kenwood
 
 ### TH-D7
@@ -719,6 +756,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261126-95c9 bug | awaiting_user | high:** Z fill reply rejected; channel records decoded from the wrong offset
   Real TK-359 answers uniform blocks with Z + echo + one fill byte (KPG32D.EXE 0x16468, Z at DS:0x32DF); 1.0.74 rejected it. Channel records are 32 bytes at 0x3400 with flag-byte frequencies (bit7 6.25 kHz, bit0 step bit 16), verified with uhf359.fdt saved by KPG-32D (460.0125/465.000, 455.500); the old decode read unused offset 0.
   Source: `email` mailbox:UID 1014
+- **#w-20261217-8241 enhancement | open | normal:** TK-359: rename channels, TX off, add and delete channels
+  Source: `email` Sent:718
 - **#16 maintenance | experimental | normal:** Current driver status
   Transport: KPG-32D clone serial, 9600 8N1, 0xF000 addressed blocks. Read: Yes, offline-tested. Write: Disabled. Settings: Hidden. Ledger status: Experimental read-only.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:40
@@ -763,6 +802,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-K60 Plus
 
+- **#w-20261217-8038 enhancement | open | normal:** UV-K60 Plus write support (from KSUN MH-580 software)
+  Source: `email` Sent:953
 - **#21 maintenance | experimental | normal:** Current driver status
   Transport: MH-580 clone serial, 38400 8N1. Read: Sparse `0x2A00` image, offline-tested. Write: Disabled. Settings: Hidden. Ledger status: Experimental read-only.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:45
@@ -810,6 +851,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261210-0aed enhancement | open | normal:** Save and reopen full radio images (.img) on Android
   Forum topic 109 asks to save radio files on Android. The app already exports and imports CHIRP CSV via the Channels menu; the read image is only kept in a temp file and cannot be saved, so non-channel settings are lost. Requested: save/share the .img and reopen it.
   Source: `forum` newchirp.net/forum/topic/109
+- **#w-20261217-7519 enhancement | open | normal:** Publish the Android app on Google Play
+  Source: `email` Sent:452
 
 ### Android mobile
 
@@ -852,6 +895,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-1ef0 enhancement | fix_committed | normal:** Reopen the last session's tabs at startup
   Owner of three radios asked for sticky tabs. Tabs reopen from their CSV/XML file or the radio image kept for them; unsaved edits are not restored; reopened tabs need a fresh read before writing; switch in the tab strip menu. Quit now asks when tabs have unsaved changes or a transfer is running.
   Source: `email` mailbox UID 1288
+- **#w-20261217-122d enhancement | open | normal:** Screen-reader accessibility (NVDA/JAWS) for radio connection and channel editing
+  Source: `email` Sent:57
+- **#w-20261217-ccfa enhancement | open | normal:** Bluetooth programming on desktop (Windows/macOS/Linux)
+  Source: `email` Sent:452
+- **#w-20261217-9490 maintenance | open | normal:** Native C/C++ radio bridge without the Python runtime
+  Source: `email` Sent:40
 
 ### Desktop app
 
@@ -879,6 +928,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### Linux desktop
 
+- **#w-20261217-6a30 bug | fix_committed | normal:** KDE Wayland HiDPI: UI not scaled (forced XWayland at 1x)
+  Kubuntu 26.04 Wayland, Framework 13, 1.0.96 .deb: runner forces GDK_BACKEND=x11 on every Wayland session (added for KWin+NVIDIA freeze, w-20261121-ab4d); KDE draws XWayland apps at 1x.
+  Source: `email` mailbox:UID 1523
 - **#101 release | released | normal:** Linux 1.0.61 published
   Published DEB, RPM, AppImage, and Pacman packages from source commit 50f17c3c. The release restores read-only fixed-zone display for BF-F8HP-PRO and related radios; public manifest reports 1.0.61; package SHA-256 values are b32b6dc5ea2edcf1a7f6f29e0cae249357dd0ebe462b76cfbcd16757eee8ac27, 74ba479102c025ff4b3f65d7337f57467428c3bbe7b3c9cc8d0d828c1e084e41, c4306b569fc9f551b4b74f217663f16ec664f481ddf59b81ba3b1678470bac61, and e839269b1d6421b31ebc445dc21da7cb6638019dbf0d4b97315bf02edfaa10e1.
   Source: `release` desktop:50f17c3c
@@ -1073,6 +1125,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261125-daa3 bug | fix_committed | high:** myGMRS sign-in returns 503: server credentials missing
   Desktop 1.0.72 report: Sign in to myGMRS shows 503 'not configured'. Live /api/mygmrs/oauth/start answers 503. /opt/newchirp/.env.mygmrs is missing and the running process (restarted 2026-11-20 15:29 EST) has empty MYGMRS_CLIENT_ID/SECRET. Newest backup holding the file: /root/newchirp-before-shirt-20261112111101.tgz.
   Source: `email triage 2026-11-25` INBOX:983
+- **#w-20261217-dad3 enhancement | open | normal:** Public change log / release notes page
+  Source: `email` Sent:868
 
 ### Windows desktop
 
@@ -1137,6 +1191,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-K10 Pro
 
+- **#w-20261217-1158 enhancement | open | normal:** Import/export Quansheng CPS .dat backups
+  Source: `email` Sent:799
 - **#w-20261202-d1b5 new_driver | awaiting_user | normal:** UV-K10 Pro support request; owner sent CPS 0.57, .dat backup and CSV export
   Zip: UV-K10 Pro 0.57.exe, UV-K10 Pro.dat (880640 bytes), channel CSV export, Bluetooth app doc (CN). Not yet analysed; CPS runs only in a VM.
   Source: `email` mailbox:UID 1202
@@ -1178,6 +1234,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261202-fece new_driver | awaiting_user | normal:** New driver for QYT KT-780 Plus (VHF 256ch / UHF 200ch)
   Forum request (KT-780 Plus VHF and UHF). OEM CPS downloaded from qytradio.com and statically analysed: Wouxun-built VB6, 9600 8N1, handshake 55 20 18 04 08 FF DC 02, 'S' AH AL 40 reads of 0x0000-0x103F plus 0x3DF0. Channel layout not yet recovered. See docs/QYT_KT780PLUS_PROTOCOL.md.
   Source: `forum` QYT KT-780 Plus VHF and UHF topic (2026-12-01)
+
+### KT-8900D
+
+- **#w-20261217-41c0 bug | fix_committed | normal:** Low-power channels fail to decode: 'list index out of range' (3-level radio, stock 2-level table)
+  macOS 1.0.94 USB read OK; channels 2,4-7 store power 2 (Low) on a High/Mid/Low KT-8900D; stock btech.KT8900D knows High/Low only. BT port cu.PL70e-BT gave no reply.
+  Source: `email` mailbox:UID 1524
 
 ### KT7900D
 
@@ -1308,6 +1370,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### RT-950
 
+- **#w-20261217-8b67 enhancement | open | normal:** Enable writes on the stock-firmware RT-950 after a validated write/read-back sequence
+  Source: `email` Sent:282
 - **#7 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP-compatible serial, 115200 8N1 + RTS/XON. Read: Yes, designed. Write: Disabled. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:31
@@ -1373,9 +1437,16 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261205-f0e0 bug | released | normal:** Every channel shown as Skip; radio scans by OEM scan lists
   Owner compared NewChirp 1.0.84 with the CPS: all channels Skip, CPS ScanList1 holds ch40-45. CPS clears the 0x11A0/0xB680 bit for used channels (set = empty/skip); driver read it inverted. Scan lists at 0xAC00, per-channel u16 mask at 0xB700. CSV showed High power on ch1-22 (likely pre-fix export). Image offered only via Drive link.
   Source: `email` mailbox:UID 1260
+- **#w-20261217-1d9d enhancement | open | normal:** Edit scan-list membership (ScanList1..n)
+  Source: `email` Sent:838
 - **#63 maintenance | experimental | normal:** Current driver status
   Transport: TYT addressed blocks, 9600 then 57600 8N1. Read: 1,000 channels. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:87
+
+### NR40
+
+- **#w-20261217-d31c new_driver | open | normal:** Retevis NR40 support (owner sent codeplug and CPS link)
+  Source: `email` Sent:279
 
 ### RA25
 
@@ -1486,6 +1557,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Windows 1.0.77 general report: "please add support for tidradio td h3 plus". Upstream CHIRP lists TD-H3 / TD-H3-HAM / TD-H3-GMRS only. Ask for a read attempt with the TD-H3 profile (read-only) and the label/firmware.
   Source: `email` mailbox:UID 1088
 
+### TD-H8 family (HID cable, Web Programmer)
+
+- **#w-20261217-1857 bug | open | normal:** Web tid-hid-web.ts may read byte 13/14 bits reversed (power 0x0c, narrow 0x10)
+  Found while porting the TD-H9 AM fix: the USB-serial web path had power/narrow masks reversed vs CHIRP (fixed there); lib/tid-hid-web.ts uses the same reversed masks and byte-13 PTT-ID/hop/busy-lock order. Needs checking against the 2026 TIDRADIO CPS before changing.
+  Source: `analysis` web:lib/tid-hid-web.ts
+
 ### TD-H8 fourth-generation
 
 - **#40 maintenance | experimental | normal:** Current driver status
@@ -1506,9 +1583,19 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261210-e989 bug | closed | normal:** TD-H9 GMRS selected as TD-H9: write stops with raw identity mismatch
   macOS 1.0.92 FTDI cable: radio answered TDH9...G (GMRS); plain TD-H9 selected. Read worked (no variant check); write refused before any page. Message now names the reported model.
   Source: `email` mailbox:UID 1389
+- **#w-20261217-9ad5 bug | fix_committed | normal:** Airband channels set to AM receive FM: per-channel RX modulation byte not written
+  Windows 1.0.94: OEM CPS RxModel = byte 15 & 3 (FM/AM); stock tdh8 shows 108-136 MHz as AM and writes narrow FM. Image: ch 49-50 have the AM bit, ch 51-59 written by NewChirp do not.
+  Source: `email` mailbox:UID 1533
 - **#w-20261124-dfcb new_driver | hardware_tested | normal:** TD-H9 identity TDH9 is unsupported
   macOS 1.0.70 with TD-H8 G4 selected: PVOJH\x1c\x14 -> 06, 02 -> 'TDH9\xff\xff\xffN', then 'Unsupported model'. ODMaster 2.6.4 IndexFragment reads TD-H9 with H8ReadUtil (same as TD-H8/TD-H3); its per-model map comes from the public readProtocol service (not bundled). Next: fetch the TD-H9 read/write templates and compare with the G4 map.
   Source: `email INBOX:949` 
+
+## Trivox
+
+### Trivox (RT-950 Pro rebrand)
+
+- **#w-20261217-c552 new_driver | open | normal:** List the Trivox as an RT-950 Pro alias once a read is confirmed
+  Source: `email` Sent:1016
 
 ## TYT
 
@@ -1571,6 +1658,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261203-8962 bug | awaiting_user | normal:** COM5 not available / no response on Windows 8.1
   Windows 8.1, 1.0.82: earlier reads got no response to the 8-byte hello; later COM5 not available. Likely cable driver/port setup
   Source: `email` mailbox:UID1211
+- **#w-20261217-89bf bug | fix_committed | normal:** Read: 'Ack failed' after PG and 32-byte identity
+  macOS 1.0.94 cu.usbserial-1140: PROGRAM answered PG, identity 32 bytes, final A not acknowledged; tty port got 30 00. Attached image is a valid earlier TYT-F10 download. Likely connection; stock CHIRP same.
+  Source: `email` mailbox:UID 1519
 
 ## Unidentified
 
@@ -1778,6 +1868,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#92 bug | fix_committed | high:** Power controls disappear after CSV import and stale channels remain
   After a CSV library replacement, radio capabilities were discarded, hiding transmit power across every band. Full-image upload also relied on an incomplete cleared-location set, so removed channels could remain in the radio image.
   Source: `email` INBOX:746
+- **#w-20261217-9fe8 enhancement | open | normal:** FM-broadcast station names and frequencies
+  Source: `email` Sent:372
 - **#1 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP Yaesu clone serial, 38400 8N1. Read: Stock CHIRP driver. Write: Corrected Low/Mid/High encoding. Settings: Not exposed by stock driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:25
@@ -1799,6 +1891,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261216-20e2 bug | fix_committed | high:** Windows 1.0.94: read stops at memory 53 with mode code '0'
   MR P6 '0' (CAT reference: '-', no mode) aborted the whole read. Now reads as Auto; unedited memory left as is; edited Auto channel skipped and reported. Web Programmer shows band's usual mode.
   Source: `email` mailbox:UID 1500
+- **#w-20261217-e1b6 bug | fix_committed | normal:** 'Unknown file format' after a successful write with skipped channels
+  Windows 1.0.94 COM8: 91- and 148-channel RepeaterBook writes completed and verified; post-write readImage of the CSV snapshot had no model and live_snapshot_radio could not build a port-less FTX-1.
+  Source: `email` mailbox:UID 1529
 - **#3 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu CAT serial, 4800-115200 auto-baud. Read: 999 live memories. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:27
@@ -1820,6 +1915,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261203-1734 bug | awaiting_user | normal:** (22, 'Invalid argument') on macOS write and settings read
   macOS 26.7.3, 1.0.82, /dev/cu.usbserial-1130 and tty.: every write and settings read fails with errno 22; first write ran 7 h (04:07-11:28) before failing. Likely USB-serial driver/cable; needs cable chip and a read attempt.
   Source: `email` mailbox:UID1216
+- **#w-20261217-4181 bug | fix_committed | normal:** Read never starts: key pressed before NewChirp opens the port leaves the radio waiting for an ACK
+  Windows 1.0.94 COM1, upstream CHIRP next-20261211 reads the same radio. Serial settings identical; NewChirp opens COM1 ~5 s after the click. Upstream ACKs once and closes, radio stays stuck. Clone-in now drains/ACKs and re-cues.
+  Source: `email` mailbox:UID 1477,1517
 
 ### VX-6
 

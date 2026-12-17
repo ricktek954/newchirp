@@ -136,6 +136,61 @@ class DriverWorkLedgerTest(unittest.TestCase):
             self.assertEqual(row["hardware_test_count"], 1)
             database.close()
 
+    def test_roadmap_lists_open_promises_and_requests(self):
+        with tempfile.TemporaryDirectory() as temp:
+            database = self.ledger.connect(Path(temp) / "work.sqlite3")
+            radio = self.ledger.add_work(
+                database, "Baofeng", "UV-32", "new_driver",
+                "WaveX firmware support", status="open")
+            done = self.ledger.add_work(
+                database, "Kenwood", "TK-350", "enhancement",
+                "DQT tones", status="released")
+            self.ledger.add_event(
+                database, radio, "promise", "Said WaveX could come later",
+                external_ref="mail:<a@x>", occurred_at="2026-12-16")
+            self.ledger.add_event(
+                database, radio, "promise", "Email when it ships",
+                occurred_at="2026-12-17")
+            self.ledger.add_event(
+                database, done, "promise", "Kept one",
+                occurred_at="2026-12-01")
+            self.ledger.add_event(
+                database, done, "promise_kept", "Told the owner",
+                occurred_at="2026-12-05")
+            database.commit()
+
+            text = self.ledger.roadmap_markdown(database)
+            self.assertIn("Said WaveX could come later", text)
+            self.assertIn("Email when it ships", text)
+            self.assertIn("Ref: `mail:<a@x>`", text)
+            self.assertNotIn("Kept one", text)
+            self.assertIn("WaveX firmware support", text)
+            self.assertNotIn("DQT tones", text)
+            self.assertLess(text.index("Said WaveX"),
+                            text.index("Email when it ships"))
+
+            # A closer citing a promise's ref closes that promise.
+            self.ledger.add_event(
+                database, radio, "promise", "Later promise",
+                external_ref="mail:<b@x>", occurred_at="2026-12-18")
+            self.ledger.add_event(
+                database, radio, "promise_kept", "Told them",
+                external_ref="mail:<b@x>", occurred_at="2026-12-18")
+            database.commit()
+            text = self.ledger.roadmap_markdown(database)
+            self.assertNotIn("Later promise", text)
+            self.assertIn("Said WaveX could come later", text)
+
+            # Without a matching ref, the oldest open promise closes first.
+            self.ledger.add_event(
+                database, radio, "promise_kept", "Told the owner",
+                occurred_at="2026-12-20")
+            database.commit()
+            text = self.ledger.roadmap_markdown(database)
+            self.assertNotIn("Said WaveX could come later", text)
+            self.assertIn("Email when it ships", text)
+            database.close()
+
     def test_contact_email_addresses_are_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
             database = self.ledger.connect(Path(temp) / "work.sqlite3")

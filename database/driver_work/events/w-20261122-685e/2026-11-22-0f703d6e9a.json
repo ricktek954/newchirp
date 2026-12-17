@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:39:06",
+  "details": "",
+  "event_type": "promise_kept",
+  "external_ref": "mail:<179534424839.91061.5472547850908928520@newchirp.net>",
+  "item": "w-20261122-685e",
+  "occurred_at": "2026-11-22",
+  "summary": "Print channel list shipped in 1.0.68/1.0.70. Owner was never told it shipped (no later Sent mail)."
+}

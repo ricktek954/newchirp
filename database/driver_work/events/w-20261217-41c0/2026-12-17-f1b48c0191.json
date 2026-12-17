@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:55:17",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:d439f6d21",
+  "item": "w-20261217-41c0",
+  "occurred_at": "2026-12-17",
+  "summary": "KT-8900D three power levels when a channel stores 2 (drivers/newchirp_qyt_kt8900d_power.py)"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:39:02",
+  "details": "",
+  "event_type": "promise_kept",
+  "external_ref": "mail:<158c9435-72ab-413e-b88e-2ebbead77cfa@newchirp.net>",
+  "item": "41",
+  "occurred_at": "2026-11-07",
+  "summary": "Sent 322: generic GA-510 entry now probes V2 first (commit 87587bd7)."
+}

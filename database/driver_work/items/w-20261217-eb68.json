@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-17 11:42:58",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-5RH",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1528,1535",
+  "status": "fix_committed",
+  "summary": "Windows 1.0.94 COM3: five tries each got 20 00 48 00 00 00 08 08 00 02 00 10 02 00 (14 bytes) - our own command smeared, no 06. Plug/power/cable; offline-built image, radio never read. Error now says so.",
+  "title": "Handshake answered by a garbled echo of PROGRAMBFNORMALU ('Unexpected response')",
+  "uid": "w-20261217-eb68"
+}

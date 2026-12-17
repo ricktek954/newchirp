@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-17 11:34:11",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "DM-32UV",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1525",
+  "status": "fix_committed",
+  "summary": "macOS 1.0.94, DM32.NRFB.01.050: image has zones HAM Repeaters and Repeaters (ch 19 only); clearing slot 19 removes the zone, then the unchanged spare 'New zone' entry 3 is missing in apply_mapping_payload.",
+  "title": "Write stops: 'Bank 3 is no longer available' when the last zone's only channel is moved or deleted",
+  "uid": "w-20261217-4eff"
+}

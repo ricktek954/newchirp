@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:42:58",
+  "details": "Windows 1.0.94 COM1, upstream CHIRP next-20261211 reads the same radio. Serial settings identical; NewChirp opens COM1 ~5 s after the click. Upstream ACKs once and closes, radio stays stuck. Clone-in now drains/ACKs and re-cues.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1477,1517",
+  "item": "w-20261217-4181",
+  "occurred_at": "2026-12-17",
+  "summary": "Read never starts: key pressed before NewChirp opens the port leaves the radio waiting for an ACK"
+}

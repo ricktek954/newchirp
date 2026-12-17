@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:34:10",
+  "details": "macOS 1.0.94 USB read OK; channels 2,4-7 store power 2 (Low) on a High/Mid/Low KT-8900D; stock btech.KT8900D knows High/Low only. BT port cu.PL70e-BT gave no reply.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1524",
+  "item": "w-20261217-41c0",
+  "occurred_at": "2026-12-17",
+  "summary": "Low-power channels fail to decode: 'list index out of range' (3-level radio, stock 2-level table)"
+}

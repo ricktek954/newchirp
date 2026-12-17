@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 11:55:22",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:d439f6d21",
+  "item": "w-20261217-eb68",
+  "occurred_at": "2026-12-17",
+  "summary": "Garbled handshake echo explained (plug/power/model) instead of Unexpected response"
+}
