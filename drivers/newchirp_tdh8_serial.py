@@ -7,10 +7,13 @@
 
 """Serial support for the fourth-generation TIDRADIO TD-H8 family."""
 
+import logging
 import struct
 
 from chirp import directory, errors
 from chirp.drivers import tdh8
+
+LOG = logging.getLogger(__name__)
 
 
 # ODMaster 2.6.4 writes these 32-byte pages for all three G4 regional
@@ -86,28 +89,33 @@ def _do_g4_upload(radio):
             tdh8._do_status(radio, address)
 
 
-def _model_mismatch_message(radio, radio_ident):
+def _model_mismatch_message(radio, radio_ident, reading=False):
     """Name the model the radio reported, not only its identity bytes.
 
     A TD-H9 GMRS radio read as the plain TD-H9 (the read does not check
     the variant) and the write then stopped with only the raw identities
-    (2026-12-10 report, mailbox UID 1389). Nothing has been written when
-    this is raised.
+    (2026-12-10 report, mailbox UID 1389). A plain TD-H9 read as the
+    TD-H9-HAM stopped with CHIRP's bare "Unsupported model" (2026-12-17,
+    mailbox UID 1556). Nothing has been written when this is raised.
     """
     selected = getattr(radio, "MODEL", "selected model")
+    if reading:
+        then, result = "then read again", "The radio was not changed."
+    else:
+        then, result = "read the radio again, then write", "Nothing was written."
     for profile in _TDH8FourthGenMixin.__subclasses__():
         if profile.ident_mode == radio_ident:
             return (
                 "TD-H8 fourth-generation model mismatch: this radio "
-                "identifies as the %s %s, not the %s. Select %s %s, read "
-                "the radio again, then write. Nothing was written." % (
+                "identifies as the %s %s, not the %s. Select %s %s, %s. "
+                "%s" % (
                     profile.VENDOR, profile.MODEL, selected,
-                    profile.VENDOR, profile.MODEL,
+                    profile.VENDOR, profile.MODEL, then, result,
                 )
             )
     return (
         "TD-H8 fourth-generation model mismatch: expected %r, received %r. "
-        "Nothing was written." % (radio.ident_mode, radio_ident)
+        "%s" % (radio.ident_mode, radio_ident, result)
     )
 
 
@@ -131,6 +139,28 @@ class _TDH8FourthGenMixin:
             "writing."
         )
         return prompts
+
+    @classmethod
+    def detect_from_serial(cls, pipe):
+        """Confirm the selected G4 profile, naming a sibling if it differs.
+
+        CHIRP's TDH8.detect_from_serial only compares the profiles this
+        class detects (itself), so a radio of another G4 variant stopped
+        with a bare "Unsupported model".
+        """
+        try:
+            radio_ident = tdh8._do_ident(pipe, cls._idents[0])
+        except errors.RadioError:
+            raise errors.RadioNoResponse()
+        if radio_ident == cls.ident_mode:
+            return cls
+        LOG.error(
+            "G4 ident mismatch: selected %r, radio %r",
+            cls.ident_mode, radio_ident,
+        )
+        raise errors.RadioError(
+            _model_mismatch_message(cls, radio_ident, reading=True)
+        )
 
     def sync_out(self):
         try:

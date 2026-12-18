@@ -2157,6 +2157,14 @@ Last updated: 2026-12-17
   with only the raw identities. The message now names the model the radio
   reports and says nothing was written. Driver SHA-256
   `58be680bf3412923ca2ef9448c5ea855bcb99cdc8bd15962872558f4774a6c07`.
+- Read-side variant check (2026-12-17, Windows 1.0.96, mailbox UID 1556):
+  a plain TD-H9 (`TDH9...N`, firmware ver 32) read as TD-H9-HAM stopped
+  with CHIRP's bare "Unsupported model", because the auto-detect step only
+  knows the selected profile. All six G4 profiles now override
+  `detect_from_serial` and name the model the radio reports ("Select
+  TIDRADIO TD-H9, then read again. The radio was not changed."). The Web
+  Programmer names it the same way. Offline-tested. Driver SHA-256
+  `da4fc4e92be222cafe1f4680d6302e93529fb9daeba6b224e6b4dd669f8e77bd`.
 - RX modulation (2026-12-17, Windows 1.0.94, mailbox UID 1533,
   w-20261217-9ad5): airband channels set to AM received FM. TIDRADIO CPS
   `TIDRadioCPS__20260123.zip` (SHA-256 `7fc35af4...6a03`)
