@@ -77,6 +77,7 @@ Last updated: 2026-12-17
 | Baofeng UV-5RM Plus | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_uv5rm_plus.py` | UV-17-family serial, 115200 8N1 + DTR/RTS | OEM-style handshake retry; stock channel decode | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Baofeng UV-5RH | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_uv5rm_plus.py` | UV-17-family serial, 115200 8N1 + DTR/RTS | OEM-style handshake retry; stock channel decode | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Baofeng UV-17ProGPS | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_uv17progps_compat.py` | UV-17-family serial, 115200 8N1 | Malformed CTCSS values no longer abort channel decode | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
+| Baofeng UV-25 Plus | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_baofeng_uv25plus.py` | UV-17Pro GPS serial (`PROGRAMCOLORPROU`), 115200 8N1 | CPS-derived profile, offline fixture round-trip | Stock UV-17Pro GPS policy | Stock UV-17Pro GPS policy | Experimental; hardware validation pending |
 | Baofeng UV-29 Pro | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_baofeng_uv29pro.py` | UV-17-family serial through the UV-28 Plus profile, 115200 8N1 | UV-28 Plus profile, offline fixture round-trip | Stock UV-28 Plus policy | Stock UV-28 Plus policy | Experimental vendor alias; hardware validation pending |
 | Baofeng UV-5G Mini | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_uv5g_mini.py` | UV-17-family serial, 115200 8N1 | Fixed GMRS frequencies; channels 15-22 retain stored duplex | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Baofeng GM-21 | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_baofeng_gm21.py` | UV-17-family serial; GM-5RH and UV-17Pro GPS handshakes | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
@@ -330,6 +331,45 @@ Last updated: 2026-12-17
 - Next milestone: the reporter retests Download From Radio in the next normal
   build, confirms the affected channel appears with no tone, and compares one
   edited non-tone field against the radio display before upload.
+
+### Baofeng UV-25 Plus
+
+- Maintained driver: `drivers/newchirp_baofeng_uv25plus.py` (`Baofeng_UV-25Plus`,
+  shown as "Baofeng UV-25 Plus"; also sold as UV-25 Pro)
+- Trigger (2026-12-18, Windows 1.0.96, mailbox UID 1564, ledger
+  `w-20261218-*`): the owner chose CHIRP's `Baofeng_UV-25`, whose
+  `PROGRAMBFNORMALU` the UV-25 Plus answered with `00` ("Unexpected
+  response from radio"). CHIRP's UV-25 is the older non-GPS radio.
+- Evidence: Baofeng's UV-25 Plus CPS
+  `Baofeng_UV_25_Plus_CPS_20250227.zip` (SHA-256
+  `1ec564a12910a14aee8e7d8706cfe0f7d774a69bd5ec8d6c961cbad199cb50fd`),
+  `BF-UVs CPS.exe` (SHA-256
+  `9bd0a5eaa01d2cdda2ffe5b65d6cc7b7e71008f8fef99739794e5f02556ed06a`),
+  decompiled with ILSpy 11.2 (static evidence only). One program covers
+  UV18/17/19/21/28/25/32/29 PRO, 5RH PRO and AR152.
+- Transport (`Communication.HandShake`, `FormProgress`): 115200 baud;
+  `PROGRAMCOLORPROU` -> `06`; `F` -> 16 BCD band-limit bytes; `M` -> model
+  text (`UV25PRO`, checked by the CPS); 25-byte `SEND` with the random
+  encryption-table index -> `06`. Same sequence as CHIRP's UV-17Pro GPS.
+- Write map (`Communication.Write`): 64-byte encrypted `W` blocks at
+  0x0000-0x803F (1,000 channels, then VFO A/B at 0x8000), 0x9000,
+  0xA000-0xA2BF, 0xD000; ACK `06` per block. Matches CHIRP's
+  `MEM_STARTS`/`MEM_SIZES` for the GPS family.
+- Fields: three power levels (`tblPwrLevel` = 3), stored 0 = High,
+  1 = Low, 2 = Medium (CPS remap `{0, 2, 1}`); no Bluetooth setting.
+  Bands follow CHIRP's UV-21ProV2/UV-28Plus list; the radio's `F` reply
+  holds its own limits. Wattage labels are nominal (10/2/5 W).
+- Not checked: the `M` model text is not compared by CHIRP's ident;
+  GPS settings come from CHIRP's UV-17Pro GPS code, not re-derived.
+- Driver SHA-256: `4bad167b8e0c94249c6a3f1ace06a0f7b074a0e9d6c8771c1243d515484afe2e`
+- Website: `UV-25Plus (experimental)` catalog entry and a UV-17Pro GPS
+  family Web Serial profile.
+- Offline validation: `test/baofeng_uv25plus_test.py` (handshake, ranges,
+  power byte order, no Bluetooth setting, fixture decode, image reopen)
+  against the upstream `Baofeng_UV-28Plus.img` fixture.
+- Hardware validation: none
+- Next milestone: the owner reads with `Baofeng UV-25 Plus`, saves the
+  image, then writes one channel change and checks it after a power cycle.
 
 ### Baofeng UV-29 Pro
 

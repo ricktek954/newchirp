@@ -10,6 +10,7 @@ final RegExp _queryTerms = RegExp(r'\s+');
 const Map<String, String> _modelPickerHints = {
   'Baofeng_UV-5R_Mini': 'General-purpose profile; used for the Baofeng 5 Mini',
   'Baofeng_UV-5G_Mini': 'GMRS-only profile; channels 1-30 are frequency-locked',
+  'Baofeng_UV-25Plus': 'Also sold as UV-25 Pro; not the older UV-25',
   'Baofeng_UV-29Pro': "Uses Baofeng's UV-28 Plus compatibility profile",
   'Wouxun_KG-UV9GX': 'Also for the KG-UV9GX Plus (KG-UV9GX+); USB cable',
   'Quansheng_UV-K1_F4HWN_6.3':
@@ -39,6 +40,7 @@ const Map<String, String> officialRadioModelNames = {
   'Alinco_DR235T': 'Alinco DR-235T',
   'Alinco_DR435T': 'Alinco DR-435T',
   'Alinco_DR735T': 'Alinco DR-735T',
+  'Baofeng_UV-25Plus': 'Baofeng UV-25 Plus',
   'Baofeng_UV-32_WaveX': 'Baofeng UV-32 (WaveX)',
 };
 
