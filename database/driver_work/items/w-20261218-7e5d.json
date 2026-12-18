@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-18 15:56:59",
+  "kind": "new_driver",
+  "manufacturer": "Baofeng",
+  "model": "UV-25 Plus",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "mail",
+  "source_ref": "mailbox UID 1564",
+  "status": "experimental",
+  "summary": "UV-25 Plus is a UV-17Pro GPS family radio (CPS model UV25PRO), not CHIRP's UV-25. New CPS-derived profile Baofeng_UV-25Plus.",
+  "title": "UV-25 Plus read as UV-25: PROGRAMBFNORMALU answered 00",
+  "uid": "w-20261218-7e5d"
+}

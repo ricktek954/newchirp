@@ -337,7 +337,7 @@ Last updated: 2026-12-17
 - Maintained driver: `drivers/newchirp_baofeng_uv25plus.py` (`Baofeng_UV-25Plus`,
   shown as "Baofeng UV-25 Plus"; also sold as UV-25 Pro)
 - Trigger (2026-12-18, Windows 1.0.96, mailbox UID 1564, ledger
-  `w-20261218-*`): the owner chose CHIRP's `Baofeng_UV-25`, whose
+  `w-20261218-7e5d`): the owner chose CHIRP's `Baofeng_UV-25`, whose
   `PROGRAMBFNORMALU` the UV-25 Plus answered with `00` ("Unexpected
   response from radio"). CHIRP's UV-25 is the older non-GPS radio.
 - Evidence: Baofeng's UV-25 Plus CPS

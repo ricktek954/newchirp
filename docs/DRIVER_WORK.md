@@ -288,6 +288,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Windows 10 (19045), 1.0.72, COM1: no reply to PROGRAMBFNOR. COM1 is normally a built-in or virtual serial port, not a USB programming cable.
   Source: `email triage 2026-11-25` INBOX:982
 
+### UV-25 Plus
+
+- **#w-20261218-7e5d new_driver | experimental | normal:** UV-25 Plus read as UV-25: PROGRAMBFNORMALU answered 00
+  UV-25 Plus is a UV-17Pro GPS family radio (CPS model UV25PRO), not CHIRP's UV-25. New CPS-derived profile Baofeng_UV-25Plus.
+  Source: `mail` mailbox UID 1564
+
 ### UV-29 Pro
 
 - **#w-20261211-407a bug | awaiting_user | normal:** No reply to PROGRAMCOLOR on COM4
