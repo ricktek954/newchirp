@@ -24,6 +24,7 @@ import 'models/radio_channel.dart';
 import 'models/radio_mapping.dart';
 import 'models/repeater_regions.dart';
 import 'models/repeater_search.dart';
+import 'services/channel_file_types.dart';
 import 'services/app_language.dart';
 import 'services/channel_list_pdf.dart';
 import 'services/chirp_csv.dart';
@@ -2652,8 +2653,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
   Future<void> _openLibraryFile() async {
     const type = XTypeGroup(
       label: 'CHIRP images, CSV, or MOTOTRBO XML',
-      // 'dat': Quansheng UV-K10 Pro CPS backups, recognised by the driver.
-      extensions: ['csv', 'img', 'icf', 'itm', 'd72', 'xml', 'dat'],
+      extensions: channelFileExtensions,
     );
     final file = await openFile(acceptedTypeGroups: const [type]);
     if (file == null) return;
@@ -2663,6 +2663,12 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       'Open channel file selected',
       context: {'name': file.name},
     );
+    if (!await isOpenableChannelFile(file.path)) {
+      if (mounted) {
+        await _showActionError(context.l10n.uiNotAChannelFile(file.name));
+      }
+      return;
+    }
     final isXml = lowerPath.endsWith('.xml');
     if (!lowerPath.endsWith('.csv') && !isXml) {
       await _importChirpImage(file);

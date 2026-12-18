@@ -44,7 +44,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get languageSystem => 'Idioma del sistema';
 
   @override
-  String get languageBetaNote => 'Las traducciones están en beta. Los mensajes de los controladores de radio siguen en inglés.';
+  String get languageBetaNote =>
+      'Las traducciones están en beta. Los mensajes de los controladores de radio siguen en inglés.';
 
   @override
   String get cancel => 'Cancelar';
@@ -59,7 +60,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get readReplaceTitle => '¿Reemplazar la lista de canales actual?';
 
   @override
-  String get readReplaceBody => 'Al leer los canales de la radio se reemplazará la lista de canales actual. Guárdela primero como CSV si quiere conservarla.';
+  String get readReplaceBody =>
+      'Al leer los canales de la radio se reemplazará la lista de canales actual. Guárdela primero como CSV si quiere conservarla.';
 
   @override
   String get readChannels => 'Leer canales';
@@ -81,13 +83,15 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get readingProgress => 'Leyendo los canales de la radio: no la desconecte...';
+  String get readingProgress =>
+      'Leyendo los canales de la radio: no la desconecte...';
 
   @override
   String get writingProgress => 'Escribiendo en la radio: no la desconecte…';
 
   @override
-  String get writingSettingsProgress => 'Escribiendo los ajustes de la radio: no la desconecte...';
+  String get writingSettingsProgress =>
+      'Escribiendo los ajustes de la radio: no la desconecte...';
 
   @override
   String writeUnavailableTitle(String model) {
@@ -95,7 +99,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get writeUnavailableBody => 'NewChirp puede leer esta radio, pero la escritura seguirá desactivada hasta que se haya probado y comprobado en una radio real. Así se evita que una escritura sin probar dañe la configuración de su radio.\n\nAún puede leer la radio, editar los canales y guardarlos o exportarlos. Si puede ayudar a probar la escritura, envíe un informe de error e indíquelo.';
+  String get writeUnavailableBody =>
+      'NewChirp puede leer esta radio, pero la escritura seguirá desactivada hasta que se haya probado y comprobado en una radio real. Así se evita que una escritura sin probar dañe la configuración de su radio.\n\nAún puede leer la radio, editar los canales y guardarlos o exportarlos. Si puede ayudar a probar la escritura, envíe un informe de error e indíquelo.';
 
   @override
   String get incompatibleTitle => 'Algunos canales son incompatibles';
@@ -133,7 +138,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get writeConfirmMappings => 'También se escribirán los cambios de bancos y zonas.';
+  String get writeConfirmMappings =>
+      'También se escribirán los cambios de bancos y zonas.';
 
   @override
   String writeConfirmIncompatible(int count) {
@@ -141,7 +147,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get writeConfirmUppercase => 'Los nombres de canal en minúsculas se convertirán a mayúsculas, porque esta radio solo admite nombres en mayúsculas.';
+  String get writeConfirmUppercase =>
+      'Los nombres de canal en minúsculas se convertirán a mayúsculas, porque esta radio solo admite nombres en mayúsculas.';
 
   @override
   String get writeToRadio => 'Escribir en la radio';
@@ -163,10 +170,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get applyReplaceListNote => 'Se perderán los cambios sin guardar de la lista actual.';
+  String get applyReplaceListNote =>
+      'Se perderán los cambios sin guardar de la lista actual.';
 
   @override
-  String get applyReplaceZoneNote => 'Las demás zonas no cambian. Se perderán los cambios sin guardar de esta zona.';
+  String get applyReplaceZoneNote =>
+      'Las demás zonas no cambian. Se perderán los cambios sin guardar de esta zona.';
 
   @override
   String get applyInsertAt => 'Insertar a partir del número de canal';
@@ -186,10 +195,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsUnsaved => 'Cambios de ajustes sin guardar';
 
   @override
-  String get settingsMatchRadio => 'Los ajustes coinciden con los últimos valores leídos de la radio.';
+  String get settingsMatchRadio =>
+      'Los ajustes coinciden con los últimos valores leídos de la radio.';
 
   @override
-  String get settingsMatchSnapshot => 'Los ajustes coinciden con la copia guardada de la radio.';
+  String get settingsMatchSnapshot =>
+      'Los ajustes coinciden con la copia guardada de la radio.';
 
   @override
   String get discardChanges => 'Descartar cambios';
@@ -271,28 +282,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String get colComment => 'COMENTARIO';
 
   @override
-  String get helpNumber => 'Número de canal o posición de memoria guardada en la radio.';
+  String get helpNumber =>
+      'Número de canal o posición de memoria guardada en la radio.';
 
   @override
-  String get helpNumberMidland => 'Número de canal Midland. Las filas de repetidor se marcan como RPTR.';
+  String get helpNumberMidland =>
+      'Número de canal Midland. Las filas de repetidor se marcan como RPTR.';
 
   @override
-  String get helpBank => 'Banco o zona al que pertenece según la radio seleccionada. Un borde verde marca el inicio de cada banco.';
+  String get helpBank =>
+      'Banco o zona al que pertenece según la radio seleccionada. Un borde verde marca el inicio de cada banco.';
 
   @override
   String get helpName => 'Nombre del canal guardado en la memoria de la radio.';
 
   @override
-  String get helpRxFrequency => 'Frecuencia de recepción: la frecuencia que escucha la radio.';
+  String get helpRxFrequency =>
+      'Frecuencia de recepción: la frecuencia que escucha la radio.';
 
   @override
-  String get helpToneMode => 'Modo de silenciador de recepción/transmisión. Tone es CTCSS, TSQL es silenciador por tono, DTCS es un código digital y Cross usa tonos distintos.';
+  String get helpToneMode =>
+      'Modo de silenciador de recepción/transmisión. Tone es CTCSS, TSQL es silenciador por tono, DTCS es un código digital y Cross usa tonos distintos.';
 
   @override
-  String get helpTxTone => 'Tono CTCSS de transmisión en hercios. TSQL usa el mismo tono CTCSS para transmitir y recibir.';
+  String get helpTxTone =>
+      'Tono CTCSS de transmisión en hercios. TSQL usa el mismo tono CTCSS para transmitir y recibir.';
 
   @override
-  String get helpRxTone => 'Tono CTCSS de recepción en hercios. Primero ponga el modo de tono en TSQL o en un modo Cross adecuado.';
+  String get helpRxTone =>
+      'Tono CTCSS de recepción en hercios. Primero ponga el modo de tono en TSQL o en un modo Cross adecuado.';
 
   @override
   String get helpDtcs => 'Código de silenciador digital DTCS de transmisión.';
@@ -301,19 +319,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get helpRxDtcs => 'Código de silenciador digital DTCS de recepción.';
 
   @override
-  String get helpDtcsPol => 'Polaridad DTCS: normal o invertida para transmisión y recepción.';
+  String get helpDtcsPol =>
+      'Polaridad DTCS: normal o invertida para transmisión y recepción.';
 
   @override
-  String get helpDuplex => 'Relación entre transmisión y recepción. Símplex usa una sola frecuencia; los desplazamientos o el modo split usan otra frecuencia de transmisión.';
+  String get helpDuplex =>
+      'Relación entre transmisión y recepción. Símplex usa una sola frecuencia; los desplazamientos o el modo split usan otra frecuencia de transmisión.';
 
   @override
-  String get helpOffset => 'Desplazamiento de frecuencia, o la frecuencia de transmisión independiente en modo split.';
+  String get helpOffset =>
+      'Desplazamiento de frecuencia, o la frecuencia de transmisión independiente en modo split.';
 
   @override
-  String get helpCrossMode => 'Modos de tono/código distintos para recepción y transmisión, usados con Cross.';
+  String get helpCrossMode =>
+      'Modos de tono/código distintos para recepción y transmisión, usados con Cross.';
 
   @override
-  String get helpMode => 'Modulación de voz: FM, FM de banda estrecha o AM, según la radio.';
+  String get helpMode =>
+      'Modulación de voz: FM, FM de banda estrecha o AM, según la radio.';
 
   @override
   String get helpStep => 'Tamaño del paso de sintonía en kHz.';
@@ -325,10 +348,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get helpScan => 'Si el canal se incluye en el escaneo.';
 
   @override
-  String get helpComment => 'Notas libres guardadas con el canal, si la radio lo admite.';
+  String get helpComment =>
+      'Notas libres guardadas con el canal, si la radio lo admite.';
 
   @override
-  String get helpExtra => 'Ajuste de canal propio de esta radio, informado por el controlador de CHIRP.';
+  String get helpExtra =>
+      'Ajuste de canal propio de esta radio, informado por el controlador de CHIRP.';
 
   @override
   String get dragToReorder => 'Arrastre para reordenar la columna';
@@ -431,7 +456,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get radioSpecificSettings => 'Ajustes de canal propios de esta radio';
 
   @override
-  String get gm32ReceiveOnly => 'Esta frecuencia es solo de recepción. La GM-32 transmite en los canales GMRS.';
+  String get gm32ReceiveOnly =>
+      'Esta frecuencia es solo de recepción. La GM-32 transmite en los canales GMRS.';
 
   @override
   String get choiceNone => 'Ninguno';
@@ -479,7 +505,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get choiceDigitalVoice => 'Voz digital';
 
   @override
-  String get connIntro => 'Primero lea los canales de la radio, edítelos en la biblioteca y después escriba de vuelta la imagen verificada.';
+  String get connIntro =>
+      'Primero lea los canales de la radio, edítelos en la biblioteca y después escriba de vuelta la imagen verificada.';
 
   @override
   String moduleLoaded(String name) {
@@ -493,7 +520,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get step1Title => 'Elija un cable de programación';
 
   @override
-  String get step1Help => 'NewChirp detecta automáticamente las interfaces de programación USB serie y de almacenamiento masivo. Elija la que corresponde a la conexión de su radio. Si no aparece ninguna, conecte la radio y pulse actualizar.';
+  String get step1Help =>
+      'NewChirp detecta automáticamente las interfaces de programación USB serie y de almacenamiento masivo. Elija la que corresponde a la conexión de su radio. Si no aparece ninguna, conecte la radio y pulse actualizar.';
 
   @override
   String get programmingInterface => 'Interfaz de programación';
@@ -502,34 +530,40 @@ class AppLocalizationsEs extends AppLocalizations {
   String get refreshInterfaces => 'Actualizar interfaces';
 
   @override
-  String get refreshHelp => 'Vuelve a buscar en el sistema interfaces de programación USB serie y de almacenamiento masivo. Si su radio no aparece, conéctela y pulse actualizar.';
+  String get refreshHelp =>
+      'Vuelve a buscar en el sistema interfaces de programación USB serie y de almacenamiento masivo. Si su radio no aparece, conéctela y pulse actualizar.';
 
   @override
-  String get noInterface => 'No se ha detectado ninguna interfaz de programación. Conecte la radio y elija actualizar.';
+  String get noInterface =>
+      'No se ha detectado ninguna interfaz de programación. Conecte la radio y elija actualizar.';
 
   @override
   String get step2Title => 'Elija el modelo exacto de radio';
 
   @override
-  String get step2Help => 'Cargue el catálogo de radios compatibles y seleccione el modelo exacto. Usar un modelo equivocado puede dañar la configuración de una radio. Los cables de programación no identifican la radio conectada, así que NewChirp no adivina el modelo. Si ya existe una imagen guardada de este modelo, la escritura se habilita sin volver a leer.';
+  String get step2Help =>
+      'Cargue el catálogo de radios compatibles y seleccione el modelo exacto. Usar un modelo equivocado puede dañar la configuración de una radio. Los cables de programación no identifican la radio conectada, así que NewChirp no adivina el modelo. Si ya existe una imagen guardada de este modelo, la escritura se habilita sin volver a leer.';
 
   @override
   String get loadCatalog => 'Cargar el catálogo de radios compatibles';
 
   @override
-  String get loadCatalogHelp => 'Obtiene la lista de modelos de radio compatibles con los controladores de CHIRP incluidos. Seleccione el modelo exacto antes de leer o escribir.';
+  String get loadCatalogHelp =>
+      'Obtiene la lista de modelos de radio compatibles con los controladores de CHIRP incluidos. Seleccione el modelo exacto antes de leer o escribir.';
 
   @override
   String get step3Title => 'Transfiera con seguridad';
 
   @override
-  String get step3Help => 'Leer canales descarga la imagen completa de la memoria de la radio, reemplaza la lista de canales actual y guarda la imagen para este modelo. Los ajustes de la radio se leen aparte, en la página Ajustes de la radio. Escribir envía la lista de canales actual usando la imagen guardada. Mantenga la radio conectada y encendida durante cualquiera de las dos transferencias.';
+  String get step3Help =>
+      'Leer canales descarga la imagen completa de la memoria de la radio, reemplaza la lista de canales actual y guarda la imagen para este modelo. Los ajustes de la radio se leen aparte, en la página Ajustes de la radio. Escribir envía la lista de canales actual usando la imagen guardada. Mantenga la radio conectada y encendida durante cualquiera de las dos transferencias.';
 
   @override
   String get readChannelsFromRadio => 'Leer canales de la radio';
 
   @override
-  String get imageNone => 'Aún no hay imagen de este modelo. Lea la radio una vez para habilitar la escritura.';
+  String get imageNone =>
+      'Aún no hay imagen de este modelo. Lea la radio una vez para habilitar la escritura.';
 
   @override
   String imageStored(String model) {
@@ -537,7 +571,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get imageSession => 'Se ha leído una imagen de la radio en esta sesión. Revise todos los cambios antes de escribir.';
+  String get imageSession =>
+      'Se ha leído una imagen de la radio en esta sesión. Revise todos los cambios antes de escribir.';
 
   @override
   String get pickerSemanticsChoose => 'Elegir modelo de radio';
@@ -559,19 +594,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get pickerTitle => 'Elija su radio';
 
   @override
-  String get pickerSubtitle => 'Explore por fabricante o busque en el catálogo completo.';
+  String get pickerSubtitle =>
+      'Explore por fabricante o busque en el catálogo completo.';
 
   @override
   String get close => 'Cerrar';
 
   @override
-  String get pickerSearchHint => 'Busque por fabricante o modelo, p. ej. Icom ID-52';
+  String get pickerSearchHint =>
+      'Busque por fabricante o modelo, p. ej. Icom ID-52';
 
   @override
   String get clearSearch => 'Borrar búsqueda';
 
   @override
-  String get pickerNoMatch => 'Ningún modelo de radio coincide con esta búsqueda.';
+  String get pickerNoMatch =>
+      'Ningún modelo de radio coincide con esta búsqueda.';
 
   @override
   String pickerCount(int count) {
@@ -674,7 +712,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get banksZonesTitle => 'Bancos y zonas';
 
   @override
-  String get banksZonesHelp => 'Use este editor para cambiar el nombre de zonas o bancos y elegir qué memorias de canal pertenecen a cada uno. Algunas radios permiten un canal en varias zonas. Una entrada vacía «Nueva zona» se crea al añadirle un canal. Los cambios se escriben junto con los canales; revíselos antes de escribir, porque la pertenencia sigue al número de memoria del canal.';
+  String get banksZonesHelp =>
+      'Use este editor para cambiar el nombre de zonas o bancos y elegir qué memorias de canal pertenecen a cada uno. Algunas radios permiten un canal en varias zonas. Una entrada vacía «Nueva zona» se crea al añadirle un canal. Los cambios se escriben junto con los canales; revíselos antes de escribir, porque la pertenencia sigue al número de memoria del canal.';
 
   @override
   String get radioSection => 'Sección de la radio';
@@ -688,7 +727,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get radioSectionsTitle => 'Secciones de la radio';
 
   @override
-  String get radioSectionsHelp => 'Esta radio tiene secciones de canales o subdispositivos separados. Elija una sección para ver y editar sus canales. Al escribir se conservan las demás secciones de la imagen guardada de la radio. Los bancos y zonas se editan aparte.';
+  String get radioSectionsHelp =>
+      'Esta radio tiene secciones de canales o subdispositivos separados. Elija una sección para ver y editar sus canales. Al escribir se conservan las demás secciones de la imagen guardada de la radio. Los bancos y zonas se editan aparte.';
 
   @override
   String get search => 'Buscar';
@@ -719,7 +759,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get slots => 'Posiciones';
 
   @override
-  String get showEmptySlotsTip => 'Mostrar todas las posiciones de memoria, incluidas las vacías';
+  String get showEmptySlotsTip =>
+      'Mostrar todas las posiciones de memoria, incluidas las vacías';
 
   @override
   String get clearColumnFilters => 'Borrar filtros de columnas';
@@ -745,58 +786,70 @@ class AppLocalizationsEs extends AppLocalizations {
   String get welcomeTitle => '¿Qué quiere hacer?';
 
   @override
-  String get welcomeSubtitle => 'Abra un archivo de CHIRP existente o lea los canales directamente de su radio.';
+  String get welcomeSubtitle =>
+      'Abra un archivo de CHIRP existente o lea los canales directamente de su radio.';
 
   @override
   String get welcomeLoadTitle => 'Cargar configuración';
 
   @override
-  String get welcomeLoadBody => 'Abra un CSV de CHIRP o un archivo de imagen nativo y siga editando.';
+  String get welcomeLoadBody =>
+      'Abra un CSV de CHIRP o un archivo de imagen nativo y siga editando.';
 
   @override
-  String get welcomeLoadHelp => 'Abra un CSV compatible con CHIRP o una imagen nativa de radio. Las imágenes nativas conservan el modelo seleccionado y la imagen guardada necesarios para transferir a la radio.';
+  String get welcomeLoadHelp =>
+      'Abra un CSV compatible con CHIRP o una imagen nativa de radio. Las imágenes nativas conservan el modelo seleccionado y la imagen guardada necesarios para transferir a la radio.';
 
   @override
   String get welcomeReadTitle => 'Leer canales de una radio';
 
   @override
-  String get welcomeReadBody => 'Conecte un cable de programación e importe los canales actuales de la radio.';
+  String get welcomeReadBody =>
+      'Conecte un cable de programación e importe los canales actuales de la radio.';
 
   @override
   String get welcomeConnect => 'Conectar radio';
 
   @override
-  String get welcomeReadHelp => 'Abra la pantalla de conexión de la radio, elija su cable y el modelo exacto y después elija Leer canales de la radio. Los ajustes se leen aparte, en la página Ajustes de la radio.';
+  String get welcomeReadHelp =>
+      'Abra la pantalla de conexión de la radio, elija su cable y el modelo exacto y después elija Leer canales de la radio. Los ajustes se leen aparte, en la página Ajustes de la radio.';
 
   @override
   String get welcomeRepeatersTitle => 'Buscar repetidores cercanos';
 
   @override
-  String get welcomeRepeatersBody => 'Busque en RepeaterBook y añada canales de repetidores.';
+  String get welcomeRepeatersBody =>
+      'Busque en RepeaterBook y añada canales de repetidores.';
 
   @override
-  String get welcomeRepeatersHelp => 'Busque repetidores de radioaficionado y GMRS en RepeaterBook, vea los que coinciden y añada los canales seleccionados a la biblioteca actual.';
+  String get welcomeRepeatersHelp =>
+      'Busque repetidores de radioaficionado y GMRS en RepeaterBook, vea los que coinciden y añada los canales seleccionados a la biblioteca actual.';
 
   @override
-  String get welcomeTip => 'Para escribir en una radio, primero hay que leer de ella una imagen del mismo modelo. Puede planificar o editar un CSV en cualquier momento, pero la escritura en la radio sigue bloqueada hasta completar una lectura.';
+  String get welcomeTip =>
+      'Para escribir en una radio, primero hay que leer de ella una imagen del mismo modelo. Puede planificar o editar un CSV en cualquier momento, pero la escritura en la radio sigue bloqueada hasta completar una lectura.';
 
   @override
   String get updateCheckFailed => 'No se pudieron buscar actualizaciones';
 
   @override
-  String get updateCheckFailedHint => 'También puede descargar la última versión desde newchirp.net.';
+  String get updateCheckFailedHint =>
+      'También puede descargar la última versión desde newchirp.net.';
 
   @override
-  String get aboutSubtitle => 'Información de la aplicación y licencias de código abierto';
+  String get aboutSubtitle =>
+      'Información de la aplicación y licencias de código abierto';
 
   @override
   String get freqRefTitle => 'Referencia de frecuencias';
 
   @override
-  String get freqRefUsSubtitle => 'Plan de canales FRS/GMRS de EE. UU. (Parte 95)';
+  String get freqRefUsSubtitle =>
+      'Plan de canales FRS/GMRS de EE. UU. (Parte 95)';
 
   @override
-  String get settingsSubtitle => 'Opciones generales de la radio que ofrece el controlador seleccionado';
+  String get settingsSubtitle =>
+      'Opciones generales de la radio que ofrece el controlador seleccionado';
 
   @override
   String aboutTagline(String version) {
@@ -810,10 +863,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chirpLayerTitle => 'Capa de compatibilidad con CHIRP';
 
   @override
-  String get chirpLayerBody1 => 'NewChirp usa los controladores de CHIRP para la compatibilidad con las radios. Los derechos de autor de CHIRP pertenecen a sus colaboradores, y CHIRP es software libre con licencia GNU General Public License, versión 3 o (a su elección) cualquier versión posterior.';
+  String get chirpLayerBody1 =>
+      'NewChirp usa los controladores de CHIRP para la compatibilidad con las radios. Los derechos de autor de CHIRP pertenecen a sus colaboradores, y CHIRP es software libre con licencia GNU General Public License, versión 3 o (a su elección) cualquier versión posterior.';
 
   @override
-  String get chirpLayerBody2 => 'NewChirp también desarrolla sus propios controladores para radios que aún no tienen controlador en CHIRP o cuyo controlador de CHIRP no funciona bien. Estos controladores mantenidos por NewChirp se publican bajo GPLv3 o posterior y pueden incorporarse a CHIRP con la misma licencia, sujeto a la revisión y aceptación de sus mantenedores.';
+  String get chirpLayerBody2 =>
+      'NewChirp también desarrolla sus propios controladores para radios que aún no tienen controlador en CHIRP o cuyo controlador de CHIRP no funciona bien. Estos controladores mantenidos por NewChirp se publican bajo GPLv3 o posterior y pueden incorporarse a CHIRP con la misma licencia, sujeto a la revisión y aceptación de sus mantenedores.';
 
   @override
   String chirpSource(String url) {
@@ -829,19 +884,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get licensesTitle => 'Licencias de código abierto';
 
   @override
-  String get licensesBody => 'El texto completo de la GPL de CHIRP y las licencias de pySerial, libusb y las dependencias de Flutter se incluyen con esta aplicación.';
+  String get licensesBody =>
+      'El texto completo de la GPL de CHIRP y las licencias de pySerial, libusb y las dependencias de Flutter se incluyen con esta aplicación.';
 
   @override
   String get viewLicenses => 'Ver licencias completas';
 
   @override
-  String get notAffiliated => 'NewChirp es una interfaz independiente y no está afiliada ni respaldada por el proyecto CHIRP.';
+  String get notAffiliated =>
+      'NewChirp es una interfaz independiente y no está afiliada ni respaldada por el proyecto CHIRP.';
 
   @override
-  String get settingsIntro => 'Ajuste opciones generales de la radio, como el silenciador, la retroiluminación, el VOX y otros controles que ofrece el controlador de CHIRP seleccionado.';
+  String get settingsIntro =>
+      'Ajuste opciones generales de la radio, como el silenciador, la retroiluminación, el VOX y otros controles que ofrece el controlador de CHIRP seleccionado.';
 
   @override
-  String get settingsNoModel => 'No hay ningún modelo de radio seleccionado. Abra primero Conexión de la radio.';
+  String get settingsNoModel =>
+      'No hay ningún modelo de radio seleccionado. Abra primero Conexión de la radio.';
 
   @override
   String get settingsNoCable => 'Ningún cable de programación seleccionado';
@@ -856,22 +915,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsLoading => 'Cargando los ajustes de la radio...';
 
   @override
-  String get settingsUnsupportedTitle => 'Esta radio no ofrece ajustes generales';
+  String get settingsUnsupportedTitle =>
+      'Esta radio no ofrece ajustes generales';
 
   @override
-  String get settingsUnsupportedBody => 'El controlador de CHIRP seleccionado no ofrece ajustes generales de la radio. Los ajustes de cada canal siguen disponibles en el editor de canales.';
+  String get settingsUnsupportedBody =>
+      'El controlador de CHIRP seleccionado no ofrece ajustes generales de la radio. Los ajustes de cada canal siguen disponibles en el editor de canales.';
 
   @override
-  String get settingsLoadError => 'No se pudieron cargar los ajustes de la radio';
+  String get settingsLoadError =>
+      'No se pudieron cargar los ajustes de la radio';
 
   @override
   String get settingsReadTitle => 'Leer los ajustes de la radio';
 
   @override
-  String get settingsReadBodyConnected => 'Lea los ajustes actuales directamente de la radio conectada. Solo se actualizan la copia guardada y los ajustes; la lista de canales actual no cambia.';
+  String get settingsReadBodyConnected =>
+      'Lea los ajustes actuales directamente de la radio conectada. Solo se actualizan la copia guardada y los ajustes; la lista de canales actual no cambia.';
 
   @override
-  String get settingsReadBodyDisconnected => 'Seleccione el cable de programación y el modelo exacto en Conexión de la radio y después lea la radio para cargar sus ajustes.';
+  String get settingsReadBodyDisconnected =>
+      'Seleccione el cable de programación y el modelo exacto en Conexión de la radio y después lea la radio para cargar sus ajustes.';
 
   @override
   String get openRadioConnection => 'Abrir conexión de la radio';
@@ -880,10 +944,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsNotLoadedTitle => 'Los ajustes aún no se han cargado';
 
   @override
-  String get settingsNotLoadedConnected => 'Lea los valores actuales de la radio conectada o use la copia guardada de la radio para ver los valores almacenados.';
+  String get settingsNotLoadedConnected =>
+      'Lea los valores actuales de la radio conectada o use la copia guardada de la radio para ver los valores almacenados.';
 
   @override
-  String get settingsNotLoadedSnapshot => 'Use la copia guardada de la radio para cargar los valores almacenados.';
+  String get settingsNotLoadedSnapshot =>
+      'Use la copia guardada de la radio para cargar los valores almacenados.';
 
   @override
   String get readSettingsFromRadio => 'Leer los ajustes actuales de la radio';
@@ -897,7 +963,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiSelectedChannelsNeedChanges => 'Los canales seleccionados necesitan cambios';
+  String get uiSelectedChannelsNeedChanges =>
+      'Los canales seleccionados necesitan cambios';
 
   @override
   String get uiBackToEditor => 'Volver al editor';
@@ -913,7 +980,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiBankAndZoneChangesAreReady => 'Los cambios de bancos y zonas están listos. Escríbalos junto con los canales.';
+  String get uiBankAndZoneChangesAreReady =>
+      'Los cambios de bancos y zonas están listos. Escríbalos junto con los canales.';
 
   @override
   String get uiCouldnTCompleteThatAction => 'No se pudo completar esa acción';
@@ -925,13 +993,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiSubmitBugReport => 'Enviar informe de error';
 
   @override
-  String get uiLoadExperimentalChirpModule => '¿Cargar un módulo experimental de CHIRP?';
+  String get uiLoadExperimentalChirpModule =>
+      '¿Cargar un módulo experimental de CHIRP?';
 
   @override
-  String get uiChirpModulesAreExecutablePythonCode => 'Los módulos de CHIRP son código Python ejecutable. NewChirp ejecuta el módulo en un entorno aislado que bloquea su carpeta personal, otras unidades y la red. Aun así, el módulo puede usar la radio seleccionada y los archivos de esta sesión.';
+  String get uiChirpModulesAreExecutablePythonCode =>
+      'Los módulos de CHIRP son código Python ejecutable. NewChirp ejecuta el módulo en un entorno aislado que bloquea su carpeta personal, otras unidades y la red. Aun así, el módulo puede usar la radio seleccionada y los archivos de esta sesión.';
 
   @override
-  String get uiOnlyLoadAModuleFromA => 'Cargue módulos solo de fuentes de confianza. Un módulo defectuoso puede dañar la radio. El módulo solo está activo durante esta sesión de NewChirp. Seleccione el modelo de radio y vuelva a leer la radio antes de escribir.';
+  String get uiOnlyLoadAModuleFromA =>
+      'Cargue módulos solo de fuentes de confianza. Un módulo defectuoso puede dañar la radio. El módulo solo está activo durante esta sesión de NewChirp. Seleccione el modelo de radio y vuelva a leer la radio antes de escribir.';
 
   @override
   String get uiLoadModule => 'Cargar módulo';
@@ -942,7 +1013,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiThisRadioHasFixedChannelLocations => 'Esta radio tiene posiciones de canal fijas, así que no se pueden insertar posiciones vacías.';
+  String get uiThisRadioHasFixedChannelLocations =>
+      'Esta radio tiene posiciones de canal fijas, así que no se pueden insertar posiciones vacías.';
 
   @override
   String uiInsertedAnEmptySlotBeforeChannel(Object p0) {
@@ -950,7 +1022,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiThisRadioHasFixedChannelLocations2 => 'Esta radio tiene posiciones de canal fijas, así que no se pueden quitar posiciones vacías.';
+  String get uiThisRadioHasFixedChannelLocations2 =>
+      'Esta radio tiene posiciones de canal fijas, así que no se pueden quitar posiciones vacías.';
 
   @override
   String uiRemovedEmptySlot(Object p0) {
@@ -961,10 +1034,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiRepeaterbookResults => 'resultados de RepeaterBook';
 
   @override
-  String get uiMacosBlockedTheSaveLocation => 'macOS bloqueó la ubicación de guardado';
+  String get uiMacosBlockedTheSaveLocation =>
+      'macOS bloqueó la ubicación de guardado';
 
   @override
-  String get uiNewchirpDoesNotHavePermissionTo => 'NewChirp no tiene permiso para escribir en esta carpeta. Elija otra carpeta ahora, o permita el acceso a NewChirp en Ajustes del Sistema > Privacidad y seguridad > Archivos y carpetas.';
+  String get uiNewchirpDoesNotHavePermissionTo =>
+      'NewChirp no tiene permiso para escribir en esta carpeta. Elija otra carpeta ahora, o permita el acceso a NewChirp en Ajustes del Sistema > Privacidad y seguridad > Archivos y carpetas.';
 
   @override
   String get uiChooseAnotherFolder => 'Elegir otra carpeta';
@@ -989,19 +1064,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiStockChannels => 'canales de fábrica';
 
   @override
-  String get uiDiscardUnsavedSettingsChanges => '¿Descartar los cambios de ajustes sin guardar?';
+  String get uiDiscardUnsavedSettingsChanges =>
+      '¿Descartar los cambios de ajustes sin guardar?';
 
   @override
-  String get uiUsingTheSavedRadioSnapshotWill => 'Usar la copia guardada de la radio reemplazará los cambios de ajustes sin guardar de esta página.';
+  String get uiUsingTheSavedRadioSnapshotWill =>
+      'Usar la copia guardada de la radio reemplazará los cambios de ajustes sin guardar de esta página.';
 
   @override
   String get uiUseSavedSnapshot => 'Usar la copia guardada';
 
   @override
-  String get uiReplaceUnsavedSettingsChanges => '¿Reemplazar los cambios de ajustes sin guardar?';
+  String get uiReplaceUnsavedSettingsChanges =>
+      '¿Reemplazar los cambios de ajustes sin guardar?';
 
   @override
-  String get uiReadingSettingsFromTheRadioWill => 'Leer los ajustes de la radio reemplazará los cambios de ajustes sin guardar de esta página. La lista de canales actual no cambia.';
+  String get uiReadingSettingsFromTheRadioWill =>
+      'Leer los ajustes de la radio reemplazará los cambios de ajustes sin guardar de esta página. La lista de canales actual no cambia.';
 
   @override
   String get uiReadSettings => 'Leer ajustes';
@@ -1024,7 +1103,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiThisRadioHasFixedChannelLocations3 => 'Esta radio tiene posiciones de canal fijas. Los canales nuevos solo pueden añadirse después del último canal.';
+  String get uiThisRadioHasFixedChannelLocations3 =>
+      'Esta radio tiene posiciones de canal fijas. Los canales nuevos solo pueden añadirse después del último canal.';
 
   @override
   String uiOverwriteChannels(Object p0) {
@@ -1032,7 +1112,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String uiTheDestinationRangeThroughContainsChannels(Object p0, Object p1, Object p2) {
+  String uiTheDestinationRangeThroughContainsChannels(
+    Object p0,
+    Object p1,
+    Object p2,
+  ) {
     return 'El intervalo de destino de $p0 a $p1 contiene $p2 canales con datos. Al pegar se reemplazarán.';
   }
 
@@ -1063,13 +1147,15 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiNamesAreConvertedOnlyWhenThe => 'Los nombres solo se convierten cuando la radio seleccionada lo exige. Las frecuencias personalizadas pueden necesitar un canal fuera del rango de memoria bloqueado de la radio.';
+  String get uiNamesAreConvertedOnlyWhenThe =>
+      'Los nombres solo se convierten cuando la radio seleccionada lo exige. Las frecuencias personalizadas pueden necesitar un canal fuera del rango de memoria bloqueado de la radio.';
 
   @override
   String get uiStopWritingTheRadio => '¿Detener la escritura en la radio?';
 
   @override
-  String get uiTheRadioIsBeingWrittenNow => 'Se está escribiendo en la radio. Algunas radios tardan uno o dos minutos, y el tiempo transcurrido indica que la escritura sigue en curso. Detenerla a medias puede dejar parte de la memoria de la radio a medio escribir; entonces puede ser necesario apagarla y encenderla y volver a escribir.';
+  String get uiTheRadioIsBeingWrittenNow =>
+      'Se está escribiendo en la radio. Algunas radios tardan uno o dos minutos, y el tiempo transcurrido indica que la escritura sigue en curso. Detenerla a medias puede dejar parte de la memoria de la radio a medio escribir; entonces puede ser necesario apagarla y encenderla y volver a escribir.';
 
   @override
   String get uiStopAnyway => 'Detener de todos modos';
@@ -1087,34 +1173,43 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiDownloadAndInstall => 'Descargar e instalar';
 
   @override
-  String get uiFinishTheCurrentOperationFirst => 'Termine primero la operación en curso';
+  String get uiFinishTheCurrentOperationFirst =>
+      'Termine primero la operación en curso';
 
   @override
-  String get uiWaitForTheCurrentRadioOr => 'Espere a que termine la operación actual con la radio o con archivos antes de instalar NewChirp.';
+  String get uiWaitForTheCurrentRadioOr =>
+      'Espere a que termine la operación actual con la radio o con archivos antes de instalar NewChirp.';
 
   @override
-  String get uiSaveRadioSettingsFirst => 'Guarde primero los ajustes de la radio';
+  String get uiSaveRadioSettingsFirst =>
+      'Guarde primero los ajustes de la radio';
 
   @override
-  String get uiYouHaveRadioSettingChangesThat => 'Tiene cambios en los ajustes de la radio que no se han escrito. Guárdelos antes de instalar la actualización.';
+  String get uiYouHaveRadioSettingChangesThat =>
+      'Tiene cambios en los ajustes de la radio que no se han escrito. Guárdelos antes de instalar la actualización.';
 
   @override
-  String get uiSaveYourChannelChangesFirst => 'Guarde primero los cambios de canales';
+  String get uiSaveYourChannelChangesFirst =>
+      'Guarde primero los cambios de canales';
 
   @override
-  String get uiNewchirpWillCloseToInstallThe => 'NewChirp se cerrará para instalar la actualización. Guarde la lista de canales actual antes de continuar.';
+  String get uiNewchirpWillCloseToInstallThe =>
+      'NewChirp se cerrará para instalar la actualización. Guarde la lista de canales actual antes de continuar.';
 
   @override
   String get uiSaveAndContinue => 'Guardar y continuar';
 
   @override
-  String get uiInstallingNewchirpUpdate => 'Instalando la actualización de NewChirp';
+  String get uiInstallingNewchirpUpdate =>
+      'Instalando la actualización de NewChirp';
 
   @override
-  String get uiNewchirpWillCloseAndReopenAutomatically => 'NewChirp se cerrará y se volverá a abrir automáticamente cuando el instalador esté listo.';
+  String get uiNewchirpWillCloseAndReopenAutomatically =>
+      'NewChirp se cerrará y se volverá a abrir automáticamente cuando el instalador esté listo.';
 
   @override
-  String get uiUpdateCouldNotBeInstalled => 'No se pudo instalar la actualización';
+  String get uiUpdateCouldNotBeInstalled =>
+      'No se pudo instalar la actualización';
 
   @override
   String uiYouCanStillDownloadTheLatest(Object p0) {
@@ -1163,13 +1258,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiReview => 'Revisar';
 
   @override
-  String get uiNoRadioImageLoadedEditingAnd => 'No hay ninguna imagen de radio cargada. Puede editar y exportar a CSV, pero la escritura sigue bloqueada hasta que lea esta radio.';
+  String get uiNoRadioImageLoadedEditingAnd =>
+      'No hay ninguna imagen de radio cargada. Puede editar y exportar a CSV, pero la escritura sigue bloqueada hasta que lea esta radio.';
 
   @override
   String get uiChannelEditing => 'Edición de canales';
 
   @override
-  String get uiAddLetsYouPlaceANew => 'Añadir le permite colocar un canal nuevo al final, antes del canal seleccionado o después. Antes y Después desplazan los canales siguientes por las posiciones de memoria de la radio. Duplicar copia la fila seleccionada, y Eliminar la quita tras confirmarlo. Haga doble clic en cualquier fila para editar todos sus campos. Haga clic derecho en una fila para copiarla, cortarla, pegarla, duplicarla o vaciarla. Al copiar o cortar una selección de varias filas se copian los canales activos como un bloque; al pegar, el bloque se coloca en la fila de destino. Un clic selecciona una fila. Mayús+clic selecciona un intervalo, y Cmd/Ctrl+clic marca o desmarca filas sueltas. Use Edición múltiple para cambiar propiedades en todas las filas seleccionadas; solo se aplican los campos que modifique. Haga clic derecho y elija Propiedades para abrir el mismo editor. Arrastre el asa del borde izquierdo de una fila para moverla; los canales intermedios se desplazan por las mismas posiciones de memoria. Mostrar posiciones vacías mantiene visible la distribución de la memoria de la radio; haga doble clic en una posición vacía para crear un canal en ella. Vaciar quita de la radio la fila seleccionada, o todas las filas seleccionadas, en la próxima escritura. Use Cmd/Ctrl+Z para deshacer y Cmd/Ctrl+Mayús+Z para rehacer.';
+  String get uiAddLetsYouPlaceANew =>
+      'Añadir le permite colocar un canal nuevo al final, antes del canal seleccionado o después. Antes y Después desplazan los canales siguientes por las posiciones de memoria de la radio. Duplicar copia la fila seleccionada, y Eliminar la quita tras confirmarlo. Haga doble clic en cualquier fila para editar todos sus campos. Haga clic derecho en una fila para copiarla, cortarla, pegarla, duplicarla o vaciarla. Al copiar o cortar una selección de varias filas se copian los canales activos como un bloque; al pegar, el bloque se coloca en la fila de destino. Un clic selecciona una fila. Mayús+clic selecciona un intervalo, y Cmd/Ctrl+clic marca o desmarca filas sueltas. Use Edición múltiple para cambiar propiedades en todas las filas seleccionadas; solo se aplican los campos que modifique. Haga clic derecho y elija Propiedades para abrir el mismo editor. Arrastre el asa del borde izquierdo de una fila para moverla; los canales intermedios se desplazan por las mismas posiciones de memoria. Mostrar posiciones vacías mantiene visible la distribución de la memoria de la radio; haga doble clic en una posición vacía para crear un canal en ella. Vaciar quita de la radio la fila seleccionada, o todas las filas seleccionadas, en la próxima escritura. Use Cmd/Ctrl+Z para deshacer y Cmd/Ctrl+Mayús+Z para rehacer.';
 
   @override
   String get uiChooseAPrinter => 'Elija una impresora';
@@ -1191,10 +1288,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiGmrsFrsFrequencyReference => 'Referencia de frecuencias GMRS y FRS';
+  String get uiGmrsFrsFrequencyReference =>
+      'Referencia de frecuencias GMRS y FRS';
 
   @override
-  String get uiUnitedStatesPartChannelPlanColor => 'Plan de canales de la Parte 95 de EE. UU., con colores por banda de frecuencia y clase de potencia.';
+  String get uiUnitedStatesPartChannelPlanColor =>
+      'Plan de canales de la Parte 95 de EE. UU., con colores por banda de frecuencia y clase de potencia.';
 
   @override
   String get uiRepeaterPairsGmrsOnly => 'Pares de repetidor (solo GMRS)';
@@ -1203,13 +1302,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiKeyNotes => 'Notas importantes';
 
   @override
-  String get uiAllFrequenciesAreInMhzGmrs => 'Todas las frecuencias están en MHz. GMRS requiere una licencia de la FCC; FRS no necesita licencia individual.\nLas radios GMRS móviles o de base no pueden transmitir en los canales 8-14. Las entradas de repetidor son solo GMRS.\nPor costumbre, el canal 20 (462,675 MHz) con CTCSS 141,3 Hz se usa a menudo como canal de viaje y asistencia.\nSolo como referencia: compruébelo con la normativa vigente de la Parte 95 de la FCC y el manual de su radio.';
+  String get uiAllFrequenciesAreInMhzGmrs =>
+      'Todas las frecuencias están en MHz. GMRS requiere una licencia de la FCC; FRS no necesita licencia individual.\nLas radios GMRS móviles o de base no pueden transmitir en los canales 8-14. Las entradas de repetidor son solo GMRS.\nPor costumbre, el canal 20 (462,675 MHz) con CTCSS 141,3 Hz se usa a menudo como canal de viaje y asistencia.\nSolo como referencia: compruébelo con la normativa vigente de la Parte 95 de la FCC y el manual de su radio.';
 
   @override
-  String get uiNoEditableOptionsInThisGroup => 'No hay opciones editables en este grupo.';
+  String get uiNoEditableOptionsInThisGroup =>
+      'No hay opciones editables en este grupo.';
 
   @override
-  String get uiKeepTheRadioPoweredOnAnd => 'Mantenga la radio encendida y el cable conectado.';
+  String get uiKeepTheRadioPoweredOnAnd =>
+      'Mantenga la radio encendida y el cable conectado.';
 
   @override
   String uiThisSettingTypeIsNotSupported(Object p0) {
@@ -1217,25 +1319,29 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiSearchAbbreviationsOrDefinitions => 'Buscar abreviaturas o definiciones';
+  String get uiSearchAbbreviationsOrDefinitions =>
+      'Buscar abreviaturas o definiciones';
 
   @override
   String get uiNoMatchingTerms => 'No hay términos que coincidan.';
 
   @override
-  String get uiThanksTheDiagnosticLogAndError => 'Gracias. El registro de diagnóstico y los detalles del error se enviaron al desarrollador de NewChirp.';
+  String get uiThanksTheDiagnosticLogAndError =>
+      'Gracias. El registro de diagnóstico y los detalles del error se enviaron al desarrollador de NewChirp.';
 
   @override
   String get uiYourEmail => 'Su correo electrónico';
 
   @override
-  String get uiUsedOnlyIfTheDeveloperNeeds => 'Solo se usa si el desarrollador necesita más información.';
+  String get uiUsedOnlyIfTheDeveloperNeeds =>
+      'Solo se usa si el desarrollador necesita más información.';
 
   @override
   String get uiWhatWereYouTryingToDo => '¿Qué intentaba hacer?';
 
   @override
-  String get uiTheReportIncludesAppAndOperating => 'El informe incluye las versiones de la aplicación y del sistema operativo, la radio y el puerto serie seleccionados y los eventos de diagnóstico recientes. No se registra el contenido de los canales ni los archivos cargados.';
+  String get uiTheReportIncludesAppAndOperating =>
+      'El informe incluye las versiones de la aplicación y del sistema operativo, la radio y el puerto serie seleccionados y los eventos de diagnóstico recientes. No se registra el contenido de los canales ni los archivos cargados.';
 
   @override
   String uiPreviewDiagnosticEvents(Object p0) {
@@ -1262,7 +1368,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiNoMatchingCounties => 'No hay condados que coincidan.';
 
   @override
-  String get uiNoCoordinatesAreAvailableForThese => 'No hay coordenadas disponibles para estos resultados.';
+  String get uiNoCoordinatesAreAvailableForThese =>
+      'No hay coordenadas disponibles para estos resultados.';
 
   @override
   String uiMappedTapAPinToSelect(Object p0) {
@@ -1270,13 +1377,15 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiSearchARepeaterDirectoryAndAdd => 'Busque en un directorio de repetidores y añada los canales seleccionados a su biblioteca actual. Compruebe el estado y el acceso del repetidor antes de transmitir.';
+  String get uiSearchARepeaterDirectoryAndAdd =>
+      'Busque en un directorio de repetidores y añada los canales seleccionados a su biblioteca actual. Compruebe el estado y el acceso del repetidor antes de transmitir.';
 
   @override
   String get uiDirectory => 'Directorio';
 
   @override
-  String get uiMygmrsRequiresAnActiveGmrsLicense => 'myGMRS exige una licencia GMRS activa para ver las frecuencias de repetidores. Los tonos PL y las normas requieren una suscripción Premium. Esta sesión dura hasta que se cierre NewChirp.';
+  String get uiMygmrsRequiresAnActiveGmrsLicense =>
+      'myGMRS exige una licencia GMRS activa para ver las frecuencias de repetidores. Los tonos PL y las normas requieren una suscripción Premium. Esta sesión dura hasta que se cierre NewChirp.';
 
   @override
   String get uiCountry => 'País';
@@ -1327,13 +1436,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiFmCapableOnly => 'Solo con FM';
 
   @override
-  String get uiSearchAmateurRepeatersInstead => 'Buscar repetidores de radioaficionado';
+  String get uiSearchAmateurRepeatersInstead =>
+      'Buscar repetidores de radioaficionado';
 
   @override
   String get uiFilterLoadedResults => 'Filtrar los resultados cargados';
 
   @override
-  String get uiCityCountyCallsignModeServiceOr => 'Ciudad, condado, indicativo, modo, servicio o frecuencia';
+  String get uiCityCountyCallsignModeServiceOr =>
+      'Ciudad, condado, indicativo, modo, servicio o frecuencia';
 
   @override
   String get uiClearResultFilter => 'Borrar el filtro de resultados';
@@ -1351,7 +1462,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiClear => 'Borrar';
 
   @override
-  String get uiDataCourtesyOfRepeaterbookCom => 'Datos por cortesía de RepeaterBook.com.';
+  String get uiDataCourtesyOfRepeaterbookCom =>
+      'Datos por cortesía de RepeaterBook.com.';
 
   @override
   String get uiDragToResize => 'Arrastre para cambiar el tamaño';
@@ -1368,7 +1480,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiDragRowsToRearrangeChannels => 'Arrastre filas para reordenar los canales';
+  String get uiDragRowsToRearrangeChannels =>
+      'Arrastre filas para reordenar los canales';
 
   @override
   String get uiFilter => 'Filtrar';
@@ -1380,10 +1493,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiWriteChannelsToRadio => 'Escribir canales en la radio';
 
   @override
-  String get uiThanksTheDiagnosticLogAndProblem => 'Gracias. El registro de diagnóstico y los detalles del problema se enviaron al desarrollador de NewChirp.';
+  String get uiThanksTheDiagnosticLogAndProblem =>
+      'Gracias. El registro de diagnóstico y los detalles del problema se enviaron al desarrollador de NewChirp.';
 
   @override
-  String get uiTheReportIncludesAppAndOperating2 => 'El informe incluye las versiones de la aplicación y del sistema operativo, la radio seleccionada, el firmware si está disponible, el puerto serie y los eventos de diagnóstico recientes. No se registra el contenido de los canales ni los archivos cargados.';
+  String get uiTheReportIncludesAppAndOperating2 =>
+      'El informe incluye las versiones de la aplicación y del sistema operativo, la radio seleccionada, el firmware si está disponible, el puerto serie y los eventos de diagnóstico recientes. No se registra el contenido de los canales ni los archivos cargados.';
 
   @override
   String get uiSaveFile => 'Guardar archivo';
@@ -1403,16 +1518,20 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiTheChannelPlanIsSelectedBy => 'El plan de canales se elige por región reglamentaria, no por código postal. Las asignaciones de canales marinos son nacionales o internacionales y no cambian según el código postal.';
+  String get uiTheChannelPlanIsSelectedBy =>
+      'El plan de canales se elige por región reglamentaria, no por código postal. Las asignaciones de canales marinos son nacionales o internacionales y no cambian según el código postal.';
 
   @override
-  String get uiProgramShipTransmitFrequencies => 'Programar frecuencias de transmisión de barco';
+  String get uiProgramShipTransmitFrequencies =>
+      'Programar frecuencias de transmisión de barco';
 
   @override
-  String get uiReceiveOnlyIsTheSafeDefault => 'Solo recepción es la opción segura por defecto. Actívelo solo si la radio y la instalación están autorizadas para transmitir en VHF marina.';
+  String get uiReceiveOnlyIsTheSafeDefault =>
+      'Solo recepción es la opción segura por defecto. Actívelo solo si la radio y la instalación están autorizadas para transmitir en VHF marina.';
 
   @override
-  String get uiMostAmateurTransceiversAreNotType => 'La mayoría de los transceptores de radioaficionado no están homologados para transmitir en la banda marina. Los canales prohibidos y de solo recepción siguen con la transmisión desactivada.';
+  String get uiMostAmateurTransceiversAreNotType =>
+      'La mayoría de los transceptores de radioaficionado no están homologados para transmitir en la banda marina. Los canales prohibidos y de solo recepción siguen con la transmisión desactivada.';
 
   @override
   String uiChannelsTransmitCapableReceiveOnly(Object p0, Object p1, Object p2) {
@@ -1420,7 +1539,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiAllRowsWillBeAddedReceive => 'Todas las filas se añadirán como solo recepción (Duplex \"off\"). La radio pitará y no transmitirá en ellas. Marque la casilla de arriba para programar las frecuencias de transmisión.';
+  String get uiAllRowsWillBeAddedReceive =>
+      'Todas las filas se añadirán como solo recepción (Duplex \"off\"). La radio pitará y no transmitirá en ellas. Marque la casilla de arriba para programar las frecuencias de transmisión.';
 
   @override
   String get uiContinue => 'Continuar';
@@ -1429,10 +1549,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiType => 'Tipo';
 
   @override
-  String get uiThisRadioDoesNotExposeEditable => 'Esta radio no ofrece bancos editables.';
+  String get uiThisRadioDoesNotExposeEditable =>
+      'Esta radio no ofrece bancos editables.';
 
   @override
-  String get uiTheseBanksAreFixedByThe => 'Estos bancos los fija la radio y se muestran como referencia.';
+  String get uiTheseBanksAreFixedByThe =>
+      'Estos bancos los fija la radio y se muestran como referencia.';
 
   @override
   String get uiUseTheseChanges => 'Usar estos cambios';
@@ -1471,13 +1593,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiRefreshingRadioCatalog => 'Actualizando el catálogo de radios…';
 
   @override
+  String uiNotAChannelFile(String name) {
+    return '«$name» no es un archivo de canales que NewChirp pueda abrir. Elija una imagen de CHIRP (.img), un archivo CSV de CHIRP (.csv) u otro archivo de radio de los que muestra el cuadro Abrir.';
+  }
+
+  @override
   String get uiThisChirpImage => 'esta imagen de CHIRP';
 
   @override
-  String get uiNoEmptyChannelSlotIsAvailable => 'No hay ninguna posición de canal vacía disponible.';
+  String get uiNoEmptyChannelSlotIsAvailable =>
+      'No hay ninguna posición de canal vacía disponible.';
 
   @override
-  String get uiNoEmptyChannelSlotsAreAvailable => 'No hay posiciones de canal vacías disponibles en esta radio.';
+  String get uiNoEmptyChannelSlotsAreAvailable =>
+      'No hay posiciones de canal vacías disponibles en esta radio.';
 
   @override
   String get uiSavingChannelLibrary => 'Guardando la biblioteca de canales…';
@@ -1486,7 +1615,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiSaveCanceled => 'Guardado cancelado';
 
   @override
-  String get uiDiscardTheCurrentChannelListAny => '¿Descartar la lista de canales actual? Se perderán los cambios sin guardar.';
+  String get uiDiscardTheCurrentChannelListAny =>
+      '¿Descartar la lista de canales actual? Se perderán los cambios sin guardar.';
 
   @override
   String uiCloseTheCurrentChannelListAnd(Object p0) {
@@ -1497,13 +1627,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiANewBlankConfiguration => 'una configuración en blanco';
 
   @override
-  String get uiReadingRadioSettingsDoNotDisconnect => 'Leyendo los ajustes de la radio: no la desconecte...';
+  String get uiReadingRadioSettingsDoNotDisconnect =>
+      'Leyendo los ajustes de la radio: no la desconecte...';
 
   @override
   String get uiSelectAChannelFirst => 'Seleccione primero un canal';
 
   @override
-  String get uiThisRadioHasFixedChannelLocations4 => 'Esta radio tiene posiciones de canal fijas.';
+  String get uiThisRadioHasFixedChannelLocations4 =>
+      'Esta radio tiene posiciones de canal fijas.';
 
   @override
   String uiAndFollowingChannelsMoveDownOne(Object p0) {
@@ -1516,13 +1648,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiTheCopiedChannelDoesNotFit => 'El canal copiado no cabe en la memoria de esta radio.';
+  String get uiTheCopiedChannelDoesNotFit =>
+      'El canal copiado no cabe en la memoria de esta radio.';
 
   @override
-  String get uiTheCopiedChannelsDoNotFit => 'Los canales copiados no caben a partir de esta fila.';
+  String get uiTheCopiedChannelsDoNotFit =>
+      'Los canales copiados no caben a partir de esta fila.';
 
   @override
-  String get uiThisChannelContainsDataPastingWill => 'Este canal contiene datos. Al pegar se reemplazarán.';
+  String get uiThisChannelContainsDataPastingWill =>
+      'Este canal contiene datos. Al pegar se reemplazarán.';
 
   @override
   String uiContainsDataPastingWillReplaceIt(Object p0) {
@@ -1530,10 +1665,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiLoadingRadioInstructions => 'Cargando las instrucciones de la radio…';
+  String get uiLoadingRadioInstructions =>
+      'Cargando las instrucciones de la radio…';
 
   @override
-  String get uiRestoringChannelsFromTheStoredRadio => 'Restaurando los canales desde la imagen guardada de la radio…';
+  String get uiRestoringChannelsFromTheStoredRadio =>
+      'Restaurando los canales desde la imagen guardada de la radio…';
 
   @override
   String uiRadioReadAsNewerFirmwareModel(String model) {
@@ -1544,13 +1681,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiNothingWasWrittenToTheRadio => 'No se escribió nada en la radio';
 
   @override
-  String get uiNoChangeCouldBeWrittenRadioNotContacted => 'Ninguno de sus cambios se puede escribir todavía en esta radio, así que NewChirp no se comunicó con ella. La radio conserva lo que tenía en la última lectura.';
+  String get uiNoChangeCouldBeWrittenRadioNotContacted =>
+      'Ninguno de sus cambios se puede escribir todavía en esta radio, así que NewChirp no se comunicó con ella. La radio conserva lo que tenía en la última lectura.';
 
   @override
-  String get uiSomeChannelsWereNotWritten => 'Algunos canales no se escribieron';
+  String get uiSomeChannelsWereNotWritten =>
+      'Algunos canales no se escribieron';
 
   @override
-  String get uiSomeChannelValuesWereAdjusted => 'Se ajustaron algunos valores de canal';
+  String get uiSomeChannelValuesWereAdjusted =>
+      'Se ajustaron algunos valores de canal';
 
   @override
   String uiTheWriteFinishedChannelsWereAdjusted(Object p0, Object p1) {
@@ -1563,7 +1703,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiTheWriteFinishedButNewchirpAdjusted => 'La escritura terminó, pero NewChirp ajustó valores que la radio no admite.';
+  String get uiTheWriteFinishedButNewchirpAdjusted =>
+      'La escritura terminó, pero NewChirp ajustó valores que la radio no admite.';
 
   @override
   String uiChannelCouldNotBeWritten(Object p0, Object p1, Object p2) {
@@ -1602,7 +1743,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiPreparingTheUpdateDownload => 'Preparando la descarga de la actualización…';
+  String get uiPreparingTheUpdateDownload =>
+      'Preparando la descarga de la actualización…';
 
   @override
   String uiDownloadingNewchirp(Object p0) {
@@ -1610,10 +1752,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiVerifiedStartingTheInstallerAndRestarting => 'Verificado. Iniciando el instalador y reiniciando NewChirp…';
+  String get uiVerifiedStartingTheInstallerAndRestarting =>
+      'Verificado. Iniciando el instalador y reiniciando NewChirp…';
 
   @override
-  String get uiNewchirpCouldNotPrepareTheUpdate => 'NewChirp no pudo preparar la actualización.';
+  String get uiNewchirpCouldNotPrepareTheUpdate =>
+      'NewChirp no pudo preparar la actualización.';
 
   @override
   String uiDeleteChannel(Object p0) {
@@ -1621,10 +1765,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiRepeaterRowsThroughStayInThe => 'Las filas de repetidor 15 a 22 se quedan en la radio. Se borra el nombre y se restablece la frecuencia del repetidor GMRS sin cambios.';
+  String get uiRepeaterRowsThroughStayInThe =>
+      'Las filas de repetidor 15 a 22 se quedan en la radio. Se borra el nombre y se restablece la frecuencia del repetidor GMRS sin cambios.';
 
   @override
-  String get uiThisChannelWillBeRemovedFrom => 'Este canal se quitará de la configuración actual.';
+  String get uiThisChannelWillBeRemovedFrom =>
+      'Este canal se quitará de la configuración actual.';
 
   @override
   String uiWillBeRemovedFromTheCurrent(Object p0) {
@@ -1637,19 +1783,23 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiARadioImageIsLoadedFrom => 'Hay una imagen de radio cargada en esta sesión. Revise todos los cambios antes de escribir.';
+  String get uiARadioImageIsLoadedFrom =>
+      'Hay una imagen de radio cargada en esta sesión. Revise todos los cambios antes de escribir.';
 
   @override
-  String get uiClearSearchAndColumnFiltersTo => 'Borre la búsqueda y los filtros de columnas para reordenar los canales';
+  String get uiClearSearchAndColumnFiltersTo =>
+      'Borre la búsqueda y los filtros de columnas para reordenar los canales';
 
   @override
   String get uiRearrangeChannels => 'Reordenar canales';
 
   @override
-  String get uiPreparingFrequencyReference => 'Preparando la referencia de frecuencias…';
+  String get uiPreparingFrequencyReference =>
+      'Preparando la referencia de frecuencias…';
 
   @override
-  String get uiPrintingFrequencyReference => 'Imprimiendo la referencia de frecuencias…';
+  String get uiPrintingFrequencyReference =>
+      'Imprimiendo la referencia de frecuencias…';
 
   @override
   String get uiTheGmrsFrsReference => 'La referencia GMRS/FRS';
@@ -1730,7 +1880,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiPreparingTransfer => 'Preparando la transferencia...';
 
   @override
-  String get uiWaitingForTheRadioToReport => 'Esperando a que la radio informe del progreso';
+  String get uiWaitingForTheRadioToReport =>
+      'Esperando a que la radio informe del progreso';
 
   @override
   String uiCompleteElapsed(Object p0, Object p1) {
@@ -1761,10 +1912,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiEnterAValidEmailAddress => 'Introduzca un correo electrónico válido.';
+  String get uiEnterAValidEmailAddress =>
+      'Introduzca un correo electrónico válido.';
 
   @override
-  String get uiCouldNotSendTheErrorReport => 'No se pudo enviar el informe de error.';
+  String get uiCouldNotSendTheErrorReport =>
+      'No se pudo enviar el informe de error.';
 
   @override
   String get uiErrorReportSent => 'Informe de error enviado';
@@ -1773,16 +1926,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiSubmitErrorReport => 'Enviar informe de error';
 
   @override
-  String get uiNoDiagnosticEventsRecorded => 'No hay eventos de diagnóstico registrados.';
+  String get uiNoDiagnosticEventsRecorded =>
+      'No hay eventos de diagnóstico registrados.';
 
   @override
   String get uiSendReport => 'Enviar informe';
 
   @override
-  String get uiWaitingForMygmrsSignInYou => 'Esperando el inicio de sesión en myGMRS. Puede cancelar este intento.';
+  String get uiWaitingForMygmrsSignInYou =>
+      'Esperando el inicio de sesión en myGMRS. Puede cancelar este intento.';
 
   @override
-  String get uiSignedInToMygmrsForThis => 'Sesión iniciada en myGMRS para esta sesión.';
+  String get uiSignedInToMygmrsForThis =>
+      'Sesión iniciada en myGMRS para esta sesión.';
 
   @override
   String get uiMygmrsSignInCancelled => 'Inicio de sesión en myGMRS cancelado.';
@@ -1794,25 +1950,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiSignedOutOfMygmrs => 'Sesión de myGMRS cerrada.';
 
   @override
-  String get uiEnterBothLatitudeAndLongitudeOr => 'Introduzca latitud y longitud, o ninguna de las dos.';
+  String get uiEnterBothLatitudeAndLongitudeOr =>
+      'Introduzca latitud y longitud, o ninguna de las dos.';
 
   @override
-  String get uiLatitudeMustBeBetweenAnd => 'La latitud debe estar entre -90 y 90.';
+  String get uiLatitudeMustBeBetweenAnd =>
+      'La latitud debe estar entre -90 y 90.';
 
   @override
-  String get uiLongitudeMustBeBetweenAnd => 'La longitud debe estar entre -180 y 180.';
+  String get uiLongitudeMustBeBetweenAnd =>
+      'La longitud debe estar entre -180 y 180.';
 
   @override
-  String get uiUseEitherAZipCodeOr => 'Use un código postal o coordenadas, no ambos.';
+  String get uiUseEitherAZipCodeOr =>
+      'Use un código postal o coordenadas, no ambos.';
 
   @override
-  String get uiLatitudeAndLongitudeAreRequiredFor => 'La búsqueda por radio requiere latitud y longitud.';
+  String get uiLatitudeAndLongitudeAreRequiredFor =>
+      'La búsqueda por radio requiere latitud y longitud.';
 
   @override
-  String get uiRadiusMustBeGreaterThanZero => 'El radio debe ser mayor que cero.';
+  String get uiRadiusMustBeGreaterThanZero =>
+      'El radio debe ser mayor que cero.';
 
   @override
-  String get uiSignInToMygmrsBeforeSearching => 'Inicie sesión en myGMRS antes de buscar.';
+  String get uiSignInToMygmrsBeforeSearching =>
+      'Inicie sesión en myGMRS antes de buscar.';
 
   @override
   String get uiSigningInToMygmrs => 'Iniciando sesión en myGMRS…';
@@ -1821,16 +1984,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiSearchingRepeaterbook => 'Buscando en RepeaterBook…';
 
   @override
-  String get uiMygmrsRequiresAnActiveGmrsLicense2 => 'myGMRS exige una licencia GMRS activa para mostrar las frecuencias de repetidores. Compruebe que ha iniciado sesión con una cuenta válida. La búsqueda de texto de myGMRS no reconoce nombres de condado; introduzca un código postal de 5 dígitos para buscar repetidores cercanos.';
+  String get uiMygmrsRequiresAnActiveGmrsLicense2 =>
+      'myGMRS exige una licencia GMRS activa para mostrar las frecuencias de repetidores. Compruebe que ha iniciado sesión con una cuenta válida. La búsqueda de texto de myGMRS no reconoce nombres de condado; introduzca un código postal de 5 dígitos para buscar repetidores cercanos.';
 
   @override
-  String get uiRepeaterbookMayNotHaveAGmrs => 'Puede que RepeaterBook aún no tenga repetidores GMRS de esta zona.';
+  String get uiRepeaterbookMayNotHaveAGmrs =>
+      'Puede que RepeaterBook aún no tenga repetidores GMRS de esta zona.';
 
   @override
-  String get uiCoordinatesAreSearchedWithinTheSelected => 'Las coordenadas se buscan dentro de la región seleccionada.';
+  String get uiCoordinatesAreSearchedWithinTheSelected =>
+      'Las coordenadas se buscan dentro de la región seleccionada.';
 
   @override
-  String get uiCheckThatCountryAndRegionAre => 'Compruebe que el país y la región sean correctos.';
+  String get uiCheckThatCountryAndRegionAre =>
+      'Compruebe que el país y la región sean correctos.';
 
   @override
   String uiNoMatchingGmrsRepeatersWereFound(Object p0, Object p1, Object p2) {
@@ -1871,22 +2038,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiSignInToMygmrs => 'Iniciar sesión en myGMRS';
 
   @override
-  String get uiRepeaterNameCityOrZipCode => 'Nombre del repetidor, ciudad o código postal';
+  String get uiRepeaterNameCityOrZipCode =>
+      'Nombre del repetidor, ciudad o código postal';
 
   @override
-  String get uiCityZipCountyCallsignLandmarkOr => 'Ciudad, código postal, condado, indicativo, lugar o notas';
+  String get uiCityZipCountyCallsignLandmarkOr =>
+      'Ciudad, código postal, condado, indicativo, lugar o notas';
 
   @override
-  String get uiADigitZipSearchesNearbyRepeaters => 'Un código postal de 5 dígitos busca repetidores cercanos. myGMRS no admite nombres de condado.';
+  String get uiADigitZipSearchesNearbyRepeaters =>
+      'Un código postal de 5 dígitos busca repetidores cercanos. myGMRS no admite nombres de condado.';
 
   @override
-  String get uiADigitZipSearchesRepeatersWithin => 'Un código postal de 5 dígitos busca repetidores a menos de 50 km por defecto.';
+  String get uiADigitZipSearchesRepeatersWithin =>
+      'Un código postal de 5 dígitos busca repetidores a menos de 50 km por defecto.';
 
   @override
   String get uiAllCounties => 'Todos los condados';
 
   @override
-  String get uiSearchToPreviewRepeaterChannels => 'Busque para ver los canales de repetidores.';
+  String get uiSearchToPreviewRepeaterChannels =>
+      'Busque para ver los canales de repetidores.';
 
   @override
   String uiShownOfLoadedDataFrom(Object p0, Object p1, Object p2) {
@@ -1928,10 +2100,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiClearChannel => 'Vaciar canal';
 
   @override
-  String get uiEmptyMemorySlotDoubleClickTo => 'Posición de memoria vacía. Haga doble clic para crear un canal.';
+  String get uiEmptyMemorySlotDoubleClickTo =>
+      'Posición de memoria vacía. Haga doble clic para crear un canal.';
 
   @override
-  String get uiDoubleClickToEditChannel => 'Haga doble clic para editar el canal';
+  String get uiDoubleClickToEditChannel =>
+      'Haga doble clic para editar el canal';
 
   @override
   String get uiDragToRearrangeChannel => 'Arrastre para reordenar el canal';
@@ -1954,13 +2128,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get uiAddAChannelToCreate => 'Añada un canal para crearla';
 
   @override
-  String get uiAChannelMayBelongToMore => 'Un canal puede pertenecer a más de una entrada.';
+  String get uiAChannelMayBelongToMore =>
+      'Un canal puede pertenecer a más de una entrada.';
 
   @override
-  String get uiAChannelCanBelongToOne => 'Un canal solo puede pertenecer a una entrada.';
+  String get uiAChannelCanBelongToOne =>
+      'Un canal solo puede pertenecer a una entrada.';
 
   @override
-  String get uiThisEmptyEntryIsTheRadio => 'Esta entrada vacía es el banco o la zona libre de la radio. Añada un canal para crearla.';
+  String get uiThisEmptyEntryIsTheRadio =>
+      'Esta entrada vacía es el banco o la zona libre de la radio. Añada un canal para crearla.';
 
   @override
   String uiChannelsSelected(Object p0) {
@@ -1968,67 +2145,88 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get glossFrs => 'Family Radio Service. Servicio UHF de EE. UU. que no requiere licencia.';
+  String get glossFrs =>
+      'Family Radio Service. Servicio UHF de EE. UU. que no requiere licencia.';
 
   @override
-  String get glossGmrs => 'General Mobile Radio Service. Servicio UHF de EE. UU. que requiere licencia.';
+  String get glossGmrs =>
+      'General Mobile Radio Service. Servicio UHF de EE. UU. que requiere licencia.';
 
   @override
-  String get glossRx => 'Recepción. La frecuencia o el tono que se usa al escuchar.';
+  String get glossRx =>
+      'Recepción. La frecuencia o el tono que se usa al escuchar.';
 
   @override
-  String get glossTx => 'Transmisión. La frecuencia o el tono que se usa al transmitir.';
+  String get glossTx =>
+      'Transmisión. La frecuencia o el tono que se usa al transmitir.';
 
   @override
-  String get glossCtcss => 'Continuous Tone-Coded Squelch System. Un tono analógico subaudible, conocido como tono PL.';
+  String get glossCtcss =>
+      'Continuous Tone-Coded Squelch System. Un tono analógico subaudible, conocido como tono PL.';
 
   @override
-  String get glossTsql => 'Silenciador por tono. Exige el mismo tono CTCSS para recibir y transmitir.';
+  String get glossTsql =>
+      'Silenciador por tono. Exige el mismo tono CTCSS para recibir y transmitir.';
 
   @override
-  String get glossDcs => 'Digital-Coded Squelch System. Un código de silenciador digital; NewChirp lo llama DTCS.';
+  String get glossDcs =>
+      'Digital-Coded Squelch System. Un código de silenciador digital; NewChirp lo llama DTCS.';
 
   @override
-  String get glossDtcs => 'Digital-Coded Squelch System. Un código digital que se usa como un tono CTCSS para abrir un receptor o repetidor.';
+  String get glossDtcs =>
+      'Digital-Coded Squelch System. Un código digital que se usa como un tono CTCSS para abrir un receptor o repetidor.';
 
   @override
-  String get glossDtcsPol => 'Polaridad DTCS. La polaridad normal o invertida debe coincidir entre la radio y el repetidor.';
+  String get glossDtcsPol =>
+      'Polaridad DTCS. La polaridad normal o invertida debe coincidir entre la radio y el repetidor.';
 
   @override
-  String get glossFm => 'Modulación de frecuencia. Modo de voz analógico estándar.';
+  String get glossFm =>
+      'Modulación de frecuencia. Modo de voz analógico estándar.';
 
   @override
-  String get glossNfm => 'FM de banda estrecha. Ocupa menos ancho de banda y es habitual en FRS, GMRS y redes de repetidores con mucho tráfico.';
+  String get glossNfm =>
+      'FM de banda estrecha. Ocupa menos ancho de banda y es habitual en FRS, GMRS y redes de repetidores con mucho tráfico.';
 
   @override
-  String get glossAm => 'Modulación de amplitud. La usan algunos canales aeronáuticos y de radioaficionado.';
+  String get glossAm =>
+      'Modulación de amplitud. La usan algunos canales aeronáuticos y de radioaficionado.';
 
   @override
-  String get glossDuplex => 'Relación entre transmisión y recepción. Símplex usa la misma frecuencia; los desplazamientos y el modo split usan otra frecuencia de transmisión.';
+  String get glossDuplex =>
+      'Relación entre transmisión y recepción. Símplex usa la misma frecuencia; los desplazamientos y el modo split usan otra frecuencia de transmisión.';
 
   @override
-  String get glossOffset => 'La diferencia de frecuencia entre recepción y transmisión.';
+  String get glossOffset =>
+      'La diferencia de frecuencia entre recepción y transmisión.';
 
   @override
-  String get glossSplit => 'Frecuencias de recepción y transmisión independientes, en lugar de un desplazamiento fijo.';
+  String get glossSplit =>
+      'Frecuencias de recepción y transmisión independientes, en lugar de un desplazamiento fijo.';
 
   @override
-  String get glossStep => 'Tamaño del paso de sintonía al cambiar de frecuencia.';
+  String get glossStep =>
+      'Tamaño del paso de sintonía al cambiar de frecuencia.';
 
   @override
-  String get glossScan => 'Si el canal se incluye en el escaneo o se marca para omitirlo.';
+  String get glossScan =>
+      'Si el canal se incluye en el escaneo o se marca para omitirlo.';
 
   @override
-  String get glossBcl => 'Busy Channel Lockout. Impide transmitir cuando el canal ya está en uso.';
+  String get glossBcl =>
+      'Busy Channel Lockout. Impide transmitir cuando el canal ya está en uso.';
 
   @override
-  String get glossPttId => 'Identificación de la estación que se envía al principio o al final de una transmisión, según la radio.';
+  String get glossPttId =>
+      'Identificación de la estación que se envía al principio o al final de una transmisión, según la radio.';
 
   @override
-  String get glossSCode => 'Selector de código de señalización. Elige qué código PTT-ID o de señalización guardado usa el canal.';
+  String get glossSCode =>
+      'Selector de código de señalización. Elige qué código PTT-ID o de señalización guardado usa el canal.';
 
   @override
-  String get fileSaveWarning => 'Guardar este archivo no escribe estos cambios en su radio. Debe escribir los cambios en la radio para que surtan efecto.';
+  String get fileSaveWarning =>
+      'Guardar este archivo no escribe estos cambios en su radio. Debe escribir los cambios en la radio para que surtan efecto.';
 
   @override
   String repeaterRangeIn(String location) {
@@ -2091,8 +2289,10 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$source devolvió $count repetidores que coinciden, pero no se pudo importar ninguno.',
-      one: '$source devolvió 1 repetidor que coincide, pero no se pudo importar ninguno.',
+      other:
+          '$source devolvió $count repetidores que coinciden, pero no se pudo importar ninguno.',
+      one:
+          '$source devolvió 1 repetidor que coincide, pero no se pudo importar ninguno.',
     );
     return '$_temp0';
   }
@@ -2129,8 +2329,10 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count nombres de canal son más largos de lo que permite la radio. NewChirp conservará los primeros $limit caracteres de cada uno.',
-      one: '1 nombre de canal es más largo de lo que permite la radio. NewChirp conservará sus primeros $limit caracteres.',
+      other:
+          '$count nombres de canal son más largos de lo que permite la radio. NewChirp conservará los primeros $limit caracteres de cada uno.',
+      one:
+          '1 nombre de canal es más largo de lo que permite la radio. NewChirp conservará sus primeros $limit caracteres.',
     );
     return '$_temp0 Puede deshacerlo.';
   }
@@ -2151,8 +2353,10 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count nombres acortados coincidirán con los de otros canales. Revíselos antes de escribir.',
-      one: '1 nombre acortado coincidirá con el de otro canal. Revíselo antes de escribir.',
+      other:
+          '$count nombres acortados coincidirán con los de otros canales. Revíselos antes de escribir.',
+      one:
+          '1 nombre acortado coincidirá con el de otro canal. Revíselo antes de escribir.',
     );
     return '$_temp0';
   }
@@ -2169,7 +2373,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiUndecodedChannelsTitle => 'No se pudieron decodificar algunos canales';
+  String get uiUndecodedChannelsTitle =>
+      'No se pudieron decodificar algunos canales';
 
   @override
   String uiUndecodedChannelsBody(Object p0) {
@@ -2182,7 +2387,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get uiIncludeTheRadioImageHelp => 'Contiene los canales y ajustes de esta radio, para que el desarrollador vea exactamente lo que leyó NewChirp. Desmárquelo si la radio contiene frecuencias que no puede compartir.';
+  String get uiIncludeTheRadioImageHelp =>
+      'Contiene los canales y ajustes de esta radio, para que el desarrollador vea exactamente lo que leyó NewChirp. Desmárquelo si la radio contiene frecuencias que no puede compartir.';
 
   @override
   String get tabNew => 'Nueva pestaña';
@@ -2199,13 +2405,15 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get tabCloseUnsavedBody => 'Esta pestaña tiene cambios sin guardar. Al cerrarla se descartan.';
+  String get tabCloseUnsavedBody =>
+      'Esta pestaña tiene cambios sin guardar. Al cerrarla se descartan.';
 
   @override
   String get tabUnsavedChanges => 'Cambios sin guardar';
 
   @override
-  String get tabWaitForOperation => 'Espere a que termine la operación en curso';
+  String get tabWaitForOperation =>
+      'Espere a que termine la operación en curso';
 
   @override
   String get tabOptions => 'Opciones de pestañas';
@@ -2238,7 +2446,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get quitTransferBody => 'Todavía hay una transferencia con la radio en curso. Salir ahora puede dejar la radio escrita a medias.';
+  String get quitTransferBody =>
+      'Todavía hay una transferencia con la radio en curso. Salir ahora puede dejar la radio escrita a medias.';
 
   @override
   String get quitKeepWorking => 'Seguir trabajando';
@@ -2253,16 +2462,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quickWriteOnTitle => '¿Activar la escritura rápida?';
 
   @override
-  String get quickWriteOnBody => 'La escritura en la radio empieza de inmediato, sin el resumen \"¿Escribir estos canales?\". Las instrucciones de conexión de una radio solo aparecen la primera vez que escribe ese modelo.\n\nNewChirp sigue deteniéndose y preguntando cuando se cambiarían u omitirían canales (nombres en mayúsculas, canales solo de recepción, canales con problemas), y antes de cada escritura en una radio cuyo controlador es experimental.\n\nAntes de cada escritura NewChirp guarda una copia de lo que había en la radio, para que pueda deshacer la última escritura.';
+  String get quickWriteOnBody =>
+      'La escritura en la radio empieza de inmediato, sin el resumen \"¿Escribir estos canales?\". Las instrucciones de conexión de una radio solo aparecen la primera vez que escribe ese modelo.\n\nNewChirp sigue deteniéndose y preguntando cuando se cambiarían u omitirían canales (nombres en mayúsculas, canales solo de recepción, canales con problemas), y antes de cada escritura en una radio cuyo controlador es experimental.\n\nAntes de cada escritura NewChirp guarda una copia de lo que había en la radio, para que pueda deshacer la última escritura.';
 
   @override
   String get quickWriteTurnOn => 'Activar';
 
   @override
-  String get quickWriteOnTooltip => 'La escritura rápida está activada: las escrituras empiezan sin confirmación. Haga clic para desactivarla.';
+  String get quickWriteOnTooltip =>
+      'La escritura rápida está activada: las escrituras empiezan sin confirmación. Haga clic para desactivarla.';
 
   @override
-  String get quickWriteOffTooltip => 'Escribir sin los diálogos de confirmación habituales.';
+  String get quickWriteOffTooltip =>
+      'Escribir sin los diálogos de confirmación habituales.';
 
   @override
   String get writeNow => 'Escribir ahora';
@@ -2287,10 +2499,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get undoWriteProgress => 'Restaurando la radio…';
 
   @override
-  String get undoWriteDone => 'La radio está como antes de la última escritura. Sus cambios siguen en la lista de canales.';
+  String get undoWriteDone =>
+      'La radio está como antes de la última escritura. Sus cambios siguen en la lista de canales.';
 
   @override
-  String get undoWriteUnavailable => 'Deshacer necesita el mismo modelo de radio y puerto que la última escritura.';
+  String get undoWriteUnavailable =>
+      'Deshacer necesita el mismo modelo de radio y puerto que la última escritura.';
 
   @override
   String get channelsNeedAttentionTitle => 'Canales que requieren atención';
@@ -2314,7 +2528,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get channelLibraryCompatibilityUnchecked => 'No se ha comprobado la compatibilidad con la radio. Seleccione una radio y cargue su imagen para comprobar modos, frecuencias y límites de nombre.';
+  String get channelLibraryCompatibilityUnchecked =>
+      'No se ha comprobado la compatibilidad con la radio. Seleccione una radio y cargue su imagen para comprobar modos, frecuencias y límites de nombre.';
 
   @override
   String channelLibraryNeedsAttention(int count) {
@@ -2341,7 +2556,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get currentRadio => 'radio actual';
 
   @override
-  String get repeaterCompatibilityUnchecked => 'Aún no se ha comprobado la compatibilidad con la radio. Cargue una imagen de la radio para comprobar estos resultados.';
+  String get repeaterCompatibilityUnchecked =>
+      'Aún no se ha comprobado la compatibilidad con la radio. Cargue una imagen de la radio para comprobar estos resultados.';
 
   @override
   String repeaterNotCompatible(String issues) {
@@ -2378,11 +2594,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get inlineEditFrequency => 'Editar frecuencia RX en la fila';
 
   @override
-  String get inlineEditOffset => 'Editar desplazamiento / frecuencia TX en la fila';
+  String get inlineEditOffset =>
+      'Editar desplazamiento / frecuencia TX en la fila';
 
   @override
-  String get inlineEditNumber => 'Introduzca un número en MHz, por ejemplo 146.520000.';
+  String get inlineEditNumber =>
+      'Introduzca un número en MHz, por ejemplo 146.520000.';
 
   @override
-  String get rowEditTooltip => 'Haga doble clic para editar el canal. F2 o Intro edita el nombre en la fila; clic derecho para cambiar potencia, modo y más.';
+  String get rowEditTooltip =>
+      'Haga doble clic para editar el canal. F2 o Intro edita el nombre en la fila; clic derecho para cambiar potencia, modo y más.';
 }

@@ -477,6 +477,7 @@
   "uiMototrboCpsChannels": "canales de MOTOTRBO CPS 2.0",
   "uiCsvChannels": "canales CSV",
   "uiRefreshingRadioCatalog": "Actualizando el catálogo de radios…",
+  "uiNotAChannelFile": "«{name}» no es un archivo de canales que NewChirp pueda abrir. Elija una imagen de CHIRP (.img), un archivo CSV de CHIRP (.csv) u otro archivo de radio de los que muestra el cuadro Abrir.",
   "uiThisChirpImage": "esta imagen de CHIRP",
   "uiNoEmptyChannelSlotIsAvailable": "No hay ninguna posición de canal vacía disponible.",
   "uiNoEmptyChannelSlotsAreAvailable": "No hay posiciones de canal vacías disponibles en esta radio.",
