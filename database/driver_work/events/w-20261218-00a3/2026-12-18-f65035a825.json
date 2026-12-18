@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-18 16:13:46",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:f96977b15bd9859fc53d0fe432ea48d4c4994074de73555ce8615d3d9e38f607",
+  "item": "w-20261218-00a3",
+  "occurred_at": "2026-12-18",
+  "summary": "Baofeng site still serves Mini CPS V1.0.7, same hash as the driver's evidence; trace is not a slower baud (UART simulation) nor a protocol change"
+}

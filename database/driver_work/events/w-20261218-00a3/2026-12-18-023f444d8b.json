@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-18 16:13:46",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:f47287d10",
+  "item": "w-20261218-00a3",
+  "occurred_at": "2026-12-18",
+  "summary": "Held-low echo detection + 2 tests; handshake 20/20, Mini tests pass"
+}

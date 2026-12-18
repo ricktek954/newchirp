@@ -394,6 +394,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-87c9 bug | fix_committed | normal:** PROGRAMCOLORPROU answered 'P' (echoed command); stock stops as 'Unexpected response'
   Windows 1.0.70 COM5 (same cable/port read a UV-5RM fine) and macOS 1.0.70: the first handshake byte was 0x50, the start of the echoed PROGRAMCOLORPROU. CPS v1.0.7 HandShake reads byte by byte, ignores non-ACK bytes and resends every 1 s up to 5 times; stock CHIRP reads one byte and aborts. Likely plug not fully seated on the Mini.
   Source: `email INBOX:948/950` 
+- **#w-20261218-00a3 bug | fix_committed | normal:** Fragment then all-00 handshake replies shown as 'Unexpected response'
+  Firmware v0.05 / HW v1.7, FTDI cable, macOS 1.0.97: each PROGRAMCOLORPROU drew a 16-byte fragment then only 00 (line held low). Connection problem; message now explains plug/power. Mini CPS v1.0.7 unchanged.
+  Source: `mail` mailbox UID 1563
 
 ### UV-5R Plus
 
