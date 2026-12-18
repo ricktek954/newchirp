@@ -14,7 +14,7 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<wDI6BxquykPDRm8Lm9@newchirp.net>`
 - **2026-10-27** NewChirp Desktop (#w-20261217-122d, enhancement, open): Accessibility for blind users (NVDA/JAWS): will work on making channel editing/pasting usable with screen readers (Sent 222/266)
   Ref: `mail:<H-08JINA1zfhIBgtdI@newchirp.net>`
-- **2026-11-02** Hiroyasu CQ7373 (#w-20261217-92f0, new_driver, open): Added the Hiroyasu CQ7373 to the radio-support request list; Sent 266 says the OEM archive will be inspected
+- **2026-11-02** Hiroyasu CQ7373 (#w-20261217-92f0, new_driver, fix_committed): Added the Hiroyasu CQ7373 to the radio-support request list; Sent 266 says the OEM archive will be inspected
   Ref: `mail:<179361513920.777421.14425965999755224047@newchirp.net>`
 - **2026-11-02** Radtel RT-950 Pro, Bajeton BJ-9000 with nicFW950 (#10, maintenance, hardware_tested): RT-950 Pro/BJ-9000 nicFW950 on Android: promised to send the download link once the Android build was live
   Ref: `mail:<1HlB3TmdVWf9IOfPD0@newchirp.net>`
@@ -48,15 +48,13 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179612846818.93970.18085143014956371134@newchirp.net>`
 - **2026-12-03** Radtel RT-950 Pro (#w-20261203-d96b, bug, awaiting_user): nicFW950 owner: attach the UK CB CSV and its format will be looked at
   Ref: `mail:<179631268647.33599.12707730831603536448@newchirp.net>`
-- **2026-12-05** Retevis MA1 model A9305B (#w-20261217-1d9d, enhancement, open): MA1 (A9305B): scan lists shown read-only; editing scan lists in NewChirp will come later
+- **2026-12-05** Retevis MA1 model A9305B (#w-20261217-1d9d, enhancement, fix_committed): MA1 (A9305B): scan lists shown read-only; editing scan lists in NewChirp will come later
   Ref: `mail:<179646331958.10565.3817764581081336877@newchirp.net>`
 - **2026-12-06** NewChirp Desktop (#w-20261206-d2f3, enhancement, open): Noted the suggestion to change a channel value directly in the table row
   Ref: `mail:<179655459992.82996.8585676207810414262@newchirp.net>`
-- **2026-12-06** NewChirp Website (#w-20261217-dad3, enhancement, open): Said a public change log would be useful and promised to look at adding one to the website
-  Ref: `mail:<179658544590.7002.9163909071023845956@newchirp.net>`
 - **2026-12-09** Quansheng UV-K5 (F4HWN 4.x) (#w-20261201-726a, enhancement, fix_committed): F4HWN v4.3 (second owner): added the report to the v4.3 request; will say when it is supported
   Ref: `mail:<179683373677.77057.15359302261454636794@newchirp.net>`
-- **2026-12-10** BTECH UV-PRO (#w-20261217-9a3f, enhancement, open): UV-PRO: noted the suggestion to number channels 1-30 like the BTECH app
+- **2026-12-10** BTECH UV-PRO (#w-20261217-9a3f, enhancement, fix_committed): UV-PRO: noted the suggestion to number channels 1-30 like the BTECH app
   Ref: `mail:<179693474568.96007.8189077636802422597@newchirp.net>`
 - **2026-12-12** Quansheng UV-K10 Pro (#w-20261202-d1b5, new_driver, fix_committed): UV-K10 Pro (second owner): will say when writing is ready to test
   Ref: `mail:<179707035854.9230.7662135859484816294@newchirp.net>`
@@ -64,8 +62,6 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179707042509.9640.11418336673510784851@newchirp.net>`
 - **2026-12-14** BTECH UV-PRO (#w-20261214-36a3, enhancement, open): UV-PRO: noted editing channel-group names and reading/writing every group in one go as requests
   Ref: `mail:<179726833484.66289.6735315549122601148@newchirp.net>`
-- **2026-12-14** Icom IC-41S (#w-20261217-0527, enhancement, fix_committed): IC-41S: writing still off; will get in touch when it is ready to test
-  Ref: `mail:<179726838181.66478.12771561623084536052@newchirp.net>`
 - **2026-12-16** Baofeng BF-F8HP-PRO (#w-20261216-d04a, enhancement, fix_committed): Promised to email the reporter as soon as the Windows build with RadioReference CSV import is out
   Ref: `mail:<179744350264.87124.5129381489676515518@newchirp.net>`
 - **2026-12-16** BTECH UV-PRO (#w-20261217-7026, enhancement, open): UV-PRO: copying channels from the Frequency Reference lists into a channel group added to the list of requests
@@ -82,7 +78,7 @@ close it with `--type promise_kept` (done, user told) or
 - Baofeng BF-F8HP-PRO (#w-20261216-d04a, fix_committed, normal): Import RadioReference.com frequency CSV
 - BTECH UV-PRO (#w-20261214-36a3, open, low): Edit channel-group names; read/write every group in one operation
 - BTECH UV-PRO (#w-20261217-7026, open, normal): Copy channels from Frequency Reference lists into a channel group
-- BTECH UV-PRO (#w-20261217-9a3f, open, normal): Show UV-PRO channels as 1-30 to match the BTECH app
+- BTECH UV-PRO (#w-20261217-9a3f, fix_committed, normal): Show UV-PRO channels as 1-30 to match the BTECH app
 - Icom IC-41S (#w-20261216-037f, fix_committed, normal): Scan skip, TX inhibit (ch 22/23) and narrowband from the CS-41S backup
 - Icom IC-41S (#w-20261217-0527, fix_committed, normal): Enable IC-41S write (CS-41S write capture analysed)
 - Kenwood TK-350 (#w-20261127-75b5, fix_committed, normal): Add channels to empty slots (ch121+, 15-channel radio ch16)
@@ -101,12 +97,11 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261217-ccfa, open, normal): Bluetooth programming on desktop (Windows/macOS/Linux)
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Web Programmer and desktop (#w-20261204-8025, fix_committed, normal): Expert mode: skip write confirmations, with a visible indicator
-- NewChirp Website (#w-20261217-dad3, open, normal): Public change log / release notes page
 - Pxton PX-999S (#w-20261201-7003, experimental, normal): Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed
 - Quansheng UV-K10 Pro (#w-20261217-1158, fix_committed, normal): Import/export Quansheng CPS .dat backups
 - Quansheng UV-K5 (F4HWN 4.x) (#w-20261201-726a, fix_committed, normal): F4HWN v4.3 on UV-K5 is read-only (no profile); egzumer profile refuses it
 - Radtel RT-950 (#w-20261217-8b67, fix_committed, normal): Enable writes on the stock-firmware RT-950 after a validated write/read-back sequence
-- Retevis MA1 model A9305B (#w-20261217-1d9d, open, normal): Edit scan-list membership (ScanList1..n)
+- Retevis MA1 model A9305B (#w-20261217-1d9d, fix_committed, normal): Edit scan-list membership (ScanList1..n)
 - Retevis RA89R (#w-20261211-3c14, pending_validation, normal): RA89R not in the model list
 - Wouxun KG-UV9PX (#w-20261128-a7f2, awaiting_user, normal): Import CSV with columns Name, RX Freq., TX Freq., Offset, Shift Dir., Op. Mode, Tone Mode, CTCSS
 - Yaesu FT-70D (#w-20261123-2df0, fix_committed, normal): Offer to shorten names longer than the radio allows
@@ -120,7 +115,7 @@ close it with `--type promise_kept` (done, user told) or
 - AnyTone AT-D878UVII Plus (#w-20261123-2772, experimental, normal): Support the AT-D878UVII Plus (read-only first)
 - Baofeng K67 Pro (#68, experimental, high): CPS-derived read-only driver and Web Programmer profile
 - Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, fix_committed, normal): Baofeng UV-32 (WaveX firmware)
-- Hiroyasu CQ7373 (#w-20261217-92f0, open, normal): Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
+- Hiroyasu CQ7373 (#w-20261217-92f0, fix_committed, normal): Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
 - Hiroyasu IC-980Pro (#w-20261217-5d38, fix_committed, normal): Hiroyasu IC-980Pro (uses the Abbree AR-8118 software)
 - Icom IC-F60V (#w-20261119-dada, awaiting_user, normal): IC-F60V commercial VHF handheld support
 - Icom ID-5200 (#w-20261217-1ae2, fix_committed, normal): Icom ID-5200 support (owner sent .icf clone file)

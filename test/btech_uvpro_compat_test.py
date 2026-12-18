@@ -4,6 +4,7 @@ import importlib.util
 from pathlib import Path
 import struct
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
@@ -226,16 +227,16 @@ class BTECHUVPROFirmwareWriteTest(unittest.TestCase):
         link = ChannelStoreLink(_dev_info(147))
         radio = self.driver.BTECHUVPRORadio(link)
 
-        radio.set_memory(self._memory(0))
+        radio.set_memory(self._memory(1))
 
-        self.assertEqual(radio.get_memory(0).freq, 462550000)
+        self.assertEqual(radio.get_memory(1).freq, 462550000)
 
     def test_other_firmware_stays_blocked(self):
         link = ChannelStoreLink(_dev_info(149))
         radio = self.driver.BTECHUVPRORadio(link)
 
         with self.assertRaises(self.errors.RadioError) as caught:
-            radio.set_memory(self._memory(0))
+            radio.set_memory(self._memory(1))
 
         self.assertIn("soft_ver 149", str(caught.exception))
         self.assertFalse([w for w in link.written if w[6:8] == b"\x00\x0e"])
@@ -243,13 +244,13 @@ class BTECHUVPROFirmwareWriteTest(unittest.TestCase):
     def test_a_bad_read_back_restores_the_original(self):
         link = ChannelStoreLink(_dev_info(150), corrupt_writes=True)
         radio = self.driver.BTECHUVPRORadio(link)
-        original = link.records[5]
+        original = link.records[4]
 
         with self.assertRaises(self.errors.RadioError) as caught:
             radio.set_memory(self._memory(5))
 
         self.assertIn("restored and verified", str(caught.exception))
-        self.assertEqual(link.records[5], original)
+        self.assertEqual(link.records[4], original)
 
     def test_erasing_an_empty_096_slot_writes_nothing(self):
         """2026-12-10 report (mailbox UID 1390): firmware 0.9.6 keeps bit
@@ -258,9 +259,9 @@ class BTECHUVPROFirmwareWriteTest(unittest.TestCase):
         link = ChannelStoreLink(_dev_info(150))
         link.records[0] = bytes(13) + bytes([0x04]) + bytes(11)
         radio = self.driver.BTECHUVPRORadio(link)
-        self.assertTrue(radio.get_memory(0).empty)
+        self.assertTrue(radio.get_memory(1).empty)
 
-        radio.erase_memory(0)
+        radio.erase_memory(1)
 
         self.assertFalse([w for w in link.written if w[6:8] == b"\x00\x0e"])
         self.assertEqual(link.records[0][13], 0x04)
@@ -273,7 +274,8 @@ class BTECHUVPROFirmwareWriteTest(unittest.TestCase):
         radio.erase_memory(4)
 
         self.assertTrue(radio.get_memory(4).empty)
-        self.assertEqual(link.records[4], bytes([4]) + bytes(24))
+        # Memory 4 is radio index 3; the erased record keeps that index.
+        self.assertEqual(link.records[3], bytes([3]) + bytes(24))
 
     def test_096_radio_set_flag_does_not_fail_writes_or_erases(self):
         """2026-12-13 reports (mailbox UIDs 1450-1452): the radio set byte
@@ -284,7 +286,7 @@ class BTECHUVPROFirmwareWriteTest(unittest.TestCase):
 
         radio.set_memory(self._memory(1))
         self.assertEqual(radio.get_memory(1).name, "GMRS 15R")
-        self.assertEqual(link.records[1][13] & 0x04, 0x04)
+        self.assertEqual(link.records[0][13] & 0x04, 0x04)
         radio.erase_memory(1)
         self.assertTrue(radio.get_memory(1).empty)
         # Writing the same channel again is recognised as unchanged.
@@ -298,20 +300,196 @@ class BTECHUVPROFirmwareWriteTest(unittest.TestCase):
         link = ChannelStoreLink(_dev_info(150), corrupt_writes=True,
                                 sets_sign=True)
         radio = self.driver.BTECHUVPRORadio(link)
-        original = link.records[5]
+        original = link.records[4]
 
         with self.assertRaises(self.errors.RadioError) as caught:
             radio.set_memory(self._memory(5))
 
         self.assertIn("Read-back mismatch", str(caught.exception))
         self.assertIn("restored and verified", str(caught.exception))
-        self.assertEqual(link.records[5][:13], original[:13])
+        self.assertEqual(link.records[4][:13], original[:13])
 
     def test_memory_outside_the_group_is_refused(self):
         radio = self.driver.BTECHUVPRORadio(ChannelStoreLink(_dev_info(150)))
 
-        with self.assertRaises(self.errors.RadioError):
-            radio.set_memory(self._memory(30))
+        for number in (0, 31):
+            with self.assertRaises(self.errors.RadioError):
+                radio.set_memory(self._memory(number))
+
+
+class BTECHUVPRONumberingTest(unittest.TestCase):
+    """Ledger w-20261217-9a3f: the BTECH app numbers a group's channels
+    1-30; CHIRP showed 0-29. Memory N is radio index N - 1 on the wire."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.bridge = _load_bridge()
+        cls.bridge.load_chirp(str(SOURCE), str(VENDOR), str(ROOT / "drivers"))
+        from chirp.drivers import btech_uvpro
+        from chirp import chirp_common, errors
+
+        cls.driver = btech_uvpro
+        cls.chirp_common = chirp_common
+        cls.errors = errors
+
+    def setUp(self):
+        patcher = mock.patch("time.sleep")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def _memory(self, number, freq=462550000, name="CH"):
+        mem = self.chirp_common.Memory()
+        mem.number = number
+        mem.freq = freq
+        mem.name = name
+        return mem
+
+    @staticmethod
+    def _requests(link, cmd):
+        return [w[8:] for w in link.written
+                if struct.unpack(">H", w[6:8])[0] == cmd]
+
+    def test_bounds_are_one_to_thirty(self):
+        radio = self.driver.BTECHUVPRORadio(ChannelStoreLink(_dev_info(150)))
+        self.assertEqual(radio.get_features().memory_bounds, (1, 30))
+
+    def test_memory_one_reads_radio_index_zero(self):
+        link = ChannelStoreLink(_dev_info(150))
+        radio = self.driver.BTECHUVPRORadio(link)
+        radio.set_memory(self._memory(1, freq=146520000, name="FIRST"))
+        link.written.clear()
+        radio._memcache.clear()
+
+        mem = radio.get_memory(1)
+
+        self.assertEqual(mem.number, 1)
+        self.assertEqual(mem.freq, 146520000)
+        self.assertEqual(self._requests(link, 13), [b"\x00"])
+
+    def test_memory_one_writes_radio_index_zero(self):
+        link = ChannelStoreLink(_dev_info(150))
+        radio = self.driver.BTECHUVPRORadio(link)
+
+        radio.set_memory(self._memory(1, name="FIRST"))
+
+        writes = self._requests(link, 14)
+        self.assertEqual(len(writes), 1)
+        self.assertEqual(writes[0][0], 0)
+        self.assertEqual(link.records[0][0], 0)
+        self.assertEqual(radio.get_memory(1).name, "FIRST")
+        # Nothing else on the radio moved.
+        self.assertEqual(link.records[1], bytes([1]) + bytes(24))
+
+    def test_memory_thirty_is_the_last_radio_index(self):
+        link = ChannelStoreLink(_dev_info(150))
+        radio = self.driver.BTECHUVPRORadio(link)
+
+        radio.set_memory(self._memory(30, freq=446000000, name="LAST"))
+        self.assertEqual(self._requests(link, 14)[0][0], 29)
+        self.assertEqual(radio.get_memory(30).name, "LAST")
+
+        radio.erase_memory(30)
+        self.assertEqual(link.records[29], bytes([29]) + bytes(24))
+        self.assertTrue(radio.get_memory(30).empty)
+
+    def test_every_channel_round_trips(self):
+        link = ChannelStoreLink(_dev_info(150), sets_sign=True)
+        radio = self.driver.BTECHUVPRORadio(link)
+
+        for number in range(1, 31):
+            radio.set_memory(self._memory(
+                number, freq=446000000 + number * 12500,
+                name="CH%02i" % number))
+        radio._memcache.clear()
+
+        for number in range(1, 31):
+            self.assertEqual(link.records[number - 1][0], number - 1)
+            mem = radio.get_memory(number)
+            self.assertEqual(mem.number, number)
+            self.assertEqual(mem.name, "CH%02i" % number)
+            self.assertEqual(mem.freq, 446000000 + number * 12500)
+
+    def test_reads_outside_one_to_thirty_are_refused(self):
+        link = ChannelStoreLink(_dev_info(150))
+        radio = self.driver.BTECHUVPRORadio(link)
+        link.written.clear()
+        for number in (0, 31):
+            with self.assertRaises(self.errors.RadioError):
+                radio.get_memory(number)
+        self.assertEqual(self._requests(link, 13), [])
+
+    def test_errors_name_the_channel_shown(self):
+        link = ChannelStoreLink(_dev_info(150), corrupt_writes=True)
+        radio = self.driver.BTECHUVPRORadio(link)
+
+        with self.assertRaises(self.errors.RadioError) as caught:
+            radio.set_memory(self._memory(1))
+
+        self.assertIn("memory 1:", str(caught.exception))
+
+
+class BTECHUVPROSnapshotNumberingTest(unittest.TestCase):
+    """Snapshots, Undo backups and tab restores saved before the change hold
+    0-29. They must open with every channel in the same radio slot."""
+
+    HEADER = (
+        "Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,"
+        "DtcsCode,DtcsPolarity,RxDtcsCode,CrossMode,Mode,TStep,Skip,Power,"
+        "Comment,URCALL,RPT1CALL,RPT2CALL,DVCODE\n"
+    )
+
+    @classmethod
+    def setUpClass(cls):
+        cls.bridge = _load_bridge()
+        cls.bridge.load_chirp(str(SOURCE), str(VENDOR), str(ROOT / "drivers"))
+        from chirp import directory
+
+        cls.directory = directory
+
+    @staticmethod
+    def _row(location, name, freq):
+        return ("%i,%s,%.6f,,0.000000,,88.5,88.5,023,NN,023,Tone->Tone,FM,"
+                "5.00,,5.0W,,,,,\n" % (location, name, freq))
+
+    def _open(self, text):
+        with tempfile.TemporaryDirectory() as temp:
+            image = Path(temp) / "BTECH_UV-PRO.img"
+            image.write_text(text)
+            radio = self.bridge.live_snapshot_radio(
+                self.directory, "BTECH_UV-PRO", str(image))
+            saved = Path(temp) / "again.img"
+            radio.save_mmap(str(saved))
+            return radio, saved.read_text()
+
+    @staticmethod
+    def _used(radio):
+        return [(m.number, m.name) for m in radio.memories if not m.empty]
+
+    def test_old_snapshot_moves_up_one(self):
+        old = (self.HEADER + self._row(0, "FIRST", 146.52)
+               + self._row(5, "MID", 146.55) + self._row(29, "LAST", 446.0))
+
+        radio, saved = self._open(old)
+
+        self.assertEqual(self._used(radio),
+                         [(1, "FIRST"), (6, "MID"), (30, "LAST")])
+        self.assertEqual(saved.splitlines()[0],
+                         self.bridge.LIVE_SNAPSHOT_NUMBERING_MARKER)
+
+    def test_new_snapshot_is_not_moved_again(self):
+        radio, saved = self._open(self.HEADER + self._row(0, "FIRST", 146.52))
+
+        again, resaved = self._open(saved)
+
+        self.assertEqual(self._used(again), [(1, "FIRST")])
+        self.assertEqual(resaved, saved)
+        self.assertEqual(
+            resaved.count(self.bridge.LIVE_SNAPSHOT_NUMBERING_MARKER), 1)
+
+    def test_empty_snapshot_still_opens(self):
+        radio, _ = self._open(self.HEADER)
+        self.assertEqual(self._used(radio), [])
+        self.assertEqual(radio.get_features().memory_bounds, (1, 30))
 
 
 if __name__ == "__main__":

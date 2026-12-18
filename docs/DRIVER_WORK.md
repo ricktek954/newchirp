@@ -512,7 +512,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261214-36a3 enhancement | open | low:** Edit channel-group names; read/write every group in one operation
   Reporter requests (UID 1452). Current live driver works one channel group at a time.
   Source: `email` mailbox:UID 1452
-- **#w-20261217-9a3f enhancement | open | normal:** Show UV-PRO channels as 1-30 to match the BTECH app
+- **#w-20261217-9a3f enhancement | fix_committed | normal:** Show UV-PRO channels as 1-30 to match the BTECH app
   Source: `email` Sent:929
 - **#w-20261217-7026 enhancement | open | normal:** Copy channels from Frequency Reference lists into a channel group
   Source: `email` Sent:1000
@@ -540,7 +540,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### CQ7373
 
-- **#w-20261217-92f0 new_driver | open | normal:** Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
+- **#w-20261217-92f0 new_driver | fix_committed | normal:** Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
   Source: `email` Sent:222
 
 ### IC-980Pro
@@ -1104,6 +1104,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261217-7bb8 release | released | normal:** macOS 1.0.95 published (KT-8900D power, TD-H9 AM, IC-7100 DV, DM-32UV zones, FTX-1 post-write, VX-5 early key, TK-863G, RadioReference CSV)
   Universal signed, notarized and stapled DMG from source commit 18fd6d349. Notarization 13ec490e-d9b6-476c-b78a-6a5684f0aa55; SHA-256 8efb276fd3820b3a66a1b6836f80c08168b004f2b080455690bd95f42977b1c1, 84009879 bytes; local, server and public hashes match; API reports 1.0.95. check_bundle_drivers -B ok on arm64 and x64 (76 vendors); Gatekeeper accepted DMG and mounted app; 299 Flutter tests, 972 Python tests.
   Source: `release` desktop:18fd6d349
+- **#w-20261217-5fb0 release | released | normal:** macOS 1.0.96 published (roadmap drivers: UV-K10 Pro write/.dat, F4HWN 4.x, UV-K60 Plus, Metis, RT97L GMRS, D168UV, RT-950, HD2, ID-5200, NR40, UV-32 WaveX, IC-41S write, AR-8118/IC-980Pro, TK-350/359)
+  Universal signed, notarized and stapled DMG from source commit e985c164b. Notarization 593bc195-a9a1-4fe9-a7c3-e4c228c8b340; SHA-256 3114598c50228a789bd463abb9ac4b65b82b759b2fdd69bbc6eda63bd6457078, 84116193 bytes; local, server and public hashes match; API reports 1.0.96. check_bundle_drivers -B ok on arm64 and x64 (77 vendors, 679 models); Gatekeeper accepted DMG and mounted app; 1093+ Python tests and the Flutter suite passed on the merged tree.
+  Source: `release` desktop:e985c164b
+- **#w-20261217-3882 release | released | normal:** macOS 1.0.97 published (UV-PRO 1-30 numbering, in-row channel editing, MA1 scan-list editing, Hiroyasu CQ-7373)
+  Universal signed, notarized and stapled DMG from source commit 3d2dfcda0. Notarization 7a3c4c25-1a2f-4e8c-9be9-c887499f0f00; SHA-256 2bc2228fadb913200c700bfb6832527eec088b37fc82e4cf61bf935a8364b8a6, 84146371 bytes; local and server hashes match; API reports 1.0.97. check_bundle_drivers -B ok on arm64 and x64 (77 vendors, 680 models); Gatekeeper accepted the DMG; Flutter suite and merged Python tests passed.
+  Source: `release` desktop:3d2dfcda0
 
 ### Upstream CHIRP
 
@@ -1128,7 +1134,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261125-daa3 bug | fix_committed | high:** myGMRS sign-in returns 503: server credentials missing
   Desktop 1.0.72 report: Sign in to myGMRS shows 503 'not configured'. Live /api/mygmrs/oauth/start answers 503. /opt/newchirp/.env.mygmrs is missing and the running process (restarted 2026-11-20 15:29 EST) has empty MYGMRS_CLIENT_ID/SECRET. Newest backup holding the file: /root/newchirp-before-shirt-20261112111101.tgz.
   Source: `email triage 2026-11-25` INBOX:983
-- **#w-20261217-dad3 enhancement | open | normal:** Public change log / release notes page
+- **#w-20261217-dad3 enhancement | closed | normal:** Public change log / release notes page
   Source: `email` Sent:868
 
 ### Windows desktop
@@ -1443,7 +1449,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261205-f0e0 bug | released | normal:** Every channel shown as Skip; radio scans by OEM scan lists
   Owner compared NewChirp 1.0.84 with the CPS: all channels Skip, CPS ScanList1 holds ch40-45. CPS clears the 0x11A0/0xB680 bit for used channels (set = empty/skip); driver read it inverted. Scan lists at 0xAC00, per-channel u16 mask at 0xB700. CSV showed High power on ch1-22 (likely pre-fix export). Image offered only via Drive link.
   Source: `email` mailbox:UID 1260
-- **#w-20261217-1d9d enhancement | open | normal:** Edit scan-list membership (ScanList1..n)
+- **#w-20261217-1d9d enhancement | fix_committed | normal:** Edit scan-list membership (ScanList1..n)
   Source: `email` Sent:838
 - **#63 maintenance | experimental | normal:** Current driver status
   Transport: TYT addressed blocks, 9600 then 57600 8N1. Read: 1,000 channels. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.

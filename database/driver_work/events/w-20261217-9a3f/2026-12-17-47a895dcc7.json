@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 19:20:25",
+  "details": "",
+  "event_type": "test",
+  "external_ref": "desktop:9d6a57933",
+  "item": "w-20261217-9a3f",
+  "occurred_at": "2026-12-17",
+  "summary": "Offline: btech_uvpro_compat_test 26 OK (1->index 0, 30->index 29, all 30 round trip, out-of-range refused, snapshot migration), chirp_bridge_catalog_test 6 OK, chirp_bridge_upload_test 119 OK, precedence and live-radio tests OK. Not hardware-confirmed."
+}

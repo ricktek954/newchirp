@@ -229,6 +229,34 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.97` is uploaded from source commit `3d2dfcda0` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.96 (offline-tested only): BTECH UV-PRO channels
+  numbered 1-30 like the BTECH app (old images shift on open); in-row
+  channel editing (right-click quick set, F2 inline name/frequency/offset);
+  Retevis MA1 (A9305B) ScanList 1-10 editing; experimental Hiroyasu CQ-7373
+  read/write driver. Verification: analyzer clean; Flutter suite passes;
+  embedded `1.0.97` / `97`; `check_bundle_drivers.py -B` ok on arm64 and
+  x64 (77 vendors, 680 models); Gatekeeper accepted; notarization
+  `7a3c4c25-1a2f-4e8c-9be9-c887499f0f00`; local and server SHA-256
+  `2bc2228fadb913200c700bfb6832527eec088b37fc82e4cf61bf935a8364b8a6`.
+- macOS `1.0.96` is uploaded from source commit `e985c164b` (version bump
+  on the roadmap merges) as a universal, signed, notarized and stapled DMG;
+  `/api/releases/latest?platform=macos` reports it. Since 1.0.95 (all
+  experimental, offline-tested only): UV-K10 Pro write and CPS `.dat` open;
+  UV-K5 F4HWN 4.x profile; UV-K60 Plus write; Moonraker Metis write; RT97L
+  GMRS driver; AT-D168UV controlled write; stock RT-950 write with
+  read-back; read-only Ailunce HD2, Icom ID-5200 and Retevis NR40; Baofeng
+  UV-32 (WaveX 9.0) read/write; IC-41S write (CS-41S normal-speed
+  clone-in); desktop USB HID transport with Abbree AR-8118 write and the
+  Hiroyasu IC-980Pro alias; TK-350/TK-359 QT/DQT tones, add/delete, TK-359
+  rename and TX off. Verification: analyzer clean; Flutter suite and 1093
+  Python tests pass; embedded `1.0.96` / `96`; arm64 and x86_64;
+  `check_bundle_drivers.py -B` ok on both runtimes (77 vendors, 679
+  models); Gatekeeper accepted DMG and mounted app; notarization
+  `593bc195-a9a1-4fe9-a7c3-e4c228c8b340`; local, server and public SHA-256
+  `3114598c50228a789bd463abb9ac4b65b82b759b2fdd69bbc6eda63bd6457078`.
+  Ledger item `w-20261217-5fb0`. The IC-41S owner note waits on this build.
 - macOS `1.0.95` is uploaded from source commit `18fd6d349` (version bump
   on `d439f6d21`) as a universal, signed, notarized and stapled DMG;
   `/api/releases/latest?platform=macos` reports it. Since 1.0.94: QYT
@@ -2550,7 +2578,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.96+96` (macOS `1.0.96`; Windows `1.0.96`;
+- Checked-out source version: `1.0.97+97` (macOS `1.0.97`; Windows `1.0.96`;
   Linux `1.0.97`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
@@ -2565,7 +2593,7 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.96 |
+| macOS | 1.0.97 |
 | Windows | 1.0.96 |
 | Linux | 1.0.97 |
 
