@@ -4035,6 +4035,12 @@ Last updated: 2026-12-17
   bandwidth bit exists). `0x08` is set on every simplex and no repeater
   record; its meaning is unproven and it is preserved. The owner's backup
   round-trips byte for byte. Web Programmer decodes the same flags.
+- Forbidden transmit (2026-12-18, mailbox UID 1536): any channel whose
+  transmit frequency is UHF CB 22/23 (476.950/476.975 MHz, telemetry
+  only) or 61-63 (476.9375/476.9625/476.9875 MHz, reserved) is written as
+  TX off (RX | bit 31, `0x20` clear), simplex or split, and
+  `validate_memory` warns. The Web Programmer's image editor applies the
+  same rule. Offline-tested only.
 - Write enabled (2026-12-17, ledger `w-20261217-0527`): Ghidra 12.2 on
   `EX2928E.exe` (`1b47aae5...`) settled the two open questions.
   The E5 suffix is the low byte of the E4 frame count as `%02X`
