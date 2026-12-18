@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-14
+Last updated: 2026-12-18
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,6 +8,30 @@ release requirements.
 
 ## Resume here
 
+- Windows `1.0.96` is live from source commit `7b01ce6de`. The unsigned
+  installer is `build/NewChirp-Installer-1.0.96.exe`, size
+  `51,536,087` bytes, SHA-256
+  `3d6096b5cb5e10b02a8e455ab51349185725171e63e395081d8ab0aa6f8fae48`.
+  Installer metadata is `1.0.96.0` / `1.0.96`; the release app reports
+  `1.0.96+96`, and the AOT binary contains `1.0.96`. Since Windows 1.0.94,
+  the release adds and updates experimental drivers including Icom ID-5200,
+  Ailunce HD2, Retevis NR40, Abbree AR-8118/IC-980Pro, Baofeng UV-32 WaveX,
+  Quansheng UV-K5 F4HWN 4, IC-41S write, TK-350/TK-359 tone and
+  add/delete/rename TX-off support, RT-950 write, QYT KT-8900D power levels,
+  and TYT UVF8D ACK handling. The bundle contains Python `3.13.15`, CHIRP
+  `f28d9202`, 100 `newchirp_*.py` files, no NewChirp modules under
+  `chirp\drivers`, no Python bytecode caches, all five frequency-reference
+  PDFs, and a passing driver gate with 91 NewChirp IDs, 679 models across 77
+  vendors, and zero problems. App launch smoke passed. `flutter analyze lib
+  test` is clean; the full Flutter suite passed 295 tests with the four
+  established Windows module-sandbox failures and one temp-directory cleanup
+  failure; the Quick write suite passed 3/3; the full Python suite ran 1107
+  tests with the five established Windows temp-file permission errors, two
+  Windows path-separator assertions, one confirmed Windows CRLF test-fixture
+  error in the Icom ID-5200 test, and eight platform/fixture skips. Server,
+  public-download, and local SHA-256 matched; the public download returned
+  HTTP 200; and the Windows platform manifest reports `1.0.96`. Ledger item:
+  `w-20261217-172b`.
 - Windows `1.0.94` is live from source commit `6c3f2d1c2`. The unsigned
   installer is `build/NewChirp-Installer-1.0.94.exe`, size
   `51,488,127` bytes, SHA-256
@@ -2526,8 +2550,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.94+94` (macOS `1.0.94`; Windows `1.0.94`;
-  Linux `1.0.95`)
+- Checked-out source version: `1.0.96+96` (macOS `1.0.96`; Windows `1.0.96`;
+  Linux `1.0.97`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -2541,9 +2565,21 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.95 |
-| Windows | 1.0.94 |
-| Linux | 1.0.95 |
+| macOS | 1.0.96 |
+| Windows | 1.0.96 |
+| Linux | 1.0.97 |
+
+Windows `1.0.96` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.96.exe`
+- Size: `51,536,087` bytes
+- SHA-256:
+  `3d6096b5cb5e10b02a8e455ab51349185725171e63e395081d8ab0aa6f8fae48`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.96`
 
 Windows `1.0.94` artifact:
 
