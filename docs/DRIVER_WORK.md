@@ -1607,6 +1607,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261217-9ad5 bug | fix_committed | normal:** Airband channels set to AM receive FM: per-channel RX modulation byte not written
   Windows 1.0.94: OEM CPS RxModel = byte 15 & 3 (FM/AM); stock tdh8 shows 108-136 MHz as AM and writes narrow FM. Image: ch 49-50 have the AM bit, ch 51-59 written by NewChirp do not.
   Source: `email` mailbox:UID 1533
+- **#w-20261218-e9e7 bug | fix_committed | normal:** Plain TD-H9 read as TD-H9-HAM: bare 'Unsupported model'
+  Radio answered TDH9 ff ff ff 'N' (plain TD-H9, firmware ver 32) with TD-H9-HAM selected. User-side model choice; message now names the right model.
+  Source: `mail` mailbox UID 1556
 - **#w-20261124-dfcb new_driver | hardware_tested | normal:** TD-H9 identity TDH9 is unsupported
   macOS 1.0.70 with TD-H8 G4 selected: PVOJH\x1c\x14 -> 06, 02 -> 'TDH9\xff\xff\xffN', then 'Unsupported model'. ODMaster 2.6.4 IndexFragment reads TD-H9 with H8ReadUtil (same as TD-H8/TD-H3); its per-model map comes from the public readProtocol service (not bundled). Next: fetch the TD-H9 read/write templates and compare with the G4 map.
   Source: `email INBOX:949` 
