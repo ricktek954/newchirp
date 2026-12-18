@@ -410,6 +410,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: UV-17-family serial, 115200 8N1 + DTR/RTS. Read: OEM-style handshake retry; stock channel decode. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:53
 
+### UV-5RM
+
+- **#w-20261218-fbb8 bug | investigating | high:** iOS TD-BL-1 upload loses channels 3-4 of every block, stalls at block 259/265
+  iOS 1.0.24 (35) via TIDRADIO TD-BL-1: each 132-byte write block sent as one BLE write; radio keeps only ~first 64 bytes (channels 1-2 of each 4), replies 06 + garbled echo, then desyncs (06 06) and stops at block 259. ODMaster uploads fine.
+  Source: `mail` mailbox UID 1546, 1547
+
 ### UV-5RM Plus
 
 - **#w-20261119-70d8 bug | fix_committed | normal:** v2-firmware radio selected as UV-5RM Plus reports only No response

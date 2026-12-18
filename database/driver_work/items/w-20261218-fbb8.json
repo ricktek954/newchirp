@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-18 11:29:03",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-5RM",
+  "occurred_at": null,
+  "priority": "high",
+  "reporter": "reporter",
+  "source": "mail",
+  "source_ref": "mailbox UID 1546, 1547",
+  "status": "investigating",
+  "summary": "iOS 1.0.24 (35) via TIDRADIO TD-BL-1: each 132-byte write block sent as one BLE write; radio keeps only ~first 64 bytes (channels 1-2 of each 4), replies 06 + garbled echo, then desyncs (06 06) and stops at block 259. ODMaster uploads fine.",
+  "title": "iOS TD-BL-1 upload loses channels 3-4 of every block, stalls at block 259/265",
+  "uid": "w-20261218-fbb8"
+}
