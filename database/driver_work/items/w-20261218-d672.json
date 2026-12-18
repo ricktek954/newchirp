@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-18 11:35:37",
+  "kind": "enhancement",
+  "manufacturer": "Icom",
+  "model": "IC-41S",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "mail",
+  "source_ref": "mailbox UID 1536",
+  "status": "open",
+  "summary": "Owner sent a proposed map: 0x0D60/0x0D72/0x0D84 18-byte bitmasks, 0x0D96 repeater bitmask, labels at 0x15E8. Source is Gemini output, unverified; needs CS-41S or backup evidence.",
+  "title": "Scan groups (Open/Group/Priority) and repeater bitmask",
+  "uid": "w-20261218-d672"
+}

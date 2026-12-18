@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-18 11:35:36",
+  "kind": "enhancement",
+  "manufacturer": "Icom",
+  "model": "IC-41S",
+  "occurred_at": null,
+  "priority": "high",
+  "reporter": "reporter",
+  "source": "mail",
+  "source_ref": "mailbox UID 1536",
+  "status": "fix_committed",
+  "summary": "Owner: 61-63 (476.9375/.9625/.9875) must be TX-inhibited like 22/23. Driver now writes any channel transmitting there as TX off and warns.",
+  "title": "Never enable transmit on UHF CB 22/23 or 61-63",
+  "uid": "w-20261218-468f"
+}

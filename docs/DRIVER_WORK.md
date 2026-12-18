@@ -412,7 +412,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-5RM
 
-- **#w-20261218-fbb8 bug | fix_committed | high:** iOS TD-BL-1 upload loses channels 3-4 of every block, stalls at block 259/265
+- **#w-20261218-fbb8 bug | awaiting_user | high:** iOS TD-BL-1 upload loses channels 3-4 of every block, stalls at block 259/265
   iOS 1.0.24 (35) via TIDRADIO TD-BL-1: each 132-byte write block sent as one BLE write; radio keeps only ~first 64 bytes (channels 1-2 of each 4), replies 06 + garbled echo, then desyncs (06 06) and stops at block 259. ODMaster uploads fine.
   Source: `mail` mailbox UID 1546, 1547
 
@@ -566,6 +566,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1479
 - **#w-20261217-0527 enhancement | fix_committed | normal:** Enable IC-41S write (CS-41S write capture analysed)
   Source: `email` Sent:973
+- **#w-20261218-468f enhancement | fix_committed | high:** Never enable transmit on UHF CB 22/23 or 61-63
+  Owner: 61-63 (476.9375/.9625/.9875) must be TX-inhibited like 22/23. Driver now writes any channel transmitting there as TX off and warns.
+  Source: `mail` mailbox UID 1536
+- **#w-20261218-d672 enhancement | open | normal:** Scan groups (Open/Group/Priority) and repeater bitmask
+  Owner sent a proposed map: 0x0D60/0x0D72/0x0D84 18-byte bitmasks, 0x0D96 repeater bitmask, labels at 0x15E8. Source is Gemini output, unverified; needs CS-41S or backup evidence.
+  Source: `mail` mailbox UID 1536
 - **#58 maintenance | experimental | normal:** Current driver status
   Transport: Legacy Icom clone serial, 9600 8N1. Read: Yes, hardware pending. Write: Yes, experimental. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:82
