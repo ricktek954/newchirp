@@ -237,6 +237,48 @@ class UV5RMPlusHandshakeTest(unittest.TestCase):
                          [b"PROGRAMBFNORMALU"] *
                          self.compat.HANDSHAKE_RETRIES)
 
+    def test_mini_fragment_then_held_low_line_explains_the_plug(self):
+        # 2026-12-18 UV-5R Mini report, mailbox UID 1563 (FTDI, macOS):
+        # every PROGRAMCOLORPROU drew a 16-byte fragment and then only 00.
+        # It stopped as "Unexpected response". Each attempt here is the
+        # 24 bytes the handshake scan reads.
+        from chirp import errors
+
+        fragments = [
+            "25 15 2a 4a 55 54 54 80 28 41 50 09 a8 02 41 55",
+            "25 15 08 4a 00 54 54 28 28 00 50 00 a8 00 41 55",
+            "25 15 2a 4a 55 54 54 a0 28 51 50 a9 a8 52 41 55",
+            "25 15 2a 4a 55 54 54 a8 28 51 50 a9 a8 52 41 55",
+        ]
+        replies = []
+        for attempt in range(self.compat.HANDSHAKE_RETRIES):
+            burst = (bytes.fromhex(fragments[attempt % len(fragments)])
+                     + b"\x00" * (self.compat.SCAN_LIMIT - 16))
+            # The scan stops at SCAN_LIMIT bytes; the rest of the run is
+            # discarded when CHIRP clears the buffer for the next attempt.
+            replies += [bytes((b,)) for b in burst]
+        serial = _SequenceSerial(replies)
+        radio = self.radio_module.UV5RMini(serial)
+
+        with mock.patch.object(self.compat.time, "sleep"):
+            with self.assertRaisesRegex(errors.RadioError,
+                                        "garbled copy") as caught:
+                self.radio_module._do_ident(radio)
+
+        self.assertIn("plug", str(caught.exception))
+        self.assertIn("was not changed", str(caught.exception))
+
+    def test_held_low_needs_a_fragment_and_a_zero_tail(self):
+        magic = b"PROGRAMCOLORPROU"
+        held = self.compat._looks_like_held_low_echo
+        fragment = bytes.fromhex(
+            "25 15 2a 4a 55 54 54 80 28 41 50 09 a8 02 41 55")
+        self.assertTrue(held(fragment + b"\x00" * 8, magic))
+        self.assertFalse(held(fragment, magic))
+        self.assertFalse(held(b"\x00" * 24, magic))
+        self.assertFalse(held(fragment + b"\x00\x00\x01\x00\x00", magic))
+        self.assertFalse(held(b"#st m=0 f=00dda248 rssi=", magic))
+
     def test_garbled_echo_needs_a_command_sized_zero_burst(self):
         magic = b"PROGRAMBFNORMALU"
         garbled = self.compat._looks_like_garbled_echo

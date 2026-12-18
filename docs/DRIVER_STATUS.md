@@ -278,6 +278,15 @@ Last updated: 2026-12-17
   UV-5RH on COM3 returned `20 00 48 00 00 00 08 08 00 02 00 10 02 00` to all
   five `PROGRAMBFNORMALU` tries (mailbox UIDs 1528, 1535). No protocol
   change. Driver SHA-256 `60c9f8b7234dc07416135cedac49c29caae81fb8f8338889008ac85f53a6d701`.
+- 2026-12-18: a second "cable hears itself" pattern gets the same message:
+  a command-sized fragment followed only by 0x00 (a receive line held low).
+  A UV-5R Mini (firmware v0.05, hardware v1.7, FTDI cable, macOS 1.0.97)
+  answered every `PROGRAMCOLORPROU` with e.g. `25 15 2a 4a 55 54 54 80 28
+  41 50 09 a8 02 41 55` then zeros (mailbox UID 1563). Baofeng's Mini CPS
+  v1.0.7 on its site is unchanged (SHA-256 `f96977b1...f607`, S3
+  Last-Modified 2025-08-15), so the handshake is right. Attempts that heard
+  nothing no longer block the message. No protocol change. Driver SHA-256
+  `6e3c55fa7f9730a35a9c56f26c94bb0357869b68044515551af402490b6ef8ba`.
 - Protocol notes: `docs/BAOFENG_UV5RM_PLUS_PROTOCOL.md`
 - Official CPS:
   `BAOFENG_UV-5RM_Plus_CPS_20240327.zip`, SHA-256

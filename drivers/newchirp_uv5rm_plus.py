@@ -107,6 +107,24 @@ def _looks_like_garbled_echo(data, magic):
             and all(bin(byte).count("1") <= 2 for byte in data))
 
 
+def _looks_like_held_low_echo(data, magic):
+    """A command-sized burst, then nothing but 0x00 on the line.
+
+    2026-12-18 UV-5R Mini report, mailbox UID 1563 (FTDI cable, macOS
+    1.0.97): each PROGRAMCOLORPROU drew the same 16-byte fragment, e.g.
+    25 15 2a 4a 55 54 54 80 28 41 50 09 a8 02 41 55, followed by an
+    unbroken run of 00 bytes, and never 0x06. A receive line held low reads
+    as 00 (break); the fragment is the cable hearing its own command over
+    it. Baofeng's Mini CPS v1.0.7 (unchanged on Baofeng's site) uses the
+    same handshake, so this is the connection, not the protocol.
+    """
+    data = bytes(data or b"")
+    size = len(magic)
+    head, tail = data[:size], data[size:]
+    return (len(tail) >= 4 and not any(tail)
+            and sum(1 for byte in head if byte) * 2 >= size)
+
+
 def _looks_like_text(data):
     """A run of printable ASCII, such as a firmware status line."""
     data = bytes(data or b"")
@@ -177,7 +195,8 @@ def _do_ident(radio):
             if len(seen) >= ECHO_PREFIX and seen[:ECHO_PREFIX] == bytes(
                     magic[:ECHO_PREFIX]):
                 echoed.append(seen)
-            elif _looks_like_garbled_echo(seen, magic):
+            elif (_looks_like_garbled_echo(seen, magic)
+                  or _looks_like_held_low_echo(seen, magic)):
                 garbled.append(seen)
             elif _looks_like_text(seen):
                 # 2026-12-15 UV-32 report, mailbox UID 1481: the port sent
@@ -211,7 +230,9 @@ def _do_ident(radio):
         raise _v2_firmware_error(radio)
     if echoed:
         raise _echo_error(radio) from last_error
-    if garbled and len(garbled) == len(replies):
+    # An attempt that heard nothing at all does not count against the
+    # pattern (mailbox UID 1563: one of five attempts was silent).
+    if garbled and len(garbled) == sum(1 for reply in replies if reply):
         raise _echo_error(radio, garbled=True) from last_error
     if texts:
         raise _status_text_error(radio, texts[-1]) from last_error
