@@ -883,6 +883,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261128-2bb1 bug | released | normal:** CSV with every line wrapped in quotes rejected as having no Frequency column
   Windows 1.0.66: a GMRS-provided CHIRP.csv failed with "no Frequency column (columns found: Location,Name,Frequency,...)". The columns are listed without spaces, so the whole header was one quoted cell: the file has each line wrapped in quotes (a spreadsheet that kept each line in column A). Decode now re-splits one-field rows.
   Source: `email` mailbox:UID 1084
+- **#w-20261218-475f bug | fix_committed | normal:** Opening a Pages document shows '[Errno 21] Is a directory'
+  macOS document packages (folders) chosen in Open reached the bridge. Now refused up front with a plain message. User-side file choice.
+  Source: `mail` mailbox UID 1553
 - **#w-20261120-393e enhancement | fix_committed | normal:** Collapsible Channel Library summary cards
   UV-32 owner asked to collapse the Channels / Scan enabled / Needs attention cards to see more channels.
   Source: `email` INBOX:834

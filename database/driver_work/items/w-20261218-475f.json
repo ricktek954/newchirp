@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-18 11:47:42",
+  "kind": "bug",
+  "manufacturer": "NewChirp",
+  "model": "Desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "mail",
+  "source_ref": "mailbox UID 1553",
+  "status": "fix_committed",
+  "summary": "macOS document packages (folders) chosen in Open reached the bridge. Now refused up front with a plain message. User-side file choice.",
+  "title": "Opening a Pages document shows '[Errno 21] Is a directory'",
+  "uid": "w-20261218-475f"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-18 11:45:42",
+  "details": "",
+  "event_type": "correction",
+  "external_ref": "mail:<179759431939.13825.14891940818083032767@newchirp.net>",
+  "item": "w-20261218-e9e7",
+  "occurred_at": "2026-12-18",
+  "summary": "Previous email event cited the wrong Message-ID; the reply sent to the reporter is this one"
+}
