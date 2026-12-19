@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,6 +8,28 @@ release requirements.
 
 ## Resume here
 
+- Windows `1.0.97` is live from source commit `d48d178fd`. The unsigned
+  installer is `build/NewChirp-Installer-1.0.97.exe`, size `51,557,138` bytes,
+  SHA-256
+  `8cdd5d24ceef15ee4354ac3f727e593565b83c8c862e73b210c204bd2c5e54b5`.
+  Installer metadata is `1.0.97.0` / `1.0.97`; the release app reports
+  `1.0.97+97`, and the AOT binary contains `1.0.97`. Since Windows 1.0.96,
+  this release adds the experimental Hiroyasu CQ-7373 read/write driver,
+  inline channel-field editing from the channel table, BTECH UV-PRO channel
+  numbering 1-30, and Retevis MA1 (A9305B) scan-list editing. The bundle
+  contains Python `3.13.15`, CHIRP `f28d9202`, 101 `newchirp_*.py` files, no
+  NewChirp modules under `chirp\drivers`, no Python bytecode caches, all five
+  frequency-reference PDFs, and a passing driver gate with 92 NewChirp IDs,
+  680 models across 77 vendors, and zero problems. App launch smoke passed.
+  `flutter analyze lib test` is clean; the Quick write suite passed 3/3; the
+  full Flutter suite passed 298 tests with the five established Windows-only
+  harness failures (the one CS750 timeout passed in isolation); and the full
+  Python suite ran 1131 tests with the five established Windows temp-file
+  permission errors, two Windows path-separator assertions, one confirmed
+  Windows CRLF test-fixture error in the Icom ID-5200 test, and eight
+  platform/fixture skips. Server, public-download, and local SHA-256 matched;
+  the public download returned HTTP 200; and the Windows platform manifest
+  reports `1.0.97`. Ledger item: `w-20261219-65c0`.
 - Windows `1.0.96` is live from source commit `7b01ce6de`. The unsigned
   installer is `build/NewChirp-Installer-1.0.96.exe`, size
   `51,536,087` bytes, SHA-256
@@ -2578,7 +2600,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.97+97` (macOS `1.0.97`; Windows `1.0.96`;
+- Checked-out source version: `1.0.97+97` (macOS `1.0.97`; Windows `1.0.97`;
   Linux `1.0.97`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
@@ -2594,8 +2616,20 @@ Latest public artifacts reported by
 | Platform | Version |
 |---|---:|
 | macOS | 1.0.97 |
-| Windows | 1.0.96 |
+| Windows | 1.0.97 |
 | Linux | 1.0.97 |
+
+Windows `1.0.97` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.97.exe`
+- Size: `51,557,138` bytes
+- SHA-256:
+  `8cdd5d24ceef15ee4354ac3f727e593565b83c8c862e73b210c204bd2c5e54b5`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.97`
 
 Windows `1.0.96` artifact:
 

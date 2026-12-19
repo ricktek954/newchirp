@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-19 08:45:49",
+  "details": "Unsigned Inno Setup installer built from desktop commit d48d178fd. Artifact SHA-256 8cdd5d24ceef15ee4354ac3f727e593565b83c8c862e73b210c204bd2c5e54b5, size 51557138 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.97. Since Windows 1.0.96: new Hiroyasu CQ-7373 experimental driver; inline channel-field editing from the channel table; BTECH UV-PRO channel numbering 1-30; and Retevis MA1-A9305B scan-list editing. Bundled Python 3.13.15; CHIRP f28d9202; 101 NewChirp driver files; driver gate ok with 92 IDs, 680 models across 77 vendors; five PDFs; no bytecode caches. Flutter analyze clean; Quick write suite 3/3; full Flutter suite 298 passed with five established Windows-only harness failures (the one CS750 timeout passed in isolation); full Python suite ran 1131 tests with the five established Windows temp-file permission errors, two Windows path-separator assertions, one confirmed Windows CRLF test-fixture error in the Icom ID-5200 test, and eight platform/fixture skips; app launch smoke passed.",
+  "event_type": "created",
+  "external_ref": "desktop:d48d178fd",
+  "item": "w-20261219-65c0",
+  "occurred_at": "2026-12-19",
+  "summary": "Windows 1.0.97 published (CQ-7373, inline editing, UV-PRO numbering)"
+}
