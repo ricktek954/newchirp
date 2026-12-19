@@ -8,6 +8,31 @@ release requirements.
 
 ## Resume here
 
+- Windows `1.0.98` is live from source commit `fea29a3ec`. The unsigned
+  installer is `build/NewChirp-Installer-1.0.98.exe`, size `51,562,602` bytes,
+  SHA-256
+  `6c7cf3e2976ac8cfd58199e96a80b5248ed9a9066a61aff71643833b524aecfc`.
+  Installer metadata is `1.0.98.0` / `1.0.98`; the release app reports
+  `1.0.98+98`, and the AOT binary contains `1.0.98`. Since Windows 1.0.97,
+  this release adds the Baofeng UV-25 Plus profile, blocks IC-41S transmit on
+  UHF CB 22/23 and 61-63, names the reported TD-H8/TD-H9 variant, refuses
+  folders and document packages when opening a channel file, starts block
+  paste at the selected block's first row, graduates Retevis RT97L GMRS to
+  supported, and clarifies UV-17 held-low/line-noise, DM-32UV mid-page
+  dropout, AnyTone 778UV echo-only PROGRAM (now retried), nicFW950 silence,
+  and AnyTone wrong-model messages. The bundle contains Python `3.13.15`,
+  CHIRP `f28d9202`, 102 `newchirp_*.py` files, no NewChirp modules under
+  `chirp\drivers`, no Python bytecode caches, all five frequency-reference
+  PDFs, and a passing driver gate with 93 NewChirp IDs, 681 models across 77
+  vendors, and zero problems. App launch smoke passed. `flutter analyze lib
+  test` is clean; the Quick write suite passed 3/3; the full Flutter suite
+  passed 303 tests with the five established Windows-only harness failures;
+  and the full Python suite ran 1155 tests with the five established Windows
+  temp-file permission errors, two Windows path-separator assertions, one
+  confirmed Windows CRLF test-fixture error in the Icom ID-5200 test, and
+  eight platform/fixture skips. Server, public-download, and local SHA-256
+  matched; the public download returned HTTP 200; and the Windows platform
+  manifest reports `1.0.98`. Ledger item: `w-20261219-2a6d`.
 - Windows `1.0.97` is live from source commit `d48d178fd`. The unsigned
   installer is `build/NewChirp-Installer-1.0.97.exe`, size `51,557,138` bytes,
   SHA-256
@@ -2617,8 +2642,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.97+97` (macOS `1.0.97`; Windows `1.0.97`;
-  Linux `1.0.97`)
+- Checked-out source version: `1.0.98+98` (macOS `1.0.98`; Windows `1.0.98`;
+  Linux `1.0.98`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -2632,9 +2657,21 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.97 |
-| Windows | 1.0.97 |
-| Linux | 1.0.97 |
+| macOS | 1.0.98 |
+| Windows | 1.0.98 |
+| Linux | 1.0.98 |
+
+Windows `1.0.98` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.98.exe`
+- Size: `51,562,602` bytes
+- SHA-256:
+  `6c7cf3e2976ac8cfd58199e96a80b5248ed9a9066a61aff71643833b524aecfc`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.98`
 
 Windows `1.0.97` artifact:
 
