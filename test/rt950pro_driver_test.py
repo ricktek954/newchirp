@@ -73,6 +73,7 @@ class FakeRT950ProSerial:
         self.model = b"RT-950"
         self.encryption_symbol = b"    "
         self.withhold_acks = {}      # address -> number of ACKs to drop
+        self.discard_writes = False  # ACK blocks but keep nothing
 
     def reset_input_buffer(self):
         self.responses.clear()
@@ -109,8 +110,9 @@ class FakeRT950ProSerial:
                 self.withhold_acks[address] -= 1
                 return
             store = self.memory if data[0] == 0x57 else self.aprs
-            store[address:address + 128] = _scramble(
-                data[4:], self.encryption_symbol)
+            if not self.discard_writes:
+                store[address:address + 128] = _scramble(
+                    data[4:], self.encryption_symbol)
             self.responses.append(b"\x06")
 
     def read(self, size):
@@ -358,6 +360,39 @@ class RT950ProDriverTest(unittest.TestCase):
         with self.assertRaisesRegex(errors.RadioError, "Read the radio"):
             legacy.set_memory(legacy.get_memory(1))
         self.assertTrue(legacy.get_memory(970).empty)
+
+    def test_write_reads_the_channels_back(self):
+        serial = FakeRT950ProSerial(self._radio_memory())
+        radio = self._radio(serial)
+        radio.sync_in()
+        mem = radio.get_memory(2)
+        mem.name = "CHECKED"
+        radio.set_memory(mem)
+        serial.writes.clear()
+        with mock.patch.object(self.pro._BASE, "POST_WRITE_SETTLE", 0):
+            radio.sync_out()
+        handshakes = [w for w in serial.writes if w == b"PROGRAMBT9000U"]
+        self.assertEqual(len(handshakes), 2)
+        reads = [w for w in serial.writes
+                 if len(w) == 4 and w[0] == 0x52 and w[1] < 0x7C]
+        self.assertEqual(len(reads), 248)        # 0x0000-0x7BFF
+        self.assertEqual(serial.writes[-1], b"E")
+
+    def test_acknowledged_write_the_radio_did_not_keep_is_reported(self):
+        # Mailbox UIDs 1573/1579: two writes said "completed" but the owner
+        # saw none of the channels on the radio.
+        from chirp import errors
+        serial = FakeRT950ProSerial(self._radio_memory())
+        radio = self._radio(serial)
+        radio.sync_in()
+        mem = radio.get_memory(1)
+        mem.name = "LOST"
+        radio.set_memory(mem)
+        serial.discard_writes = True
+        with mock.patch.object(self.pro._BASE, "POST_WRITE_SETTLE", 0):
+            with self.assertRaisesRegex(
+                    errors.RadioError, "channel 1 unchanged.*did not keep"):
+                radio.sync_out()
 
     def test_write_resends_unacknowledged_blocks_then_stops(self):
         from chirp import errors
