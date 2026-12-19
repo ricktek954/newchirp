@@ -8,6 +8,32 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.98` is live from source commit `47efc2bb4`. Since `1.0.97`
+  it adds the experimental Hiroyasu CQ-7373 read/write driver, inline
+  channel-field editing from the channel table, Retevis MA1 A9305B
+  scan-list editing, BTECH UV-PRO channel numbering 1-30, and the Baofeng
+  UV-25 Plus profile; prevents IC-41S transmit on UHF CB 22/23 and 61-63;
+  names reported TD-H8/TD-H9 G4 variants; explains UV-17 family held-low
+  handshakes; refuses folders and document packages when opening channel
+  files; starts Paste at the first row of a selected block; improves
+  DM-32UV, AnyTone 778UV, nicFW950, and wrong-model error messages; and
+  graduates RT97L GMRS out of Experimental. Verification: analyzer clean;
+  all 308 Flutter tests passed in a full serial run with the bundled Python
+  3.13 runtime; 1155 bundled Python tests passed with five fixture-dependent
+  skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the bundle-driver gate loaded
+  681 models across 77 vendors with zero problems and preserved all 93
+  NewChirp IDs; all four packages embed version `1.0.98` and CHIRP
+  `f28d9202`, contain Python `3.13.15`, `libusb-1.0.so.0`, 102 driver
+  modules in the dedicated folder, no NewChirp modules under
+  `chirp/drivers`, and no GLVND/EGL/GLES loaders; DEB, RPM, and AppImage
+  Xvfb smoke tests and AppImage host launches under Wayland and X11 passed;
+  local, server, and public SHA-256 values matched; production secrets
+  passed before and after upload; all public downloads returned HTTP 200;
+  and the Linux platform manifest reports `1.0.98`. Package SHA-256 values:
+  `3d31dadb10c21cbff40993f2b336671b65399d6e5657b69bfdfa77b3e06ea102`,
+  `1ae8bd230cf64139a532e6d85dfeb6291062f2ffaedf2f5c599567d2d53770c2`,
+  `665eaf682c8ce1b3c089dc5206037de5afa0d465d2cc4aa5676932646e39f8b4`,
+  and `97e1bb114de13eeca574aa659e72f5cec22b475e828d83ad2c297782075aa6d3`.
 - Linux `1.0.97` is live from source commit `8afa979b9`. Since `1.0.96`
   it adds experimental writes for Abbree AR-8118, Baofeng UV-32 WaveX 9.0,
   Quansheng UV-K5 F4HWN v4.x and UV-K10 Pro, KSUN UV-K60 Plus, Moonraker
@@ -2802,6 +2828,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.98` artifact source commit: `47efc2bb4`
 - Linux `1.0.97` artifact source commit: `8afa979b9`
 - Linux `1.0.96` artifact source commit: `06206a534`
 - Linux `1.0.95` artifact source commit: `f4e9153a8`
@@ -2833,7 +2860,7 @@ Session tools:
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
 - Checked-out source version: `1.0.98+98` (macOS `1.0.98`; Windows `1.0.97`;
-  Linux `1.0.97`)
+  Linux `1.0.98`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -2849,7 +2876,7 @@ Latest public artifacts reported by
 |---|---:|
 | macOS | 1.0.98 |
 | Windows | 1.0.97 |
-| Linux | 1.0.97 |
+| Linux | 1.0.98 |
 
 Windows `1.0.97` artifact:
 
