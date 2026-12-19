@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:52:36Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: l10n/app_localizations_fr/channelIssuesDoubleClick
 language: dart
 ---
@@ -24,7 +24,7 @@ StringchannelIssuesDoubleClick(String issues)
 ```
 
 ## Source
-Lines 2530–2530 in `l10n/app_localizations_fr.dart`
+Lines 2535–2535 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

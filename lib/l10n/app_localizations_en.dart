@@ -1580,6 +1580,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiRefreshingRadioCatalog => 'Refreshing radio catalog…';
 
   @override
+  String uiNotAChannelFile(String name) {
+    return '“$name” is not a channel file NewChirp can open. Choose a CHIRP image (.img), a CHIRP CSV file (.csv), or another radio file listed in the Open dialog.';
+  }
+
+  @override
   String get uiThisChirpImage => 'this CHIRP image';
 
   @override
@@ -2528,4 +2533,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String repeaterNotCompatible(String issues) {
     return 'Not compatible: $issues';
   }
+
+  @override
+  String get quickSetPower => 'Set power';
+
+  @override
+  String get quickSetMode => 'Set mode';
+
+  @override
+  String get quickSetDuplex => 'Set duplex';
+
+  @override
+  String get quickSetToneMode => 'Set tone mode';
+
+  @override
+  String get quickSetScan => 'Set scan';
+
+  @override
+  String quickSetSelected(String field, int count) {
+    return '$field on $count channels';
+  }
+
+  @override
+  String get quickSetRejectedTitle => 'Change not applied';
+
+  @override
+  String get inlineEditName => 'Edit name in row';
+
+  @override
+  String get inlineEditFrequency => 'Edit RX frequency in row';
+
+  @override
+  String get inlineEditOffset => 'Edit offset / TX frequency in row';
+
+  @override
+  String get inlineEditNumber =>
+      'Enter a number in MHz, for example 146.520000.';
+
+  @override
+  String get rowEditTooltip =>
+      'Double-click to edit channel. F2 or Enter edits the name in the row; right-click to set power, mode and more.';
 }

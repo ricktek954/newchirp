@@ -59,6 +59,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-3ad0 bug | hardware_tested | normal:** Channel marked in use with an erased (all FF) record cannot be decoded
   Linux 1.0.88: every read reports 'Some channels couldn't be decoded' for channel 200 (unknown ctcss tone value: ff); the whole record is 0xFF but its occupied bit is set, likely from a supply-voltage drop at the end of an earlier write. The bridge protects the slot, so it cannot be reprogrammed.
   Source: `email` mailbox UID 1289
+- **#w-20261219-e157 bug | fix_committed | normal:** Linux ttyACM0: PROGRAM got noise + echo and no QX 06; radio hung mid-read
+  1.0.97 Debian: caret noise + echoed PROGRAM, no QX 06 (1576); read stopped mid-way at block 0x3030 (1577); radio stuck in PC mode, echo only (1578). Trace mislabelled good 26-byte blocks (4 echo + 22) as incomplete.
+  Source: `mail` mailbox UIDs 1576-1578
 
 ### AT-D168UV
 
@@ -83,6 +86,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-24b4 bug | awaiting_user | normal:** No answer to PROGRAM on Windows COM9
   Windows 10 (19045), 1.0.71, COM9: read stopped at 'Radio returned 0 of 3 bytes while entering program mode'; trace shows PROGRAM and END with no response at all, so the radio never saw the command. Same session as QDMR (PROGRAM -> QX06 at 115200). Likely port/cable/GD virtual COM driver; first desktop read attempt of this experimental read-only driver.
   Source: `email triage 2026-11-24` INBOX:971
+- **#w-20261219-7fa4 bug | fix_committed | normal:** D578UV read with the D878UVII model: error did not name the model to choose
+  ID reply D578UV V111; message said only 'expected D878UVII family'.
+  Source: `mail` mailbox UID 1572
 - **#w-20261123-2772 new_driver | experimental | normal:** Support the AT-D878UVII Plus (read-only first)
   Forum feature request (topic 'Can you configure a connection to Anytone AT-D878UVII PLUS', 2026-11-21). Owner tried the AT-D578UVIII Plus profile: the radio rebooted harmlessly (driver refuses non-D578 model IDs and leaves PC mode). Same AnyTone serial protocol; different memory map. Plan: official D878UVII Plus CPS REA cross-checked with QDMR's D878UV2 codeplug; read-only driver, website catalog entry and Web Programmer profile.
   Source: `forum` forum:878UVII-feature-request-2026-11-21
@@ -230,6 +236,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261217-4eff bug | fix_committed | normal:** Write stops: 'Bank 3 is no longer available' when the last zone's only channel is moved or deleted
   macOS 1.0.94, DM32.NRFB.01.050: image has zones HAM Repeaters and Repeaters (ch 19 only); clearing slot 19 removes the zone, then the unchanged spare 'New zone' entry 3 is missing in apply_mapping_payload.
   Source: `email` mailbox:UID 1525
+- **#w-20261219-8d19 bug | fix_committed | normal:** NRF.01.049 on macOS: radio stops mid flash page, then silent; reported as CH340 corruption
+  UIDs 1549/1550 (072000/073000, 4076-4085 of 4102 bytes) and 1558 (00b000 during write). Header intact, so not bit corruption; retries heard nothing.
+  Source: `mail` mailbox UIDs 1549, 1550, 1558
 - **#24 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS. Read: Stock CHIRP driver; receive-only airband accepted. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:48
@@ -288,6 +297,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Windows 10 (19045), 1.0.72, COM1: no reply to PROGRAMBFNOR. COM1 is normally a built-in or virtual serial port, not a USB programming cable.
   Source: `email triage 2026-11-25` INBOX:982
 
+### UV-25 Plus
+
+- **#w-20261218-7e5d new_driver | experimental | normal:** UV-25 Plus read as UV-25: PROGRAMBFNORMALU answered 00
+  UV-25 Plus is a UV-17Pro GPS family radio (CPS model UV25PRO), not CHIRP's UV-25. New CPS-derived profile Baofeng_UV-25Plus.
+  Source: `mail` mailbox UID 1564
+
 ### UV-29 Pro
 
 - **#w-20261211-407a bug | awaiting_user | normal:** No reply to PROGRAMCOLOR on COM4
@@ -323,6 +338,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261216-8dc3 bug | fix_committed | normal:** Handshake answered with status text '#st m=0 f=00dda248 rssi='
   Windows 1.0.94 COM15: four PROGRAMCOLOR tries without ACK, fifth got a text status line (145.250 MHz). Not stock UV-32 behaviour: other device or modified firmware.
   Source: `email` mailbox:UID 1481
+- **#w-20261219-b9bf bug | fix_committed | normal:** PROGRAMCOLORPROU answered by 3 stray bytes (00 ff 02...) shown as 'Unexpected response'
+  macOS 1.0.97, port had just read a DM-32UV; five attempts drew 3 varying bytes, never 0x06.
+  Source: `mail` mailbox UID 1558
 
 ### UV-32 (WaveX firmware)
 
@@ -388,6 +406,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-87c9 bug | fix_committed | normal:** PROGRAMCOLORPROU answered 'P' (echoed command); stock stops as 'Unexpected response'
   Windows 1.0.70 COM5 (same cable/port read a UV-5RM fine) and macOS 1.0.70: the first handshake byte was 0x50, the start of the echoed PROGRAMCOLORPROU. CPS v1.0.7 HandShake reads byte by byte, ignores non-ACK bytes and resends every 1 s up to 5 times; stock CHIRP reads one byte and aborts. Likely plug not fully seated on the Mini.
   Source: `email INBOX:948/950`
+- **#w-20261218-00a3 bug | fix_committed | normal:** Fragment then all-00 handshake replies shown as 'Unexpected response'
+  Firmware v0.05 / HW v1.7, FTDI cable, macOS 1.0.97: each PROGRAMCOLORPROU drew a 16-byte fragment then only 00 (line held low). Connection problem; message now explains plug/power. Mini CPS v1.0.7 unchanged.
+  Source: `mail` mailbox UID 1563
 
 ### UV-5R Plus
 
@@ -409,6 +430,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#29 maintenance | experimental | normal:** Current driver status
   Transport: UV-17-family serial, 115200 8N1 + DTR/RTS. Read: OEM-style handshake retry; stock channel decode. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:53
+
+### UV-5RM
+
+- **#w-20261218-fbb8 bug | awaiting_user | high:** iOS TD-BL-1 upload loses channels 3-4 of every block, stalls at block 259/265
+  iOS 1.0.24 (35) via TIDRADIO TD-BL-1: each 132-byte write block sent as one BLE write; radio keeps only ~first 64 bytes (channels 1-2 of each 4), replies 06 + garbled echo, then desyncs (06 06) and stops at block 259. ODMaster uploads fine.
+  Source: `mail` mailbox UID 1546, 1547
 
 ### UV-5RM Plus
 
@@ -512,7 +539,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261214-36a3 enhancement | open | low:** Edit channel-group names; read/write every group in one operation
   Reporter requests (UID 1452). Current live driver works one channel group at a time.
   Source: `email` mailbox:UID 1452
-- **#w-20261217-9a3f enhancement | open | normal:** Show UV-PRO channels as 1-30 to match the BTECH app
+- **#w-20261217-9a3f enhancement | fix_committed | normal:** Show UV-PRO channels as 1-30 to match the BTECH app
   Source: `email` Sent:929
 - **#w-20261217-7026 enhancement | open | normal:** Copy channels from Frequency Reference lists into a channel group
   Source: `email` Sent:1000
@@ -540,7 +567,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### CQ7373
 
-- **#w-20261217-92f0 new_driver | open | normal:** Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
+- **#w-20261217-92f0 new_driver | fix_committed | normal:** Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
   Source: `email` Sent:222
 
 ### IC-980Pro
@@ -560,6 +587,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1479
 - **#w-20261217-0527 enhancement | fix_committed | normal:** Enable IC-41S write (CS-41S write capture analysed)
   Source: `email` Sent:973
+- **#w-20261218-468f enhancement | fix_committed | high:** Never enable transmit on UHF CB 22/23 or 61-63
+  Owner: 61-63 (476.9375/.9625/.9875) must be TX-inhibited like 22/23. Driver now writes any channel transmitting there as TX off and warns.
+  Source: `mail` mailbox UID 1536
+- **#w-20261218-d672 enhancement | open | normal:** Scan groups (Open/Group/Priority) and repeater bitmask
+  Owner sent a proposed map: 0x0D60/0x0D72/0x0D84 18-byte bitmasks, 0x0D96 repeater bitmask, labels at 0x15E8. Source is Gemini output, unverified; needs CS-41S or backup evidence.
+  Source: `mail` mailbox UID 1536
 - **#58 maintenance | experimental | normal:** Current driver status
   Transport: Legacy Icom clone serial, 9600 8N1. Read: Yes, hardware pending. Write: Yes, experimental. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:82
@@ -814,6 +847,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: UV-K5 framed serial, 38400 8N1. Read: Stock UV-K5-family profile. Write: Stock UV-K5-family policy. Settings: Stock UV-K5-family policy. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:44
 
+### UV125D
+
+- **#w-20261219-e766 new_driver | open | low:** KSUN UV125D support question
+  Source: `mail` mailbox UID 1567
+
 ## Midland
 
 ### MXT295
@@ -831,6 +869,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `forum` forum:Programming Moonraker Metis (2026-11-30)
 
 ## Motorola
+
+### GR1225
+
+- **#w-20261219-86d4 new_driver | open | low:** Motorola GR1225 repeater support request
+  Repeater programmed by Motorola's own software; likely out of scope.
+  Source: `mail` mailbox UID 1562
 
 ### MOTOTRBO R7
 
@@ -871,6 +915,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261128-2bb1 bug | released | normal:** CSV with every line wrapped in quotes rejected as having no Frequency column
   Windows 1.0.66: a GMRS-provided CHIRP.csv failed with "no Frequency column (columns found: Location,Name,Frequency,...)". The columns are listed without spaces, so the whole header was one quoted cell: the file has each line wrapped in quotes (a spreadsheet that kept each line in column A). Decode now re-splits one-field rows.
   Source: `email` mailbox:UID 1084
+- **#w-20261218-475f bug | fix_committed | normal:** Opening a Pages document shows '[Errno 21] Is a directory'
+  macOS document packages (folders) chosen in Open reached the bridge. Now refused up front with a plain message. User-side file choice.
+  Source: `mail` mailbox UID 1553
+- **#w-20261219-b907 bug | fix_committed | normal:** Right-click Paste on a selected block pasted at the clicked row, not the block's first row
+  RT97L owner selected 1-3, right-clicked 3, Paste put channels in 3-5.
+  Source: `mail` mailbox UID 1562
 - **#w-20261120-393e enhancement | fix_committed | normal:** Collapsible Channel Library summary cards
   UV-32 owner asked to collapse the Channels / Scan enabled / Needs attention cards to see more channels.
   Source: `email` INBOX:834
@@ -899,6 +949,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` Sent:57
 - **#w-20261217-ccfa enhancement | open | normal:** Bluetooth programming on desktop (Windows/macOS/Linux)
   Source: `email` Sent:452
+- **#w-20261219-9d0d enhancement | open | normal:** Save and reopen a full radio image (.img: channels + settings) from the main window
+  Linux 1.0.97 user with two models wants to keep confirmed settings and roll back; Save writes CSV only; the image is only reachable from the bug report.
+  Source: `mail` mailbox UID 1570
 - **#w-20261217-9490 maintenance | open | normal:** Native C/C++ radio bridge without the Python runtime
   Source: `email` Sent:40
 
@@ -1134,6 +1187,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261217-7bb8 release | released | normal:** macOS 1.0.95 published (KT-8900D power, TD-H9 AM, IC-7100 DV, DM-32UV zones, FTX-1 post-write, VX-5 early key, TK-863G, RadioReference CSV)
   Universal signed, notarized and stapled DMG from source commit 18fd6d349. Notarization 13ec490e-d9b6-476c-b78a-6a5684f0aa55; SHA-256 8efb276fd3820b3a66a1b6836f80c08168b004f2b080455690bd95f42977b1c1, 84009879 bytes; local, server and public hashes match; API reports 1.0.95. check_bundle_drivers -B ok on arm64 and x64 (76 vendors); Gatekeeper accepted DMG and mounted app; 299 Flutter tests, 972 Python tests.
   Source: `release` desktop:18fd6d349
+- **#w-20261217-5fb0 release | released | normal:** macOS 1.0.96 published (roadmap drivers: UV-K10 Pro write/.dat, F4HWN 4.x, UV-K60 Plus, Metis, RT97L GMRS, D168UV, RT-950, HD2, ID-5200, NR40, UV-32 WaveX, IC-41S write, AR-8118/IC-980Pro, TK-350/359)
+  Universal signed, notarized and stapled DMG from source commit e985c164b. Notarization 593bc195-a9a1-4fe9-a7c3-e4c228c8b340; SHA-256 3114598c50228a789bd463abb9ac4b65b82b759b2fdd69bbc6eda63bd6457078, 84116193 bytes; local, server and public hashes match; API reports 1.0.96. check_bundle_drivers -B ok on arm64 and x64 (77 vendors, 679 models); Gatekeeper accepted DMG and mounted app; 1093+ Python tests and the Flutter suite passed on the merged tree.
+  Source: `release` desktop:e985c164b
+- **#w-20261217-3882 release | released | normal:** macOS 1.0.97 published (UV-PRO 1-30 numbering, in-row channel editing, MA1 scan-list editing, Hiroyasu CQ-7373)
+  Universal signed, notarized and stapled DMG from source commit 3d2dfcda0. Notarization 7a3c4c25-1a2f-4e8c-9be9-c887499f0f00; SHA-256 2bc2228fadb913200c700bfb6832527eec088b37fc82e4cf61bf935a8364b8a6, 84146371 bytes; local and server hashes match; API reports 1.0.97. check_bundle_drivers -B ok on arm64 and x64 (77 vendors, 680 models); Gatekeeper accepted the DMG; Flutter suite and merged Python tests passed.
+  Source: `release` desktop:3d2dfcda0
 
 ### Upstream CHIRP
 
@@ -1158,7 +1217,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261125-daa3 bug | fix_committed | high:** myGMRS sign-in returns 503: server credentials missing
   Desktop 1.0.72 report: Sign in to myGMRS shows 503 'not configured'. Live /api/mygmrs/oauth/start answers 503. /opt/newchirp/.env.mygmrs is missing and the running process (restarted 2026-11-20 15:29 EST) has empty MYGMRS_CLIENT_ID/SECRET. Newest backup holding the file: /root/newchirp-before-shirt-20261112111101.tgz.
   Source: `email triage 2026-11-25` INBOX:983
-- **#w-20261217-dad3 enhancement | open | normal:** Public change log / release notes page
+- **#w-20261217-dad3 enhancement | closed | normal:** Public change log / release notes page
   Source: `email` Sent:868
 
 ### Windows desktop
@@ -1178,6 +1237,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261214-4d21 release | released | normal:** Windows 1.0.94 published (FTX-1, UV-PRO, write banner)
   Unsigned Inno Setup installer built from desktop commit 6c3f2d1c2. Artifact SHA-256 d0a9f4eef9c9278089ec5a0fd7be6977441a216cc3057ddf4b6f6a9b95064e9c, size 51488127 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.94. Since Windows 1.0.93: FTX-1 stops copying the VFO into memories with AM and keeps every radio mode code; UV-PRO ignores the radio-set flag on read-back; the write banner closes. Bundled Python 3.13.15; CHIRP f28d9202; 92 NewChirp driver files; driver gate ok with 84 IDs, 670 models across 76 vendors; five PDFs; no bytecode caches. Flutter analyze clean; Quick write suite 3/3; full Flutter suite 293 passed with five established Windows-only harness failures; full Python suite ran 914 tests with five Windows temp-file permission errors, two Windows path-separator assertions, and four fixture skips; app launch smoke passed.
   Source: `release` desktop:6c3f2d1c2
+- **#w-20261217-172b release | released | normal:** Windows 1.0.96 published (expanded driver support and fixes)
+  Unsigned Inno Setup installer built from desktop commit 7b01ce6de. Artifact SHA-256 3d6096b5cb5e10b02a8e455ab51349185725171e63e395081d8ab0aa6f8fae48, size 51536087 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.96. Since Windows 1.0.94: expanded experimental driver support and fixes including Icom ID-5200, Ailunce HD2, Retevis NR40, Abbree AR-8118/IC-980Pro, Baofeng UV-32 WaveX, Quansheng UV-K5 F4HWN 4, IC-41S write, TK-350/TK-359 tone and add/delete/rename TX-off support, RT-950 write, QYT KT-8900D power levels, and TYT UVF8D ACK handling. Bundled Python 3.13.15; CHIRP f28d9202; 100 NewChirp driver files; driver gate ok with 91 IDs, 679 models across 77 vendors; five PDFs; no bytecode caches. Flutter analyze clean; Quick write suite 3/3; full Flutter suite 295 passed with five established Windows-only harness failures; full Python suite ran 1107 tests with the five established Windows temp-file permission errors, two Windows path-separator assertions, one confirmed Windows CRLF test-fixture error in the Icom ID-5200 test, and eight platform/fixture skips; app launch smoke passed.
+  Source: `release` desktop:7b01ce6de
+- **#w-20261219-65c0 release | released | normal:** Windows 1.0.97 published (CQ-7373, inline editing, UV-PRO numbering)
+  Unsigned Inno Setup installer built from desktop commit d48d178fd. Artifact SHA-256 8cdd5d24ceef15ee4354ac3f727e593565b83c8c862e73b210c204bd2c5e54b5, size 51557138 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.97. Since Windows 1.0.96: new Hiroyasu CQ-7373 experimental driver; inline channel-field editing from the channel table; BTECH UV-PRO channel numbering 1-30; and Retevis MA1-A9305B scan-list editing. Bundled Python 3.13.15; CHIRP f28d9202; 101 NewChirp driver files; driver gate ok with 92 IDs, 680 models across 77 vendors; five PDFs; no bytecode caches. Flutter analyze clean; Quick write suite 3/3; full Flutter suite 298 passed with five established Windows-only harness failures (the one CS750 timeout passed in isolation); full Python suite ran 1131 tests with the five established Windows temp-file permission errors, two Windows path-separator assertions, one confirmed Windows CRLF test-fixture error in the Icom ID-5200 test, and eight platform/fixture skips; app launch smoke passed.
+  Source: `release` desktop:d48d178fd
 
 ## Pxton
 
@@ -1470,7 +1535,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261205-f0e0 bug | released | normal:** Every channel shown as Skip; radio scans by OEM scan lists
   Owner compared NewChirp 1.0.84 with the CPS: all channels Skip, CPS ScanList1 holds ch40-45. CPS clears the 0x11A0/0xB680 bit for used channels (set = empty/skip); driver read it inverted. Scan lists at 0xAC00, per-channel u16 mask at 0xB700. CSV showed High power on ch1-22 (likely pre-fix export). Image offered only via Drive link.
   Source: `email` mailbox:UID 1260
-- **#w-20261217-1d9d enhancement | open | normal:** Edit scan-list membership (ScanList1..n)
+- **#w-20261217-1d9d enhancement | fix_committed | normal:** Edit scan-list membership (ScanList1..n)
   Source: `email` Sent:838
 - **#63 maintenance | experimental | normal:** Current driver status
   Transport: TYT addressed blocks, 9600 then 57600 8N1. Read: 1,000 channels. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
@@ -1517,6 +1582,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Owner programmed two GM-30 Plus; RA89R not found (RA89 is). Asked to try RA89 and send a report. Also asked whether RepeaterBook channels carry offsets/tones.
   Source: `email` mailbox:UID 1416
 
+### RB38V
+
+- **#w-20261219-783c new_driver | open | normal:** Retevis RB38V support request
+  Source: `mail` mailbox UID 1562
+
 ### RT22
 
 - **#w-20261121-badb bug | pending_validation | normal:** Newer (2025+) RT22 units fail identification
@@ -1543,7 +1613,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### RT97L GMRS
 
-- **#99 new_driver | fix_committed | high:** RT97L GMRS needs its own programming protocol
+- **#w-20261219-b9fe enhancement | open | low:** Edit RT97L GMRS repeater menu settings like the OEM software
+  Source: `mail` mailbox UID 1562
+- **#99 new_driver | hardware_tested | high:** RT97L GMRS needs its own programming protocol
   Windows 1.0.58: RT97L driver gets no ACK even after STX wake-up. Reporter says the GMRS RT97L uses different OEM software and the standard RT97L Custom software cannot connect either. Reporter uploaded the GMRS programming software and a 2048-byte data file through the site file drop.
   Source: `email` INBOX:786; file drops 9-11
 
@@ -1619,6 +1691,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261217-9ad5 bug | fix_committed | normal:** Airband channels set to AM receive FM: per-channel RX modulation byte not written
   Windows 1.0.94: OEM CPS RxModel = byte 15 & 3 (FM/AM); stock tdh8 shows 108-136 MHz as AM and writes narrow FM. Image: ch 49-50 have the AM bit, ch 51-59 written by NewChirp do not.
   Source: `email` mailbox:UID 1533
+- **#w-20261218-e9e7 bug | fix_committed | normal:** Plain TD-H9 read as TD-H9-HAM: bare 'Unsupported model'
+  Radio answered TDH9 ff ff ff 'N' (plain TD-H9, firmware ver 32) with TD-H9-HAM selected. User-side model choice; message now names the right model.
+  Source: `mail` mailbox UID 1556
 - **#w-20261124-dfcb new_driver | hardware_tested | normal:** TD-H9 identity TDH9 is unsupported
   macOS 1.0.70 with TD-H8 G4 selected: PVOJH\x1c\x14 -> 06, 02 -> 'TDH9\xff\xff\xffN', then 'Unsupported model'. ODMaster 2.6.4 IndexFragment reads TD-H9 with H8ReadUtil (same as TD-H8/TD-H3); its per-model map comes from the public readProtocol service (not bundled). Next: fetch the TD-H9 read/write templates and compare with the G4 map.
   Source: `email INBOX:949`

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 19:20:24",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:9d6a57933",
+  "item": "w-20261217-9a3f",
+  "occurred_at": "2026-12-17",
+  "summary": "Channels shown 1-30 (memory N = radio index N-1 on the wire only); live snapshots carry a numbering marker and unmarked 0-29 snapshots, Undo backups and tab restores open one slot up. Driver SHA-256 fd6d1833...6522. Old CSV library files stay 0-29 (documented limitation)."
+}

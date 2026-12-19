@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:14:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: main/bulkChannelDraftChanged
 language: dart
 ---
@@ -30,7 +30,7 @@ bool_bulkChannelDraftChanged(RadioChannel initial, RadioChannel draft)
 True when the bulk-edit draft differs from the starting values in any field.
 
 ## Source
-Lines 1063–1063 in `main.dart`
+Lines 1177–1177 in `main.dart`
 
 ## Relationships
 

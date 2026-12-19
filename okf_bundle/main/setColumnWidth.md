@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:14:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: main/setColumnWidth
 language: dart
 ---
@@ -30,7 +30,7 @@ void_setColumnWidth(String id, double width)
 Sets one column's width (saved for next launch).
 
 ## Source
-Lines 1894–1894 in `main.dart`
+Lines 2008–2008 in `main.dart`
 
 ## Relationships
 

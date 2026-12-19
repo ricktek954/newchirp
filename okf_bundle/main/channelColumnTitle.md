@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:14:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: main/channelColumnTitle
 language: dart
 ---
@@ -30,7 +30,7 @@ String_channelColumnTitle(AppLocalizations l10n, _ChannelColumn column)
 Column ids stay English: saved column layouts and filters key on them.
 
 ## Source
-Lines 12205–12205 in `main.dart`
+Lines 12341–12341 in `main.dart`
 
 ## Relationships
 

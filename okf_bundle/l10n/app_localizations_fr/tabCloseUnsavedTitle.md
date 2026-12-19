@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:52:36Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: l10n/app_localizations_fr/tabCloseUnsavedTitle
 language: dart
 ---
@@ -24,7 +24,7 @@ StringtabCloseUnsavedTitle(String name)
 ```
 
 ## Source
-Lines 2408–2408 in `l10n/app_localizations_fr.dart`
+Lines 2413–2413 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-19 10:06:52",
+  "details": "",
+  "event_type": "email",
+  "external_ref": "mail:<179767474701.2498.17707043332979762139@newchirp.net>",
+  "item": "w-20261219-e157",
+  "occurred_at": "2026-12-19",
+  "summary": "Told owner to remove DC power when hung; asked for fuser/ModemManager/brltty output"
+}

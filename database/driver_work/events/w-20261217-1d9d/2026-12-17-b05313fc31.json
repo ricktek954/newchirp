@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 19:23:03",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:4d5850223",
+  "item": "w-20261217-1d9d",
+  "occurred_at": "2026-12-17",
+  "summary": "ScanList 1-10 membership editable as per-channel booleans; writes only list member slots 0-99, preserves names and 0xB700; full list refused before any change; offline-tested, not hardware-confirmed"
+}

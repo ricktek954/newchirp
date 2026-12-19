@@ -425,12 +425,52 @@ class IcomIC41SDriverTest(unittest.TestCase):
                          0x80000000 | 476950000)
         self.assertEqual(struct.unpack("<H", raw[20:22])[0], 0x48)
 
+        # Transmit can be turned back on for an ordinary channel.
+        memory.freq = 476425000
         memory.duplex = ""
         memory.skip = ""
         radio.set_memory(memory)
         raw = radio._mmap[radio._channel_start:radio._channel_start + 22]
-        self.assertEqual(struct.unpack(">I", raw[4:8])[0], 476950000)
+        self.assertEqual(struct.unpack(">I", raw[4:8])[0], 476425000)
         self.assertEqual(struct.unpack("<H", raw[20:22])[0], 0x58)
+
+    def test_transmit_stays_inhibited_on_channels_22_23_and_61_to_63(self):
+        from chirp import chirp_common
+
+        for freq, channel in [(476950000, "22"), (476975000, "23"),
+                              (476937500, "61"), (476962500, "62"),
+                              (476987500, "63")]:
+            with self.subTest(channel=channel):
+                radio = self._radio([_record(476425000, 476425000, "CH")])
+                memory = radio.get_memory(1)
+                memory.freq = freq
+                memory.duplex = ""
+                warnings = [p for p in radio.validate_memory(memory)
+                            if isinstance(p, chirp_common.ValidationWarning)]
+                self.assertTrue(any("channel %s" % channel in str(w)
+                                    for w in warnings), warnings)
+                radio.set_memory(memory)
+                raw = radio._mmap[
+                    radio._channel_start:radio._channel_start + 22]
+                self.assertEqual(struct.unpack(">I", raw[4:8])[0],
+                                 0x80000000 | freq)
+                self.assertEqual(radio.get_memory(1).duplex, "off")
+
+        # A repeater input split onto a forbidden channel is inhibited too.
+        radio = self._radio([_record(476425000, 476425000, "CH")])
+        memory = radio.get_memory(1)
+        memory.duplex = "split"
+        memory.offset = 476962500
+        radio.set_memory(memory)
+        raw = radio._mmap[radio._channel_start:radio._channel_start + 22]
+        self.assertTrue(struct.unpack(">I", raw[4:8])[0] & 0x80000000)
+
+        # Receive-only entries on those frequencies raise no warning.
+        memory = radio.get_memory(1)
+        memory.freq = 476950000
+        memory.duplex = "off"
+        self.assertFalse([p for p in radio.validate_memory(memory)
+                          if "not allowed" in str(p)])
 
     def test_rejects_setting_out_of_band_frequency(self):
         from chirp import chirp_common, errors

@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:52:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: l10n/app_localizations/occupiedBody
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{occupant} already uses channel {channel}. Choose how to place {moving}.'**
 
 ## Source
-Lines 3777–3777 in `l10n/app_localizations.dart`
+Lines 3783–3783 in `l10n/app_localizations.dart`
 
 ## Relationships
 

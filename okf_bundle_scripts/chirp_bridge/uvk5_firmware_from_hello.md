@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:13:08Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: chirp_bridge/uvk5_firmware_from_hello
 language: python
 ---
@@ -36,7 +36,7 @@ Decode the UV-K5 hello reply without trusting non-printable bytes.
 | `reply` | `—` | `—` |
 
 ## Source
-Lines 36–60 in `chirp_bridge.py`
+Lines 37–61 in `chirp_bridge.py`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:14:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: main/start
 language: dart
 ---
@@ -30,7 +30,7 @@ voidstart()
 Starts tracking window changes, beginning from the restored bounds.
 
 ## Source
-Lines 286–286 in `main.dart`
+Lines 287–287 in `main.dart`
 
 ## Relationships
 

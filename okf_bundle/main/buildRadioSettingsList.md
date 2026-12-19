@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:14:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: main/buildRadioSettingsList
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_buildRadioSettingsList({
 ```
 
 ## Source
-Lines 7985–7992 in `main.dart`
+Lines 8121–8128 in `main.dart`
 
 ## Relationships
 

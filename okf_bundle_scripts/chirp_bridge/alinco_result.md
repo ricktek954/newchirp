@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:13:08Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: chirp_bridge/alinco_result
 language: python
 ---
@@ -37,7 +37,7 @@ def _alinco_result(command_bytes, command, response)
 | `response` | `—` | `—` |
 
 ## Source
-Lines 278–298 in `chirp_bridge.py`
+Lines 279–299 in `chirp_bridge.py`
 
 ## Relationships
 

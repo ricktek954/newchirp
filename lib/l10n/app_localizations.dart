@@ -2768,6 +2768,12 @@ abstract class AppLocalizations {
   /// **'Refreshing radio catalog…'**
   String get uiRefreshingRadioCatalog;
 
+  /// No description provided for @uiNotAChannelFile.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” is not a channel file NewChirp can open. Choose a CHIRP image (.img), a CHIRP CSV file (.csv), or another radio file listed in the Open dialog.'**
+  String uiNotAChannelFile(String name);
+
   /// No description provided for @uiThisChirpImage.
   ///
   /// In en, this message translates to:
@@ -4123,6 +4129,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not compatible: {issues}'**
   String repeaterNotCompatible(String issues);
+
+  /// No description provided for @quickSetPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Set power'**
+  String get quickSetPower;
+
+  /// No description provided for @quickSetMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Set mode'**
+  String get quickSetMode;
+
+  /// No description provided for @quickSetDuplex.
+  ///
+  /// In en, this message translates to:
+  /// **'Set duplex'**
+  String get quickSetDuplex;
+
+  /// No description provided for @quickSetToneMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Set tone mode'**
+  String get quickSetToneMode;
+
+  /// No description provided for @quickSetScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Set scan'**
+  String get quickSetScan;
+
+  /// No description provided for @quickSetSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} on {count} channels'**
+  String quickSetSelected(String field, int count);
+
+  /// No description provided for @quickSetRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change not applied'**
+  String get quickSetRejectedTitle;
+
+  /// No description provided for @inlineEditName.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit name in row'**
+  String get inlineEditName;
+
+  /// No description provided for @inlineEditFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit RX frequency in row'**
+  String get inlineEditFrequency;
+
+  /// No description provided for @inlineEditOffset.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit offset / TX frequency in row'**
+  String get inlineEditOffset;
+
+  /// No description provided for @inlineEditNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number in MHz, for example 146.520000.'**
+  String get inlineEditNumber;
+
+  /// No description provided for @rowEditTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Double-click to edit channel. F2 or Enter edits the name in the row; right-click to set power, mode and more.'**
+  String get rowEditTooltip;
 }
 
 class _AppLocalizationsDelegate

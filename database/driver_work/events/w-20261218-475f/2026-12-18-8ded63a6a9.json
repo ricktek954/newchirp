@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-18 11:47:42",
+  "details": "macOS document packages (folders) chosen in Open reached the bridge. Now refused up front with a plain message. User-side file choice.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1553",
+  "item": "w-20261218-475f",
+  "occurred_at": "2026-12-18",
+  "summary": "Opening a Pages document shows '[Errno 21] Is a directory'"
+}

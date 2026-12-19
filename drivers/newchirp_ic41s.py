@@ -80,6 +80,20 @@ FLAG_DUPLEX = 0x20
 # its meaning is unproven, so it is preserved, like the tone words.
 FLAG_SCAN = 0x10
 TX_INHIBIT = 0x80000000
+
+# Australian UHF CB frequencies where this voice radio must never transmit
+# (ACMA CB class licence): channels 22 and 23 carry telemetry and
+# telecommand only, and channels 61-63 are reserved with no transmission
+# allowed. CS-41S inhibits 22/23; an owner pointed out 61-63 need the same
+# (2026-12-17, mailbox UID 1536). Any channel whose transmit frequency is one
+# of these is written with transmit inhibited, whatever duplex it asks for.
+TX_FORBIDDEN_HZ = {
+    476950000: "22",
+    476975000: "23",
+    476937500: "61",
+    476962500: "62",
+    476987500: "63",
+}
 TONE_OFF_BYTES = b"\x80\x00"
 
 VALID_BANDS = [(450000000, 520000000)]
@@ -589,6 +603,28 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
             return True
         return super().match_model(filedata, filename)
 
+    @staticmethod
+    def _transmit_frequency(mem):
+        """The frequency mem would transmit on, or None for TX off."""
+        if mem.duplex == "off":
+            return None
+        if mem.duplex == "split":
+            return mem.offset
+        return mem.freq
+
+    def validate_memory(self, mem):
+        problems = super().validate_memory(mem)
+        if mem.empty:
+            return problems
+        tx_freq = self._transmit_frequency(mem)
+        channel = TX_FORBIDDEN_HZ.get(tx_freq)
+        if channel is not None:
+            problems.append(chirp_common.ValidationWarning(
+                "%s is UHF CB channel %s, where voice transmission is not "
+                "allowed; transmit will be inhibited on this channel"
+                % (chirp_common.format_freq(tx_freq), channel)))
+        return problems
+
     def get_raw_memory(self, number):
         _offset, raw = _record(self._mmap, self._channel_start, number)
         return repr(raw)
@@ -671,6 +707,12 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
                     )
                 flags |= FLAG_DUPLEX
             else:
+                flags &= ~FLAG_DUPLEX
+            if tx_freq in TX_FORBIDDEN_HZ:
+                # Never enable transmit on 22/23 or 61-63. Write the
+                # channel exactly as TX off (CS-41S's own encoding); the
+                # receive side and the rest of the channel are kept.
+                tx_freq = mem.freq | TX_INHIBIT
                 flags &= ~FLAG_DUPLEX
 
             updated[0:4] = _pack_u32(mem.freq)

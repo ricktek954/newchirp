@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:14:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: main/cutChannelsAtLocations
 language: dart
 ---
@@ -31,7 +31,7 @@ Copies channels to the clipboard, then clears them (Midland repeater rows
 are reset instead of cleared).
 
 ## Source
-Lines 4156–4156 in `main.dart`
+Lines 4275–4275 in `main.dart`
 
 ## Relationships
 

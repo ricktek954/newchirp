@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:52:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: l10n/app_localizations/channelIssuesDoubleClick
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{issues}\nDouble-click to edit channel.'**
 
 ## Source
-Lines 4083–4083 in `l10n/app_localizations.dart`
+Lines 4089–4089 in `l10n/app_localizations.dart`
 
 ## Relationships
 

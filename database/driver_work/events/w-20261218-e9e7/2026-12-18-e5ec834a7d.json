@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-18 11:43:49",
+  "details": "Radio answered TDH9 ff ff ff 'N' (plain TD-H9, firmware ver 32) with TD-H9-HAM selected. User-side model choice; message now names the right model.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1556",
+  "item": "w-20261218-e9e7",
+  "occurred_at": "2026-12-18",
+  "summary": "Plain TD-H9 read as TD-H9-HAM: bare 'Unsupported model'"
+}

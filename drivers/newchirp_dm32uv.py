@@ -69,12 +69,42 @@ def _plain_xfer(self, data, length, timeout=0.5):
     return response
 
 
+class DM32UVDropout(errors.RadioError):
+    """The radio sent a correct header, then went quiet mid-page."""
+
+
+def _drain_until_quiet(link, quiet=0.5, limit=3.0):
+    """Discard late bytes from a broken page until the line is quiet."""
+    pipe = link.pipe
+    deadline = time.monotonic() + limit
+    last = time.monotonic()
+    while time.monotonic() < deadline and time.monotonic() - last < quiet:
+        try:
+            waiting = pipe.in_waiting
+        except Exception:  # pragma: no cover - port without in_waiting
+            return
+        if waiting:
+            pipe.read(waiting)
+            last = time.monotonic()
+        else:
+            time.sleep(0.02)
+
+
 def _plain_read_block(self, addr, length, timeout=TRANSFER_TIMEOUT):
     command = (b"R" + struct.pack("<I", addr)[:3]
                + struct.pack("<H", length))
     self.send(command)
     response = self.recv(6 + length, timeout)
     expected = b"W" + command[1:6]
+    if response[:6] == expected and len(response) < 6 + length:
+        # The header was intact, so the cable is not corrupting bits; the
+        # radio stopped mid-page (mailbox UIDs 1549/1550/1558, firmware
+        # DM32.NRF.01.049, macOS: 4076-4085 of 4102 bytes, then silence).
+        raise DM32UVDropout(
+            "The radio stopped sending partway through flash page %06x "
+            "(%d of %d bytes) and then stopped answering. Turn the radio off "
+            "and on, push the cable plug fully in, and try again."
+            % (addr, len(response) - 6, length))
     if len(response) != 6 + length or response[:6] != expected:
         raise baofeng_dm32uv._bad_reply(
             "Bad reply reading flash at %06x" % addr,
@@ -187,10 +217,26 @@ _original_read_block = getattr(
 
 
 def _read_block_with_retry(self, addr, length, timeout=TRANSFER_TIMEOUT):
+    dropout = None
     for attempt in range(3):
         try:
             return _plain_read_block(self, addr, length, timeout)
+        except DM32UVDropout as exc:
+            dropout = exc
+            if attempt == 2:
+                raise
+            LOG.warning(
+                "DM-32UV flash read at %06x stopped mid-page (%s); retrying",
+                addr, exc)
+            # Let any late bytes of the broken page arrive and discard them
+            # before asking again, so they are not read as the next header.
+            time.sleep(1.0)
+            _drain_until_quiet(self)
         except errors.RadioError as exc:
+            if dropout is not None:
+                # A retry after a mid-page stop heard nothing either: the
+                # radio has gone quiet, so report the stop, not the silence.
+                raise dropout
             if attempt == 2:
                 raise
             LOG.warning(

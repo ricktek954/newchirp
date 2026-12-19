@@ -1600,6 +1600,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Actualisation du catalogue des radios…';
 
   @override
+  String uiNotAChannelFile(String name) {
+    return '« $name » n’est pas un fichier de canaux que NewChirp peut ouvrir. Choisissez une image CHIRP (.img), un fichier CSV CHIRP (.csv) ou un autre fichier radio proposé dans la boîte Ouvrir.';
+  }
+
+  @override
   String get uiThisChirpImage => 'cette image CHIRP';
 
   @override
@@ -2567,4 +2572,45 @@ class AppLocalizationsFr extends AppLocalizations {
   String repeaterNotCompatible(String issues) {
     return 'Incompatible : $issues';
   }
+
+  @override
+  String get quickSetPower => 'Définir la puissance';
+
+  @override
+  String get quickSetMode => 'Définir le mode';
+
+  @override
+  String get quickSetDuplex => 'Définir le duplex';
+
+  @override
+  String get quickSetToneMode => 'Définir le mode de tonalité';
+
+  @override
+  String get quickSetScan => 'Définir le balayage';
+
+  @override
+  String quickSetSelected(String field, int count) {
+    return '$field sur $count canaux';
+  }
+
+  @override
+  String get quickSetRejectedTitle => 'Modification non appliquée';
+
+  @override
+  String get inlineEditName => 'Modifier le nom dans la ligne';
+
+  @override
+  String get inlineEditFrequency => 'Modifier la fréquence RX dans la ligne';
+
+  @override
+  String get inlineEditOffset =>
+      'Modifier le décalage / la fréquence TX dans la ligne';
+
+  @override
+  String get inlineEditNumber =>
+      'Saisissez un nombre en MHz, par exemple 146.520000.';
+
+  @override
+  String get rowEditTooltip =>
+      'Double-cliquez pour modifier le canal. F2 ou Entrée modifie le nom dans la ligne ; clic droit pour définir la puissance, le mode et plus.';
 }

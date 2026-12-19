@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "Sent:838",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "",
   "title": "Edit scan-list membership (ScanList1..n)",
   "uid": "w-20261217-1d9d"

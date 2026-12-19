@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:13:08Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: chirp_bridge/repair_uninitialized_extras
 language: python
 ---
@@ -43,7 +43,7 @@ safe replacement. Returns the names of repaired settings.
 | `memory` | `—` | `—` |
 
 ## Source
-Lines 1589–1639 in `chirp_bridge.py`
+Lines 1602–1652 in `chirp_bridge.py`
 
 ## Relationships
 

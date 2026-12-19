@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 19:32:17",
+  "evidence_type": "cps",
+  "item": "w-20261217-92f0",
+  "label": "HIROYASU CQ-7373 Eng CPS v1.00 (zip, archived in ~/Downloads)",
+  "notes": "CPS.exe d2fb5fae21c78b9bc88324397a596988a76d605873ce3a493ceb7f8598338da2; static analysis only, never run",
+  "sha256": "ba9d319a589bd15e0084a4bad85edeb6ce3949699406771b87269856b0d46b2b",
+  "uri": "https://simonthewizard.com/wp-content/uploads/2025/09/hiroyasu-cq-7373-eng-cps-setup-v1.00.zip"
+}

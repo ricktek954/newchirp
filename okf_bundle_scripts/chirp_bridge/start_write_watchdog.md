@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:13:08Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: chirp_bridge/start_write_watchdog
 language: python
 ---
@@ -40,7 +40,7 @@ Start a daemon thread that ends a stalled radio write.
 | `stream` | `—` | `None` |
 
 ## Source
-Lines 488–520 in `chirp_bridge.py`
+Lines 501–533 in `chirp_bridge.py`
 
 ## Relationships
 

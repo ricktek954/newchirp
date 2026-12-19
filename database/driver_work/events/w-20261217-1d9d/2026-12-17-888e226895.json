@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 19:23:02",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/DRIVER_STATUS.md",
+  "item": "w-20261217-1d9d",
+  "occurred_at": "2026-12-17",
+  "summary": "ilspycmd of TM-70WPlus.exe (sha256 d2acb133..., archive 8febcc09... re-downloaded, copy in ~/Downloads): ScanList editor (扫描_区域列表) stores 10 records at 0xAC00, 32-byte name then BE u16 zero-based channel slots padded FFFF, 100 used, gapless, append/shift-left, no count or checksum; 0xB700 flag word is channel-dialog only and its ch/32 row math aliases channels"
+}

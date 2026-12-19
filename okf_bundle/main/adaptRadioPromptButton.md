@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:14:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: main/adaptRadioPromptButton
 language: dart
 ---
@@ -32,7 +32,7 @@ Rewrites a CHIRP driver prompt for NewChirp's dialog: strips HTML, turns
 their own key) tells the user to wait for the transfer window's ready message.
 
 ## Source
-Lines 85–85 in `main.dart`
+Lines 86–86 in `main.dart`
 
 ## Relationships
 

@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:14:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: main/showTabRestoreSkipped
 language: dart
 ---
@@ -23,7 +23,7 @@ void_showTabRestoreSkipped(List<String> labels)
 ```
 
 ## Source
-Lines 2036–2036 in `main.dart`
+Lines 2150–2150 in `main.dart`
 
 ## Relationships
 

@@ -78,6 +78,16 @@ def _v2_firmware_error(radio):
         V2_DRIVER_IDS.get(radio.MODEL))
 
 
+def _noise_error(radio):
+    return errors.RadioError(
+        "NewChirp hears only a few stray bytes on the cable, not an answer "
+        "from the %s. Check that the radio on this port is a %s (another "
+        "model, such as a DM-32UV, ignores this command), that it is "
+        "switched on, and that the cable's plug is pushed fully into the "
+        "radio. Then turn the radio off and on and read again. The radio "
+        "was not changed." % (radio.MODEL, radio.MODEL))
+
+
 def _echo_error(radio, garbled=False):
     return errors.RadioError(
         "NewChirp is hearing %s instead of an "
@@ -105,6 +115,35 @@ def _looks_like_garbled_echo(data, magic):
         return False
     return (data.count(0) * 2 >= len(data)
             and all(bin(byte).count("1") <= 2 for byte in data))
+
+
+def _looks_like_held_low_echo(data, magic):
+    """A command-sized burst, then nothing but 0x00 on the line.
+
+    2026-12-18 UV-5R Mini report, mailbox UID 1563 (FTDI cable, macOS
+    1.0.97): each PROGRAMCOLORPROU drew the same 16-byte fragment, e.g.
+    25 15 2a 4a 55 54 54 80 28 41 50 09 a8 02 41 55, followed by an
+    unbroken run of 00 bytes, and never 0x06. A receive line held low reads
+    as 00 (break); the fragment is the cable hearing its own command over
+    it. Baofeng's Mini CPS v1.0.7 (unchanged on Baofeng's site) uses the
+    same handshake, so this is the connection, not the protocol.
+    """
+    data = bytes(data or b"")
+    size = len(magic)
+    head, tail = data[:size], data[size:]
+    return (len(tail) >= 4 and not any(tail)
+            and sum(1 for byte in head if byte) * 2 >= size)
+
+
+def _looks_like_line_noise(data, fingerprint):
+    """A few stray bytes and no ACK.
+
+    2026-12-17 UV-32 report, mailbox UID 1558 (macOS, right after reading a
+    DM-32UV on the same port): each PROGRAMCOLORPROU drew 3 varying bytes
+    over 2-3 s (00 ff 02, 00 fe 12, 00 ff 9a) and never 0x06.
+    """
+    data = bytes(data or b"")
+    return 0 < len(data) <= 4 and fingerprint not in data
 
 
 def _looks_like_text(data):
@@ -161,6 +200,7 @@ def _do_ident(radio):
     replies = []
     echoed = []
     garbled = []
+    noise = []
     texts = []
     original_sendmagic = baofeng_uv17Pro._sendmagic
     fingerprint = bytes(radio._fingerprint)
@@ -177,12 +217,15 @@ def _do_ident(radio):
             if len(seen) >= ECHO_PREFIX and seen[:ECHO_PREFIX] == bytes(
                     magic[:ECHO_PREFIX]):
                 echoed.append(seen)
-            elif _looks_like_garbled_echo(seen, magic):
+            elif (_looks_like_garbled_echo(seen, magic)
+                  or _looks_like_held_low_echo(seen, magic)):
                 garbled.append(seen)
             elif _looks_like_text(seen):
                 # 2026-12-15 UV-32 report, mailbox UID 1481: the port sent
                 # "#st m=0 f=00dda248 rssi=" (145.250 MHz status) five times.
                 texts.append(seen)
+            elif _looks_like_line_noise(seen, fingerprint):
+                noise.append(seen)
         return reply
 
     baofeng_uv17Pro._sendmagic = recording_sendmagic
@@ -211,10 +254,15 @@ def _do_ident(radio):
         raise _v2_firmware_error(radio)
     if echoed:
         raise _echo_error(radio) from last_error
-    if garbled and len(garbled) == len(replies):
+    # An attempt that heard nothing at all does not count against the
+    # pattern (mailbox UID 1563: one of five attempts was silent).
+    if garbled and len(garbled) == sum(1 for reply in replies if reply):
         raise _echo_error(radio, garbled=True) from last_error
     if texts:
         raise _status_text_error(radio, texts[-1]) from last_error
+    answered = sum(1 for reply in replies if reply)
+    if len(noise) >= 3 and len(noise) + len(garbled) == answered:
+        raise _noise_error(radio) from last_error
     raise last_error
 
 

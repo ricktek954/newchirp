@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:14:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: main/onWindowClose
 language: dart
 ---
@@ -23,7 +23,7 @@ voidonWindowClose()
 ```
 
 ## Source
-Lines 322–322 in `main.dart`
+Lines 323–323 in `main.dart`
 
 ## Relationships
 

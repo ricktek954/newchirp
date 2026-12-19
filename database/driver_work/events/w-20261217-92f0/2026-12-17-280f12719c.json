@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 19:32:03",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/HIROYASU_CQ7373_PROTOCOL.md",
+  "item": "w-20261217-92f0",
+  "occurred_at": "2026-12-17",
+  "summary": "CQ-7373 CPS v1.00 (zip ba9d319a...6b2b, CPS.exe d2fb5fae...a8da2) reverse-engineered statically: USB device 0483:5770 opened like a serial port (inferred USB CDC, not HID or mass storage, not the IC-980Pro family); 32-byte block read/write 0x0300-0xBFFF, ack 06, no checksum; 1000 channels at 0x3040"
+}

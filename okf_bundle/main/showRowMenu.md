@@ -2,7 +2,7 @@
 okf_version: "0.2"
 type: Function
 title: _showRowMenu
-description: "Right-click menu for a row (copy, cut, paste, insert, delete...)."
+description: "Right-click menu for a row (quick set, edit in row, copy, cut, paste,"
 resource: main.dart
 tags:
   - "lang:dart"
@@ -10,27 +10,33 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:14:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: main/showRowMenu
 language: dart
 ---
 
 # _showRowMenu
 
-Right-click menu for a row (copy, cut, paste, insert, delete...).
+Right-click menu for a row (quick set, edit in row, copy, cut, paste,
 
 ## Signature
 
 ```dart
-void_showRowMenu(BuildContext context, int index, Offset position)
+void_showRowMenu(
+    BuildContext context,
+    int index,
+    Offset position, {
+    String? columnId,
+  })
 ```
 
 ## Docstring
 
-Right-click menu for a row (copy, cut, paste, insert, delete...).
+Right-click menu for a row (quick set, edit in row, copy, cut, paste,
+insert, delete...). [columnId] is the column under the pointer.
 
 ## Source
-Lines 12398–12398 in `main.dart`
+Lines 12685–12690 in `main.dart`
 
 ## Relationships
 

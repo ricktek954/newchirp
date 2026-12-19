@@ -11,7 +11,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:13:08Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: widgets/radio_model_picker/groupModels
 language: dart
 ---
@@ -31,7 +31,7 @@ List_groupModels_groupModels
 Groups models by vendor (from CHIRP's vendor list when available), sorted.
 
 ## Source
-Lines 85–88 in `widgets/radio_model_picker.dart`
+Lines 87–90 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

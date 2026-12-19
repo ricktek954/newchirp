@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-19 09:48:56",
+  "details": "UIDs 1549/1550 (072000/073000, 4076-4085 of 4102 bytes) and 1558 (00b000 during write). Header intact, so not bit corruption; retries heard nothing.",
+  "event_type": "created",
+  "external_ref": "mailbox UIDs 1549, 1550, 1558",
+  "item": "w-20261219-8d19",
+  "occurred_at": "2026-12-19",
+  "summary": "NRF.01.049 on macOS: radio stops mid flash page, then silent; reported as CH340 corruption"
+}

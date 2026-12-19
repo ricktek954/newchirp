@@ -450,6 +450,10 @@ def _exchange_ack(pipe, packet, command):
         )
 
 
+class NicFW950NoAnswer(errors.RadioNoResponse):
+    """Nothing came back to the nicFW950 baud handshake."""
+
+
 def _negotiate(pipe):
     pipe.baudrate = DEFAULT_BAUD
     pipe.timeout = 1.5
@@ -459,9 +463,22 @@ def _negotiate(pipe):
         try:
             _exchange_ack(pipe, packet, 0x70)
             break
-        except errors.RadioNoResponse:
+        except errors.RadioNoResponse as exc:
             if attempt:
-                raise
+                # 2026-12-16/17 BJ-9000 reports (mailbox UIDs 1559 and
+                # earlier): two cables and two systems, not one byte back,
+                # while the maker's Windows software programs the radio.
+                # nicFW950 always ACKs this frame; a silent radio is most
+                # likely on stock firmware (115200 baud protocol).
+                raise NicFW950NoAnswer(
+                    "No answer to the nicFW950 handshake (38400 baud). If "
+                    "the Radtel or Bajeton Windows programming software "
+                    "programs this radio, it is still running the stock "
+                    "firmware: choose the \"Radtel RT-950 Pro\" model "
+                    "instead. If the radio does run nicFW950 (its version "
+                    "shows on the boot screen), turn it off and on, check "
+                    "the cable is in the programming socket, and read "
+                    "again. The radio was not changed.") from exc
             # A preceding download leaves the radio at high speed until its
             # idle timeout. Allow a quiet interval before retrying at 38400.
             # Only the initial, read-only baud handshake may be retried.

@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:52:36Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: l10n/app_localizations_es/countyCount
 language: dart
 ---
@@ -24,7 +24,7 @@ StringcountyCount(int count)
 ```
 
 ## Source
-Lines 2296–2296 in `l10n/app_localizations_es.dart`
+Lines 2301–2301 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 19:23:04",
+  "details": "",
+  "event_type": "test",
+  "external_ref": "desktop:test/channel_table_inline_edit_test.dart",
+  "item": "w-20261206-d2f3",
+  "occurred_at": "2026-12-17",
+  "summary": "Offline widget tests pass: test/channel_table_inline_edit_test.dart (4 tests: quick-set power single+multi with undo, mode list limited to radio modes, F2 rename/Esc cancel/double-click editor, frequency rejected outside radio band); translations_test passes; flutter analyze clean. Not user-confirmed yet."
+}

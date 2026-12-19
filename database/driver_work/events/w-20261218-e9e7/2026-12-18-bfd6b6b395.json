@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-18 11:43:49",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:fb31fb6",
+  "item": "w-20261218-e9e7",
+  "occurred_at": "2026-12-18",
+  "summary": "Web Programmer mismatch names the reported variant; 132 web tests pass"
+}

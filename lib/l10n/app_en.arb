@@ -929,6 +929,14 @@
   "uiMototrboCpsChannels": "MOTOTRBO CPS 2.0 channels",
   "uiCsvChannels": "CSV channels",
   "uiRefreshingRadioCatalog": "Refreshing radio catalog…",
+  "uiNotAChannelFile": "“{name}” is not a channel file NewChirp can open. Choose a CHIRP image (.img), a CHIRP CSV file (.csv), or another radio file listed in the Open dialog.",
+  "@uiNotAChannelFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "uiThisChirpImage": "this CHIRP image",
   "uiNoEmptyChannelSlotIsAvailable": "No empty channel slot is available.",
   "uiNoEmptyChannelSlotsAreAvailable": "No empty channel slots are available for this radio.",
@@ -1704,5 +1712,27 @@
         "type": "String"
       }
     }
-  }
+  },
+  "quickSetPower": "Set power",
+  "quickSetMode": "Set mode",
+  "quickSetDuplex": "Set duplex",
+  "quickSetToneMode": "Set tone mode",
+  "quickSetScan": "Set scan",
+  "quickSetSelected": "{field} on {count} channels",
+  "@quickSetSelected": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quickSetRejectedTitle": "Change not applied",
+  "inlineEditName": "Edit name in row",
+  "inlineEditFrequency": "Edit RX frequency in row",
+  "inlineEditOffset": "Edit offset / TX frequency in row",
+  "inlineEditNumber": "Enter a number in MHz, for example 146.520000.",
+  "rowEditTooltip": "Double-click to edit channel. F2 or Enter edits the name in the row; right-click to set power, mode and more."
 }

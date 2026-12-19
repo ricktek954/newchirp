@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-19 09:49:19",
+  "kind": "new_driver",
+  "manufacturer": "Motorola",
+  "model": "GR1225",
+  "occurred_at": null,
+  "priority": "low",
+  "reporter": "",
+  "source": "mail",
+  "source_ref": "mailbox UID 1562",
+  "status": "open",
+  "summary": "Repeater programmed by Motorola's own software; likely out of scope.",
+  "title": "Motorola GR1225 repeater support request",
+  "uid": "w-20261219-86d4"
+}

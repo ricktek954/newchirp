@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-18 15:57:00",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:1ec564a12910a14aee8e7d8706cfe0f7d774a69bd5ec8d6c961cbad199cb50fd",
+  "item": "w-20261218-7e5d",
+  "occurred_at": "2026-12-18",
+  "summary": "REA of Baofeng UV-25 Plus CPS: handshake, write map, power order, no BT"
+}

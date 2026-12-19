@@ -179,3 +179,39 @@ class AnyTone778UVHandshakeTest(unittest.TestCase):
 
         with self.assertRaisesRegex(errors.RadioError, "No initial response"):
             self.driver.enter_program_mode(cable)
+
+    def test_silent_radio_after_line_noise_is_retried(self):
+        # Mailbox UID 1576: noise plus the echoed PROGRAM, no QX 06; the
+        # radio answers the next PROGRAM.
+        cable = _EchoingCable()
+        original = cable.write
+        calls = []
+
+        def first_program_unanswered(data):
+            if data == b"PROGRAM" and not calls:
+                calls.append(data)
+                cable.buffer += b"T^@^@^@^@^A^@^O^" + data
+                return
+            original(data)
+
+        cable.write = first_program_unanswered
+
+        self.assertEqual(self.driver.enter_program_mode(cable), b"VERSION")
+        self.assertEqual(cable.resets, 2)
+
+    def test_echo_only_says_the_radio_did_not_answer(self):
+        # Mailbox UID 1578: the radio was hung; only the echo came back.
+        from chirp import errors
+
+        cable = _EchoingCable()
+        writes = []
+
+        def echo_only(data):
+            writes.append(data)
+            cable.buffer.extend(data)
+
+        cable.write = echo_only
+
+        with self.assertRaisesRegex(errors.RadioError, "did not answer"):
+            self.driver.enter_program_mode(cable)
+        self.assertEqual(writes, [b"PROGRAM"] * 3)

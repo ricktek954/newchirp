@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 14:36:55",
+  "details": "Unsigned Inno Setup installer built from desktop commit 7b01ce6de. Artifact SHA-256 3d6096b5cb5e10b02a8e455ab51349185725171e63e395081d8ab0aa6f8fae48, size 51536087 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.96. Since Windows 1.0.94: expanded experimental driver support and fixes including Icom ID-5200, Ailunce HD2, Retevis NR40, Abbree AR-8118/IC-980Pro, Baofeng UV-32 WaveX, Quansheng UV-K5 F4HWN 4, IC-41S write, TK-350/TK-359 tone and add/delete/rename TX-off support, RT-950 write, QYT KT-8900D power levels, and TYT UVF8D ACK handling. Bundled Python 3.13.15; CHIRP f28d9202; 100 NewChirp driver files; driver gate ok with 91 IDs, 679 models across 77 vendors; five PDFs; no bytecode caches. Flutter analyze clean; Quick write suite 3/3; full Flutter suite 295 passed with five established Windows-only harness failures; full Python suite ran 1107 tests with the five established Windows temp-file permission errors, two Windows path-separator assertions, one confirmed Windows CRLF test-fixture error in the Icom ID-5200 test, and eight platform/fixture skips; app launch smoke passed.",
+  "event_type": "created",
+  "external_ref": "desktop:7b01ce6de",
+  "item": "w-20261217-172b",
+  "occurred_at": "2026-12-17",
+  "summary": "Windows 1.0.96 published (expanded driver support and fixes)"
+}

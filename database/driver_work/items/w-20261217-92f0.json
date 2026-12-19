@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "Sent:222",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "",
   "title": "Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)",
   "uid": "w-20261217-92f0"

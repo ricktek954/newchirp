@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:52:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: l10n/app_localizations/repeaterRadioCompatibility
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Selected radio: {radio}. Supported modes: {modes}. Incompatible results are disabled and show the reason.'**
 
 ## Source
-Lines 4107–4107 in `l10n/app_localizations.dart`
+Lines 4113–4113 in `l10n/app_localizations.dart`
 
 ## Relationships
 

@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:52:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: l10n/app_localizations/uiNameChangedFromTo
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'name changed from \"{p0}\" to \"{p1}\"'**
 
 ## Source
-Lines 2943–2943 in `l10n/app_localizations.dart`
+Lines 2949–2949 in `l10n/app_localizations.dart`
 
 ## Relationships
 

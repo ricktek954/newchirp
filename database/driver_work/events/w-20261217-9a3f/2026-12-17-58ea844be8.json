@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 19:20:24",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "desktop:drivers/newchirp_btech_uvpro_compat.py",
+  "item": "w-20261217-9a3f",
+  "occurred_at": "2026-12-17",
+  "summary": "CHIRP driver exposes the active group as memory_bounds (0, 29) and uses the memory number as the radio index; the BTECH app numbers 1-30. Live snapshots are CSV keyed by memory number and save no empty rows, so old 0-29 snapshots need a marker to be told apart. No Web Programmer UV-PRO profile exists (website catalog only)."
+}

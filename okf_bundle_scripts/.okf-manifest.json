@@ -52,6 +52,26 @@
         "check_private_data"
       ]
     },
+    "check_website_catalog.py": {
+      "path": "check_website_catalog.py",
+      "mtime_ns": 1797516788822714863,
+      "hash": "ff4389f7ef022e4fb9f2040ce59d75e32e8a89e9db641f59853fb50e485c3bf5",
+      "concept_ids": [
+        "check_website_catalog/candidates",
+        "check_website_catalog/chirp_source",
+        "check_website_catalog/key",
+        "check_website_catalog/load_bridge",
+        "check_website_catalog/main",
+        "check_website_catalog/mislabeled_radios",
+        "check_website_catalog/missing_radios",
+        "check_website_catalog/newchirp_radios",
+        "check_website_catalog/skipped",
+        "check_website_catalog/website_catalog",
+        "check_website_catalog/website_catalog_from_models",
+        "check_website_catalog/website_entry",
+        "check_website_catalog"
+      ]
+    },
     "driver_work.py": {
       "path": "driver_work.py",
       "mtime_ns": 1797509469839852882,
@@ -219,6 +239,32 @@
         "newchirp_usb_dfu"
       ]
     },
+    "newchirp_usb_hid.py": {
+      "path": "newchirp_usb_hid.py",
+      "mtime_ns": 1797516788826714849,
+      "hash": "3263851fb4429fd1ef5cd89e468427e770a0debfe3b81e862156694b337cdc5b",
+      "concept_ids": [
+        "newchirp_usb_hid/HidError",
+        "newchirp_usb_hid/HidTransport",
+        "newchirp_usb_hid/LinuxHid",
+        "newchirp_usb_hid/close",
+        "newchirp_usb_hid/discard_input",
+        "newchirp_usb_hid/init",
+        "newchirp_usb_hid/linux_devices",
+        "newchirp_usb_hid/list_devices",
+        "newchirp_usb_hid/matches",
+        "newchirp_usb_hid/open",
+        "newchirp_usb_hid/output_report_length",
+        "newchirp_usb_hid/platform_devices",
+        "newchirp_usb_hid/port_for",
+        "newchirp_usb_hid/product_for",
+        "newchirp_usb_hid/read_report",
+        "newchirp_usb_hid/reset_input_buffer",
+        "newchirp_usb_hid/write",
+        "newchirp_usb_hid/write_report",
+        "newchirp_usb_hid"
+      ]
+    },
     "upstream_review.py": {
       "path": "upstream_review.py",
       "mtime_ns": 1795862153959326771,
@@ -247,36 +293,10 @@
         "upstream_review"
       ]
     },
-    "newchirp_usb_hid.py": {
-      "path": "newchirp_usb_hid.py",
-      "mtime_ns": 1797516788826714849,
-      "hash": "3263851fb4429fd1ef5cd89e468427e770a0debfe3b81e862156694b337cdc5b",
-      "concept_ids": [
-        "newchirp_usb_hid",
-        "newchirp_usb_hid/port_for",
-        "newchirp_usb_hid/product_for",
-        "newchirp_usb_hid/output_report_length",
-        "newchirp_usb_hid/linux_devices",
-        "newchirp_usb_hid/init",
-        "newchirp_usb_hid/write_report",
-        "newchirp_usb_hid/read_report",
-        "newchirp_usb_hid/close",
-        "newchirp_usb_hid/platform_devices",
-        "newchirp_usb_hid/matches",
-        "newchirp_usb_hid/list_devices",
-        "newchirp_usb_hid/open",
-        "newchirp_usb_hid/write",
-        "newchirp_usb_hid/discard_input",
-        "newchirp_usb_hid/reset_input_buffer",
-        "newchirp_usb_hid/HidError",
-        "newchirp_usb_hid/LinuxHid",
-        "newchirp_usb_hid/HidTransport"
-      ]
-    },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1797516788825714852,
-      "hash": "e3a6b72dec81b80d175811b57485b129d6761e498c3bf2c7d2553aa2b05c5600",
+      "mtime_ns": 1797675209652177370,
+      "hash": "4b9a0f1afca85aede50bae3e8cb57d2a130df6c38dbe83ebca4c37b4730d8ab1",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -395,26 +415,6 @@
         "chirp_bridge/TracedSerial",
         "chirp_bridge/SubdeviceExtras"
       ]
-    },
-    "check_website_catalog.py": {
-      "path": "check_website_catalog.py",
-      "mtime_ns": 1797516788822714863,
-      "hash": "ff4389f7ef022e4fb9f2040ce59d75e32e8a89e9db641f59853fb50e485c3bf5",
-      "concept_ids": [
-        "check_website_catalog",
-        "check_website_catalog/chirp_source",
-        "check_website_catalog/load_bridge",
-        "check_website_catalog/newchirp_radios",
-        "check_website_catalog/website_catalog",
-        "check_website_catalog/website_catalog_from_models",
-        "check_website_catalog/key",
-        "check_website_catalog/candidates",
-        "check_website_catalog/website_entry",
-        "check_website_catalog/skipped",
-        "check_website_catalog/missing_radios",
-        "check_website_catalog/mislabeled_radios",
-        "check_website_catalog/main"
-      ]
     }
   },
   "concepts": {
@@ -447,7 +447,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "17983c36c42edb6153b31a8cb469046b71426dd0f71d3f09d91f4c0c8ac90998",
+      "edge_hash": "90714545415439407ad6494bf69933ed01f40c9e33db15cae9651452f146fcd7",
       "enriched": false
     },
     "chirp_bridge/memory_json": {
@@ -1719,7 +1719,7 @@
       "type": "Function",
       "resource": "check_linux_release_abi.py",
       "render_hash": "stale",
-      "edge_hash": "813a1a00527e5a5075170935663aed48a5f1ec4593cce82a478ca1150c0343b7",
+      "edge_hash": "d2ed03cee45b437ce841485944a68d02df38809887fb343c4c42d539dfc2e36c",
       "enriched": false
     },
     "check_linux_release_abi/main": {
@@ -2939,5 +2939,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-17T14:13:10Z"
+  "generated_at": "2026-12-19T10:13:31Z"
 }

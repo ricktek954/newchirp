@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:14:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: main/reopenTab
 language: dart
 ---
@@ -35,7 +35,7 @@ CSV opened in a new session, the radio is read again before writing,
 because it may have changed since NewChirp quit.
 
 ## Source
-Lines 2051–2051 in `main.dart`
+Lines 2165–2165 in `main.dart`
 
 ## Relationships
 

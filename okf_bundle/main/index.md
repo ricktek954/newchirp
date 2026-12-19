@@ -18,6 +18,8 @@
 - [_GlossaryDialog](GlossaryDialog.md)
 - [_GlossaryDialogState](GlossaryDialogState.md)
 - [_HelpButton](HelpButton.md)
+- [_InlineCellEditor](InlineCellEditor.md) — Text box shown in a table cell while the cell is edited in the row.
+- [_InlineCellEditorState](InlineCellEditorState.md)
 - [_LanguageMenu](LanguageMenu.md)
 - [_LibraryState](LibraryState.md)
 - [_Logo](Logo.md)
@@ -53,7 +55,9 @@
 - [_addChannel](addChannel.md) — Adds a channel where the user chooses and opens it in the editor.
 - [_apply](apply.md) — Returns the chosen mode (validating the start location when adding).
 - [_applyBulkChannelDraft](applyBulkChannelDraft.md) — Copies only the fields changed in the bulk draft onto [target].
+- [_applyChannelFieldEdit](applyChannelFieldEdit.md) — Applies one field change made in the channel table (row menu or a cell
 - [_applyChannels](applyChannels.md) — Puts [incoming] channels into the list, replacing everything or adding them
+- [_applyQuickSetValue](applyQuickSetValue.md) — Sets a quick-set [field] on [channel] the way the editor's dropdown does.
 - [_bankLabelsByLocation](bankLabelsByLocation.md) — Zone/bank names per channel location, comma-joined, for the BANK column.
 - [_bankRangeAt](bankRangeAt.md)
 - [_buildAbout](buildAbout.md) — About page: version, credits and licenses.
@@ -72,6 +76,7 @@
 - [_bulkChannelDraftChanged](bulkChannelDraftChanged.md) — True when the bulk-edit draft differs from the starting values in any field.
 - [_cancelMyGmrsSignIn](cancelMyGmrsSignIn.md) — Cancels a pending myGMRS sign-in.
 - [_cancelTransfer](cancelTransfer.md) — Cancels a transfer. During a write it asks first, since stopping mid-write can
+- [_canEditInRow](canEditInRow.md) — Whether [columnId] of [channel] can be typed into directly in the table.
 - [_captureActiveTab](captureActiveTab.md) — Parks the active document's state in a tab record.
 - [_changed](changed.md) — Validates typed text against the setting's type and range, and stores it if valid.
 - [_ChannelColumn](ChannelColumn.md)
@@ -93,7 +98,10 @@
 - [_clearChannelsAtLocations](clearChannelsAtLocations.md) — Clears the channels at [locations] in one undo step (Midland repeater rows are reset).
 - [_closeTab](closeTab.md) — Closes tab [id], asking first if it has unsaved changes.
 - [_closeWindowAfterAsking](closeWindowAfterAsking.md) — macOS close button: ask, then close the window ourselves.
+- [_columnAt](columnAt.md) — Id of the column at [dx] (row-local x), or null over the drag handle.
 - [_columns](columns.md) — Column definitions for the channel table, based on what the radio supports.
+- [_commit](commit.md) — Sends the text to the table; keeps the box open if it was rejected.
+- [_commitInlineEdit](commitInlineEdit.md) — Commits typed text through the parent. On success with Tab, moves to the
 - [_confirmDeleteChannel](confirmDeleteChannel.md) — Asks before deleting a channel (Midland repeater rows are reset instead).
 - [_confirmFileSaveDoesNotWriteRadio](confirmFileSaveDoesNotWriteRadio.md) — Warns that saving a file doesn't write the radio (unless hidden); false if cancelled.
 - [_confirmOverwriteChannel](confirmOverwriteChannel.md) — Asks before overwriting one channel.
@@ -110,23 +118,29 @@
 - [_DocumentTab](DocumentTab.md)
 - [_downloadAndInstallUpdate](downloadAndInstallUpdate.md) — Downloads and installs an update, unless a transfer or save is running.
 - [_downloadRadio](downloadRadio.md) — Reads the radio (optionally one zone of a live radio), asking before replacing
+- [_duplexChoices](duplexChoices.md) — Duplex settings the radio allows (shared by the editor and the row menu).
 - [_duplicateChannel](duplicateChannel.md) — Duplicates the selected channel.
 - [_duplicateChannelAt](duplicateChannelAt.md) — Copies the channel at [index] into the next free slot.
+- [_editChannelCellInRow](editChannelCellInRow.md) — A cell typed into in the table: name, receive frequency or offset.
 - [_editRadioMappings](editRadioMappings.md) — Opens the zone/bank editor and applies the result (one undo step).
 - [_emptyResultsMessage](emptyResultsMessage.md) — Message for an empty result list, with a hint when filters hid the matches.
 - [_endInsertionLocation](endInsertionLocation.md) — Slot after the last channel, or null when that is past the radio's last slot.
 - [_enumByName](enumByName.md) — Enum value named [name], or [fallback] (for values read from the preferences file).
 - [_exitForUpdate](exitForUpdate.md) — Quits so the installer can replace the app.
+- [_fieldEditIssues](fieldEditIssues.md) — Opens the bulk editor for two or more selected channels and applies the
 - [_findRepeaters](findRepeaters.md) — Opens Find Repeaters and adds the chosen repeaters as channels.
 - [_formatBytes](formatBytes.md) — Human-readable size: B, KB, MB or GB (1 KB = 1024 bytes).
 - [_friendlyActionError](friendlyActionError.md) — Error text with platform advice for common causes: macOS privacy blocks on a
 - [_glossaryTerms](glossaryTerms.md)
 - [_handleExitRequest](handleExitRequest.md) — Asks before quitting with unsaved tabs or a radio transfer running,
 - [_handleFocusChange](handleFocusChange.md) — On leaving the box, puts back the formatted value if the text isn't that number.
+- [_handleKey](handleKey.md) — Esc cancels; Tab / Shift+Tab commit and move.
 - [_handleNewTabKey](handleNewTabKey.md) — Cmd+T (Ctrl+T off macOS) opens a new tab wherever keyboard focus is.
+- [_handleTableKey](handleTableKey.md) — F2 or Enter on the table starts editing the selected channel's name.
 - [_hasTabImage](hasTabImage.md)
 - [_headerCell](headerCell.md) — Header cell: draggable label, filter box and resize handle.
 - [_importChirpImage](importChirpImage.md) — Imports channels from a CHIRP .img file and stores it as the model's radio image.
+- [_inlineEditText](inlineEditText.md) — Starting text of the row editor for [columnId] (the stored value).
 - [_insertChannelAt](insertChannelAt.md) — Inserts a new channel at [location], shifting later channels down if needed.
 - [_insertEmptySlotBefore](insertEmptySlotBefore.md) — Inserts an empty slot at [location], shifting later channels down by one
 - [_keepMidlandRepeater](keepMidlandRepeater.md) — Resets a Midland repeater row to its plain fixed channel instead of deleting it.
@@ -144,6 +158,7 @@
 - [_mappingMembershipsAt](mappingMembershipsAt.md) — Which editable zones/banks contain channel [location] (to restore on undo).
 - [_markChannelLibraryDirty](markChannelLibraryDirty.md) — Forces the channel statistics to be recomputed on the next build.
 - [_markRadioSettingsChanged](markRadioSettingsChanged.md) — Marks a setting as changed so it is included in the next write.
+- [_modeChoices](modeChoices.md) — Modulation modes the radio allows (shared by the editor and the row menu).
 - [_moveChannel](moveChannel.md) — Drag-and-drop reorder: moves a channel in the list, and channels keep the
 - [_moveChannelToLocation](moveChannelToLocation.md) — Moves a channel to [targetLocation], replacing an empty slot there.
 - [_moveColumn](moveColumn.md) — Moves a column to where it was dropped and reports the new order.
@@ -164,6 +179,11 @@
 - [_printChannelList](printChannelList.md) — Builds a PDF of the channel list and sends it to the printer (or a PDF viewer).
 - [_printFrequencyReference](printFrequencyReference.md) — Prints the selected frequency reference chart (a bundled PDF).
 - [_printPdfFile](printPdfFile.md) — Open [pdf] in the PDF viewer (Windows, or no printers) or send it to a
+- [_quickSetChoices](quickSetChoices.md) — Values offered for a quick-set [field]: the same lists the channel editor
+- [_quickSetLabel](quickSetLabel.md) — Row-menu label for a quick-set [field].
+- [_quickSetSelectedChannels](quickSetSelectedChannels.md) — Row menu quick set: puts [value] in [field] on every selected channel.
+- [_quickSetValue](quickSetValue.md) — The stored value of a quick-set [field] on [channel].
+- [_radioChoices](radioChoices.md) — Dropdown choices from the radio's own list, or [fallback] when the radio
 - [_radioSettingChanges](radioSettingChanges.md) — The changed settings as {name, value} entries for the bridge.
 - [_readRadioSettings](readRadioSettings.md) — Reads the settings straight from the radio on the selected port.
 - [_recordHistory](recordHistory.md) — Pushes the current state onto the undo stack (max 200 steps) and clears redo.
@@ -215,11 +235,12 @@
 - [_shortenLongNames](shortenLongNames.md) — Cut every channel name that is longer than the radio allows, after the
 - [_showAbbreviationGlossary](showAbbreviationGlossary.md) — Opens the abbreviation glossary (CTCSS, DCS, ...).
 - [_showActionError](showActionError.md) — Logs [error] and shows it in a dialog with a "Submit Bug Report" button.
-- [_showBulkChannelEditor](showBulkChannelEditor.md) — Opens the bulk editor for two or more selected channels and applies the
+- [_showBulkChannelEditor](showBulkChannelEditor.md)
 - [_showChannelEditorAtLocation](showChannelEditorAtLocation.md) — Opens the channel editor for [location] (an empty slot creates a new channel).
 - [_showErrorReport](showErrorReport.md) — Opens the bug report dialog, offering to attach a radio image (one named in the
 - [_showNoEmptyChannelSlot](showNoEmptyChannelSlot.md) — Tells the user there is no empty memory slot left.
-- [_showRowMenu](showRowMenu.md) — Right-click menu for a row (copy, cut, paste, insert, delete...).
+- [_showQuickSetMenu](showQuickSetMenu.md) — Second menu listing the radio's values for a quick-set [field]; the
+- [_showRowMenu](showRowMenu.md) — Right-click menu for a row (quick set, edit in row, copy, cut, paste,
 - [_showTabRestoreSkipped](showTabRestoreSkipped.md)
 - [_showUpdateAvailable](showUpdateAvailable.md) — Dialog offering the new version (install now or open the download page).
 - [_showUpToDate](showUpToDate.md) — Dialog saying this is the latest version.
@@ -229,6 +250,7 @@
 - [_snapshotLibrary](snapshotLibrary.md) — Deep copy of the channel list and selection, for undo/redo.
 - [_sortChannelsByLocation](sortChannelsByLocation.md) — Sorts the channel list by memory location.
 - [_startTransferHeartbeat](startTransferHeartbeat.md) — While a transfer runs, logs a heartbeat every 5 s (elapsed time, frames drawn,
+- [_stopInlineEdit](stopInlineEdit.md) — Ends the cell edit and gives focus back to the table.
 - [_stopTransferHeartbeat](stopTransferHeartbeat.md) — Stops the transfer heartbeat.
 - [_submit](submit.md) — Validates the email address, then sends the report.
 - [_switchRadioZone](switchRadioZone.md) — Switches to another zone/band of the radio image, asking first if there are
@@ -238,6 +260,7 @@
 - [_tabImagePath](tabImagePath.md) — The image kept for [model] in the active tab. The first tab keeps the
 - [_task](task.md) — Runs [action] with the busy indicator and [label] as the status; any error
 - [_toggleQuickWrite](toggleQuickWrite.md) — Turns Quick write on (after explaining it) or off.
+- [_toneModeChoices](toneModeChoices.md) — Tone modes the radio allows (shared by the editor and the row menu).
 - [_transferTask](transferTask.md) — Like [_task] for radio transfers: shows progress, allows cancel, starts the
 - [_undo](undo.md) — Undoes the last change.
 - [_undoLastWrite](undoLastWrite.md) — Writes back what the radio held before the last write (Quick write's
@@ -285,5 +308,6 @@
 - [shortened](shortened.md)
 - [shouldLoadRadioCatalogForRestoredSelection](shouldLoadRadioCatalogForRestoredSelection.md) — True when a remembered model was restored but the model catalog isn't loaded yet.
 - [start](start.md) — Starts tracking window changes, beginning from the restored bounds.
+- [startInlineEdit](startInlineEdit.md) — Starts editing [columnId] of the channel at [location] in its row.
 - [toggle](toggle.md) — Opens or closes this menu.
 - [walk](walk.md) — Collects changed leaf settings, descending into groups.

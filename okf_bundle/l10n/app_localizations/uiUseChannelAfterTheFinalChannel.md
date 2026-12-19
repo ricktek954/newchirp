@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:52:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: l10n/app_localizations/uiUseChannelAfterTheFinalChannel
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Use channel {p0} after the final channel.'**
 
 ## Source
-Lines 2847–2847 in `l10n/app_localizations.dart`
+Lines 2853–2853 in `l10n/app_localizations.dart`
 
 ## Relationships
 

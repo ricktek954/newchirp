@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-17 19:46:38",
+  "details": "Universal signed, notarized and stapled DMG from source commit 3d2dfcda0. Notarization 7a3c4c25-1a2f-4e8c-9be9-c887499f0f00; SHA-256 2bc2228fadb913200c700bfb6832527eec088b37fc82e4cf61bf935a8364b8a6, 84146371 bytes; local and server hashes match; API reports 1.0.97. check_bundle_drivers -B ok on arm64 and x64 (77 vendors, 680 models); Gatekeeper accepted the DMG; Flutter suite and merged Python tests passed.",
+  "event_type": "created",
+  "external_ref": "desktop:3d2dfcda0",
+  "item": "w-20261217-3882",
+  "occurred_at": "2026-12-17",
+  "summary": "macOS 1.0.97 published (UV-PRO 1-30 numbering, in-row channel editing, MA1 scan-list editing, Hiroyasu CQ-7373)"
+}

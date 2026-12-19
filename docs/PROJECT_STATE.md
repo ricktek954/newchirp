@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-14
+Last updated: 2026-12-19
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -213,6 +213,52 @@ release requirements.
   `a6789776648173ed834b30b0c3dca9da64d51e116d3002cc0d6c45a019de86fd`,
   `ca343382760e7afaf29f816b5ccfc88d74503a5ea966a6043fa472dd3ba9bd0e`,
   and `c72384bb5f3023c9cbade9cecc7923a1276672199713e27d6b102651c1b0c894`.
+- Windows `1.0.97` is live from source commit `d48d178fd`. The unsigned
+  installer is `build/NewChirp-Installer-1.0.97.exe`, size `51,557,138` bytes,
+  SHA-256
+  `8cdd5d24ceef15ee4354ac3f727e593565b83c8c862e73b210c204bd2c5e54b5`.
+  Installer metadata is `1.0.97.0` / `1.0.97`; the release app reports
+  `1.0.97+97`, and the AOT binary contains `1.0.97`. Since Windows 1.0.96,
+  this release adds the experimental Hiroyasu CQ-7373 read/write driver,
+  inline channel-field editing from the channel table, BTECH UV-PRO channel
+  numbering 1-30, and Retevis MA1 (A9305B) scan-list editing. The bundle
+  contains Python `3.13.15`, CHIRP `f28d9202`, 101 `newchirp_*.py` files, no
+  NewChirp modules under `chirp\drivers`, no Python bytecode caches, all five
+  frequency-reference PDFs, and a passing driver gate with 92 NewChirp IDs,
+  680 models across 77 vendors, and zero problems. App launch smoke passed.
+  `flutter analyze lib test` is clean; the Quick write suite passed 3/3; the
+  full Flutter suite passed 298 tests with the five established Windows-only
+  harness failures (the one CS750 timeout passed in isolation); and the full
+  Python suite ran 1131 tests with the five established Windows temp-file
+  permission errors, two Windows path-separator assertions, one confirmed
+  Windows CRLF test-fixture error in the Icom ID-5200 test, and eight
+  platform/fixture skips. Server, public-download, and local SHA-256 matched;
+  the public download returned HTTP 200; and the Windows platform manifest
+  reports `1.0.97`. Ledger item: `w-20261219-65c0`.
+- Windows `1.0.96` is live from source commit `7b01ce6de`. The unsigned
+  installer is `build/NewChirp-Installer-1.0.96.exe`, size
+  `51,536,087` bytes, SHA-256
+  `3d6096b5cb5e10b02a8e455ab51349185725171e63e395081d8ab0aa6f8fae48`.
+  Installer metadata is `1.0.96.0` / `1.0.96`; the release app reports
+  `1.0.96+96`, and the AOT binary contains `1.0.96`. Since Windows 1.0.94,
+  the release adds and updates experimental drivers including Icom ID-5200,
+  Ailunce HD2, Retevis NR40, Abbree AR-8118/IC-980Pro, Baofeng UV-32 WaveX,
+  Quansheng UV-K5 F4HWN 4, IC-41S write, TK-350/TK-359 tone and
+  add/delete/rename TX-off support, RT-950 write, QYT KT-8900D power levels,
+  and TYT UVF8D ACK handling. The bundle contains Python `3.13.15`, CHIRP
+  `f28d9202`, 100 `newchirp_*.py` files, no NewChirp modules under
+  `chirp\drivers`, no Python bytecode caches, all five frequency-reference
+  PDFs, and a passing driver gate with 91 NewChirp IDs, 679 models across 77
+  vendors, and zero problems. App launch smoke passed. `flutter analyze lib
+  test` is clean; the full Flutter suite passed 295 tests with the four
+  established Windows module-sandbox failures and one temp-directory cleanup
+  failure; the Quick write suite passed 3/3; the full Python suite ran 1107
+  tests with the five established Windows temp-file permission errors, two
+  Windows path-separator assertions, one confirmed Windows CRLF test-fixture
+  error in the Icom ID-5200 test, and eight platform/fixture skips. Server,
+  public-download, and local SHA-256 matched; the public download returned
+  HTTP 200; and the Windows platform manifest reports `1.0.96`. Ledger item:
+  `w-20261217-172b`.
 - Windows `1.0.94` is live from source commit `6c3f2d1c2`. The unsigned
   installer is `build/NewChirp-Installer-1.0.94.exe`, size
   `51,488,127` bytes, SHA-256
@@ -410,6 +456,34 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.97` is uploaded from source commit `3d2dfcda0` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.96 (offline-tested only): BTECH UV-PRO channels
+  numbered 1-30 like the BTECH app (old images shift on open); in-row
+  channel editing (right-click quick set, F2 inline name/frequency/offset);
+  Retevis MA1 (A9305B) ScanList 1-10 editing; experimental Hiroyasu CQ-7373
+  read/write driver. Verification: analyzer clean; Flutter suite passes;
+  embedded `1.0.97` / `97`; `check_bundle_drivers.py -B` ok on arm64 and
+  x64 (77 vendors, 680 models); Gatekeeper accepted; notarization
+  `7a3c4c25-1a2f-4e8c-9be9-c887499f0f00`; local and server SHA-256
+  `2bc2228fadb913200c700bfb6832527eec088b37fc82e4cf61bf935a8364b8a6`.
+- macOS `1.0.96` is uploaded from source commit `e985c164b` (version bump
+  on the roadmap merges) as a universal, signed, notarized and stapled DMG;
+  `/api/releases/latest?platform=macos` reports it. Since 1.0.95 (all
+  experimental, offline-tested only): UV-K10 Pro write and CPS `.dat` open;
+  UV-K5 F4HWN 4.x profile; UV-K60 Plus write; Moonraker Metis write; RT97L
+  GMRS driver; AT-D168UV controlled write; stock RT-950 write with
+  read-back; read-only Ailunce HD2, Icom ID-5200 and Retevis NR40; Baofeng
+  UV-32 (WaveX 9.0) read/write; IC-41S write (CS-41S normal-speed
+  clone-in); desktop USB HID transport with Abbree AR-8118 write and the
+  Hiroyasu IC-980Pro alias; TK-350/TK-359 QT/DQT tones, add/delete, TK-359
+  rename and TX off. Verification: analyzer clean; Flutter suite and 1093
+  Python tests pass; embedded `1.0.96` / `96`; arm64 and x86_64;
+  `check_bundle_drivers.py -B` ok on both runtimes (77 vendors, 679
+  models); Gatekeeper accepted DMG and mounted app; notarization
+  `593bc195-a9a1-4fe9-a7c3-e4c228c8b340`; local, server and public SHA-256
+  `3114598c50228a789bd463abb9ac4b65b82b759b2fdd69bbc6eda63bd6457078`.
+  Ledger item `w-20261217-5fb0`. The IC-41S owner note waits on this build.
 - macOS `1.0.95` is uploaded from source commit `18fd6d349` (version bump
   on `d439f6d21`) as a universal, signed, notarized and stapled DMG;
   `/api/releases/latest?platform=macos` reports it. Since 1.0.94: QYT
@@ -2741,7 +2815,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.97+97` (macOS `1.0.95`; Windows `1.0.94`;
+- Checked-out source version: `1.0.97+97` (macOS `1.0.97`; Windows `1.0.97`;
   Linux `1.0.97`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
@@ -2756,9 +2830,33 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.95 |
-| Windows | 1.0.94 |
+| macOS | 1.0.97 |
+| Windows | 1.0.97 |
 | Linux | 1.0.97 |
+
+Windows `1.0.97` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.97.exe`
+- Size: `51,557,138` bytes
+- SHA-256:
+  `8cdd5d24ceef15ee4354ac3f727e593565b83c8c862e73b210c204bd2c5e54b5`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.97`
+
+Windows `1.0.96` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.96.exe`
+- Size: `51,536,087` bytes
+- SHA-256:
+  `3d6096b5cb5e10b02a8e455ab51349185725171e63e395081d8ab0aa6f8fae48`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.96`
 
 Windows `1.0.94` artifact:
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-18 11:29:06",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mobile:lib/services/ble_radio_service.dart",
+  "item": "w-20261218-fbb8",
+  "occurred_at": "2026-12-18",
+  "summary": "Mobile fix (uncommitted): TD-BL-1 writes now 20-byte chunks with 15 ms gap (BleRadioService.writeChunkSize) instead of one MTU-sized write; new unit test; mobile flutter test 67/67 pass. Not yet hardware-validated."
+}

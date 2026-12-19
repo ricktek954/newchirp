@@ -1,0 +1,8 @@
+{
+  "aliases": "UV-25 Pro,UV-25Plus",
+  "created_at": "2026-12-18 15:56:59",
+  "driver_path": "drivers/newchirp_baofeng_uv25plus.py",
+  "manufacturer": "Baofeng",
+  "model": "UV-25 Plus",
+  "notes": ""
+}

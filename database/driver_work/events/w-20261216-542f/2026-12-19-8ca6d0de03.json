@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-19 10:06:20",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mail:<179767474401.2498.7535790090714068829@newchirp.net>",
+  "item": "w-20261216-542f",
+  "occurred_at": "2026-12-19",
+  "summary": "UID 1559: two cables, Windows+Linux, zero bytes to both 38400 handshakes; OEM Windows software works, so likely stock firmware. Asked for software name, boot screen, stock-model read"
+}

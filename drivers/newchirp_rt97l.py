@@ -446,12 +446,8 @@ class RT97LGMRSRadio(_RT97LBase):
     @classmethod
     def get_prompts(cls):
         prompts = chirp_common.RadioPrompts()
-        prompts.experimental = (
-            "The Retevis RT97L GMRS driver is experimental. Its protocol "
-            "comes from the official Retevis RT97L GMRS programmer and has "
-            "not yet been confirmed on a physical repeater. Download first "
-            "and keep that image as a backup before writing."
-        )
+        # Not experimental since 2026-12-19: an owner read, wrote a tone
+        # change, power-cycled and read back correctly (mailbox UID 1562).
         prompts.info = (
             "Connect the RT97L GMRS using its stock USB programming cable in "
             "the DB9 data port and power the repeater. The interface uses "

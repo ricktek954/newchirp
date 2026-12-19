@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:52:36Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: l10n/app_localizations_fr/repeaterRadioCompatibility
 language: dart
 ---
@@ -24,7 +24,7 @@ StringrepeaterRadioCompatibility(String radio, String modes)
 ```
 
 ## Source
-Lines 2555–2555 in `l10n/app_localizations_fr.dart`
+Lines 2560–2560 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-13T10:52:37Z"
+timestamp: "2026-12-19T10:13:29Z"
 concept_id: l10n/app_localizations/uiValueMustBeAtMost
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Value must be at most {p0}'**
 
 ## Source
-Lines 3237–3237 in `l10n/app_localizations.dart`
+Lines 3243–3243 in `l10n/app_localizations.dart`
 
 ## Relationships
 

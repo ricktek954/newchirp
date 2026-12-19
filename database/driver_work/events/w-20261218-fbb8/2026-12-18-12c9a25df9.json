@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-18 11:29:33",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mobile:8d2cb26",
+  "item": "w-20261218-fbb8",
+  "occurred_at": "2026-12-18",
+  "summary": "Committed: TD-BL-1 writes in 20-byte chunks, 15 ms gap"
+}

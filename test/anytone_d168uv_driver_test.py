@@ -297,9 +297,11 @@ class AnyToneD168UVTest(unittest.TestCase):
         self.assertEqual(changed, [1])
 
     def test_d168_and_d878_refuse_each_other(self):
-        with self.assertRaisesRegex(Exception, "D168UV family"):
+        with self.assertRaisesRegex(
+                Exception, 'Choose the "AnyTone AT-D878UVII Plus" model'):
             self._read(self.d168, FakeD168Serial(model=b"D878UV2"))
-        with self.assertRaisesRegex(Exception, "D878UVII family"):
+        with self.assertRaisesRegex(
+                Exception, 'Choose the "AnyTone AT-D168UV" model'):
             self._read(self.d878, FakeD168Serial(model=b"D168UV"))
 
     def test_channel_bank_addresses_match_qdmr(self):

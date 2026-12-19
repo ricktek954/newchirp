@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-19 09:48:59",
+  "details": "macOS 1.0.97, port had just read a DM-32UV; five attempts drew 3 varying bytes, never 0x06.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1558",
+  "item": "w-20261219-b9bf",
+  "occurred_at": "2026-12-19",
+  "summary": "PROGRAMCOLORPROU answered by 3 stray bytes (00 ff 02...) shown as 'Unexpected response'"
+}

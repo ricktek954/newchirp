@@ -105,6 +105,35 @@ def _image():
     return bytes(image)
 
 
+def _put_scan_list(image, list_index, channels):
+    base = 0xAC00 + list_index * 0x100
+    image[base:base + 0x20] = ("Scanlist%i" % (list_index + 1)).encode(
+        "ascii"
+    ).ljust(0x20, b" ")
+    slots = list(channels) + [0xFFFF] * (112 - len(channels))
+    image[base + 0x20:base + 0x100] = struct.pack(">112H", *slots)
+
+
+def _lists_of(memory):
+    return [
+        n for n in range(1, 11) if memory.extra["scanlist%i" % n].value
+    ]
+
+
+def _channel_bytes(number):
+    if number <= 200:
+        index = number - 1
+        record, active, skip, names = 0x0000, 0x1180, 0x11A0, 0x2300
+    else:
+        index = number - 201
+        record, active, skip, names = 0x4000, 0xB600, 0xB680, 0x8200
+    offsets = set(range(record + index * 21, record + index * 21 + 21))
+    offsets.update(range(names + index * 10, names + index * 10 + 10))
+    offsets.add(active + index // 8)
+    offsets.add(skip + index // 8)
+    return offsets
+
+
 def _checksum(data):
     total = sum(data) & 0xFF
     return 0 if total == 0 else 256 - total
@@ -385,23 +414,13 @@ class RetevisMA1A9305BDriverTest(unittest.TestCase):
         radio.set_memory(empty)
         self.assertTrue(radio.get_memory(2).empty)
 
-    def test_skip_bitmap_follows_cps_and_scan_lists_are_shown(self):
+    def test_skip_bitmap_follows_cps(self):
         # CPS (TM-70WPlus.exe, SavOneChgDatPro): a used channel has its skip
-        # bit cleared, an empty slot set; ScanList membership is a u16 per
-        # channel at 0xB700 (UID 1260: ScanList1 held channels 40-45).
-        image = bytearray(_image())
-        image[0xB700:0xB702] = bytes.fromhex("0001")
-        image[0xB702:0xB704] = bytes.fromhex("0205")
-        radio = self._radio(bytes(image))
+        # bit cleared, an empty slot set.
+        radio = self._radio()
 
         first = radio.get_memory(1)
         self.assertEqual(first.skip, "")
-        self.assertEqual(str(first.extra["scan_lists"].value), "1")
-        self.assertFalse(first.extra["scan_lists"].value.get_mutable())
-        self.assertEqual(
-            str(radio.get_memory(2).extra["scan_lists"].value), "1, 3, 10"
-        )
-
         first.skip = "S"
         radio.set_memory(first)
         self.assertEqual(radio._mmap.get(0x11A0, 1)[0] & 0x01, 0x01)
@@ -414,7 +433,133 @@ class RetevisMA1A9305BDriverTest(unittest.TestCase):
         empty.empty = True
         radio.set_memory(empty)
         self.assertEqual(radio._mmap.get(0x11A0, 1)[0] & 0x01, 0x01)
-        self.assertEqual(bytes(radio._mmap.get(0xB700, 2)), b"\x00\x01")
+
+    def test_scan_lists_read_from_cps_list_records(self):
+        # CPS ScanList editor: ten 256-byte records at 0xAC00, 32-byte name,
+        # then big-endian zero-based channel indexes padded with FFFF
+        # (UID 1260: ScanList1 held channels 40-45).
+        image = bytearray(_image())
+        _put_scan_list(image, 0, [0, 1])
+        _put_scan_list(image, 2, [1])
+        _put_scan_list(image, 9, [5, 1, 200])
+        radio = self._radio(bytes(image))
+
+        self.assertEqual(_lists_of(radio.get_memory(1)), [1])
+        self.assertEqual(_lists_of(radio.get_memory(2)), [1, 3, 10])
+        self.assertEqual(_lists_of(radio.get_memory(201)), [10])
+        setting = radio.get_memory(1).extra["scanlist1"]
+        self.assertEqual(setting.get_shortname(), "ScanList 1")
+        self.assertTrue(setting.value.get_mutable())
+
+    def test_scan_list_membership_round_trip_matches_cps_encoding(self):
+        image = bytearray(_image())
+        _put_scan_list(image, 0, [0x27, 0x28, 0x29])  # channels 40-42
+        _put_scan_list(image, 4, [1])
+        radio = self._radio(bytes(image))
+        before = bytes(radio._mmap.get_packed())
+
+        memory = radio.get_memory(201)
+        memory.extra["scanlist1"].value = True
+        memory.extra["scanlist2"].value = True
+        radio.set_memory(memory)
+
+        # New members are appended after the last one, as the CPS "Add >>"
+        # button does; channel 201 is index 200 = 0x00C8.
+        self.assertEqual(
+            bytes(radio._mmap.get(0xAC20, 10)),
+            bytes.fromhex("0027 0028 0029 00C8 FFFF"),
+        )
+        self.assertEqual(
+            bytes(radio._mmap.get(0xAD20, 4)), bytes.fromhex("00C8 FFFF")
+        )
+        self.assertEqual(_lists_of(radio.get_memory(201)), [1, 2])
+
+        # Clearing shifts later members left and pads with FFFF.
+        memory = radio.get_memory(201)
+        memory.extra["scanlist2"].value = False
+        radio.set_memory(memory)
+        channel_2 = radio.get_memory(2)
+        channel_2.extra["scanlist5"].value = False
+        radio.set_memory(channel_2)
+        self.assertEqual(_lists_of(radio.get_memory(201)), [1])
+        self.assertEqual(_lists_of(radio.get_memory(2)), [])
+        self.assertEqual(
+            bytes(radio._mmap.get(0xAD20, 4)), bytes.fromhex("FFFF FFFF")
+        )
+        self.assertEqual(
+            bytes(radio._mmap.get(0xB020, 4)), bytes.fromhex("FFFF FFFF")
+        )
+
+        memory = radio.get_memory(41)
+        self.assertTrue(memory.empty)
+        channel_40 = radio.get_memory(201)
+        channel_40.number = 41
+        channel_40.extra["scanlist1"].value = False
+        radio.set_memory(channel_40)
+        self.assertEqual(
+            bytes(radio._mmap.get(0xAC20, 8)),
+            bytes.fromhex("0027 0029 00C8 FFFF"),
+        )
+
+        after = bytes(radio._mmap.get_packed())
+        changed = [i for i in range(MEM_SIZE) if before[i] != after[i]]
+        allowed = set()
+        for list_index in range(10):
+            base = 0xAC00 + list_index * 0x100 + 0x20
+            allowed.update(range(base, base + 200))
+        for number in (2, 41, 201):
+            allowed.update(_channel_bytes(number))
+        unexpected = [hex(i) for i in changed if i not in allowed]
+        self.assertEqual(unexpected, [])
+        # List names, the unused slots 100-111 and the channel-dialog flag
+        # words at 0xB700 are never touched.
+        for list_index in range(10):
+            base = 0xAC00 + list_index * 0x100
+            self.assertEqual(after[base:base + 0x20], before[base:base + 0x20])
+            self.assertEqual(
+                after[base + 0xE8:base + 0x100],
+                before[base + 0xE8:base + 0x100],
+            )
+        self.assertEqual(after[0xB700:0xBED0], before[0xB700:0xBED0])
+
+    def test_scan_list_membership_is_kept_without_extras(self):
+        from chirp import chirp_common
+
+        image = bytearray(_image())
+        _put_scan_list(image, 3, [0])
+        radio = self._radio(bytes(image))
+        pasted = chirp_common.Memory()
+        pasted.number = 1
+        pasted.freq = 146_520_000
+        radio.set_memory(pasted)
+        self.assertEqual(_lists_of(radio.get_memory(1)), [4])
+
+    def test_erasing_a_channel_removes_it_from_scan_lists(self):
+        image = bytearray(_image())
+        _put_scan_list(image, 0, [1, 0])
+        radio = self._radio(bytes(image))
+        empty = radio.get_memory(2)
+        empty.empty = True
+        radio.set_memory(empty)
+        self.assertEqual(
+            bytes(radio._mmap.get(0xAC20, 6)),
+            bytes.fromhex("0000 FFFF FFFF"),
+        )
+
+    def test_full_scan_list_refuses_without_changing_the_image(self):
+        from chirp import errors
+
+        image = bytearray(_image())
+        _put_scan_list(image, 1, list(range(300, 400)))
+        radio = self._radio(bytes(image))
+        before = bytes(radio._mmap.get_packed())
+        memory = radio.get_memory(1)
+        memory.extra["scanlist1"].value = True
+        memory.extra["scanlist2"].value = True
+        memory.freq = 147_000_000
+        with self.assertRaises(errors.InvalidValueError):
+            radio.set_memory(memory)
+        self.assertEqual(bytes(radio._mmap.get_packed()), before)
 
     def test_power_levels_write_cps_codes_and_round_trip(self):
         radio = self._radio()

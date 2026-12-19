@@ -29,6 +29,10 @@ LOG = logging.getLogger(__name__)
 ACK = b"\x06"
 PROGRAM_RESPONSE = b"QX\x06"
 MODEL_IDS = ("D578UV", "D578UV2", "D578UV3", "D578UVIII")
+# Picker model for each identity a NewChirp AnyTone driver accepts.
+_MODEL_FOR_IDENTITY = dict.fromkeys(MODEL_IDS, "AT-D578UVIII Plus")
+_MODEL_FOR_IDENTITY["D878UV2"] = "AT-D878UVII Plus"
+_MODEL_FOR_IDENTITY["D168UV"] = "AT-D168UV"
 
 CHANNEL_COUNT = 4000
 # 128 channels (0x2000 bytes) per bank, banks 0x40000 apart: QDMR computes
@@ -360,9 +364,19 @@ class AnyToneD578UVIIIPlusRadio(
         self._bands = identity[8]
         self._firmware = _ascii(identity[9:15])
         if self._model_name not in self._model_ids:
+            # 2026-12-18 report, mailbox UID 1572: a D578UV read with the
+            # AT-D878UVII Plus model only said "expected D878UVII family".
+            choose = _MODEL_FOR_IDENTITY.get(self._model_name)
+            if choose:
+                raise errors.RadioError(
+                    "This radio identifies itself as an AnyTone %s, not an "
+                    "%s. Choose the \"AnyTone %s\" model and read again. "
+                    "The radio was not changed."
+                    % (self._model_name, self.MODEL, choose)
+                )
             raise errors.RadioError(
-                "Unsupported AnyTone model %r; expected %s family"
-                % (self._model_name, self._family)
+                "Unsupported AnyTone model %r; expected %s family. The radio "
+                "was not changed." % (self._model_name, self._family)
             )
         LOG.info(
             "AnyTone %s identity: model=%s bands=0x%02x firmware=%s",
