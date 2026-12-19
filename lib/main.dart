@@ -7032,7 +7032,22 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                                     : {location},
                               );
                             },
-                            onPaste: _pasteChannelsAtLocation,
+                            onPaste: (location) {
+                              // Paste into a selected block starts at its
+                              // first row, like Copy/Cut/Clear act on the
+                              // whole selection (2026-12-18 RT97L report,
+                              // mailbox UID 1562: rows 1-3 selected,
+                              // right-click on 3 pasted into 3-5).
+                              final selected = _selectedChannelLocations;
+                              return _pasteChannelsAtLocation(
+                                selected.length > 1 &&
+                                        selected.contains(location)
+                                    ? selected.reduce(
+                                        (a, b) => a < b ? a : b,
+                                      )
+                                    : location,
+                              );
+                            },
                             onDuplicate: (location) {
                               final index = _channels.indexWhere(
                                 (channel) => channel.location == location,

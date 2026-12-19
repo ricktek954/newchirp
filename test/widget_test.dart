@@ -3238,6 +3238,57 @@ void main() {
     expect(find.text('Edit 3 selected'), findsOneWidget);
   });
 
+  testWidgets('pasting onto a selected block starts at its first row', (
+    tester,
+  ) async {
+    // 2026-12-18 RT97L report (mailbox UID 1562): rows 1-3 selected and a
+    // right-click on row 3 pasted into rows 3-5.
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(testApp());
+    await tester.pumpAndSettle();
+    await openGmrsStarter(tester);
+
+    Future<void> selectRange(String first, String last) async {
+      await tester.tap(find.text(first).first);
+      await tester.pump();
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.tap(find.text(last).first);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pump();
+    }
+
+    Future<void> rightClickAndChoose(String row, String action) async {
+      final gesture = await tester.startGesture(
+        tester.getCenter(find.text(row).first),
+        buttons: kSecondaryMouseButton,
+      );
+      await tester.pump();
+      await gesture.up();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(action));
+      await tester.pumpAndSettle();
+    }
+
+    await selectRange('GMRS 1', 'GMRS 3');
+    await rightClickAndChoose('GMRS 3', 'Copy 3 channels');
+
+    await selectRange('GMRS 4', 'GMRS 6');
+    expect(find.text('Edit 3 selected'), findsOneWidget);
+    await rightClickAndChoose('GMRS 6', 'Paste 3 channels');
+    await tester.tap(find.text('Overwrite channels'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('GMRS 1'), findsNWidgets(2));
+    expect(find.text('GMRS 3'), findsNWidgets(2));
+    expect(find.text('GMRS 4'), findsNothing);
+    expect(find.text('GMRS 6'), findsNothing);
+    expect(find.text('GMRS 7'), findsOneWidget);
+  });
+
   testWidgets('right-click cut clears and copies a selected channel block', (
     tester,
   ) async {
