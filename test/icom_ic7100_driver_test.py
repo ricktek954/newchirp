@@ -61,6 +61,7 @@ class FakeIC7100:
         self.timeout = 1
         self.baudrate = 19200
         self.reject_writes = False
+        self.truncate_reads = 0  # next N channel reads come back cut off
 
     def write(self, raw):
         raw = bytes(raw)
@@ -70,6 +71,9 @@ class FakeIC7100:
         key = payload[:3]
         if len(payload) == 3:
             data = self.records.get(key, key + b"\xff")
+            if self.truncate_reads and data[-1:] != b"\xff":
+                self.truncate_reads -= 1
+                data = data[:90]
             self.out += b"\xfe\xfe\xe0\x88\x1a\x00" + data + b"\xfd"
             return
         self.writes.append(payload)
@@ -177,34 +181,45 @@ class IcomIC7100DriverTest(unittest.TestCase):
         self.assertIsNone(modes[0x18])
         self.assertEqual(modes.count("DV"), 1)
 
-    def test_variable_length_replies_parse(self):
-        records = {}
-        for channel, length in ((1, 114), (2, 106), (3, 98), (4, 83)):
-            key = bytes([0x01, 0x00, channel])
-            records[key] = _record(
-                1, channel, 7_200_000 + channel, 0x17, "NAME%d" % channel,
-                length=length,
-            )
-        radio, _pipe = self._radio(records)
-        for channel, length in ((1, 114), (2, 106), (3, 98), (4, 83)):
-            memory = radio.get_memory(channel - 1)
-            self.assertEqual(memory.mode, "DV")
-            self.assertEqual(memory.freq, 7_200_000 + channel)
-            if length <= 98:
-                self.assertIn("name", memory.immutable)
-                self.assertIn("%i-byte" % length, memory.comment)
-            else:
-                self.assertNotIn("name", memory.immutable)
+    def test_cut_off_reply_is_read_again(self):
+        # Mailbox UID 1580: every IC-7100 record is 114 data bytes (121 on
+        # the wire); 90-byte replies came from a shared virtual CI-V port.
+        key = b"\x01\x00\x02"
+        radio, pipe = self._radio(
+            {key: _record(1, 2, 7_200_002, 0x17, "NAME2")})
+        pipe.truncate_reads = 2
+        memory = radio.get_memory(1)
+        self.assertEqual((memory.mode, memory.freq, memory.name.strip()),
+                         ("DV", 7_200_002, "NAME2"))
+
+    def test_reply_that_stays_cut_off_stops_the_read(self):
+        key = b"\x01\x00\x02"
+        radio, pipe = self._radio(
+            {key: _record(1, 2, 7_200_002, 0x17, "NAME2")})
+        pipe.truncate_reads = 3
+        with self.assertRaisesRegex(
+                self.driver.errors.RadioError,
+                "cut-off record for channel 2 .90 of 114.*VSPE"):
+            radio.get_memory(1)
+
+    def test_write_never_sends_a_record_rebuilt_from_a_cut_off_reply(self):
+        key = b"\x01\x00\x05"
+        radio, pipe = self._radio(
+            {key: _record(1, 5, 438_010_000, 0x17, "REPEATER B")})
+        memory = radio.get_memory(4)
+        pipe.truncate_reads = 3
+        with self.assertRaisesRegex(
+                self.driver.errors.RadioError, "Nothing was written"):
+            radio.set_memory(memory)
+        self.assertEqual(pipe.writes, [])
 
     def test_unchanged_dv_channel_round_trips_byte_for_byte(self):
-        for length in (114, 106, 90):
-            key = b"\x01\x00\x05"
-            original = _record(1, 5, 438_010_000, 0x17, "REPEATER B",
-                               length=length)
-            radio, pipe = self._radio({key: original})
-            memory = radio.get_memory(4)
-            radio.set_memory(memory)
-            self.assertEqual(pipe.writes, [original], length)
+        key = b"\x01\x00\x05"
+        original = _record(1, 5, 438_010_000, 0x17, "REPEATER B")
+        radio, pipe = self._radio({key: original})
+        memory = radio.get_memory(4)
+        radio.set_memory(memory)
+        self.assertEqual(pipe.writes, [original])
 
     def test_dv_edit_keeps_call_signs_and_tx_block(self):
         key = b"\x01\x00\x05"
