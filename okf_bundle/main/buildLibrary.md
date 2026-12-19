@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-19T10:12:57Z"
 concept_id: main/buildLibrary
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_buildLibrary()
 Channel library page: metrics, image status, toolbar and the channel table.
 
 ## Source
-Lines 6381–6381 in `main.dart`
+Lines 6513–6513 in `main.dart`
 
 ## Relationships
 

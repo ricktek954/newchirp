@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations_fr.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-18T11:46:16Z"
 concept_id: l10n/app_localizations_fr/uiNoMatchingGmrsRepeatersWereFound
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiNoMatchingGmrsRepeatersWereFound(Object p0, Object p1, Object p2)
 ```
 
 ## Source
-Lines 2007–2007 in `l10n/app_localizations_fr.dart`
+Lines 2012–2012 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:check_website_catalog.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-12T12:56:22Z"
+timestamp: "2026-12-17T12:35:38Z"
 concept_id: check_website_catalog/newchirp_radios
 language: python
 ---
@@ -36,7 +36,7 @@ Return the radios registered by NewChirp driver modules.
 | `chirp_source` | `—` | `None` |
 
 ## Source
-Lines 81–112 in `check_website_catalog.py`
+Lines 85–116 in `check_website_catalog.py`
 
 ## Relationships
 

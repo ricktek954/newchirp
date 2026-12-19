@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-19T10:12:57Z"
 concept_id: main/choices
 language: dart
 ---
@@ -30,7 +30,7 @@ Mapchoiceschoices
 Dropdown choices from the radio's list, or [fallback] when it has none.
 
 ## Source
-Lines 13246–13250 in `main.dart`
+Lines 13956–13960 in `main.dart`
 
 ## Relationships
 

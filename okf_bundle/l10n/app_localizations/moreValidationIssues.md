@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-18T11:46:16Z"
 concept_id: l10n/app_localizations/moreValidationIssues
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{count, plural, =1{1 more validation issue.} other{{count} more validation issues.}}'**
 
 ## Source
-Lines 3801–3801 in `l10n/app_localizations.dart`
+Lines 3807–3807 in `l10n/app_localizations.dart`
 
 ## Relationships
 

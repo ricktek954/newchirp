@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-19T10:12:57Z"
 concept_id: main/showUpToDate
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_showUpToDate_showUpToDate
 Dialog saying this is the latest version.
 
 ## Source
-Lines 5878–5878 in `main.dart`
+Lines 6010–6010 in `main.dart`
 
 ## Relationships
 

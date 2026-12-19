@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-18T11:46:16Z"
 concept_id: l10n/app_localizations/uiNoMatchingGmrsRepeatersWereFound
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'No matching GMRS repeaters were found{p0}. {p1} {p2}'**
 
 ## Source
-Lines 3399–3399 in `l10n/app_localizations.dart`
+Lines 3405–3405 in `l10n/app_localizations.dart`
 
 ## Relationships
 

@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations_es.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-18T11:46:16Z"
 concept_id: l10n/app_localizations_es/uiDefaultsComeFromChannelOnlyFields
 language: dart
 ---

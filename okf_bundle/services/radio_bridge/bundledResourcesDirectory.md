@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:radio_bridge.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:18:14Z"
+timestamp: "2026-12-17T12:48:21Z"
 concept_id: services/radio_bridge/bundledResourcesDirectory
 language: dart
 ---
@@ -31,7 +31,7 @@ Directory_bundledResourcesDirectory_bundledResourcesDirectory
 The app bundle's resources folder (macOS Contents/Resources), or null elsewhere.
 
 ## Source
-Lines 1233–1233 in `services/radio_bridge.dart`
+Lines 1237–1237 in `services/radio_bridge.dart`
 
 ## Relationships
 

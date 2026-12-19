@@ -9,7 +9,7 @@ tags:
   - "type:Class"
   - "module:services"
   - "domain:channel_list_pdf.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
 timestamp: "2026-12-03T13:17:56Z"
 concept_id: services/channel_list_pdf/ChannelListColumn

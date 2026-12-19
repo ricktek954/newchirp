@@ -9,7 +9,7 @@ tags:
   - "module:check_website_catalog.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-12T12:56:22Z"
+timestamp: "2026-12-17T12:35:38Z"
 concept_id: check_website_catalog/load_bridge
 language: python
 ---
@@ -23,7 +23,7 @@ def _load_bridge()
 ```
 
 ## Source
-Lines 72–78 in `check_website_catalog.py`
+Lines 76–82 in `check_website_catalog.py`
 
 ## Relationships
 

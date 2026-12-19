@@ -9,7 +9,7 @@ tags:
   - "module:check_website_catalog.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-12T12:56:22Z"
+timestamp: "2026-12-17T12:35:38Z"
 concept_id: check_website_catalog/skipped
 language: python
 ---
@@ -29,7 +29,7 @@ def _skipped(radio)
 | `radio` | `—` | `—` |
 
 ## Source
-Lines 170–171 in `check_website_catalog.py`
+Lines 174–175 in `check_website_catalog.py`
 
 ## Relationships
 

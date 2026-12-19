@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-19T10:12:57Z"
 concept_id: main/parkActiveTab
 language: dart
 ---
@@ -30,7 +30,7 @@ void_parkActiveTab()
 Stores the active document in [_tabs] (adding the first tab if needed).
 
 ## Source
-Lines 1547–1547 in `main.dart`
+Lines 1661–1661 in `main.dart`
 
 ## Relationships
 

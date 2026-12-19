@@ -10,7 +10,7 @@ tags:
   - "domain:rx_tx_csv.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T20:39:52Z"
+timestamp: "2026-12-16T13:42:20Z"
 concept_id: services/rx_tx_csv
 language: dart
 ---
@@ -34,5 +34,6 @@ language: dart
 | related | [parseTone](/services/rx_tx_csv/parseTone.md) |
 | related | [_applyTones](/services/rx_tx_csv/applyTones.md) |
 | related | [_mode](/services/rx_tx_csv/mode.md) |
+| related | [_digitalOnly](/services/rx_tx_csv/digitalOnly.md) |
 | related | [_isNarrow](/services/rx_tx_csv/isNarrow.md) |
 | related | [_power](/services/rx_tx_csv/power.md) |

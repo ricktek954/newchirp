@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-19T10:12:57Z"
 concept_id: main/fitAllPoints
 language: dart
 ---
@@ -30,7 +30,7 @@ voidfitAllPoints()
 Zooms the map to show every result, after the frame is drawn.
 
 ## Source
-Lines 11054–11054 in `main.dart`
+Lines 11203–11203 in `main.dart`
 
 ## Relationships
 

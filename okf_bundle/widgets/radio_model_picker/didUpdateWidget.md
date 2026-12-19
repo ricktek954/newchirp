@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:widgets"
   - "domain:radio_model_picker.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T12:46:34Z"
+timestamp: "2026-12-18T15:54:10Z"
 concept_id: widgets/radio_model_picker/didUpdateWidget
 language: dart
 ---
@@ -24,7 +24,7 @@ voiddidUpdateWidget(RadioModelPicker oldWidget)
 ```
 
 ## Source
-Lines 154–154 in `widgets/radio_model_picker.dart`
+Lines 160–160 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

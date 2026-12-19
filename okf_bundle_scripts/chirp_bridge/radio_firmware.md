@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-16T14:51:44Z"
+timestamp: "2026-12-19T08:53:26Z"
 concept_id: chirp_bridge/radio_firmware
 language: python
 ---
@@ -36,7 +36,7 @@ Return the best available firmware identity from a radio or image.
 | `radio` | `—` | `—` |
 
 ## Source
-Lines 63–94 in `chirp_bridge.py`
+Lines 64–95 in `chirp_bridge.py`
 
 ## Relationships
 

@@ -1,37 +1,54 @@
 ---
 okf_version: "0.2"
-type: Class
-title: ChannelLibrarySnapshot
-description: Channel counts and the radio-image match for one library refresh.
+type: Function
+title: channelLibrarySnapshot
+description: Counts channels and compares with the radio image for one library refresh.
 resource: models/channel_image_baseline.dart
 tags:
   - "lang:dart"
-  - "type:Class"
+  - "type:Function"
   - "module:models"
   - "domain:channel_image_baseline.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
-concept_id: models/channel_image_baseline/ChannelLibrarySnapshot
+timestamp: "2026-12-10T14:50:54Z"
+concept_id: models/channel_image_baseline/channelLibrarySnapshot
 language: dart
 ---
 
-# ChannelLibrarySnapshot
+# channelLibrarySnapshot
 
-Channel counts and the radio-image match for one library refresh.
+Counts channels and compares with the radio image for one library refresh.
 
 ## Signature
 
 ```dart
-class ChannelLibrarySnapshot
+ChannelLibrarySnapshotchannelLibrarySnapshot({
+  required String? imagePath,
+  required int? zone,
+  required List<RadioChannel> channels,
+  required Iterable<int> cleared,
+  String mappingSignature = '',
+  required ChannelImageBaseline? baseline,
+  required int? memoryStart,
+  required int? memoryEnd,
+  int? maximumNameLength,
+  required String? radioModel,
+  List<double> validTuningSteps = const [],
+  List<({double startMhz, double endMhz})> validBands = const [],
+  List<String> validModes = const [],
+  List<String> validToneModes = const [],
+  List<String> validCrossModes = const [],
+  bool hasTuningStep = true,
+})
 ```
 
 ## Docstring
 
-Channel counts and the radio-image match for one library refresh.
+Counts channels and compares with the radio image for one library refresh.
 
 ## Source
-Lines 172–191 in `models/channel_image_baseline.dart`
+Lines 194–211 in `models/channel_image_baseline.dart`
 
 ## Relationships
 

@@ -9,7 +9,7 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:update_installer.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
 timestamp: "2026-12-03T13:17:56Z"
 concept_id: services/update_installer/installMacUpdate

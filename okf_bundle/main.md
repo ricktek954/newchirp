@@ -7,9 +7,9 @@ tags:
   - "lang:dart"
   - "type:Module"
   - "module:main.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-19T10:12:57Z"
 concept_id: main
 language: dart
 ---
@@ -62,6 +62,9 @@ language: dart
 | related | [_ChannelColumn](/main/ChannelColumn.md) |
 | related | [_ChannelTable](/main/ChannelTable.md) |
 | related | [_ChannelTableState](/main/ChannelTableState.md) |
+| related | [_QuickSetField](/main/QuickSetField.md) |
+| related | [_InlineCellEditor](/main/InlineCellEditor.md) |
+| related | [_InlineCellEditorState](/main/InlineCellEditorState.md) |
 | related | [_ChannelEditor](/main/ChannelEditor.md) |
 | related | [_TextField](/main/TextField.md) |
 | related | [_TextFieldState](/main/TextFieldState.md) |
@@ -104,6 +107,16 @@ language: dart
 | related | [_channelColumnHelp](/main/channelColumnHelp.md) |
 | related | [inactive](/main/inactive.md) |
 | related | [label](/main/label.md) |
+| related | [_radioChoices](/main/radioChoices.md) |
+| related | [_toneModeChoices](/main/toneModeChoices.md) |
+| related | [_duplexChoices](/main/duplexChoices.md) |
+| related | [_modeChoices](/main/modeChoices.md) |
+| related | [_quickSetChoices](/main/quickSetChoices.md) |
+| related | [_quickSetLabel](/main/quickSetLabel.md) |
+| related | [_quickSetValue](/main/quickSetValue.md) |
+| related | [_applyQuickSetValue](/main/applyQuickSetValue.md) |
+| related | [_canEditInRow](/main/canEditInRow.md) |
+| related | [_inlineEditText](/main/inlineEditText.md) |
 | related | [choices](/main/choices.md) |
 | related | [onWindowClose](/main/onWindowClose.md) |
 | related | [_WindowCloseListener](/main/WindowCloseListener.md) |
@@ -127,6 +140,10 @@ language: dart
 | related | [_bankLabelsByLocation](/main/bankLabelsByLocation.md) |
 | related | [_selectAllChannels](/main/selectAllChannels.md) |
 | related | [_selectChannelAtLocation](/main/selectChannelAtLocation.md) |
+| related | [_fieldEditIssues](/main/fieldEditIssues.md) |
+| related | [_applyChannelFieldEdit](/main/applyChannelFieldEdit.md) |
+| related | [_quickSetSelectedChannels](/main/quickSetSelectedChannels.md) |
+| related | [_editChannelCellInRow](/main/editChannelCellInRow.md) |
 | related | [_showBulkChannelEditor](/main/showBulkChannelEditor.md) |
 | related | [_bulkChannelDraftChanged](/main/bulkChannelDraftChanged.md) |
 | related | [_applyBulkChannelDraft](/main/applyBulkChannelDraft.md) |
@@ -365,16 +382,29 @@ language: dart
 | related | [_SelectAllChannelsAction](/main/SelectAllChannelsAction.md) |
 | related | [_ChannelColumn](/main/ChannelColumn.md) |
 | related | [createState](/main/createState.md) |
+| related | [startInlineEdit](/main/startInlineEdit.md) |
+| related | [_stopInlineEdit](/main/stopInlineEdit.md) |
+| related | [_commitInlineEdit](/main/commitInlineEdit.md) |
+| related | [_handleTableKey](/main/handleTableKey.md) |
 | related | [didUpdateWidget](/main/didUpdateWidget.md) |
 | related | [revealSelectedChannel](/main/revealSelectedChannel.md) |
 | related | [dispose](/main/dispose.md) |
+| related | [_showQuickSetMenu](/main/showQuickSetMenu.md) |
 | related | [_showRowMenu](/main/showRowMenu.md) |
 | related | [_columns](/main/columns.md) |
 | related | [inactive](/main/inactive.md) |
 | related | [_moveColumn](/main/moveColumn.md) |
 | related | [_headerCell](/main/headerCell.md) |
 | related | [label](/main/label.md) |
+| related | [_columnAt](/main/columnAt.md) |
 | related | [_channelRow](/main/channelRow.md) |
+| related | [build](/main/build.md) |
+| related | [createState](/main/createState.md) |
+| related | [initState](/main/initState.md) |
+| related | [_handleKey](/main/handleKey.md) |
+| related | [_handleFocusChange](/main/handleFocusChange.md) |
+| related | [_commit](/main/commit.md) |
+| related | [dispose](/main/dispose.md) |
 | related | [build](/main/build.md) |
 | related | [build](/main/build.md) |
 | related | [choices](/main/choices.md) |

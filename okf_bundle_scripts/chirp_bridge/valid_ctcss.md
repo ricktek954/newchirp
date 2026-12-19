@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-16T14:51:44Z"
+timestamp: "2026-12-19T08:53:26Z"
 concept_id: chirp_bridge/valid_ctcss
 language: python
 ---
@@ -31,7 +31,7 @@ def _valid_ctcss(chirp_common, value)
 | `value` | `—` | `—` |
 
 ## Source
-Lines 2024–2028 in `chirp_bridge.py`
+Lines 2056–2060 in `chirp_bridge.py`
 
 ## Relationships
 

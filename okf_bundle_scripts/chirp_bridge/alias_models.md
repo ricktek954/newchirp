@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-16T14:51:44Z"
+timestamp: "2026-12-19T08:53:26Z"
 concept_id: chirp_bridge/alias_models
 language: python
 ---
@@ -43,7 +43,7 @@ Returns {alias ID: (alias vendor, driver ID)}.
 | `directory` | `—` | `—` |
 
 ## Source
-Lines 1336–1355 in `chirp_bridge.py`
+Lines 1368–1387 in `chirp_bridge.py`
 
 ## Relationships
 

@@ -9,7 +9,7 @@ tags:
   - "module:driver_work.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-21T13:54:42Z"
+timestamp: "2026-12-17T11:39:55Z"
 concept_id: driver_work/new_uid
 language: python
 ---
@@ -23,7 +23,7 @@ def new_uid()
 ```
 
 ## Source
-Lines 660–662 in `driver_work.py`
+Lines 795–797 in `driver_work.py`
 
 ## Relationships
 

@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-19T10:12:57Z"
 concept_id: main/resizeBy
 language: dart
 ---
@@ -30,7 +30,7 @@ voidresizeBy(double dx, double dy)
 Resizes the dialog by a drag, within the screen-based limits.
 
 ## Source
-Lines 11184–11184 in `main.dart`
+Lines 11333–11333 in `main.dart`
 
 ## Relationships
 

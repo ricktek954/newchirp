@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-18T11:46:16Z"
 concept_id: l10n/app_localizations/uiNewchirpCouldNotFindAnySystem
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'NewChirp could not find any system printers, so the {p0} PDF was opened in your default PDF viewer. Use the viewer’s Print command to print it.'**
 
 ## Source
-Lines 3117–3117 in `l10n/app_localizations.dart`
+Lines 3123–3123 in `l10n/app_localizations.dart`
 
 ## Relationships
 

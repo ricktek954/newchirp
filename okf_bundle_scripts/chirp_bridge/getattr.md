@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-16T14:51:44Z"
+timestamp: "2026-12-19T08:53:26Z"
 concept_id: chirp_bridge/getattr
 language: python
 ---
@@ -31,7 +31,7 @@ def __getattr__(self, name)
 | `name` | `—` | `—` |
 
 ## Source
-Lines 530–531 in `chirp_bridge.py`
+Lines 543–544 in `chirp_bridge.py`
 
 ## Relationships
 

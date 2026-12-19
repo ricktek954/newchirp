@@ -9,9 +9,9 @@ tags:
   - "type:Class"
   - "module:widgets"
   - "domain:channel_library_image_bar.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:31:12Z"
+timestamp: "2026-12-10T14:50:54Z"
 concept_id: widgets/channel_library_image_bar/ChannelLibraryImageBar
 language: dart
 ---

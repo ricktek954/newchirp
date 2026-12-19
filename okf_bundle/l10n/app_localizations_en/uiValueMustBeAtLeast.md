@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations_en.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-18T11:46:16Z"
 concept_id: l10n/app_localizations_en/uiValueMustBeAtLeast
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiValueMustBeAtLeast(Object p0)
 ```
 
 ## Source
-Lines 1873–1873 in `l10n/app_localizations_en.dart`
+Lines 1878–1878 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-16T14:51:44Z"
+timestamp: "2026-12-19T08:53:26Z"
 concept_id: chirp_bridge/note_serial_activity
 language: python
 ---
@@ -36,7 +36,7 @@ Bytes moved (or progress was made); record what happens next.
 | `state` | `—` | `—` |
 
 ## Source
-Lines 443–446 in `chirp_bridge.py`
+Lines 456–459 in `chirp_bridge.py`
 
 ## Relationships
 

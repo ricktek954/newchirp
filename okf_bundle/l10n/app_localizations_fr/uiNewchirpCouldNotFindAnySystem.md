@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations_fr.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-18T11:46:16Z"
 concept_id: l10n/app_localizations_fr/uiNewchirpCouldNotFindAnySystem
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiNewchirpCouldNotFindAnySystem(Object p0)
 ```
 
 ## Source
-Lines 1835–1835 in `l10n/app_localizations_fr.dart`
+Lines 1840–1840 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

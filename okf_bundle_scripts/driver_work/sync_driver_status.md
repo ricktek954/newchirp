@@ -9,7 +9,7 @@ tags:
   - "module:driver_work.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-21T13:54:42Z"
+timestamp: "2026-12-17T11:39:55Z"
 concept_id: driver_work/sync_driver_status
 language: python
 ---
@@ -31,7 +31,7 @@ def sync_driver_status(database, status_file)
 | `status_file` | `—` | `—` |
 
 ## Source
-Lines 313–397 in `driver_work.py`
+Lines 322–406 in `driver_work.py`
 
 ## Relationships
 

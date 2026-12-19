@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-19T10:12:57Z"
 concept_id: main/emptyResultsMessage
 language: dart
 ---
@@ -30,7 +30,7 @@ String_emptyResultsMessage(int totalMatches)
 Message for an empty result list, with a hint when filters hid the matches.
 
 ## Source
-Lines 10757–10757 in `main.dart`
+Lines 10906–10906 in `main.dart`
 
 ## Relationships
 

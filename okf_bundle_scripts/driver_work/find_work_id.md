@@ -9,7 +9,7 @@ tags:
   - "module:driver_work.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-21T13:54:42Z"
+timestamp: "2026-12-17T11:39:55Z"
 concept_id: driver_work/find_work_id
 language: python
 ---
@@ -31,7 +31,7 @@ def find_work_id(database, selector)
 | `selector` | `—` | `—` |
 
 ## Source
-Lines 614–636 in `driver_work.py`
+Lines 749–771 in `driver_work.py`
 
 ## Relationships
 

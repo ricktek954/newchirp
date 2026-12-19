@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-16T14:51:44Z"
+timestamp: "2026-12-19T08:53:26Z"
 concept_id: chirp_bridge/tone_in_use
 language: python
 ---
@@ -38,7 +38,7 @@ Whether a channel's tone mode uses rtone or ctone (CHIRP rules).
 | `item` | `—` | `—` |
 
 ## Source
-Lines 2031–2042 in `chirp_bridge.py`
+Lines 2063–2074 in `chirp_bridge.py`
 
 ## Relationships
 

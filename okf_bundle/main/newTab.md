@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-19T10:12:57Z"
 concept_id: main/newTab
 language: dart
 ---
@@ -30,7 +30,7 @@ void_newTab()
 Opens an empty document in a new tab; the cable port carries over.
 
 ## Source
-Lines 1558–1558 in `main.dart`
+Lines 1672–1672 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:driver_work.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-21T13:54:42Z"
+timestamp: "2026-12-17T11:39:55Z"
 concept_id: driver_work/store_records
 language: python
 ---
@@ -36,7 +36,7 @@ Yield (relative path, record) for every row in the cache.
 | `database` | `—` | `—` |
 
 ## Source
-Lines 846–901 in `driver_work.py`
+Lines 981–1036 in `driver_work.py`
 
 ## Relationships
 

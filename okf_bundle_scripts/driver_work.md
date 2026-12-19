@@ -10,7 +10,7 @@ tags:
   - "module:driver_work.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-21T13:54:42Z"
+timestamp: "2026-12-17T11:39:55Z"
 concept_id: driver_work
 language: python
 ---
@@ -42,6 +42,9 @@ Manufacturer/model work ledger for NewChirp radio support.
 | related | [query_work](/driver_work/query_work.md) |
 | related | [show_work](/driver_work/show_work.md) |
 | related | [export_markdown](/driver_work/export_markdown.md) |
+| related | [open_promises](/driver_work/open_promises.md) |
+| related | [roadmap_markdown](/driver_work/roadmap_markdown.md) |
+| related | [export_roadmap](/driver_work/export_roadmap.md) |
 | related | [work_ref](/driver_work/work_ref.md) |
 | related | [find_work_id](/driver_work/find_work_id.md) |
 | related | [StoreError](/driver_work/StoreError.md) |

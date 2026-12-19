@@ -9,7 +9,7 @@ tags:
   - "module:driver_work.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-21T13:54:42Z"
+timestamp: "2026-12-17T11:39:55Z"
 concept_id: driver_work/work_ref
 language: python
 ---
@@ -31,7 +31,7 @@ def work_ref(database, work_id)
 | `work_id` | `—` | `—` |
 
 ## Source
-Lines 607–611 in `driver_work.py`
+Lines 742–746 in `driver_work.py`
 
 ## Relationships
 

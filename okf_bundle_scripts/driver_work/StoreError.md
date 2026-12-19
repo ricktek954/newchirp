@@ -9,7 +9,7 @@ tags:
   - "module:driver_work.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-21T13:54:42Z"
+timestamp: "2026-12-17T11:39:55Z"
 concept_id: driver_work/StoreError
 language: python
 ---
@@ -21,7 +21,7 @@ language: python
 - `SystemExit`
 
 ## Source
-Lines 656–657 in `driver_work.py`
+Lines 791–792 in `driver_work.py`
 
 ## Relationships
 

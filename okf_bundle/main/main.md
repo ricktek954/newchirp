@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-19T10:12:57Z"
 concept_id: main/main
 language: dart
 ---
@@ -31,7 +31,7 @@ App entry point: starts logging, registers licenses, restores language and
 window position, then runs the app.
 
 ## Source
-Lines 149–149 in `main.dart`
+Lines 150–150 in `main.dart`
 
 ## Relationships
 

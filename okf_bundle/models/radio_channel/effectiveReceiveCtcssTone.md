@@ -9,7 +9,7 @@ tags:
   - "type:Function"
   - "module:models"
   - "domain:radio_channel.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
 timestamp: "2026-12-01T12:42:43Z"
 concept_id: models/radio_channel/effectiveReceiveCtcssTone

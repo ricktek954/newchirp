@@ -8,9 +8,9 @@ tags:
   - "lang:dart"
   - "type:Function"
   - "module:main.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-19T10:12:57Z"
 concept_id: main/buildRadio
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_buildRadio()
 Radio Connection page: model picker, port, stored image and Read/Write buttons.
 
 ## Source
-Lines 8216–8216 in `main.dart`
+Lines 8365–8365 in `main.dart`
 
 ## Relationships
 

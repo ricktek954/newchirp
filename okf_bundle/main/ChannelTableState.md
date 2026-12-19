@@ -7,9 +7,9 @@ tags:
   - "lang:dart"
   - "type:Class"
   - "module:main.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-19T10:12:57Z"
 concept_id: main/ChannelTableState
 language: dart
 ---
@@ -24,20 +24,26 @@ class _ChannelTableState
 
 ## Methods
 
+- `startInlineEdit`
+- `_stopInlineEdit`
+- `_commitInlineEdit`
+- `_handleTableKey`
 - `didUpdateWidget`
 - `revealSelectedChannel`
 - `dispose`
+- `_showQuickSetMenu`
 - `_showRowMenu`
 - `_columns`
 - `inactive`
 - `_moveColumn`
 - `_headerCell`
 - `label`
+- `_columnAt`
 - `_channelRow`
 - `build`
 
 ## Source
-Lines 12320–13164 in `main.dart`
+Lines 12478–13603 in `main.dart`
 
 ## Relationships
 

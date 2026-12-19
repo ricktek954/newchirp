@@ -1,27 +1,29 @@
 ---
-description: 'Top-level OKF summary: 1292 concepts across 5 domains and 42 modules'
+description: 'Top-level OKF summary: 1317 concepts across 5 domains and 42 modules'
+git_branch: main
+git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-13T11:24:56Z'
+timestamp: '2026-12-19T10:12:59Z'
 title: okf_bundle — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle — Knowledge Summary
 
-> OKF v0.2 bundle | 1,292 concepts | 5 domains | 42 modules
+> OKF v0.2 bundle | 1,317 concepts | 5 domains | 42 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 1,127 |
-| Class | 113 |
+| Function | 1,151 |
+| Class | 114 |
 | Module | 42 |
 | Enum | 10 |
 
 | Language | Concepts |
 |----------|----------|
-| dart | 1,292 |
+| dart | 1,317 |
 
 ## Domain Map
 
@@ -35,9 +37,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 - [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (131 concepts)
 - [l10n/l10n](l10n/l10n/index.md) (1 concepts)
 
-### [main.dart](main.dart/index.md) — 287 concepts
+### [main.dart](main.dart/index.md) — 312 concepts
 
-- [main](main/index.md) (287 concepts)
+- [main](main/index.md) (312 concepts)
 
 ### [models](models/index.md) — 114 concepts
 
@@ -88,16 +90,16 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [_australianUhfNote](/models/frequency_reference/australianUhfNote.md) | Function | `models/frequency_reference.dart` | Usage note for an Australian UHF CB channel (repeater output… |
 | [repeaterCountiesForRegion](/models/repeater_regions/repeaterCountiesForRegion.md) | Function | `models/repeater_regions.dart` | Counties to offer for [region]: the built-in list plus any c… |
 | [currentUpdatePlatform](/services/update_checker/currentUpdatePlatform.md) | Function | `services/update_checker.dart` | Platform name used by the release API: windows, macos, linux… |
-| [_settingsMessage](/main/settingsMessage.md) | Function | `main.dart` | Centered icon, title, text and optional button for the setti… |
 | [normalizeRepeaterCounty](/models/repeater_regions/normalizeRepeaterCounty.md) | Function | `models/repeater_regions.dart` | County name without suffixes like " County" or " census area… |
 | [check](/services/update_checker/check.md) | Function | `services/update_checker.dart` | Asks the website for this platform's latest release and comp… |
+| [_settingsMessage](/main/settingsMessage.md) | Function | `main.dart` | Centered icon, title, text and optional button for the setti… |
 | [load](/services/app_language/load.md) | Function | `services/app_language.dart` | Reads the saved choice; returns "system" when nothing is sav… |
 | [_postJson](/services/mygmrs_client/postJson.md) | Function | `services/mygmrs_client.dart` | POSTs [payload] as JSON to the website and returns the JSON … |
-| [_loadChirpModule](/main/loadChirpModule.md) | Function | `main.dart` | Loads a user-supplied CHIRP driver module (after a warning),… |
 | [_remapLocations](/models/radio_mapping/remapLocations.md) | Function | `models/radio_mapping.dart` | Applies [locations] to a list of channel numbers, dropping d… |
 | [load](/services/column_layout_store/load.md) | Function | `services/column_layout_store.dart` | Reads the saved channel-table column order and widths; null … |
-| [_clearChannelsAtLocations](/main/clearChannelsAtLocations.md) | Function | `main.dart` | Clears the channels at [locations] in one undo step (Midland… |
-| [_confirmOverwriteChannels](/main/confirmOverwriteChannels.md) | Function | `main.dart` | Asks before overwriting several channels (one channel uses t… |
+| [_loadChirpModule](/main/loadChirpModule.md) | Function | `main.dart` | Loads a user-supplied CHIRP driver module (after a warning),… |
+| [copy](/models/radio_channel/copy.md) | Function | `models/radio_channel.dart` | The 22 standard GMRS channels as a starter list (repeater ch… |
+| [gmrsStarterChannels](/models/radio_channel/gmrsStarterChannels.md) | Function | `models/radio_channel.dart` | The 22 standard GMRS channels as a starter list (repeater ch… |
 
 ## Usage with OpenCode
 

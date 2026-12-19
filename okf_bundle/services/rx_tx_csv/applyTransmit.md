@@ -10,7 +10,7 @@ tags:
   - "domain:rx_tx_csv.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T20:39:52Z"
+timestamp: "2026-12-16T13:42:20Z"
 concept_id: services/rx_tx_csv/applyTransmit
 language: dart
 ---
@@ -24,7 +24,7 @@ void_applyTransmit(RadioChannel channel, String text)
 ```
 
 ## Source
-Lines 201–201 in `services/rx_tx_csv.dart`
+Lines 220–220 in `services/rx_tx_csv.dart`
 
 ## Relationships
 

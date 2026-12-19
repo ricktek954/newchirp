@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:radio_bridge.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:18:14Z"
+timestamp: "2026-12-17T12:48:21Z"
 concept_id: services/radio_bridge/imageInfo
 language: dart
 ---
@@ -31,7 +31,7 @@ FutureimageInfoimageInfo
 Capabilities, model and zone list of an image without decoding its channels.
 
 ## Source
-Lines 819–828 in `services/radio_bridge.dart`
+Lines 823–832 in `services/radio_bridge.dart`
 
 ## Relationships
 

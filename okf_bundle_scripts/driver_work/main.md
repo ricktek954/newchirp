@@ -9,7 +9,7 @@ tags:
   - "module:driver_work.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-21T13:54:42Z"
+timestamp: "2026-12-17T11:39:55Z"
 concept_id: driver_work/main
 language: python
 ---
@@ -23,7 +23,7 @@ def main()
 ```
 
 ## Source
-Lines 956–1062 in `driver_work.py`
+Lines 1091–1199 in `driver_work.py`
 
 ## Relationships
 
@@ -37,4 +37,5 @@ Lines 956–1062 in `driver_work.py`
 | calls | [_execute](/driver_work/execute.md) |
 | calls | [export_markdown](/driver_work/export_markdown.md) |
 | calls | [persist](/driver_work/persist.md) |
+| calls | [export_roadmap](/driver_work/export_roadmap.md) |
 | calls | [display_path](/driver_work/display_path.md) |

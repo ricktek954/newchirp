@@ -7,9 +7,9 @@ tags:
   - "lang:dart"
   - "type:Class"
   - "module:main.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-19T10:12:57Z"
 concept_id: main/NewChirpHomeState
 language: dart
 ---
@@ -32,6 +32,10 @@ class _NewChirpHomeState
 - `_bankLabelsByLocation`
 - `_selectAllChannels`
 - `_selectChannelAtLocation`
+- `_fieldEditIssues`
+- `_applyChannelFieldEdit`
+- `_quickSetSelectedChannels`
+- `_editChannelCellInRow`
 - `_showBulkChannelEditor`
 - `_bulkChannelDraftChanged`
 - `_applyBulkChannelDraft`
@@ -203,7 +207,7 @@ class _NewChirpHomeState
 - `_buildRadio`
 
 ## Source
-Lines 532–8533 in `main.dart`
+Lines 533–8682 in `main.dart`
 
 ## Relationships
 

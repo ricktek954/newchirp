@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations_fr.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-18T11:46:16Z"
 concept_id: l10n/app_localizations_fr/repeaterFilterHint
 language: dart
 ---
@@ -24,7 +24,7 @@ StringrepeaterFilterHint(String filters)
 ```
 
 ## Source
-Lines 2252–2252 in `l10n/app_localizations_fr.dart`
+Lines 2257–2257 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

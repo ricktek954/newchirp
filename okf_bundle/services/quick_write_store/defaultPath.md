@@ -10,7 +10,7 @@ tags:
   - "domain:quick_write_store.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-04T17:29:41Z"
+timestamp: "2026-12-14T17:02:52Z"
 concept_id: services/quick_write_store/defaultPath
 language: dart
 ---
@@ -24,7 +24,7 @@ String_defaultPath(String name)
 ```
 
 ## Source
-Lines 93–93 in `services/quick_write_store.dart`
+Lines 105–105 in `services/quick_write_store.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-16T14:51:44Z"
+timestamp: "2026-12-19T08:53:26Z"
 concept_id: chirp_bridge/live_models_by_vendor
 language: python
 ---
@@ -39,7 +39,7 @@ their driver's class.
 | `directory` | `—` | `—` |
 
 ## Source
-Lines 1368–1383 in `chirp_bridge.py`
+Lines 1400–1415 in `chirp_bridge.py`
 
 ## Relationships
 

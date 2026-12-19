@@ -8,9 +8,9 @@ tags:
   - "type:Module"
   - "module:l10n"
   - "domain:app_localizations_fr.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-18T11:46:16Z"
 concept_id: l10n/app_localizations_fr
 language: dart
 ---
@@ -84,6 +84,7 @@ language: dart
 | related | [uiChannel](/l10n/app_localizations_fr/uiChannel.md) |
 | related | [uiMacosBlockedNewchirpFromWritingTo](/l10n/app_localizations_fr/uiMacosBlockedNewchirpFromWritingTo.md) |
 | related | [uiOnLinuxThisUsuallyMeansYour](/l10n/app_localizations_fr/uiOnLinuxThisUsuallyMeansYour.md) |
+| related | [uiNotAChannelFile](/l10n/app_localizations_fr/uiNotAChannelFile.md) |
 | related | [uiCloseTheCurrentChannelListAnd](/l10n/app_localizations_fr/uiCloseTheCurrentChannelListAnd.md) |
 | related | [uiAndFollowingChannelsMoveDownOne](/l10n/app_localizations_fr/uiAndFollowingChannelsMoveDownOne.md) |
 | related | [uiUseChannelAfterTheFinalChannel](/l10n/app_localizations_fr/uiUseChannelAfterTheFinalChannel.md) |
@@ -151,4 +152,5 @@ language: dart
 | related | [repeaterCannotAdd](/l10n/app_localizations_fr/repeaterCannotAdd.md) |
 | related | [repeaterRadioCompatibility](/l10n/app_localizations_fr/repeaterRadioCompatibility.md) |
 | related | [repeaterNotCompatible](/l10n/app_localizations_fr/repeaterNotCompatible.md) |
+| related | [quickSetSelected](/l10n/app_localizations_fr/quickSetSelected.md) |
 | related | [AppLocalizationsFr](/l10n/app_localizations_fr/AppLocalizationsFr.md) |

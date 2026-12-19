@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations_en.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-18T11:46:16Z"
 concept_id: l10n/app_localizations_en/repeaterCannotAdd
 language: dart
 ---
@@ -24,7 +24,7 @@ StringrepeaterCannotAdd(String name, String issues)
 ```
 
 ## Source
-Lines 2511–2511 in `l10n/app_localizations_en.dart`
+Lines 2516–2516 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

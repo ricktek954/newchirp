@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-16T14:51:44Z"
+timestamp: "2026-12-19T08:53:26Z"
 concept_id: chirp_bridge/reported_model_choice
 language: python
 ---
@@ -42,7 +42,7 @@ same vendor, so an unrecognized or garbled ID keeps the original error.
 | `model` | `—` | `—` |
 
 ## Source
-Lines 604–622 in `chirp_bridge.py`
+Lines 617–635 in `chirp_bridge.py`
 
 ## Relationships
 

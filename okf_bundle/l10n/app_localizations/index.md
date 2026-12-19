@@ -41,6 +41,7 @@
 - [pickerCount](pickerCount.md) — No description provided for @pickerCount.
 - [pickerHint](pickerHint.md) — No description provided for @pickerHint.
 - [pickerSemanticsSelected](pickerSemanticsSelected.md) — No description provided for @pickerSemanticsSelected.
+- [quickSetSelected](quickSetSelected.md) — No description provided for @quickSetSelected.
 - [quitUnsavedBody](quitUnsavedBody.md) — No description provided for @quitUnsavedBody.
 - [repeaterCannotAdd](repeaterCannotAdd.md) — No description provided for @repeaterCannotAdd.
 - [repeaterFilterHint](repeaterFilterHint.md) — No description provided for @repeaterFilterHint.
@@ -103,6 +104,7 @@
 - [uiNoMatchingRepeatersWereFoundCheck](uiNoMatchingRepeatersWereFoundCheck.md) — No description provided for @uiNoMatchingRepeatersWereFoundCheck.
 - [uiNoMatchingRepeatersWereFoundCoordinates](uiNoMatchingRepeatersWereFoundCoordinates.md) — No description provided for @uiNoMatchingRepeatersWereFoundCoordinates.
 - [uiNoMatchingRepeatersWereFoundZip](uiNoMatchingRepeatersWereFoundZip.md) — No description provided for @uiNoMatchingRepeatersWereFoundZip.
+- [uiNotAChannelFile](uiNotAChannelFile.md) — No description provided for @uiNotAChannelFile.
 - [uiOfCounties](uiOfCounties.md) — No description provided for @uiOfCounties.
 - [uiOnLinuxThisUsuallyMeansYour](uiOnLinuxThisUsuallyMeansYour.md) — No description provided for @uiOnLinuxThisUsuallyMeansYour.
 - [uiOverwriteChannel](uiOverwriteChannel.md) — No description provided for @uiOverwriteChannel.

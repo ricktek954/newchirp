@@ -9,7 +9,7 @@ tags:
   - "module:driver_work.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-21T13:54:42Z"
+timestamp: "2026-12-17T11:39:55Z"
 concept_id: driver_work/query_work
 language: python
 ---
@@ -29,7 +29,7 @@ def query_work(database)
 | `database` | `—` | `—` |
 
 ## Source
-Lines 412–453 in `driver_work.py`
+Lines 421–462 in `driver_work.py`
 
 ## Relationships
 

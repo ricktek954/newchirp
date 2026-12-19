@@ -10,7 +10,7 @@ tags:
   - "module:check_website_catalog.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-12T12:56:22Z"
+timestamp: "2026-12-17T12:35:38Z"
 concept_id: check_website_catalog/website_entry
 language: python
 ---
@@ -38,7 +38,7 @@ Return (name, experimental) for the radio's website entry, or None.
 | `catalog` | `—` | `—` |
 
 ## Source
-Lines 159–167 in `check_website_catalog.py`
+Lines 163–171 in `check_website_catalog.py`
 
 ## Relationships
 

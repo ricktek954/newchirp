@@ -11,7 +11,7 @@ tags:
   - "domain:rx_tx_csv.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-05T20:39:52Z"
+timestamp: "2026-12-16T13:42:20Z"
 concept_id: services/rx_tx_csv/RxTxCsv
 language: dart
 ---
@@ -34,6 +34,9 @@ spreadsheets and repeater lists do. For example:
 
 Channel Name,RX Frequency,TX Frequency,Mode,Bandwidth,RX Tone,TX Tone
 No.,Channel Name,Channel Type,RX Frequency[MHz],TX Frequency[MHz],...
+Frequency Output,Frequency Input,FCC Callsign,Agency/Category,
+Description,Alpha Tag,PL Output Tone,PL Input Tone,Mode,...
+(RadioReference.com's frequency download)
 
 Headers match case-insensitively, ignoring spaces, punctuation and units
 in brackets. Duplex, offset and CHIRP's tone mode are worked out from the
@@ -50,11 +53,12 @@ two frequencies and the two tones.
 - `parseTone`
 - `_applyTones`
 - `_mode`
+- `_digitalOnly`
 - `_isNarrow`
 - `_power`
 
 ## Source
-Lines 13–332 in `services/rx_tx_csv.dart`
+Lines 16–377 in `services/rx_tx_csv.dart`
 
 ## Relationships
 

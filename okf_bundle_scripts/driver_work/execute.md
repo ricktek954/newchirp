@@ -9,7 +9,7 @@ tags:
   - "module:driver_work.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-21T13:54:42Z"
+timestamp: "2026-12-17T11:39:55Z"
 concept_id: driver_work/execute
 language: python
 ---
@@ -31,7 +31,7 @@ def _execute(args, database)
 | `database` | `—` | `—` |
 
 ## Source
-Lines 1070–1207 in `driver_work.py`
+Lines 1207–1346 in `driver_work.py`
 
 ## Relationships
 
@@ -48,5 +48,6 @@ Lines 1070–1207 in `driver_work.py`
 | calls | [sanitize_tester](/driver_work/sanitize_tester.md) |
 | calls | [print_work_rows](/driver_work/print_work_rows.md) |
 | calls | [work_ref](/driver_work/work_ref.md) |
+| calls | [export_roadmap](/driver_work/export_roadmap.md) |
 | calls | [today](/driver_work/today.md) |
 | called_by | [main](/driver_work/main.md) |

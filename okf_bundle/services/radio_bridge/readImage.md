@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:radio_bridge.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:18:14Z"
+timestamp: "2026-12-17T12:48:21Z"
 concept_id: services/radio_bridge/readImage
 language: dart
 ---
@@ -32,7 +32,7 @@ Channels, capabilities and zones/banks from a saved radio image (optionally
 one [zone]). Slots that can't be decoded go to [lastUndecodedChannels].
 
 ## Source
-Lines 768–780 in `services/radio_bridge.dart`
+Lines 772–784 in `services/radio_bridge.dart`
 
 ## Relationships
 

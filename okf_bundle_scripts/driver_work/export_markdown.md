@@ -9,7 +9,7 @@ tags:
   - "module:driver_work.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-21T13:54:42Z"
+timestamp: "2026-12-17T11:39:55Z"
 concept_id: driver_work/export_markdown
 language: python
 ---
@@ -31,7 +31,7 @@ def export_markdown(database, output)
 | `output` | `—` | `—` |
 
 ## Source
-Lines 548–604 in `driver_work.py`
+Lines 557–613 in `driver_work.py`
 
 ## Relationships
 

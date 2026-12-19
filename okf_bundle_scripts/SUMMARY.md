@@ -1,28 +1,28 @@
 ---
-description: 'Top-level OKF summary: 286 concepts across 14 domains and 14 modules'
+description: 'Top-level OKF summary: 308 concepts across 15 domains and 15 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-16T14:51:45Z'
+timestamp: '2026-12-19T08:53:31Z'
 title: okf_bundle_scripts — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle_scripts — Knowledge Summary
 
-> OKF v0.2 bundle | 286 concepts | 14 domains | 14 modules
+> OKF v0.2 bundle | 308 concepts | 15 domains | 15 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 257 |
-| Class | 15 |
-| Module | 14 |
+| Function | 275 |
+| Class | 18 |
+| Module | 15 |
 
 | Language | Concepts |
 |----------|----------|
-| python | 286 |
+| python | 308 |
 
 ## Domain Map
 
@@ -52,9 +52,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 
 - [chirp_bridge](chirp_bridge/index.md) (116 concepts) — Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 
-### [driver_work.py](driver_work.py/index.md) — 32 concepts
+### [driver_work.py](driver_work.py/index.md) — 35 concepts
 
-- [driver_work](driver_work/index.md) (32 concepts) — Manufacturer/model work ledger for NewChirp radio support.
+- [driver_work](driver_work/index.md) (35 concepts) — Manufacturer/model work ledger for NewChirp radio support.
 
 ### [export_radio_catalog.py](export_radio_catalog.py/index.md) — 6 concepts
 
@@ -80,6 +80,10 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 
 - [newchirp_usb_dfu](newchirp_usb_dfu/index.md) (28 concepts) — Minimal libusb DFU transport used by experimental STM32 radios.
 
+### [newchirp_usb_hid.py](newchirp_usb_hid.py/index.md) — 19 concepts
+
+- [newchirp_usb_hid](newchirp_usb_hid/index.md) (19 concepts) — Minimal raw-report USB HID transport for HID-programmed radios.
+
 ### [upstream_review.py](upstream_review.py/index.md) — 21 concepts
 
 - [upstream_review](upstream_review/index.md) (21 concepts) — Review upstream CHIRP changes against NewChirp's pinned commit.
@@ -102,6 +106,7 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [prepare_upload_channels](/chirp_bridge/prepare_upload_channels.md) | Function | `chirp_bridge.py` | Validate and apply imported channels without touching invali… |
 | [website_catalog](/check_website_catalog/website_catalog.md) | Function | `check_website_catalog.py` | Return {vendor_lower: {model name: experimental}} from the w… |
 | [website_entry](/check_website_catalog/website_entry.md) | Function | `check_website_catalog.py` | Return (name, experimental) for the radio's website entry, o… |
+| [HidTransport](/newchirp_usb_hid/HidTransport.md) | Class | `newchirp_usb_hid.py` | One radio HID interface: whole output reports, whole input r… |
 | [emit_progress](/chirp_bridge/emit_progress.md) | Function | `chirp_bridge.py` | Send structured transfer progress without touching the JSON … |
 | [download_decode_error_message](/chirp_bridge/download_decode_error_message.md) | Function | `chirp_bridge.py` | Explain a post-download map failure without losing the saved… |
 | [uvk5_firmware_from_hello](/chirp_bridge/uvk5_firmware_from_hello.md) | Function | `chirp_bridge.py` | Decode the UV-K5 hello reply without trusting non-printable … |
@@ -109,7 +114,6 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [status_progress](/chirp_bridge/status_progress.md) | Function | `chirp_bridge.py` | Translate a CHIRP Status message into a structured progress … |
 | [_allow_driver_specific_modes](/chirp_bridge/allow_driver_specific_modes.md) | Function | `chirp_bridge.py` | Permit declared radio modes rejected by CHIRP's shared memor… |
 | [alias_models](/chirp_bridge/alias_models.md) | Function | `chirp_bridge.py` | Rebadged radios CHIRP lists as aliases, mapped to their driv… |
-| [memory_with_new_extras](/chirp_bridge/memory_with_new_extras.md) | Function | `chirp_bridge.py` | Reload a slot after giving it the incoming channel's basic f… |
 
 ## Usage with OpenCode
 

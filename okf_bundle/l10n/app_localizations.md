@@ -8,9 +8,9 @@ tags:
   - "type:Module"
   - "module:l10n"
   - "domain:app_localizations.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-18T11:46:16Z"
 concept_id: l10n/app_localizations
 language: dart
 ---
@@ -85,6 +85,7 @@ language: dart
 | related | [uiChannel](/l10n/app_localizations/uiChannel.md) |
 | related | [uiMacosBlockedNewchirpFromWritingTo](/l10n/app_localizations/uiMacosBlockedNewchirpFromWritingTo.md) |
 | related | [uiOnLinuxThisUsuallyMeansYour](/l10n/app_localizations/uiOnLinuxThisUsuallyMeansYour.md) |
+| related | [uiNotAChannelFile](/l10n/app_localizations/uiNotAChannelFile.md) |
 | related | [uiCloseTheCurrentChannelListAnd](/l10n/app_localizations/uiCloseTheCurrentChannelListAnd.md) |
 | related | [uiAndFollowingChannelsMoveDownOne](/l10n/app_localizations/uiAndFollowingChannelsMoveDownOne.md) |
 | related | [uiUseChannelAfterTheFinalChannel](/l10n/app_localizations/uiUseChannelAfterTheFinalChannel.md) |
@@ -152,6 +153,7 @@ language: dart
 | related | [repeaterCannotAdd](/l10n/app_localizations/repeaterCannotAdd.md) |
 | related | [repeaterRadioCompatibility](/l10n/app_localizations/repeaterRadioCompatibility.md) |
 | related | [repeaterNotCompatible](/l10n/app_localizations/repeaterNotCompatible.md) |
+| related | [quickSetSelected](/l10n/app_localizations/quickSetSelected.md) |
 | related | [lookupAppLocalizations](/l10n/app_localizations/lookupAppLocalizations.md) |
 | related | [of](/l10n/app_localizations/of.md) |
 | related | [sidebarVersion](/l10n/app_localizations/sidebarVersion.md) |
@@ -216,6 +218,7 @@ language: dart
 | related | [uiChannel](/l10n/app_localizations/uiChannel.md) |
 | related | [uiMacosBlockedNewchirpFromWritingTo](/l10n/app_localizations/uiMacosBlockedNewchirpFromWritingTo.md) |
 | related | [uiOnLinuxThisUsuallyMeansYour](/l10n/app_localizations/uiOnLinuxThisUsuallyMeansYour.md) |
+| related | [uiNotAChannelFile](/l10n/app_localizations/uiNotAChannelFile.md) |
 | related | [uiCloseTheCurrentChannelListAnd](/l10n/app_localizations/uiCloseTheCurrentChannelListAnd.md) |
 | related | [uiAndFollowingChannelsMoveDownOne](/l10n/app_localizations/uiAndFollowingChannelsMoveDownOne.md) |
 | related | [uiUseChannelAfterTheFinalChannel](/l10n/app_localizations/uiUseChannelAfterTheFinalChannel.md) |
@@ -283,6 +286,7 @@ language: dart
 | related | [repeaterCannotAdd](/l10n/app_localizations/repeaterCannotAdd.md) |
 | related | [repeaterRadioCompatibility](/l10n/app_localizations/repeaterRadioCompatibility.md) |
 | related | [repeaterNotCompatible](/l10n/app_localizations/repeaterNotCompatible.md) |
+| related | [quickSetSelected](/l10n/app_localizations/quickSetSelected.md) |
 | related | [AppLocalizations](/l10n/app_localizations/AppLocalizations.md) |
 | related | [load](/l10n/app_localizations/load.md) |
 | related | [isSupported](/l10n/app_localizations/isSupported.md) |

@@ -9,7 +9,7 @@ tags:
   - "module:driver_work.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-21T13:54:42Z"
+timestamp: "2026-12-17T11:39:55Z"
 concept_id: driver_work/add_event
 language: python
 ---
@@ -35,7 +35,7 @@ def add_event(database, work_id, event_type, summary)
 | `summary` | `—` | `—` |
 
 ## Source
-Lines 189–216 in `driver_work.py`
+Lines 198–225 in `driver_work.py`
 
 ## Relationships
 

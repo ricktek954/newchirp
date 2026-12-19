@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:l10n"
   - "domain:app_localizations_en.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-18T11:46:16Z"
 concept_id: l10n/app_localizations_en/occupiedBody
 language: dart
 ---
@@ -24,7 +24,7 @@ StringoccupiedBody(String occupant, Object channel, String moving)
 ```
 
 ## Source
-Lines 2223–2223 in `l10n/app_localizations_en.dart`
+Lines 2228–2228 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 
