@@ -49,6 +49,19 @@ class _SequenceSerial:
         return response[:size]
 
 
+class _AnswerPerWriteSerial(_SequenceSerial):
+    """Queues one canned answer per command, like a radio would."""
+
+    def __init__(self, answers):
+        super().__init__([])
+        self.answers = deque(answers)
+
+    def write(self, data):
+        super().write(data)
+        if self.answers:
+            self.responses.append(self.answers.popleft())
+
+
 class _RetryQueryLink:
     def __init__(self):
         self.attempt = 0
@@ -232,6 +245,33 @@ class DM32UVDriverTest(unittest.TestCase):
             with self.assertRaisesRegex(Exception, "reading flash at 020000"):
                 link.read_block(0x020000, 8, timeout=0.05)
         self.assertEqual(len(serial.writes), 3)
+
+    def test_mid_page_stop_then_silence_reports_the_stop_not_the_cable(self):
+        # Mailbox UIDs 1549/1550: intact header, short body, then nothing.
+        command = b"R\x00\x20\x07\x08\x00"
+        short = b"W" + command[1:] + bytes(5)
+        serial = _SequenceSerial([short])
+        link = self.driver.baofeng_dm32uv._Link(serial)
+
+        with mock.patch.object(self.driver.time, "sleep"):
+            with self.assertRaises(Exception) as caught:
+                link.read_block(0x072000, 8, timeout=0.05)
+        message = str(caught.exception)
+        self.assertIn("stopped sending partway through flash page 072000", message)
+        self.assertIn("5 of 8 bytes", message)
+        self.assertNotIn("CH340", message)
+        self.assertEqual(len(serial.writes), 2)
+
+    def test_mid_page_stop_recovers_when_the_radio_answers_again(self):
+        command = b"R\x00\x20\x07\x08\x00"
+        good = b"W" + command[1:] + bytes(range(8))
+        serial = _AnswerPerWriteSerial([good[:10], good])
+        link = self.driver.baofeng_dm32uv._Link(serial)
+
+        with mock.patch.object(self.driver.time, "sleep"):
+            data = link.read_block(0x072000, 8, timeout=0.05)
+
+        self.assertEqual(data, bytes(range(8)))
 
     def test_link_accumulates_fragmented_replies_without_changing_timeout(self):
         serial = _SequenceSerial([b"\x06", b"\x00", b"\x00"])

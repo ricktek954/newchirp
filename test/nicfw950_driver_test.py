@@ -464,6 +464,22 @@ class NicFW950DriverTest(unittest.TestCase):
         self.assertTrue(all(packet[1] == 0x70 for packet in serial.writes))
         self.assertEqual(serial.baudrate, 460800)
 
+    def test_silent_radio_points_to_the_stock_firmware_model(self):
+        # Mailbox UID 1559: BJ-9000, two cables, no byte back on two tries.
+        from chirp import errors
+
+        serial = FakeNicFW950Serial(_image())
+        serial.negotiate_timeouts = 2
+        with (
+            mock.patch.object(self.driver.time, "sleep"),
+            self.assertRaisesRegex(
+                errors.RadioNoResponse,
+                "No answer to the nicFW950 handshake.*Radtel RT-950 Pro",
+            ),
+        ):
+            self.driver._negotiate(serial)
+        self.assertEqual(len(serial.writes), 2)
+
     def test_baud_handshake_rejects_bad_ack_without_retrying(self):
         from chirp import errors
 

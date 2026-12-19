@@ -290,6 +290,34 @@ class UV5RMPlusHandshakeTest(unittest.TestCase):
         self.assertFalse(garbled(bytes.fromhex("e0 4e e0 4e e0 4e e0 4e"),
                                  magic))
 
+    def test_uv32_stray_bytes_only_explain_model_and_plug(self):
+        # 2026-12-17 report, mailbox UID 1558: each PROGRAMCOLORPROU drew 3
+        # varying bytes and never 0x06; it stopped as "Unexpected response".
+        from chirp import errors
+
+        triples = ["00 ff 02", "00 fe 12", "00 ff 02", "00 ff 9a", "00 ff 12"]
+        replies = []
+        for attempt in range(self.compat.HANDSHAKE_RETRIES):
+            burst = bytes.fromhex(triples[attempt % len(triples)])
+            replies += [bytes((b,)) for b in burst] + [b""]
+        serial = _SequenceSerial(replies)
+        radio = self.radio_module.UV32(serial)
+
+        with mock.patch.object(self.compat.time, "sleep"):
+            with self.assertRaisesRegex(errors.RadioError,
+                                        "stray bytes") as caught:
+                self.radio_module._do_ident(radio)
+
+        self.assertIn("DM-32UV", str(caught.exception))
+        self.assertIn("was not changed", str(caught.exception))
+
+    def test_line_noise_needs_a_few_bytes_without_the_ack(self):
+        noise = self.compat._looks_like_line_noise
+        self.assertTrue(noise(b"\x00\xff\x02", b"\x06"))
+        self.assertFalse(noise(b"\x00\x06", b"\x06"))
+        self.assertFalse(noise(b"", b"\x06"))
+        self.assertFalse(noise(b"\x00" * 5, b"\x06"))
+
     def test_uv32_0x41_reply_is_not_called_v2_firmware(self):
         from chirp import errors
 

@@ -380,6 +380,18 @@ class RadioCommunicationTrace:
                     response.hex(" "),
                     len(response),
                 )
+            elif pending["command"].startswith("<binary command"):
+                # A long binary reply is usually a whole data block; the
+                # bridge cannot judge its length, so do not call it
+                # incomplete (the 778UV reads in mailbox UID 1577 and the
+                # DM-32UV 4102-byte pages in UID 1550 were all good blocks).
+                if raw and len(response) > len(raw) and response.startswith(raw):
+                    result = "reply (%i bytes after the %i-byte echo)" % (
+                        len(response) - len(raw),
+                        len(raw),
+                    )
+                else:
+                    result = "binary reply (%i bytes)" % len(response)
             else:
                 result = "incomplete response (%i bytes)" % len(response)
         else:

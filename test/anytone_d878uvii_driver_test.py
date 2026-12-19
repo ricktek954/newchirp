@@ -93,10 +93,16 @@ class AnyToneD878UVIITest(unittest.TestCase):
         self.assertEqual(serial.writes, [])
 
     def test_each_driver_refuses_the_other_model(self):
-        with self.assertRaisesRegex(Exception, "D878UVII family"):
-            self._read(self.d878, FakeD878Serial(model=b"D578UV2"))
-        with self.assertRaisesRegex(Exception, "D578UV family"):
+        # Mailbox UID 1572: a D578UV read as a D878UVII; name the model.
+        with self.assertRaisesRegex(
+                Exception, 'AnyTone D578UV,.*Choose the "AnyTone AT-D578UVIII'
+                ' Plus" model'):
+            self._read(self.d878, FakeD878Serial(model=b"D578UV"))
+        with self.assertRaisesRegex(
+                Exception, 'Choose the "AnyTone AT-D878UVII Plus" model'):
             self._read(self.d578, FakeD878Serial(model=b"D878UV2"))
+        with self.assertRaisesRegex(Exception, "D878UVII family"):
+            self._read(self.d878, FakeD878Serial(model=b"D999UV"))
 
     def test_d578_channel_129_is_in_the_second_bank(self):
         # 2026-11-23: the D578 driver used 1000 channels per bank, putting

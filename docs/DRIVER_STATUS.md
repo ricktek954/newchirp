@@ -315,6 +315,12 @@ Last updated: 2026-12-17
   should confirm that settings and channels download successfully, while the
   macOS reporter should confirm the edited channel library uploads and reads
   back correctly
+- 2026-12-19: three or more handshake attempts that each draw only 1-4
+  stray bytes without the ACK get a message naming the model, power and
+  plug, instead of "Unexpected response from radio" (UV-32 on macOS right
+  after reading a DM-32UV on the same port: `00 ff 02`, `00 fe 12`,
+  `00 ff 9a`; mailbox UID 1558). No protocol change. Ledger
+  `w-20261219-b9bf`.
 
 ### Baofeng UV-17ProGPS
 
@@ -945,6 +951,11 @@ Last updated: 2026-12-17
 - Hardware validation: none
 - Next milestone: a physical read compared with the official CPS, then a
   controlled single-channel write and read-back before enabling writes
+- 2026-12-19: when the identity belongs to another NewChirp AnyTone driver
+  (D578UV/D578UV2/D578UV3/D578UVIII, D878UV2, D168UV) the error names the
+  model to choose, e.g. "Choose the \"AnyTone AT-D578UVIII Plus\" model"
+  (D578UV V111 read as a D878UVII, mailbox UID 1572). Ledger
+  `w-20261219-7fa4`.
 
 ### AnyTone AT-D578UVIII Plus
 
@@ -1925,6 +1936,11 @@ Last updated: 2026-12-17
   reported sentinel on the RT-950 Pro nicFW950 maps and does not change the
   guarded write policy.
 - Next milestone: upstream review and additional firmware/alias coverage.
+- 2026-12-19: when both 38400-baud handshakes get no byte back, the error
+  says a radio that the Radtel/Bajeton Windows software programs is on
+  stock firmware and should use "Radtel RT-950 Pro" (BJ-9000 owner, two
+  cables, Windows and Linux, mailbox UID 1559). No protocol change.
+  Ledger `w-20261216-542f`.
 
 ### Connect Systems CS750
 
@@ -2492,6 +2508,15 @@ Last updated: 2026-12-17
   port timeout (and sets `LINK_TIMEOUT` to it when present), and gives
   calls without a timeout a 5 s deadline. Tests pass on the pinned and the
   reviewed upstream CHIRP.
+- 2026-12-19: a flash page whose header is correct but whose body stops
+  short is reported as the radio stopping mid-page ("Turn the radio off and
+  on, push the cable plug fully in"), not as CH340 bit corruption. Before
+  the retry the link waits 1 s and discards late bytes until the line is
+  quiet; if the retry hears nothing, the mid-page stop is reported. Seen on
+  firmware DM32.NRF.01.049 with macOS `usbserial-<digits>` ports (mailbox
+  UIDs 1549, 1550, 1558: 4061-4085 of 4102 bytes, then silence). Cause
+  (macOS CH34x driver vs. firmware) unproven; CPS recovery behaviour not
+  yet traced. Offline tests only; ledger `w-20261219-8d19`.
 
 ### Baofeng BF-V12D
 
@@ -3845,6 +3870,14 @@ Last updated: 2026-12-17
   version reply that follows is still checked strictly. Offline-tested.
 - Next milestone: a read straight after power-on succeeds on Linux
   `/dev/ttyACM0`.
+- 2026-12-19: a PROGRAM that draws only the cable's echo (or line noise
+  plus the echo) and no `QX 06` is retried twice after emptying the port,
+  then reported as "the radio did not answer" with power-cycle steps
+  (Debian 1.0.97, `/dev/ttyACM0`, mailbox UIDs 1576-1578: caret noise +
+  echo, a read that stopped at block 0x3030, then a radio hung in PC mode).
+  The bridge trace now shows a binary reply that follows the echo as
+  "reply (22 bytes after the 4-byte echo)" instead of "incomplete
+  response (26 bytes)". Offline tests only; ledger `w-20261219-e157`.
 
 ### BTECH UV-PRO
 

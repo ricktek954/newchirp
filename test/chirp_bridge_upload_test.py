@@ -1166,7 +1166,15 @@ class UploadHandshakeTest(unittest.TestCase):
         trace.begin(b"\x52\x00\x00\x40")
         trace.received(b"\xaa" * 0x40)
 
-        self.assertIn("incomplete response (64 bytes)", trace.format())
+        self.assertIn("binary reply (64 bytes)", trace.format())
+
+    def test_trace_separates_cable_echo_from_block_reply(self):
+        """Mailbox UID 1577: 4-byte echo + 22-byte 778UV block, not 'incomplete'."""
+        trace = bridge.RadioCommunicationTrace()
+        trace.begin(b"\x52\x2e\x70\x10")
+        trace.received(b"\x52\x2e\x70\x10" + b"\xaa" * 22)
+
+        self.assertIn("reply (22 bytes after the 4-byte echo)", trace.format())
 
     def test_trace_shows_short_program_handshake_reply_bytes(self):
         trace = bridge.RadioCommunicationTrace()
