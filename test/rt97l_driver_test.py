@@ -163,7 +163,10 @@ class RT97LDriverTest(unittest.TestCase):
             self.assertEqual(cls.BAUD_RATE, 9600)
             self.assertTrue(cls.WANTS_DTR)
             self.assertTrue(cls.WANTS_RTS)
-            self.assertTrue(cls.get_prompts().experimental)
+        # The GMRS model's core read/write was confirmed on a repeater
+        # (2026-12-19, mailbox UID 1562); the Custom model is still read-only.
+        self.assertFalse(self.gmrs_class.get_prompts().experimental)
+        self.assertTrue(self.custom_class.get_prompts().experimental)
         self.assertEqual(self.gmrs_class.MODEL, "RT97L GMRS")
         self.assertFalse(
             getattr(self.gmrs_class, "NEWCHIRP_WRITE_DISABLED", False))
