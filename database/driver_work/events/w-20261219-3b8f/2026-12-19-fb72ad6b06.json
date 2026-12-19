@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-19 11:16:05",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1573",
+  "item": "w-20261219-3b8f",
+  "occurred_at": "2026-12-19",
+  "summary": "Owner: three writes said completed, channels absent; later read with Ferrite model; radio now reported bricked"
+}

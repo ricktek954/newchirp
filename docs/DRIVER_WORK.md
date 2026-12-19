@@ -1475,6 +1475,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261216-d0d7 bug | fix_committed | normal:** Ferrite: power always shows/writes Low
   Windows 1.0.94. Image stores 85 High / 60 Low; label-only PowerLevels are 0 dBm and test false: bridge blanked power, driver skipped power changes.
   Source: `email` mailbox:UID 1476
+- **#w-20261219-3b8f bug | fix_committed | high:** Stock write reported completed but the radio kept none of the channels; no read-back
+  Source: `mailbox` UID 1579
 - **#w-20261120-36d6 enhancement | released | normal:** Stock-firmware RT-950 Pro over Bluetooth
   Add experimental read-only Android Bluetooth support for the stock RT-950 Pro. The stock CPS 1.3.3 exposes a BT Write switch at function-settings byte 29; iOS/Android programming is advertised but the exact BLE wire behavior still requires app or hardware evidence. Bluetooth writes remain disabled.
   Source: `email` INBOX:854

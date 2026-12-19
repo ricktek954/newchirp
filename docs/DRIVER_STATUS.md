@@ -1535,6 +1535,15 @@ Last updated: 2026-12-17
   app round trip of 580 random channels byte-identical); physical read on
   the old map confirmed by a reporter (INBOX:789, 1.0.58, stock firmware)
 - Physical write validation: none
+- Write read-back (2026-12-19): after the `E`, the stock write starts a new
+  session and reads the 990-channel area back (blocks below 0x7BC0), comparing
+  each 32-byte record with what was sent. A radio that ACKs every block but
+  keeps nothing now fails with the channel numbers instead of reporting a
+  completed write. Added on desktop and in the Web Programmer after an owner
+  saw "completed" writes leave the radio unchanged (mailbox UIDs 1573/1579);
+  the session captures showed stock firmware answering the writes and
+  Ferrite firmware answering a later read, so the radio likely changed
+  firmware between them.
 - Android Bluetooth (2026-11-20, ledger `w-20261120-36d6`): experimental
   read-only support for stock `Radtel_RT-950_Pro` over FFE0/FFE1. The setup
   tells the owner to enable BT Write; a zero-byte BLE handshake or first block
@@ -3485,6 +3494,16 @@ Last updated: 2026-12-17
   affected channels against the radio before editing.
 - Next milestone: identify the OEM meaning of the unknown mode byte from a
   reviewed CPS export or the reporter's saved channel details.
+- 2026-12-19: every IC-7100 memory record is 114 data bytes (121 on the
+  wire with header and FD). The owner traced the earlier 90-121 byte replies
+  to a shared virtual CI-V port (VSPE with HDSDR running) and short flrig
+  timings; on a direct connection every channel returned 121 (mailbox UID
+  1580). A shorter record is now treated as cut off: it is read again up to
+  three times, then the read or write stops with a message to close
+  port-sharing software. A write never rebuilds a channel from a cut-off
+  record (previously it sent the record back at the short length). DV
+  channels still start from their own full record. Ledger
+  `w-20261217-8976`.
 
 ### Icom IC-9700
 
