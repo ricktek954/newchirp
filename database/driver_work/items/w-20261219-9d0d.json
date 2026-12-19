@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-19 09:49:09",
+  "kind": "enhancement",
+  "manufacturer": "NewChirp",
+  "model": "Desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "mail",
+  "source_ref": "mailbox UID 1570",
+  "status": "open",
+  "summary": "Linux 1.0.97 user with two models wants to keep confirmed settings and roll back; Save writes CSV only; the image is only reachable from the bug report.",
+  "title": "Save and reopen a full radio image (.img: channels + settings) from the main window",
+  "uid": "w-20261219-9d0d"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-19 09:49:06",
+  "details": "RT97L owner selected 1-3, right-clicked 3, Paste put channels in 3-5.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1562",
+  "item": "w-20261219-b907",
+  "occurred_at": "2026-12-19",
+  "summary": "Right-click Paste on a selected block pasted at the clicked row, not the block's first row"
+}

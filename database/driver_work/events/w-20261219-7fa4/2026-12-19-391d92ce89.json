@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-19 09:49:04",
+  "details": "ID reply D578UV V111; message said only 'expected D878UVII family'.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1572",
+  "item": "w-20261219-7fa4",
+  "occurred_at": "2026-12-19",
+  "summary": "D578UV read with the D878UVII model: error did not name the model to choose"
+}

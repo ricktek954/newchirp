@@ -59,6 +59,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-3ad0 bug | hardware_tested | normal:** Channel marked in use with an erased (all FF) record cannot be decoded
   Linux 1.0.88: every read reports 'Some channels couldn't be decoded' for channel 200 (unknown ctcss tone value: ff); the whole record is 0xFF but its occupied bit is set, likely from a supply-voltage drop at the end of an earlier write. The bridge protects the slot, so it cannot be reprogrammed.
   Source: `email` mailbox UID 1289
+- **#w-20261219-e157 bug | fix_committed | normal:** Linux ttyACM0: PROGRAM got noise + echo and no QX 06; radio hung mid-read
+  1.0.97 Debian: caret noise + echoed PROGRAM, no QX 06 (1576); read stopped mid-way at block 0x3030 (1577); radio stuck in PC mode, echo only (1578). Trace mislabelled good 26-byte blocks (4 echo + 22) as incomplete.
+  Source: `mail` mailbox UIDs 1576-1578
 
 ### AT-D168UV
 
@@ -83,6 +86,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-24b4 bug | awaiting_user | normal:** No answer to PROGRAM on Windows COM9
   Windows 10 (19045), 1.0.71, COM9: read stopped at 'Radio returned 0 of 3 bytes while entering program mode'; trace shows PROGRAM and END with no response at all, so the radio never saw the command. Same session as QDMR (PROGRAM -> QX06 at 115200). Likely port/cable/GD virtual COM driver; first desktop read attempt of this experimental read-only driver.
   Source: `email triage 2026-11-24` INBOX:971
+- **#w-20261219-7fa4 bug | fix_committed | normal:** D578UV read with the D878UVII model: error did not name the model to choose
+  ID reply D578UV V111; message said only 'expected D878UVII family'.
+  Source: `mail` mailbox UID 1572
 - **#w-20261123-2772 new_driver | experimental | normal:** Support the AT-D878UVII Plus (read-only first)
   Forum feature request (topic 'Can you configure a connection to Anytone AT-D878UVII PLUS', 2026-11-21). Owner tried the AT-D578UVIII Plus profile: the radio rebooted harmlessly (driver refuses non-D578 model IDs and leaves PC mode). Same AnyTone serial protocol; different memory map. Plan: official D878UVII Plus CPS REA cross-checked with QDMR's D878UV2 codeplug; read-only driver, website catalog entry and Web Programmer profile.
   Source: `forum` forum:878UVII-feature-request-2026-11-21
@@ -230,6 +236,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261217-4eff bug | fix_committed | normal:** Write stops: 'Bank 3 is no longer available' when the last zone's only channel is moved or deleted
   macOS 1.0.94, DM32.NRFB.01.050: image has zones HAM Repeaters and Repeaters (ch 19 only); clearing slot 19 removes the zone, then the unchanged spare 'New zone' entry 3 is missing in apply_mapping_payload.
   Source: `email` mailbox:UID 1525
+- **#w-20261219-8d19 bug | fix_committed | normal:** NRF.01.049 on macOS: radio stops mid flash page, then silent; reported as CH340 corruption
+  UIDs 1549/1550 (072000/073000, 4076-4085 of 4102 bytes) and 1558 (00b000 during write). Header intact, so not bit corruption; retries heard nothing.
+  Source: `mail` mailbox UIDs 1549, 1550, 1558
 - **#24 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS. Read: Stock CHIRP driver; receive-only airband accepted. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:48
@@ -329,6 +338,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261216-8dc3 bug | fix_committed | normal:** Handshake answered with status text '#st m=0 f=00dda248 rssi='
   Windows 1.0.94 COM15: four PROGRAMCOLOR tries without ACK, fifth got a text status line (145.250 MHz). Not stock UV-32 behaviour: other device or modified firmware.
   Source: `email` mailbox:UID 1481
+- **#w-20261219-b9bf bug | fix_committed | normal:** PROGRAMCOLORPROU answered by 3 stray bytes (00 ff 02...) shown as 'Unexpected response'
+  macOS 1.0.97, port had just read a DM-32UV; five attempts drew 3 varying bytes, never 0x06.
+  Source: `mail` mailbox UID 1558
 
 ### UV-32 (WaveX firmware)
 
@@ -835,6 +847,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: UV-K5 framed serial, 38400 8N1. Read: Stock UV-K5-family profile. Write: Stock UV-K5-family policy. Settings: Stock UV-K5-family policy. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:44
 
+### UV125D
+
+- **#w-20261219-e766 new_driver | open | low:** KSUN UV125D support question
+  Source: `mail` mailbox UID 1567
+
 ## Midland
 
 ### MXT295
@@ -852,6 +869,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `forum` forum:Programming Moonraker Metis (2026-11-30)
 
 ## Motorola
+
+### GR1225
+
+- **#w-20261219-86d4 new_driver | open | low:** Motorola GR1225 repeater support request
+  Repeater programmed by Motorola's own software; likely out of scope.
+  Source: `mail` mailbox UID 1562
 
 ### MOTOTRBO R7
 
@@ -895,6 +918,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261218-475f bug | fix_committed | normal:** Opening a Pages document shows '[Errno 21] Is a directory'
   macOS document packages (folders) chosen in Open reached the bridge. Now refused up front with a plain message. User-side file choice.
   Source: `mail` mailbox UID 1553
+- **#w-20261219-b907 bug | fix_committed | normal:** Right-click Paste on a selected block pasted at the clicked row, not the block's first row
+  RT97L owner selected 1-3, right-clicked 3, Paste put channels in 3-5.
+  Source: `mail` mailbox UID 1562
 - **#w-20261120-393e enhancement | fix_committed | normal:** Collapsible Channel Library summary cards
   UV-32 owner asked to collapse the Channels / Scan enabled / Needs attention cards to see more channels.
   Source: `email` INBOX:834
@@ -923,6 +949,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` Sent:57
 - **#w-20261217-ccfa enhancement | open | normal:** Bluetooth programming on desktop (Windows/macOS/Linux)
   Source: `email` Sent:452
+- **#w-20261219-9d0d enhancement | open | normal:** Save and reopen a full radio image (.img: channels + settings) from the main window
+  Linux 1.0.97 user with two models wants to keep confirmed settings and roll back; Save writes CSV only; the image is only reachable from the bug report.
+  Source: `mail` mailbox UID 1570
 - **#w-20261217-9490 maintenance | open | normal:** Native C/C++ radio bridge without the Python runtime
   Source: `email` Sent:40
 
@@ -1517,6 +1546,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Owner programmed two GM-30 Plus; RA89R not found (RA89 is). Asked to try RA89 and send a report. Also asked whether RepeaterBook channels carry offsets/tones.
   Source: `email` mailbox:UID 1416
 
+### RB38V
+
+- **#w-20261219-783c new_driver | open | normal:** Retevis RB38V support request
+  Source: `mail` mailbox UID 1562
+
 ### RT22
 
 - **#w-20261121-badb bug | pending_validation | normal:** Newer (2025+) RT22 units fail identification
@@ -1543,7 +1577,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### RT97L GMRS
 
-- **#99 new_driver | fix_committed | high:** RT97L GMRS needs its own programming protocol
+- **#w-20261219-b9fe enhancement | open | low:** Edit RT97L GMRS repeater menu settings like the OEM software
+  Source: `mail` mailbox UID 1562
+- **#99 new_driver | hardware_tested | high:** RT97L GMRS needs its own programming protocol
   Windows 1.0.58: RT97L driver gets no ACK even after STX wake-up. Reporter says the GMRS RT97L uses different OEM software and the standard RT97L Custom software cannot connect either. Reporter uploaded the GMRS programming software and a 2048-byte data file through the site file drop.
   Source: `email` INBOX:786; file drops 9-11
 

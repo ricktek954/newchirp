@@ -44,7 +44,7 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179593837577.12769.7908588934676539158@newchirp.net>`
 - **2026-12-01** Baofeng UV-5R Plus (#w-20261201-bf42, bug, awaiting_user): TD-BL-1 Bluetooth with UV-5R Plus on the phone: looking at Bluetooth ACK timing, will say when there is a build to try
   Ref: `mail:<179615064387.82985.5603796018225406431@newchirp.net>`
-- **2026-12-01** Retevis RT97L GMRS (#99, new_driver, fix_committed): RT97L GMRS (repeat report on 1.0.80): working out the GMRS protocol; will write as soon as there is a read-only version to test
+- **2026-12-01** Retevis RT97L GMRS (#99, new_driver, hardware_tested): RT97L GMRS (repeat report on 1.0.80): working out the GMRS protocol; will write as soon as there is a read-only version to test
   Ref: `mail:<179612846818.93970.18085143014956371134@newchirp.net>`
 - **2026-12-03** Radtel RT-950 Pro (#w-20261203-d96b, bug, awaiting_user): nicFW950 owner: attach the UK CB CSV and its format will be looked at
   Ref: `mail:<179631268647.33599.12707730831603536448@newchirp.net>`
@@ -70,6 +70,12 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179743553897.33681.455163336849302302@newchirp.net>`
 - **2026-12-17** Icom IC-7100 (#w-20261217-8976, bug, fix_committed): Promised the IC-7100 owner a test build with the DV fix
   Ref: `mail:<179750847470.63964.3019104518407262147@newchirp.net>`
+- **2026-12-19** NewChirp Desktop (#w-20261219-9d0d, enhancement, open): Told reporter full-image save is on the list; pointed to write-backups folder meanwhile
+  Ref: `mail:<179767474548.2498.17178135617288521538@newchirp.net>`
+- **2026-12-19** Retevis RB38V (#w-20261219-783c, new_driver, open): Told requester RB38V is on the list; will email if added
+  Ref: `mail:<179767474435.2498.8673829555980486990@newchirp.net>`
+- **2026-12-19** Retevis RT97L GMRS (#w-20261219-b9fe, enhancement, open): Told owner repeater settings editing is a possible later addition
+  Ref: `mail:<179767474435.2498.8673829555980486990@newchirp.net>`
 
 ## Requested radios and features
 
@@ -97,6 +103,7 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261206-d2f3, open, normal): Edit a channel field (e.g. power) directly in the channel table row
 - NewChirp Desktop (#w-20261217-122d, open, normal): Screen-reader accessibility (NVDA/JAWS) for radio connection and channel editing
 - NewChirp Desktop (#w-20261217-ccfa, open, normal): Bluetooth programming on desktop (Windows/macOS/Linux)
+- NewChirp Desktop (#w-20261219-9d0d, open, normal): Save and reopen a full radio image (.img: channels + settings) from the main window
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Web Programmer and desktop (#w-20261204-8025, fix_committed, normal): Expert mode: skip write confirmations, with a visible indicator
 - Pxton PX-999S (#w-20261201-7003, experimental, normal): Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed
@@ -105,6 +112,7 @@ close it with `--type promise_kept` (done, user told) or
 - Radtel RT-950 (#w-20261217-8b67, fix_committed, normal): Enable writes on the stock-firmware RT-950 after a validated write/read-back sequence
 - Retevis MA1 model A9305B (#w-20261217-1d9d, fix_committed, normal): Edit scan-list membership (ScanList1..n)
 - Retevis RA89R (#w-20261211-3c14, pending_validation, normal): RA89R not in the model list
+- Retevis RT97L GMRS (#w-20261219-b9fe, open, low): Edit RT97L GMRS repeater menu settings like the OEM software
 - Wouxun KG-UV9PX (#w-20261128-a7f2, awaiting_user, normal): Import CSV with columns Name, RX Freq., TX Freq., Offset, Shift Dir., Op. Mode, Tone Mode, CTCSS
 - Yaesu FT-70D (#w-20261123-2df0, fix_committed, normal): Offer to shorten names longer than the radio allows
 - Yaesu FTM-7250D (#w-20261217-9fe8, open, normal): FM-broadcast station names and frequencies
@@ -123,13 +131,15 @@ close it with `--type promise_kept` (done, user told) or
 - Icom IC-F60V (#w-20261119-dada, awaiting_user, normal): IC-F60V commercial VHF handheld support
 - Icom ID-5200 (#w-20261217-1ae2, fix_committed, normal): Icom ID-5200 support (owner sent .icf clone file)
 - Kenwood TK-3101 (#w-20261126-565d, awaiting_user, normal): Support the Kenwood TK-3101
+- KSUN UV125D (#w-20261219-e766, open, low): KSUN UV125D support question
 - Moonraker Metis (#w-20261203-e693, fix_committed, normal): Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)
+- Motorola GR1225 (#w-20261219-86d4, open, low): Motorola GR1225 repeater support request
 - Quansheng UV-K10 Pro (#w-20261202-d1b5, fix_committed, normal): UV-K10 Pro support request; owner sent CPS 0.57, .dat backup and CSV export
 - Quansheng UV-K5 V1 (Robzyl RO-KO 512K) (#w-20261123-211e, experimental, normal): Read-only profile for Robzyl RO-KO firmware on a 512K-EEPROM UV-K5 V1
 - QYT KT-780 Plus (#w-20261202-fece, awaiting_user, normal): New driver for QYT KT-780 Plus (VHF 256ch / UHF 200ch)
 - Radtel RT-950 Pro (#w-20261124-4400, experimental, low): Ferrite firmware (FerriteFW 0.9.x) support
 - Retevis NR40 (#w-20261217-d31c, fix_committed, normal): Retevis NR40 support (owner sent codeplug and CPS link)
-- Retevis RT97L GMRS (#99, fix_committed, high): RT97L GMRS needs its own programming protocol
+- Retevis RB38V (#w-20261219-783c, open, normal): Retevis RB38V support request
 - TIDRADIO TD-H3 Plus (#w-20261128-0ea3, awaiting_user, normal): Support request: TIDRADIO TD-H3 Plus
 - Trivox Trivox (RT-950 Pro rebrand) (#w-20261217-c552, open, normal): List the Trivox as an RT-950 Pro alias once a read is confirmed
 - Wouxun KG-689 (#93, awaiting_user, normal): Legacy KG-689E programming support
