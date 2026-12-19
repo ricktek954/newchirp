@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "mailbox",
   "source_ref": "UID 1579",
-  "status": "fix_committed",
+  "status": "awaiting_user",
   "summary": "",
   "title": "Stock write reported completed but the radio kept none of the channels; no read-back",
   "uid": "w-20261219-3b8f"
