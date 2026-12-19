@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "mail",
   "source_ref": "mailbox UID 1572",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "ID reply D578UV V111; message said only 'expected D878UVII family'.",
   "title": "D578UV read with the D878UVII model: error did not name the model to choose",
   "uid": "w-20261219-7fa4"

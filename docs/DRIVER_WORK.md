@@ -59,7 +59,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261206-3ad0 bug | hardware_tested | normal:** Channel marked in use with an erased (all FF) record cannot be decoded
   Linux 1.0.88: every read reports 'Some channels couldn't be decoded' for channel 200 (unknown ctcss tone value: ff); the whole record is 0xFF but its occupied bit is set, likely from a supply-voltage drop at the end of an earlier write. The bridge protects the slot, so it cannot be reprogrammed.
   Source: `email` mailbox UID 1289
-- **#w-20261219-e157 bug | fix_committed | normal:** Linux ttyACM0: PROGRAM got noise + echo and no QX 06; radio hung mid-read
+- **#w-20261219-e157 bug | released | normal:** Linux ttyACM0: PROGRAM got noise + echo and no QX 06; radio hung mid-read
   1.0.97 Debian: caret noise + echoed PROGRAM, no QX 06 (1576); read stopped mid-way at block 0x3030 (1577); radio stuck in PC mode, echo only (1578). Trace mislabelled good 26-byte blocks (4 echo + 22) as incomplete.
   Source: `mail` mailbox UIDs 1576-1578
 
@@ -86,7 +86,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-24b4 bug | awaiting_user | normal:** No answer to PROGRAM on Windows COM9
   Windows 10 (19045), 1.0.71, COM9: read stopped at 'Radio returned 0 of 3 bytes while entering program mode'; trace shows PROGRAM and END with no response at all, so the radio never saw the command. Same session as QDMR (PROGRAM -> QX06 at 115200). Likely port/cable/GD virtual COM driver; first desktop read attempt of this experimental read-only driver.
   Source: `email triage 2026-11-24` INBOX:971
-- **#w-20261219-7fa4 bug | fix_committed | normal:** D578UV read with the D878UVII model: error did not name the model to choose
+- **#w-20261219-7fa4 bug | released | normal:** D578UV read with the D878UVII model: error did not name the model to choose
   ID reply D578UV V111; message said only 'expected D878UVII family'.
   Source: `mail` mailbox UID 1572
 - **#w-20261123-2772 new_driver | experimental | normal:** Support the AT-D878UVII Plus (read-only first)
@@ -236,7 +236,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261217-4eff bug | fix_committed | normal:** Write stops: 'Bank 3 is no longer available' when the last zone's only channel is moved or deleted
   macOS 1.0.94, DM32.NRFB.01.050: image has zones HAM Repeaters and Repeaters (ch 19 only); clearing slot 19 removes the zone, then the unchanged spare 'New zone' entry 3 is missing in apply_mapping_payload.
   Source: `email` mailbox:UID 1525
-- **#w-20261219-8d19 bug | fix_committed | normal:** NRF.01.049 on macOS: radio stops mid flash page, then silent; reported as CH340 corruption
+- **#w-20261219-8d19 bug | released | normal:** NRF.01.049 on macOS: radio stops mid flash page, then silent; reported as CH340 corruption
   UIDs 1549/1550 (072000/073000, 4076-4085 of 4102 bytes) and 1558 (00b000 during write). Header intact, so not bit corruption; retries heard nothing.
   Source: `mail` mailbox UIDs 1549, 1550, 1558
 - **#24 maintenance | experimental | normal:** Current driver status
@@ -338,7 +338,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261216-8dc3 bug | fix_committed | normal:** Handshake answered with status text '#st m=0 f=00dda248 rssi='
   Windows 1.0.94 COM15: four PROGRAMCOLOR tries without ACK, fifth got a text status line (145.250 MHz). Not stock UV-32 behaviour: other device or modified firmware.
   Source: `email` mailbox:UID 1481
-- **#w-20261219-b9bf bug | fix_committed | normal:** PROGRAMCOLORPROU answered by 3 stray bytes (00 ff 02...) shown as 'Unexpected response'
+- **#w-20261219-b9bf bug | released | normal:** PROGRAMCOLORPROU answered by 3 stray bytes (00 ff 02...) shown as 'Unexpected response'
   macOS 1.0.97, port had just read a DM-32UV; five attempts drew 3 varying bytes, never 0x06.
   Source: `mail` mailbox UID 1558
 
@@ -406,7 +406,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-87c9 bug | fix_committed | normal:** PROGRAMCOLORPROU answered 'P' (echoed command); stock stops as 'Unexpected response'
   Windows 1.0.70 COM5 (same cable/port read a UV-5RM fine) and macOS 1.0.70: the first handshake byte was 0x50, the start of the echoed PROGRAMCOLORPROU. CPS v1.0.7 HandShake reads byte by byte, ignores non-ACK bytes and resends every 1 s up to 5 times; stock CHIRP reads one byte and aborts. Likely plug not fully seated on the Mini.
   Source: `email INBOX:948/950` 
-- **#w-20261218-00a3 bug | fix_committed | normal:** Fragment then all-00 handshake replies shown as 'Unexpected response'
+- **#w-20261218-00a3 bug | released | normal:** Fragment then all-00 handshake replies shown as 'Unexpected response'
   Firmware v0.05 / HW v1.7, FTDI cable, macOS 1.0.97: each PROGRAMCOLORPROU drew a 16-byte fragment then only 00 (line held low). Connection problem; message now explains plug/power. Mini CPS v1.0.7 unchanged.
   Source: `mail` mailbox UID 1563
 
@@ -587,7 +587,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1479
 - **#w-20261217-0527 enhancement | fix_committed | normal:** Enable IC-41S write (CS-41S write capture analysed)
   Source: `email` Sent:973
-- **#w-20261218-468f enhancement | fix_committed | high:** Never enable transmit on UHF CB 22/23 or 61-63
+- **#w-20261218-468f enhancement | released | high:** Never enable transmit on UHF CB 22/23 or 61-63
   Owner: 61-63 (476.9375/.9625/.9875) must be TX-inhibited like 22/23. Driver now writes any channel transmitting there as TX off and warns.
   Source: `mail` mailbox UID 1536
 - **#w-20261218-d672 enhancement | open | normal:** Scan groups (Open/Group/Priority) and repeater bitmask
@@ -915,10 +915,10 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261128-2bb1 bug | released | normal:** CSV with every line wrapped in quotes rejected as having no Frequency column
   Windows 1.0.66: a GMRS-provided CHIRP.csv failed with "no Frequency column (columns found: Location,Name,Frequency,...)". The columns are listed without spaces, so the whole header was one quoted cell: the file has each line wrapped in quotes (a spreadsheet that kept each line in column A). Decode now re-splits one-field rows.
   Source: `email` mailbox:UID 1084
-- **#w-20261218-475f bug | fix_committed | normal:** Opening a Pages document shows '[Errno 21] Is a directory'
+- **#w-20261218-475f bug | released | normal:** Opening a Pages document shows '[Errno 21] Is a directory'
   macOS document packages (folders) chosen in Open reached the bridge. Now refused up front with a plain message. User-side file choice.
   Source: `mail` mailbox UID 1553
-- **#w-20261219-b907 bug | fix_committed | normal:** Right-click Paste on a selected block pasted at the clicked row, not the block's first row
+- **#w-20261219-b907 bug | released | normal:** Right-click Paste on a selected block pasted at the clicked row, not the block's first row
   RT97L owner selected 1-3, right-clicked 3, Paste put channels in 3-5.
   Source: `mail` mailbox UID 1562
 - **#w-20261120-393e enhancement | fix_committed | normal:** Collapsible Channel Library summary cards
@@ -1163,6 +1163,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261217-3882 release | released | normal:** macOS 1.0.97 published (UV-PRO 1-30 numbering, in-row channel editing, MA1 scan-list editing, Hiroyasu CQ-7373)
   Universal signed, notarized and stapled DMG from source commit 3d2dfcda0. Notarization 7a3c4c25-1a2f-4e8c-9be9-c887499f0f00; SHA-256 2bc2228fadb913200c700bfb6832527eec088b37fc82e4cf61bf935a8364b8a6, 84146371 bytes; local and server hashes match; API reports 1.0.97. check_bundle_drivers -B ok on arm64 and x64 (77 vendors, 680 models); Gatekeeper accepted the DMG; Flutter suite and merged Python tests passed.
   Source: `release` desktop:3d2dfcda0
+- **#w-20261219-9988 release | released | normal:** macOS 1.0.98 published (IC-41S UHF CB transmit block, UV-25 Plus, paste fix, RT97L GMRS supported, clearer DM-32UV/778UV/UV-32/nicFW950/AnyTone messages)
+  Source: `build` desktop:b9d26e738
 
 ### Upstream CHIRP
 
@@ -1661,7 +1663,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261217-9ad5 bug | fix_committed | normal:** Airband channels set to AM receive FM: per-channel RX modulation byte not written
   Windows 1.0.94: OEM CPS RxModel = byte 15 & 3 (FM/AM); stock tdh8 shows 108-136 MHz as AM and writes narrow FM. Image: ch 49-50 have the AM bit, ch 51-59 written by NewChirp do not.
   Source: `email` mailbox:UID 1533
-- **#w-20261218-e9e7 bug | fix_committed | normal:** Plain TD-H9 read as TD-H9-HAM: bare 'Unsupported model'
+- **#w-20261218-e9e7 bug | released | normal:** Plain TD-H9 read as TD-H9-HAM: bare 'Unsupported model'
   Radio answered TDH9 ff ff ff 'N' (plain TD-H9, firmware ver 32) with TD-H9-HAM selected. User-side model choice; message now names the right model.
   Source: `mail` mailbox UID 1556
 - **#w-20261124-dfcb new_driver | hardware_tested | normal:** TD-H9 identity TDH9 is unsupported

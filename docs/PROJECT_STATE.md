@@ -251,6 +251,23 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.98` is uploaded from source commit `b9d26e738` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.97 (offline-tested only): IC-41S never enables
+  transmit on UHF CB 22/23 or 61-63; Baofeng UV-25 Plus profile; TD-H8/TD-H9
+  name the reported variant; folders/document packages refused when opening
+  a channel file; right-click Paste onto a selected block starts at its
+  first row; Retevis RT97L GMRS leaves Experimental (owner-confirmed);
+  clearer messages for UV-17 family held-low/line-noise handshakes, DM-32UV
+  mid-page dropouts, AnyTone 778UV echo-only PROGRAM (now retried), nicFW950
+  silence and AnyTone wrong-model identities; trace labels binary replies
+  instead of "incomplete". Verification: analyzer clean; Flutter suite and
+  1155 Python tests pass; embedded `1.0.98` / `98`; `check_bundle_drivers.py
+  -B` ok on arm64 and x64 (77 vendors, 681 models); Gatekeeper accepted;
+  notarization `d634f3c9-09e9-4820-928b-3dabb400cd66`; local and server
+  SHA-256 `37dbb4b7ed84c31faa463998c85624bff0e62425511726570a1fd9eebb53abb2`.
+  Built with a locally re-resolved `pubspec.lock` (intl 0.20.3 on Flutter
+  3.47.8); the committed lock is left as the Windows host wrote it.
 - macOS `1.0.97` is uploaded from source commit `3d2dfcda0` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.96 (offline-tested only): BTECH UV-PRO channels
