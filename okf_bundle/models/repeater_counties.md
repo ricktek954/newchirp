@@ -8,9 +8,9 @@ tags:
   - "type:Module"
   - "module:models"
   - "domain:repeater_counties.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-23T19:20:02Z"
+timestamp: "2026-11-24T10:32:08Z"
 concept_id: models/repeater_counties
 language: dart
 ---

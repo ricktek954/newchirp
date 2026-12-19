@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:40:38Z"
+timestamp: "2026-12-01T12:24:38Z"
 concept_id: newchirp_usb_dfu/wait_idle
 language: python
 ---

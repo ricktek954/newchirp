@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-19T10:13:29Z"
+timestamp: "2026-12-19T10:21:23Z"
 concept_id: l10n/app_localizations_es/uiFilterCounties
 language: dart
 ---

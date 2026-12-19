@@ -17,13 +17,14 @@ void main() {
     expect(instructions.preDownload, contains('report channel'));
   });
 
-  test('catalog exposes the experimental RT97L GMRS driver', () async {
+  test('catalog exposes the RT97L GMRS driver as supported', () async {
     final source = requireChirpSourceForTests();
     final bridge = RadioBridge(sourcePath: source, newDriversPath: 'drivers');
 
     expect(await bridge.models(), contains('Retevis_RT97L_GMRS'));
     final instructions = await bridge.instructions('Retevis_RT97L_GMRS');
-    expect(instructions.experimental, contains('experimental'));
+    // Core read/write hardware-confirmed 2026-12-19 (mailbox UID 1562).
+    expect(instructions.experimental, anyOf(isNull, isEmpty));
     expect(instructions.info, contains('9600'));
   });
 }

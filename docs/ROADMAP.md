@@ -87,7 +87,6 @@ close it with `--type promise_kept` (done, user told) or
 - BTECH UV-PRO (#w-20261217-9a3f, fix_committed, normal): Show UV-PRO channels as 1-30 to match the BTECH app
 - Icom IC-41S (#w-20261216-037f, fix_committed, normal): Scan skip, TX inhibit (ch 22/23) and narrowband from the CS-41S backup
 - Icom IC-41S (#w-20261217-0527, fix_committed, normal): Enable IC-41S write (CS-41S write capture analysed)
-- Icom IC-41S (#w-20261218-468f, fix_committed, high): Never enable transmit on UHF CB 22/23 or 61-63
 - Icom IC-41S (#w-20261218-d672, open, normal): Scan groups (Open/Group/Priority) and repeater bitmask
 - Kenwood TK-350 (#w-20261127-75b5, fix_committed, normal): Add channels to empty slots (ch121+, 15-channel radio ch16)
 - Kenwood TK-350 (#w-20261127-dc5d, fix_committed, normal): DQT (DCS) tone read/write

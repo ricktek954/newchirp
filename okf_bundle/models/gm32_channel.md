@@ -8,9 +8,9 @@ tags:
   - "type:Module"
   - "module:models"
   - "domain:gm32_channel.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-10-26T12:22:15Z"
+timestamp: "2026-10-26T12:33:26Z"
 concept_id: models/gm32_channel
 language: dart
 ---

@@ -41,6 +41,7 @@ Lines 118–132 in `driver_work.py`
 |------|--------|
 | related | [driver_work](/driver_work.md) |
 | calls | [rebuild_cache](/driver_work/rebuild_cache.md) |
+| called_by | [main](/check_private_data/main.md) |
 | called_by | [main](/driver_work/main.md) |
 | called_by | [migrate_from_sqlite](/driver_work/migrate_from_sqlite.md) |
 | called_by | [rebuild_cache](/driver_work/rebuild_cache.md) |

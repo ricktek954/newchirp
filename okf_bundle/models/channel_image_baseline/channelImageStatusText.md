@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:models"
   - "domain:channel_image_baseline.dart"
-  - "git:branch:pr28-finish"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:26:01Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: models/channel_image_baseline/channelImageStatusText
 language: dart
 ---

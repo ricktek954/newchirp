@@ -8,9 +8,9 @@ tags:
   - "type:Function"
   - "module:services"
   - "domain:column_layout_store.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T08:58:48Z"
+timestamp: "2026-11-27T09:31:49Z"
 concept_id: services/column_layout_store/defaultPath
 language: dart
 ---

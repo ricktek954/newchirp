@@ -36,4 +36,5 @@ Lines 1236–1241 in `chirp_bridge.py`
 | Type | Target |
 |------|--------|
 | related | [chirp_bridge](/chirp_bridge.md) |
+| called_by | [main](/check_bundle_drivers/main.md) |
 | called_by | [_prefer_newchirp_drivers](/chirp_bridge/prefer_newchirp_drivers.md) |

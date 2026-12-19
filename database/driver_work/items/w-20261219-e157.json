@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "mail",
   "source_ref": "mailbox UIDs 1576-1578",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "1.0.97 Debian: caret noise + echoed PROGRAM, no QX 06 (1576); read stopped mid-way at block 0x3030 (1577); radio stuck in PC mode, echo only (1578). Trace mislabelled good 26-byte blocks (4 echo + 22) as incomplete.",
   "title": "Linux ttyACM0: PROGRAM got noise + echo and no QX 06; radio hung mid-read",
   "uid": "w-20261219-e157"

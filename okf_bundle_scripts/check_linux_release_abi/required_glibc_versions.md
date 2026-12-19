@@ -9,7 +9,7 @@ tags:
   - "module:check_linux_release_abi.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-15T13:13:45Z"
+timestamp: "2026-11-14T19:29:09Z"
 concept_id: check_linux_release_abi/required_glibc_versions
 language: python
 ---

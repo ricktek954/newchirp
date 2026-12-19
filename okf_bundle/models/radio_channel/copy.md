@@ -9,9 +9,9 @@ tags:
   - "type:Function"
   - "module:models"
   - "domain:radio_channel.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:42:43Z"
+timestamp: "2026-12-01T15:01:07Z"
 concept_id: models/radio_channel/copy
 language: dart
 ---

@@ -9,9 +9,9 @@ tags:
   - "type:Enum"
   - "module:models"
   - "domain:marine_channels.dart"
-  - "git:branch:HEAD"
+  - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T08:59:31Z"
+timestamp: "2026-11-27T09:31:49Z"
 concept_id: models/marine_channels/MarineChannelPlan
 language: dart
 ---

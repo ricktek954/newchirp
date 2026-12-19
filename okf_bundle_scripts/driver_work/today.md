@@ -33,3 +33,4 @@ Lines 87–88 in `driver_work.py`
 | called_by | [add_event](/driver_work/add_event.md) |
 | called_by | [_execute](/driver_work/execute.md) |
 | called_by | [new_uid](/driver_work/new_uid.md) |
+| called_by | [main](/upstream_review/main.md) |

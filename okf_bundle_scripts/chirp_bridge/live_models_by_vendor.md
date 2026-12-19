@@ -48,4 +48,5 @@ Lines 1400–1415 in `chirp_bridge.py`
 | related | [chirp_bridge](/chirp_bridge.md) |
 | calls | [_selectable_radio](/chirp_bridge/selectable_radio.md) |
 | calls | [alias_models](/chirp_bridge/alias_models.md) |
+| called_by | [main](/check_bundle_drivers/main.md) |
 | called_by | [main](/chirp_bridge/main.md) |

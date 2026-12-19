@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "mail",
   "source_ref": "mailbox UID 1556",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "Radio answered TDH9 ff ff ff 'N' (plain TD-H9, firmware ver 32) with TD-H9-HAM selected. User-side model choice; message now names the right model.",
   "title": "Plain TD-H9 read as TD-H9-HAM: bare 'Unsupported model'",
   "uid": "w-20261218-e9e7"

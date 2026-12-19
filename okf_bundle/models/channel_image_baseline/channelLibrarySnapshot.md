@@ -11,7 +11,7 @@ tags:
   - "domain:channel_image_baseline.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: models/channel_image_baseline/channelLibrarySnapshot
 language: dart
 ---
@@ -48,7 +48,7 @@ ChannelLibrarySnapshotchannelLibrarySnapshot({
 Counts channels and compares with the radio image for one library refresh.
 
 ## Source
-Lines 191–208 in `models/channel_image_baseline.dart`
+Lines 194–211 in `models/channel_image_baseline.dart`
 
 ## Relationships
 

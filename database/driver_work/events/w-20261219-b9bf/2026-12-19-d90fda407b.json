@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-19 10:19:21",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "dmg-sha256:37dbb4b7ed84c31faa463998c85624bff0e62425511726570a1fd9eebb53abb2",
+  "item": "w-20261219-b9bf",
+  "occurred_at": "2026-12-19",
+  "summary": "Shipped in macOS 1.0.98 (offline-tested; not hardware-validated)"
+}
