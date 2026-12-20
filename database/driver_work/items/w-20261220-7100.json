@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-20 13:09:18",
+  "kind": "bug",
+  "manufacturer": "Retevis",
+  "model": "RT95",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "mail",
+  "source_ref": "mailbox UID 1596",
+  "status": "awaiting_user",
+  "summary": "",
+  "title": "Windows 1.0.98 COM5: cable echoes PROGRAM, radio silent",
+  "uid": "w-20261220-7100"
+}

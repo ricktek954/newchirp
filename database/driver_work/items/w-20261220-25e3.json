@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-20 13:09:17",
+  "kind": "bug",
+  "manufacturer": "Wouxun",
+  "model": "KG-UV920P-A",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "mail",
+  "source_ref": "mailbox UID 1592",
+  "status": "awaiting_user",
+  "summary": "",
+  "title": "Windows 1.0.94 COM9: no response to first read command",
+  "uid": "w-20261220-25e3"
+}

@@ -76,6 +76,12 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179767474435.2498.8673829555980486990@newchirp.net>`
 - **2026-12-19** Retevis RT97L GMRS (#w-20261219-b9fe, enhancement, open): Told owner repeater settings editing is a possible later addition
   Ref: `mail:<179767474435.2498.8673829555980486990@newchirp.net>`
+- **2026-12-20** Kenwood TK-359 (#w-20261220-7a27, enhancement, open): Told TK-359 owner scan-list editing is on the list; will email when in
+  Ref: `mail:<179777242906.28731.10031739897421702191@newchirp.net>`
+- **2026-12-20** KSUN UV125D (#w-20261220-7e5e, new_driver, open): Told reporter UV125D may be supported later; will email if added
+  Ref: `mail:<179777235281.28191.340847165074000161@newchirp.net>`
+- **2026-12-20** TIDRADIO TD-H9 (#w-20261220-f9c5, enhancement, open): Told reporter PF2 short/long, GNSS switch and APRS settings may come later; will email
+  Ref: `mail:<179777242348.28710.4058874486831125455@newchirp.net>`
 
 ## Requested radios and features
 
@@ -91,6 +97,7 @@ close it with `--type promise_kept` (done, user told) or
 - Kenwood TK-350 (#w-20261127-75b5, fix_committed, normal): Add channels to empty slots (ch121+, 15-channel radio ch16)
 - Kenwood TK-350 (#w-20261127-dc5d, fix_committed, normal): DQT (DCS) tone read/write
 - Kenwood TK-359 (#w-20261217-8241, fix_committed, normal): TK-359: rename channels, TX off, add and delete channels
+- Kenwood TK-359 (#w-20261220-7a27, open, normal): TK-359 scan list editing (KPG-32D scan list not traced)
 - KSUN UV-K60 Plus (#w-20261217-8038, fix_committed, normal): UV-K60 Plus write support (from KSUN MH-580 software)
 - NewChirp Android app (#w-20261210-0aed, open, normal): Save and reopen full radio images (.img) on Android
 - NewChirp Android app (#w-20261217-7519, open, normal): Publish the Android app on Google Play
@@ -112,6 +119,7 @@ close it with `--type promise_kept` (done, user told) or
 - Retevis MA1 model A9305B (#w-20261217-1d9d, fix_committed, normal): Edit scan-list membership (ScanList1..n)
 - Retevis RA89R (#w-20261211-3c14, pending_validation, normal): RA89R not in the model list
 - Retevis RT97L GMRS (#w-20261219-b9fe, open, low): Edit RT97L GMRS repeater menu settings like the OEM software
+- TIDRADIO TD-H9 (#w-20261220-f9c5, open, normal): TD-H9 settings: PF2 short/long, GNSS switch, APRS
 - Wouxun KG-UV9PX (#w-20261128-a7f2, awaiting_user, normal): Import CSV with columns Name, RX Freq., TX Freq., Offset, Shift Dir., Op. Mode, Tone Mode, CTCSS
 - Yaesu FT-70D (#w-20261123-2df0, fix_committed, normal): Offer to shorten names longer than the radio allows
 - Yaesu FTM-7250D (#w-20261217-9fe8, open, normal): FM-broadcast station names and frequencies
@@ -131,7 +139,8 @@ close it with `--type promise_kept` (done, user told) or
 - Icom ID-5200 (#w-20261217-1ae2, fix_committed, normal): Icom ID-5200 support (owner sent .icf clone file)
 - Kenwood TK-3101 (#w-20261126-565d, awaiting_user, normal): Support the Kenwood TK-3101
 - KSUN UV125D (#w-20261219-e766, open, low): KSUN UV125D support question
-- Moonraker Metis (#w-20261203-e693, fix_committed, normal): Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)
+- KSUN UV125D (#w-20261220-7e5e, open, normal): KSUN UV125D support ('UV TD' CPS, UV-10F Setup v1.01)
+- Moonraker Metis (#w-20261203-e693, awaiting_user, normal): Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)
 - Motorola GR1225 (#w-20261219-86d4, open, low): Motorola GR1225 repeater support request
 - Quansheng UV-K10 Pro (#w-20261202-d1b5, fix_committed, normal): UV-K10 Pro support request; owner sent CPS 0.57, .dat backup and CSV export
 - Quansheng UV-K5 V1 (Robzyl RO-KO 512K) (#w-20261123-211e, experimental, normal): Read-only profile for Robzyl RO-KO firmware on a 512K-EEPROM UV-K5 V1

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-20 13:09:17",
+  "kind": "bug",
+  "manufacturer": "TYT",
+  "model": "TH9000_220",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "mail",
+  "source_ref": "mailbox UID 1590",
+  "status": "awaiting_user",
+  "summary": "",
+  "title": "1.0.30: GMRS Starter Library channels rejected on the 220 MHz TH-9000 (wrong band / model choice)",
+  "uid": "w-20261220-750b"
+}
