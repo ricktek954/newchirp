@@ -1292,7 +1292,10 @@ class UploadHandshakeTest(unittest.TestCase):
         self.assertIn("Windows could not open COM7", message)
 
     def test_linux_serial_access_denied_names_linux(self):
-        with mock.patch.object(bridge.sys, "platform", "linux"):
+        with mock.patch.object(bridge.sys, "platform", "linux"), \
+                mock.patch.object(
+                    bridge.os, "stat", side_effect=FileNotFoundError
+                ):
             message = bridge.bridge_error_message(
                 RuntimeError(
                     "could not open port '/dev/ttyUSB0': "
@@ -1305,6 +1308,83 @@ class UploadHandshakeTest(unittest.TestCase):
         self.assertIn("Linux could not open /dev/ttyUSB0", message)
         self.assertIn("dialout", message)
         self.assertNotIn("Windows", message)
+
+    def _linux_port_denied(self, *, members, process_groups, gid=984):
+        def stat(path):
+            if path != "/dev/ttyACM0":
+                raise FileNotFoundError(path)
+            return SimpleNamespace(st_gid=gid)
+
+        with mock.patch.object(bridge.sys, "platform", "linux"), \
+                mock.patch.object(bridge.os, "stat", side_effect=stat), \
+                mock.patch.object(
+                    bridge.grp,
+                    "getgrgid",
+                    return_value=SimpleNamespace(gr_name="uucp", gr_mem=members),
+                ), \
+                mock.patch.object(
+                    bridge.pwd,
+                    "getpwuid",
+                    return_value=SimpleNamespace(pw_name="ham", pw_gid=1000),
+                ), \
+                mock.patch.object(bridge.os, "getuid", return_value=1000), \
+                mock.patch.object(bridge.os, "getegid", return_value=1000), \
+                mock.patch.object(
+                    bridge.os, "getgroups", return_value=process_groups
+                ):
+            return bridge.bridge_error_message(
+                RuntimeError(
+                    "[Errno 13] could not open port /dev/ttyACM0: "
+                    "[Errno 13] Permission denied: '/dev/ttyACM0'"
+                ),
+                command="download",
+                model="Kenwood_TH-D75",
+                port="/dev/ttyACM0",
+            )
+
+    def test_linux_serial_denied_names_the_group_that_owns_the_port(self):
+        message = self._linux_port_denied(members=[], process_groups=[1000])
+
+        self.assertIn("Linux could not open /dev/ttyACM0", message)
+        self.assertIn("sudo usermod -aG uucp $USER", message)
+        self.assertNotIn("dialout", message)
+
+    def test_linux_serial_denied_after_joining_group_says_log_out(self):
+        message = self._linux_port_denied(
+            members=["ham"], process_groups=[1000]
+        )
+
+        self.assertIn("already in the uucp group", message)
+        self.assertIn("log out", message.lower())
+        self.assertIn("newgrp uucp", message)
+        self.assertNotIn("usermod", message)
+
+    def test_linux_serial_denied_with_group_active_blames_other_program(self):
+        message = self._linux_port_denied(
+            members=["ham"], process_groups=[1000, 984]
+        )
+
+        self.assertIn("another program", message)
+        self.assertIn("ModemManager", message)
+        self.assertNotIn("usermod", message)
+        self.assertNotIn("newgrp", message)
+
+    def test_linux_serial_denied_without_port_names_both_groups(self):
+        with mock.patch.object(bridge.sys, "platform", "linux"), \
+                mock.patch.object(
+                    bridge.os, "stat", side_effect=FileNotFoundError
+                ):
+            message = bridge.bridge_error_message(
+                RuntimeError(
+                    "could not open port '/dev/ttyACM0': "
+                    "PermissionError(13, 'Permission denied', None, 13)"
+                ),
+                command="download",
+                model="Kenwood_TH-D75",
+            )
+
+        self.assertIn("dialout", message)
+        self.assertIn("uucp on Arch", message)
 
     def test_common_extra_fields_include_documentation(self):
         image = SOURCE / "tests/images/Baofeng_UV-5R_Mini.img"
