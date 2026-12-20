@@ -8,6 +8,28 @@ release requirements.
 
 ## Resume here
 
+- Windows `1.0.99` is live from source commit `b53ab1ee2`. The unsigned
+  installer is `build/NewChirp-Installer-1.0.99.exe`, size `51,561,653` bytes,
+  SHA-256
+  `d040d08e483ae196b82e810dbe5e8eb19b28df5f279c97a5aa6c4a3095e01eb9`.
+  Installer metadata is `1.0.99.0` / `1.0.99`; the release app reports
+  `1.0.99+99`, and the AOT binary contains `1.0.99`. Since Windows 1.0.98,
+  this release makes Moonraker Metis writes send the leading 06 on the first
+  block and accept 05 then 06, reads back the 990-channel area after an
+  RT-950 Pro stock write, and re-reads IC-7100 cut-off memory records without
+  ever writing from one. The bundle contains Python `3.13.15`, CHIRP
+  `f28d9202`, 102 `newchirp_*.py` files, no NewChirp modules under
+  `chirp\drivers`, no Python bytecode caches, all five frequency-reference
+  PDFs, and a passing driver gate with 93 NewChirp IDs, 681 models across 77
+  vendors, and zero problems. App launch smoke passed. `flutter analyze lib
+  test` is clean; the Quick write suite passed 3/3; the full Flutter suite
+  passed 303 tests with the five established Windows-only harness failures;
+  and the full Python suite ran 1161 tests with the five established Windows
+  temp-file permission errors, two Windows path-separator assertions, one
+  confirmed Windows CRLF test-fixture error in the Icom ID-5200 test, and
+  eight platform/fixture skips. Server, public-download, and local SHA-256
+  matched; the public download returned HTTP 200; and the Windows platform
+  manifest reports `1.0.99`. Ledger item: `w-20261220-1eb7`.
 - Windows `1.0.98` is live from source commit `fea29a3ec`. The unsigned
   installer is `build/NewChirp-Installer-1.0.98.exe`, size `51,562,602` bytes,
   SHA-256
@@ -2655,7 +2677,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.98+98` (macOS `1.0.98`; Windows `1.0.98`;
+- Checked-out source version: `1.0.99+99` (macOS `1.0.99`; Windows `1.0.99`;
   Linux `1.0.98`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
@@ -2670,9 +2692,21 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.98 |
-| Windows | 1.0.98 |
+| macOS | 1.0.99 |
+| Windows | 1.0.99 |
 | Linux | 1.0.98 |
+
+Windows `1.0.99` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.99.exe`
+- Size: `51,561,653` bytes
+- SHA-256:
+  `d040d08e483ae196b82e810dbe5e8eb19b28df5f279c97a5aa6c4a3095e01eb9`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.99`
 
 Windows `1.0.98` artifact:
 
