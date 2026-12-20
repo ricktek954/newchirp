@@ -8,6 +8,27 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.99` is live from source commit `17d49a380`. Since `1.0.98`
+  it re-reads IC-7100 cut-off memory records instead of using them for
+  writes, reads RT-950 Pro channels back after a stock write, and handles
+  Moonraker Metis first write blocks that begin with `06`, accepting `05`
+  then `06`. Verification: analyzer clean; all 308 Flutter tests passed in a
+  full serial run with the bundled Python 3.13 runtime; 1161 bundled Python
+  tests passed with five fixture-dependent skips; Ubuntu 20.04 ABI maximum
+  GLIBC `2.18`; the bundle-driver gate loaded 681 models across 77 vendors
+  with zero problems and preserved all 93 NewChirp IDs; all four packages
+  embed version `1.0.99` and CHIRP `f28d9202`, contain Python `3.13.15`,
+  `libusb-1.0.so.0`, 102 driver modules in the dedicated folder, no NewChirp
+  modules under `chirp/drivers`, and no GLVND/EGL/GLES loaders; DEB, RPM,
+  and AppImage Xvfb smoke tests and AppImage host launches under Wayland and
+  X11 passed; local, server, and public SHA-256 values matched; production
+  secrets passed before and after upload; all public downloads returned HTTP
+  200; and the Linux platform manifest reports `1.0.99`. Package SHA-256
+  values:
+  `3fd6bce827ed2685ec9e72f0e07630f19b00b594ab02ff54ddf2b6e2336cc9f5`,
+  `7035e586c76c305550a2d07ad078448b381c0998d36352130a56912c20d49447`,
+  `676b5c5f627fdb3ce94a8b05ff34c7cfc9ca50d6d22c1047015a0b439a0f929f`,
+  and `8aa4200cff6657e8d00e39cf46c83ce3f23a1a12d53b906f3963dab6a7a38627`.
 - Linux `1.0.98` is live from source commit `47efc2bb4`. Since `1.0.97`
   it adds the experimental Hiroyasu CQ-7373 read/write driver, inline
   channel-field editing from the channel table, Retevis MA1 A9305B
@@ -2866,6 +2887,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.99` artifact source commit: `17d49a380`
 - Linux `1.0.98` artifact source commit: `47efc2bb4`
 - Linux `1.0.97` artifact source commit: `8afa979b9`
 - Linux `1.0.96` artifact source commit: `06206a534`
@@ -2898,7 +2920,7 @@ Session tools:
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
 - Checked-out source version: `1.0.99+99` (macOS `1.0.99`; Windows `1.0.98`;
-  Linux `1.0.98`)
+  Linux `1.0.99`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -2914,7 +2936,7 @@ Latest public artifacts reported by
 |---|---:|
 | macOS | 1.0.99 |
 | Windows | 1.0.98 |
-| Linux | 1.0.98 |
+| Linux | 1.0.99 |
 
 Windows `1.0.98` artifact:
 
