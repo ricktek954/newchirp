@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-20 13:09:16",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:drivers/newchirp_qyt_kt780plus.py",
+  "item": "w-20261203-e693",
+  "occurred_at": "2026-12-20",
+  "summary": "Write sends the leading 06 on the first block too (CHIRP KT-5000 upload, our own read) and accepts 05 then 06; desktop and web tests pass; uncommitted, web not deployed"
+}

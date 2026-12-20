@@ -13,13 +13,16 @@ LSB..RTTY-R and 17 for DV, so the raw byte for DV is 0x17. Stock CHIRP keeps
 DV at list index 24 (0x18), so a DV channel read as an unknown mode and a DV
 channel written by stock CHIRP received the undocumented byte 0x18.
 
-Memory replies end at FD and their length varies (an owner measured 90-121
-bytes on the wire). Bytes 1-51 (bank through the R2 call sign) are always
-present; the 47-byte transmit block and the 16-byte name that follow are
-optional. Writes to DV channels, and to channels whose reply is shorter than
-the full layout, therefore start from the channel's own reply bytes so the
-D-STAR call signs, transmit block, and anything else NewChirp does not edit
-are sent back unchanged.
+A memory reply is always the full 114-byte record (121 bytes on the wire
+with the FE FE header and FD). An owner first measured 90-121 bytes, then
+showed the short replies came from a virtual serial port (VSPE's CI-V
+router) shared with other programs and from too-short CI-V timings; with a
+direct connection every channel returned 121 (mailbox UID 1580). A shorter
+record is therefore a cut-off reply, not a different layout: it is read
+again, and if it stays short the read or write stops before anything is
+sent to the radio. Writes to DV channels start from the channel's own
+reply bytes so the D-STAR call signs, transmit block and anything else
+NewChirp does not edit are sent back unchanged.
 """
 
 import copy
@@ -36,6 +39,23 @@ NAME_OFFSET = 98
 FIXED_PREFIX_LENGTH = 51  # bank .. R2 call sign, always present
 FILTER_OFFSET = 10
 NG_COMMAND = 0xFA
+TRUNCATED_READ_ATTEMPTS = 3
+
+
+def _truncated_message(number, length):
+    return (
+        "The IC-7100 sent a cut-off record for channel %i (%i of %i bytes) "
+        "three times. That happens when another program shares the CI-V "
+        "port (a virtual serial port splitter such as VSPE, or flrig, "
+        "HDSDR or logging software) or the CI-V timing is too short. Close "
+        "those programs, connect NewChirp directly to the radio's USB port, "
+        "and try again. Nothing was written to the radio."
+        % (number, length, FULL_REPLY_LENGTH))
+
+
+def _is_truncated(data):
+    data = bytes(data or b"")
+    return bool(data) and data[-1] != 0xFF and len(data) < FULL_REPLY_LENGTH
 
 
 def _ic7100_modes():
@@ -96,24 +116,13 @@ def _pad_short_reply(frame):
     bytes read as spaces and missing TX bytes as zero.
     """
     data = bytes(frame.get_data())
-    if (not data or data[-1] == 0xFF
-            or not FIXED_PREFIX_LENGTH <= len(data) < FULL_REPLY_LENGTH):
+    if not _is_truncated(data):
         return
     padded = bytearray(data)
     if len(padded) < NAME_OFFSET:
         padded += b"\x00" * (NAME_OFFSET - len(padded))
     padded += b" " * (FULL_REPLY_LENGTH - len(padded))
     frame.set_data(bytes(padded))
-
-
-def _mark_short_reply(memory, length):
-    if "name" not in memory.immutable:
-        memory.immutable.append("name")
-    _append_comment(
-        memory,
-        "The radio returned a %i-byte memory record without the name "
-        "field; the stored name is kept unchanged on upload." % length,
-    )
 
 
 @directory.register
@@ -125,6 +134,7 @@ class NewChirpIcom7100(icomciv.Icom7100Radio):
         self._base_length = None
         self._checking_write = False
         self._last_reply_length = None
+        self._last_reply_truncated = False
         super().__init__(*args, **kwargs)
         self._MODES = _FallbackModes(IC7100_MODES)
 
@@ -140,16 +150,18 @@ class NewChirpIcom7100(icomciv.Icom7100Radio):
         return prompts
 
     def get_memory(self, number):
-        self._MODES.last_unknown_index = None
-        self._last_reply_length = None
-        memory = super().get_memory(number)
+        for _attempt in range(TRUNCATED_READ_ATTEMPTS):
+            self._MODES.last_unknown_index = None
+            self._last_reply_length = None
+            memory = super().get_memory(number)
+            if not self._last_reply_truncated:
+                break
+        else:
+            raise errors.RadioError(
+                _truncated_message(number + 1, self._last_reply_length))
         unknown_index = self._MODES.last_unknown_index
         if unknown_index is not None:
             _mark_opaque_mode(memory, unknown_index)
-        length = self._last_reply_length
-        if (not memory.empty and length is not None
-                and FIXED_PREFIX_LENGTH <= length <= NAME_OFFSET):
-            _mark_short_reply(memory, length)
         return memory
 
     def _recv_frame(self, frame=None):
@@ -158,7 +170,11 @@ class NewChirpIcom7100(icomciv.Icom7100Radio):
             raise errors.RadioError(
                 "The IC-7100 rejected the channel (CI-V NG reply).")
         if isinstance(frame, icomciv.IC7100MemFrame):
-            self._last_reply_length = len(frame.get_data())
+            data = frame.get_data()
+            self._last_reply_length = len(data)
+            self._last_reply_truncated = _is_truncated(data)
+            # Pad only so the stock decoder does not crash on a cut-off
+            # record; get_memory discards it and reads the channel again.
             _pad_short_reply(frame)
         return frame
 
@@ -173,19 +189,26 @@ class NewChirpIcom7100(icomciv.Icom7100Radio):
         return super()._send_frame(frame)
 
     def _read_existing_frame(self, number):
-        """Return the channel's current memory frame, or None if empty."""
-        frame = self._classes["mem"]()
-        if self._rf.has_bank:
-            channel, bank = self.mem_to_ch_bnk(number)
-            frame.set_location(channel, bank)
-        else:
-            frame.set_location(number)
-        self._send_frame(frame)
-        frame = super()._recv_frame(frame)
-        data = frame.get_data()
-        if not data or data[-1] == 0xFF or len(data) < FIXED_PREFIX_LENGTH:
-            return None
-        return frame
+        """Return the channel's current memory frame, or None if empty.
+
+        A cut-off reply is read again; if it stays short the write stops
+        here, before anything is sent to the radio.
+        """
+        for _attempt in range(TRUNCATED_READ_ATTEMPTS):
+            frame = self._classes["mem"]()
+            if self._rf.has_bank:
+                channel, bank = self.mem_to_ch_bnk(number)
+                frame.set_location(channel, bank)
+            else:
+                frame.set_location(number)
+            self._send_frame(frame)
+            frame = super()._recv_frame(frame)
+            data = frame.get_data()
+            if not data or data[-1] == 0xFF:
+                return None
+            if not _is_truncated(data):
+                return frame
+        raise errors.RadioError(_truncated_message(number + 1, len(data)))
 
     def _get_template_memory(self):
         if self._base_frame is not None:
@@ -205,15 +228,12 @@ class NewChirpIcom7100(icomciv.Icom7100Radio):
                     "0x%02x. Upload stopped before radio I/O to preserve it."
                     % (memory.number + 1, mode_index)
                 )
-            length = len(existing.get_data())
-            if mode_index == DV_MODE_BYTE or length < FULL_REPLY_LENGTH:
+            if mode_index == DV_MODE_BYTE:
                 # Edit the channel's own bytes instead of the template so
-                # call signs, DSQL, the TX block and the name survive, and
-                # send the record back at the length the radio reported.
+                # call signs, DSQL, the TX block and the name survive.
                 existing.set_data(bytes(existing.get_data()))
-                _pad_short_reply(existing)
                 self._base_frame = existing
-                self._base_length = length
+                self._base_length = FULL_REPLY_LENGTH
         if memory.mode == "DV":
             memory = memory.dupe()
             memory.extra = copy.deepcopy(memory.extra)

@@ -401,3 +401,71 @@ class RT950ProRadio(_BASE.RT950Radio):
                     self.pipe.write(b"E")
                 except Exception:
                     pass
+        self._verify_pro_channels(image)
+
+    def _verify_pro_channels(self, image):
+        """Read the 990 channel records back in a new session and compare.
+
+        An ACK per block only says the radio received it. 2026-12-18 report
+        (mailbox UIDs 1573/1579): two writes showed "completed" but the
+        owner saw none of the channels on the radio, and nothing checked.
+        The base RT-950 has verified its channels since 2026-12-17.
+        """
+        time.sleep(_BASE.POST_WRITE_SETTLE)
+        end = PRO_CHANNEL_COUNT * _BASE.CHANNEL_RECORD_SIZE
+        blocks = [
+            (command, address, target)
+            for command, _write, address, target in _pro_blocks()
+            if command == 0x52 and address < end
+        ]
+        mismatched = []
+        session_started = False
+        try:
+            self._handshake()
+            session_started = True
+            for current, (command, address, target) in enumerate(blocks, 1):
+                status = chirp_common.Status()
+                status.cur = current
+                status.max = len(blocks)
+                status.msg = "Reading RT-950 Pro channels back"
+                self.status_fn(status)
+                read = self._read_first_pro_block if current == 1 else (
+                    self._read_pro_block)
+                got = read(command, address)
+                for offset in range(0, _BASE.BLOCK_SIZE,
+                                    _BASE.CHANNEL_RECORD_SIZE):
+                    if target + offset >= end:
+                        break
+                    want = image[target + offset:
+                                 target + offset + _BASE.CHANNEL_RECORD_SIZE]
+                    if got[offset:offset + _BASE.CHANNEL_RECORD_SIZE] != want:
+                        mismatched.append(
+                            (target + offset) // _BASE.CHANNEL_RECORD_SIZE + 1)
+        except errors.RadioError as exc:
+            raise errors.RadioError(
+                "The radio acknowledged every block of the write, but "
+                "NewChirp could not read the channels back to check them "
+                "(%s). Turn the radio off and on, read it, and compare the "
+                "channels with your image." % exc
+            ) from exc
+        finally:
+            if session_started:
+                try:
+                    self.pipe.write(b"E")
+                except Exception:
+                    pass
+        if mismatched:
+            shown = ", ".join(str(n) for n in mismatched[:10])
+            more = (" and %i more" % (len(mismatched) - 10)
+                    if len(mismatched) > 10 else "")
+            raise errors.RadioError(
+                "The radio acknowledged the write, but reading it back shows "
+                "channel%s %s%s unchanged or different. The radio did not "
+                "keep the write. Check that the selected model matches the "
+                "radio's firmware (stock Radtel, Ferrite or nicFW950), turn "
+                "the radio off and on, read it again, and report this with "
+                "the image." % ("s" if len(mismatched) > 1 else "", shown,
+                                more)
+            )
+        LOG.info("RT-950 Pro write verified: %i channel blocks match",
+                 len(blocks))

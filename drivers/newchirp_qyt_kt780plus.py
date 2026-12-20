@@ -39,6 +39,8 @@ CPS writes 0x0000-0x30FF in 16-byte blocks, the first as
 58 00 00 10 + 16 bytes and every later one as 06 58 AH AL 10 + 16 bytes,
 each only after the radio answers 06, and stops at block 0x310. Nothing
 above 0x30FF (band limits, fingerprint, calibration) is written.
+NewChirp sends the leading 06 on the first block too, as CHIRP's KT-5000
+upload does: a Metis answered 05 to the bare first block (UID 1583).
 """
 
 import struct
@@ -194,9 +196,19 @@ def _metis_upload(radio):
             range(0, METIS_WRITE_END, METIS_WRITE_BLOCK)):
         block = data[address:address + METIS_WRITE_BLOCK]
         frame = struct.pack(">BHB", ord("X"), address, METIS_WRITE_BLOCK)
-        # The CPS sends the first block without the leading ACK.
-        _send(radio, (b"\x06" if index else b"") + frame + block)
+        # Every block, the first included, carries the leading ACK, as in
+        # CHIRP's KT-5000 upload and NewChirp's own Metis read. Without it a
+        # Metis answered the first block with 05 (mailbox UID 1583).
+        _send(radio, b"\x06" + frame + block)
         ack = _read_exact(radio, 1, WRITE_ACK_TIMEOUT)
+        if ack and ack != b"\x06":
+            # The radio may answer 05 before its 06 (CHIRP's btech upload and
+            # read accept that); the CPS also skips a non-06 byte and waits.
+            second = _read_exact(radio, 1, WRITE_ACK_TIMEOUT)
+            if second == b"\x06":
+                ack = second
+            else:
+                ack += second
         if ack != b"\x06":
             raise errors.RadioError(
                 "The %s did not acknowledge block 0x%04X (%s). The write "
@@ -204,7 +216,7 @@ def _metis_upload(radio):
                 "changed. Turn the radio off and on, then read it and "
                 "write again." % (
                     radio.MODEL, address,
-                    "no reply" if not ack else "reply %s" % ack.hex()))
+                    "no reply" if not ack else "reply %s" % ack.hex(" ")))
         status.cur = index + 1
         status.msg = "Cloning to %s..." % radio.MODEL
         radio.status_fn(status)

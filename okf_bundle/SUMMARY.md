@@ -3,7 +3,7 @@ description: 'Top-level OKF summary: 1330 concepts across 5 domains and 43 modul
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-19T10:22:52Z'
+timestamp: '2026-12-20T14:42:05Z'
 title: okf_bundle — Knowledge Summary
 type: Index
 ---
@@ -32,9 +32,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 ### [l10n](l10n/index.md) — 539 concepts
 
 - [l10n/app_localizations](l10n/app_localizations/index.md) (139 concepts)
+- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (133 concepts)
 - [l10n/app_localizations_en](l10n/app_localizations_en/index.md) (133 concepts)
 - [l10n/app_localizations_es](l10n/app_localizations_es/index.md) (133 concepts)
-- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (133 concepts)
 - [l10n/l10n](l10n/l10n/index.md) (1 concepts)
 
 ### [main.dart](main.dart/index.md) — 312 concepts
@@ -48,8 +48,8 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 - [models/channel_image_baseline](models/channel_image_baseline/index.md) (14 concepts)
 - [models/radio_mapping](models/radio_mapping/index.md) (12 concepts)
 - [models/frequency_reference](models/frequency_reference/index.md) (9 concepts)
-- [models/marine_channels](models/marine_channels/index.md) (7 concepts)
 - [models/repeater_search](models/repeater_search/index.md) (7 concepts)
+- [models/marine_channels](models/marine_channels/index.md) (7 concepts)
 - [models/repeater_regions](models/repeater_regions/index.md) (5 concepts)
 - *…and 1 more modules*
 
@@ -58,9 +58,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 - [services/radio_bridge](services/radio_bridge/index.md) (58 concepts)
 - [services/module_sandbox](services/module_sandbox/index.md) (36 concepts)
 - [services/mygmrs_client](services/mygmrs_client/index.md) (22 concepts)
-- [services/mototrbo_cps2_xml](services/mototrbo_cps2_xml/index.md) (17 concepts)
 - [services/update_checker](services/update_checker/index.md) (17 concepts)
 - [services/chirp_csv](services/chirp_csv/index.md) (17 concepts)
+- [services/mototrbo_cps2_xml](services/mototrbo_cps2_xml/index.md) (17 concepts)
 - [services/rx_tx_csv](services/rx_tx_csv/index.md) (15 concepts)
 - [services/diagnostic_log](services/diagnostic_log/index.md) (15 concepts)
 - *…and 14 more modules*
@@ -88,18 +88,18 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [saveForModel](/services/radio_image_store/saveForModel.md) | Function | `services/radio_image_store.dart` | Copies a radio image into the app's image folder as the mode… |
 | [_standardCbRows](/models/frequency_reference/standardCbRows.md) | Function | `models/frequency_reference.dart` | US/international 40-channel CB (26.965-27.405 MHz; the list … |
 | [repeaterCountiesForRegion](/models/repeater_regions/repeaterCountiesForRegion.md) | Function | `models/repeater_regions.dart` | Counties to offer for [region]: the built-in list plus any c… |
-| [currentUpdatePlatform](/services/update_checker/currentUpdatePlatform.md) | Function | `services/update_checker.dart` | Platform name used by the release API: windows, macos, linux… |
 | [_australianUhfNote](/models/frequency_reference/australianUhfNote.md) | Function | `models/frequency_reference.dart` | Usage note for an Australian UHF CB channel (repeater output… |
-| [_settingsMessage](/main/settingsMessage.md) | Function | `main.dart` | Centered icon, title, text and optional button for the setti… |
+| [currentUpdatePlatform](/services/update_checker/currentUpdatePlatform.md) | Function | `services/update_checker.dart` | Platform name used by the release API: windows, macos, linux… |
 | [normalizeRepeaterCounty](/models/repeater_regions/normalizeRepeaterCounty.md) | Function | `models/repeater_regions.dart` | County name without suffixes like " County" or " census area… |
+| [_settingsMessage](/main/settingsMessage.md) | Function | `main.dart` | Centered icon, title, text and optional button for the setti… |
 | [check](/services/update_checker/check.md) | Function | `services/update_checker.dart` | Asks the website for this platform's latest release and comp… |
 | [load](/services/app_language/load.md) | Function | `services/app_language.dart` | Reads the saved choice; returns "system" when nothing is sav… |
 | [_postJson](/services/mygmrs_client/postJson.md) | Function | `services/mygmrs_client.dart` | POSTs [payload] as JSON to the website and returns the JSON … |
-| [load](/services/column_layout_store/load.md) | Function | `services/column_layout_store.dart` | Reads the saved channel-table column order and widths; null … |
 | [_remapLocations](/models/radio_mapping/remapLocations.md) | Function | `models/radio_mapping.dart` | Applies [locations] to a list of channel numbers, dropping d… |
 | [_loadChirpModule](/main/loadChirpModule.md) | Function | `main.dart` | Loads a user-supplied CHIRP driver module (after a warning),… |
-| [gmrsStarterChannels](/models/radio_channel/gmrsStarterChannels.md) | Function | `models/radio_channel.dart` | The 22 standard GMRS channels as a starter list (repeater ch… |
-| [copy](/models/radio_channel/copy.md) | Function | `models/radio_channel.dart` | The 22 standard GMRS channels as a starter list (repeater ch… |
+| [load](/services/column_layout_store/load.md) | Function | `services/column_layout_store.dart` | Reads the saved channel-table column order and widths; null … |
+| [repeaterRegionsForCountry](/models/repeater_regions/repeaterRegionsForCountry.md) | Function | `models/repeater_regions.dart` | States/provinces offered for a country, or just "All" where … |
+| [_openLibraryFile](/main/openLibraryFile.md) | Function | `main.dart` | Open dialog for a CHIRP image, CSV or MOTOTRBO XML file; loa… |
 
 ## Usage with OpenCode
 

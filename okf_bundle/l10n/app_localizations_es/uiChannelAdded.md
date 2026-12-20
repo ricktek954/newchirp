@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-19T10:21:23Z"
+timestamp: "2026-12-20T14:41:46Z"
 concept_id: l10n/app_localizations_es/uiChannelAdded
 language: dart
 ---

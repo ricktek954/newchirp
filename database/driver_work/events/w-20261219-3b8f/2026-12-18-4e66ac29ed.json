@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-19 11:16:01",
+  "details": "",
+  "event_type": "created",
+  "external_ref": "UID 1579",
+  "item": "w-20261219-3b8f",
+  "occurred_at": "2026-12-18",
+  "summary": "Stock write reported completed but the radio kept none of the channels; no read-back"
+}

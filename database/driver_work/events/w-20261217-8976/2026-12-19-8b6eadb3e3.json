@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-19 11:05:09",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1580",
+  "item": "w-20261217-8976",
+  "occurred_at": "2026-12-19",
+  "summary": "Owner (UID 1580): record is always 121 pairs on the wire; short replies came from VSPE CI-V router shared with HDSDR and short flrig timings (needs ~250/30/30 ms)"
+}

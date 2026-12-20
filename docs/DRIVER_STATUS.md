@@ -61,7 +61,7 @@ Last updated: 2026-12-17
 | Kenwood TK-359 | `drivers/newchirp_kenwood_kpg23.py` | KPG-32D clone serial, 9600 8N2, BIOS INT 14h lines, `PROGRAM`, 8-byte identity checked like the CPS, `S`/`X` blocks at 0x03AC00+offset with sum8 and NAK retry, `Z` + one fill byte for uniform blocks, `E` exit (KPG-32D 1.00 QEMU trace 2026-11-26) | Owner's TK-359s read on hardware (two radios, 20-22 channels, names and frequencies match; TX flags 0x00 and 0x80 both transmit, UIDs 1162/1163); write not yet confirmed on hardware | Experimental (changed blocks only; since 2026-12-17 rename, TX off, QT/DQT, add/delete channels and the 0x050C/0x050D in-use range, from KPG-32D-saved files, not yet on a radio) | Hidden | Experimental; first owner write pending |
 | Kenwood TK-863G | `drivers/newchirp_kenwood_tk863g.py` | KPG-76D clone serial, 9600 8N2 with OEM baud fallback | 128 channels + full 32 KiB image, offline-tested | Disabled | Hidden | Experimental read-only |
 | Quansheng TK11 / TK11(8) | Pinned CHIRP `tk11.py` with `drivers/newchirp_tk11_upload.py` | Quansheng framed serial, 38400 8N1 | Stock CHIRP decode; owner read on firmware 5.00.18 | Upload opens its own session like the CPS, checks each block, reboots | Stock CHIRP policy | Stock driver with NewChirp upload fix; write not yet confirmed |
-| Moonraker Metis | `drivers/newchirp_qyt_kt780plus.py` | QYT/btech mobile serial, 9600 8N1, KT-5000 handshake; KT5500 CPS write sequence | 200 channels via QYT KT-5000 layout; owner read matched the radio | Channels only, 0x0000-0x30FF in CPS 16-byte blocks, offline-tested | Hidden | Experimental (write untested on hardware) |
+| Moonraker Metis | `drivers/newchirp_qyt_kt780plus.py` | QYT/btech mobile serial, 9600 8N1, KT-5000 handshake; KT5500 CPS write sequence | 200 channels via QYT KT-5000 layout; owner read matched the radio | Channels only, 0x0000-0x30FF in CPS 16-byte blocks, each with the leading 06 as CHIRP's KT-5000 upload (an owner's Metis answered 05 to the CPS's bare first block, UID 1583; 05 then 06 accepted), offline-tested | Hidden | Experimental (first hardware write stopped at block 0x0000; fix awaiting retest) |
 | Quansheng UV-K5 family | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Yes, firmware-ID retry | Stock CHIRP policy | Stock CHIRP policy | Experimental |
 | Quansheng UV-K5 with F4HWN firmware v4.x (also the UV-K1 / UV-K5 V3 v4.3.x port) | `drivers/newchirp_uvk5_f4hwn4.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read, 0x051D write), 38400 8N1 | 200 channels + 14 VFOs from F4HWN's own 4.x CHIRP module layout, offline-tested; two owners' F4HWN v4.3 reads decode cleanly | `0x0000-0x1CFF` only (never calibration or `0x1FF2` F4HWN settings), offline-tested | Hidden | Experimental; not hardware-confirmed |
 | Quansheng UV-K1 / UV-K5 V3 (F4HWN 6.3) | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | 1,024 channels + 14 VFOs, offline-tested | Program/configuration region only, offline-tested | Hidden | Experimental |
@@ -1535,6 +1535,15 @@ Last updated: 2026-12-17
   app round trip of 580 random channels byte-identical); physical read on
   the old map confirmed by a reporter (INBOX:789, 1.0.58, stock firmware)
 - Physical write validation: none
+- Write read-back (2026-12-19): after the `E`, the stock write starts a new
+  session and reads the 990-channel area back (blocks below 0x7BC0), comparing
+  each 32-byte record with what was sent. A radio that ACKs every block but
+  keeps nothing now fails with the channel numbers instead of reporting a
+  completed write. Added on desktop and in the Web Programmer after an owner
+  saw "completed" writes leave the radio unchanged (mailbox UIDs 1573/1579);
+  the session captures showed stock firmware answering the writes and
+  Ferrite firmware answering a later read, so the radio likely changed
+  firmware between them.
 - Android Bluetooth (2026-11-20, ledger `w-20261120-36d6`): experimental
   read-only support for stock `Radtel_RT-950_Pro` over FFE0/FFE1. The setup
   tells the owner to enable BT Write; a zero-byte BLE handshake or first block
@@ -3485,6 +3494,16 @@ Last updated: 2026-12-17
   affected channels against the radio before editing.
 - Next milestone: identify the OEM meaning of the unknown mode byte from a
   reviewed CPS export or the reporter's saved channel details.
+- 2026-12-19: every IC-7100 memory record is 114 data bytes (121 on the
+  wire with header and FD). The owner traced the earlier 90-121 byte replies
+  to a shared virtual CI-V port (VSPE with HDSDR running) and short flrig
+  timings; on a direct connection every channel returned 121 (mailbox UID
+  1580). A shorter record is now treated as cut off: it is read again up to
+  three times, then the read or write stops with a message to close
+  port-sharing software. A write never rebuilds a channel from a cut-off
+  record (previously it sent the record back at the short length). DV
+  channels still start from their own full record. Ledger
+  `w-20261217-8976`.
 
 ### Icom IC-9700
 

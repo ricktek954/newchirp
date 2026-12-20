@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-20 13:09:19",
+  "kind": "enhancement",
+  "manufacturer": "TIDRADIO",
+  "model": "TD-H9",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "mail",
+  "source_ref": "mailbox UID 1600",
+  "status": "open",
+  "summary": "",
+  "title": "TD-H9 settings: PF2 short/long, GNSS switch, APRS",
+  "uid": "w-20261220-f9c5"
+}

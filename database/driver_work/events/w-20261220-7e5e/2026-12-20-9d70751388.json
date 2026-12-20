@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-20 13:09:23",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:393464629628fe85e5c36bf9f5961fa3b2f3a20be5677b30f1c422a65091855a",
+  "item": "w-20261220-7e5e",
+  "occurred_at": "2026-12-20",
+  "summary": "Owner-sent CPS: UV-10F Setup v1.01 (installer sha256 2f03eaa97aa77910f8f04e9fb32541ed7046653452fd92d8fd90116d9071cfe8), CPS.exe sha256 1e1a4f752aae702ae3b6328cd30ae1713c0b43716d7be8b80378a8bb17cbedaf, RadioType 'UV TD', bands 108-300/300-560 MHz; PSEARCH/PASSSTA strings = Baofeng UV-17 / GA-510 handshake family. Not REA'd yet; archived ~/Downloads/KSUN_UV125D_CPS.rar"
+}

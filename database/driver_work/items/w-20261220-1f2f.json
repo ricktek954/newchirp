@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-20 13:09:18",
+  "kind": "bug",
+  "manufacturer": "Kenwood",
+  "model": "TK-880",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "mail",
+  "source_ref": "mailbox UID 1599",
+  "status": "awaiting_user",
+  "summary": "",
+  "title": "1.0.23: 'Replacing existing driver id Kenwood_TS-2000' on write (old build)",
+  "uid": "w-20261220-1f2f"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-19 11:16:20",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:3bffe4c87",
+  "item": "w-20261217-8976",
+  "occurred_at": "2026-12-19",
+  "summary": "Cut-off records are re-read 3 times then stop; writes never rebuilt from a short record"
+}

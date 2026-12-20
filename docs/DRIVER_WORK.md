@@ -789,8 +789,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261126-95c9 bug | awaiting_user | high:** Z fill reply rejected; channel records decoded from the wrong offset
   Real TK-359 answers uniform blocks with Z + echo + one fill byte (KPG32D.EXE 0x16468, Z at DS:0x32DF); 1.0.74 rejected it. Channel records are 32 bytes at 0x3400 with flag-byte frequencies (bit7 6.25 kHz, bit0 step bit 16), verified with uhf359.fdt saved by KPG-32D (460.0125/465.000, 455.500); the old decode read unused offset 0.
   Source: `email` mailbox:UID 1014
+- **#w-20261220-5c02 bug | awaiting_user | normal:** Second radio: no reply to PROGRAM on write after first radio wrote fine (1.0.97)
+  Source: `mail` mailbox UID 1594, 1595
 - **#w-20261217-8241 enhancement | fix_committed | normal:** TK-359: rename channels, TX off, add and delete channels
   Source: `email` Sent:718
+- **#w-20261220-7a27 enhancement | open | normal:** TK-359 scan list editing (KPG-32D scan list not traced)
+  Source: `mail` mailbox UID 1593
 - **#16 maintenance | experimental | normal:** Current driver status
   Transport: KPG-32D clone serial, 9600 8N1, 0xF000 addressed blocks. Read: Yes, offline-tested. Write: Disabled. Settings: Hidden. Ledger status: Experimental read-only.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:40
@@ -803,6 +807,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#17 maintenance | experimental | normal:** Current driver status
   Transport: KPG-76D clone serial, 9600 8E2 with OEM baud fallback. Read: 128 channels + full 32 KiB image, offline-tested. Write: Disabled. Settings: Hidden. Ledger status: Experimental read-only.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:41
+
+### TK-880
+
+- **#w-20261220-1f2f bug | awaiting_user | normal:** 1.0.23: 'Replacing existing driver id Kenwood_TS-2000' on write (old build)
+  Source: `mail` mailbox UID 1599
 
 ### TM-D700
 
@@ -851,6 +860,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261219-e766 new_driver | open | low:** KSUN UV125D support question
   Source: `mail` mailbox UID 1567
+- **#w-20261220-7e5e new_driver | open | normal:** KSUN UV125D support ('UV TD' CPS, UV-10F Setup v1.01)
+  Source: `mail` mailbox UID 1581
 
 ## Midland
 
@@ -864,7 +875,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### Metis
 
-- **#w-20261203-e693 new_driver | fix_committed | normal:** Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)
+- **#w-20261203-e693 new_driver | awaiting_user | normal:** Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)
   Forum post 2026-11-30: Moonraker and QYT CPS do not run on Linux (Wine). Moonraker's software is QYT KT5500_CPS V22.08.12; handshake = CHIRP MSTRING_KT5000. Read-only profile; needs an owner read.
   Source: `forum` forum:Programming Moonraker Metis (2026-11-30)
 
@@ -1248,6 +1259,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261219-65c0 release | released | normal:** Windows 1.0.97 published (CQ-7373, inline editing, UV-PRO numbering)
   Unsigned Inno Setup installer built from desktop commit d48d178fd. Artifact SHA-256 8cdd5d24ceef15ee4354ac3f727e593565b83c8c862e73b210c204bd2c5e54b5, size 51557138 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.97. Since Windows 1.0.96: new Hiroyasu CQ-7373 experimental driver; inline channel-field editing from the channel table; BTECH UV-PRO channel numbering 1-30; and Retevis MA1-A9305B scan-list editing. Bundled Python 3.13.15; CHIRP f28d9202; 101 NewChirp driver files; driver gate ok with 92 IDs, 680 models across 77 vendors; five PDFs; no bytecode caches. Flutter analyze clean; Quick write suite 3/3; full Flutter suite 298 passed with five established Windows-only harness failures (the one CS750 timeout passed in isolation); full Python suite ran 1131 tests with the five established Windows temp-file permission errors, two Windows path-separator assertions, one confirmed Windows CRLF test-fixture error in the Icom ID-5200 test, and eight platform/fixture skips; app launch smoke passed.
   Source: `release` desktop:d48d178fd
+- **#w-20261219-2a6d release | released | normal:** Windows 1.0.98 published (UV-25 Plus, RT97L graduation, IC-41S UHF CB TX block)
+  Unsigned Inno Setup installer built from desktop commit fea29a3ec. Artifact SHA-256 6c7cf3e2976ac8cfd58199e96a80b5248ed9a9066a61aff71643833b524aecfc, size 51562602 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.98. Since Windows 1.0.97: Baofeng UV-25 Plus profile; IC-41S transmit blocked on UHF CB 22/23 and 61-63; TD-H8/TD-H9 reported variant names; channel-file folders and document packages refused; paste onto a selected block starts at its first row; Retevis RT97L GMRS graduated to supported; clearer messages for UV-17 held-low and line-noise handshakes, DM-32UV mid-page drops, AnyTone 778UV echo-only PROGRAM (now retried), nicFW950 silence, and AnyTone wrong-model identities; binary replies labeled in traces. Bundled Python 3.13.15; CHIRP f28d9202; 102 NewChirp driver files; driver gate ok with 93 IDs, 681 models across 77 vendors; five PDFs; no bytecode caches. Flutter analyze clean; Quick write suite 3/3; full Flutter suite 303 passed with five established Windows-only harness failures; full Python suite ran 1155 tests with five Windows temp-file permission errors, two Windows path-separator assertions, one confirmed Windows CRLF test-fixture error in the Icom ID-5200 test, and eight platform/fixture skips; app launch smoke passed.
+  Source: `release` desktop:fea29a3ec
 
 ## Pxton
 
@@ -1360,6 +1374,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1484
 
 ## Radioddity
+
+### DB20-G
+
+- **#w-20261220-3cee bug | awaiting_user | normal:** Windows 1.0.98 COM5: only the cable's echo (0x50) to PROGRAM; radio silent
+  Source: `mail` mailbox UID 1589
 
 ### DB25-G
 
@@ -1508,6 +1527,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261216-d0d7 bug | fix_committed | normal:** Ferrite: power always shows/writes Low
   Windows 1.0.94. Image stores 85 High / 60 Low; label-only PowerLevels are 0 dBm and test false: bridge blanked power, driver skipped power changes.
   Source: `email` mailbox:UID 1476
+- **#w-20261219-3b8f bug | awaiting_user | high:** Stock write reported completed but the radio kept none of the channels; no read-back
+  Source: `mailbox` UID 1579
 - **#w-20261120-36d6 enhancement | released | normal:** Stock-firmware RT-950 Pro over Bluetooth
   Add experimental read-only Android Bluetooth support for the stock RT-950 Pro. The stock CPS 1.3.3 exposes a BT Write switch at function-settings byte 29; iOS/Android programming is advertised but the exact BLE wire behavior still requires app or hardware evidence. Bluetooth writes remain disabled.
   Source: `email` INBOX:854
@@ -1609,6 +1630,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261202-f10d bug | awaiting_user | normal:** macOS: no serial port selected; cable not seen
   macOS 1.0.82 report with no serial port selected ('it can't read the cable'). Replied with FAQ macos-port and cable-driver links; asked for cable type and a report after plugging it in.
   Source: `mailbox` UID 1195
+- **#w-20261220-7100 bug | awaiting_user | normal:** Windows 1.0.98 COM5: cable echoes PROGRAM, radio silent
+  Source: `mail` mailbox UID 1596
 
 ### RT97L
 
@@ -1699,6 +1722,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261218-e9e7 bug | released | normal:** Plain TD-H9 read as TD-H9-HAM: bare 'Unsupported model'
   Radio answered TDH9 ff ff ff 'N' (plain TD-H9, firmware ver 32) with TD-H9-HAM selected. User-side model choice; message now names the right model.
   Source: `mail` mailbox UID 1556
+- **#w-20261220-f9c5 enhancement | open | normal:** TD-H9 settings: PF2 short/long, GNSS switch, APRS
+  Source: `mail` mailbox UID 1600
 - **#w-20261124-dfcb new_driver | hardware_tested | normal:** TD-H9 identity TDH9 is unsupported
   macOS 1.0.70 with TD-H8 G4 selected: PVOJH\x1c\x14 -> 06, 02 -> 'TDH9\xff\xff\xffN', then 'Unsupported model'. ODMaster 2.6.4 IndexFragment reads TD-H9 with H8ReadUtil (same as TD-H8/TD-H3); its per-model map comes from the public readProtocol service (not bundled). Next: fetch the TD-H9 read/write templates and compare with the G4 map.
   Source: `email INBOX:949`
@@ -1775,6 +1800,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   macOS 1.0.94 cu.usbserial-1140: PROGRAM answered PG, identity 32 bytes, final A not acknowledged; tty port got 30 00. Attached image is a valid earlier TYT-F10 download. Likely connection; stock CHIRP same.
   Source: `email` mailbox:UID 1519
 
+### TH9000_220
+
+- **#w-20261220-750b bug | awaiting_user | normal:** 1.0.30: GMRS Starter Library channels rejected on the 220 MHz TH-9000 (wrong band / model choice)
+  Source: `mail` mailbox UID 1590
+
 ## Unidentified
 
 ### boroad70 (BLT-12)
@@ -1835,6 +1865,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#48 maintenance | experimental | normal:** Current driver status
   Transport: Wouxun clone serial, 19200 8N1, 64-byte blocks. Read: Reserved DCS words no longer abort channel decode; raw bytes preserved. Write: Stock CHIRP driver, offline round-trip. Settings: Stock CHIRP settings. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:72
+
+### KG-UV920P-A
+
+- **#w-20261220-25e3 bug | awaiting_user | normal:** Windows 1.0.94 COM9: no response to first read command
+  Source: `mail` mailbox UID 1592
 
 ### KG-UV9D Plus
 
