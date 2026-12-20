@@ -1,5 +1,8 @@
+import 'dart:math' as math;
+
 import '../l10n/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../models/radio_channel.dart';
 import '../models/radio_mapping.dart';
@@ -28,6 +31,9 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
   String? _error;
   final _nameController = TextEditingController();
   final _searchController = TextEditingController();
+  final Map<int, FocusNode> _channelFocusNodes = {};
+  int? _rangeAnchor;
+  bool _rangeAnchorValue = true;
 
   RadioMappingModel get _model => _models[_modelIndex];
 
@@ -70,6 +76,9 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
   void dispose() {
     _nameController.dispose();
     _searchController.dispose();
+    for (final node in _channelFocusNodes.values) {
+      node.dispose();
+    }
     super.dispose();
   }
 
@@ -78,6 +87,7 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
     setState(() {
       _modelIndex = index;
       _mappingIndex = 0;
+      _rangeAnchor = null;
       _error = null;
       _query = '';
       _searchController.clear();
@@ -90,6 +100,7 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
   void _selectMapping(int index) {
     setState(() {
       _mappingIndex = index;
+      _rangeAnchor = null;
       _error = null;
       final mapping = _mapping;
       _nameController.text = mapping?.name ?? '';
@@ -115,15 +126,18 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
     _replaceMapping(mapping.copyWith(name: value));
   }
 
-  /// Adds or removes channel [location] from the selected zone/bank (editable types only).
-  void _setMembership(int location, bool selected) {
+  /// Adds or removes channel [locations] from the selected zone/bank (editable types only).
+  void _setMembership(Iterable<int> locations, bool selected) {
     final mapping = _mapping;
     if (mapping == null || !_model.editable) return;
-    final locations = List<int>.of(mapping.channelLocations);
+    final changed = locations.toSet();
+    final members = List<int>.of(mapping.channelLocations);
     if (selected) {
-      if (!locations.contains(location)) locations.add(location);
+      for (final location in changed) {
+        if (!members.contains(location)) members.add(location);
+      }
     } else {
-      locations.remove(location);
+      members.removeWhere(changed.contains);
     }
 
     var mappings = List<RadioMappingEntry>.of(_model.mappings);
@@ -131,22 +145,59 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
       for (var index = 0; index < mappings.length; index++) {
         if (index == _mappingIndex) continue;
         final other = mappings[index];
-        if (other.channelLocations.contains(location)) {
+        if (other.channelLocations.any(changed.contains)) {
           mappings[index] = other.copyWith(
             channelLocations: other.channelLocations
-                .where((value) => value != location)
+                .where((value) => !changed.contains(value))
                 .toList(),
           );
         }
       }
     }
-    mappings[_mappingIndex] = mapping.copyWith(channelLocations: locations);
+    mappings[_mappingIndex] = mapping.copyWith(channelLocations: members);
     final models = List<RadioMappingModel>.of(_models);
     models[_modelIndex] = _model.copyWith(mappings: mappings);
     setState(() {
       _models = models;
       _error = null;
     });
+  }
+
+  void _toggleChannel(int location, bool selected, List<RadioChannel> shown) {
+    final anchor = _rangeAnchor;
+    final anchorIndex = anchor == null
+        ? -1
+        : shown.indexWhere((channel) => channel.location == anchor);
+    final index = shown.indexWhere((channel) => channel.location == location);
+    if (HardwareKeyboard.instance.isShiftPressed &&
+        anchorIndex >= 0 &&
+        index >= 0) {
+      final start = math.min(anchorIndex, index);
+      final end = math.max(anchorIndex, index);
+      _setMembership(
+        shown.sublist(start, end + 1).map((channel) => channel.location),
+        _rangeAnchorValue,
+      );
+    } else {
+      _setMembership([location], selected);
+      _rangeAnchor = location;
+      _rangeAnchorValue = selected;
+    }
+    // A tap leaves focus on the dialog, so the arrow keys would skip the list
+    _channelFocusNode(location).requestFocus();
+  }
+
+  FocusNode _channelFocusNode(int location) => _channelFocusNodes.putIfAbsent(
+    location,
+    () => FocusNode(debugLabel: 'Channel $location'),
+  );
+
+  static RegExp? _channelNumberPattern(String needle) {
+    if (!RegExp(r'^[0-9%*]+$').hasMatch(needle) ||
+        !needle.contains(RegExp(r'[%*]'))) {
+      return null;
+    }
+    return RegExp('^${needle.replaceAll(RegExp(r'[%*]'), r'\d*')}\$');
   }
 
   /// Requires a name for every zone/bank that has channels, then returns the edited models.
@@ -363,8 +414,19 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
     final channels = [...widget.channels]
       ..sort((left, right) => left.location.compareTo(right.location));
     final needle = _query.trim().toLowerCase();
+    // Pad so 3% means 300-399 on a 0-999 radio, not also 3 and 30-39
+    final numberPattern = _channelNumberPattern(needle);
+    final numberWidth = channels.fold<int>(
+      1,
+      (width, channel) => math.max(width, '${channel.location}'.length),
+    );
     final filtered = channels.where((channel) {
       if (needle.isEmpty) return true;
+      if (numberPattern != null) {
+        return numberPattern.hasMatch(
+          '${channel.location}'.padLeft(numberWidth, '0'),
+        );
+      }
       return channel.location.toString().contains(needle) ||
           channel.name.toLowerCase().contains(needle) ||
           channel.frequency.toString().contains(needle);
@@ -398,6 +460,7 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
             decoration: InputDecoration(
               prefixIcon: Icon(Icons.search),
               labelText: context.l10n.uiFindAChannel,
+              helperText: context.l10n.uiFindAChannelHint,
               isDense: true,
             ),
           ),
@@ -423,11 +486,13 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
                             'radio-mapping-channel-${channel.location}',
                           ),
                           dense: true,
+                          focusNode: _channelFocusNode(channel.location),
                           value: selected,
                           onChanged: _model.editable
-                              ? (value) => _setMembership(
+                              ? (value) => _toggleChannel(
                                   channel.location,
                                   value ?? false,
+                                  filtered,
                                 )
                               : null,
                           title: Text(

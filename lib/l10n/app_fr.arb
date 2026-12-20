@@ -436,6 +436,7 @@
   "uiTheseBanksAreFixedByThe": "Ces banques sont fixées par la radio et affichées pour référence.",
   "uiUseTheseChanges": "Utiliser ces modifications",
   "uiFindAChannel": "Trouver un canal",
+  "uiFindAChannelHint": "Nom, fréquence ou numéro de canal. 3* affiche 300 à 399.",
   "uiChannel": "Canal {p0}",
   "glossFrs": "Family Radio Service. Service UHF des États-Unis sans licence.",
   "glossGmrs": "General Mobile Radio Service. Service UHF des États-Unis soumis à licence.",

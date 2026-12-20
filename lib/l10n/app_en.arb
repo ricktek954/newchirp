@@ -900,6 +900,7 @@
   "uiTheseBanksAreFixedByThe": "These banks are fixed by the radio and are shown for reference.",
   "uiUseTheseChanges": "Use these changes",
   "uiFindAChannel": "Find a channel",
+  "uiFindAChannelHint": "Name, frequency or channel number. 3* shows 300 to 399.",
   "uiChannel": "Channel {p0}",
   "@uiChannel": {
     "placeholders": {
