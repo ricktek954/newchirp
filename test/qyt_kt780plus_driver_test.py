@@ -58,8 +58,9 @@ def _metis_image():
 
 class FakeKT780:
     def __init__(self, magic, image=None, ident_last=0x55, ident_byte=0,
-                 ack_until=None):
+                 ack_until=None, pre_ack=b""):
         self.magic = magic
+        self.pre_ack = pre_ack
         self.image = image or _image()
         self.ident_last = ident_last
         self.ident_byte = ident_byte
@@ -87,6 +88,7 @@ class FakeKT780:
             address, length = struct.unpack(">HB", frame[1:4])
             payload = frame[4:]
             assert length == len(payload) == 0x10, data.hex()
+            self.rx.extend(self.pre_ack)
             if self.ack_until is not None and address >= self.ack_until:
                 return len(data)
             self.written[address:address + length] = payload
@@ -238,10 +240,9 @@ class MoonrakerMetisTest(unittest.TestCase):
         self.assertEqual(serial.writes[0], METIS_MAGIC)
         frames = serial.writes[1:]
         self.assertEqual(len(frames), 0x3100 // 0x10)
-        # First block without the leading ACK, the rest with it.
-        self.assertEqual(frames[0][:4], bytes.fromhex("58 00 00 10"))
-        self.assertEqual(len(frames[0]), 20)
-        for index, frame in enumerate(frames[1:], start=1):
+        # Every block carries the leading ACK, as CHIRP's KT-5000 upload
+        # (a Metis answered 05 to the bare first block, UID 1583).
+        for index, frame in enumerate(frames):
             self.assertEqual(frame[:5], b"\x06X" + struct.pack(
                 ">HB", index * 0x10, 0x10))
             self.assertEqual(len(frame), 21)
@@ -250,6 +251,22 @@ class MoonrakerMetisTest(unittest.TestCase):
         self.assertEqual(bytes(serial.written[0x3100:]),
                          _metis_image()[0x3100:])
         self.assertFalse([w for w in serial.writes if w[:2] == b"\x06S"])
+
+    def test_write_accepts_05_before_the_ack(self):
+        radio = self._read_metis()
+        serial = FakeKT780(METIS_MAGIC, _metis_image(), pre_ack=b"\x05")
+        self._write(radio, serial)
+        self.assertEqual(len(serial.writes), 1 + 0x3100 // 0x10)
+
+    def test_write_stops_on_05_without_ack(self):
+        radio = self._read_metis()
+        serial = FakeKT780(METIS_MAGIC, _metis_image(), pre_ack=b"\x05",
+                           ack_until=0x0000)
+        with mock.patch.object(
+                sys.modules[self.metis.__module__], "WRITE_ACK_TIMEOUT", 0.05):
+            with self.assertRaisesRegex(Exception, "block 0x0000 \\(reply 05\\)"):
+                self._write(radio, serial)
+        self.assertEqual(len(serial.writes), 2)
 
     def test_write_stops_at_first_missing_ack_without_retry(self):
         radio = self._read_metis()
