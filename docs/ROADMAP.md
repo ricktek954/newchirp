@@ -68,8 +68,6 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179742940096.91281.1141347182329521381@newchirp.net>`
 - **2026-12-16** Trivox Trivox (RT-950 Pro rebrand) (#w-20261217-c552, new_driver, open): Trivox: if a read with the RT-950 Pro profile works, will add the Trivox to the list
   Ref: `mail:<179743553897.33681.455163336849302302@newchirp.net>`
-- **2026-12-17** Icom IC-7100 (#w-20261217-8976, bug, fix_committed): Promised the IC-7100 owner a test build with the DV fix
-  Ref: `mail:<179750847470.63964.3019104518407262147@newchirp.net>`
 - **2026-12-19** NewChirp Desktop (#w-20261219-9d0d, enhancement, open): Told reporter full-image save is on the list; pointed to write-backups folder meanwhile
   Ref: `mail:<179767474548.2498.17178135617288521538@newchirp.net>`
 - **2026-12-19** Retevis RB38V (#w-20261219-783c, new_driver, open): Told requester RB38V is on the list; will email if added

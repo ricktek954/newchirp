@@ -605,7 +605,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261210-75fa bug | awaiting_user | normal:** IC-7100 read with the IC-7000 model selected
   Windows 1.0.92 COM23: Icom IC-7000 selected (address 70), notes say IC-7100; no CI-V echo or reply. COM22 not present first. Asked to select IC-7100.
   Source: `email` mailbox:UID 1387
-- **#w-20261217-8976 bug | fix_committed | normal:** DV (D-STAR) channels: mode 0x17 unknown and short memory replies crash the read
+- **#w-20261217-8976 bug | awaiting_user | normal:** DV (D-STAR) channels: mode 0x17 unknown and short memory replies crash the read
   Owner research (manual p.20-11/20-16): mode byte BCD 17 = DV; stock icomciv puts DV at 0x18. Memory replies 90-121 bytes; stock layout assumes 114. Stock writes rebuild from template and lose D-STAR call signs.
   Source: `email` mailbox:UID 1534
 - **#53 maintenance | experimental | normal:** Current driver status
