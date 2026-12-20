@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -276,6 +276,19 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.99` is uploaded from source commit `3788c4598` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.98 (offline-tested only): Moonraker Metis write
+  sends the leading 06 on the first block and accepts 05 then 06 (owner's
+  radio answered 05, UID 1583); RT-950 Pro stock write reads the 990-channel
+  area back; IC-7100 re-reads cut-off memory records and never writes from
+  one. Verification: analyzer clean; 308 Flutter tests and 1129 Python tests
+  pass; embedded `1.0.99` / `99`; `check_bundle_drivers.py -B` ok on arm64
+  and x64 (93 NewChirp IDs, 77 vendors, 681 models); Gatekeeper accepted;
+  notarization `87ac4493-b55e-471d-8796-7d14cdc7b298`; local and server
+  SHA-256 `afb9b29c22bf552799c54a38765a6685c785544fa98a922e5b9bbc107da43fcb`
+  (84,160,168 bytes). Built with a locally re-resolved `pubspec.lock`; the
+  committed lock is left as the Windows host wrote it.
 - macOS `1.0.98` is uploaded from source commit `b9d26e738` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.97 (offline-tested only): IC-41S never enables
