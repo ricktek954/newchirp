@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox:UID 1612",
-  "status": "investigating",
+  "status": "fix_committed",
   "summary": "",
   "title": "iOS TD-BL-1: set the adapter UART to 9600 for original UV-5R (ODMaster old-firmware option)",
   "uid": "w-20261221-9c04"

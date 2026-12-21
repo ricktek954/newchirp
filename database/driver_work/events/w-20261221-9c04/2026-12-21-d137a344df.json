@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-21 11:05:51",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mobile:4a49e8a",
+  "item": "w-20261221-9c04",
+  "occurred_at": "2026-12-21",
+  "summary": "iOS/Android now send AT+BAUD?] after the TD-BL-1 handshake and, when the adapter speed differs from the radio's (UV-5R 9600, UV-17 family 115200), send AT+BAUD=<code>] and AT+RST], reconnect, and recheck. Offline tests only; not hardware-validated."
+}
