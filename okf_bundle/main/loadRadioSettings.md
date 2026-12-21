@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/loadRadioSettings
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_loadRadioSettings_loadRadioSettings
 Loads the radio's settings from the stored image (again if [force]).
 
 ## Source
-Lines 3797–3797 in `main.dart`
+Lines 3979–3979 in `main.dart`
 
 ## Relationships
 

@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/glossaryTerms
 language: dart
 ---
@@ -23,7 +23,7 @@ List_glossaryTerms_glossaryTerms
 ```
 
 ## Source
-Lines 9285–9285 in `main.dart`
+Lines 9496–9496 in `main.dart`
 
 ## Relationships
 

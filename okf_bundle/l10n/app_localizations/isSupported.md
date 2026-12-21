@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T09:09:30Z"
+timestamp: "2026-12-21T15:31:50Z"
 concept_id: l10n/app_localizations/isSupported
 language: dart
 ---
@@ -24,7 +24,7 @@ boolisSupported(Locale locale)
 ```
 
 ## Source
-Lines 4222–4222 in `l10n/app_localizations.dart`
+Lines 4306–4306 in `l10n/app_localizations.dart`
 
 ## Relationships
 

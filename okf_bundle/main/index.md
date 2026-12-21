@@ -243,6 +243,7 @@
 - [_showNoEmptyChannelSlot](showNoEmptyChannelSlot.md) — Tells the user there is no empty memory slot left.
 - [_showQuickSetMenu](showQuickSetMenu.md) — Second menu listing the radio's values for a quick-set [field]; the
 - [_showRowMenu](showRowMenu.md) — Right-click menu for a row (quick set, edit in row, copy, cut, paste,
+- [_showSortChannelsDialog](showSortChannelsDialog.md) — Asks how to sort, then reorders the chosen channels within their slots.
 - [_showTabRestoreSkipped](showTabRestoreSkipped.md)
 - [_showUpdateAvailable](showUpdateAvailable.md) — Dialog offering the new version (install now or open the download page).
 - [_showUpToDate](showUpToDate.md) — Dialog saying this is the latest version.
@@ -250,6 +251,7 @@
 - [_signOutMyGmrs](signOutMyGmrs.md) — Signs out of myGMRS.
 - [_simulateWrite](simulateWrite.md) — Debug aid: `NEWCHIRP_SIMULATE_WRITE=<seconds>` runs the write progress
 - [_snapshotLibrary](snapshotLibrary.md) — Deep copy of the channel list and selection, for undo/redo.
+- [_sortChannels](sortChannels.md) — Reorders channels by [key] within the slots they already use. Only the
 - [_sortChannelsByLocation](sortChannelsByLocation.md) — Sorts the channel list by memory location.
 - [_startTransferHeartbeat](startTransferHeartbeat.md) — While a transfer runs, logs a heartbeat every 5 s (elapsed time, frames drawn,
 - [_stopInlineEdit](stopInlineEdit.md) — Ends the cell edit and gives focus back to the table.

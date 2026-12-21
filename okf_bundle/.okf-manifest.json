@@ -5,8 +5,8 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1797844170806793554,
-      "hash": "71b9204898d52df2c8de52080401b824f4b34716fb90c34b0a6be5230ffc26de",
+      "mtime_ns": 1797867110310820580,
+      "hash": "9e70834df2774815c3247b94416ed7eb1e146c83c05c489cba765c74ded441f8",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
         "l10n/app_localizations/AppLocalizationsDelegate",
@@ -150,8 +150,8 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1797844170746375157,
-      "hash": "a9b524be31e8d9afd76d3228d47764de888f4b39277017aebcba52ea2c2d4e26",
+      "mtime_ns": 1797867110275474092,
+      "hash": "876f777439171f917ee67a6aa3f671510eba71592b35edcdd2941e0259264f84",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
         "l10n/app_localizations_en/aboutTagline",
@@ -289,8 +289,8 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1797844170762684553,
-      "hash": "eeb2a29c2b29a9f3146b6267076cfcafe1c5f6c944a788f63181acfc752f0a82",
+      "mtime_ns": 1797867110286931048,
+      "hash": "9958c74fba3af31abef955f49f2989eba61b79bc155df79461028cc677c11cd6",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
         "l10n/app_localizations_es/aboutTagline",
@@ -428,8 +428,8 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1797844170786739671,
-      "hash": "a3458bc25107425435134334c4074e897b4b93d4b207b8c57fe6b67fd160a27e",
+      "mtime_ns": 1797867110300406371,
+      "hash": "a0c241da87c99db582f8e1b40b6c6124f9450657860fd30838cb9453b8e4170d",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
         "l10n/app_localizations_fr/aboutTagline",
@@ -642,6 +642,60 @@
         "models/marine_channels/marineChannelDefinitionsFor",
         "models/marine_channels/marineTemplateChannels",
         "models/marine_channels"
+      ]
+    },
+    "models/radio_channel.dart": {
+      "path": "models/radio_channel.dart",
+      "mtime_ns": 1797865687277120296,
+      "hash": "8e31cc17f3dcf28b5b187db3607cfb9f51ed28d15323a474a2d64c417e7cb5c2",
+      "concept_ids": [
+        "models/radio_channel/ChannelExtraField",
+        "models/radio_channel/RadioChannel",
+        "models/radio_channel/channelNumberLabel",
+        "models/radio_channel/clear",
+        "models/radio_channel/clearedLocationsAfterEmptySlotRemoval",
+        "models/radio_channel/compatibleChannelsForUpload",
+        "models/radio_channel/copy",
+        "models/radio_channel/defaultChannelMode",
+        "models/radio_channel/effectiveReceiveCtcssTone",
+        "models/radio_channel/effectiveTransmitCtcssTone",
+        "models/radio_channel/frequencyFilterMatches",
+        "models/radio_channel/frequencyFitsStep",
+        "models/radio_channel/gmrsChannelForHz",
+        "models/radio_channel/gmrsChannelMenuLabel",
+        "models/radio_channel/gmrsStandardRxHz",
+        "models/radio_channel/gmrsStarterChannels",
+        "models/radio_channel/hasSharedCtcssTone",
+        "models/radio_channel/isGmrsRepeaterOutputMhz",
+        "models/radio_channel/isMidlandRepeaterRow",
+        "models/radio_channel/isPlusFiveMhz",
+        "models/radio_channel/isReceiveOnlyChannel",
+        "models/radio_channel/isZeroMhz",
+        "models/radio_channel/mhzLabelFromHz",
+        "models/radio_channel/midlandCanSelectOffset",
+        "models/radio_channel/midlandDuplexChoices",
+        "models/radio_channel/midlandDuplexIsLocked",
+        "models/radio_channel/midlandFixedRxHz",
+        "models/radio_channel/midlandGmrsChannel",
+        "models/radio_channel/midlandGmrsIssues",
+        "models/radio_channel/midlandReceiveChannelChoices",
+        "models/radio_channel/midlandReceiveChannelIsLocked",
+        "models/radio_channel/midlandReceiveChannelIsUnset",
+        "models/radio_channel/midlandReceiveChannelValue",
+        "models/radio_channel/midlandReceiveGmrsChannel",
+        "models/radio_channel/nearestFrequencyForSteps",
+        "models/radio_channel/nextAvailableLocation",
+        "models/radio_channel/prepareMxt295Editor",
+        "models/radio_channel/receiveOnlyWriteNote",
+        "models/radio_channel/restorePlainMidlandRepeater",
+        "models/radio_channel/scanChoices",
+        "models/radio_channel/scanLabel",
+        "models/radio_channel/shouldShowTransmitPower",
+        "models/radio_channel/showsMidlandChannelNumbers",
+        "models/radio_channel/toJson",
+        "models/radio_channel/useGmrsReceiveChannel",
+        "models/radio_channel/validate",
+        "models/radio_channel"
       ]
     },
     "models/radio_mapping.dart": {
@@ -1246,64 +1300,10 @@
         "widgets/radio_model_picker"
       ]
     },
-    "models/radio_channel.dart": {
-      "path": "models/radio_channel.dart",
-      "mtime_ns": 1797865687277120296,
-      "hash": "8e31cc17f3dcf28b5b187db3607cfb9f51ed28d15323a474a2d64c417e7cb5c2",
-      "concept_ids": [
-        "models/radio_channel",
-        "models/radio_channel/RadioChannel",
-        "models/radio_channel/ChannelExtraField",
-        "models/radio_channel/shouldShowTransmitPower",
-        "models/radio_channel/hasSharedCtcssTone",
-        "models/radio_channel/effectiveTransmitCtcssTone",
-        "models/radio_channel/effectiveReceiveCtcssTone",
-        "models/radio_channel/scanLabel",
-        "models/radio_channel/scanChoices",
-        "models/radio_channel/compatibleChannelsForUpload",
-        "models/radio_channel/clearedLocationsAfterEmptySlotRemoval",
-        "models/radio_channel/showsMidlandChannelNumbers",
-        "models/radio_channel/frequencyFilterMatches",
-        "models/radio_channel/channelNumberLabel",
-        "models/radio_channel/isMidlandRepeaterRow",
-        "models/radio_channel/midlandGmrsChannel",
-        "models/radio_channel/gmrsStandardRxHz",
-        "models/radio_channel/gmrsChannelForHz",
-        "models/radio_channel/gmrsChannelMenuLabel",
-        "models/radio_channel/midlandFixedRxHz",
-        "models/radio_channel/midlandReceiveGmrsChannel",
-        "models/radio_channel/midlandReceiveChannelIsUnset",
-        "models/radio_channel/midlandReceiveChannelChoices",
-        "models/radio_channel/midlandReceiveChannelValue",
-        "models/radio_channel/midlandReceiveChannelIsLocked",
-        "models/radio_channel/isGmrsRepeaterOutputMhz",
-        "models/radio_channel/mhzLabelFromHz",
-        "models/radio_channel/isPlusFiveMhz",
-        "models/radio_channel/isZeroMhz",
-        "models/radio_channel/midlandDuplexChoices",
-        "models/radio_channel/midlandDuplexIsLocked",
-        "models/radio_channel/midlandCanSelectOffset",
-        "models/radio_channel/isReceiveOnlyChannel",
-        "models/radio_channel/receiveOnlyWriteNote",
-        "models/radio_channel/midlandGmrsIssues",
-        "models/radio_channel/frequencyFitsStep",
-        "models/radio_channel/nearestFrequencyForSteps",
-        "models/radio_channel/gmrsStarterChannels",
-        "models/radio_channel/defaultChannelMode",
-        "models/radio_channel/copy",
-        "models/radio_channel/clear",
-        "models/radio_channel/useGmrsReceiveChannel",
-        "models/radio_channel/prepareMxt295Editor",
-        "models/radio_channel/restorePlainMidlandRepeater",
-        "models/radio_channel/toJson",
-        "models/radio_channel/nextAvailableLocation",
-        "models/radio_channel/validate"
-      ]
-    },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1797865687275498886,
-      "hash": "31de4c32171120b191e0ab23ad117dcbd477b34a0c831533bdb33f2a47b893a1",
+      "mtime_ns": 1797867177187462311,
+      "hash": "dca9e63368122176225d801519fede5adbdfba81d39708ab92f802b2e73232cb",
       "concept_ids": [
         "main",
         "main/WindowCloseListener",
@@ -1421,6 +1421,8 @@
         "main/applyChannelFieldEdit",
         "main/quickSetSelectedChannels",
         "main/editChannelCellInRow",
+        "main/showSortChannelsDialog",
+        "main/sortChannels",
         "main/showBulkChannelEditor",
         "main/bulkChannelDraftChanged",
         "main/applyBulkChannelDraft",
@@ -1620,6 +1622,12 @@
         "main/commit",
         "main/replaceText"
       ]
+    },
+    "models/channel_sort.dart": {
+      "path": "models/channel_sort.dart",
+      "mtime_ns": 1797866634179277623,
+      "hash": "a8d92d02bceee15b9468afab2413e63ce43d699df31a3fad8303bf46fa8e1911",
+      "concept_ids": []
     },
     "services/channel_file_types.dart": {
       "path": "services/channel_file_types.dart",
@@ -2274,7 +2282,7 @@
       "type": "Module",
       "resource": "main.dart",
       "render_hash": "stale",
-      "edge_hash": "41aa31a47c0ab2890643e9febc2c9f43949d48a45fd491fe6cdff369d8c19754",
+      "edge_hash": "72fd5409d3802ef3a304c426924fa03e19006b41a444c73a7befe6a2bc3522e8",
       "enriched": false
     },
     "main/WindowStateManager": {
@@ -7482,7 +7490,7 @@
       "type": "Module",
       "resource": "l10n/app_localizations.dart",
       "render_hash": "stale",
-      "edge_hash": "d44df3168b5a279636c630151a98324f0d60db8018ea517e1af154e02d706400",
+      "edge_hash": "18d2a08d876613091ad4a478ad0ff2dc2ee4e8369cbaed02af74bb3c53d56558",
       "enriched": false
     },
     "l10n/app_localizations/AppLocalizations": {
@@ -7658,7 +7666,7 @@
       "type": "Module",
       "resource": "l10n/app_localizations_es.dart",
       "render_hash": "stale",
-      "edge_hash": "28c7dcfd0efa114b28cf3cba7b205ee02c452595db8f14dc60339ceaf4a982c3",
+      "edge_hash": "7fd1d5ca5d2a33b62fc96fa5de4ac49a39cd4dfd20100e3dce6c2e06387143c6",
       "enriched": false
     },
     "l10n/app_localizations_es/AppLocalizationsEs": {
@@ -7786,7 +7794,7 @@
       "type": "Module",
       "resource": "l10n/app_localizations_en.dart",
       "render_hash": "stale",
-      "edge_hash": "77385dc4aea7fea1e1032696053dc57cb0000e2fb8c007b6dfddbb1353ccade3",
+      "edge_hash": "b0c59615dd60464b6e01561504d499da39e18423a3f71cd774fcd88cf977bc2e",
       "enriched": false
     },
     "l10n/app_localizations_en/AppLocalizationsEn": {
@@ -7914,7 +7922,7 @@
       "type": "Module",
       "resource": "l10n/app_localizations_fr.dart",
       "render_hash": "stale",
-      "edge_hash": "192e2c1d780e4a6c358c7a09091ed2462313ef20ed635948c2561fb00506d714",
+      "edge_hash": "a616b32261d9e67715671c51ecf89272651132c85048e81a6904acee5662747d",
       "enriched": false
     },
     "l10n/app_localizations_fr/AppLocalizationsFr": {
@@ -12732,7 +12740,135 @@
       "render_hash": "stale",
       "edge_hash": "3239590f5028dcfdb25ec350f4afa359df850a98086ea77a4f579e6f00298df4",
       "enriched": false
+    },
+    "models/channel_sort": {
+      "concept_id": "models/channel_sort",
+      "type": "Module",
+      "resource": "models/channel_sort.dart",
+      "render_hash": "stale",
+      "edge_hash": "e4d8979ade0b5ef58759396dd8d61d53bfe3d4ba3023f480a47e92abf4067676",
+      "enriched": false
+    },
+    "models/channel_sort/ChannelSortKey": {
+      "concept_id": "models/channel_sort/ChannelSortKey",
+      "type": "Enum",
+      "resource": "models/channel_sort.dart",
+      "render_hash": "stale",
+      "edge_hash": "e4443ea2ba599a59ab9a8235cfe22e5f45146d133774bc1908d38ad20fd8993d",
+      "enriched": false
+    },
+    "models/channel_sort/sortedChannelLocations": {
+      "concept_id": "models/channel_sort/sortedChannelLocations",
+      "type": "Function",
+      "resource": "models/channel_sort.dart",
+      "render_hash": "stale",
+      "edge_hash": "e4443ea2ba599a59ab9a8235cfe22e5f45146d133774bc1908d38ad20fd8993d",
+      "enriched": false
+    },
+    "models/channel_sort/compare": {
+      "concept_id": "models/channel_sort/compare",
+      "type": "Function",
+      "resource": "models/channel_sort.dart",
+      "render_hash": "stale",
+      "edge_hash": "e4443ea2ba599a59ab9a8235cfe22e5f45146d133774bc1908d38ad20fd8993d",
+      "enriched": false
+    },
+    "models/channel_sort/compareNames": {
+      "concept_id": "models/channel_sort/compareNames",
+      "type": "Function",
+      "resource": "models/channel_sort.dart",
+      "render_hash": "stale",
+      "edge_hash": "e4443ea2ba599a59ab9a8235cfe22e5f45146d133774bc1908d38ad20fd8993d",
+      "enriched": false
+    },
+    "models/channel_sort/compareNatural": {
+      "concept_id": "models/channel_sort/compareNatural",
+      "type": "Function",
+      "resource": "models/channel_sort.dart",
+      "render_hash": "stale",
+      "edge_hash": "e4443ea2ba599a59ab9a8235cfe22e5f45146d133774bc1908d38ad20fd8993d",
+      "enriched": false
+    },
+    "l10n/app_localizations_en/sortScopeSelected": {
+      "concept_id": "l10n/app_localizations_en/sortScopeSelected",
+      "type": "Function",
+      "resource": "l10n/app_localizations_en.dart",
+      "render_hash": "stale",
+      "edge_hash": "f4a032cd6b75912a244dfdcffedbacbbf3f449c501976c61d52aaf27a6194513",
+      "enriched": false
+    },
+    "l10n/app_localizations_en/sortedChannels": {
+      "concept_id": "l10n/app_localizations_en/sortedChannels",
+      "type": "Function",
+      "resource": "l10n/app_localizations_en.dart",
+      "render_hash": "stale",
+      "edge_hash": "f4a032cd6b75912a244dfdcffedbacbbf3f449c501976c61d52aaf27a6194513",
+      "enriched": false
+    },
+    "main/showSortChannelsDialog": {
+      "concept_id": "main/showSortChannelsDialog",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "main/sortChannels": {
+      "concept_id": "main/sortChannels",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "l10n/app_localizations_fr/sortScopeSelected": {
+      "concept_id": "l10n/app_localizations_fr/sortScopeSelected",
+      "type": "Function",
+      "resource": "l10n/app_localizations_fr.dart",
+      "render_hash": "stale",
+      "edge_hash": "4ee97c29eb544879b3274832fc86f134c876400fc940430ef27661f3692780cf",
+      "enriched": false
+    },
+    "l10n/app_localizations_fr/sortedChannels": {
+      "concept_id": "l10n/app_localizations_fr/sortedChannels",
+      "type": "Function",
+      "resource": "l10n/app_localizations_fr.dart",
+      "render_hash": "stale",
+      "edge_hash": "4ee97c29eb544879b3274832fc86f134c876400fc940430ef27661f3692780cf",
+      "enriched": false
+    },
+    "l10n/app_localizations/sortScopeSelected": {
+      "concept_id": "l10n/app_localizations/sortScopeSelected",
+      "type": "Function",
+      "resource": "l10n/app_localizations.dart",
+      "render_hash": "stale",
+      "edge_hash": "e2ba1adeb8c808921c5a26de137a17e97c1f4456d46493f6bec3e4b49e11f874",
+      "enriched": false
+    },
+    "l10n/app_localizations/sortedChannels": {
+      "concept_id": "l10n/app_localizations/sortedChannels",
+      "type": "Function",
+      "resource": "l10n/app_localizations.dart",
+      "render_hash": "stale",
+      "edge_hash": "e2ba1adeb8c808921c5a26de137a17e97c1f4456d46493f6bec3e4b49e11f874",
+      "enriched": false
+    },
+    "l10n/app_localizations_es/sortScopeSelected": {
+      "concept_id": "l10n/app_localizations_es/sortScopeSelected",
+      "type": "Function",
+      "resource": "l10n/app_localizations_es.dart",
+      "render_hash": "stale",
+      "edge_hash": "d897dbebbf2a619454c377a2eebcc9874d160d9497242793e0732d44d6824628",
+      "enriched": false
+    },
+    "l10n/app_localizations_es/sortedChannels": {
+      "concept_id": "l10n/app_localizations_es/sortedChannels",
+      "type": "Function",
+      "resource": "l10n/app_localizations_es.dart",
+      "render_hash": "stale",
+      "edge_hash": "d897dbebbf2a619454c377a2eebcc9874d160d9497242793e0732d44d6824628",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-21T15:08:10Z"
+  "generated_at": "2026-12-21T15:32:59Z"
 }

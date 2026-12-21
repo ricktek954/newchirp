@@ -683,5 +683,19 @@
   "inlineEditFrequency": "Modifier la fréquence RX dans la ligne",
   "inlineEditOffset": "Modifier le décalage / la fréquence TX dans la ligne",
   "inlineEditNumber": "Saisissez un nombre en MHz, par exemple 146.520000.",
-  "rowEditTooltip": "Double-cliquez pour modifier le canal. F2 ou Entrée modifie le nom dans la ligne ; clic droit pour définir la puissance, le mode et plus."
+  "rowEditTooltip": "Double-cliquez pour modifier le canal. F2 ou Entrée modifie le nom dans la ligne ; clic droit pour définir la puissance, le mode et plus.",
+  "sortChannels": "Trier les canaux",
+  "sortChannelsTip": "Trier les canaux par nom ou par fréquence",
+  "sortBy": "Trier par",
+  "sortByName": "Nom",
+  "sortByFrequency": "Fréquence",
+  "sortNameAscending": "De A à Z",
+  "sortNameDescending": "De Z à A",
+  "sortFrequencyAscending": "Croissante",
+  "sortFrequencyDescending": "Décroissante",
+  "sortScopeSelected": "Canaux sélectionnés ({count})",
+  "sortScopeAll": "Tous les canaux",
+  "sortChannelsNote": "Les canaux échangent leurs numéros d'emplacement dans le nouvel ordre ; les emplacements vides restent en place, et les banques et zones suivent leurs canaux. Rien ne change dans la radio avant l'écriture, et vous pouvez annuler.",
+  "sortApply": "Trier",
+  "sortedChannels": "{count} canaux triés"
 }

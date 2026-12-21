@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/quickSetValue
 language: dart
 ---
@@ -30,7 +30,7 @@ String_quickSetValue(RadioChannel channel, _QuickSetField field)
 The stored value of a quick-set [field] on [channel].
 
 ## Source
-Lines 13722–13722 in `main.dart`
+Lines 13933–13933 in `main.dart`
 
 ## Relationships
 

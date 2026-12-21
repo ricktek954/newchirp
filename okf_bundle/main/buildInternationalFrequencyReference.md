@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/buildInternationalFrequencyReference
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_buildInternationalFrequencyReference(FrequencyReferencePlan plan)
 Table for one international plan (channel, frequency, notes).
 
 ## Source
-Lines 7425–7425 in `main.dart`
+Lines 7636–7636 in `main.dart`
 
 ## Relationships
 

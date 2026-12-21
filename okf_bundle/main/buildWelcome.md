@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/buildWelcome
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_buildWelcome()
 Welcome page.
 
 ## Source
-Lines 5593–5593 in `main.dart`
+Lines 5775–5775 in `main.dart`
 
 ## Relationships
 

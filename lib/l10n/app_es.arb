@@ -683,5 +683,19 @@
   "inlineEditFrequency": "Editar frecuencia RX en la fila",
   "inlineEditOffset": "Editar desplazamiento / frecuencia TX en la fila",
   "inlineEditNumber": "Introduzca un número en MHz, por ejemplo 146.520000.",
-  "rowEditTooltip": "Haga doble clic para editar el canal. F2 o Intro edita el nombre en la fila; clic derecho para cambiar potencia, modo y más."
+  "rowEditTooltip": "Haga doble clic para editar el canal. F2 o Intro edita el nombre en la fila; clic derecho para cambiar potencia, modo y más.",
+  "sortChannels": "Ordenar canales",
+  "sortChannelsTip": "Ordenar canales por nombre o frecuencia",
+  "sortBy": "Ordenar por",
+  "sortByName": "Nombre",
+  "sortByFrequency": "Frecuencia",
+  "sortNameAscending": "De la A a la Z",
+  "sortNameDescending": "De la Z a la A",
+  "sortFrequencyAscending": "De menor a mayor",
+  "sortFrequencyDescending": "De mayor a menor",
+  "sortScopeSelected": "Canales seleccionados ({count})",
+  "sortScopeAll": "Todos los canales",
+  "sortChannelsNote": "Los canales intercambian sus números de posición en el nuevo orden; las posiciones vacías no se mueven, y los bancos y zonas siguen a sus canales. No cambia nada en la radio hasta que escriba, y puede deshacerlo.",
+  "sortApply": "Ordenar",
+  "sortedChannels": "{count} canales ordenados"
 }

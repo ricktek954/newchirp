@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/saveEditedChannel
 language: dart
 ---
@@ -34,7 +34,7 @@ void_saveEditedChannel(
 Puts an edited channel into the list, applying the chosen location-conflict action.
 
 ## Source
-Lines 6340–6344 in `main.dart`
+Lines 6522–6526 in `main.dart`
 
 ## Relationships
 

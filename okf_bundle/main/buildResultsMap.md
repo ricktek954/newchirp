@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/buildResultsMap
 language: dart
 ---
@@ -33,7 +33,7 @@ Widget_buildResultsMap(
 Map of the visible results (repeaters with coordinates).
 
 ## Source
-Lines 11176–11179 in `main.dart`
+Lines 11387–11390 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/nextChannelLocation
 language: dart
 ---
@@ -30,7 +30,7 @@ int_nextChannelLocation_nextChannelLocation
 First free memory slot within the radio's range, or null when full.
 
 ## Source
-Lines 2981–2981 in `main.dart`
+Lines 3163–3163 in `main.dart`
 
 ## Relationships
 

@@ -1742,5 +1742,33 @@
   "inlineEditFrequency": "Edit RX frequency in row",
   "inlineEditOffset": "Edit offset / TX frequency in row",
   "inlineEditNumber": "Enter a number in MHz, for example 146.520000.",
-  "rowEditTooltip": "Double-click to edit channel. F2 or Enter edits the name in the row; right-click to set power, mode and more."
+  "rowEditTooltip": "Double-click to edit channel. F2 or Enter edits the name in the row; right-click to set power, mode and more.",
+  "sortChannels": "Sort channels",
+  "sortChannelsTip": "Sort channels by name or frequency",
+  "sortBy": "Sort by",
+  "sortByName": "Name",
+  "sortByFrequency": "Frequency",
+  "sortNameAscending": "A to Z",
+  "sortNameDescending": "Z to A",
+  "sortFrequencyAscending": "Low to high",
+  "sortFrequencyDescending": "High to low",
+  "sortScopeSelected": "Selected channels ({count})",
+  "@sortScopeSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sortScopeAll": "All channels",
+  "sortChannelsNote": "Channels trade slot numbers in the new order; empty slots stay where they are, and banks and zones follow their channels. Nothing changes on the radio until you write, and you can undo this.",
+  "sortApply": "Sort",
+  "sortedChannels": "Sorted {count} channels",
+  "@sortedChannels": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

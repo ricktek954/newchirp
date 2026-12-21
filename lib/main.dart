@@ -17,6 +17,7 @@ import 'package:window_manager/window_manager.dart';
 
 import 'l10n/l10n.dart';
 import 'models/channel_image_baseline.dart';
+import 'models/channel_sort.dart';
 import 'models/frequency_reference.dart';
 import 'models/gm32_channel.dart';
 import 'models/marine_channels.dart';
@@ -1048,6 +1049,187 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     }
     final problems = _applyChannelFieldEdit({location}, change);
     return problems.isEmpty ? null : problems.join('\n');
+  }
+
+  /// Whether this radio's channels can be renumbered by Sort channels.
+  bool get _canSortChannels =>
+      !showsMidlandChannelNumbers(_model) && _activeChannels.length > 1;
+
+  /// Asks how to sort, then reorders the chosen channels within their slots.
+  Future<void> _showSortChannelsDialog() async {
+    if (!_canSortChannels) return;
+    final selectedCount = _selectedChannelLocations.length;
+    var key = ChannelSortKey.name;
+    var descending = false;
+    var onlySelected = selectedCount > 1;
+    final l10n = context.l10n;
+    final apply = await showDialog<bool>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: Text(l10n.sortChannels),
+          content: SizedBox(
+            width: 420,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.sortBy),
+                const SizedBox(height: 8),
+                SegmentedButton<ChannelSortKey>(
+                  key: const ValueKey('sort-channels-key'),
+                  segments: [
+                    ButtonSegment(
+                      value: ChannelSortKey.name,
+                      label: Text(l10n.sortByName),
+                    ),
+                    ButtonSegment(
+                      value: ChannelSortKey.frequency,
+                      label: Text(l10n.sortByFrequency),
+                    ),
+                  ],
+                  selected: {key},
+                  onSelectionChanged: (value) =>
+                      setDialogState(() => key = value.first),
+                ),
+                const SizedBox(height: 12),
+                SegmentedButton<bool>(
+                  key: const ValueKey('sort-channels-direction'),
+                  segments: [
+                    ButtonSegment(
+                      value: false,
+                      label: Text(
+                        key == ChannelSortKey.name
+                            ? l10n.sortNameAscending
+                            : l10n.sortFrequencyAscending,
+                      ),
+                    ),
+                    ButtonSegment(
+                      value: true,
+                      label: Text(
+                        key == ChannelSortKey.name
+                            ? l10n.sortNameDescending
+                            : l10n.sortFrequencyDescending,
+                      ),
+                    ),
+                  ],
+                  selected: {descending},
+                  onSelectionChanged: (value) =>
+                      setDialogState(() => descending = value.first),
+                ),
+                if (selectedCount > 1) ...[
+                  const SizedBox(height: 12),
+                  RadioGroup<bool>(
+                    groupValue: onlySelected,
+                    onChanged: (value) =>
+                        setDialogState(() => onlySelected = value ?? true),
+                    child: Column(
+                      children: [
+                        RadioListTile<bool>(
+                          key: const ValueKey('sort-channels-selected'),
+                          value: true,
+                          dense: true,
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(l10n.sortScopeSelected(selectedCount)),
+                        ),
+                        RadioListTile<bool>(
+                          key: const ValueKey('sort-channels-all'),
+                          value: false,
+                          dense: true,
+                          contentPadding: EdgeInsets.zero,
+                          title: Text(l10n.sortScopeAll),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 12),
+                Text(
+                  l10n.sortChannelsNote,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+            ),
+            FilledButton(
+              key: const ValueKey('sort-channels-apply'),
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(l10n.sortApply),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (apply != true || !mounted) return;
+    _sortChannels(
+      key,
+      descending: descending,
+      locations: onlySelected ? _selectedChannelLocations : null,
+    );
+  }
+
+  /// Reorders channels by [key] within the slots they already use. Only the
+  /// channels at [locations] are sorted when given; otherwise all of them.
+  /// Banks and zones follow their channels, and one Undo restores the list.
+  void _sortChannels(
+    ChannelSortKey key, {
+    bool descending = false,
+    Set<int>? locations,
+  }) {
+    final chosen = [
+      for (final channel in _channels)
+        if (!channel.cleared &&
+            (locations == null || locations.contains(channel.location)))
+          channel,
+    ];
+    if (chosen.length < 2) return;
+    final changes = sortedChannelLocations(chosen, key, descending: descending);
+    final moved = {
+      for (final channel in chosen)
+        if (changes[channel.location] != channel.location) channel,
+    };
+    final current = _current;
+    final selectedChannels = [
+      for (final location in _extraSelectedLocations)
+        for (final channel in chosen)
+          if (channel.location == location) channel,
+    ];
+    if (moved.isNotEmpty) {
+      _recordHistory();
+      setState(() {
+        final locationChanges = <int, int?>{
+          for (final channel in moved)
+            channel.location: changes[channel.location],
+        };
+        for (final channel in moved) {
+          channel.location = changes[channel.location]!;
+        }
+        _remapRadioMappingChannels(locationChanges);
+        _sortChannelsByLocation();
+        if (current != null) _selected = _channels.indexOf(current);
+        if (selectedChannels.isNotEmpty) {
+          _extraSelectedLocations
+            ..clear()
+            ..addAll(selectedChannels.map((channel) => channel.location));
+        }
+        _dirty = true;
+        _markChannelLibraryDirty();
+      });
+    }
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(context.l10n.sortedChannels(chosen.length)),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 2),
+        ),
+      );
   }
 
   Future<void> _showBulkChannelEditor() async {
@@ -6819,8 +7001,17 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                         final labelScale =
                             Localizations.localeOf(context).languageCode == 'en'
                             ? 1.0
-                            : 1.4;
-                        final compact = constraints.maxWidth < 780 * labelScale;
+                            : 1.35;
+                        // Below these widths the buttons collapse to icons.
+                        // Widget tests check the wide row at 1,144 px in
+                        // English with several channels selected (Sort icon,
+                        // "Edit N selected", clear, short "Slots" chip) and in
+                        // Spanish with none selected; a full-width "Ordenar"
+                        // button overflowed there by 42 px, so Sort is an icon.
+                        final multiSelect = selectedChannelCount > 1;
+                        final wideWidth = multiSelect ? 1140 : 840;
+                        final compact =
+                            constraints.maxWidth < wideWidth * labelScale;
                         return Row(
                           children: [
                             Expanded(
@@ -6875,6 +7066,13 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                                   ),
                                   color: const Color(0xFF9B3D34),
                                   icon: const Icon(Icons.delete_sweep_outlined),
+                                ),
+                              if (_canSortChannels)
+                                IconButton(
+                                  key: const ValueKey('sort-channels'),
+                                  onPressed: _showSortChannelsDialog,
+                                  tooltip: context.l10n.sortChannelsTip,
+                                  icon: const Icon(Icons.sort_by_alpha),
                                 ),
                               IconButton(
                                 onPressed: _duplicateChannel,
@@ -6937,6 +7135,15 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                                 ),
                                 const SizedBox(width: 8),
                               ],
+                              if (_canSortChannels) ...[
+                                IconButton(
+                                  key: const ValueKey('sort-channels'),
+                                  onPressed: _showSortChannelsDialog,
+                                  tooltip: context.l10n.sortChannelsTip,
+                                  icon: const Icon(Icons.sort_by_alpha),
+                                ),
+                                const SizedBox(width: 4),
+                              ],
                               OutlinedButton.icon(
                                 onPressed: _duplicateChannel,
                                 icon: const Icon(Icons.copy_outlined),
@@ -6954,7 +7161,11 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                                 selected: _showEmptySlots,
                                 onSelected: _setShowEmptySlots,
                                 avatar: const Icon(Icons.space_bar, size: 17),
-                                label: Text(context.l10n.showEmptySlots),
+                                label: Text(
+                                  multiSelect
+                                      ? context.l10n.slots
+                                      : context.l10n.showEmptySlots,
+                                ),
                                 tooltip: context.l10n.showEmptySlotsTip,
                               ),
                               if (_columnFilters.values.any(

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/restoreLibrary
 language: dart
 ---
@@ -30,7 +30,7 @@ void_restoreLibrary(_LibraryState state)
 Restores an undo/redo snapshot.
 
 ## Source
-Lines 1550–1550 in `main.dart`
+Lines 1732–1732 in `main.dart`
 
 ## Relationships
 

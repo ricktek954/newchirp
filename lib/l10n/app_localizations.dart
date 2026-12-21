@@ -4207,6 +4207,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Double-click to edit channel. F2 or Enter edits the name in the row; right-click to set power, mode and more.'**
   String get rowEditTooltip;
+
+  /// No description provided for @sortChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort channels'**
+  String get sortChannels;
+
+  /// No description provided for @sortChannelsTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort channels by name or frequency'**
+  String get sortChannelsTip;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
+
+  /// No description provided for @sortByName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sortByName;
+
+  /// No description provided for @sortByFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get sortByFrequency;
+
+  /// No description provided for @sortNameAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'A to Z'**
+  String get sortNameAscending;
+
+  /// No description provided for @sortNameDescending.
+  ///
+  /// In en, this message translates to:
+  /// **'Z to A'**
+  String get sortNameDescending;
+
+  /// No description provided for @sortFrequencyAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'Low to high'**
+  String get sortFrequencyAscending;
+
+  /// No description provided for @sortFrequencyDescending.
+  ///
+  /// In en, this message translates to:
+  /// **'High to low'**
+  String get sortFrequencyDescending;
+
+  /// No description provided for @sortScopeSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected channels ({count})'**
+  String sortScopeSelected(int count);
+
+  /// No description provided for @sortScopeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All channels'**
+  String get sortScopeAll;
+
+  /// No description provided for @sortChannelsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels trade slot numbers in the new order; empty slots stay where they are, and banks and zones follow their channels. Nothing changes on the radio until you write, and you can undo this.'**
+  String get sortChannelsNote;
+
+  /// No description provided for @sortApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get sortApply;
+
+  /// No description provided for @sortedChannels.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorted {count} channels'**
+  String sortedChannels(int count);
 }
 
 class _AppLocalizationsDelegate

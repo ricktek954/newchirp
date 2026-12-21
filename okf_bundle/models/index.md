@@ -3,6 +3,7 @@
 ## Subdirectories
 
 - [channel_image_baseline](channel_image_baseline/index.md)
+- [channel_sort](channel_sort/index.md)
 - [frequency_reference](frequency_reference/index.md)
 - [gm32_channel](gm32_channel/index.md)
 - [marine_channels](marine_channels/index.md)
@@ -14,6 +15,7 @@
 ## Modules
 
 - [channel_image_baseline](channel_image_baseline.md)
+- [channel_sort](channel_sort.md)
 - [frequency_reference](frequency_reference.md)
 - [gm32_channel](gm32_channel.md)
 - [marine_channels](marine_channels.md)

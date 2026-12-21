@@ -60,6 +60,8 @@
 - [shortenNamesTitle](shortenNamesTitle.md) — No description provided for @shortenNamesTitle.
 - [shouldReload](shouldReload.md)
 - [sidebarVersion](sidebarVersion.md) — No description provided for @sidebarVersion.
+- [sortedChannels](sortedChannels.md) — No description provided for @sortedChannels.
+- [sortScopeSelected](sortScopeSelected.md) — No description provided for @sortScopeSelected.
 - [tabCloseUnsavedTitle](tabCloseUnsavedTitle.md) — No description provided for @tabCloseUnsavedTitle.
 - [tabsReopened](tabsReopened.md) — No description provided for @tabsReopened.
 - [tabsReopenSkipped](tabsReopenSkipped.md) — No description provided for @tabsReopenSkipped.

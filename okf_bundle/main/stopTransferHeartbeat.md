@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/stopTransferHeartbeat
 language: dart
 ---
@@ -30,7 +30,7 @@ void_stopTransferHeartbeat()
 Stops the transfer heartbeat.
 
 ## Source
-Lines 1444–1444 in `main.dart`
+Lines 1626–1626 in `main.dart`
 
 ## Relationships
 

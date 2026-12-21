@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main
 language: dart
 ---
@@ -144,6 +144,8 @@ language: dart
 | related | [_applyChannelFieldEdit](/main/applyChannelFieldEdit.md) |
 | related | [_quickSetSelectedChannels](/main/quickSetSelectedChannels.md) |
 | related | [_editChannelCellInRow](/main/editChannelCellInRow.md) |
+| related | [_showSortChannelsDialog](/main/showSortChannelsDialog.md) |
+| related | [_sortChannels](/main/sortChannels.md) |
 | related | [_showBulkChannelEditor](/main/showBulkChannelEditor.md) |
 | related | [_bulkChannelDraftChanged](/main/bulkChannelDraftChanged.md) |
 | related | [_applyBulkChannelDraft](/main/applyBulkChannelDraft.md) |

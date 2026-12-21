@@ -51,6 +51,8 @@
 - [shortenNamesMore](shortenNamesMore.md)
 - [shortenNamesTitle](shortenNamesTitle.md)
 - [sidebarVersion](sidebarVersion.md)
+- [sortedChannels](sortedChannels.md)
+- [sortScopeSelected](sortScopeSelected.md)
 - [tabCloseUnsavedTitle](tabCloseUnsavedTitle.md)
 - [tabsReopened](tabsReopened.md)
 - [tabsReopenSkipped](tabsReopenSkipped.md)

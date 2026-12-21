@@ -2609,4 +2609,51 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get rowEditTooltip =>
       'Haga doble clic para editar el canal. F2 o Intro edita el nombre en la fila; clic derecho para cambiar potencia, modo y más.';
+
+  @override
+  String get sortChannels => 'Ordenar canales';
+
+  @override
+  String get sortChannelsTip => 'Ordenar canales por nombre o frecuencia';
+
+  @override
+  String get sortBy => 'Ordenar por';
+
+  @override
+  String get sortByName => 'Nombre';
+
+  @override
+  String get sortByFrequency => 'Frecuencia';
+
+  @override
+  String get sortNameAscending => 'De la A a la Z';
+
+  @override
+  String get sortNameDescending => 'De la Z a la A';
+
+  @override
+  String get sortFrequencyAscending => 'De menor a mayor';
+
+  @override
+  String get sortFrequencyDescending => 'De mayor a menor';
+
+  @override
+  String sortScopeSelected(int count) {
+    return 'Canales seleccionados ($count)';
+  }
+
+  @override
+  String get sortScopeAll => 'Todos los canales';
+
+  @override
+  String get sortChannelsNote =>
+      'Los canales intercambian sus números de posición en el nuevo orden; las posiciones vacías no se mueven, y los bancos y zonas siguen a sus canales. No cambia nada en la radio hasta que escriba, y puede deshacerlo.';
+
+  @override
+  String get sortApply => 'Ordenar';
+
+  @override
+  String sortedChannels(int count) {
+    return '$count canales ordenados';
+  }
 }

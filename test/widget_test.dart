@@ -1961,6 +1961,56 @@ void main() {
     expect(find.text('GMRS 2'), findsOneWidget);
   });
 
+  for (final width in [1440.0, 1760.0]) {
+    testWidgets('Sort channels reorders the selection within its slots '
+        '(${width.toInt()} px)', (tester) async {
+      tester.view.physicalSize = Size(width, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(testApp());
+      await tester.pumpAndSettle();
+      await openGmrsStarter(tester);
+
+      Finder inSlot(int location, String text) => find.descendant(
+        of: find.byKey(ValueKey('channel-slot-$location')),
+        matching: find.text(text),
+      );
+
+      await tester.tap(find.text('GMRS 1').first);
+      await tester.pump();
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.tap(find.text('GMRS 4').first);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pump();
+
+      await tester.tap(find.byKey(const ValueKey('sort-channels')));
+      await tester.pumpAndSettle();
+      expect(find.text('Selected channels (4)'), findsOneWidget);
+      await tester.tap(find.text('Z to A'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('sort-channels-apply')));
+      await tester.pumpAndSettle();
+
+      expect(inSlot(1, 'GMRS 4'), findsOneWidget);
+      expect(inSlot(2, 'GMRS 3'), findsOneWidget);
+      expect(inSlot(3, 'GMRS 2'), findsOneWidget);
+      expect(inSlot(4, 'GMRS 1'), findsOneWidget);
+      // Channels outside the selection keep their slots.
+      expect(inSlot(5, 'GMRS 5'), findsOneWidget);
+      expect(find.text('Sorted 4 channels'), findsOneWidget);
+
+      // One undo restores the original order.
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.metaLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.metaLeft);
+      await tester.pumpAndSettle();
+      expect(inSlot(1, 'GMRS 1'), findsOneWidget);
+      expect(inSlot(4, 'GMRS 4'), findsOneWidget);
+    });
+  }
+
   testWidgets('Shift and Ctrl click select channels for bulk editing', (
     tester,
   ) async {

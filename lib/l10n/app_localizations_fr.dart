@@ -2618,4 +2618,51 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rowEditTooltip =>
       'Double-cliquez pour modifier le canal. F2 ou Entrée modifie le nom dans la ligne ; clic droit pour définir la puissance, le mode et plus.';
+
+  @override
+  String get sortChannels => 'Trier les canaux';
+
+  @override
+  String get sortChannelsTip => 'Trier les canaux par nom ou par fréquence';
+
+  @override
+  String get sortBy => 'Trier par';
+
+  @override
+  String get sortByName => 'Nom';
+
+  @override
+  String get sortByFrequency => 'Fréquence';
+
+  @override
+  String get sortNameAscending => 'De A à Z';
+
+  @override
+  String get sortNameDescending => 'De Z à A';
+
+  @override
+  String get sortFrequencyAscending => 'Croissante';
+
+  @override
+  String get sortFrequencyDescending => 'Décroissante';
+
+  @override
+  String sortScopeSelected(int count) {
+    return 'Canaux sélectionnés ($count)';
+  }
+
+  @override
+  String get sortScopeAll => 'Tous les canaux';
+
+  @override
+  String get sortChannelsNote =>
+      'Les canaux échangent leurs numéros d\'emplacement dans le nouvel ordre ; les emplacements vides restent en place, et les banques et zones suivent leurs canaux. Rien ne change dans la radio avant l\'écriture, et vous pouvez annuler.';
+
+  @override
+  String get sortApply => 'Trier';
+
+  @override
+  String sortedChannels(int count) {
+    return '$count canaux triés';
+  }
 }

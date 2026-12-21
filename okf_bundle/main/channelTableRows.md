@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/channelTableRows
 language: dart
 ---
@@ -31,7 +31,7 @@ Rows of the channel table after the search box and column filters, as
 (index in [_channels], channel) pairs.
 
 ## Source
-Lines 682–682 in `main.dart`
+Lines 683–683 in `main.dart`
 
 ## Relationships
 

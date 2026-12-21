@@ -1,29 +1,29 @@
 ---
-description: 'Top-level OKF summary: 1324 concepts across 5 domains and 42 modules'
+description: 'Top-level OKF summary: 1326 concepts across 5 domains and 42 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-21T15:08:10Z'
+timestamp: '2026-12-21T15:32:59Z'
 title: okf_bundle — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle — Knowledge Summary
 
-> OKF v0.2 bundle | 1,324 concepts | 5 domains | 42 modules
+> OKF v0.2 bundle | 1,326 concepts | 5 domains | 42 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 1,158 |
+| Function | 1,160 |
 | Class | 114 |
 | Module | 42 |
 | Enum | 10 |
 
 | Language | Concepts |
 |----------|----------|
-| dart | 1,324 |
+| dart | 1,326 |
 
 ## Domain Map
 
@@ -37,9 +37,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 - [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (132 concepts)
 - [l10n/l10n](l10n/l10n/index.md) (1 concepts)
 
-### [main.dart](main.dart/index.md) — 314 concepts
+### [main.dart](main.dart/index.md) — 316 concepts
 
-- [main](main/index.md) (314 concepts)
+- [main](main/index.md) (316 concepts)
 
 ### [models](models/index.md) — 115 concepts
 
@@ -98,8 +98,8 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [_remapLocations](/models/radio_mapping/remapLocations.md) | Function | `models/radio_mapping.dart` | Applies [locations] to a list of channel numbers, dropping d… |
 | [load](/services/column_layout_store/load.md) | Function | `services/column_layout_store.dart` | Reads the saved channel-table column order and widths; null … |
 | [_loadChirpModule](/main/loadChirpModule.md) | Function | `main.dart` | Loads a user-supplied CHIRP driver module (after a warning),… |
+| [gmrsStarterChannels](/models/radio_channel/gmrsStarterChannels.md) | Function | `models/radio_channel.dart` | The 22 standard GMRS channels as a starter list (repeater ch… |
 | [repeaterRegionsForCountry](/models/repeater_regions/repeaterRegionsForCountry.md) | Function | `models/repeater_regions.dart` | States/provinces offered for a country, or just "All" where … |
-| [_save](/widgets/radio_mapping_dialog/save.md) | Function | `widgets/radio_mapping_dialog.dart` | Requires a name for every zone/bank that has channels, then … |
 
 ## Usage with OpenCode
 

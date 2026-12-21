@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/removeEmptySlot
 language: dart
 ---
@@ -30,7 +30,7 @@ void_removeEmptySlot(int location)
 Removes the empty slot at [location], shifting later channels up by one.
 
 ## Source
-Lines 3354–3354 in `main.dart`
+Lines 3536–3536 in `main.dart`
 
 ## Relationships
 

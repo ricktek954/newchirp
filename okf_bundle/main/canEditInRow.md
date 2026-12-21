@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/canEditInRow
 language: dart
 ---
@@ -32,7 +32,7 @@ Midland and GM-32 radios derive frequencies from channel numbers, so only
 their names are edited in the row; the offset needs an active duplex.
 
 ## Source
-Lines 13757–13757 in `main.dart`
+Lines 13968–13968 in `main.dart`
 
 ## Relationships
 

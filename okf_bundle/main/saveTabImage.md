@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-21T15:32:57Z"
 concept_id: main/saveTabImage
 language: dart
 ---
@@ -23,7 +23,7 @@ Future_saveTabImage_saveTabImage
 ```
 
 ## Source
-Lines 1580–1580 in `main.dart`
+Lines 1762–1762 in `main.dart`
 
 ## Relationships
 
