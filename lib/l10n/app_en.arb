@@ -1705,6 +1705,14 @@
   },
   "currentRadio": "current radio",
   "repeaterCompatibilityUnchecked": "Radio compatibility has not been checked yet. Load a radio image to check these results.",
+  "repeaterNameShortened": "Name will be shortened to {name}",
+  "@repeaterNameShortened": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "repeaterNotCompatible": "Not compatible: {issues}",
   "@repeaterNotCompatible": {
     "placeholders": {

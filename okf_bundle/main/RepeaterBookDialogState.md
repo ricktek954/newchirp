@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T13:18:18Z"
+timestamp: "2026-12-21T09:09:31Z"
 concept_id: main/RepeaterBookDialogState
 language: dart
 ---
@@ -41,6 +41,8 @@ class _RepeaterBookDialogState
 - `_chooseCounties`
 - `_searchAmateurInstead`
 - `_channelDetail`
+- `_channelForRadio`
+- `_shortenedName`
 - `_resultIssues`
 - `_setResultSelected`
 - `_buildResultsMap`
@@ -49,7 +51,7 @@ class _RepeaterBookDialogState
 - `resizeBy`
 
 ## Source
-Lines 10539–12149 in `main.dart`
+Lines 10537–12178 in `main.dart`
 
 ## Relationships
 

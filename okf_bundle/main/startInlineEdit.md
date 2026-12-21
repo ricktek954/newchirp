@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T13:18:18Z"
+timestamp: "2026-12-21T09:09:31Z"
 concept_id: main/startInlineEdit
 language: dart
 ---
@@ -30,7 +30,7 @@ voidstartInlineEdit(int location, String columnId)
 Starts editing [columnId] of the channel at [location] in its row.
 
 ## Source
-Lines 12493–12493 in `main.dart`
+Lines 12522–12522 in `main.dart`
 
 ## Relationships
 

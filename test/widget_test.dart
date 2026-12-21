@@ -407,6 +407,63 @@ void main() {
       expect(selected!.single.mode, 'FM');
     },
   );
+  testWidgets('repeater import shortens names longer than the radio allows', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    List<RadioChannel>? selected;
+    final bridge = _FakeRepeaterBridge(
+      firstName: 'Barrio El Remanso',
+      secondMode: 'DMR',
+    );
+    final capabilities = RadioCapabilities.fromJson({
+      'modes': ['FM', 'NFM', 'AM'],
+      'nameLength': 8,
+      'hasTuningStep': false,
+    });
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () async {
+                selected = await showDialog<List<RadioChannel>>(
+                  context: context,
+                  builder: (context) => RepeaterBookDialog(
+                    bridge: bridge,
+                    preferencesStore: _FakeRepeaterSearchPreferencesStore(),
+                    radioModel: 'TIDRADIO_TD-H8-GMRS_G4',
+                    capabilities: capabilities,
+                  ),
+                );
+              },
+              child: const Text('Open'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Search'));
+    await tester.pumpAndSettle();
+    final analog = tester.widget<CheckboxListTile>(
+      find.byKey(const ValueKey('repeater-result-WB2ECR-146.865')),
+    );
+    expect(analog.onChanged, isNotNull);
+    expect(find.text('Name will be shortened to Barrio E'), findsOneWidget);
+    await tester.tap(find.text('Select all'));
+    await tester.pump();
+    await tester.tap(find.text('Add 1 selected'));
+    await tester.pumpAndSettle();
+    expect(selected, hasLength(1));
+    expect(selected!.single.name, 'Barrio E');
+  });
   test('persisted model does not enable transfer before catalog loads', () {
     expect(radioModelSelectionReady(const [], 'Icom_IC-E90'), isFalse);
     expect(

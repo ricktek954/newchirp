@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T13:18:18Z"
+timestamp: "2026-12-21T09:09:31Z"
 concept_id: main/inlineEditText
 language: dart
 ---
@@ -30,7 +30,7 @@ String_inlineEditText(RadioChannel channel, String columnId)
 Starting text of the row editor for [columnId] (the stored value).
 
 ## Source
-Lines 13741–13741 in `main.dart`
+Lines 13770–13770 in `main.dart`
 
 ## Relationships
 

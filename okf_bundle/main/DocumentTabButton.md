@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T13:18:18Z"
+timestamp: "2026-12-21T09:09:31Z"
 concept_id: main/DocumentTabButton
 language: dart
 ---
@@ -27,7 +27,7 @@ class _DocumentTabButton
 - `build`
 
 ## Source
-Lines 9963–10061 in `main.dart`
+Lines 9961–10059 in `main.dart`
 
 ## Relationships
 

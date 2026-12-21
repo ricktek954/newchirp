@@ -37,6 +37,7 @@
 - [quitUnsavedBody](quitUnsavedBody.md)
 - [repeaterCannotAdd](repeaterCannotAdd.md)
 - [repeaterFilterHint](repeaterFilterHint.md)
+- [repeaterNameShortened](repeaterNameShortened.md)
 - [repeaterNotCompatible](repeaterNotCompatible.md)
 - [repeaterRadioCompatibility](repeaterRadioCompatibility.md)
 - [repeaterRangeCoords](repeaterRangeCoords.md)

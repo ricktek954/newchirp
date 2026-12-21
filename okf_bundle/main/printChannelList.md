@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T13:18:18Z"
+timestamp: "2026-12-21T09:09:31Z"
 concept_id: main/printChannelList
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_printChannelList_printChannelList
 Builds a PDF of the channel list and sends it to the printer (or a PDF viewer).
 
 ## Source
-Lines 7171–7171 in `main.dart`
+Lines 7169–7169 in `main.dart`
 
 ## Relationships
 

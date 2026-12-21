@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T13:18:18Z"
+timestamp: "2026-12-21T09:09:31Z"
 concept_id: main
 language: dart
 ---
@@ -368,6 +368,8 @@ language: dart
 | related | [_chooseCounties](/main/chooseCounties.md) |
 | related | [_searchAmateurInstead](/main/searchAmateurInstead.md) |
 | related | [_channelDetail](/main/channelDetail.md) |
+| related | [_channelForRadio](/main/channelForRadio.md) |
+| related | [_shortenedName](/main/shortenedName.md) |
 | related | [_resultIssues](/main/resultIssues.md) |
 | related | [_setResultSelected](/main/setResultSelected.md) |
 | related | [_buildResultsMap](/main/buildResultsMap.md) |

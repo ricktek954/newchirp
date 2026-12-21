@@ -670,6 +670,7 @@
   "repeaterRadioCompatibility": "Radio sélectionnée : {radio}. Modes pris en charge : {modes}. Les résultats incompatibles sont désactivés et indiquent la raison.",
   "currentRadio": "radio actuelle",
   "repeaterCompatibilityUnchecked": "La compatibilité avec la radio n'a pas encore été vérifiée. Chargez une image de la radio pour vérifier ces résultats.",
+  "repeaterNameShortened": "Le nom sera raccourci en {name}",
   "repeaterNotCompatible": "Incompatible : {issues}",
   "quickSetPower": "Définir la puissance",
   "quickSetMode": "Définir le mode",

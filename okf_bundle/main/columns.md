@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T13:18:18Z"
+timestamp: "2026-12-21T09:09:31Z"
 concept_id: main/columns
 language: dart
 ---
@@ -30,7 +30,7 @@ List_columns_columns
 Column definitions for the channel table, based on what the radio supports.
 
 ## Source
-Lines 12874–12874 in `main.dart`
+Lines 12903–12903 in `main.dart`
 
 ## Relationships
 

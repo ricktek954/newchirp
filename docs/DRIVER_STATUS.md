@@ -110,6 +110,7 @@ Last updated: 2026-12-17
 | Icom IC-F50V / IC-F60V | `drivers/newchirp_icom_f50v_capture.py` | Icom clone serial, 9600, model ID learned from the radio | Channel names and RX/TX from the image's section directory; tones and options not shown | Never | None | Experimental; read-only; one owner capture (Web Programmer) |
 | Icom IC-F50V / IC-F60V (capture) | `drivers/newchirp_icom_f50v_capture.py` | Icom clone serial, 9600, model ID learned from the radio | Raw memory capture only, no channels decoded | Never | None | Experimental capture tool |
 | Icom IC-9700 | `drivers/newchirp_icom9700.py` | Icom CI-V serial, auto-baud from 4800 to 115200 | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental |
+| Kenwood TK-280 / TK-380 / TK-780 / TK-880 | Pinned CHIRP `tk280.py` with `drivers/newchirp_tk280_mapping_compat.py` | Kenwood KPG-49D clone serial | Stock CHIRP driver | Refused with a clear message when the channel table at 0x0300 is not valid | Stock CHIRP driver | Compatibility override; offline-tested |
 | Icom CI-V live radios (IC-910, IC-7410 and others) | Pinned CHIRP `icomciv.py` with `drivers/newchirp_icomciv_tone_compat.py` and `drivers/newchirp_icomciv_template_compat.py` | Icom CI-V serial | Unset CTCSS tones read as 88.5 Hz instead of stopping the read | Writes no longer stop when the template memory (IC-7410: 99) is empty | Stock CHIRP driver | Compatibility override; offline-tested |
 | Icom IC-7200 | `drivers/newchirp_icom_ic7200.py` | Icom CI-V serial, 19200 8N1 | Corrected memory grammar | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Icom IC-7100 | `drivers/newchirp_icom_ic7100.py` | Icom CI-V serial, auto-baud | DV is mode 0x17 (manual p.20-11); memory replies of any length up to FD (90-121 bytes); reserved mode bytes read-only | DV and short records edited in place (call signs, DSQL, TX block kept); unknown modes blocked before I/O; CI-V NG reported | Stock IC-7100 settings | Experimental compatibility override |
@@ -3707,6 +3708,28 @@ Last updated: 2026-12-17
   passes with it. Hardware validation: confirmed 2026-12-10 by the
   reporter on Linux 1.0.94 (mailbox UID 1386): reading and writing with
   memory 99 empty both work.
+
+### Kenwood TK-x80 channel table check (TK-880 write)
+
+- Override: `drivers/newchirp_tk280_mapping_compat.py` (2026-12-21,
+  TK-880 on Windows 1.0.99, mailbox UID 1607).
+- Issue: `tk280` keeps each channel's place in a 250-entry table at 0x0300
+  (group, number, group record, memory slot). The reported image held other
+  data there (channel number 0, two entries sharing slot 68) and no channel
+  frequencies at 0x2000. Allocating a slot raised a bare `KeyError: 68`, so
+  every write stopped with "Could not prepare channel 1 (GMRS/FRS 1): 68".
+  Nothing was sent: the bridge prepares every channel before uploading.
+- Correction: before a channel is changed, the table is checked (group has
+  a record, number 1-250, group record matches, slot below 250 and used
+  once). An invalid table stops the write with a message naming the
+  problem. Valid tables write as in CHIRP.
+- Next milestone: the owner was asked whether the radio has working
+  channels, whether KPG-49D last programmed it (and for its `.dat`), and
+  whether it uses LTR trunking, to find the layout this radio uses.
+- Driver SHA-256: `d54c2ba08c995bf911fccb9fb6f16276766b71ed3c46a876fd8ee8c68607a773`
+- Evidence: `test/tk280_mapping_compat_test.py` (CHIRP's TK-880 test image,
+  clean and with a shared slot or channel number 0). Hardware validation:
+  none.
 
 ### Icom IC-7200 memory grammar compatibility
 

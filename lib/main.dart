@@ -7042,9 +7042,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                               return _pasteChannelsAtLocation(
                                 selected.length > 1 &&
                                         selected.contains(location)
-                                    ? selected.reduce(
-                                        (a, b) => a < b ? a : b,
-                                      )
+                                    ? selected.reduce((a, b) => a < b ? a : b)
                                     : location,
                               );
                             },
@@ -10976,7 +10974,7 @@ class _RepeaterBookDialogState extends State<RepeaterBookDialog> {
           );
     return [
       for (var index = 0; index < results.length; index++)
-        results[index].channel.copy()..location = index + 1,
+        _channelForRadio(results[index]).copy()..location = index + 1,
     ];
   }
 
@@ -11116,10 +11114,27 @@ class _RepeaterBookDialogState extends State<RepeaterBookDialog> {
   }
 
   /// Problems that would stop [result] being stored on the selected radio.
+  /// The channel as it would be added: a name longer than the radio allows
+  /// is cut to fit instead of blocking the repeater.
+  RadioChannel _channelForRadio(RepeaterSearchResult result) {
+    final limit = widget.capabilities?.nameLength;
+    final name = result.channel.name;
+    if (limit == null || limit <= 0 || name.length <= limit) {
+      return result.channel;
+    }
+    return result.channel.copy()..name = name.substring(0, limit).trimRight();
+  }
+
+  /// The shortened name when [_channelForRadio] cut it, otherwise null.
+  String? _shortenedName(RepeaterSearchResult result) {
+    final name = _channelForRadio(result).name;
+    return name == result.channel.name ? null : name;
+  }
+
   List<String> _resultIssues(RepeaterSearchResult result) {
     final capabilities = widget.capabilities;
     if (capabilities == null) return const [];
-    return result.channel.validate(
+    return _channelForRadio(result).validate(
       radioModel: widget.radioModel,
       validTuningSteps: capabilities.steps,
       validBands: capabilities.validBands,
@@ -11984,6 +11999,20 @@ class _RepeaterBookDialogState extends State<RepeaterBookDialog> {
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                   ),
+                                                  if (issues.isEmpty &&
+                                                      _shortenedName(result) !=
+                                                          null)
+                                                    Text(
+                                                      context.l10n
+                                                          .repeaterNameShortened(
+                                                            _shortenedName(
+                                                              result,
+                                                            )!,
+                                                          ),
+                                                      key: ValueKey(
+                                                        'repeater-name-shortened-${result.callsign}-${result.channel.frequency}',
+                                                      ),
+                                                    ),
                                                   if (issues.isNotEmpty)
                                                     Text(
                                                       context.l10n

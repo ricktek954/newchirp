@@ -2530,6 +2530,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Radio compatibility has not been checked yet. Load a radio image to check these results.';
 
   @override
+  String repeaterNameShortened(String name) {
+    return 'Name will be shortened to $name';
+  }
+
+  @override
   String repeaterNotCompatible(String issues) {
     return 'Not compatible: $issues';
   }

@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T13:18:18Z"
+timestamp: "2026-12-21T09:09:31Z"
 concept_id: main/InlineCellEditorState
 language: dart
 ---
@@ -32,7 +32,7 @@ class _InlineCellEditorState
 - `build`
 
 ## Source
-Lines 13776–13874 in `main.dart`
+Lines 13805–13903 in `main.dart`
 
 ## Relationships
 

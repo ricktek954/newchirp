@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-18T11:46:16Z"
+timestamp: "2026-12-21T09:09:30Z"
 concept_id: l10n/app_localizations_es
 language: dart
 ---
@@ -151,6 +151,7 @@ language: dart
 | related | [channelLibraryNeedsAttention](/l10n/app_localizations_es/channelLibraryNeedsAttention.md) |
 | related | [repeaterCannotAdd](/l10n/app_localizations_es/repeaterCannotAdd.md) |
 | related | [repeaterRadioCompatibility](/l10n/app_localizations_es/repeaterRadioCompatibility.md) |
+| related | [repeaterNameShortened](/l10n/app_localizations_es/repeaterNameShortened.md) |
 | related | [repeaterNotCompatible](/l10n/app_localizations_es/repeaterNotCompatible.md) |
 | related | [quickSetSelected](/l10n/app_localizations_es/quickSetSelected.md) |
 | related | [AppLocalizationsEs](/l10n/app_localizations_es/AppLocalizationsEs.md) |

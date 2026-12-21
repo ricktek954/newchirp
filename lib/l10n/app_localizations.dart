@@ -4124,6 +4124,12 @@ abstract class AppLocalizations {
   /// **'Radio compatibility has not been checked yet. Load a radio image to check these results.'**
   String get repeaterCompatibilityUnchecked;
 
+  /// No description provided for @repeaterNameShortened.
+  ///
+  /// In en, this message translates to:
+  /// **'Name will be shortened to {name}'**
+  String repeaterNameShortened(String name);
+
   /// No description provided for @repeaterNotCompatible.
   ///
   /// In en, this message translates to:

@@ -1,45 +1,45 @@
 ---
-description: 'Top-level OKF summary: 1317 concepts across 5 domains and 42 modules'
+description: 'Top-level OKF summary: 1331 concepts across 5 domains and 42 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-20T13:18:20Z'
+timestamp: '2026-12-21T09:09:37Z'
 title: okf_bundle — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle — Knowledge Summary
 
-> OKF v0.2 bundle | 1,317 concepts | 5 domains | 42 modules
+> OKF v0.2 bundle | 1,331 concepts | 5 domains | 42 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 1,151 |
+| Function | 1,165 |
 | Class | 114 |
 | Module | 42 |
 | Enum | 10 |
 
 | Language | Concepts |
 |----------|----------|
-| dart | 1,317 |
+| dart | 1,331 |
 
 ## Domain Map
 
 Use these links to navigate the bundle or prime an AI agent with focused context.
 
-### [l10n](l10n/index.md) — 531 concepts
+### [l10n](l10n/index.md) — 543 concepts
 
-- [l10n/app_localizations](l10n/app_localizations/index.md) (137 concepts)
-- [l10n/app_localizations_en](l10n/app_localizations_en/index.md) (131 concepts)
-- [l10n/app_localizations_es](l10n/app_localizations_es/index.md) (131 concepts)
-- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (131 concepts)
+- [l10n/app_localizations](l10n/app_localizations/index.md) (140 concepts)
+- [l10n/app_localizations_en](l10n/app_localizations_en/index.md) (134 concepts)
+- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (134 concepts)
+- [l10n/app_localizations_es](l10n/app_localizations_es/index.md) (134 concepts)
 - [l10n/l10n](l10n/l10n/index.md) (1 concepts)
 
-### [main.dart](main.dart/index.md) — 312 concepts
+### [main.dart](main.dart/index.md) — 314 concepts
 
-- [main](main/index.md) (312 concepts)
+- [main](main/index.md) (314 concepts)
 
 ### [models](models/index.md) — 114 concepts
 

@@ -45,6 +45,7 @@
 - [quitUnsavedBody](quitUnsavedBody.md) — No description provided for @quitUnsavedBody.
 - [repeaterCannotAdd](repeaterCannotAdd.md) — No description provided for @repeaterCannotAdd.
 - [repeaterFilterHint](repeaterFilterHint.md) — No description provided for @repeaterFilterHint.
+- [repeaterNameShortened](repeaterNameShortened.md) — No description provided for @repeaterNameShortened.
 - [repeaterNotCompatible](repeaterNotCompatible.md) — No description provided for @repeaterNotCompatible.
 - [repeaterRadioCompatibility](repeaterRadioCompatibility.md) — No description provided for @repeaterRadioCompatibility.
 - [repeaterRangeCoords](repeaterRangeCoords.md) — No description provided for @repeaterRangeCoords.

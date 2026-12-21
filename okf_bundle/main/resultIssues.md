@@ -2,7 +2,6 @@
 okf_version: "0.2"
 type: Function
 title: _resultIssues
-description: "Problems that would stop [result] being stored on the selected radio."
 resource: main.dart
 tags:
   - "lang:dart"
@@ -10,14 +9,12 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T13:18:18Z"
+timestamp: "2026-12-21T09:09:31Z"
 concept_id: main/resultIssues
 language: dart
 ---
 
 # _resultIssues
-
-Problems that would stop [result] being stored on the selected radio.
 
 ## Signature
 
@@ -25,12 +22,8 @@ Problems that would stop [result] being stored on the selected radio.
 List_resultIssues_resultIssues
 ```
 
-## Docstring
-
-Problems that would stop [result] being stored on the selected radio.
-
 ## Source
-Lines 11119–11119 in `main.dart`
+Lines 11134–11134 in `main.dart`
 
 ## Relationships
 

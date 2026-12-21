@@ -2569,6 +2569,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'La compatibilité avec la radio n\'a pas encore été vérifiée. Chargez une image de la radio pour vérifier ces résultats.';
 
   @override
+  String repeaterNameShortened(String name) {
+    return 'Le nom sera raccourci en $name';
+  }
+
+  @override
   String repeaterNotCompatible(String issues) {
     return 'Incompatible : $issues';
   }

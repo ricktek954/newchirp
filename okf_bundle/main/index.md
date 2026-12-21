@@ -84,6 +84,7 @@
 - [_channelColumnHelp](channelColumnHelp.md) — Translated help text for a column (matched on its English help string).
 - [_channelColumnTitle](channelColumnTitle.md) — Column ids stay English: saved column layouts and filters key on them.
 - [_channelDetail](channelDetail.md) — One-line summary of a result: frequency, tone, distance and location.
+- [_channelForRadio](channelForRadio.md) — Problems that would stop [result] being stored on the selected radio.
 - [_channelIssues](channelIssues.md) — Problems that would stop [channel] being written to the selected radio.
 - [_channelRow](channelRow.md) — One table row: drag handle plus a cell per column, highlighted when selected.
 - [_channelsAtLocations](channelsAtLocations.md) — Non-empty channels at the given locations.
@@ -202,7 +203,7 @@
 - [_restoreMappingMembershipsAt](restoreMappingMembershipsAt.md) — Puts channel [location] back into the given zones/banks.
 - [_restoreStockChannels](restoreStockChannels.md) — Loads CHIRP's stock "US FRS and GMRS Channels" list.
 - [_restoreTabSession](restoreTabSession.md) — Reopens the tabs open when NewChirp last quit, unless the person has
-- [_resultIssues](resultIssues.md) — Problems that would stop [result] being stored on the selected radio.
+- [_resultIssues](resultIssues.md)
 - [_reviewAllChannelIssues](reviewAllChannelIssues.md) — Lists every channel that needs attention; picking one opens its editor.
 - [_reviewChannelIssues](reviewChannelIssues.md) — Selects [channel] and scrolls to it so its problems can be fixed.
 - [_saveColumnLayout](saveColumnLayout.md) — Saves the current column order and widths.
@@ -232,6 +233,7 @@
 - [_setResultSelected](setResultSelected.md) — Ticks or unticks a result for adding.
 - [_setShowEmptySlots](setShowEmptySlots.md) — Shows or hides empty memory slots in the table.
 - [_settingsMessage](settingsMessage.md) — Centered icon, title, text and optional button for the settings page's empty/error states.
+- [_shortenedName](shortenedName.md) — The shortened name when [_channelForRadio] cut it, otherwise null.
 - [_shortenLongNames](shortenLongNames.md) — Cut every channel name that is longer than the radio allows, after the
 - [_showAbbreviationGlossary](showAbbreviationGlossary.md) — Opens the abbreviation glossary (CTCSS, DCS, ...).
 - [_showActionError](showActionError.md) — Logs [error] and shows it in a dialog with a "Submit Bug Report" button.
