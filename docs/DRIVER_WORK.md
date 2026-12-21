@@ -608,7 +608,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261218-d672 enhancement | open | normal:** Scan groups (Open/Group/Priority) and repeater bitmask
   Owner sent a proposed map: 0x0D60/0x0D72/0x0D84 18-byte bitmasks, 0x0D96 repeater bitmask, labels at 0x15E8. Source is Gemini output, unverified; needs CS-41S or backup evidence.
   Source: `mail` mailbox UID 1536
-- **#w-20261221-63a0 enhancement | fix_committed | normal:** Open/Group/Priority scan groups per channel; keep them with the channel on insert/move
+- **#w-20261221-63a0 enhancement | awaiting_user | normal:** Open/Group/Priority scan groups per channel; keep them with the channel on insert/move
   Owner test: three 16-byte MSB-first bitmaps at settings +0x20/+0x32/+0x44 (set = member). Inserting 61-63 shifted records but left the bitmaps on the old slots.
   Source: `email` mailbox:UID 1624
 - **#58 maintenance | experimental | normal:** Current driver status

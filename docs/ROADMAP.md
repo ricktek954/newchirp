@@ -80,12 +80,16 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179777235281.28191.340847165074000161@newchirp.net>`
 - **2026-12-20** TIDRADIO TD-H9 (#w-20261220-f9c5, enhancement, open): Told reporter PF2 short/long, GNSS switch and APRS settings may come later; will email
   Ref: `mail:<179777242348.28710.4058874486831125455@newchirp.net>`
+- **2026-12-21** Ailunce HD2 (#w-20261201-d219, new_driver, fix_committed): Told owner HD2 writing will come later, sending only blocks that were read; zones decoded for both stock and 32-channel layouts
+  Ref: `mail:<179786652481.68836.8209031973160241768@newchirp.net>`
 - **2026-12-21** AnyTone AT-779UV (#w-20261221-ef99, new_driver, open): Told AT-779UV owner it is on the list; will email if added
   Ref: `mail:<179784495221.73103.12251233560470426464@newchirp.net>`
 - **2026-12-21** Baofeng UV-5RM (#w-20261218-fbb8, bug, awaiting_user): Told first TD-BL-1 owner a new iOS build will follow; will email when there is one to try
   Ref: `mail:<179784499413.73462.4738016255114033157@newchirp.net>`
 - **2026-12-21** NewChirp Desktop (#w-20261221-17dc, enhancement, fix_committed): Told reporter the next update shortens long repeater names
   Ref: `mail:<179784502720.73739.14288380154801009230@newchirp.net>`
+- **2026-12-21** NewChirp Desktop (#w-20261221-e7cd, enhancement, open): Told requester sorting the Channel Library by name is on the list
+  Ref: `mail:<179786652559.68836.17980061680961721290@newchirp.net>`
 - **2026-12-21** TIDRADIO TD-BL-1 (#w-20261221-9c04, enhancement, awaiting_user): Told owner the iPhone app will learn to switch the TD-BL-1 to 9600 for old UV-5Rs; will email when there is an update
   Ref: `mail:<179784498907.73418.15674483509464929011@newchirp.net>`
 
@@ -100,7 +104,7 @@ close it with `--type promise_kept` (done, user told) or
 - Icom IC-41S (#w-20261216-037f, fix_committed, normal): Scan skip, TX inhibit (ch 22/23) and narrowband from the CS-41S backup
 - Icom IC-41S (#w-20261217-0527, fix_committed, normal): Enable IC-41S write (CS-41S write capture analysed)
 - Icom IC-41S (#w-20261218-d672, open, normal): Scan groups (Open/Group/Priority) and repeater bitmask
-- Icom IC-41S (#w-20261221-63a0, fix_committed, normal): Open/Group/Priority scan groups per channel; keep them with the channel on insert/move
+- Icom IC-41S (#w-20261221-63a0, awaiting_user, normal): Open/Group/Priority scan groups per channel; keep them with the channel on insert/move
 - Kenwood TK-350 (#w-20261127-75b5, fix_committed, normal): Add channels to empty slots (ch121+, 15-channel radio ch16)
 - Kenwood TK-350 (#w-20261127-dc5d, fix_committed, normal): DQT (DCS) tone read/write
 - Kenwood TK-359 (#w-20261217-8241, fix_committed, normal): TK-359: rename channels, TX off, add and delete channels
