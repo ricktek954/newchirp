@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T09:09:31Z"
+timestamp: "2026-12-21T15:08:07Z"
 concept_id: main/headerCell
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_headerCell(_ChannelColumn column, List<_ChannelColumn> columns)
 Header cell: draggable label, filter box and resize handle.
 
 ## Source
-Lines 13108–13108 in `main.dart`
+Lines 13109–13109 in `main.dart`
 
 ## Relationships
 

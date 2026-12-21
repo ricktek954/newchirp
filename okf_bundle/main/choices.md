@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T09:09:31Z"
+timestamp: "2026-12-21T15:08:07Z"
 concept_id: main/choices
 language: dart
 ---
@@ -30,7 +30,7 @@ Mapchoiceschoices
 Dropdown choices from the radio's list, or [fallback] when it has none.
 
 ## Source
-Lines 13985–13989 in `main.dart`
+Lines 13986–13990 in `main.dart`
 
 ## Relationships
 

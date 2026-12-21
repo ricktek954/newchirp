@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T09:09:31Z"
+timestamp: "2026-12-21T15:08:07Z"
 concept_id: main/confirmOverwriteChannel
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_confirmOverwriteChannel_confirmOverwriteChannel
 Asks before overwriting one channel.
 
 ## Source
-Lines 4432–4432 in `main.dart`
+Lines 4433–4433 in `main.dart`
 
 ## Relationships
 

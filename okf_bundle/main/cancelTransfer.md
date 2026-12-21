@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T09:09:31Z"
+timestamp: "2026-12-21T15:08:07Z"
 concept_id: main/cancelTransfer
 language: dart
 ---
@@ -31,7 +31,7 @@ Cancels a transfer. During a write it asks first, since stopping mid-write can
 leave the radio's memory half-written.
 
 ## Source
-Lines 5410–5410 in `main.dart`
+Lines 5411–5411 in `main.dart`
 
 ## Relationships
 

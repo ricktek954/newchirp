@@ -719,9 +719,17 @@ Last updated: 2026-12-17
   power level wattages are placeholders; CPS-password radios are refused.
 - Web Programmer: `quansheng-uv-k10-pro`, same transport, read-only
   (needs updating to the write policy above).
-- Hardware: read confirmed on two radios; write not yet tried. Next
-  milestone: an owner writes one changed channel, power-cycles, reads
-  back and compares with the radio.
+- Hardware: read confirmed on two radios. First write (2026-12-21,
+  mailbox UID 1629): an owner wrote 19 channels from a CPS `.dat`, and the
+  CPS read every changed channel back after the radio's restart, except
+  channel 16, which NewChirp had refused (below). Next milestone: the
+  owner confirms the channels after a power cycle; then the radio leaves
+  experimental.
+- Tuning steps (2026-12-21, ledger `w-20261221-794e`): the record stores
+  the frequency in 10 Hz units with no step rule, but the driver kept
+  CHIRP's default step list (no 6.25 or 12.5 kHz), so PMR 446.05625 MHz
+  was refused with "Unable to find a supported tuning step". The driver
+  now sets `has_nostep_tuning`. Offline-tested only.
 
 ### Quansheng UV-K5 with IJV firmware VN3.x
 
@@ -4189,6 +4197,24 @@ Last updated: 2026-12-17
   18,049 bytes of E4/E5 frames. These are the only E8 frames it sends;
   the ADJ alignment form (`E8 29 28 01 00`) is never sent. Not yet
   confirmed on a radio.
+- First owner write (2026-12-21, mailbox UID 1624): the owner renamed
+  channel 1 to `CB01`, wrote it, and the CS-41S backup taken afterwards
+  holds the new name. Power-cycle read-back not yet confirmed, so the
+  driver stays experimental.
+- Scan groups (2026-12-21, ledger `w-20261221-63a0`): Open, Group and
+  Priority scan membership are three 16-byte bitmaps at settings
+  `+0x20`, `+0x32` and `+0x44`, one bit per channel slot, MSB first,
+  set = member. The owner's test (78 Group + Priority, 79 Priority, 80
+  none, all others in all three) reads `c7`/`e7`/`f7` in byte 11, slots
+  91-93. They are now per-channel settings (`scan_open`, `scan_group`,
+  `scan_priority`), so they move with a channel on insert or reorder
+  (before this, inserting 61-63 left them on the old slots). A new channel
+  joins all three. Offline-tested only.
+- Open questions: the owner calls CB05 the priority channel, and CB05 /
+  CB-R05 are the only live records with flag `0x10` clear (shown as skip
+  since 2026-12-15); `0x10` may mark the priority channel instead. The
+  startup channel ("S" attribute) is not located yet. Both need a backup
+  with the setting moved to another channel.
 
 ### Midland MXT295
 

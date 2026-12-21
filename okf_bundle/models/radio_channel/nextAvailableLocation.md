@@ -2,7 +2,7 @@
 okf_version: "0.2"
 type: Function
 title: nextAvailableLocation
-description: The 22 standard GMRS channels as a starter list (repeater channels 15-22 with +5 MHz).
+description: "Mode for a newly added channel: FM when the radio offers it, otherwise"
 resource: models/radio_channel.dart
 tags:
   - "lang:dart"
@@ -11,14 +11,14 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:42:43Z"
+timestamp: "2026-12-21T15:08:07Z"
 concept_id: models/radio_channel/nextAvailableLocation
 language: dart
 ---
 
 # nextAvailableLocation
 
-The 22 standard GMRS channels as a starter list (repeater channels 15-22 with +5 MHz).
+Mode for a newly added channel: FM when the radio offers it, otherwise
 
 ## Signature
 
@@ -28,7 +28,10 @@ intnextAvailableLocationnextAvailableLocation
 
 ## Docstring
 
-The 22 standard GMRS channels as a starter list (repeater channels 15-22 with +5 MHz).
+Mode for a newly added channel: FM when the radio offers it, otherwise
+the radio's first mode. 2026-12-21 IC-41S report (mailbox UID 1624): the
+radio is NFM only, so a new channel's FM was flagged until the owner
+picked NFM by hand.
 
 ## Source
 Lines 776–780 in `models/radio_channel.dart`

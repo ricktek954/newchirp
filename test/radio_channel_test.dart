@@ -536,4 +536,14 @@ void main() {
       expect(frequencyFilterMatches(146.52, ''), isNull);
     });
   });
+
+  group('defaultChannelMode', () {
+    test('keeps FM when the radio offers it or reports no modes', () {
+      expect(defaultChannelMode(const ['FM', 'NFM', 'AM']), 'FM');
+      expect(defaultChannelMode(const []), 'FM');
+    });
+    test('uses the radio\'s first mode on an NFM-only radio (IC-41S)', () {
+      expect(defaultChannelMode(const ['NFM']), 'NFM');
+    });
+  });
 }

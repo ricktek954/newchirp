@@ -356,6 +356,11 @@ class QuanshengUVK10Pro(chirp_common.CloneModeRadio):
         rf.has_rx_dtcs = True
         rf.has_dtcs_polarity = True
         rf.has_tuning_step = False
+        # The record stores the frequency in 10 Hz units with no step
+        # rule (the CPS saves PMR 446.05625 as-is). CHIRP's default step
+        # list lacks 6.25/12.5 kHz and refused it (owner report, mailbox
+        # UID 1629).
+        rf.has_nostep_tuning = True
         rf.has_comment = False
         rf.valid_modes = ["FM", "NFM", "AM", "CW"]
         rf.valid_tmodes = ["", "Tone", "TSQL", "DTCS", "Cross"]

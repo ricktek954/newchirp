@@ -261,6 +261,20 @@ class UVK10ProTest(unittest.TestCase):
         self.assertEqual((new.freq, new.duplex, new.offset, new.mode),
                          (145_500_000, "+", 290_000_000, "AM"))
 
+    def test_accepts_frequencies_off_common_steps(self):
+        # 2026-12-21 owner report (mailbox UID 1629): PMR 446.05625 MHz was
+        # refused with "Unable to find a supported tuning step".
+        radio = self._read(FakeK10())
+        for freq in (446_056_250, 446_006_250, 145_162_500, 433_337_500):
+            mem = radio.get_memory(2)
+            mem.empty = False
+            mem.freq = freq
+            self.assertEqual(
+                [str(m) for m in radio.validate_memory(mem)
+                 if "tuning step" in str(m)], [], freq)
+            radio.set_memory(mem)
+            self.assertEqual(radio.get_memory(2).freq, freq)
+
     def test_rejects_out_of_band_and_stops_without_reply(self):
         radio = self._read(FakeK10())
         mem = radio.get_memory(1)

@@ -4034,6 +4034,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       frequency: specializedReceive ? 0 : 146.52,
       duplex: '',
       offset: specializedReceive ? 0 : 0.6,
+      mode: defaultChannelMode(_capabilities?.modes ?? const []),
     );
   }
 
