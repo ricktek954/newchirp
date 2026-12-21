@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-21 15:11:13",
+  "details": "Web Programmer read on HD2 V3 (modified firmware, 32-ch zones): every block read matches owner's CPS-checked tool byte for byte; ~30 channels spot-checked. Read-only driver stays experimental.",
+  "event_type": "hardware_test",
+  "external_ref": "",
+  "item": "w-20261201-d219",
+  "occurred_at": "2026-12-21",
+  "summary": "owner (mailbox UID 1622) hardware test: pass"
+}

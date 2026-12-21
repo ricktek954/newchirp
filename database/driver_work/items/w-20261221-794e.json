@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-21 15:10:06",
+  "kind": "bug",
+  "manufacturer": "Quansheng",
+  "model": "UV-K10 Pro",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1629, 1631",
+  "status": "fix_committed",
+  "summary": "Driver kept CHIRP's default step list (no 6.25/12.5 kHz); the record stores 10 Hz units with no step rule. Channel 16 skipped on write; the other 18 wrote and CPS read them back.",
+  "title": "PMR 446.05625 MHz refused: 'Unable to find a supported tuning step'",
+  "uid": "w-20261221-794e"
+}

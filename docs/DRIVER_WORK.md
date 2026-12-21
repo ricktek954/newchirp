@@ -608,6 +608,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261218-d672 enhancement | open | normal:** Scan groups (Open/Group/Priority) and repeater bitmask
   Owner sent a proposed map: 0x0D60/0x0D72/0x0D84 18-byte bitmasks, 0x0D96 repeater bitmask, labels at 0x15E8. Source is Gemini output, unverified; needs CS-41S or backup evidence.
   Source: `mail` mailbox UID 1536
+- **#w-20261221-63a0 enhancement | fix_committed | normal:** Open/Group/Priority scan groups per channel; keep them with the channel on insert/move
+  Owner test: three 16-byte MSB-first bitmaps at settings +0x20/+0x32/+0x44 (set = member). Inserting 61-63 shifted records but left the bitmaps on the old slots.
+  Source: `email` mailbox:UID 1624
 - **#58 maintenance | experimental | normal:** Current driver status
   Transport: Legacy Icom clone serial, 9600 8N1. Read: Yes, hardware pending. Write: Yes, experimental. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:82
@@ -953,6 +956,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261219-b907 bug | released | normal:** Right-click Paste on a selected block pasted at the clicked row, not the block's first row
   RT97L owner selected 1-3, right-clicked 3, Paste put channels in 3-5.
   Source: `mail` mailbox UID 1562
+- **#w-20261221-74ca bug | fix_committed | normal:** New channel defaults to FM on NFM-only radios (IC-41S) and is flagged until NFM is picked
+  Source: `email` mailbox:UID 1624
 - **#w-20261120-393e enhancement | fix_committed | normal:** Collapsible Channel Library summary cards
   UV-32 owner asked to collapse the Channels / Scan enabled / Needs attention cards to see more channels.
   Source: `email` INBOX:834
@@ -986,6 +991,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `mail` mailbox UID 1570
 - **#w-20261221-17dc enhancement | fix_committed | normal:** Repeater search: names longer than the radio allows blocked the repeater; shorten them instead
   Source: `email` mailbox:UID 1620
+- **#w-20261221-e7cd enhancement | open | normal:** Sort the Channel Library by name (renumbering slots)
+  Source: `email` mailbox:UID 1625
 - **#w-20261217-9490 maintenance | open | normal:** Native C/C++ radio bridge without the Python runtime
   Source: `email` Sent:40
 
@@ -1301,6 +1308,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-K10 Pro
 
+- **#w-20261221-794e bug | fix_committed | normal:** PMR 446.05625 MHz refused: 'Unable to find a supported tuning step'
+  Driver kept CHIRP's default step list (no 6.25/12.5 kHz); the record stores 10 Hz units with no step rule. Channel 16 skipped on write; the other 18 wrote and CPS read them back.
+  Source: `email` mailbox:UID 1629, 1631
 - **#w-20261217-1158 enhancement | fix_committed | normal:** Import/export Quansheng CPS .dat backups
   Source: `email` Sent:799
 - **#w-20261202-d1b5 new_driver | fix_committed | normal:** UV-K10 Pro support request; owner sent CPS 0.57, .dat backup and CSV export

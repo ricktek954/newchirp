@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-21 15:10:14",
+  "kind": "enhancement",
+  "manufacturer": "Icom",
+  "model": "IC-41S",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1624",
+  "status": "fix_committed",
+  "summary": "Owner test: three 16-byte MSB-first bitmaps at settings +0x20/+0x32/+0x44 (set = member). Inserting 61-63 shifted records but left the bitmaps on the old slots.",
+  "title": "Open/Group/Priority scan groups per channel; keep them with the channel on insert/move",
+  "uid": "w-20261221-63a0"
+}

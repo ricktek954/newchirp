@@ -100,6 +100,7 @@ close it with `--type promise_kept` (done, user told) or
 - Icom IC-41S (#w-20261216-037f, fix_committed, normal): Scan skip, TX inhibit (ch 22/23) and narrowband from the CS-41S backup
 - Icom IC-41S (#w-20261217-0527, fix_committed, normal): Enable IC-41S write (CS-41S write capture analysed)
 - Icom IC-41S (#w-20261218-d672, open, normal): Scan groups (Open/Group/Priority) and repeater bitmask
+- Icom IC-41S (#w-20261221-63a0, fix_committed, normal): Open/Group/Priority scan groups per channel; keep them with the channel on insert/move
 - Kenwood TK-350 (#w-20261127-75b5, fix_committed, normal): Add channels to empty slots (ch121+, 15-channel radio ch16)
 - Kenwood TK-350 (#w-20261127-dc5d, fix_committed, normal): DQT (DCS) tone read/write
 - Kenwood TK-359 (#w-20261217-8241, fix_committed, normal): TK-359: rename channels, TX off, add and delete channels
@@ -117,6 +118,7 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261217-ccfa, open, normal): Bluetooth programming on desktop (Windows/macOS/Linux)
 - NewChirp Desktop (#w-20261219-9d0d, open, normal): Save and reopen a full radio image (.img: channels + settings) from the main window
 - NewChirp Desktop (#w-20261221-17dc, fix_committed, normal): Repeater search: names longer than the radio allows blocked the repeater; shorten them instead
+- NewChirp Desktop (#w-20261221-e7cd, open, normal): Sort the Channel Library by name (renumbering slots)
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Web Programmer and desktop (#w-20261204-8025, fix_committed, normal): Expert mode: skip write confirmations, with a visible indicator
 - Pxton PX-999S (#w-20261201-7003, experimental, normal): Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed

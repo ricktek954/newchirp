@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-21 15:11:14",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1627",
+  "item": "w-20261221-68da",
+  "occurred_at": "2026-12-21",
+  "summary": "Owner: radio is DM-32UV (not UV-32), right port, stock cable; UV-32 reads/writes fine with NewChirp"
+}

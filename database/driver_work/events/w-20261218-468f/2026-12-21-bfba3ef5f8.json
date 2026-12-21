@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-21 15:11:12",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1624",
+  "item": "w-20261218-468f",
+  "occurred_at": "2026-12-21",
+  "summary": "Owner renamed ch 1 to CB01 and the write took (21:55 backup); power-cycle read-back not yet confirmed"
+}

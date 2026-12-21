@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-21 15:10:44",
+  "kind": "enhancement",
+  "manufacturer": "NewChirp",
+  "model": "Desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1625",
+  "status": "open",
+  "summary": "",
+  "title": "Sort the Channel Library by name (renumbering slots)",
+  "uid": "w-20261221-e7cd"
+}
