@@ -82,14 +82,14 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179777242348.28710.4058874486831125455@newchirp.net>`
 - **2026-12-21** Ailunce HD2 (#w-20261201-d219, new_driver, fix_committed): Told owner HD2 writing will come later, sending only blocks that were read; zones decoded for both stock and 32-channel layouts
   Ref: `mail:<179786652481.68836.8209031973160241768@newchirp.net>`
-- **2026-12-21** AnyTone AT-779UV (#w-20261221-ef99, new_driver, open): Told AT-779UV owner it is on the list; will email if added
-  Ref: `mail:<179784495221.73103.12251233560470426464@newchirp.net>`
 - **2026-12-21** Baofeng UV-5RM (#w-20261218-fbb8, bug, awaiting_user): Told first TD-BL-1 owner a new iOS build will follow; will email when there is one to try
   Ref: `mail:<179784499413.73462.4738016255114033157@newchirp.net>`
 - **2026-12-21** NewChirp Desktop (#w-20261221-17dc, enhancement, fix_committed): Told reporter the next update shortens long repeater names
   Ref: `mail:<179784502720.73739.14288380154801009230@newchirp.net>`
 - **2026-12-21** NewChirp Desktop (#w-20261221-e7cd, enhancement, fix_committed): Told requester sorting the Channel Library by name is on the list
   Ref: `mail:<179786652559.68836.17980061680961721290@newchirp.net>`
+- **2026-12-21** Radioddity TRIVOX (#w-20261221-7638, new_driver, awaiting_user): Told TRIVOX owner it is on the list; will email if added
+  Ref: `mail:<179787329950.93363.13749485584916066682@newchirp.net>`
 - **2026-12-21** TIDRADIO TD-BL-1 (#w-20261221-9c04, enhancement, awaiting_user): Told owner the iPhone app will learn to switch the TD-BL-1 to 9600 for old UV-5Rs; will email when there is an update
   Ref: `mail:<179784498907.73418.15674483509464929011@newchirp.net>`
 
@@ -142,7 +142,6 @@ close it with `--type promise_kept` (done, user told) or
 
 - Abbree AR8118 (#w-20261126-044a, fix_committed, normal): Support request: Abbree AR8118
 - Ailunce HD2 (#w-20261201-d219, fix_committed, normal): Ailunce HD2 stock-firmware driver from contributor's MIT open-source CPS
-- AnyTone AT-779UV (#w-20261221-ef99, open, normal): AnyTone AT-779UV support (owner tried the 778UV profile; PROGRAM unanswered)
 - AnyTone AT-D168UV (#w-20261205-b3b9, fix_committed, normal): Support the AT-D168UV (read-only first)
 - AnyTone AT-D878UVII Plus (#w-20261123-2772, experimental, normal): Support the AT-D878UVII Plus (read-only first)
 - Baofeng K67 Pro (#68, experimental, high): CPS-derived read-only driver and Web Programmer profile

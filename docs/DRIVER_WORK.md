@@ -65,7 +65,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### AT-779UV
 
-- **#w-20261221-ef99 new_driver | open | normal:** AnyTone AT-779UV support (owner tried the 778UV profile; PROGRAM unanswered)
+- **#w-20261221-ef99 new_driver | closed | normal:** AnyTone AT-779UV support (owner tried the 778UV profile; PROGRAM unanswered)
   Source: `email` mailbox:UID 1606
 
 ### AT-D168UV
