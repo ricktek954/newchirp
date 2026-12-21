@@ -82,11 +82,11 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179777242348.28710.4058874486831125455@newchirp.net>`
 - **2026-12-21** AnyTone AT-779UV (#w-20261221-ef99, new_driver, open): Told AT-779UV owner it is on the list; will email if added
   Ref: `mail:<179784495221.73103.12251233560470426464@newchirp.net>`
-- **2026-12-21** Baofeng UV-5RM (#w-20261218-fbb8, bug, fix_committed): Told first TD-BL-1 owner a new iOS build will follow; will email when there is one to try
+- **2026-12-21** Baofeng UV-5RM (#w-20261218-fbb8, bug, awaiting_user): Told first TD-BL-1 owner a new iOS build will follow; will email when there is one to try
   Ref: `mail:<179784499413.73462.4738016255114033157@newchirp.net>`
 - **2026-12-21** NewChirp Desktop (#w-20261221-17dc, enhancement, fix_committed): Told reporter the next update shortens long repeater names
   Ref: `mail:<179784502720.73739.14288380154801009230@newchirp.net>`
-- **2026-12-21** TIDRADIO TD-BL-1 (#w-20261221-9c04, enhancement, fix_committed): Told owner the iPhone app will learn to switch the TD-BL-1 to 9600 for old UV-5Rs; will email when there is an update
+- **2026-12-21** TIDRADIO TD-BL-1 (#w-20261221-9c04, enhancement, awaiting_user): Told owner the iPhone app will learn to switch the TD-BL-1 to 9600 for old UV-5Rs; will email when there is an update
   Ref: `mail:<179784498907.73418.15674483509464929011@newchirp.net>`
 
 ## Requested radios and features
@@ -126,7 +126,7 @@ close it with `--type promise_kept` (done, user told) or
 - Retevis MA1 model A9305B (#w-20261217-1d9d, fix_committed, normal): Edit scan-list membership (ScanList1..n)
 - Retevis RA89R (#w-20261211-3c14, pending_validation, normal): RA89R not in the model list
 - Retevis RT97L GMRS (#w-20261219-b9fe, open, low): Edit RT97L GMRS repeater menu settings like the OEM software
-- TIDRADIO TD-BL-1 (#w-20261221-9c04, fix_committed, normal): iOS TD-BL-1: set the adapter UART to 9600 for original UV-5R (ODMaster old-firmware option)
+- TIDRADIO TD-BL-1 (#w-20261221-9c04, awaiting_user, normal): iOS TD-BL-1: set the adapter UART to 9600 for original UV-5R (ODMaster old-firmware option)
 - TIDRADIO TD-H9 (#w-20261220-f9c5, open, normal): TD-H9 settings: PF2 short/long, GNSS switch, APRS
 - Wouxun KG-UV9PX (#w-20261128-a7f2, awaiting_user, normal): Import CSV with columns Name, RX Freq., TX Freq., Offset, Shift Dir., Op. Mode, Tone Mode, CTCSS
 - Yaesu FT-70D (#w-20261123-2df0, fix_committed, normal): Offer to shorten names longer than the radio allows

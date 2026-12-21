@@ -448,7 +448,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-5RM
 
-- **#w-20261218-fbb8 bug | fix_committed | high:** iOS TD-BL-1 upload loses channels 3-4 of every block, stalls at block 259/265
+- **#w-20261218-fbb8 bug | awaiting_user | high:** iOS TD-BL-1 upload loses channels 3-4 of every block, stalls at block 259/265
   iOS 1.0.24 (35) via TIDRADIO TD-BL-1: each 132-byte write block sent as one BLE write; radio keeps only ~first 64 bytes (channels 1-2 of each 4), replies 06 + garbled echo, then desyncs (06 06) and stops at block 259. ODMaster uploads fine.
   Source: `mail` mailbox UID 1546, 1547
 
@@ -1658,7 +1658,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### TD-BL-1
 
-- **#w-20261221-9c04 enhancement | fix_committed | normal:** iOS TD-BL-1: set the adapter UART to 9600 for original UV-5R (ODMaster old-firmware option)
+- **#w-20261221-9c04 enhancement | awaiting_user | normal:** iOS TD-BL-1: set the adapter UART to 9600 for original UV-5R (ODMaster old-firmware option)
   Source: `email` mailbox:UID 1612
 
 ### TD-BL1 adapter
