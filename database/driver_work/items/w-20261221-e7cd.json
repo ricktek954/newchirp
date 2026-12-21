@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox:UID 1625",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "",
   "title": "Sort the Channel Library by name (renumbering slots)",
   "uid": "w-20261221-e7cd"

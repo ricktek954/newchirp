@@ -991,7 +991,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `mail` mailbox UID 1570
 - **#w-20261221-17dc enhancement | fix_committed | normal:** Repeater search: names longer than the radio allows blocked the repeater; shorten them instead
   Source: `email` mailbox:UID 1620
-- **#w-20261221-e7cd enhancement | open | normal:** Sort the Channel Library by name (renumbering slots)
+- **#w-20261221-e7cd enhancement | fix_committed | normal:** Sort the Channel Library by name (renumbering slots)
   Source: `email` mailbox:UID 1625
 - **#w-20261217-9490 maintenance | open | normal:** Native C/C++ radio bridge without the Python runtime
   Source: `email` Sent:40
