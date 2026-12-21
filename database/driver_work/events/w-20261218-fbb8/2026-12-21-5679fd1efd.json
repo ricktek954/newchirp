@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-21 11:11:52",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "mobile:f548925",
+  "item": "w-20261218-fbb8",
+  "occurred_at": "2026-12-21",
+  "summary": "iOS 1.0.26 (build 38) uploaded to App Store Connect (delivery 319ebcd4-986b-4dc5-aae4-afb986fefe26), contains the TD-BL-1 fix; IPA sha256 be7e7460f593f417c46bc7045d8138787c49713041dfb3a498fbbf52eae541d9"
+}
