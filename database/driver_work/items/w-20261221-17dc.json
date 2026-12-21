@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-21 09:18:40",
+  "kind": "enhancement",
+  "manufacturer": "NewChirp",
+  "model": "Desktop",
+  "occurred_at": "2026-12-20",
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1620",
+  "status": "fix_committed",
+  "summary": "",
+  "title": "Repeater search: names longer than the radio allows blocked the repeater; shorten them instead",
+  "uid": "w-20261221-17dc"
+}

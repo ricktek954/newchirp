@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-21 09:18:39",
+  "kind": "enhancement",
+  "manufacturer": "TIDRADIO",
+  "model": "TD-BL-1",
+  "occurred_at": "2026-12-20",
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1612",
+  "status": "investigating",
+  "summary": "",
+  "title": "iOS TD-BL-1: set the adapter UART to 9600 for original UV-5R (ODMaster old-firmware option)",
+  "uid": "w-20261221-9c04"
+}

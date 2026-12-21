@@ -63,6 +63,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   1.0.97 Debian: caret noise + echoed PROGRAM, no QX 06 (1576); read stopped mid-way at block 0x3030 (1577); radio stuck in PC mode, echo only (1578). Trace mislabelled good 26-byte blocks (4 echo + 22) as incomplete.
   Source: `mail` mailbox UIDs 1576-1578
 
+### AT-779UV
+
+- **#w-20261221-ef99 new_driver | open | normal:** AnyTone AT-779UV support (owner tried the 778UV profile; PROGRAM unanswered)
+  Source: `email` mailbox:UID 1606
+
 ### AT-D168UV
 
 - **#w-20261205-b3b9 new_driver | fix_committed | normal:** Support the AT-D168UV (read-only first)
@@ -152,6 +157,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261209-0848 bug | awaiting_user | high:** Web Programmer UV-17 family: one tone written to both TX and RX; TX-only repeater tone lost on edit
   Web baofeng-web.ts read only rxtone (bytes 8-9) and wrote it to rxtone and txtone; split tones could not be set and a TX-only tone was erased when the channel was edited. Fixed: both tones decoded/written, independent TX/RX editor for the uv17 protocol (20 profiles). Desktop uses CHIRP's uv17Pro driver and is unaffected.
   Source: `github` github:ricktek954/newchirp#35
+- **#w-20261221-edad bug | awaiting_user | normal:** AR-5RM: PROGRAMBFNOR unanswered on COM14 (cable/port)
+  Source: `email` mailbox:UID 1605
 
 ### 5RX
 
@@ -239,6 +246,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261219-8d19 bug | released | normal:** NRF.01.049 on macOS: radio stops mid flash page, then silent; reported as CH340 corruption
   UIDs 1549/1550 (072000/073000, 4076-4085 of 4102 bytes) and 1558 (00b000 during write). Header intact, so not bit corruption; retries heard nothing.
   Source: `mail` mailbox UIDs 1549, 1550, 1558
+- **#w-20261221-241f bug | awaiting_user | normal:** 1.0.81 Windows COM5: PSEARCH unanswered
+  Source: `email` mailbox:UID 1608
+- **#w-20261221-90ff bug | awaiting_user | normal:** 1.0.79 Windows COM3: every PSEARCH answered with one 0x2D byte
+  Source: `email` mailbox:UID 1610
+- **#w-20261221-68da bug | awaiting_user | normal:** 1.0.99 COM5/COM8 PSEARCH unanswered; open tab is 'Baofeng UV-32 (WaveX)' (possible wrong model)
+  Source: `email` mailbox:UID 1616
 - **#24 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS. Read: Stock CHIRP driver; receive-only airband accepted. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:48
@@ -364,6 +377,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261214-07d8 bug | awaiting_user | normal:** UV-5R Mini owner selected UV-5G Mini; PROGRAMGMRS/PROGRAMCOLOR unanswered
   Windows 1.0.93 COM3; notes say the radio is a UV-5R Mini; asks why only COM3 is listed.
   Source: `email` mailbox:UID 1447
+- **#w-20261221-4d7d bug | closed | normal:** Asked for CW mode on 2 m; radio is FM-only GMRS (read and write worked on COM9)
+  Source: `email` mailbox:UID 1602
 - **#32 maintenance | experimental | normal:** Current driver status
   Transport: UV-17-family serial, 115200 8N1. Read: Fixed GMRS frequencies; channels 15-22 retain stored duplex. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:56
@@ -647,6 +662,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#55 maintenance | experimental | normal:** Current driver status
   Transport: Icom CI-V serial, 9600 8N1. Read: Stock IC-746 family logic. Write: Stock IC-746 family logic. Settings: Stock IC-746 family logic. Ledger status: Experimental model profile.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:79
+
+### IC-7610
+
+- **#w-20261221-5356 bug | awaiting_user | normal:** CI-V replies mixed up: echo-only probes, short/long 1A 00 replies, None mode and index errors
+  Windows 1.0.99 COM6 (CP210x), firmware 1.45. Three reads failed three different ways within seconds; likely CI-V Transceive or another program on the bus. Stock CHIRP icomciv driver.
+  Source: `email` mailbox:UID 1611
 
 ### IC-910
 
@@ -963,6 +984,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261219-9d0d enhancement | open | normal:** Save and reopen a full radio image (.img: channels + settings) from the main window
   Linux 1.0.97 user with two models wants to keep confirmed settings and roll back; Save writes CSV only; the image is only reachable from the bug report.
   Source: `mail` mailbox UID 1570
+- **#w-20261221-17dc enhancement | fix_committed | normal:** Repeater search: names longer than the radio allows blocked the repeater; shorten them instead
+  Source: `email` mailbox:UID 1620
 - **#w-20261217-9490 maintenance | open | normal:** Native C/C++ radio bridge without the Python runtime
   Source: `email` Sent:40
 
@@ -1347,7 +1370,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### DB20-G
 
-- **#w-20261220-3cee bug | awaiting_user | normal:** Windows 1.0.98 COM5: only the cable's echo (0x50) to PROGRAM; radio silent
+- **#w-20261220-3cee bug | closed | normal:** Windows 1.0.98 COM5: only the cable's echo (0x50) to PROGRAM; radio silent
   Source: `mail` mailbox UID 1589
 
 ### DB25-G
@@ -1633,6 +1656,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ## TIDRADIO
 
+### TD-BL-1
+
+- **#w-20261221-9c04 enhancement | investigating | normal:** iOS TD-BL-1: set the adapter UART to 9600 for original UV-5R (ODMaster old-firmware option)
+  Source: `email` mailbox:UID 1612
+
 ### TD-BL1 adapter
 
 - **#w-20261127-31d2 bug | awaiting_user | normal:** Android app does not list the adapter after it was paired in Android settings
@@ -1660,6 +1688,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Windows 1.0.77 general report: "please add support for tidradio td h3 plus". Upstream CHIRP lists TD-H3 / TD-H3-HAM / TD-H3-GMRS only. Ask for a read attempt with the TD-H3 profile (read-only) and the label/firmware.
   Source: `email` mailbox:UID 1088
 
+### TD-H8
+
+- **#w-20261221-f4bc bug | blocked | normal:** Opening a saved CSV: 'No channel rows were found'
+  Source: `email` mailbox:UID 1614
+
 ### TD-H8 family (HID cable, Web Programmer)
 
 - **#w-20261217-1857 bug | open | normal:** Web tid-hid-web.ts may read byte 13/14 bits reversed (power 0x0c, narrow 0x10)
@@ -1668,6 +1701,8 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### TD-H8 fourth-generation
 
+- **#w-20261221-db1a bug | awaiting_user | normal:** Write worked once, then every write: first handshake unanswered (UIDs 1618, 1619)
+  Source: `email` mailbox:UID 1619
 - **#40 maintenance | experimental | normal:** Current driver status
   Transport: ODMaster-verified TD-H8 G4 clone serial, 38,400 8N1. Read: Normal, HAM, and GMRS G4 identities; 151-channel physical read. Write: Official 170-page map, offline-tested. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:64
@@ -1697,6 +1732,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261124-dfcb new_driver | hardware_tested | normal:** TD-H9 identity TDH9 is unsupported
   macOS 1.0.70 with TD-H8 G4 selected: PVOJH\x1c\x14 -> 06, 02 -> 'TDH9\xff\xff\xffN', then 'Unsupported model'. ODMaster 2.6.4 IndexFragment reads TD-H9 with H8ReadUtil (same as TD-H8/TD-H3); its per-model map comes from the public readProtocol service (not bundled). Next: fetch the TD-H9 read/write templates and compare with the G4 map.
   Source: `email INBOX:949` 
+
+### TD-H9-GMRS
+
+- **#w-20261221-f4a2 bug | awaiting_user | normal:** COM12: first handshake unanswered (cable/port)
+  Source: `email` mailbox:UID 1617
 
 ## Trivox
 

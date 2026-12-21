@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-21 09:18:49",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:UID 1607",
+  "item": "w-20261220-1f2f",
+  "occurred_at": "2026-12-21",
+  "summary": "Same owner on 1.0.99: every write stops with Could not prepare channel 1 (GMRS/FRS 1): 68"
+}

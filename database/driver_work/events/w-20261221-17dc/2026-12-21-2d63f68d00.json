@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-21 09:18:51",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:lib/main.dart",
+  "item": "w-20261221-17dc",
+  "occurred_at": "2026-12-21",
+  "summary": "Repeater search shortens names to the radio limit and shows the new name instead of disabling the result; widget test; uncommitted"
+}

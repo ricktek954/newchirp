@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-21 09:18:37",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "5RM",
+  "occurred_at": "2026-12-20",
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1605",
+  "status": "awaiting_user",
+  "summary": "",
+  "title": "AR-5RM: PROGRAMBFNOR unanswered on COM14 (cable/port)",
+  "uid": "w-20261221-edad"
+}
