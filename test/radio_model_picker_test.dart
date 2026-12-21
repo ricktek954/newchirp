@@ -106,6 +106,8 @@ void main() {
 
   test('official manufacturer names are shown for CHIRP driver IDs', () {
     expect(displayRadioModelName('Alinco_DR735T'), 'Alinco DR-735T');
+    expect(displayRadioModelName('AnyTone_779UV'), 'AnyTone AT-779UV');
+    expect(displayRadioModelName('AnyTone_778UV_VOX'), 'AnyTone AT-778UV VOX');
     expect(displayRadioModelName('Alinco_DJ596'), 'Alinco DJ-596');
     expect(displayRadioModelName('Baofeng_UV-5R_Mini'), 'Baofeng UV-5R Mini');
   });

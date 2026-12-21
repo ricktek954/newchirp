@@ -1452,6 +1452,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Linux 1.0.82: QB25 owner could not find the radio and chose DB25-G. Desktop listed only DRV_TO_RADIO; CHIRP ALIASES (39) were not selectable.
   Source: `email` mailbox:UID 1139
 
+### TRIVOX
+
+- **#w-20261221-7638 new_driver | awaiting_user | normal:** Radioddity TRIVOX support (reads as RT-950; 800 MHz channels flagged out of band)
+  Owner read it with an RT-950 profile; 8 channels at 800 MHz flagged out of band (RT-950 Pro bands stop at 580 MHz; base RT-950 allows 18-1000). Zone starts in CPS All Channel Mode: 1, 100, 199, 397, 496. Asked which profile and for the TRIVOX CPS name/source
+  Source: `email` mailbox:UID-1635
+
 ### UV-5G Plus
 
 - **#w-20261125-38b3 bug | awaiting_user | normal:** PROGRAMBFGMR unanswered on Windows COM3

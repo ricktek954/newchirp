@@ -40,6 +40,9 @@ const Map<String, String> officialRadioModelNames = {
   'Alinco_DR235T': 'Alinco DR-235T',
   'Alinco_DR435T': 'Alinco DR-435T',
   'Alinco_DR735T': 'Alinco DR-735T',
+  'AnyTone_778UV': 'AnyTone AT-778UV',
+  'AnyTone_778UV_VOX': 'AnyTone AT-778UV VOX',
+  'AnyTone_779UV': 'AnyTone AT-779UV',
   'Baofeng_UV-25Plus': 'Baofeng UV-25 Plus',
   'Baofeng_UV-32_WaveX': 'Baofeng UV-32 (WaveX)',
 };

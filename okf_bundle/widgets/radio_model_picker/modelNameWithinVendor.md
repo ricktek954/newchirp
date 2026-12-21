@@ -11,7 +11,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-18T15:54:10Z"
+timestamp: "2026-12-21T17:12:22Z"
 concept_id: widgets/radio_model_picker/modelNameWithinVendor
 language: dart
 ---
@@ -31,7 +31,7 @@ String_modelNameWithinVendor(String model, String vendor)
 Model name without the vendor prefix, for rows listed under that vendor.
 
 ## Source
-Lines 68–68 in `widgets/radio_model_picker.dart`
+Lines 71–71 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

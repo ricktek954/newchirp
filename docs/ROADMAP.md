@@ -160,6 +160,7 @@ close it with `--type promise_kept` (done, user told) or
 - Quansheng UV-K10 Pro (#w-20261202-d1b5, fix_committed, normal): UV-K10 Pro support request; owner sent CPS 0.57, .dat backup and CSV export
 - Quansheng UV-K5 V1 (Robzyl RO-KO 512K) (#w-20261123-211e, experimental, normal): Read-only profile for Robzyl RO-KO firmware on a 512K-EEPROM UV-K5 V1
 - QYT KT-780 Plus (#w-20261202-fece, awaiting_user, normal): New driver for QYT KT-780 Plus (VHF 256ch / UHF 200ch)
+- Radioddity TRIVOX (#w-20261221-7638, awaiting_user, normal): Radioddity TRIVOX support (reads as RT-950; 800 MHz channels flagged out of band)
 - Radtel RT-950 Pro (#w-20261124-4400, experimental, low): Ferrite firmware (FerriteFW 0.9.x) support
 - Retevis NR40 (#w-20261217-d31c, fix_committed, normal): Retevis NR40 support (owner sent codeplug and CPS link)
 - Retevis RB38V (#w-20261219-783c, open, normal): Retevis RB38V support request
