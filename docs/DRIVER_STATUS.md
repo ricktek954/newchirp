@@ -132,6 +132,7 @@ Last updated: 2026-12-17
 | Retevis RA89R | `drivers/newchirp_ra89r.py` | OEM encoded frames with LRC, 57,600 8N1, DTR/RTS on, 512-byte blocks | 200 channels | Yes, offline-tested; whole 0x2F80 image like the CPS | None yet | Experimental |
 | Retevis NR40 | `drivers/newchirp_retevis_nr40.py` | RDTP frames (CHIRP HA1G family) from RetevisCps Client V1.3.8, 115200 8N1, CRC-16/ARC; handshake with blank model + empty read password, 17 region reads, exit type 0x6F | 128 channels (analog FM/NFM with CTCSS/DCS; DMR shown with color code, slot, contact, RX group as read-only extras), offline-tested only | Disabled | Hidden | Experimental read-only |
 | TYT TH-9800 | Pinned CHIRP `th9800.py` with `drivers/newchirp_th9800_compat.py` | TYT clone serial, 38400 8N1 | Reserved tone values no longer abort the read; handshake and block ACK paced and retried as TYT's CPS does | Stock CHIRP block format, CPS retry policy | Stock CHIRP driver (handshake retried) | Experimental compatibility override |
+| TYT TH-8600 | `drivers/newchirp_tyt_th8600.py` | TYT CPS Ver1.0 session, 9600 8N1, DTR/RTS on, ASCII-hex 32-byte blocks | 200 channels (16-char names) + basic settings, power-on text, band table read-only; offline and community-image tested | CPS ranges only (0x0000-0x167F, 0x1940-0x229F), CPS checksum; offline-tested | Basic settings | Experimental |
 | Icom ID-4100 / ID-5100 | Pinned CHIRP `id5100.py` with `drivers/newchirp_icom_id5100_tone_compat.py` | Icom clone serial | DTCS(T), pocket-beep TSQL/DTCS and undefined tone values no longer abort the read | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Yaesu FT-70D | Pinned CHIRP `ft70.py` with `drivers/newchirp_ft70_compat.py` | Yaesu clone serial, 38400 8N1 | Read resyncs on the `AH51G` ID block; checksum failures explain recovery | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Yaesu VX-6 | Pinned CHIRP `vx6.py` with `drivers/newchirp_vx6_compat.py` | Yaesu clone serial, 19200 8N1 | Unprogrammable stored slots are treated as empty | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
@@ -674,6 +675,48 @@ Last updated: 2026-12-17
   and record the returned region lengths from the image metadata. Then
   plan writes (an OEM write capture would settle the zone/settings
   lengths).
+
+### TYT TH-8600 (200 channels)
+
+- Requested 2026-12-22 in a YouTube comment (ledger w-20261222-074d).
+  Not in pinned CHIRP or CHIRP master; a community beta module
+  (chirpmyradio.com issue 4851, `th8600 v2025_01_05b.py`) has owner reports
+  of working reads and writes.
+- Source: TYT CPS `TH-8600.exe` Ver1.0 (2016.08.05), .NET 2.0, from the
+  radio's mini-CD (`TH8600 New.zip`, SHA-256 126ac004...7651; program
+  7b228d0d...f68f), analysed statically. Protocol: docs/TH8600_PROTOCOL.md.
+- Transport: 9600 8N1, DTR and RTS on. `FE FE EE EF` commands: E0 identify
+  (36-byte reply, header `FE FE EF EE E1 26 98 00 00`), E2/E3 enter read/write,
+  EB read and E4 write of 32-byte ASCII-hex blocks, E5 exit; 7-byte acks.
+  Reads 0x0000-0x16BF + 0x1940-0x229F (257 blocks); writes 0x0000-0x167F +
+  0x1940-0x229F (255 blocks) with the CPS checksum
+  `256 - (addr_hi + addr_lo + 0x20 + sum(data))`.
+- Write safety: never writes the band table (0x1680), factory calibration
+  (0x16B0-0x193F) or anything at or above 0x22A0 (the beta wrote
+  0x22A0-0x23FF). Stops before entering write mode if the identity reply is
+  wrong, the radio has a programming password (ident bytes 29-30 = "45"), or
+  the image has no band table. A wrong returned block address is a hard error.
+- Channels: 21-byte records at 0x0000, name chars 6-15 at 0x1960, valid and
+  scan bitmaps at 0x1180/0x11A0. Fixed against the beta: RX DCS polarity is
+  TX-word bit 14 (RX-word bits 12-15 are the scrambler), tone words masked to
+  12 bits, edits keep unmodelled bits (reverse, TX inhibit, talk-around, GPS,
+  scrambler), Wide/Mid/Narrow bandwidth (Mid as an extra), valid bands from
+  the radio's table. Extras: Mid bandwidth, busy lock, reverse, talk-around,
+  optional signalling, DTMF/5-tone PTT-ID, scrambler, CT&Tone squelch.
+- Settings: basic settings at 0x116C-0x117F, power-on text lines at 0x1940
+  (line 1 also kept upper-cased at 0x1160), power-on password, band limits
+  shown read-only.
+- Not exposed yet (preserved byte for byte): scan edges L1/U1/L2/U2, VFOs,
+  DTMF/2-tone/5-tone/GPS blocks, programming password, 57600 read speed-up,
+  `.icf` import. Watt values (25/10/5 W, from the beta) are unconfirmed.
+- Evidence: the decoder matches the beta's on both community images except
+  Wide shown as FM rather than WFM. Tests: test/tyt_th8600_driver_test.py,
+  website scripts/test-experimental-web-programmer.mjs.
+- Hardware: not yet tested with NewChirp. Next milestone: an owner's read
+  compared with the CPS, then a channel write that reads back after a power
+  cycle.
+- Website: experimental catalog entry and Web Programmer profile
+  `tyt-th-8600` with the same ranges and stops.
 
 ### Quansheng UV-K10 Pro (999 channels, APRS)
 
