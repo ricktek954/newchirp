@@ -1795,7 +1795,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### TH-8600
 
-- **#w-20261222-074d new_driver | experimental | normal:** TYT TH-8600 support (YouTube request)
+- **#w-20261222-074d new_driver | awaiting_user | normal:** TYT TH-8600 support (YouTube request)
   Requested in a YouTube comment on the intro video. Not in pinned CHIRP or CHIRP master; upstream beta th8600.py and factory images on chirpmyradio.com issue 4851 (latest v2025_01_05b)
   Source: `youtube` youtube:PwY4xQ17188
 
