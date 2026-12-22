@@ -92,6 +92,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179787329950.93363.13749485584916066682@newchirp.net>`
 - **2026-12-21** TIDRADIO TD-BL-1 (#w-20261221-9c04, enhancement, awaiting_user): Told owner the iPhone app will learn to switch the TD-BL-1 to 9600 for old UV-5Rs; will email when there is an update
   Ref: `mail:<179784498907.73418.15674483509464929011@newchirp.net>`
+- **2026-12-22** TYT TH-8600 (#w-20261222-074d, new_driver, investigating): Replied on YouTube: will look into TH-8600 support
+  Ref: `youtube:PwY4xQ17188`
 
 ## Requested radios and features
 
@@ -165,5 +167,6 @@ close it with `--type promise_kept` (done, user told) or
 - Retevis RB38V (#w-20261219-783c, open, normal): Retevis RB38V support request
 - TIDRADIO TD-H3 Plus (#w-20261128-0ea3, awaiting_user, normal): Support request: TIDRADIO TD-H3 Plus
 - Trivox Trivox (RT-950 Pro rebrand) (#w-20261217-c552, open, normal): List the Trivox as an RT-950 Pro alias once a read is confirmed
+- TYT TH-8600 (#w-20261222-074d, investigating, normal): TYT TH-8600 support (YouTube request)
 - Wouxun KG-689 (#93, awaiting_user, normal): Legacy KG-689E programming support
 - Yaesu FT-991 (#w-20261205-0adf, experimental, normal): FT-991 (non-A, CAT ID 0570) live CAT driver

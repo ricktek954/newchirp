@@ -1793,6 +1793,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   macOS 1.0.82 read of a TH-350 US: channel 1 (438.525, TX 123.0) has RX tone bytes 00 00, which stock th350.py decodes as 0.0 Hz -> '0.0 is not a valid ctone'. PTT-ID code is DTMF (0-9 A-D * #), so 'WH6FPR' is correctly refused
   Source: `email` mailbox:UID1225
 
+### TH-8600
+
+- **#w-20261222-074d new_driver | investigating | normal:** TYT TH-8600 support (YouTube request)
+  Requested in a YouTube comment on the intro video. Not in pinned CHIRP or CHIRP master; upstream beta th8600.py and factory images on chirpmyradio.com issue 4851 (latest v2025_01_05b)
+  Source: `youtube` youtube:PwY4xQ17188
+
 ### TH-9800
 
 - **#w-20261123-8b91 bug | awaiting_user | normal:** COM3 not available on first read (Windows 11)
