@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "youtube",
   "source_ref": "youtube:PwY4xQ17188",
-  "status": "investigating",
+  "status": "experimental",
   "summary": "Requested in a YouTube comment on the intro video. Not in pinned CHIRP or CHIRP master; upstream beta th8600.py and factory images on chirpmyradio.com issue 4851 (latest v2025_01_05b)",
   "title": "TYT TH-8600 support (YouTube request)",
   "uid": "w-20261222-074d"
