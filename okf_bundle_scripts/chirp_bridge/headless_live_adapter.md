@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-19T08:53:26Z"
+timestamp: "2026-12-23T13:35:26Z"
 concept_id: chirp_bridge/headless_live_adapter
 language: python
 ---
@@ -36,7 +36,7 @@ Give a live radio the file-backed interfaces NewChirp requires.
 | `live_radio` | `—` | `—` |
 
 ## Source
-Lines 2619–2817 in `chirp_bridge.py`
+Lines 2628–2826 in `chirp_bridge.py`
 
 ## Relationships
 

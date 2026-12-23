@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-23 13:33:27",
+  "details": "mailbox:UID 1660: wrote a channel list, power-cycled, read back; written and read-back exports identical. Core read/write hardware-confirmed.",
+  "event_type": "hardware_test",
+  "external_ref": "",
+  "item": "w-20261202-d1b5",
+  "occurred_at": "2026-12-23",
+  "summary": "reporter hardware test: pass"
+}

@@ -56,7 +56,7 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179683373677.77057.15359302261454636794@newchirp.net>`
 - **2026-12-10** BTECH UV-PRO (#w-20261217-9a3f, enhancement, fix_committed): UV-PRO: noted the suggestion to number channels 1-30 like the BTECH app
   Ref: `mail:<179693474568.96007.8189077636802422597@newchirp.net>`
-- **2026-12-12** Quansheng UV-K10 Pro (#w-20261202-d1b5, new_driver, fix_committed): UV-K10 Pro (second owner): will say when writing is ready to test
+- **2026-12-12** Quansheng UV-K10 Pro (#w-20261202-d1b5, new_driver, hardware_tested): UV-K10 Pro (second owner): will say when writing is ready to test
   Ref: `mail:<179707035854.9230.7662135859484816294@newchirp.net>`
 - **2026-12-12** Quansheng UV-K5 (F4HWN 4.x) (#w-20261201-726a, enhancement, fix_committed): F4HWN v4.3 (third owner): on the list, will say when ready to test
   Ref: `mail:<179707042509.9640.11418336673510784851@newchirp.net>`
@@ -66,7 +66,7 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179744350264.87124.5129381489676515518@newchirp.net>`
 - **2026-12-16** BTECH UV-PRO (#w-20261217-7026, enhancement, open): UV-PRO: copying channels from the Frequency Reference lists into a channel group added to the list of requests
   Ref: `mail:<179742940096.91281.1141347182329521381@newchirp.net>`
-- **2026-12-16** Trivox Trivox (RT-950 Pro rebrand) (#w-20261217-c552, new_driver, open): Trivox: if a read with the RT-950 Pro profile works, will add the Trivox to the list
+- **2026-12-16** Trivox Trivox (RT-950 Pro rebrand) (#w-20261217-c552, new_driver, closed): Trivox: if a read with the RT-950 Pro profile works, will add the Trivox to the list
   Ref: `mail:<179743553897.33681.455163336849302302@newchirp.net>`
 - **2026-12-19** NewChirp Desktop (#w-20261219-9d0d, enhancement, open): Told reporter full-image save is on the list; pointed to write-backups folder meanwhile
   Ref: `mail:<179767474548.2498.17178135617288521538@newchirp.net>`
@@ -82,13 +82,13 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179777242348.28710.4058874486831125455@newchirp.net>`
 - **2026-12-21** Ailunce HD2 (#w-20261201-d219, new_driver, fix_committed): Told owner HD2 writing will come later, sending only blocks that were read; zones decoded for both stock and 32-channel layouts
   Ref: `mail:<179786652481.68836.8209031973160241768@newchirp.net>`
-- **2026-12-21** Baofeng UV-5RM (#w-20261218-fbb8, bug, awaiting_user): Told first TD-BL-1 owner a new iOS build will follow; will email when there is one to try
+- **2026-12-21** Baofeng UV-5RM (#w-20261218-fbb8, bug, released): Told first TD-BL-1 owner a new iOS build will follow; will email when there is one to try
   Ref: `mail:<179784499413.73462.4738016255114033157@newchirp.net>`
 - **2026-12-21** NewChirp Desktop (#w-20261221-17dc, enhancement, fix_committed): Told reporter the next update shortens long repeater names
   Ref: `mail:<179784502720.73739.14288380154801009230@newchirp.net>`
 - **2026-12-21** NewChirp Desktop (#w-20261221-e7cd, enhancement, fix_committed): Told requester sorting the Channel Library by name is on the list
   Ref: `mail:<179786652559.68836.17980061680961721290@newchirp.net>`
-- **2026-12-21** Radioddity TRIVOX (#w-20261221-7638, new_driver, awaiting_user): Told TRIVOX owner it is on the list; will email if added
+- **2026-12-21** Radioddity TRIVOX (#w-20261221-7638, new_driver, fix_committed): Told TRIVOX owner it is on the list; will email if added
   Ref: `mail:<179787329950.93363.13749485584916066682@newchirp.net>`
 - **2026-12-21** TIDRADIO TD-BL-1 (#w-20261221-9c04, enhancement, awaiting_user): Told owner the iPhone app will learn to switch the TD-BL-1 to 9600 for old UV-5Rs; will email when there is an update
   Ref: `mail:<179784498907.73418.15674483509464929011@newchirp.net>`
@@ -97,6 +97,7 @@ close it with `--type promise_kept` (done, user told) or
 
 ### Features and enhancements
 
+- Abbree AR8118 (#w-20261223-cf1f, open, normal): AR-8118 radio settings page
 - Baofeng BF-F8HP-PRO (#w-20261216-d04a, fix_committed, normal): Import RadioReference.com frequency CSV
 - BTECH UV-PRO (#w-20261214-36a3, open, low): Edit channel-group names; read/write every group in one operation
 - BTECH UV-PRO (#w-20261217-7026, open, normal): Copy channels from Frequency Reference lists into a channel group
@@ -123,10 +124,12 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261219-9d0d, open, normal): Save and reopen a full radio image (.img: channels + settings) from the main window
 - NewChirp Desktop (#w-20261221-17dc, fix_committed, normal): Repeater search: names longer than the radio allows blocked the repeater; shorten them instead
 - NewChirp Desktop (#w-20261221-e7cd, fix_committed, normal): Sort the Channel Library by name (renumbering slots)
+- NewChirp Desktop (#w-20261223-4184, open, normal): RepeaterBook copy: truncate long names with a warning instead of disabling the row
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Web Programmer and desktop (#w-20261204-8025, fix_committed, normal): Expert mode: skip write confirmations, with a visible indicator
 - Pxton PX-999S (#w-20261201-7003, experimental, normal): Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed
 - Quansheng UV-K10 Pro (#w-20261217-1158, fix_committed, normal): Import/export Quansheng CPS .dat backups
+- Quansheng UV-K10 Pro (#w-20261223-023b, open, normal): F4HWN v8.0.0 custom firmware for the UV-K10 Pro
 - Quansheng UV-K5 (F4HWN 4.x) (#w-20261201-726a, fix_committed, normal): F4HWN v4.3 on UV-K5 is read-only (no profile); egzumer profile refuses it
 - Radtel RT-950 (#w-20261217-8b67, fix_committed, normal): Enable writes on the stock-firmware RT-950 after a validated write/read-back sequence
 - Retevis MA1 model A9305B (#w-20261217-1d9d, fix_committed, normal): Edit scan-list membership (ScanList1..n)
@@ -156,15 +159,13 @@ close it with `--type promise_kept` (done, user told) or
 - KSUN UV125D (#w-20261220-7e5e, open, normal): KSUN UV125D support ('UV TD' CPS, UV-10F Setup v1.01)
 - Moonraker Metis (#w-20261203-e693, awaiting_user, normal): Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)
 - Motorola GR1225 (#w-20261219-86d4, open, low): Motorola GR1225 repeater support request
-- Quansheng UV-K10 Pro (#w-20261202-d1b5, fix_committed, normal): UV-K10 Pro support request; owner sent CPS 0.57, .dat backup and CSV export
 - Quansheng UV-K5 V1 (Robzyl RO-KO 512K) (#w-20261123-211e, experimental, normal): Read-only profile for Robzyl RO-KO firmware on a 512K-EEPROM UV-K5 V1
 - QYT KT-780 Plus (#w-20261202-fece, awaiting_user, normal): New driver for QYT KT-780 Plus (VHF 256ch / UHF 200ch)
-- Radioddity TRIVOX (#w-20261221-7638, awaiting_user, normal): Radioddity TRIVOX support (reads as RT-950; 800 MHz channels flagged out of band)
+- Radioddity TRIVOX (#w-20261221-7638, fix_committed, normal): Radioddity TRIVOX support (reads as RT-950; 800 MHz channels flagged out of band)
 - Radtel RT-950 Pro (#w-20261124-4400, experimental, low): Ferrite firmware (FerriteFW 0.9.x) support
 - Retevis NR40 (#w-20261217-d31c, fix_committed, normal): Retevis NR40 support (owner sent codeplug and CPS link)
 - Retevis RB38V (#w-20261219-783c, open, normal): Retevis RB38V support request
 - TIDRADIO TD-H3 Plus (#w-20261128-0ea3, awaiting_user, normal): Support request: TIDRADIO TD-H3 Plus
-- Trivox Trivox (RT-950 Pro rebrand) (#w-20261217-c552, open, normal): List the Trivox as an RT-950 Pro alias once a read is confirmed
 - TYT TH-8600 (#w-20261222-074d, awaiting_user, normal): TYT TH-8600 support (YouTube request)
 - Wouxun KG-689 (#93, awaiting_user, normal): Legacy KG-689E programming support
 - Yaesu FT-991 (#w-20261205-0adf, experimental, normal): FT-991 (non-A, CAT ID 0570) live CAT driver

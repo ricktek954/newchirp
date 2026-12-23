@@ -1,6 +1,6 @@
 # Radioddity GA-510 V2 Programming Protocol
 
-Last updated: 2026-12-11
+Last updated: 2026-12-23
 
 This document records the official CPS evidence and transport used by
 `drivers/newchirp_ga510_v2.py` for the newer GA-510 V2 hardware.
@@ -101,8 +101,14 @@ Addresses on the wire are 24-bit little-endian values.
 
 | Operation | Host bytes | Response |
 | --- | --- | --- |
-| Read block | `52 <address:le24> <length:u8>` | Exact `length + 5` bytes: five-byte request echo plus payload; then host sends `06` and expects `06` |
+| Read block | `52 <address:le24> <length:u8>` | Exact `length + 5` bytes: a five-byte header (`52` or `57`, then the requested address and length) plus payload; then host sends `06` and expects `06` |
 | Write block | `57 <address:le24> <length:u8> <payload>` | Exactly one byte, `06`; `15` means rejected/busy |
+
+Physical evidence (mailbox UID 1672, 2026-12-23, Windows 1.0.99, COM4): after
+the full handshake, the descriptor read `52 FF 1F 00 01` was answered
+`57 FF 1F 00 01 02` (a `W`-framed reply carrying logical block 2). The
+driver now accepts either `52` or `57` as the first header byte and still
+checks the address and length.
 
 Reads and writes use 64-byte blocks. The descriptor read is the same operation
 with length 1.

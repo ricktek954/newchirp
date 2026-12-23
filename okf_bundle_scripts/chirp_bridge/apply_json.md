@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-19T08:53:26Z"
+timestamp: "2026-12-23T13:35:26Z"
 concept_id: chirp_bridge/apply_json
 language: python
 ---
@@ -49,7 +49,7 @@ notes when given.
 | `notes` | `—` | `None` |
 
 ## Source
-Lines 2127–2211 in `chirp_bridge.py`
+Lines 2127–2220 in `chirp_bridge.py`
 
 ## Relationships
 

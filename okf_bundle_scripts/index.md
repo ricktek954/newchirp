@@ -1,14 +1,14 @@
 ---
 description: OKF v0.2 bundle generated from the okf_bundle_scripts codebase
 okf_version: '0.2'
-timestamp: '2026-12-19T08:53:31Z'
+timestamp: '2026-12-23T13:35:27Z'
 title: okf_bundle_scripts
 type: Index
 ---
 
 # okf_bundle_scripts
 
-OKF v0.2 knowledge bundle — 308 concepts across 16 top-level directories.
+OKF v0.2 knowledge bundle — 286 concepts across 15 top-level directories.
 
 ## Top-level Directories
 
@@ -25,6 +25,5 @@ OKF v0.2 knowledge bundle — 308 concepts across 16 top-level directories.
 - [generate_repeater_counties](generate_repeater_counties/index.md)
 - [newchirp_mass_storage](newchirp_mass_storage/index.md)
 - [newchirp_usb_dfu](newchirp_usb_dfu/index.md)
-- [newchirp_usb_hid](newchirp_usb_hid/index.md)
 - [release-tools](release-tools/index.md)
 - [upstream_review](upstream_review/index.md)

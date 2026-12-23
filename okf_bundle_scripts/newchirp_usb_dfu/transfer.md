@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:40:38Z"
+timestamp: "2026-12-23T13:29:19Z"
 concept_id: newchirp_usb_dfu/transfer
 language: python
 ---
@@ -41,7 +41,7 @@ def _transfer(self, request_type, request, value, data_or_length, timeout = TRAN
 | `allow_short` | `—` | `False` |
 
 ## Source
-Lines 329–358 in `newchirp_usb_dfu.py`
+Lines 336–365 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

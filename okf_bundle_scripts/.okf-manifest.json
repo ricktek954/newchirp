@@ -86,7 +86,6 @@
         "driver_work/dump",
         "driver_work/execute",
         "driver_work/export_markdown",
-        "driver_work/export_roadmap",
         "driver_work/file_timestamp",
         "driver_work/find_work_id",
         "driver_work/get_or_create_radio",
@@ -95,13 +94,11 @@
         "driver_work/manufacturer_and_model",
         "driver_work/migrate_from_sqlite",
         "driver_work/new_uid",
-        "driver_work/open_promises",
         "driver_work/persist",
         "driver_work/print_work_rows",
         "driver_work/query_work",
         "driver_work/read_store",
         "driver_work/rebuild_cache",
-        "driver_work/roadmap_markdown",
         "driver_work/sanitize_reporter",
         "driver_work/sanitize_tester",
         "driver_work/show_work",
@@ -206,8 +203,8 @@
     },
     "newchirp_usb_dfu.py": {
       "path": "newchirp_usb_dfu.py",
-      "mtime_ns": 1796121638317702203,
-      "hash": "b1580f7f518810e959c653ddd517c929caad1e25392820052b5430dca47b6b15",
+      "mtime_ns": 1798032559991636208,
+      "hash": "10a9b5cb4621216c98d9b6d63ed415f018f730f808ff875957648a7693f9d788",
       "concept_ids": [
         "newchirp_usb_dfu/DeviceDescriptor",
         "newchirp_usb_dfu/DfuError",
@@ -237,32 +234,6 @@
         "newchirp_usb_dfu/wait_idle",
         "newchirp_usb_dfu/write",
         "newchirp_usb_dfu"
-      ]
-    },
-    "newchirp_usb_hid.py": {
-      "path": "newchirp_usb_hid.py",
-      "mtime_ns": 1797511701421357114,
-      "hash": "3263851fb4429fd1ef5cd89e468427e770a0debfe3b81e862156694b337cdc5b",
-      "concept_ids": [
-        "newchirp_usb_hid/HidError",
-        "newchirp_usb_hid/HidTransport",
-        "newchirp_usb_hid/LinuxHid",
-        "newchirp_usb_hid/close",
-        "newchirp_usb_hid/discard_input",
-        "newchirp_usb_hid/init",
-        "newchirp_usb_hid/linux_devices",
-        "newchirp_usb_hid/list_devices",
-        "newchirp_usb_hid/matches",
-        "newchirp_usb_hid/open",
-        "newchirp_usb_hid/output_report_length",
-        "newchirp_usb_hid/platform_devices",
-        "newchirp_usb_hid/port_for",
-        "newchirp_usb_hid/product_for",
-        "newchirp_usb_hid/read_report",
-        "newchirp_usb_hid/reset_input_buffer",
-        "newchirp_usb_hid/write",
-        "newchirp_usb_hid/write_report",
-        "newchirp_usb_hid"
       ]
     },
     "upstream_review.py": {
@@ -295,8 +266,8 @@
     },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1797670406915441808,
-      "hash": "4b9a0f1afca85aede50bae3e8cb57d2a130df6c38dbe83ebca4c37b4730d8ab1",
+      "mtime_ns": 1798032926476238066,
+      "hash": "d9f344ec4b244498f2b73582269097a35d27ddcb8491e2c2961abe01d6c1a649",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -415,6 +386,12 @@
         "chirp_bridge/TracedSerial",
         "chirp_bridge/SubdeviceExtras"
       ]
+    },
+    "newchirp_usb_hid.py": {
+      "path": "newchirp_usb_hid.py",
+      "mtime_ns": 1797511701421357114,
+      "hash": "3263851fb4429fd1ef5cd89e468427e770a0debfe3b81e862156694b337cdc5b",
+      "concept_ids": []
     }
   },
   "concepts": {
@@ -527,7 +504,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "0dce7671e4538a30118d011b397d91a3656282f2301c364aa2bc524bee38072f",
+      "edge_hash": "357a01a19bd972671906856d2a80f7bd2750ca7937fd985297f3f13d8f797a80",
       "enriched": false
     },
     "chirp_bridge/radio_from_image": {
@@ -3035,5 +3012,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-19T08:53:31Z"
+  "generated_at": "2026-12-23T13:35:27Z"
 }

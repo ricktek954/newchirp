@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-23 13:33:32",
+  "details": "mailbox:UID 1655: Web Programmer write of a test channel (ch 38) read back; written and read-back images identical (30 bytes changed vs original). Power cycle before read-back not stated; asked.",
+  "event_type": "hardware_test",
+  "external_ref": "",
+  "item": "w-20261126-044a",
+  "occurred_at": "2026-12-23",
+  "summary": "reporter hardware test: partial"
+}

@@ -1,4 +1,5 @@
-"""Offline checks for the FT-70D clone alignment and ID-5100 tone overrides."""
+"""Offline checks for the FT-70D clone alignment, FT-70D squelch types and
+ID-5100 tone overrides."""
 
 import importlib
 import importlib.util
@@ -119,6 +120,173 @@ class FT70AlignmentTest(unittest.TestCase):
 
         with self.assertRaisesRegex(Exception, "identification block"):
             radio.sync_in()
+
+
+class FT70SquelchTypeTest(unittest.TestCase):
+    """Mailbox UID 1657: NOAA weather memories stored with squelch type 6
+    (no CHIRP equivalent) failed with "list index out of range"."""
+
+    NUMBER = 10
+
+    @classmethod
+    def setUpClass(cls):
+        bridge = _load_bridge()
+        cls.directory = bridge.load_chirp(
+            str(SOURCE), str(PYTHON_VENDOR), str(ROOT / "drivers")
+        )
+        importlib.import_module("newchirp.drivers.newchirp_ft70_compat")
+        cls.radio_class = cls.directory.get_radio("Yaesu_FT-70D")
+
+    def setUp(self):
+        self.radio = self.radio_class(str(IMAGES / "Yaesu_FT-70D.img"))
+        chirp_common = sys.modules["chirp.chirp_common"]
+        mem = chirp_common.Memory()
+        mem.number = self.NUMBER
+        mem.freq = 162400000
+        mem.tuning_step = 25
+        mem.name = "WX1"
+        self.radio.set_memory(mem)
+        self._mem = self.radio._memobj.memory[self.NUMBER - 1]
+        self.assertEqual(int(self._mem.tune_step), 7)
+        self.assertEqual(int(self._mem.power), 3)
+
+    def _read(self, raw):
+        self._mem.tone_mode = raw
+        return self.radio.get_memory(self.NUMBER)
+
+    def test_weather_memory_with_squelch_type_6_decodes(self):
+        mem = self._read(6)
+
+        self.assertEqual(mem.freq, 162400000)
+        self.assertEqual(mem.tmode, "")
+        self.assertEqual(mem.tuning_step, 25)
+        self.assertEqual(str(mem.power), "Hi")
+
+    def test_every_stored_value_decodes(self):
+        expected = {0: "", 1: "Tone", 2: "TSQL", 3: "DTCS", 4: "TSQL-R",
+                    9: "DTCS->", 10: "Tone->DTCS", 11: "DTCS->Tone"}
+        for raw in range(16):
+            mem = self._read(raw)
+            shown = expected.get(raw, "")
+            if "->" in shown:
+                self.assertEqual((mem.tmode, mem.cross_mode),
+                                 ("Cross", shown), "type %i" % raw)
+            else:
+                self.assertEqual(mem.tmode, shown, "type %i" % raw)
+
+    def test_unrepresented_values_round_trip_byte_for_byte(self):
+        for raw in (5, 6, 7, 8, 12, 15):
+            mem = self._read(raw)
+            before = self.radio.get_mmap().get_packed()
+            self.radio.set_memory(mem)
+            self.assertEqual(int(self._mem.tone_mode), raw)
+            self.assertEqual(self.radio.get_mmap().get_packed(), before)
+
+    def test_known_values_written_back(self):
+        for raw in (0, 1, 2, 3, 4, 9, 10, 11):
+            mem = self._read(raw)
+            self._mem.tone_mode = 0 if raw else 1
+            self.radio.set_memory(mem)
+            self.assertEqual(int(self._mem.tone_mode), raw)
+
+    def test_choosing_a_tone_mode_replaces_unrepresented_value(self):
+        mem = self._read(6)
+        mem.tmode = "TSQL"
+
+        self.radio.set_memory(mem)
+
+        self.assertEqual(int(self._mem.tone_mode), 2)
+
+    def test_features_offer_the_mapped_modes(self):
+        rf = self.radio.get_features()
+        self.assertIn("TSQL-R", rf.valid_tmodes)
+        self.assertIn("Cross", rf.valid_tmodes)
+        self.assertNotIn(None, rf.valid_tmodes)
+        self.assertEqual(
+            rf.valid_cross_modes, ["DTCS->", "Tone->DTCS", "DTCS->Tone"]
+        )
+        mem = self._read(10)
+        self.assertEqual(self.radio.validate_memory(mem), [])
+
+
+class FT70TuningStepTest(unittest.TestCase):
+    """The pinned STEPS list read step 2 as 0 kHz and raised "list index out
+    of range" for stored steps 10-15."""
+
+    NUMBER = 12
+
+    @classmethod
+    def setUpClass(cls):
+        bridge = _load_bridge()
+        cls.directory = bridge.load_chirp(
+            str(SOURCE), str(PYTHON_VENDOR), str(ROOT / "drivers")
+        )
+        importlib.import_module("newchirp.drivers.newchirp_ft70_compat")
+        cls.radio_class = cls.directory.get_radio("Yaesu_FT-70D")
+
+    def setUp(self):
+        self.radio = self.radio_class(str(IMAGES / "Yaesu_FT-70D.img"))
+        chirp_common = sys.modules["chirp.chirp_common"]
+        mem = chirp_common.Memory()
+        mem.number = self.NUMBER
+        mem.freq = 1530000
+        mem.mode = "AM"
+        self.radio.set_memory(mem)
+        self._mem = self.radio._memobj.memory[self.NUMBER - 1]
+
+    def _read(self, raw):
+        self._mem.tune_step = raw
+        return self.radio.get_memory(self.NUMBER)
+
+    def test_every_stored_value_decodes(self):
+        expected = [5, 6.25, 8.33, 10, 12.5, 15, 20, 25, 50, 100, 9]
+        for raw in range(16):
+            mem = self._read(raw)
+            shown = expected[raw] if raw < len(expected) else 5
+            self.assertEqual(mem.tuning_step, shown, "step %i" % raw)
+            self.assertEqual(int(self._mem.tune_step), raw)
+
+    def test_every_stored_value_round_trips_byte_for_byte(self):
+        for raw in range(16):
+            mem = self._read(raw)
+            before = self.radio.get_mmap().get_packed()
+            self.radio.set_memory(mem)
+            self.assertEqual(int(self._mem.tune_step), raw, "step %i" % raw)
+            self.assertEqual(
+                self.radio.get_mmap().get_packed(), before, "step %i" % raw
+            )
+
+    def test_choosing_a_step_replaces_unknown_value(self):
+        mem = self._read(13)
+        mem.tuning_step = 9
+
+        self.radio.set_memory(mem)
+
+        self.assertEqual(int(self._mem.tune_step), 10)
+
+    def test_new_memory_at_placeholder_step_is_written_as_5_khz(self):
+        # A free slot (flag not valid) holding a stale unknown step.
+        self.radio._memobj.memory[self.NUMBER].tune_step = 14
+        self.radio._memobj.flag[self.NUMBER].valid = 0
+        chirp_common = sys.modules["chirp.chirp_common"]
+        mem = chirp_common.Memory()
+        mem.number = self.NUMBER + 1
+        mem.freq = 146520000
+        mem.tuning_step = 5
+
+        self.radio.set_memory(mem)
+
+        self.assertEqual(
+            int(self.radio._memobj.memory[self.NUMBER].tune_step), 0
+        )
+
+    def test_features_offer_8_33_and_9_khz(self):
+        steps = self.radio.get_features().valid_tuning_steps
+        self.assertIn(8.33, steps)
+        self.assertIn(9, steps)
+        self.assertNotIn(0, steps)
+        mem = self._read(10)
+        self.assertEqual(self.radio.validate_memory(mem), [])
 
 
 class ID5100ToneTest(unittest.TestCase):

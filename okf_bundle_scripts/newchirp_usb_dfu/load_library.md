@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:40:38Z"
+timestamp: "2026-12-23T13:29:19Z"
 concept_id: newchirp_usb_dfu/load_library
 language: python
 ---
@@ -23,7 +23,7 @@ def _load_library()
 ```
 
 ## Source
-Lines 108–118 in `newchirp_usb_dfu.py`
+Lines 108–125 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

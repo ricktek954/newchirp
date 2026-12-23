@@ -11,7 +11,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T17:12:22Z"
+timestamp: "2026-12-23T13:33:14Z"
 concept_id: widgets/radio_model_picker/displayRadioModelName
 language: dart
 ---
@@ -32,7 +32,7 @@ Name shown to people: the manufacturer's official spelling (e.g. "DR-735T")
 when known, otherwise the CHIRP id with underscores as spaces.
 
 ## Source
-Lines 52–52 in `widgets/radio_model_picker.dart`
+Lines 55–55 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

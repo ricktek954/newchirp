@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox:UID 1605",
-  "status": "awaiting_user",
+  "status": "closed",
   "summary": "",
   "title": "AR-5RM: PROGRAMBFNOR unanswered on COM14 (cable/port)",
   "uid": "w-20261221-edad"

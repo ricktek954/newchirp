@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox:UID 1611",
-  "status": "awaiting_user",
+  "status": "closed",
   "summary": "Windows 1.0.99 COM6 (CP210x), firmware 1.45. Three reads failed three different ways within seconds; likely CI-V Transceive or another program on the bus. Stock CHIRP icomciv driver.",
   "title": "CI-V replies mixed up: echo-only probes, short/long 1A 00 replies, None mode and index errors",
   "uid": "w-20261221-5356"

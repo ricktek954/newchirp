@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-23 13:34:53",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:UID-1656",
+  "item": "w-20261221-5356",
+  "occurred_at": "2026-12-23",
+  "summary": "Owner got the IC-7610 working: a program minimized to the tray was holding the CI-V port (user-side cause; FAQ #which-port)"
+}

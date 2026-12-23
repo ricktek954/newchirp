@@ -10,7 +10,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T10:40:38Z"
+timestamp: "2026-12-23T13:29:19Z"
 concept_id: newchirp_usb_dfu/select_device
 language: python
 ---
@@ -49,7 +49,7 @@ radios are connected and none is the saved one.
 | `wanted` | `—` | `—` |
 
 ## Source
-Lines 238–265 in `newchirp_usb_dfu.py`
+Lines 245–272 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

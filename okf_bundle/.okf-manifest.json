@@ -5,7 +5,7 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1797867110310820580,
+      "mtime_ns": 1797938593590491416,
       "hash": "9e70834df2774815c3247b94416ed7eb1e146c83c05c489cba765c74ded441f8",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
@@ -150,7 +150,7 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1797867110275474092,
+      "mtime_ns": 1797938593559657125,
       "hash": "876f777439171f917ee67a6aa3f671510eba71592b35edcdd2941e0259264f84",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
@@ -289,7 +289,7 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1797867110286931048,
+      "mtime_ns": 1797938593569198878,
       "hash": "9958c74fba3af31abef955f49f2989eba61b79bc155df79461028cc677c11cd6",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
@@ -428,7 +428,7 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1797867110300406371,
+      "mtime_ns": 1797938593581532161,
       "hash": "a0c241da87c99db582f8e1b40b6c6124f9450657860fd30838cb9453b8e4170d",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
@@ -1589,8 +1589,8 @@
     },
     "widgets/radio_model_picker.dart": {
       "path": "widgets/radio_model_picker.dart",
-      "mtime_ns": 1797873142303499999,
-      "hash": "37b813109617023939e878b6fce8facd8011ec5108ebb51f428acac4582f6528",
+      "mtime_ns": 1798032794043007510,
+      "hash": "8296831309b9e0c50026e48ee0d683936de987f5cce95ab961e82148b7bae5c0",
       "concept_ids": [
         "widgets/radio_model_picker",
         "widgets/radio_model_picker/VendorModels",
@@ -12870,5 +12870,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-21T17:12:23Z"
+  "generated_at": "2026-12-23T13:33:20Z"
 }

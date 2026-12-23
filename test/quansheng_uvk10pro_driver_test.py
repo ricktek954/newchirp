@@ -192,7 +192,8 @@ class UVK10ProTest(unittest.TestCase):
     def test_write_follows_cps_write_channel(self):
         self.assertFalse(getattr(self.radio_class, "NEWCHIRP_WRITE_DISABLED",
                                  False))
-        self.assertTrue(self.radio_class.get_prompts().experimental)
+        # Graduated 2026-12-22 (UID 1660): no experimental warning.
+        self.assertFalse(self.radio_class.get_prompts().experimental)
         radio = self._read(FakeK10())
         mem = radio.get_memory(10)
         mem.name = "PMR 2"

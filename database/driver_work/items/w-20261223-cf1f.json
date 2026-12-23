@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-23 13:33:34",
+  "kind": "enhancement",
+  "manufacturer": "Abbree",
+  "model": "AR8118",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID-1655",
+  "status": "open",
+  "summary": "Owner asked for a settings tab like the UV-5R's (UID 1655). Driver exposes channels only (has_settings False); settings live at 0xB000+ per docs/ABBREE_AR8118_PROTOCOL.md",
+  "title": "AR-8118 radio settings page",
+  "uid": "w-20261223-cf1f"
+}

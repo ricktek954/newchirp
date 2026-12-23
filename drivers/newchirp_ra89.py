@@ -9,8 +9,11 @@
 
 The transport, flow-control setup, session state, block framing, and memory
 layout in this module were recovered from Retevis RA89 Programming Software
-V1.08. The upstream CHIRP RA89 profile was used only to compare field
-semantics after the OEM artifacts had been decoded.
+V1.08. The session start (identify retries, no baud command, reply-header
+sync) follows the newer Retevis CPS Client V1.4.7 (``CpsHelper.Spec.RA89Cps``),
+which Retevis now lists as the RA89 programming software. The upstream CHIRP
+RA89 profile was used only to compare field semantics and as hardware
+evidence that identify followed directly by E2 reads an RA89.
 """
 
 import logging
@@ -54,6 +57,7 @@ HANDSHAKE_RESPONSE = b"\xFE\xFE\xEF\xEE\xE1UV99"
 AUTH_COMMAND = b"\xFE\xFE\xEE\xEF\xE7"
 AUTH_RESPONSE_CODE = b"3435"
 OPEN_PASSWORD = b"FFFFFFFF"
+# V1.08 baud command. Never sent: see _start_session (mailbox UID 1669).
 SET_BAUD = b"\xFE\xFE\xEE\xEF\xE6UV99\x04\xFD"
 ENTER_READ = b"\xFE\xFE\xEE\xEF\xE2UV99\xFD"
 ENTER_WRITE = b"\xFE\xFE\xEE\xEF\xE3UV99\xFD"
@@ -64,6 +68,18 @@ READ_RESPONSE = b"\xFE\xFE\xEF\xEE\xE4"
 WRITE_COMMAND = b"\xFE\xFE\xEE\xEF\xE4"
 COMMAND_ACK = b"\xFE\xFE\xEF\xEE\xE6\x00\xFD"
 COMMAND_TIMEOUT = 3.0
+RESPONSE_HEADER = b"\xFE\xFE\xEF\xEE"
+HANDSHAKE_RESPONSE_SIZE = 36
+# Retevis CPS V1.4.7 resends identify up to 15 times in 400 ms windows
+# (about 6 s). NewChirp uses six 1 s windows: the same total, with more
+# room for slow USB-serial adapters.
+HANDSHAKE_ATTEMPTS = 6
+HANDSHAKE_TIMEOUT = 1.0
+HANDSHAKE_RETRY_DELAY = 0.1
+POST_IDENTIFY_SETTLE = 0.05
+# Read requests change nothing in the radio, so an unanswered one is
+# resent (the CPS resends every request). Writes are never resent.
+READ_ATTEMPTS = 3
 
 POWER_LEVELS = [
     chirp_common.PowerLevel("High", watts=5.0),
@@ -141,13 +157,38 @@ def _reset_input(pipe):
         reset()
 
 
-def _read_exact(pipe, count, context, timeout=COMMAND_TIMEOUT):
+def _read_exact(pipe, count, context, timeout=None):
+    """Read one ``count``-byte reply that starts with the radio header.
+
+    Bytes before ``FE FE EF EE`` are discarded, as the Retevis CPS V1.4.7
+    receive handler does, so a stray byte from opening the port cannot
+    shift every later frame.
+    """
+    if timeout is None:
+        timeout = COMMAND_TIMEOUT
     data = bytearray()
     deadline = time.monotonic() + timeout
     while len(data) < count and time.monotonic() < deadline:
         chunk = pipe.read(count - len(data))
         if chunk:
             data.extend(chunk)
+            start = data.find(RESPONSE_HEADER)
+            if start > 0:
+                LOG.debug(
+                    "RA89 discarded %i bytes before a reply: %s",
+                    start,
+                    bytes(data[:start]).hex(),
+                )
+                del data[:start]
+            elif start < 0 and len(data) >= len(RESPONSE_HEADER):
+                # Keep a possible partial header at the end.
+                keep = len(RESPONSE_HEADER) - 1
+                LOG.debug(
+                    "RA89 discarded %i bytes without a reply header: %s",
+                    len(data) - keep,
+                    bytes(data[:-keep]).hex(),
+                )
+                del data[:-keep]
         else:
             time.sleep(0.01)
     if len(data) != count:
@@ -172,23 +213,63 @@ def _send_ack_command(pipe, command, context):
     _expect_ack(pipe, context)
 
 
+def _identify(pipe):
+    """Send the UV99 identify frame until the radio answers.
+
+    Retevis CPS V1.4.7 (``RA89Cps.SendPageData``) resends the identify
+    frame up to 15 times, clearing its receive buffer each time. A single
+    unanswered frame (mailbox UIDs 1668 and 1674, NewChirp 1.0.99) is
+    therefore not proof that the radio is silent. Between attempts the
+    driver also sends the end-session frame, as CHIRP does after a failed
+    identify, so a radio left in programming mode by an aborted session
+    returns to normal and can answer the next identify.
+    """
+    last_error = None
+    for attempt in range(1, HANDSHAKE_ATTEMPTS + 1):
+        _reset_input(pipe)
+        pipe.write(HANDSHAKE)
+        try:
+            return _read_exact(
+                pipe,
+                HANDSHAKE_RESPONSE_SIZE,
+                "starting the RA89 session",
+                timeout=HANDSHAKE_TIMEOUT,
+            )
+        except errors.RadioNoResponse as exc:
+            last_error = exc
+            LOG.debug(
+                "RA89 identify attempt %i of %i got no reply: %s",
+                attempt,
+                HANDSHAKE_ATTEMPTS,
+                exc,
+            )
+        if attempt < HANDSHAKE_ATTEMPTS:
+            pipe.write(EXIT_SESSION)
+            time.sleep(HANDSHAKE_RETRY_DELAY)
+    raise errors.RadioNoResponse(
+        "%s (no reply to %i identify attempts; check that the radio is on, "
+        "the cable plug is fully seated and the right port is selected)"
+        % (last_error, HANDSHAKE_ATTEMPTS)
+    )
+
+
 def _start_session(radio):
     pipe = radio.pipe
     old_timeout = getattr(pipe, "timeout", None)
     old_baud = getattr(pipe, "baudrate", None)
     pipe.baudrate = BAUD_RATE
     pipe.timeout = 0.25
+    radio._ra89_old_timeout = old_timeout
+    radio._ra89_old_baud = old_baud
+    radio._ra89_identified = False
     _reset_input(pipe)
 
-    # The CPS waits 500 ms after opening the port. The RA89 firmware otherwise
-    # misses the first frame on some USB-serial cables.
+    # The V1.08 CPS waits 500 ms after opening the port (V1.4.7 waits
+    # 100 ms). The RA89 firmware otherwise misses the first frame on some
+    # USB-serial cables.
     time.sleep(0.5)
-    pipe.write(HANDSHAKE)
-    response = _read_exact(
-        pipe,
-        36,
-        "starting the RA89 session",
-    )
+    response = _identify(pipe)
+    radio._ra89_identified = True
     if not response.startswith(HANDSHAKE_RESPONSE) or not response.endswith(
         b"\xFD"
     ):
@@ -196,9 +277,9 @@ def _start_session(radio):
             "Unexpected RA89 handshake response: %s" % response.hex()
         )
 
-    # This four-character field is captured by the OEM receive path. When it
-    # is 3435, the CPS performs the E7 programming-code exchange before the
-    # baud-rate command. FFFFFFFF selects the no-code path in the OEM dialog.
+    # This four-character field is captured by the V1.08 receive path. When
+    # it is 3435, that CPS performs the E7 programming-code exchange before
+    # read/write mode. FFFFFFFF selects the no-code path in the OEM dialog.
     response_code = response[-14:-10]
     if response_code == AUTH_RESPONSE_CODE:
         _send_ack_command(
@@ -207,40 +288,69 @@ def _start_session(radio):
             "opening the programming code stage",
         )
 
-    _send_ack_command(
-        pipe,
-        SET_BAUD,
-        "selecting 57600 baud",
-    )
-    pipe.baudrate = BAUD_RATE
-    radio._ra89_old_timeout = old_timeout
-    radio._ra89_old_baud = old_baud
+    # No E6 baud command. The radio already talks at 57,600 baud, and the
+    # V1.08 E6 frame went unanswered on a real RA89 (mailbox UID 1669:
+    # 36-byte identify reply in 0.02 s, then 0 of 7 bytes to E6). Retevis
+    # CPS V1.4.7, CHIRP's th_uv88 RA89 class and the NewChirp Web
+    # Programmer (which read an RA89 in mailbox UID 1396) all go straight
+    # from identify to E2/E3.
+    #
+    # Let a late duplicate identify reply land, then drop it so it cannot
+    # be taken for the mode acknowledgement.
+    time.sleep(POST_IDENTIFY_SETTLE)
+    _reset_input(pipe)
+
+
+def _restore_line(radio):
+    pipe = radio.pipe
+    old_timeout = getattr(radio, "_ra89_old_timeout", None)
+    old_baud = getattr(radio, "_ra89_old_baud", None)
+    if old_timeout is not None:
+        pipe.timeout = old_timeout
+    if old_baud is not None:
+        pipe.baudrate = old_baud
 
 
 def _exit_session(radio):
+    """End the session; always runs, also when the session start failed.
+
+    In NewChirp 1.0.99 and earlier a failure after identify (the unanswered E6 in mailbox
+    UID 1669) skipped the end-session frame and could leave the radio in
+    programming mode for the next attempt.
+    """
     pipe = radio.pipe
     try:
         pipe.write(EXIT_SESSION)
-        _expect_ack(pipe, "ending the session")
+        if getattr(radio, "_ra89_identified", False):
+            _expect_ack(pipe, "ending the session")
     except Exception as exc:
         LOG.debug("RA89 exit acknowledgement was not received: %s", exc)
     finally:
-        old_timeout = getattr(radio, "_ra89_old_timeout", None)
-        old_baud = getattr(radio, "_ra89_old_baud", None)
-        if old_timeout is not None:
-            pipe.timeout = old_timeout
-        if old_baud is not None:
-            pipe.baudrate = old_baud
+        _restore_line(radio)
 
 
 def _read_block(radio, address, requested):
     pipe = radio.pipe
-    pipe.write(make_read_frame(address, requested))
-    response = _read_exact(
-        pipe,
-        requested + 13,
-        "reading 0x%04X" % address,
-    )
+    for attempt in range(1, READ_ATTEMPTS + 1):
+        pipe.write(make_read_frame(address, requested))
+        try:
+            response = _read_exact(
+                pipe,
+                requested + 13,
+                "reading 0x%04X" % address,
+            )
+            break
+        except errors.RadioNoResponse as exc:
+            if attempt == READ_ATTEMPTS:
+                raise
+            LOG.debug(
+                "RA89 read of 0x%04X attempt %i got no full reply: %s",
+                address,
+                attempt,
+                exc,
+            )
+            time.sleep(HANDSHAKE_RETRY_DELAY)
+            _reset_input(pipe)
     if response[:5] != READ_RESPONSE:
         raise errors.RadioError(
             "Malformed RA89 response marker for 0x%04X: %s"
@@ -282,8 +392,8 @@ def _read_block(radio, address, requested):
 
 
 def _download(radio):
-    _start_session(radio)
     try:
+        _start_session(radio)
         _send_ack_command(
             radio.pipe,
             ENTER_READ,
@@ -316,8 +426,8 @@ def _write_block(radio, address, data):
 
 
 def _upload(radio):
-    _start_session(radio)
     try:
+        _start_session(radio)
         _send_ack_command(
             radio.pipe,
             ENTER_WRITE,

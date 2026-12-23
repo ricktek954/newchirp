@@ -1,0 +1,8 @@
+{
+  "aliases": "IC-7610,IC-9700,IC-7100",
+  "created_at": "2026-12-23 13:54:25",
+  "driver_path": "drivers/newchirp_icomciv_skip_compat.py",
+  "manufacturer": "Icom",
+  "model": "IC-7300",
+  "notes": ""
+}
