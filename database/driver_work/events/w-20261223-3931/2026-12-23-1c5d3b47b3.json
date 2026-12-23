@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-23 18:58:17",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:c8d39e881",
+  "item": "w-20261223-3931",
+  "occurred_at": "2026-12-23",
+  "summary": "AppContainer launcher, bridge serial-handle shim and Dart wiring committed; macOS: 1241 Python + 322 Flutter tests pass, analyze clean. NOT yet run on Windows: needs --self-test, a module load and a physical-radio read there before release."
+}
