@@ -298,6 +298,21 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.100` is uploaded from source commit `e0ddcf97a` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.99 (offline-tested only unless noted): Quansheng
+  UV-K10 Pro leaves Experimental (owner hardware confirmation, UID 1660);
+  RA89 skips the unanswered V1.08 E6 frame and retries identify; Icom CI-V
+  (IC-7300 and siblings) no longer abort on Skip channels; GA-510 V2
+  accepts 0x57-framed read replies; FT-70D squelch/step tables; new
+  Radioddity TRIVOX model; new read-only Baofeng/Abbree AR-152 Pro.
+  Windows-only: bundle fails without libusb-1.0.dll (MD-UV380). Verification:
+  analyzer clean; 318 Flutter and 1232 Python tests pass; embedded
+  `1.0.100` / `100`; `check_bundle_drivers.py -B` ok on arm64 and x64 (96
+  NewChirp IDs, 77 vendors, 685 models); Gatekeeper accepted; notarization
+  `5ab367fd-f4db-4137-9108-71cc90861d48`; local and server SHA-256
+  `9dcb9adc54d29d1e2e48986b1fe720628f932a61607b7ea6fc1c0a3ba7d4013e`
+  (84,203,510 bytes). Windows and Linux 1.0.100 are built on their own hosts.
 - macOS `1.0.99` is uploaded from source commit `3788c4598` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.98 (offline-tested only): Moonraker Metis write
