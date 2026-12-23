@@ -8,6 +8,28 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.100` is live from source commit `f5699c728`. Since `1.0.99`
+  it adds the experimental TYT TH-8600 driver; channel sorting by name or
+  frequency; IC-41S scan groups, UV-K10 Pro 6.25 kHz, and NFM defaults for
+  new channels; TK-x80 invalid-table write refusal; repeater-name shortening;
+  official AnyTone AT-778UV/AT-779UV variant names; and the shared `1.0.100`
+  version bump. Verification: analyzer clean; all 318 Flutter tests passed in
+  a full serial run with the bundled Python 3.13 runtime; 1232 bundled Python
+  tests passed with five fixture-dependent skips; Ubuntu 20.04 ABI maximum
+  GLIBC `2.18`; the bundle-driver gate loaded 685 models across 77 vendors
+  with zero problems and preserved all 96 NewChirp IDs; all four packages
+  embed version `1.0.100` and CHIRP `f28d9202`, contain Python `3.13.15`,
+  `libusb-1.0.so.0`, 106 driver modules in the dedicated folder, no NewChirp
+  modules under `chirp/drivers`, no bytecode caches, and no GLVND/EGL/GLES
+  loaders; DEB, RPM, and AppImage Xvfb smoke tests and AppImage host launches
+  under Wayland and X11 passed; local, server, and public SHA-256 values
+  matched; production secrets passed before and after upload; all public
+  downloads returned HTTP 200; and the Linux platform manifest reports
+  `1.0.100`. Package SHA-256 values:
+  `1d046be63cf15b048afd4c4fbcdb5cbfeb3f047a7c441ae832fa6687233ed3b9`,
+  `abe05d7f9f405f3b5f204b3459dff8fcc801f0ec2d40b5b74456bc2de62562b4`,
+  `40dc7774c74e579ee541ace3cef7fae4b042875ba376c63cb95cb0febaeda825`,
+  and `dd752e5d35faff931b8b0349af1ca743d14f7c1ccc9b090250b191b93c1e18f6`.
 - Linux `1.0.99` is live from source commit `17d49a380`. Since `1.0.98`
   it re-reads IC-7100 cut-off memory records instead of using them for
   writes, reads RT-950 Pro channels back after a stock write, and handles
@@ -2909,6 +2931,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.100` artifact source commit: `f5699c728`
 - Linux `1.0.99` artifact source commit: `17d49a380`
 - Linux `1.0.98` artifact source commit: `47efc2bb4`
 - Linux `1.0.97` artifact source commit: `8afa979b9`
@@ -2942,7 +2965,7 @@ Session tools:
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
 - Checked-out source version: `1.0.100+100` (macOS `1.0.99`; Windows
-  `1.0.99`; Linux `1.0.99`)
+  `1.0.99`; Linux `1.0.100`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -2958,7 +2981,7 @@ Latest public artifacts reported by
 |---|---:|
 | macOS | 1.0.99 |
 | Windows | 1.0.99 |
-| Linux | 1.0.99 |
+| Linux | 1.0.100 |
 
 Windows `1.0.99` artifact:
 
