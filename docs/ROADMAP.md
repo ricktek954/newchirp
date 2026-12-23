@@ -96,6 +96,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179803762833.85696.2785376350357706448@newchirp.net>`
 - **2026-12-23** NewChirp Desktop (#w-20261223-4184, enhancement, open): Told reporter the RepeaterBook name truncation fix is on the list
   Ref: `mail:<179803763553.85696.18132582219529824351@newchirp.net>`
+- **2026-12-23** NewChirp Windows desktop (#w-20261223-3931, enhancement, fix_committed): Forum reply: Windows module loading is on the list; will post in the thread when a build includes it. Also asked where the RT-1000 Pro module came from.
+  Ref: `forum:topic/111`
 - **2026-12-23** Quansheng UV-K10 Pro (#w-20261223-023b, enhancement, open): Told reporter F4HWN v8 support for the UV-K10 Pro is on the list (UIDs 1660/1671)
   Ref: `mail:<179803762992.85696.6410249620555477393@newchirp.net>`
 
