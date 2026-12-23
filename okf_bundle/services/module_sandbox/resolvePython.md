@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:17:56Z"
+timestamp: "2026-12-23T18:52:40Z"
 concept_id: services/module_sandbox/resolvePython
 language: dart
 ---
@@ -31,7 +31,7 @@ Future_resolvePython_resolvePython
 Full path of the Python to run ("python3" is looked up with `which`).
 
 ## Source
-Lines 633–633 in `services/module_sandbox.dart`
+Lines 798–798 in `services/module_sandbox.dart`
 
 ## Relationships
 

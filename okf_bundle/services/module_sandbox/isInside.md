@@ -10,7 +10,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:17:56Z"
+timestamp: "2026-12-23T18:52:40Z"
 concept_id: services/module_sandbox/isInside
 language: dart
 ---
@@ -24,7 +24,7 @@ bool_isInside(String path, Set<String> roots)
 ```
 
 ## Source
-Lines 710–710 in `services/module_sandbox.dart`
+Lines 890–890 in `services/module_sandbox.dart`
 
 ## Relationships
 

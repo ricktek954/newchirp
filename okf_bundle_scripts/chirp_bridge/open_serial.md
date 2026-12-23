@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T13:35:26Z"
+timestamp: "2026-12-23T18:51:20Z"
 concept_id: chirp_bridge/open_serial
 language: python
 ---
@@ -31,7 +31,7 @@ def open_serial(radio_class, port)
 | `port` | `—` | `—` |
 
 ## Source
-Lines 2539–2578 in `chirp_bridge.py`
+Lines 2607–2646 in `chirp_bridge.py`
 
 ## Relationships
 

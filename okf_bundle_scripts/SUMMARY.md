@@ -1,28 +1,28 @@
 ---
-description: 'Top-level OKF summary: 286 concepts across 14 domains and 14 modules'
+description: 'Top-level OKF summary: 309 concepts across 15 domains and 15 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-23T13:35:27Z'
+timestamp: '2026-12-23T18:58:03Z'
 title: okf_bundle_scripts — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle_scripts — Knowledge Summary
 
-> OKF v0.2 bundle | 286 concepts | 14 domains | 14 modules
+> OKF v0.2 bundle | 309 concepts | 15 domains | 15 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 257 |
-| Class | 15 |
-| Module | 14 |
+| Function | 278 |
+| Class | 16 |
+| Module | 15 |
 
 | Language | Concepts |
 |----------|----------|
-| python | 286 |
+| python | 309 |
 
 ## Domain Map
 
@@ -48,9 +48,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 
 - [check_website_catalog](check_website_catalog/index.md) (13 concepts) — Check that every radio a NewChirp driver registers is on the website list.
 
-### [chirp_bridge.py](chirp_bridge.py/index.md) — 116 concepts
+### [chirp_bridge.py](chirp_bridge.py/index.md) — 118 concepts
 
-- [chirp_bridge](chirp_bridge/index.md) (116 concepts) — Small JSON boundary between NewChirp and the audited CHIRP driver tree.
+- [chirp_bridge](chirp_bridge/index.md) (118 concepts) — Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 
 ### [driver_work.py](driver_work.py/index.md) — 32 concepts
 
@@ -80,6 +80,10 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 
 - [newchirp_usb_dfu](newchirp_usb_dfu/index.md) (28 concepts) — Minimal libusb DFU transport used by experimental STM32 radios.
 
+### [newchirp_win_sandbox.py](newchirp_win_sandbox.py/index.md) — 21 concepts
+
+- [newchirp_win_sandbox](newchirp_win_sandbox/index.md) (21 concepts) — Run the CHIRP bridge inside a Windows AppContainer for a user module.
+
 ### [upstream_review.py](upstream_review.py/index.md) — 21 concepts
 
 - [upstream_review](upstream_review/index.md) (21 concepts) — Review upstream CHIRP changes against NewChirp's pinned commit.
@@ -90,26 +94,26 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 
 | Concept | Type | Module | Description |
 |---------|------|--------|-------------|
+| [adopt_sandbox_serial_handle](/chirp_bridge/adopt_sandbox_serial_handle.md) | Function | `chirp_bridge.py` | Inside the Windows module sandbox, open the port from an inh… |
 | [preserve_unloadable_settings](/chirp_bridge/preserve_unloadable_settings.md) | Function | `chirp_bridge.py` | Write back settings CHIRP could not load exactly as the radi… |
-| [reported_model_choice](/chirp_bridge/reported_model_choice.md) | Function | `chirp_bridge.py` | Return (vendor, model) when a driver's ID check names a sibl… |
 | [live_models_by_vendor](/chirp_bridge/live_models_by_vendor.md) | Function | `chirp_bridge.py` | Return selectable serial/transport radios, excluding file-on… |
+| [reported_model_choice](/chirp_bridge/reported_model_choice.md) | Function | `chirp_bridge.py` | Return (vendor, model) when a driver's ID check names a sibl… |
 | [set_memory_with_extras](/chirp_bridge/set_memory_with_extras.md) | Function | `chirp_bridge.py` | Write a channel and persist fields CHIRP stores outside radi… |
 | [website_catalog_from_models](/check_website_catalog/website_catalog_from_models.md) | Function | `check_website_catalog.py` | Index {vendor: [website model names]} by name and experiment… |
-| [external_memory_owner](/chirp_bridge/external_memory_owner.md) | Function | `chirp_bridge.py` | Return the object that loads and stores a channel's metadata… |
-| [memory_with_extras](/chirp_bridge/memory_with_extras.md) | Function | `chirp_bridge.py` | Load a channel plus CHIRP's metadata-backed fields such as c… |
-| [extra_field_doc](/chirp_bridge/extra_field_doc.md) | Function | `chirp_bridge.py` | Return CHIRP's documentation or a concise fallback for commo… |
 | [apply_json](/chirp_bridge/apply_json.md) | Function | `chirp_bridge.py` | Apply a channel's JSON fields to a memory; return the locked… |
+| [external_memory_owner](/chirp_bridge/external_memory_owner.md) | Function | `chirp_bridge.py` | Return the object that loads and stores a channel's metadata… |
+| [extra_field_doc](/chirp_bridge/extra_field_doc.md) | Function | `chirp_bridge.py` | Return CHIRP's documentation or a concise fallback for commo… |
+| [memory_with_extras](/chirp_bridge/memory_with_extras.md) | Function | `chirp_bridge.py` | Load a channel plus CHIRP's metadata-backed fields such as c… |
 | [prepare_upload_channels](/chirp_bridge/prepare_upload_channels.md) | Function | `chirp_bridge.py` | Validate and apply imported channels without touching invali… |
 | [website_catalog](/check_website_catalog/website_catalog.md) | Function | `check_website_catalog.py` | Return {vendor_lower: {model name: experimental}} from the w… |
 | [website_entry](/check_website_catalog/website_entry.md) | Function | `check_website_catalog.py` | Return (name, experimental) for the radio's website entry, o… |
-| [emit_progress](/chirp_bridge/emit_progress.md) | Function | `chirp_bridge.py` | Send structured transfer progress without touching the JSON … |
 | [download_decode_error_message](/chirp_bridge/download_decode_error_message.md) | Function | `chirp_bridge.py` | Explain a post-download map failure without losing the saved… |
-| [uvk5_firmware_from_hello](/chirp_bridge/uvk5_firmware_from_hello.md) | Function | `chirp_bridge.py` | Decode the UV-K5 hello reply without trusting non-printable … |
-| [radio_firmware](/chirp_bridge/radio_firmware.md) | Function | `chirp_bridge.py` | Return the best available firmware identity from a radio or … |
-| [status_progress](/chirp_bridge/status_progress.md) | Function | `chirp_bridge.py` | Translate a CHIRP Status message into a structured progress … |
-| [_allow_driver_specific_modes](/chirp_bridge/allow_driver_specific_modes.md) | Function | `chirp_bridge.py` | Permit declared radio modes rejected by CHIRP's shared memor… |
+| [emit_progress](/chirp_bridge/emit_progress.md) | Function | `chirp_bridge.py` | Send structured transfer progress without touching the JSON … |
+| [environment_block](/newchirp_win_sandbox/environment_block.md) | Function | `newchirp_win_sandbox.py` | CREATE_UNICODE_ENVIRONMENT block: sorted NAME=value, NUL-sep… |
+| [TracedSerial](/chirp_bridge/TracedSerial.md) | Class | `chirp_bridge.py` | Delegate a serial port while recording sanitized CAT transac… |
 | [alias_models](/chirp_bridge/alias_models.md) | Function | `chirp_bridge.py` | Rebadged radios CHIRP lists as aliases, mapped to their driv… |
-| [memory_with_new_extras](/chirp_bridge/memory_with_new_extras.md) | Function | `chirp_bridge.py` | Reload a slot after giving it the incoming channel's basic f… |
+| [_allow_driver_specific_modes](/chirp_bridge/allow_driver_specific_modes.md) | Function | `chirp_bridge.py` | Permit declared radio modes rejected by CHIRP's shared memor… |
+| [_live_readback](/chirp_bridge/live_readback.md) | Function | `chirp_bridge.py` | Read a written channel back, retrying a mismatch or a failed… |
 
 ## Usage with OpenCode
 

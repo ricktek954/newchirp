@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:17:56Z"
+timestamp: "2026-12-23T18:52:40Z"
 concept_id: services/module_sandbox/add
 language: dart
 ---
@@ -31,7 +31,7 @@ voidadd(String path)
 Adds a folder (and its symlink target) once; ignores "" and "/".
 
 ## Source
-Lines 661–661 in `services/module_sandbox.dart`
+Lines 832–832 in `services/module_sandbox.dart`
 
 ## Relationships
 

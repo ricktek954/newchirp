@@ -1119,6 +1119,12 @@ class RadioBridge {
           bridge: script,
           modulePath: _loadedModulePath!,
           arguments: arguments,
+          windowsLauncher: Platform.isWindows
+              ? File(
+                  '${runtime.path}${Platform.pathSeparator}'
+                  'newchirp_win_sandbox.py',
+                ).path
+              : null,
         );
         process = await Process.start(
           launch.executable,
@@ -1261,6 +1267,13 @@ class RadioBridge {
     final usbHid = File('${runtime.path}/newchirp_usb_hid.py');
     final usbHidData = await _loadAssetBytes('scripts/newchirp_usb_hid.py');
     await usbHid.writeAsBytes(usbHidData, flush: true);
+    if (Platform.isWindows) {
+      final sandbox = File('${runtime.path}/newchirp_win_sandbox.py');
+      final sandboxData = await _loadAssetBytes(
+        'scripts/newchirp_win_sandbox.py',
+      );
+      await sandbox.writeAsBytes(sandboxData, flush: true);
+    }
     return file.path;
   }
 

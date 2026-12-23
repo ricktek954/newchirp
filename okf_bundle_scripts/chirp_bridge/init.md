@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T13:35:26Z"
+timestamp: "2026-12-23T18:51:20Z"
 concept_id: chirp_bridge/init
 language: python
 ---
@@ -33,7 +33,7 @@ def __init__(self, parent, index)
 | `index` | `—` | `—` |
 
 ## Source
-Lines 1509–1511 in `chirp_bridge.py`
+Lines 1577–1579 in `chirp_bridge.py`
 
 ## Relationships
 

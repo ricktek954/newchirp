@@ -8,12 +8,8 @@ import 'chirp_test_source.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('windows and other systems refuse a module sandbox', () {
-    expect(
-      moduleSandboxRefusal(SandboxPlatform.windows),
-      'NewChirp cannot load a CHIRP module on Windows because it cannot run '
-      'that module in a sandbox yet.',
-    );
+  test('only systems without a sandbox refuse a module', () {
+    expect(moduleSandboxRefusal(SandboxPlatform.windows), isNull);
     expect(
       moduleSandboxRefusal(SandboxPlatform.other),
       contains('cannot run that module in a sandbox'),
@@ -21,7 +17,7 @@ void main() {
     expect(moduleSandboxRefusal(SandboxPlatform.macos), isNull);
     expect(moduleSandboxRefusal(SandboxPlatform.linux), isNull);
     expect(moduleSandboxBubblewrapMessage, contains('bubblewrap'));
-    expect(canLoadChirpModules(SandboxPlatform.windows), isFalse);
+    expect(canLoadChirpModules(SandboxPlatform.windows), isTrue);
     expect(canLoadChirpModules(SandboxPlatform.other), isFalse);
     expect(canLoadChirpModules(SandboxPlatform.macos), isTrue);
     expect(canLoadChirpModules(SandboxPlatform.linux), isTrue);
@@ -61,7 +57,130 @@ void main() {
     expect(isSafeSerialPort(SandboxPlatform.linux, '/dev/ttyUSB0'), isTrue);
     expect(isSafeSerialPort(SandboxPlatform.linux, '/dev/ttyACM1'), isTrue);
     expect(isSafeSerialPort(SandboxPlatform.linux, '/dev/sda'), isFalse);
-    expect(isSafeSerialPort(SandboxPlatform.windows, r'COM3'), isFalse);
+    expect(isSafeSerialPort(SandboxPlatform.windows, 'COM3'), isTrue);
+    expect(isSafeSerialPort(SandboxPlatform.windows, 'COM123'), isTrue);
+    expect(isSafeSerialPort(SandboxPlatform.windows, 'COM0'), isFalse);
+    expect(isSafeSerialPort(SandboxPlatform.windows, r'\\.\COM3'), isFalse);
+    expect(isSafeSerialPort(SandboxPlatform.windows, 'LPT1'), isFalse);
+    expect(isSafeSerialPort(SandboxPlatform.windows, 'COM3:'), isFalse);
+  });
+
+  test('Windows sandbox paths reject anything but plain drive paths', () {
+    expect(
+      isSafeWindowsSandboxPath(r'C:\Users\r\AppData\Local\Temp\x'),
+      isTrue,
+    );
+    expect(isSafeWindowsSandboxPath(r'C:\'), isFalse);
+    expect(isSafeWindowsSandboxPath(r'C:'), isFalse);
+    expect(isSafeWindowsSandboxPath(r'relative\path'), isFalse);
+    expect(isSafeWindowsSandboxPath(r'\\server\share\x'), isFalse);
+    expect(isSafeWindowsSandboxPath(r'\\?\C:\x'), isFalse);
+    expect(isSafeWindowsSandboxPath(r'C:\tmp\..\Users'), isFalse);
+    expect(isSafeWindowsSandboxPath(r'C:\tmp\.\x'), isFalse);
+    expect(isSafeWindowsSandboxPath(r'C:\tmp\\x'), isFalse);
+    expect(isSafeWindowsSandboxPath(r'C:\tmp/x'), isFalse);
+    expect(isSafeWindowsSandboxPath('C:\\tmp\\a"b'), isFalse);
+    expect(isSafeWindowsSandboxPath('C:\\tmp\\a\nb'), isFalse);
+    expect(isSafeWindowsSandboxPath(r'C:\tmp\a|b'), isFalse);
+    expect(
+      windowsSeparators('C:\\run/chirp_bridge.py'),
+      r'C:\run\chirp_bridge.py',
+    );
+  });
+
+  test('Windows profile folder and its parents are never shared', () {
+    const profile = r'C:\Users\Randy';
+    expect(windowsRootExposesProfile(r'C:\Users\Randy', profile), isTrue);
+    expect(windowsRootExposesProfile(r'c:\users', profile), isTrue);
+    expect(
+      windowsRootExposesProfile(
+        r'C:\Users\Randy\AppData\Local\Temp\run',
+        profile,
+      ),
+      isFalse,
+    );
+    expect(windowsRootExposesProfile(r'C:\Users\RandyX', profile), isFalse);
+    expect(
+      windowsRootExposesProfile(r'C:\Program Files\NewChirp', profile),
+      isFalse,
+    );
+    expect(
+      () => windowsSandboxArguments(
+        launcher: r'C:\run\newchirp_win_sandbox.py',
+        workDir: r'C:\Temp\newchirp-module-1',
+        python: r'C:\Program Files\NewChirp\python\python.exe',
+        readRoots: [r'C:\Users'],
+        readOnlyFiles: const [],
+        readWriteFiles: const [],
+        serialPort: null,
+        pythonArguments: const [],
+        profile: profile,
+      ),
+      throwsA(isA<ModuleSandboxException>()),
+    );
+  });
+
+  test('Windows launcher arguments grant only the listed paths', () {
+    final args = windowsSandboxArguments(
+      launcher: r'C:\Temp\newchirp-run-1\newchirp_win_sandbox.py',
+      workDir: r'C:\Temp\newchirp-module-1',
+      python: r'C:\Program Files\NewChirp\python\python.exe',
+      readRoots: [
+        r'C:\Program Files\NewChirp\python',
+        r'C:\Program Files\NewChirp\chirp',
+        r'C:\Program Files\NewChirp\python',
+      ],
+      readOnlyFiles: [r'C:\Temp\newchirp-run-1\channels.json'],
+      readWriteFiles: [r'C:\Temp\newchirp-run-1\radio.img'],
+      serialPort: 'COM4',
+      pythonArguments: [r'C:\Temp\newchirp-run-1\chirp_bridge.py', 'download'],
+      profile: r'C:\Users\Randy',
+    );
+    expect(args.sublist(0, 5), [
+      '-I',
+      '-B',
+      r'C:\Temp\newchirp-run-1\newchirp_win_sandbox.py',
+      '--work',
+      r'C:\Temp\newchirp-module-1',
+    ]);
+    expect(args.where((a) => a == '--read-root').length, 2);
+    expect(
+      args,
+      containsAllInOrder(['--write-file', r'C:\Temp\newchirp-run-1\radio.img']),
+    );
+    expect(args, containsAllInOrder(['--port', 'COM4', '--']));
+    final separator = args.indexOf('--');
+    expect(args.sublist(separator + 1), [
+      r'C:\Program Files\NewChirp\python\python.exe',
+      r'C:\Temp\newchirp-run-1\chirp_bridge.py',
+      'download',
+    ]);
+    expect(
+      () => windowsSandboxArguments(
+        launcher: r'C:\run\l.py',
+        workDir: r'C:\Temp\w',
+        python: r'C:\p\python.exe',
+        readRoots: const [],
+        readOnlyFiles: const [],
+        readWriteFiles: const [],
+        serialPort: r'\\.\PhysicalDrive0',
+        pythonArguments: const [],
+      ),
+      throwsA(isA<ModuleSandboxException>()),
+    );
+  });
+
+  test('Windows launcher environment drops the user environment', () {
+    final env = windowsLauncherEnvironment(r'C:\Temp\w', {
+      'SystemRoot': r'D:\Windows',
+      'APPDATA': r'C:\Users\Randy\AppData\Roaming',
+      'PYTHONPATH': r'C:\evil',
+    });
+    expect(env['SystemRoot'], r'D:\Windows');
+    expect(env['TEMP'], r'C:\Temp\w');
+    expect(env['PATH'], r'D:\Windows\System32');
+    expect(env.containsKey('APPDATA'), isFalse);
+    expect(env.containsKey('PYTHONPATH'), isFalse);
   });
 
   test('macOS profile blocks home and the network', () {

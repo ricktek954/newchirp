@@ -137,9 +137,12 @@ sandbox that blocks the home folder, other drives, and the network. The module
 can still use the selected radio and the files for this session. A bad module
 can still damage the radio. Only load a module from a source you trust.
 NewChirp does not automatically download, remember, or reload modules after
-the app closes. On Windows, the module action is unavailable because NewChirp
-cannot sandbox it there yet; use the bundled CHIRP drivers instead. On Linux,
-bubblewrap (`bwrap`) must be installed or loading is refused. This feature
+the app closes. On Windows the module runs in an AppContainer started by
+`scripts/newchirp_win_sandbox.py`: no network, no access to the user's files,
+no child processes. Only the selected COM port is passed in, as an open
+handle. Run `python scripts/newchirp_win_sandbox.py --self-test` on Windows to
+check those limits. On Linux, bubblewrap (`bwrap`) must be installed or
+loading is refused. This feature
 loads desktop CHIRP drivers; it does not flash or install radio firmware.
 
 ## Verify and build

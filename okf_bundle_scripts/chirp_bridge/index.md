@@ -32,11 +32,13 @@
 - [_note_serial_activity](note_serial_activity.md) — Bytes moved (or progress was made); record what happens next.
 - [_note_serial_state](note_serial_state.md) — Record what the bridge is doing without counting it as activity.
 - [_prefer_newchirp_drivers](prefer_newchirp_drivers.md)
+- [_sandbox_port_name](sandbox_port_name.md) — COM3 for "COM3", "com3" or "\\.\COM3"; None for anything else.
 - [_selectable_radio](selectable_radio.md)
 - [_subdevice_index](subdevice_index.md) — Position of [radio] among [parent]'s subdevices (0 if not found).
 - [_tone_in_use](tone_in_use.md) — Whether a channel's tone mode uses rtone or ctone (CHIRP rules).
 - [_upstream_driver_modules](upstream_driver_modules.md)
 - [_valid_ctcss](valid_ctcss.md)
+- [adopt_sandbox_serial_handle](adopt_sandbox_serial_handle.md) — Inside the Windows module sandbox, open the port from an inherited handle.
 - [alias_models](alias_models.md) — Rebadged radios CHIRP lists as aliases, mapped to their driver ID.
 - [apply_json](apply_json.md) — Apply a channel's JSON fields to a memory; return the locked fields.
 - [apply_mapping_payload](apply_mapping_payload.md) — Apply bank/zone names and memberships to an already loaded image.

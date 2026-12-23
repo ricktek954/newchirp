@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:17:56Z"
+timestamp: "2026-12-23T18:52:40Z"
 concept_id: services/module_sandbox/mount
 language: dart
 ---
@@ -32,7 +32,7 @@ Bind-mounts [source] at the same path ([mode] = --bind or --ro-bind),
 creating parent folders first; skipped if a parent is already mounted.
 
 ## Source
-Lines 454–454 in `services/module_sandbox.dart`
+Lines 560–560 in `services/module_sandbox.dart`
 
 ## Relationships
 

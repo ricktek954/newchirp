@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:17:56Z"
+timestamp: "2026-12-23T18:52:40Z"
 concept_id: services/module_sandbox/moduleSandboxRefusal
 language: dart
 ---
@@ -30,9 +30,10 @@ StringmoduleSandboxRefusalmoduleSandboxRefusal
 
 A message when this operating system cannot sandbox a module at all.
 Linux bubblewrap is checked separately because the OS itself can do it.
+Windows uses an AppContainer started by scripts/newchirp_win_sandbox.py.
 
 ## Source
-Lines 97–97 in `services/module_sandbox.dart`
+Lines 98–98 in `services/module_sandbox.dart`
 
 ## Relationships
 

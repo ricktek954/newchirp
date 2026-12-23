@@ -8,9 +8,9 @@ const moduleSandboxBubblewrapMessage =
     'NewChirp cannot load a CHIRP module because bubblewrap (bwrap) is not '
     'installed. Install bubblewrap, then try again.';
 
-const _windowsMessage =
-    'NewChirp cannot load a CHIRP module on Windows because it cannot run '
-    'that module in a sandbox yet.';
+const _windowsLauncherMessage =
+    'NewChirp cannot load a CHIRP module because its Windows sandbox helper '
+    'is missing. Reinstall NewChirp using the full official installer.';
 
 const _otherMessage =
     'NewChirp cannot load a CHIRP module on this system because it cannot '
@@ -94,12 +94,12 @@ SandboxPlatform currentSandboxPlatform() {
 
 /// A message when this operating system cannot sandbox a module at all.
 /// Linux bubblewrap is checked separately because the OS itself can do it.
+/// Windows uses an AppContainer started by scripts/newchirp_win_sandbox.py.
 String? moduleSandboxRefusal(SandboxPlatform platform) {
   switch (platform) {
-    case SandboxPlatform.windows:
-      return _windowsMessage;
     case SandboxPlatform.other:
       return _otherMessage;
+    case SandboxPlatform.windows:
     case SandboxPlatform.macos:
     case SandboxPlatform.linux:
       return null;
@@ -177,8 +177,8 @@ bool isSafeAllowRoot(String path, {String? home}) {
 }
 
 /// True for a serial port name of the usual form (/dev/cu.* or /dev/tty.* on macOS,
-/// /dev/ttyUSB0, ttyACM0 or ttyS0 on Linux), so nothing else is passed in as a
-/// "port". Always false where modules can't be sandboxed (Windows).
+/// /dev/ttyUSB0, ttyACM0 or ttyS0 on Linux, COM1..COM999 on Windows), so nothing
+/// else is passed in as a "port". Always false where modules can't be sandboxed.
 bool isSafeSerialPort(SandboxPlatform platform, String port) {
   switch (platform) {
     case SandboxPlatform.macos:
@@ -186,9 +186,114 @@ bool isSafeSerialPort(SandboxPlatform platform, String port) {
     case SandboxPlatform.linux:
       return RegExp(r'^/dev/tty(USB|ACM|S)[0-9]+$').hasMatch(port);
     case SandboxPlatform.windows:
+      return RegExp(r'^COM[1-9][0-9]{0,2}$').hasMatch(port);
     case SandboxPlatform.other:
       return false;
   }
+}
+
+/// True for an absolute Windows drive path (C:\...) that is safe to hand to
+/// the AppContainer launcher: backslashes only, no drive root, UNC or \\?\
+/// prefix, no "." or ".." parts, and none of " * ? < > | or line breaks.
+/// Must match safe_windows_path() in scripts/newchirp_win_sandbox.py.
+bool isSafeWindowsSandboxPath(String path) {
+  if (path.length < 4) return false;
+  if (!RegExp(r'^[A-Za-z]:\\').hasMatch(path)) return false;
+  if (path.contains('/')) return false;
+  const blocked = ['"', '*', '?', '<', '>', '|', '\n', '\r', '\u0000'];
+  for (final token in blocked) {
+    if (path.contains(token)) return false;
+  }
+  final parts = path.substring(3).split('\\');
+  return !parts.any((part) => part.isEmpty || part == '.' || part == '..');
+}
+
+/// [path] with forward slashes turned into backslashes. NewChirp builds some
+/// Windows paths as '${folder.path}/name', which Windows accepts but the
+/// strict sandbox path check does not.
+String windowsSeparators(String path) => path.replaceAll('/', '\\');
+
+/// True when [root] is the user's profile folder or one of its parents, so
+/// granting it to the sandbox would expose the user's own files.
+bool windowsRootExposesProfile(String root, String? profile) {
+  if (profile == null || profile.isEmpty) return false;
+  final r = root.toLowerCase();
+  final p = profile.toLowerCase();
+  return p == r || p.startsWith('$r\\');
+}
+
+/// Arguments for scripts/newchirp_win_sandbox.py: what to grant the
+/// AppContainer, the serial port to open for it, then the helper command.
+/// Unlike macOS and Linux, an AppContainer starts with no file access at all,
+/// so only the listed folders and files become visible.
+List<String> windowsSandboxArguments({
+  required String launcher,
+  required String workDir,
+  required String python,
+  required List<String> readRoots,
+  required List<String> readOnlyFiles,
+  required List<String> readWriteFiles,
+  required String? serialPort,
+  required List<String> pythonArguments,
+  String? profile,
+}) {
+  /// Throws unless [path] is a safe Windows path.
+  void require(String path) {
+    if (!isSafeWindowsSandboxPath(path)) {
+      throw ModuleSandboxException(_unsafePathMessage);
+    }
+  }
+
+  require(launcher);
+  require(workDir);
+  require(python);
+  final args = <String>['-I', '-B', launcher, '--work', workDir];
+  final seenRoots = <String>{};
+  for (final root in readRoots) {
+    require(root);
+    if (windowsRootExposesProfile(root, profile)) {
+      throw ModuleSandboxException(_unsafePathMessage);
+    }
+    if (seenRoots.add(root.toLowerCase())) args.addAll(['--read-root', root]);
+  }
+  final seenFiles = <String>{};
+  for (final path in readOnlyFiles) {
+    require(path);
+    if (seenFiles.add(path.toLowerCase())) args.addAll(['--read-file', path]);
+  }
+  for (final path in readWriteFiles) {
+    require(path);
+    args.addAll(['--write-file', path]);
+  }
+  if (serialPort != null) {
+    if (!isSafeSerialPort(SandboxPlatform.windows, serialPort)) {
+      throw ModuleSandboxException(_serialMessage);
+    }
+    args.addAll(['--port', serialPort]);
+  }
+  args
+    ..add('--')
+    ..add(python)
+    ..addAll(pythonArguments);
+  return args;
+}
+
+/// Environment for the Windows launcher itself (it builds the helper's own).
+Map<String, String> windowsLauncherEnvironment(
+  String workDir,
+  Map<String, String> parent,
+) {
+  final systemRoot =
+      parent['SystemRoot'] ?? parent['SYSTEMROOT'] ?? r'C:\Windows';
+  return {
+    'SystemRoot': systemRoot,
+    'USERPROFILE': ?parent['USERPROFILE'],
+    'TEMP': workDir,
+    'TMP': workDir,
+    'PATH': '$systemRoot\\System32',
+    'PYTHONNOUSERSITE': '1',
+    'PYTHONDONTWRITEBYTECODE': '1',
+  };
 }
 
 /// Environment for the sandboxed helper: home and temp folders point at its
@@ -266,6 +371,7 @@ String macosSeatbeltProfile({
 }) {
   final reads = <String>[];
   final execRoots = <String>[];
+
   /// Allows executing/reading under [path] after checking it is a safe allow-root.
   void addRoot(String path) {
     if (!isSafeAllowRoot(path, home: home)) {
@@ -501,6 +607,7 @@ class ModuleSandbox {
     required String bridge,
     required String modulePath,
     required List<String> arguments,
+    String? windowsLauncher,
   }) async {
     final platform = currentSandboxPlatform();
     final refusal = moduleSandboxRefusal(platform);
@@ -511,6 +618,11 @@ class ModuleSandbox {
     if (platform == SandboxPlatform.macos &&
         !File('/usr/bin/sandbox-exec').existsSync()) {
       throw ModuleSandboxException(_macosToolMessage);
+    }
+
+    if (platform == SandboxPlatform.windows &&
+        (windowsLauncher == null || !File(windowsLauncher).existsSync())) {
+      throw ModuleSandboxException(_windowsLauncherMessage);
     }
 
     final work = await _ensureWork();
@@ -525,6 +637,54 @@ class ModuleSandbox {
     if (files.channels != null) readOnly.add(files.channels!);
     if (files.settings != null) readOnly.add(files.settings!);
     final readWrite = <String>[if (files.image != null) files.image!];
+
+    if (platform == SandboxPlatform.windows) {
+      final profile = Platform.environment['USERPROFILE'];
+      // Like _acceptedRoots on macOS/Linux: a Python root that is a drive or
+      // a parent of the profile (C:\Users) is dropped, never granted.
+      final windowsPythonRoots = pythonRoots
+          .where(
+            (root) =>
+                isSafeWindowsSandboxPath(root) &&
+                !windowsRootExposesProfile(root, profile),
+          )
+          .toList();
+      if (windowsPythonRoots.isEmpty) {
+        throw ModuleSandboxException(_unsafePathMessage);
+      }
+      // The bridge's folder holds this run's materialized helper scripts and
+      // the pyserial wheel; it is a NewChirp temp folder with no user data.
+      return SandboxLaunch(
+        executable: pythonExe,
+        arguments: windowsSandboxArguments(
+          launcher: windowsLauncher!,
+          workDir: work.path,
+          python: pythonExe,
+          readRoots: [
+            ...windowsPythonRoots,
+            windowsSeparators(chirpSource),
+            if (driverDir != null) windowsSeparators(driverDir),
+            File(windowsSeparators(bridge)).parent.path,
+          ],
+          readOnlyFiles: [
+            for (final path in readOnly)
+              if (!windowsSeparators(path).startsWith(work.path))
+                windowsSeparators(path),
+          ],
+          readWriteFiles: [
+            for (final path in readWrite) windowsSeparators(path),
+          ],
+          serialPort: serial,
+          pythonArguments: rewritten,
+          profile: profile,
+        ),
+        environment: windowsLauncherEnvironment(
+          work.path,
+          Platform.environment,
+        ),
+        workingDirectory: work.path,
+      );
+    }
 
     if (platform == SandboxPlatform.macos) {
       final resolvedWork = work.resolveSymbolicLinksSync();
@@ -605,7 +765,10 @@ class ModuleSandbox {
       }
     }
     final home = Platform.environment['HOME'];
-    if (!isSafeAllowRoot(directory.path, home: home)) {
+    final safe = Platform.isWindows
+        ? isSafeWindowsSandboxPath(directory.path)
+        : isSafeAllowRoot(directory.path, home: home);
+    if (!safe) {
       await directory.delete(recursive: true);
       throw ModuleSandboxException(_unsafePathMessage);
     }
@@ -617,7 +780,9 @@ class ModuleSandbox {
   Future<String> _copyModule(Directory work, String modulePath) async {
     final lower = modulePath.toLowerCase();
     final extension = lower.endsWith('.mod') ? 'mod' : 'py';
-    final destination = File('${work.path}/module.$extension');
+    final destination = File(
+      '${work.path}${Platform.pathSeparator}module.$extension',
+    );
     try {
       await File(modulePath).copy(destination.path);
     } on FileSystemException {
@@ -633,15 +798,20 @@ class ModuleSandbox {
   Future<String> _resolvePython(String python) async {
     var candidate = python.trim();
     if (candidate.isEmpty) throw ModuleSandboxException(_pythonMessage);
-    if (!candidate.contains('/')) {
-      final which = await Process.run('which', [candidate]);
+    if (!candidate.contains('/') && !candidate.contains('\\')) {
+      final which = await Process.run(Platform.isWindows ? 'where' : 'which', [
+        candidate,
+      ]);
       if (which.exitCode != 0) throw ModuleSandboxException(_pythonMessage);
       candidate = '${which.stdout}'.trim().split('\n').first.trim();
     }
     final file = File(candidate);
     if (!await file.exists()) throw ModuleSandboxException(_pythonMessage);
     final resolved = file.resolveSymbolicLinksSync();
-    if (!isSafeSandboxPath(resolved)) {
+    final safe = Platform.isWindows
+        ? isSafeWindowsSandboxPath(resolved)
+        : isSafeSandboxPath(resolved);
+    if (!safe) {
       throw ModuleSandboxException(_unsafePathMessage);
     }
     return resolved;
@@ -657,6 +827,7 @@ class ModuleSandbox {
     if (result.exitCode != 0) throw ModuleSandboxException(_pythonMessage);
     final prefix = '${result.stdout}'.trim();
     final roots = <String>[];
+
     /// Adds a folder (and its symlink target) once; ignores "" and "/".
     void add(String path) {
       if (path.isEmpty || path == '/') return;
@@ -682,7 +853,16 @@ class ModuleSandbox {
 
   /// The serial port to expose, or null if none; throws for unexpected names.
   String? _serialPort(SandboxPlatform platform, String? port) {
-    if (port == null || port.isEmpty || !port.startsWith('/')) return null;
+    if (port == null || port.isEmpty) return null;
+    if (platform == SandboxPlatform.windows) {
+      final name = port.toUpperCase();
+      if (!RegExp(r'^COM\d+$').hasMatch(name)) return null;
+      if (!isSafeSerialPort(platform, name)) {
+        throw ModuleSandboxException(_serialMessage);
+      }
+      return name;
+    }
+    if (!port.startsWith('/')) return null;
     if (!isSafeSerialPort(platform, port)) {
       throw ModuleSandboxException(_serialMessage);
     }

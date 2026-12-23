@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:17:56Z"
+timestamp: "2026-12-23T18:52:40Z"
 concept_id: services/module_sandbox/requireRoot
 language: dart
 ---
@@ -31,7 +31,7 @@ voidrequireRoot(String path)
 Throws unless [path] is an acceptable folder to expose.
 
 ## Source
-Lines 377–377 in `services/module_sandbox.dart`
+Lines 483–483 in `services/module_sandbox.dart`
 
 ## Relationships
 

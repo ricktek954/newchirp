@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:17:56Z"
+timestamp: "2026-12-23T18:52:40Z"
 concept_id: services/module_sandbox/ensureWork
 language: dart
 ---
@@ -31,7 +31,7 @@ Future_ensureWork_ensureWork
 The private work folder (mode 700 = only this user), created on first use.
 
 ## Source
-Lines 596–596 in `services/module_sandbox.dart`
+Lines 756–756 in `services/module_sandbox.dart`
 
 ## Relationships
 

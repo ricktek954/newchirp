@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:17:56Z"
+timestamp: "2026-12-23T18:52:40Z"
 concept_id: services/module_sandbox/macosSeatbeltProfile
 language: dart
 ---
@@ -44,7 +44,7 @@ default" crashes sandbox-exec), denies home folders, other drives, temp and the
 network, then re-allows Python, CHIRP, the listed files, the work folder and the port.
 
 ## Source
-Lines 255–266 in `services/module_sandbox.dart`
+Lines 360–371 in `services/module_sandbox.dart`
 
 ## Relationships
 

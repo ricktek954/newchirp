@@ -10,7 +10,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T13:17:56Z"
+timestamp: "2026-12-23T18:52:40Z"
 concept_id: services/module_sandbox
 language: dart
 ---
@@ -33,6 +33,12 @@ language: dart
 | related | [isSafeSandboxPath](/services/module_sandbox/isSafeSandboxPath.md) |
 | related | [isSafeAllowRoot](/services/module_sandbox/isSafeAllowRoot.md) |
 | related | [isSafeSerialPort](/services/module_sandbox/isSafeSerialPort.md) |
+| related | [isSafeWindowsSandboxPath](/services/module_sandbox/isSafeWindowsSandboxPath.md) |
+| related | [windowsSeparators](/services/module_sandbox/windowsSeparators.md) |
+| related | [windowsRootExposesProfile](/services/module_sandbox/windowsRootExposesProfile.md) |
+| related | [windowsSandboxArguments](/services/module_sandbox/windowsSandboxArguments.md) |
+| related | [require](/services/module_sandbox/require.md) |
+| related | [windowsLauncherEnvironment](/services/module_sandbox/windowsLauncherEnvironment.md) |
 | related | [moduleSandboxEnvironment](/services/module_sandbox/moduleSandboxEnvironment.md) |
 | related | [replaceModuleArgument](/services/module_sandbox/replaceModuleArgument.md) |
 | related | [sandboxFilesIn](/services/module_sandbox/sandboxFilesIn.md) |

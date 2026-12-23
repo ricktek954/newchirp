@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T12:48:21Z"
+timestamp: "2026-12-23T18:52:23Z"
 concept_id: services/radio_bridge/findNewChirpDrivers
 language: dart
 ---
@@ -34,7 +34,7 @@ bridge loads it after CHIRP's drivers so a NewChirp driver always takes
 precedence over an upstream driver with the same ID.
 
 ## Source
-Lines 1356–1356 in `services/radio_bridge.dart`
+Lines 1369–1369 in `services/radio_bridge.dart`
 
 ## Relationships
 
