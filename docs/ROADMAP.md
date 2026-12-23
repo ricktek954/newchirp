@@ -92,6 +92,12 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179787329950.93363.13749485584916066682@newchirp.net>`
 - **2026-12-21** TIDRADIO TD-BL-1 (#w-20261221-9c04, enhancement, awaiting_user): Told owner the iPhone app will learn to switch the TD-BL-1 to 9600 for old UV-5Rs; will email when there is an update
   Ref: `mail:<179784498907.73418.15674483509464929011@newchirp.net>`
+- **2026-12-23** Abbree AR8118 (#w-20261223-cf1f, enhancement, open): Told reporter an AR-8118 settings page is on the list; will email if added
+  Ref: `mail:<179803762833.85696.2785376350357706448@newchirp.net>`
+- **2026-12-23** NewChirp Desktop (#w-20261223-4184, enhancement, open): Told reporter the RepeaterBook name truncation fix is on the list
+  Ref: `mail:<179803763553.85696.18132582219529824351@newchirp.net>`
+- **2026-12-23** Quansheng UV-K10 Pro (#w-20261223-023b, enhancement, open): Told reporter F4HWN v8 support for the UV-K10 Pro is on the list (UIDs 1660/1671)
+  Ref: `mail:<179803762992.85696.6410249620555477393@newchirp.net>`
 
 ## Requested radios and features
 
