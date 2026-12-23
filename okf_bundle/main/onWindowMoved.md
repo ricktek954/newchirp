@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:32:57Z"
+timestamp: "2026-12-23T14:57:22Z"
 concept_id: main/onWindowMoved
 language: dart
 ---
