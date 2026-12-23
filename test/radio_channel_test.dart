@@ -407,6 +407,38 @@ void main() {
     expect(longName.validate(maximumNameLength: 30), isEmpty);
   });
 
+  test('Uniden slot groups stop at bank borders', () {
+    expect(slotGroupEnd(10, 1000, bankSize: 100), 100);
+    expect(slotGroupEnd(100, 1000, bankSize: 100), 100);
+    expect(slotGroupEnd(101, 1000, bankSize: 100), 200);
+    expect(slotGroupStart(175, 1, bankSize: 100), 101);
+    expect(slotGroupStart(5, 1, bankSize: 100), 1);
+    expect(slotGroupEnd(10, 999), 999);
+  });
+
+  test('removing an empty slot leaves the next bank where it is', () {
+    final channels = [
+      for (final location in [1, 3, 101])
+        RadioChannel(location: location, name: 'C$location', frequency: 145),
+    ];
+
+    final cleared = clearedLocationsAfterEmptySlotRemoval(
+      channels: channels,
+      clearedLocations: const {},
+      location: 2,
+      rangeEnd: slotGroupEnd(2, null, bankSize: 100),
+    );
+
+    expect(cleared, {3});
+  });
+
+  test('UBCD260DN channels show bank, channel and stored number', () {
+    expect(channelNumberLabel(unidenUbcd260dnModel, 1), 'B1-01 (1)');
+    expect(channelNumberLabel(unidenUbcd260dnModel, 207), 'B3-07 (207)');
+    expect(channelNumberLabel(unidenUbcd260dnModel, 1000), 'B10-100 (1000)');
+    expect(channelNumberLabel('Yaesu_FTM-150R', 505), '505');
+  });
+
   test('frequency validation names the nearest supported tuning step', () {
     const uv5rSteps = [2.5, 5.0, 6.25, 10.0, 12.5, 20.0, 25.0, 50.0];
     final unsupported = RadioChannel(

@@ -273,6 +273,7 @@ class RadioCapabilities {
     required this.validBands,
     required this.hasTuningStep,
     this.hasNostepTuning = false,
+    this.bankSize,
   });
 
   final List<String> duplexes;
@@ -298,6 +299,9 @@ class RadioCapabilities {
   /// Steps a channel frequency must fit, or empty when any frequency can be
   /// stored. Matches CHIRP's `validate_memory`.
   List<double> get frequencyGridSteps => hasNostepTuning ? const [] : steps;
+
+  /// Channels per bank when slot shifting must stay inside a bank, else null.
+  final int? bankSize;
 
   bool get uppercaseNames =>
       validCharacters.isNotEmpty &&
@@ -339,6 +343,7 @@ class RadioCapabilities {
           .toList(),
       hasTuningStep: json['hasTuningStep'] as bool? ?? true,
       hasNostepTuning: json['hasNostepTuning'] as bool? ?? false,
+      bankSize: json['bankSize'] as int?,
     );
   }
 }
@@ -989,6 +994,7 @@ class RadioBridge {
     required String model,
     String? imagePath,
     String? port,
+    String? baseImagePath,
     void Function(RadioProgress)? onProgress,
   }) async {
     if ((imagePath == null) == (port == null)) {
@@ -1001,6 +1007,10 @@ class RadioBridge {
       '--model',
       model,
       if (port != null) ...['--port', port] else ...['--image', imagePath!],
+      if (port != null && baseImagePath != null) ...[
+        '--base-image',
+        baseImagePath,
+      ],
     ], onProgress: onProgress);
     return RadioSettings.fromJson(data);
   }

@@ -109,6 +109,7 @@ Last updated: 2026-12-17
 | Wouxun KG-689E / KG-699E | `drivers/newchirp_wouxun_kg689e.py` | Wouxun KG669V clone serial, 9600 8N1, DTR on (OEM CPS) | 128 channels + names, CPS block plan, replay-tested | CPS write spans with radio-limit check, replay-tested | Preserved, not decoded | Experimental; no hardware |
 | Wouxun KG-905G Plus | `drivers/newchirp_kg905g.py` | Wouxun clone serial, 19200 8N1, DTR on, RTS on | Yes, offline-tested | Yes, offline-tested | Hidden | Experimental |
 | Wouxun KG-Q10H | `drivers/newchirp_kgq10h.py` | Wouxun encrypted clone serial, 115200 8N1, DTR on, RTS on | Yes, offline-tested | Yes, offline-tested | Hidden | Experimental |
+| Uniden UBCD260DN / UBCD160DN | `drivers/newchirp_ubcd260dn.py` | USB serial text protocol, 115200 8N1 | Yes, 1000 channels + settings | Yes, changed channels and settings only | Scanner group | Experimental |
 | Icom IC-F50V / IC-F60V | `drivers/newchirp_icom_f50v_capture.py` | Icom clone serial, 9600, model ID learned from the radio | Channel names and RX/TX from the image's section directory; tones and options not shown | Never | None | Experimental; read-only; one owner capture (Web Programmer) |
 | Icom IC-F50V / IC-F60V (capture) | `drivers/newchirp_icom_f50v_capture.py` | Icom clone serial, 9600, model ID learned from the radio | Raw memory capture only, no channels decoded | Never | None | Experimental capture tool |
 | Icom IC-9700 | `drivers/newchirp_icom9700.py` | Icom CI-V serial, auto-baud from 4800 to 115200 | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental |
@@ -4910,3 +4911,57 @@ Every NewChirp-maintained driver must record:
 - Website catalog status
 
 Do not claim released or hardware-tested status from synthetic tests alone.
+
+### Uniden UBCD260DN / UBCD160DN
+
+- Maintained driver: `drivers/newchirp_ubcd260dn.py`
+- Protocol notes: `docs/PROTOCOL.md` in the standalone `bcd260dn-programmer`
+  repository, from ARC260 captures and reads of a physical UBCD260DN
+  (firmware 1.01.00). No proprietary artifact is bundled.
+- Transport: scanner USB serial port at 115200 8N1, CR-terminated text lines.
+  Not a CHIRP clone protocol, so the driver talks `MDL`, `STS`, `PRG`, `CIN`,
+  `DCH`, `EPG`, `KEY` directly and keeps the channels in a NewChirp-defined
+  image.
+- Image: 1000 records of 64 bytes, a 128-byte settings block, then a 32-byte
+  trailer used by `match_model`. This is not an ARC260 file format.
+- Implemented: 10 banks of 100 channels (locations 1-1000): frequency, tag,
+  mode (Auto, AM, FM, NFM, WFM, FMB for FM broadcast stations; the driver
+  adds FMB to the modes CHIRP's memory accepts), CTCSS (TSQL), DCS (DTCS,
+  standard 104 codes), lockout (skip), and extras: delay, priority,
+  attenuator, record, tone lockout, audio type (All, Analog only,
+  Digital only: the channel's "tone on" field), digital code (DMR/NXDN/dPMR, empty for
+  analog), volume offset, alert tone, level, light and pattern. The DMR slot,
+  digital wait and unrecognized tone numbers are preserved as read.
+- Settings (Scanner group): volume, squelch, key beep, key lock,
+  backlight and colour, contrast, the four opening message lines,
+  priority mode, channels and interval (`VOL SQL KBP BKL CNT OMS PRI`).
+  Read in the same session as the channels (read-only check on a physical
+  unit decoded them correctly). On upload only commands whose line differs
+  from the scanner are sent; `VOL`/`SQL` go in scan mode before `PRG`, the
+  rest in program mode. An image that never held settings writes none.
+- Bank names (Bank names group, `BIN,<n>`): ten names of up to 16 characters,
+  read with the channels and written only where they differ.
+- Not implemented: custom search ranges, the scan bank mask
+  (`SCG`/`CSG`), `SCO`/`DUD`/`BSP`/`SHK` settings, service searches, trunking
+- Read policy: `MDL` must name a BCD/UBCD 160/260 (DN); 1000 `CIN,<n>` reads in
+  program mode; unused slots read as frequency 0
+- Write policy: each channel is read first, only differing channels are
+  written as 21-field `CIN` lines, and each write is read back (a frequency a
+  step away is an error). Deleted channels use `DCH,<n>`.
+- Exit: `EPG`, then `KEY,S,P` only if `STS` showed the scanner scanning before
+  program mode. A scanner on hold is not toggled.
+- Hardware validation: none from NewChirp. The protocol was verified with the
+  standalone programmer; this driver has only offline tests with a fake
+  scanner port (`test/ubcd260dn_driver_test.py`).
+- Reference: the owner's manual (`docs/BCD260DNom.pdf` in the standalone
+  repository). Receive range 25-1300 MHz except 513-758 and 823.99-849.01 MHz
+  (the app flags others from `valid_bands`); delay 0/1/2/5/10/30 s or -2/-5/-10 s;
+  alert tone 1-9 or Off; alert level 1-15 or Auto; alert light 7 colours with
+  patterns Off/On/Slow/Fast; Record feeds the back panel REC output; priority
+  check interval 1-10 s and 1-100 priority channels per interval. The manual
+  has no battery menu, so battery save and charge time are not exposed.
+- Open questions: per-band frequency steps are only checked by the read-back,
+  DMR slot 2, and whether `DCH` is accepted on every firmware
+- Next milestone: download and upload a small edit on a physical UBCD260DN from
+  NewChirp, then compare the read-back with the standalone programmer
+- Website catalog: not listed

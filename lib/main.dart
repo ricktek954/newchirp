@@ -3159,6 +3159,12 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     });
   }
 
+  /// Bank size the driver declares. Before the driver's capabilities are
+  /// loaded, fall back to the known scanner layouts.
+  int? get _slotBankSize =>
+      _capabilities?.bankSize ??
+      (isUnidenScanner(_model) ? unidenBankSize(_model) : null);
+
   /// First free memory slot within the radio's range, or null when full.
   int? _nextChannelLocation() => RadioChannel.nextAvailableLocation(
     _channels,
@@ -3388,7 +3394,10 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       ..showSnackBar(
         SnackBar(
           content: Text(
-            context.l10n.uiMovedToChannel(moved.name, moved.location),
+            isUnidenScanner(_model)
+                ? 'Moved ${moved.name} to channel '
+                      '${channelNumberLabel(_model, moved.location)}'
+                : context.l10n.uiMovedToChannel(moved.name, moved.location),
           ),
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 2),
@@ -3438,7 +3447,10 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       ..showSnackBar(
         SnackBar(
           content: Text(
-            context.l10n.uiMovedToChannel(moved.name, targetLocation),
+            isUnidenScanner(_model)
+                ? 'Moved ${moved.name} to channel '
+                      '${channelNumberLabel(_model, targetLocation)}'
+                : context.l10n.uiMovedToChannel(moved.name, targetLocation),
           ),
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 2),
@@ -3464,12 +3476,26 @@ class _NewChirpHomeState extends State<NewChirpHome> {
         );
       return;
     }
-    final maximum = _capabilities?.memoryEnd;
+    final maximum = slotGroupEnd(
+      location,
+      _capabilities?.memoryEnd,
+      bankSize: _slotBankSize,
+    );
     final bankRange = _bankRangeAt(location);
     final shiftEnd = bankRange?.end ?? maximum;
     if (maximum != null &&
         bankRange == null &&
-        _channels.any((channel) => channel.location >= maximum)) {
+        _channels.any(
+          (channel) =>
+              !(_slotBankSize != null && channel.cleared) &&
+              channel.location >= maximum &&
+              slotGroupEnd(
+                    channel.location,
+                    _capabilities?.memoryEnd,
+                    bankSize: _slotBankSize,
+                  ) ==
+                  maximum,
+        )) {
       _showNoEmptyChannelSlot();
       return;
     }
@@ -3484,6 +3510,11 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     final selectedChannel = _current;
     _recordHistory();
     setState(() {
+      if (_slotBankSize != null) {
+        _channels.removeWhere(
+          (channel) => channel.cleared && channel.location == shiftEnd,
+        );
+      }
       final locationChanges = <int, int?>{};
       for (final channel in _channels) {
         if (channel.location >= location &&
@@ -3509,6 +3540,12 @@ class _NewChirpHomeState extends State<NewChirpHome> {
               )
               .toSet()
             ..add(location);
+      if (_slotBankSize != null) {
+        // A slot that now holds a channel is no longer a pending delete.
+        shiftedClears.removeWhere(
+          (slot) => _channels.any((c) => c.location == slot && !c.cleared),
+        );
+      }
       _clearedLocations
         ..clear()
         ..addAll(shiftedClears);
@@ -3524,7 +3561,10 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       ..showSnackBar(
         SnackBar(
           content: Text(
-            context.l10n.uiInsertedAnEmptySlotBeforeChannel(location),
+            isUnidenScanner(_model)
+                ? 'Inserted an empty slot before channel '
+                      '${channelNumberLabel(_model, location)}'
+                : context.l10n.uiInsertedAnEmptySlotBeforeChannel(location),
           ),
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 2),
@@ -3548,7 +3588,9 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     }
 
     final selectedChannel = _current;
-    final shiftEnd = _bankRangeAt(location)?.end;
+    final shiftEnd =
+        _bankRangeAt(location)?.end ??
+        slotGroupEnd( location, null, bankSize: _slotBankSize);
     _recordHistory();
     setState(() {
       final shiftedClears = clearedLocationsAfterEmptySlotRemoval(
@@ -3586,7 +3628,12 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(context.l10n.uiRemovedEmptySlot(location)),
+          content: Text(
+            isUnidenScanner(_model)
+                ? 'Removed empty slot '
+                      '${channelNumberLabel(_model, location)}'
+                : context.l10n.uiRemovedEmptySlot(location),
+          ),
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 2),
         ),
@@ -4083,6 +4130,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
           final settings = await _bridge.readSettings(
             model: model,
             port: port,
+            baseImagePath: _radioImage,
             onProgress: _reportTransferProgress,
           );
           final sourceImage = settings.imagePath;
@@ -4210,14 +4258,38 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     final midland = showsMidlandChannelNumbers(_model);
     final gm32 = isBaofengGm32(_model);
     final specializedReceive = midland || gm32;
+    final receiveOnly = specializedReceive || isUnidenScanner(_model);
     return RadioChannel(
       location: location,
       name: 'NEW $location',
       frequency: specializedReceive ? 0 : 146.52,
       duplex: '',
-      offset: specializedReceive ? 0 : 0.6,
+      offset: receiveOnly ? 0 : 0.6,
       mode: defaultChannelMode(_capabilities?.modes ?? const []),
+      extras: _extrasForNewChannel(),
     );
+  }
+
+  /// Radio-specific settings (such as the scanner's delay) only come with a
+  /// channel read from the radio, so a new channel copies the fields of an
+  /// existing one.
+  List<ChannelExtraField> _extrasForNewChannel() {
+    for (final channel in _activeChannels) {
+      if (channel.extras.isEmpty) continue;
+      return [
+        for (final field in channel.extras)
+          ChannelExtraField(
+            name: field.name,
+            label: field.label,
+            kind: field.kind,
+            value: field.value,
+            choices: field.choices,
+            mutable: field.mutable,
+            documentation: field.documentation,
+          ),
+      ];
+    }
+    return [];
   }
 
   /// Slot after the last channel, or null when that is past the radio's last slot.
@@ -4302,8 +4374,19 @@ class _NewChirpHomeState extends State<NewChirpHome> {
 
   /// Inserts a new channel at [location], shifting later channels down if needed.
   void _insertChannelAt(int location) {
-    final minimum = _capabilities?.memoryStart;
-    final maximum = _capabilities?.memoryEnd;
+    final memoryStart = _capabilities?.memoryStart;
+    final minimum = memoryStart == null
+        ? null
+        : slotGroupStart(
+            location,
+            memoryStart,
+            bankSize: _slotBankSize,
+          );
+    final maximum = slotGroupEnd(
+      location,
+      _capabilities?.memoryEnd,
+      bankSize: _slotBankSize,
+    );
     if (maximum != null && location > maximum) {
       _showNoEmptyChannelSlot();
       return;
@@ -4317,7 +4400,9 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     );
     if (occupied &&
         maximum != null &&
-        _channels.any((channel) => channel.location >= maximum)) {
+        _channels.any(
+          (channel) => channel.location == maximum && !channel.cleared,
+        )) {
       _showNoEmptyChannelSlot();
       return;
     }
@@ -4327,16 +4412,24 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     setState(() {
       final locationChanges = <int, int?>{location: null};
       if (occupied) {
+        // An empty entry in the last slot of the bank makes way, so that
+        // nothing crosses into the next bank.
+        _channels.removeWhere(
+          (existing) => existing.cleared && existing.location == maximum,
+        );
+        bool shifts(int slot) =>
+            slot >= location && (maximum == null || slot <= maximum);
         locationChanges.addAll({
           for (final existing in _channels)
-            if (existing.location >= location)
+            if (shifts(existing.location))
               existing.location: existing.location + 1,
         });
         for (final existing in _channels) {
-          if (existing.location >= location) existing.location += 1;
+          if (shifts(existing.location)) existing.location += 1;
         }
         final shiftedClears = _clearedLocations
-            .map((cleared) => cleared >= location ? cleared + 1 : cleared)
+            .where((cleared) => cleared != maximum)
+            .map((cleared) => shifts(cleared) ? cleared + 1 : cleared)
             .toSet();
         _clearedLocations
           ..clear()
@@ -4360,7 +4453,11 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(context.l10n.uiChannelAdded(location)),
+          content: Text(
+            isUnidenScanner(_model)
+                ? 'Channel ${channelNumberLabel(_model, location)} added'
+                : context.l10n.uiChannelAdded(location),
+          ),
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 2),
         ),
@@ -13118,10 +13215,18 @@ class _ChannelTableState extends State<_ChannelTable> {
     final columns = <_ChannelColumn>[
       _ChannelColumn(
         '#',
-        showsMidlandChannelNumbers(widget.radioModel) ? 96 : 52,
+        showsMidlandChannelNumbers(widget.radioModel)
+            ? 96
+            : isUnidenScanner(widget.radioModel)
+            ? 100
+            : 52,
         (channel) => channelNumberLabel(widget.radioModel, channel.location),
         help: showsMidlandChannelNumbers(widget.radioModel)
             ? 'Midland channel number. Repeater rows are labeled RPTR.'
+            : isUnidenScanner(widget.radioModel)
+            ? 'Bank and channel: B3-07 is bank 3, channel 7 (10 banks of '
+                  '${unidenBankSize(widget.radioModel)}). The number in '
+                  'parentheses is the channel number stored in the scanner.'
             : 'Memory channel number or slot stored in the radio.',
       ),
       if (widget.bankLabels.isNotEmpty)
@@ -14296,9 +14401,13 @@ class _ChannelEditor extends StatelessWidget {
                   children: [
                     if (showLocation) ...[
                       Expanded(
-                        child: showsMidlandChannelNumbers(radioModel)
+                        child:
+                            showsMidlandChannelNumbers(radioModel) ||
+                                isUnidenScanner(radioModel)
                             ? _TextField(
-                                label: context.l10n.fieldChannel,
+                                label: isUnidenScanner(radioModel)
+                                    ? 'Bank / channel'
+                                    : context.l10n.fieldChannel,
                                 value: channelNumberLabel(
                                   radioModel,
                                   channel.location,
