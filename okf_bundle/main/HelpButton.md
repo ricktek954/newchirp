@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/HelpButton
 language: dart
 ---
@@ -27,7 +27,7 @@ class _HelpButton
 - `build`
 
 ## Source
-Lines 12151–12185 in `main.dart`
+Lines 12392–12426 in `main.dart`
 
 ## Relationships
 

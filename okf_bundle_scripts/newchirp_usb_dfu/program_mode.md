@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:38Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: newchirp_usb_dfu/program_mode
 language: python
 ---
@@ -29,7 +29,7 @@ def program_mode(self)
 | `self` | `—` | `—` |
 
 ## Source
-Lines 416–426 in `newchirp_usb_dfu.py`
+Lines 423–433 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

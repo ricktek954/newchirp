@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-23 13:54:34",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mailbox:UID-1672",
+  "item": "w-20261211-2dc1",
+  "occurred_at": "2026-12-23",
+  "summary": "UID 1672: read replies headed 0x57 rejected; driver now accepts 0x52 or 0x57 with address and length still checked (offline tests only)"
+}

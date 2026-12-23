@@ -43,6 +43,8 @@ class FakeGA510V2Serial:
         self.unlocked = False
         self.identity_reply = b"\x06DMR1702"
         self.answer_dmr1702 = True
+        self.read_reply_code = 0x52
+        self.read_reply_address_offset = 0
         self.responses = deque()
         self.logical = bytearray(logical_image)
         self.physical = bytearray(0x7000)
@@ -119,7 +121,14 @@ class FakeGA510V2Serial:
             payload = bytes((self.physical[address],))
         else:
             payload = bytes(self.physical[address:address + size])
-        self._queue(command_with_size(0x52, address, size) + payload)
+        self._queue(
+            command_with_size(
+                self.read_reply_code,
+                address + self.read_reply_address_offset,
+                size,
+            )
+            + payload
+        )
 
     def _info_response(self, command):
         if command.endswith(b"\x0A\x0D"):
@@ -211,6 +220,47 @@ class GA510V2CPSDriverTest(unittest.TestCase):
             radio._mmap.get_packed()[:self.driver.IMAGE_SIZE],
             self.fixture_image[:self.driver.IMAGE_SIZE],
         )
+
+    def test_w_framed_read_replies_are_accepted(self):
+        # Mailbox UID 1672: the radio answered the descriptor read
+        # 52 FF 1F 00 01 with 57 FF 1F 00 01 02.
+        pipe = FakeGA510V2Serial(self.fixture_image)
+        pipe.read_reply_code = 0x57
+        radio = self._radio()
+        radio.pipe = pipe
+        radio.pipe.identity_reply = b"\xFF" * 8
+        radio.sync_in()
+        self.assertEqual(radio._mmap.get_packed(), self.fixture_image)
+        reads = [write for write in pipe.writes if write[:1] == b"R"]
+        self.assertEqual(len(reads), 6 + 5 * 64)
+
+    def test_generic_entry_reads_a_w_framed_radio(self):
+        pipe = FakeGA510V2Serial(self.fixture_image)
+        pipe.read_reply_code = 0x57
+        detected = self.generic_class.detect_from_serial(pipe)
+        self.assertIs(detected, self.radio_class)
+        radio = detected(None)
+        radio.status_fn = lambda _status: None
+        radio.pipe = pipe
+        radio.sync_in()
+        self.assertEqual(radio._mmap.get_packed(), self.fixture_image)
+
+    def test_read_reply_for_another_address_is_rejected(self):
+        pipe = FakeGA510V2Serial(self.fixture_image)
+        pipe.read_reply_code = 0x57
+        pipe.read_reply_address_offset = 1
+        radio = self._radio()
+        radio.pipe = pipe
+        with self.assertRaisesRegex(Exception, "mismatched read header"):
+            radio.sync_in()
+
+    def test_unknown_read_reply_code_is_rejected(self):
+        pipe = FakeGA510V2Serial(self.fixture_image)
+        pipe.read_reply_code = 0x58
+        radio = self._radio()
+        radio.pipe = pipe
+        with self.assertRaisesRegex(Exception, "mismatched read header"):
+            radio.sync_in()
 
     def test_generic_entry_reports_a_v2_failure_after_psearch(self):
         pipe = FakeGA510V2Serial(self.fixture_image)

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/applyBulkChannelDraft
 language: dart
 ---
@@ -34,7 +34,7 @@ void_applyBulkChannelDraft(
 Copies only the fields changed in the bulk draft onto [target].
 
 ## Source
-Lines 1212–1216 in `main.dart`
+Lines 1394–1398 in `main.dart`
 
 ## Relationships
 

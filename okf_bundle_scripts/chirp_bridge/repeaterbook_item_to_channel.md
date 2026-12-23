@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-19T10:13:29Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: chirp_bridge/repeaterbook_item_to_channel
 language: python
 ---
@@ -31,7 +31,7 @@ def repeaterbook_item_to_channel(item, number)
 | `number` | `—` | `—` |
 
 ## Source
-Lines 3625–3677 in `chirp_bridge.py`
+Lines 3634–3686 in `chirp_bridge.py`
 
 ## Relationships
 

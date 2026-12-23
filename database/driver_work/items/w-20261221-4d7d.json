@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-21 09:18:36",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-5G Mini",
+  "occurred_at": "2026-12-20",
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:UID 1602",
+  "status": "closed",
+  "summary": "",
+  "title": "Asked for CW mode on 2 m; radio is FM-only GMRS (read and write worked on COM9)",
+  "uid": "w-20261221-4d7d"
+}

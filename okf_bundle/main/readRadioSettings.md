@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/readRadioSettings
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_readRadioSettings_readRadioSettings
 Reads the settings straight from the radio on the selected port.
 
 ## Source
-Lines 3862–3862 in `main.dart`
+Lines 4044–4044 in `main.dart`
 
 ## Relationships
 

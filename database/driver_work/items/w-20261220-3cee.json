@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "mail",
   "source_ref": "mailbox UID 1589",
-  "status": "awaiting_user",
+  "status": "closed",
   "summary": "",
   "title": "Windows 1.0.98 COM5: only the cable's echo (0x50) to PROGRAM; radio silent",
   "uid": "w-20261220-3cee"

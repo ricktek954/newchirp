@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-23 13:54:36",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mailbox:UID-1645",
+  "item": "w-20261221-7638",
+  "occurred_at": "2026-12-23",
+  "summary": "New Radioddity_TRIVOX model (RT-950 Pro subclass, bands 18-64, 64-136 RX, 136-580, 760-1000 MHz), experimental; Web Programmer profile radioddity-trivox"
+}

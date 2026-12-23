@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-21 15:22:42",
+  "details": "",
+  "event_type": "email",
+  "external_ref": "mail:<179786652481.68836.8209031973160241768@newchirp.net>",
+  "item": "w-20261201-d219",
+  "occurred_at": "2026-12-21",
+  "summary": "Replied: scan list is a 0-based position (intended); will handle both zone layouts; write will send only blocks read; asked for the saved file"
+}

@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/onWindowUnmaximize
 language: dart
 ---
@@ -23,7 +23,7 @@ voidonWindowUnmaximize()
 ```
 
 ## Source
-Lines 316–316 in `main.dart`
+Lines 317–317 in `main.dart`
 
 ## Relationships
 

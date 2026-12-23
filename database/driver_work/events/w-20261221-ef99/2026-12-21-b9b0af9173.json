@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-21 17:13:11",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:UID-1632",
+  "item": "w-20261221-ef99",
+  "occurred_at": "2026-12-21",
+  "summary": "Owner (UID 1632) read/wrote with the 779UV profile: CHIRP's AnyTone779UV (retevis_ra25) ships in NewChirp, so our 'not supported' reply was wrong. Picker now shows AT-778UV / AT-778UV VOX / AT-779UV to avoid the mix-up"
+}

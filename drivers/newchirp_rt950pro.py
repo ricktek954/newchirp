@@ -125,6 +125,10 @@ class RT950ProRadio(_BASE.RT950Radio):
     INITIAL_ACK_TIMEOUT = PRO_INITIAL_ACK_TIMEOUT
     _memsize = PRO_MEM_SIZE
     _channel_count = PRO_CHANNEL_COUNT
+    # Name used in progress and error messages; rebrands override it.
+    _LABEL = "RT-950 Pro"
+    _BLE_NO_REPLY_MESSAGE = BLE_NO_REPLY_MESSAGE
+    _BLE_WRITE_MESSAGE = BLE_WRITE_MESSAGE
 
     @classmethod
     def get_prompts(cls):
@@ -209,9 +213,9 @@ class RT950ProRadio(_BASE.RT950Radio):
                 % self._channel_count)
         if not self._writable_image:
             raise errors.RadioError(
-                "This RT-950 Pro image was saved by an older NewChirp that "
+                "This %s image was saved by an older NewChirp that "
                 "did not read channels 961-990 or the zone names. Read the "
-                "radio again before editing or writing."
+                "radio again before editing or writing." % self._LABEL
             )
         self._mmap.set((memory.number - 1) * 32, encode_channel(memory))
 
@@ -229,8 +233,9 @@ class RT950ProRadio(_BASE.RT950Radio):
             1, timeout=self.INITIAL_ACK_TIMEOUT
         ) != _BASE.ACK:
             raise errors.RadioNoResponse(
-                "The RT-950 Pro did not acknowledge programming mode "
-                "within %.1f seconds." % self.INITIAL_ACK_TIMEOUT
+                "The %s did not acknowledge programming mode "
+                "within %.1f seconds." % (self._LABEL,
+                                          self.INITIAL_ACK_TIMEOUT)
             )
 
         self.pipe.write(b"F")
@@ -240,21 +245,22 @@ class RT950ProRadio(_BASE.RT950Radio):
         model = self._read_exact(12).replace(b"\x00", b"").strip()
         if not model:
             raise errors.RadioError(
-                "The RT-950 Pro returned an empty model identifier."
+                "The %s returned an empty model identifier." % self._LABEL
             )
         if not any(model.startswith(prefix) for prefix in PRO_MODEL_PREFIXES):
             raise errors.RadioError(
-                "RT-950 Pro driver received unrecognized model code %r"
-                % model
+                "%s driver received unrecognized model code %r"
+                % (self._LABEL, model)
             )
         self._pro_model = model
-        LOG.debug("RT-950 Pro model code: %s", model.decode("ascii", "replace"))
+        LOG.debug("%s model code: %s", self._LABEL,
+                  model.decode("ascii", "replace"))
 
         send_packet, self._encryption_symbol = _BASE._send_packet_and_symbol()
         self.pipe.write(send_packet)
         if self._read_exact(1) != _BASE.ACK:
             raise errors.RadioNoResponse(
-                "The RT-950 Pro did not acknowledge data encryption."
+                "The %s did not acknowledge data encryption." % self._LABEL
             )
 
     def _handshake(self):
@@ -270,7 +276,8 @@ class RT950ProRadio(_BASE.RT950Radio):
             and last_error is not None
             and _is_zero_byte_timeout(last_error)
         ):
-            raise errors.RadioNoResponse(BLE_NO_REPLY_MESSAGE) from last_error
+            raise errors.RadioNoResponse(
+                self._BLE_NO_REPLY_MESSAGE) from last_error
         raise last_error
 
     def _read_pro_block(self, command, address):
@@ -281,8 +288,8 @@ class RT950ProRadio(_BASE.RT950Radio):
         reply = self._read_exact(4 + _BASE.BLOCK_SIZE)
         if reply[1:3] != request[1:3]:
             raise errors.RadioError(
-                "RT-950 Pro returned the wrong block address for 0x%04x: %r"
-                % (address, reply[1:3])
+                "%s returned the wrong block address for 0x%04x: %r"
+                % (self._LABEL, address, reply[1:3])
             )
         return _BASE._decode_payload(reply[4:], self._encryption_symbol)
 
@@ -292,7 +299,8 @@ class RT950ProRadio(_BASE.RT950Radio):
             return self._read_pro_block(command, address)
         except errors.RadioNoResponse as exc:
             if self._is_ble() and _is_zero_byte_timeout(exc):
-                raise errors.RadioNoResponse(BLE_NO_REPLY_MESSAGE) from exc
+                raise errors.RadioNoResponse(
+                    self._BLE_NO_REPLY_MESSAGE) from exc
             raise
 
     def _write_pro_block(self, command, address, data):
@@ -309,12 +317,14 @@ class RT950ProRadio(_BASE.RT950Radio):
                 if reply == _BASE.ACK:
                     return
                 # WriteStep2 ignores any byte other than ACK.
-            LOG.warning("RT-950 Pro block 0x%02X %04X not acknowledged "
-                        "(attempt %i)", command, address, attempt + 1)
+            LOG.warning("%s block 0x%02X %04X not acknowledged "
+                        "(attempt %i)", self._LABEL, command, address,
+                        attempt + 1)
         raise errors.RadioNoResponse(
-            "The RT-950 Pro stopped acknowledging the write at block "
+            "The %s stopped acknowledging the write at block "
             "0x%04X. The radio may be partly written: keep it powered on "
-            "and write again, or restore your saved backup." % address
+            "and write again, or restore your saved backup."
+            % (self._LABEL, address)
         )
 
     def sync_in(self):
@@ -331,9 +341,9 @@ class RT950ProRadio(_BASE.RT950Radio):
                 status.cur = current
                 status.max = len(blocks)
                 status.msg = (
-                    "Reading RT-950 Pro channels"
+                    "Reading %s channels" % self._LABEL
                     if command == 0x52 and address < 0x8000
-                    else "Reading RT-950 Pro settings"
+                    else "Reading %s settings" % self._LABEL
                 )
                 self.status_fn(status)
                 read = self._read_first_pro_block if current == 1 else (
@@ -343,7 +353,7 @@ class RT950ProRadio(_BASE.RT950Radio):
             raise
         except Exception as exc:
             raise errors.RadioError(
-                "Failed to communicate with the RT-950 Pro: %s" % exc
+                "Failed to communicate with the %s: %s" % (self._LABEL, exc)
             ) from exc
         finally:
             if session_started:
@@ -357,12 +367,12 @@ class RT950ProRadio(_BASE.RT950Radio):
 
     def sync_out(self):
         if self._is_ble():
-            raise errors.RadioError(BLE_WRITE_MESSAGE)
+            raise errors.RadioError(self._BLE_WRITE_MESSAGE)
         if not self._writable_image:
             raise errors.RadioError(
-                "This RT-950 Pro image is incomplete (saved by an older "
+                "This %s image is incomplete (saved by an older "
                 "NewChirp). Read the radio again, then write. The radio was "
-                "not changed."
+                "not changed." % self._LABEL
             )
         image = self._mmap.get_packed()
         session_started = False
@@ -373,10 +383,10 @@ class RT950ProRadio(_BASE.RT950Radio):
                 # The Pro CPS refuses any other model code; a base RT-950
                 # (BT-9000) has a different memory layout.
                 raise errors.RadioError(
-                    "The connected radio reports %r, not the RT-950 Pro's "
+                    "The connected radio reports %r, not the %s's "
                     "%r. The radio was not changed."
                     % (self._pro_model.decode("ascii", "replace"),
-                       PRO_MODEL_CODE.decode())
+                       self._LABEL, PRO_MODEL_CODE.decode())
                 )
             blocks = tuple(_pro_blocks())
             for current, (_read, command, address, target) in enumerate(
@@ -384,7 +394,7 @@ class RT950ProRadio(_BASE.RT950Radio):
                 status = chirp_common.Status()
                 status.cur = current
                 status.max = len(blocks)
-                status.msg = "Writing RT-950 Pro"
+                status.msg = "Writing %s" % self._LABEL
                 self.status_fn(status)
                 self._write_pro_block(
                     command, address,
@@ -393,7 +403,7 @@ class RT950ProRadio(_BASE.RT950Radio):
             raise
         except Exception as exc:
             raise errors.RadioError(
-                "Failed to write the RT-950 Pro: %s" % exc
+                "Failed to write the %s: %s" % (self._LABEL, exc)
             ) from exc
         finally:
             if session_started:
@@ -427,7 +437,7 @@ class RT950ProRadio(_BASE.RT950Radio):
                 status = chirp_common.Status()
                 status.cur = current
                 status.max = len(blocks)
-                status.msg = "Reading RT-950 Pro channels back"
+                status.msg = "Reading %s channels back" % self._LABEL
                 self.status_fn(status)
                 read = self._read_first_pro_block if current == 1 else (
                     self._read_pro_block)
@@ -467,5 +477,90 @@ class RT950ProRadio(_BASE.RT950Radio):
                 "the image." % ("s" if len(mismatched) > 1 else "", shown,
                                 more)
             )
-        LOG.info("RT-950 Pro write verified: %i channel blocks match",
-                 len(blocks))
+        LOG.info("%s write verified: %i channel blocks match",
+                 self._LABEL, len(blocks))
+
+
+# Radioddity TRIVOX ------------------------------------------------------
+#
+# Radioddity's "Radioddity Trivox_EnCPS_Setup_v1.3.3" is the Radtel RT-950
+# Pro CPS 1.3.3 built with a different branding index: KDH.RWDataOperation,
+# ChannelData, FreqHelper and every other data class decompile identically
+# (build_support/trivox/REA_TRIVOX.md). Only four forms differ, and they only
+# hide UI columns (FHSS learn/code, encryption, RX modulation) and two key
+# assignments. The handshake, model code "RT-950", block map, channel
+# encoder and write sequence are byte-for-byte the Pro's, so the TRIVOX
+# shares the Pro transport and write policy. The radio's own band plan
+# (TRIVOX user manual 2026-08-22, "Frequency Ranges") adds 760-999 MHz.
+
+TRIVOX_BANDS = (
+    (18_000_000, 64_000_000),      # 18-64 MHz work band (27 MHz TX/RX)
+    (64_000_000, 136_000_000),     # 64-136 MHz, receive only on the radio
+    (136_000_000, 580_000_000),    # 136-580 MHz TX/RX
+    (760_000_000, 1_000_000_000),  # 760-999 MHz TX/RX; CPS limit < 1000
+)
+
+TRIVOX_BLE_NO_REPLY_MESSAGE = (
+    "The TRIVOX did not answer over Bluetooth. Turn on Bluetooth and BT "
+    "Write in the radio's menu, then try the read again. Keep Radioddity's "
+    "phone app and other Bluetooth programmers disconnected while NewChirp "
+    "is using the radio."
+)
+
+TRIVOX_BLE_WRITE_MESSAGE = (
+    "Bluetooth upload is disabled for the Radioddity TRIVOX. A dropped "
+    "Bluetooth link could leave a radio write incomplete. Read over "
+    "Bluetooth if needed, then use a USB programming cable to write. The "
+    "radio was not changed."
+)
+
+
+@directory.register
+class RadioddityTrivoxRadio(RT950ProRadio):
+    """Radioddity TRIVOX: the RT-950 Pro CPS map with the TRIVOX bands."""
+
+    VENDOR = "Radioddity"
+    MODEL = "TRIVOX"
+    _LABEL = "TRIVOX"
+    _BLE_NO_REPLY_MESSAGE = TRIVOX_BLE_NO_REPLY_MESSAGE
+    _BLE_WRITE_MESSAGE = TRIVOX_BLE_WRITE_MESSAGE
+
+    @classmethod
+    def get_prompts(cls):
+        prompts = chirp_common.RadioPrompts()
+        prompts.experimental = (
+            "NewChirp TRIVOX support follows Radioddity's TRIVOX CPS 1.3.3, "
+            "which uses the same programming protocol as the Radtel RT-950 "
+            "Pro. Reading has been confirmed on a TRIVOX; writing has been "
+            "tested against the CPS protocol but not yet on a TRIVOX. Read "
+            "the radio and save the image as a backup before your first "
+            "write. Channel numbers are the CPS \"All CH Mode\" numbers: "
+            "zone 1 is channels 1-99, zone 2 is 100-198, and so on. "
+            "Bluetooth is experimental and read-only."
+        )
+        prompts.info = (
+            "Power the radio on normally and close the TRIVOX CPS or phone "
+            "app before connecting. USB uses the TRIVOX programming cable "
+            "at 115200 baud, 8N1, with RTS and DTR asserted and no hardware "
+            "or XON/XOFF flow control."
+        )
+        prompts.pre_download = (
+            "1. Close the TRIVOX CPS and any other serial software.\n"
+            "2. Connect the cable directly and start the read while the "
+            "radio is powered on.\n"
+            "3. Save the image after the first successful read as a backup."
+        )
+        prompts.pre_upload = (
+            "Write only an image that NewChirp read from this radio, and "
+            "keep a saved backup.\n"
+            "1. Close the TRIVOX CPS and any other serial software.\n"
+            "2. Keep the radio powered on and the cable connected until the "
+            "write finishes.\n"
+            "3. Read the radio again afterwards to confirm the channels."
+        )
+        return prompts
+
+    def get_features(self):
+        rf = super().get_features()
+        rf.valid_bands = list(TRIVOX_BANDS)
+        return rf

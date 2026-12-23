@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/showBulkChannelEditor
 language: dart
 ---
@@ -23,7 +23,7 @@ Future_showBulkChannelEditor_showBulkChannelEditor
 ```
 
 ## Source
-Lines 1053–1053 in `main.dart`
+Lines 1235–1235 in `main.dart`
 
 ## Relationships
 

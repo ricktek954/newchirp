@@ -12,7 +12,8 @@
 - [clear](clear.md) — Empties this slot: marks it cleared and resets every field to its default.
 - [clearedLocationsAfterEmptySlotRemoval](clearedLocationsAfterEmptySlotRemoval.md) — Cleared-slot set after deleting the empty slot at [location]: later cleared
 - [compatibleChannelsForUpload](compatibleChannelsForUpload.md) — Channels that can safely be passed to a radio upload.
-- [copy](copy.md) — The 22 standard GMRS channels as a starter list (repeater channels 15-22 with +5 MHz).
+- [copy](copy.md) — Mode for a newly added channel: FM when the radio offers it, otherwise
+- [defaultChannelMode](defaultChannelMode.md) — Mode for a newly added channel: FM when the radio offers it, otherwise
 - [effectiveReceiveCtcssTone](effectiveReceiveCtcssTone.md) — Effective receive CTCSS value shown to the user.
 - [effectiveTransmitCtcssTone](effectiveTransmitCtcssTone.md) — Effective transmit CTCSS value shown to the user.
 - [frequencyFilterMatches](frequencyFilterMatches.md) — Channel number shown in the list.
@@ -35,7 +36,7 @@
 - [midlandReceiveChannelIsUnset](midlandReceiveChannelIsUnset.md) — A new row has no receive channel yet. 146.52 MHz is the old placeholder.
 - [midlandReceiveChannelValue](midlandReceiveChannelValue.md) — Selected value for [midlandReceiveChannelChoices].
 - [midlandReceiveGmrsChannel](midlandReceiveGmrsChannel.md) — GMRS channel shown for this row. Fixed rows use the slot. Other rows
-- [nextAvailableLocation](nextAvailableLocation.md) — The 22 standard GMRS channels as a starter list (repeater channels 15-22 with +5 MHz).
+- [nextAvailableLocation](nextAvailableLocation.md) — Mode for a newly added channel: FM when the radio offers it, otherwise
 - [prepareMxt295Editor](prepareMxt295Editor.md) — Snaps locked MXT295 fields to the legal GMRS values.
 - [RadioChannel](RadioChannel.md)
 - [receiveOnlyWriteNote](receiveOnlyWriteNote.md) — Write-confirmation note naming the receive-only channels, or '' if none.

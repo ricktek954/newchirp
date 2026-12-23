@@ -486,5 +486,88 @@ class RT950ProDriverTest(unittest.TestCase):
         self.assertEqual(serial.writes, [])
 
 
+class RadioddityTrivoxDriverTest(RT950ProDriverTest):
+    """The TRIVOX CPS 1.3.3 is the Pro CPS with a Radioddity branding index
+    (build_support/trivox/REA_TRIVOX.md), so every Pro protocol test above
+    runs again against the TRIVOX class."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.pro_class = cls.radio_class
+        cls.radio_class = cls.directory.get_radio("Radioddity_TRIVOX")
+
+    def test_catalog_uses_the_pro_cps_layout(self):
+        self.assertTrue(issubclass(self.radio_class, self.pro_class))
+        self.assertIsNot(self.radio_class, self.pro_class)
+        self.assertEqual((self.radio_class.VENDOR, self.radio_class.MODEL),
+                         ("Radioddity", "TRIVOX"))
+        self.assertEqual(self.radio_class._memsize, 0xD380)
+        self.assertFalse(self.radio_class.NEWCHIRP_WRITE_DISABLED)
+        radio = self.radio_class(None)
+        self.assertEqual(radio.get_features().memory_bounds, (1, 990))
+        self.assertIn("TRIVOX", self.radio_class.get_prompts().experimental)
+
+    def test_trivox_bands_follow_the_manual(self):
+        from chirp import chirp_common
+        radio = self.radio_class(None)
+        self.assertEqual(radio.get_features().valid_bands, [
+            (18_000_000, 64_000_000),
+            (64_000_000, 136_000_000),
+            (136_000_000, 580_000_000),
+            (760_000_000, 1_000_000_000),
+        ])
+
+        def problems(freq):
+            mem = chirp_common.Memory()
+            mem.number = 1
+            mem.freq = freq
+            return radio.validate_memory(mem)
+
+        # Owner report (mailbox UIDs 1635/1644): 800 MHz channels were
+        # flagged out of band under the RT-950 Pro profile.
+        for freq in (851_012_500, 769_500_000, 999_000_000, 27_185_000,
+                     146_520_000, 446_006_250):
+            self.assertEqual(problems(freq), [], freq)
+        for freq in (600_000_000, 1_000_000_000):
+            self.assertTrue(problems(freq), freq)
+        pro = self.pro_class(None)
+        mem = chirp_common.Memory()
+        mem.number = 1
+        mem.freq = 851_012_500
+        self.assertTrue(pro.validate_memory(mem))
+
+    def test_800mhz_channel_reads_and_writes_back(self):
+        memory = self._radio_memory()
+        memory[32:64] = _record(851_012_500, 806_012_500, name=b"800")
+        serial = FakeRT950ProSerial(memory)
+        radio = self._radio(serial)
+        radio.sync_in()
+        mem = radio.get_memory(2)
+        self.assertEqual((mem.freq, mem.duplex, mem.offset, mem.name),
+                         (851_012_500, "split", 806_012_500, "800"))
+        self.assertEqual(radio.validate_memory(mem), [])
+        mem.name = "800B"
+        radio.set_memory(mem)
+        with mock.patch.object(self.pro._BASE, "POST_WRITE_SETTLE", 0):
+            radio.sync_out()
+        self.assertEqual(bytes(serial.memory[32:40]), memory[32:40])
+        self.assertEqual(bytes(serial.memory[52:56]), b"800B")
+
+    def test_messages_name_the_trivox(self):
+        from chirp import errors
+        serial = FakeRT950ProSerial(self._radio_memory())
+        radio = self._radio(serial)
+        radio.sync_in()
+        serial.model = b"BT-9000"
+        with self.assertRaisesRegex(errors.RadioError, "not the TRIVOX's"):
+            radio.sync_out()
+        serial = FakeRT950ProSerial()
+        serial.ble_transport = True
+        with self.assertRaisesRegex(errors.RadioError,
+                                    "disabled for the Radioddity TRIVOX"):
+            self._radio(serial).sync_out()
+
+
 if __name__ == "__main__":
     unittest.main()

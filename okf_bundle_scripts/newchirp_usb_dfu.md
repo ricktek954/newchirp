@@ -10,7 +10,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:38Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: newchirp_usb_dfu
 language: python
 ---

@@ -29,6 +29,8 @@ import struct
 import time
 
 from chirp import chirp_common, directory, errors, memmap
+from chirp.settings import (RadioSetting, RadioSettingGroup,
+                            RadioSettingValueBoolean)
 from chirp.drivers import icf
 
 
@@ -95,6 +97,21 @@ TX_FORBIDDEN_HZ = {
     476987500: "63",
 }
 TONE_OFF_BYTES = b"\x80\x00"
+
+# Scan group membership (2026-12-21 owner test, mailbox UID 1624): three
+# 16-byte bitmaps in the settings block, one bit per channel slot, most
+# significant bit first, set = member. The owner left every channel in
+# Open, Group and Priority except slots 91-93 (radio channels 78-80):
+# 78 Group + Priority, 79 Priority only, 80 none. The bitmaps at +0x20,
+# +0x32 and +0x44 read c7, e7 and f7 in byte 11, which is exactly that.
+# They belong to the slot, not the record, so they are exposed per channel
+# and move with it when channels are inserted or reordered.
+SCAN_GROUPS = (
+    ("scan_open", "Open scan", 0x20),
+    ("scan_group", "Group scan", 0x32),
+    ("scan_priority", "Priority scan", 0x44),
+)
+SCAN_BITMAP_BYTES = 16
 
 VALID_BANDS = [(450000000, 520000000)]
 TUNING_STEPS = [2.5, 3.125, 12.5, 25.0]
@@ -574,6 +591,7 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
                 "from a CS-41S file" % (len(image), RADIO_SIZE, MEM_SIZE)
             )
         self._channel_start, self._channel_count = _find_channel_layout(image)
+        self._settings_offset = _find_settings_offset(image)
         self._memsize = len(image)
         LOG.info(
             "IC-41S image has %i channels at 0x%04X",
@@ -625,6 +643,38 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
                 % (chirp_common.format_freq(tx_freq), channel)))
         return problems
 
+    def _scan_bit(self, number, bitmap):
+        index = number - 1
+        if index >= SCAN_BITMAP_BYTES * 8:
+            return None
+        return self._settings_offset + bitmap + index // 8, 0x80 >> (index % 8)
+
+    def _scan_groups(self, number):
+        group = RadioSettingGroup("extra", "Extra")
+        for key, label, bitmap in SCAN_GROUPS:
+            where = self._scan_bit(number, bitmap)
+            if where is None:
+                continue
+            offset, mask = where
+            value = bool(self._mmap[offset][0] & mask)
+            group.append(RadioSetting(key, label,
+                                      RadioSettingValueBoolean(value)))
+        return group
+
+    def _set_scan_groups(self, mem):
+        values = {key: True for key, _label, _bitmap in SCAN_GROUPS}
+        for setting in (mem.extra or []):
+            if setting.get_name() in values:
+                values[setting.get_name()] = bool(setting.value)
+        for key, _label, bitmap in SCAN_GROUPS:
+            where = self._scan_bit(mem.number, bitmap)
+            if where is None:
+                continue
+            offset, mask = where
+            byte = self._mmap[offset][0]
+            byte = byte | mask if values[key] else byte & ~mask
+            self._mmap[offset] = bytes([byte & 0xFF])
+
     def get_raw_memory(self, number):
         _offset, raw = _record(self._mmap, self._channel_start, number)
         return repr(raw)
@@ -651,6 +701,7 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
         mem.name = _decode_name(raw[12:20])
         mem.mode = "NFM"
         mem.skip = "" if flags & FLAG_SCAN else "S"
+        mem.extra = self._scan_groups(number)
 
         if tx_freq & TX_INHIBIT:
             mem.duplex = "off"
@@ -718,6 +769,9 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
             updated[0:4] = _pack_u32(mem.freq)
             updated[4:8] = _pack_u32(tx_freq)
             updated[12:20] = _encode_name(mem.name or "")
+            # A channel with no scan-group values (a new one) joins all
+            # three groups, as CS-41S's own default image does.
+            self._set_scan_groups(mem)
 
         updated[20:22] = _pack_flags(flags)
         self._mmap.set(offset, bytes(updated))

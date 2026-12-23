@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:46Z"
+timestamp: "2026-12-23T15:03:27Z"
 concept_id: l10n/app_localizations/AppLocalizationsDelegate
 language: dart
 ---
@@ -30,7 +30,7 @@ class _AppLocalizationsDelegate
 - `shouldReload`
 
 ## Source
-Lines 4206–4221 in `l10n/app_localizations.dart`
+Lines 4296–4311 in `l10n/app_localizations.dart`
 
 ## Relationships
 

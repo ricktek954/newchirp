@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/buildRadioSettings
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_buildRadioSettings()
 Radio Settings page: source buttons (saved image or radio) and the settings tree.
 
 ## Source
-Lines 8023–8023 in `main.dart`
+Lines 8233–8233 in `main.dart`
 
 ## Relationships
 

@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:38Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: newchirp_usb_dfu/erase
 language: python
 ---
@@ -33,7 +33,7 @@ def erase(self, start, size)
 | `size` | `—` | `—` |
 
 ## Source
-Lines 441–462 in `newchirp_usb_dfu.py`
+Lines 448–469 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-19T10:13:29Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: chirp_bridge/emit_read_ready
 language: python
 ---
@@ -41,7 +41,7 @@ report: ID block lost, then "No response from radio").
 | `radio` | `—` | `—` |
 
 ## Source
-Lines 3177–3195 in `chirp_bridge.py`
+Lines 3186–3204 in `chirp_bridge.py`
 
 ## Relationships
 

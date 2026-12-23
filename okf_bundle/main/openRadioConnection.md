@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/openRadioConnection
 language: dart
 ---
@@ -30,7 +30,7 @@ void_openRadioConnection()
 Opens the Radio Connection page and loads the model catalog if needed.
 
 ## Source
-Lines 3774–3774 in `main.dart`
+Lines 3956–3956 in `main.dart`
 
 ## Relationships
 

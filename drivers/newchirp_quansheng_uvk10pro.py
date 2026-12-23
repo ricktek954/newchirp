@@ -24,7 +24,7 @@ Transport and layout recovered from Quansheng's own CPS, "UV-K10 Pro
 
 The CPS reads only the channels the table marks, so this driver does the
 same and stores a 0x11400-byte image (channels and table; everything else
-FF). Writing (experimental) follows the CPS's WriteChannel(): every
+FF). Writing follows the CPS's WriteChannel(): every
 channel the table marks, one 64-byte write each, then the 1024-byte table,
 then a reboot. Nothing outside 0x00000-0x113FF is written. A CPS backup
 (.dat, the CPS's raw 880,640-byte memory image) opens as an image.
@@ -313,7 +313,7 @@ def is_dat_image(data):
 
 @directory.register
 class QuanshengUVK10Pro(chirp_common.CloneModeRadio):
-    """Quansheng UV-K10 Pro (CPS 0.57); channel writing is experimental."""
+    """Quansheng UV-K10 Pro (CPS 0.57)."""
     VENDOR = "Quansheng"
     MODEL = "UV-K10 Pro"
     BAUD_RATE = 38400
@@ -323,13 +323,9 @@ class QuanshengUVK10Pro(chirp_common.CloneModeRadio):
     @classmethod
     def get_prompts(cls):
         prompts = chirp_common.RadioPrompts()
-        prompts.experimental = (
-            "NewChirp's UV-K10 Pro support is new. Reading has been checked "
-            "on radios; writing channels follows Quansheng's own programming "
-            "software (UV-K10 Pro 0.57) but has not yet been confirmed on a "
-            "radio. Save a backup (Quansheng CPS .dat or a NewChirp image) "
-            "before writing. Only channels are written; radio settings, "
-            "scan lists, VFOs and APRS are left as they are.")
+        # Core read and write confirmed on an owner's radio 2026-12-22
+        # (mailbox UID 1660: written list read back identically after a
+        # power cycle), so the experimental warning is gone.
         prompts.pre_download = (
             "Connect the programming cable, turn the radio on, close the "
             "Quansheng CPS and any other program using the port, then click "
@@ -356,6 +352,11 @@ class QuanshengUVK10Pro(chirp_common.CloneModeRadio):
         rf.has_rx_dtcs = True
         rf.has_dtcs_polarity = True
         rf.has_tuning_step = False
+        # The record stores the frequency in 10 Hz units with no step
+        # rule (the CPS saves PMR 446.05625 as-is). CHIRP's default step
+        # list lacks 6.25/12.5 kHz and refused it (owner report, mailbox
+        # UID 1629).
+        rf.has_nostep_tuning = True
         rf.has_comment = False
         rf.valid_modes = ["FM", "NFM", "AM", "CW"]
         rf.valid_tmodes = ["", "Tone", "TSQL", "DTCS", "Cross"]

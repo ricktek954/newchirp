@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/shouldLoadRadioCatalogForRestoredSelection
 language: dart
 ---
@@ -33,7 +33,7 @@ boolshouldLoadRadioCatalogForRestoredSelection(
 True when a remembered model was restored but the model catalog isn't loaded yet.
 
 ## Source
-Lines 66–69 in `main.dart`
+Lines 67–70 in `main.dart`
 
 ## Relationships
 

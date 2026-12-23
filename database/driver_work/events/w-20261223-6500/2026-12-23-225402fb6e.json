@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-23 13:33:54",
+  "details": "Windows 1.0.99 MD-UV380 read fails before USB access (UID 1658). bundle_windows_runtime.sh copied libusb-1.0.dll only if present; now it stops the build without it, and the Windows error names the missing DLL. Open question: Windows may also need a WinUSB driver bound to 0483:DF11 (TYT CPS installs the ST DFU driver)",
+  "event_type": "created",
+  "external_ref": "mailbox:UID-1658",
+  "item": "w-20261223-6500",
+  "occurred_at": "2026-12-23",
+  "summary": "Windows: 'libusb 1.0 runtime was not found' (build shipped without libusb-1.0.dll)"
+}

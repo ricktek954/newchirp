@@ -156,6 +156,14 @@ if [[ -z "$LIBUSB_SOURCE" && -f "$BUILD_SUPPORT_DIR/libusb-1.0.dll" ]]; then
 fi
 if [[ -n "$LIBUSB_SOURCE" && -f "$LIBUSB_SOURCE" ]]; then
   cp "$LIBUSB_SOURCE" "$BUNDLE_DIR/libusb-1.0.dll"
+elif [[ "${NEWCHIRP_ALLOW_MISSING_LIBUSB:-}" != "1" ]]; then
+  # USB radios (TYT MD-UV380 DFU) need libusb. Windows 1.0.99 shipped
+  # without it and every MD-UV380 read failed with "libusb 1.0 runtime was
+  # not found" (mailbox UID 1658). Refuse to build a bundle without it.
+  echo "libusb-1.0.dll not found: put the 64-bit DLL from libusb's" >&2
+  echo "Windows release (VS2022 x64 folder) at $BUILD_SUPPORT_DIR/libusb-1.0.dll" >&2
+  echo "or set NEWCHIRP_LIBUSB_SOURCE. NEWCHIRP_ALLOW_MISSING_LIBUSB=1 skips this check." >&2
+  exit 1
 fi
 
 if [[ -f "$BUILD_SUPPORT_DIR/chirp-version.txt" ]]; then

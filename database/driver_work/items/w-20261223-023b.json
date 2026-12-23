@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-23 13:33:52",
+  "kind": "enhancement",
+  "manufacturer": "Quansheng",
+  "model": "UV-K10 Pro",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID-1671",
+  "status": "open",
+  "summary": "Owner (UID 1671) runs an F4HWN v8.0.0 preview on a UV-K10 Pro; the UV-K1 F4HWN 6.3 profile refuses it by version (correct). Upstream repo armel/uv-k10pro-firmware-custom; owner will send a channel list when the Python module is released",
+  "title": "F4HWN v8.0.0 custom firmware for the UV-K10 Pro",
+  "uid": "w-20261223-023b"
+}

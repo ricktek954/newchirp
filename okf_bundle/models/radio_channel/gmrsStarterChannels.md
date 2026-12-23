@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T15:01:07Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: models/radio_channel/gmrsStarterChannels
 language: dart
 ---

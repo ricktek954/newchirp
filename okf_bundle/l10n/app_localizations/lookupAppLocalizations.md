@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:46Z"
+timestamp: "2026-12-23T15:03:27Z"
 concept_id: l10n/app_localizations/lookupAppLocalizations
 language: dart
 ---
@@ -24,7 +24,7 @@ AppLocalizationslookupAppLocalizations(Locale locale)
 ```
 
 ## Source
-Lines 4223–4223 in `l10n/app_localizations.dart`
+Lines 4313–4313 in `l10n/app_localizations.dart`
 
 ## Relationships
 

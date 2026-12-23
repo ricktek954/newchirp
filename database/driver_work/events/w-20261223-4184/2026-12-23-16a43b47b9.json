@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-23 13:33:57",
+  "details": "UID 1675 (UV-5R Mini, macOS): names over the radio's limit gray out the RepeaterBook selection; owner prefers truncation plus a warning",
+  "event_type": "created",
+  "external_ref": "mailbox:UID-1675",
+  "item": "w-20261223-4184",
+  "occurred_at": "2026-12-23",
+  "summary": "RepeaterBook copy: truncate long names with a warning instead of disabling the row"
+}

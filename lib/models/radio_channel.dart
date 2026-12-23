@@ -1038,3 +1038,13 @@ List<RadioChannel> gmrsStarterChannels() {
       ),
   ];
 }
+
+
+/// Mode for a newly added channel: FM when the radio offers it, otherwise
+/// the radio's first mode. 2026-12-21 IC-41S report (mailbox UID 1624): the
+/// radio is NFM only, so a new channel's FM was flagged until the owner
+/// picked NFM by hand.
+String defaultChannelMode(List<String> validModes) {
+  if (validModes.isEmpty || validModes.contains('FM')) return 'FM';
+  return validModes.first;
+}

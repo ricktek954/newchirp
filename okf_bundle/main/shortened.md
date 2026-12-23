@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/shortened
 language: dart
 ---
@@ -23,7 +23,7 @@ Stringshortened(String name)
 ```
 
 ## Source
-Lines 3028–3028 in `main.dart`
+Lines 3210–3210 in `main.dart`
 
 ## Relationships
 

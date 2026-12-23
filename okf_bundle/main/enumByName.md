@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/enumByName
 language: dart
 ---
@@ -30,7 +30,7 @@ T_enumByName<T extends Enum>
 Enum value named [name], or [fallback] (for values read from the preferences file).
 
 ## Source
-Lines 10640–10640 in `main.dart`
+Lines 10850–10850 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-19T10:13:29Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: chirp_bridge/live_memory_matches
 language: python
 ---
@@ -46,7 +46,7 @@ because the IC-7200 has no names and reads them back blank.
 | `features` | `—` | `None` |
 
 ## Source
-Lines 2860–2905 in `chirp_bridge.py`
+Lines 2869–2914 in `chirp_bridge.py`
 
 ## Relationships
 

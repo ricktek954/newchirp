@@ -239,6 +239,14 @@ class IcomIC41SDriverTest(unittest.TestCase):
         radio.process_mmap()
         return radio
 
+    def _radio_from_image(self, image):
+        from chirp import memmap
+
+        radio = self.radio_class(None)
+        radio._mmap = memmap.MemoryMapBytes(image)
+        radio.process_mmap()
+        return radio
+
     def test_driver_is_registered_as_experimental_and_writable(self):
         self.assertEqual(self.radio_class.__name__, "IcomIC41SRadio")
         self.assertEqual(self.radio_class.get_model(), MODEL_ID)
@@ -412,6 +420,52 @@ class IcomIC41SDriverTest(unittest.TestCase):
         for number in range(1, 5):
             radio.set_memory(radio.get_memory(number))
         self.assertEqual(radio._mmap.get_packed(), before)
+
+    def test_scan_groups_follow_the_owner_test_and_move_with_channels(self):
+        """Owner's IC-41S test (mailbox UID 1624): slots 91-93 are channel
+        78 (Group + Priority), 79 (Priority) and 80 (no scan group); every
+        other channel is in Open, Group and Priority. The CS-41S backup holds
+        that as three bitmaps after the settings signature."""
+        records = [_record(460000000 + 25000 * i, 460000000 + 25000 * i, "")
+                   for i in range(96)]
+        image = bytearray(_image(records))
+        settings = image.find(SETTINGS_SIGNATURE)
+        for offset, byte11 in ((0x20, 0xC7), (0x32, 0xE7), (0x44, 0xF7)):
+            bitmap = bytearray(b"\xFF" * 16)
+            bitmap[11] = byte11
+            image[settings + offset:settings + offset + 16] = bitmap
+        radio = self._radio_from_image(bytes(image))
+
+        def groups(number):
+            mem = radio.get_memory(number)
+            return tuple(bool(mem.extra[key].value) for key in
+                         ("scan_open", "scan_group", "scan_priority"))
+
+        self.assertEqual(groups(90), (True, True, True))
+        self.assertEqual(groups(91), (False, True, True))
+        self.assertEqual(groups(92), (False, False, True))
+        self.assertEqual(groups(93), (False, False, False))
+
+        before = radio._mmap.get_packed()
+        for number in range(1, 97):
+            radio.set_memory(radio.get_memory(number))
+        self.assertEqual(radio._mmap.get_packed(), before)
+
+        # Inserting three channels shifts 91-93 to 94-96; their groups go
+        # with them instead of staying on the old slot numbers.
+        moved = [radio.get_memory(n) for n in (91, 92, 93)]
+        for memory, number in zip(moved, (94, 95, 96)):
+            memory.number = number
+            radio.set_memory(memory)
+        self.assertEqual(groups(94), (False, True, True))
+        self.assertEqual(groups(95), (False, False, True))
+        self.assertEqual(groups(96), (False, False, False))
+
+        # A new channel with no scan-group values joins all three groups.
+        fresh = radio.get_memory(91)
+        fresh.extra = None
+        radio.set_memory(fresh)
+        self.assertEqual(groups(91), (True, True, True))
 
     def test_tx_off_and_skip_are_written(self):
         radio = self._radio([_record(476950000, 476950000, "DATA")])

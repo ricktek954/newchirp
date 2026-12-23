@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-20 15:05:13",
+  "details": "Unsigned Inno Setup installer built from desktop commit b53ab1ee2. Artifact SHA-256 d040d08e483ae196b82e810dbe5e8eb19b28df5f279c97a5aa6c4a3095e01eb9, size 51561653 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.99. Since Windows 1.0.98: Moonraker Metis writes send the leading 06 on the first block and accept 05 then 06; RT-950 Pro stock writes read the 990-channel area back; IC-7100 re-reads cut-off memory records and never writes from one. Bundled Python 3.13.15; CHIRP f28d9202; 102 NewChirp driver files; driver gate ok with 93 IDs, 681 models across 77 vendors; five PDFs; no bytecode caches. Flutter analyze clean; Quick write suite 3/3; full Flutter suite 303 passed with five established Windows-only harness failures; full Python suite ran 1161 tests with five Windows temp-file permission errors, two Windows path-separator assertions, one confirmed Windows CRLF test-fixture error in the Icom ID-5200 test, and eight platform/fixture skips; app launch smoke passed.",
+  "event_type": "created",
+  "external_ref": "desktop:b53ab1ee2",
+  "item": "w-20261220-1eb7",
+  "occurred_at": "2026-12-20",
+  "summary": "Windows 1.0.99 published (Moonraker Metis, RT-950 Pro, IC-7100)"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-21 11:00:41",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:b6ddf0dc67f4cfc7e279a0984a5361984a4dba4cb74476098ff1d6c871485f18",
+  "item": "w-20261221-9c04",
+  "occurred_at": "2026-12-21",
+  "summary": "ODMaster 2.6.7 (com.tid.walkie 227, XAPK sha256 b6ddf0dc67f4cfc7e279a0984a5361984a4dba4cb74476098ff1d6c871485f18) static REA: after the AES handshake the app sends ASCII 'AT+BAUD?]' on FF22 and reads the reply on FF21 (must contain 'OK'; digits = current UART baud). Target per model (IndexVM.integration): TD-H5/TD-H6(new)/A36plus 57600 (code 6), UVK5 38400 (code 5), UV-17Pro/F8HPPro/GM-5RH 115200 (code 7), everything else incl. UV-5R and UV-5R old firmware 9600 (code 2). On mismatch it asks the user, sends 'AT+BAUD=<code>]', 200 ms later 'AT+RST]', and the user reconnects. NewChirp iOS sends none of these."
+}

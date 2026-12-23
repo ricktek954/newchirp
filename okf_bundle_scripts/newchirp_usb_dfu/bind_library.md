@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:38Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: newchirp_usb_dfu/bind_library
 language: python
 ---
@@ -29,7 +29,7 @@ def _bind_library(lib)
 | `lib` | `—` | `—` |
 
 ## Source
-Lines 121–172 in `newchirp_usb_dfu.py`
+Lines 128–179 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

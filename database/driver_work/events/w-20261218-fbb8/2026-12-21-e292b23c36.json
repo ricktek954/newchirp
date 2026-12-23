@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-21 11:05:51",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mobile:4a49e8a",
+  "item": "w-20261218-fbb8",
+  "occurred_at": "2026-12-21",
+  "summary": "Root cause: Uv17Protocol sent 128-byte write blocks over any Bluetooth link, but the TD-BL-1 sits on the radio's programming port, which takes 64-byte blocks; the radio kept the first 64 bytes (channels 1-2 of 4). TD-BL-1 links now use 64-byte blocks (RadioLink.usesProgrammingPort). Offline tests only; not hardware-validated."
+}

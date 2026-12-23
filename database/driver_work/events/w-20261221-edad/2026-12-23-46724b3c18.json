@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-23 13:34:52",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:UID-1649",
+  "item": "w-20261221-edad",
+  "occurred_at": "2026-12-23",
+  "summary": "Owner reinstalled the USB cable driver and it works (user-side cause: cable driver; FAQ #cable-driver)"
+}

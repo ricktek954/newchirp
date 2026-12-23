@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/scheduleSessionSave
 language: dart
 ---
@@ -30,7 +30,7 @@ void_scheduleSessionSave()
 Saves the session 600 ms after the last change.
 
 ## Source
-Lines 2056–2056 in `main.dart`
+Lines 2238–2238 in `main.dart`
 
 ## Relationships
 

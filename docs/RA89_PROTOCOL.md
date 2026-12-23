@@ -60,7 +60,7 @@ is converted by `SendComDatPro`.
 | --- | --- | --- | --- |
 | Identify | `FE FE EE EF E0 55 56 39 39 FD` | 36 bytes | Capture response code field |
 | Programming code | `FE FE EE EF E7 <8 ASCII hex chars> FD` | 7-byte ACK | Used when the captured code is `3435`; the no-code value is `FFFFFFFF` |
-| Set baud | `FE FE EE EF E6 55 56 39 39 04 FD` | 7-byte ACK | Reopen/select 57,600 baud |
+| Set baud (V1.08 only; NewChirp never sends it) | `FE FE EE EF E6 55 56 39 39 04 FD` | 7-byte ACK expected; a real RA89 sent none (mailbox UID 1669) | Reopen/select 57,600 baud |
 | Enter read | `FE FE EE EF E2 55 56 39 39 FD` | 7-byte ACK | Start block reads |
 | Enter write | `FE FE EE EF E3 55 56 39 39 FD` | 7-byte ACK | Start ordered block writes |
 | Read block | `FE FE EE EF EB <addr:4> <len:2> FD` | `len + 13` bytes | Address advances by returned payload length |
@@ -88,6 +88,35 @@ The OEM receive callback does not advance or assemble a partial response:
 NewChirp improves on that limitation with an accumulated exact read. Short or
 fragmented callbacks are accepted until the expected byte count arrives or the
 three-second deadline expires.
+
+### Session start in Retevis CPS V1.4.7 (2026-12-23)
+
+Retevis now lists the shared Retevis CPS Client V1.4.7 as the RA89
+programming software (`RetevisCps_Client_V1-4-7_X86_20261124134038257.exe`,
+SHA-256 `a17bb4bd4ea99a4b3f673d01d5cc0fabf1c0159b17162323352a3779be183703`;
+`CpsHelper.dll` SHA-256
+`c52b2b983604c553d9b4f8d7ce197ec8e301abc8a4e68581dbe960f5fc928ab6`).
+Static analysis of `CpsHelper.Spec.RA89Cps` and
+`RetevisCps.Utils.SerialOperationStreamUtil` (E1):
+
+- `SerialOpen`: 57,600 8N1, `Handshake.None`, RTS set after opening, DTR
+  not touched. `Read`/`Write` wait 100 ms after opening.
+- `Read`: identify (`E0 UV99`), then `E2 UV99`, 277 reads of 32 bytes
+  (`EB 0000<addr:4 hex> 0020 FD`, i.e. 0x0000-0x229F), then `E5`. `Write`:
+  identify, `E3`, 277 block writes, `E5`. **No `E6` baud frame and no `E7`
+  code stage.**
+- `SendPageData`: clears the receive buffer, sends, waits up to 20 x 20 ms,
+  and resends up to 15 times, for every frame including identify and block
+  writes.
+- `HandleReciverFeedbackEvent`: discards bytes before `FE FE EF EE`, then
+  takes 32 bytes for identify (accepts when byte 9 is `0x31`), 7 for an ACK,
+  45 for a read block.
+- On failure `SendFailStr` sends ASCII `45` and closes the port.
+
+NewChirp follows the session order (no `E6`), the identify resend and the
+header sync. It keeps its stricter choices: it never resends a block write
+or `E3`, never writes `0x1680-0x193F` (V1.4.7 writes all 277 blocks), and
+ends with the `E5` frame rather than `45`.
 
 ## Block framing
 

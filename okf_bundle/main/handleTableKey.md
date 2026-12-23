@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/handleTableKey
 language: dart
 ---
@@ -30,7 +30,7 @@ KeyEventResult_handleTableKey(FocusNode node, KeyEvent event)
 F2 or Enter on the table starts editing the selected channel's name.
 
 ## Source
-Lines 12559–12559 in `main.dart`
+Lines 12800–12800 in `main.dart`
 
 ## Relationships
 

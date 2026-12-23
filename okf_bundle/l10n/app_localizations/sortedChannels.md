@@ -1,0 +1,43 @@
+---
+okf_version: "0.2"
+type: Function
+title: sortedChannels
+description: "No description provided for @sortedChannels."
+resource: l10n/app_localizations.dart
+tags:
+  - "lang:dart"
+  - "type:Function"
+  - "module:l10n"
+  - "domain:app_localizations.dart"
+  - "git:branch:main"
+  - "git:repo:newchirp"
+timestamp: "2026-12-23T15:03:27Z"
+concept_id: l10n/app_localizations/sortedChannels
+language: dart
+---
+
+# sortedChannels
+
+No description provided for @sortedChannels.
+
+## Signature
+
+```dart
+StringsortedChannels(int count)
+```
+
+## Docstring
+
+No description provided for @sortedChannels.
+
+In en, this message translates to:
+**'Sorted {count} channels'**
+
+## Source
+Lines 4293–4293 in `l10n/app_localizations.dart`
+
+## Relationships
+
+| Type | Target |
+|------|--------|
+| related | [app_localizations](/l10n/app_localizations.md) |

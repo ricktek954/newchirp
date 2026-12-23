@@ -33,6 +33,15 @@ PASWORD = b"PASWORD"
 SYSINFO = b"SYSINFO"
 DMR1702 = b"DMR1702"
 
+READ_COMMAND = 0x52
+WRITE_COMMAND = 0x57
+# A read reply starts with R (52) or W (57), then the requested address
+# and length. A GA-510 V2 that passed the whole handshake answered the
+# descriptor read 52 FF 1F 00 01 with 57 FF 1F 00 01 02 (mailbox UID 1672,
+# Windows 1.0.99, COM4): a W-framed data reply, as other Baofeng UV-17
+# family radios send. Stock CHIRP never checks this header.
+READ_REPLY_CODES = (READ_COMMAND, WRITE_COMMAND)
+
 
 def _set_timeout(pipe, timeout):
     try:
@@ -202,7 +211,7 @@ def _query_memory_layout(pipe):
 
 def _read_block(pipe, address, size):
     command = (
-        bytes((0x52,))
+        bytes((READ_COMMAND,))
         + address.to_bytes(3, "little")
         + bytes((size,))
     )
@@ -217,10 +226,15 @@ def _read_block(pipe, address, size):
             "Short GA-510 V2 read at 0x%04X: expected %i bytes, got %i."
             % (address, size + 5, len(response))
         )
-    if response[:5] != command:
+    if response[0] not in READ_REPLY_CODES or response[1:5] != command[1:5]:
         raise errors.RadioError(
-            "The GA-510 V2 returned a mismatched read header at 0x%04X."
-            % address
+            "The GA-510 V2 returned a mismatched read header at 0x%04X "
+            "(expected %s, got %s)."
+            % (
+                address,
+                command.hex(" "),
+                response[:5].hex(" "),
+            )
         )
     _send_ack(pipe)
     return response[5:]

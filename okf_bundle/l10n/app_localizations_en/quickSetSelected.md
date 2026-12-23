@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:46Z"
+timestamp: "2026-12-23T15:03:27Z"
 concept_id: l10n/app_localizations_en/quickSetSelected
 language: dart
 ---
@@ -24,7 +24,7 @@ StringquickSetSelected(String field, int count)
 ```
 
 ## Source
-Lines 2553–2553 in `l10n/app_localizations_en.dart`
+Lines 2558–2558 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

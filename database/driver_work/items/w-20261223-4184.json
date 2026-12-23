@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-23 13:33:57",
+  "kind": "enhancement",
+  "manufacturer": "NewChirp",
+  "model": "Desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID-1675",
+  "status": "open",
+  "summary": "UID 1675 (UV-5R Mini, macOS): names over the radio's limit gray out the RepeaterBook selection; owner prefers truncation plus a warning",
+  "title": "RepeaterBook copy: truncate long names with a warning instead of disabling the row",
+  "uid": "w-20261223-4184"
+}

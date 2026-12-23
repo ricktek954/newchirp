@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/formatBytes
 language: dart
 ---
@@ -30,7 +30,7 @@ String_formatBytes(int bytes)
 Human-readable size: B, KB, MB or GB (1 KB = 1024 bytes).
 
 ## Source
-Lines 74–74 in `main.dart`
+Lines 75–75 in `main.dart`
 
 ## Relationships
 

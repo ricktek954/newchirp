@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/buildRadio
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_buildRadio()
 Radio Connection page: model picker, port, stored image and Read/Write buttons.
 
 ## Source
-Lines 8365–8365 in `main.dart`
+Lines 8575–8575 in `main.dart`
 
 ## Relationships
 

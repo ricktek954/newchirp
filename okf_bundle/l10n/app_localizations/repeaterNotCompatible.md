@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:46Z"
+timestamp: "2026-12-23T15:03:27Z"
 concept_id: l10n/app_localizations/repeaterNotCompatible
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Not compatible: {issues}'**
 
 ## Source
-Lines 4131–4131 in `l10n/app_localizations.dart`
+Lines 4137–4137 in `l10n/app_localizations.dart`
 
 ## Relationships
 

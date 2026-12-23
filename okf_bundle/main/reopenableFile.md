@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/reopenableFile
 language: dart
 ---
@@ -23,7 +23,7 @@ String_reopenableFile_reopenableFile
 ```
 
 ## Source
-Lines 2049–2049 in `main.dart`
+Lines 2231–2231 in `main.dart`
 
 ## Relationships
 

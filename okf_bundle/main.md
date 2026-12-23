@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main
 language: dart
 ---
@@ -144,6 +144,8 @@ language: dart
 | related | [_applyChannelFieldEdit](/main/applyChannelFieldEdit.md) |
 | related | [_quickSetSelectedChannels](/main/quickSetSelectedChannels.md) |
 | related | [_editChannelCellInRow](/main/editChannelCellInRow.md) |
+| related | [_showSortChannelsDialog](/main/showSortChannelsDialog.md) |
+| related | [_sortChannels](/main/sortChannels.md) |
 | related | [_showBulkChannelEditor](/main/showBulkChannelEditor.md) |
 | related | [_bulkChannelDraftChanged](/main/bulkChannelDraftChanged.md) |
 | related | [_applyBulkChannelDraft](/main/applyBulkChannelDraft.md) |
@@ -368,6 +370,8 @@ language: dart
 | related | [_chooseCounties](/main/chooseCounties.md) |
 | related | [_searchAmateurInstead](/main/searchAmateurInstead.md) |
 | related | [_channelDetail](/main/channelDetail.md) |
+| related | [_channelForRadio](/main/channelForRadio.md) |
+| related | [_shortenedName](/main/shortenedName.md) |
 | related | [_resultIssues](/main/resultIssues.md) |
 | related | [_setResultSelected](/main/setResultSelected.md) |
 | related | [_buildResultsMap](/main/buildResultsMap.md) |

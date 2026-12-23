@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-20T14:41:31Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: main/duplexChoices
 language: dart
 ---
@@ -30,7 +30,7 @@ Map_duplexChoices_duplexChoices
 Duplex settings the radio allows (shared by the editor and the row menu).
 
 ## Source
-Lines 13633–13636 in `main.dart`
+Lines 13874–13877 in `main.dart`
 
 ## Relationships
 

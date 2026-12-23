@@ -795,6 +795,7 @@ class UploadHandshakeTest(unittest.TestCase):
         self.assertEqual(flagged, sorted([
             "Ailunce_HD2",
             "AnyTone_AT-D878UVII_Plus",
+            "Baofeng_AR-152Pro",
             "Binqi_BQ-889_Analog_Probe",
             "Connect_Systems_CS750",
             "Icom_IC-F50V_F60V", "Icom_IC-F50V_F60V_Capture",
@@ -808,6 +809,7 @@ class UploadHandshakeTest(unittest.TestCase):
         ]))
         # Writable subclasses must not inherit the flag.
         for model in ("Radtel_RT-950_Pro_nicFW950", "Radtel_RT-950_Pro",
+                      "Radioddity_TRIVOX",
                       "Radtel_RT-950",
                       "AnyTone_AT-D578UVIII_Plus", "AnyTone_AT-D168UV",
                       "Baofeng_K67_Pro_CPS_V1.1.2", "Moonraker_Metis"):

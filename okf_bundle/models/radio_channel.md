@@ -10,7 +10,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T15:01:07Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: models/radio_channel
 language: dart
 ---
@@ -58,6 +58,7 @@ language: dart
 | related | [_frequencyFitsStep](/models/radio_channel/frequencyFitsStep.md) |
 | related | [_nearestFrequencyForSteps](/models/radio_channel/nearestFrequencyForSteps.md) |
 | related | [gmrsStarterChannels](/models/radio_channel/gmrsStarterChannels.md) |
+| related | [defaultChannelMode](/models/radio_channel/defaultChannelMode.md) |
 | related | [copy](/models/radio_channel/copy.md) |
 | related | [clear](/models/radio_channel/clear.md) |
 | related | [useGmrsReceiveChannel](/models/radio_channel/useGmrsReceiveChannel.md) |

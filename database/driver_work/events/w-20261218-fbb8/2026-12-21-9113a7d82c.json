@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-21 11:00:42",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:b6ddf0dc67f4cfc7e279a0984a5361984a4dba4cb74476098ff1d6c871485f18",
+  "item": "w-20261218-fbb8",
+  "occurred_at": "2026-12-21",
+  "summary": "ODMaster 2.6.7 static REA: radio data goes on FF02 (write) / FF01 (notify). CommonWriteUtil sends each protocol frame as ONE writeCharacteristic (Android default write type, no MTU request, so default MTU 23 and the stack splits long frames itself) and sends the next frame only after the radio's ACK notification; UV-17Pro family (UV-17Pro, UV-17ProGPS, F8HPPro, GM-5RH) frames come from the server protocol, not the APK. NewChirp iOS splits each frame into 20-byte writes with 15 ms gaps (without response when FF02 allows it). Candidate fix: one write per frame with response (long write) and verify the adapter baud with AT+BAUD? before writing. Not hardware-validated."
+}

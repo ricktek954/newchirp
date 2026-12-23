@@ -2170,6 +2170,15 @@ def apply_json(radio, mem, item, dropped_extras=None, notes=None):
             # AT-778UV report, UIDs 1232/1236: Tone channels with a blank
             # downlink tone). Keep the driver's own value for an unused tone.
             continue
+        if (target == "skip" and value != mem.skip
+                and value not in (radio.get_features().valid_skips or [])):
+            # The radio has no such scan setting. The IC-7300 has none at
+            # all (valid_skips = []), yet a CSV or the edit screen can mark
+            # a channel Skip, and CHIRP's CI-V write then stopped with
+            # KeyError: 'skip' (2026-12-22 report, mailbox UID 1670). Keep
+            # the driver's value and report the field as left unchanged.
+            skipped_fields.append("skip")
+            continue
         set_mem(target, value)
     if item.get("power"):
         levels = radio.get_features().valid_power_levels

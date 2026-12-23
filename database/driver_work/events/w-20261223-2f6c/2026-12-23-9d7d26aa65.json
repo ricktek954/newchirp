@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-23 13:54:25",
+  "details": "Owner report: tone modes and steps mismatched the radio. 12-entry TMODES with Cross/TSQL-R; STEPS from CHIRP master (8.33, 9 kHz); unknown raw values preserved.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1657",
+  "item": "w-20261223-2f6c",
+  "occurred_at": "2026-12-23",
+  "summary": "Squelch type and tuning step tables wrong for FT-70D"
+}

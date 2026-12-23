@@ -87,6 +87,16 @@ class FakeRA89Serial:
         self.corrupt_marker = False
         self.wrong_address = False
         self.bad_terminator = False
+        # Number of identify frames to ignore (UIDs 1668/1674).
+        self.silent_identifies = 0
+        # Bytes queued ahead of the identify reply.
+        self.identify_prefix = b""
+        self.handshake_response = _handshake_response()
+        self.ack_enter_read = True
+        # Read requests to ignore before answering (lost replies).
+        self.silent_reads = 0
+        # Block writes to leave unacknowledged.
+        self.silent_write_addresses = set()
 
     def _queue(self, data):
         self._responses.extend(data)
@@ -95,11 +105,18 @@ class FakeRA89Serial:
         data = bytes(data)
         self.writes.append(data)
         if data == ra89.HANDSHAKE:
-            self._queue(_handshake_response())
+            if self.silent_identifies:
+                self.silent_identifies -= 1
+            else:
+                self._queue(self.identify_prefix + self.handshake_response)
+        elif data == ra89.SET_BAUD:
+            # A real RA89 left the V1.08 E6 frame unanswered (UID 1669).
+            pass
+        elif data == ra89.ENTER_READ:
+            if self.ack_enter_read:
+                self._queue(ra89.COMMAND_ACK)
         elif data in (
             ra89.AUTH_COMMAND + ra89.OPEN_PASSWORD + b"\xFD",
-            ra89.SET_BAUD,
-            ra89.ENTER_READ,
             ra89.ENTER_WRITE,
             ra89.EXIT_SESSION,
         ):
@@ -107,6 +124,9 @@ class FakeRA89Serial:
         elif data.startswith(ra89.READ_COMMAND):
             if len(data) != 12 or data[-1:] != b"\xFD":
                 raise AssertionError("Malformed RA89 read request")
+            if self.silent_reads:
+                self.silent_reads -= 1
+                return len(data)
             address = int.from_bytes(data[5:9], "big")
             length = int.from_bytes(data[9:11], "big")
             self.read_addresses.append(address)
@@ -145,7 +165,8 @@ class FakeRA89Serial:
                 raise AssertionError("Host write checksum is invalid")
             self.write_addresses.append(address)
             self.image[address:address + length] = payload
-            self._queue(ra89.COMMAND_ACK)
+            if address not in self.silent_write_addresses:
+                self._queue(ra89.COMMAND_ACK)
         else:
             raise AssertionError("Unexpected RA89 write: %s" % data.hex())
         return len(data)
@@ -242,8 +263,142 @@ class RA89DriverTest(unittest.TestCase):
             serial.writes[1],
             ra89.AUTH_COMMAND + ra89.OPEN_PASSWORD + b"\xFD",
         )
-        self.assertEqual(serial.writes[2], ra89.SET_BAUD)
-        self.assertEqual(serial.writes[3], ra89.ENTER_READ)
+        self.assertEqual(serial.writes[2], ra89.ENTER_READ)
+        self.assertNotIn(ra89.SET_BAUD, serial.writes)
+        self.assertEqual(serial.writes[-1], ra89.EXIT_SESSION)
+
+    def _session_commands(self, serial):
+        return [
+            data for data in serial.writes
+            if not data.startswith((ra89.READ_COMMAND, ra89.WRITE_COMMAND))
+        ]
+
+    def test_uid1669_no_baud_command_after_identify(self):
+        # UID 1669: identify answered in 0.02 s, the E6 baud frame never.
+        # Like Retevis CPS V1.4.7, CHIRP and the Web Programmer, the driver
+        # goes straight to E2 at 57,600 baud.
+        serial = FakeRA89Serial(_image())
+        serial.handshake_response = (
+            _handshake_response()[:-14] + b"FFFF" + _handshake_response()[-10:]
+        )
+        radio = self._radio(pipe=serial)
+
+        radio.sync_in()
+
+        self.assertEqual(
+            self._session_commands(serial),
+            [ra89.HANDSHAKE, ra89.ENTER_READ, ra89.EXIT_SESSION],
+        )
+        self.assertEqual(serial.baudrate, 57600)
+
+        upload = FakeRA89Serial(_image())
+        radio = self._radio(pipe=upload)
+        radio.sync_out()
+        self.assertNotIn(ra89.SET_BAUD, upload.writes)
+        self.assertEqual(
+            self._session_commands(upload)[-2:],
+            [ra89.ENTER_WRITE, ra89.EXIT_SESSION],
+        )
+
+    def test_unanswered_identify_is_resent_like_the_cps(self):
+        # UIDs 1668/1674: one identify frame, 0 of 36 bytes. The CPS
+        # resends it; the radio answers a later frame.
+        serial = FakeRA89Serial(_image())
+        serial.silent_identifies = 2
+        radio = self._radio(pipe=serial)
+
+        with mock.patch.object(ra89, "HANDSHAKE_TIMEOUT", 0.05):
+            radio.sync_in()
+
+        commands = self._session_commands(serial)
+        self.assertEqual(
+            commands[:6],
+            [
+                ra89.HANDSHAKE,
+                ra89.EXIT_SESSION,
+                ra89.HANDSHAKE,
+                ra89.EXIT_SESSION,
+                ra89.HANDSHAKE,
+                ra89.AUTH_COMMAND + ra89.OPEN_PASSWORD + b"\xFD",
+            ],
+        )
+        self.assertEqual(commands[6], ra89.ENTER_READ)
+        self.assertEqual(len(serial.read_addresses), ra89.MEM_SIZE // 32)
+
+    def test_silent_radio_fails_after_bounded_attempts_without_writing(self):
+        for direction in ("sync_in", "sync_out"):
+            with self.subTest(direction=direction):
+                serial = FakeRA89Serial(_image())
+                serial.silent_identifies = 99
+                radio = self._radio(pipe=serial)
+                with mock.patch.object(ra89, "HANDSHAKE_TIMEOUT", 0.02):
+                    with self.assertRaises(errors.RadioNoResponse) as caught:
+                        getattr(radio, direction)()
+                self.assertIn(
+                    "0 of 36 bytes while starting the RA89 session",
+                    str(caught.exception),
+                )
+                self.assertEqual(
+                    serial.writes.count(ra89.HANDSHAKE),
+                    ra89.HANDSHAKE_ATTEMPTS,
+                )
+                self.assertNotIn(ra89.ENTER_READ, serial.writes)
+                self.assertNotIn(ra89.ENTER_WRITE, serial.writes)
+                self.assertEqual(serial.write_addresses, [])
+                self.assertEqual(serial.writes[-1], ra89.EXIT_SESSION)
+                self.assertEqual(serial.timeout, 0.25)
+
+    def test_stray_bytes_before_identify_reply_are_skipped(self):
+        serial = FakeRA89Serial(_image(), split_reads=True)
+        serial.identify_prefix = b"\x00\xFE\x13"
+        radio = self._radio(pipe=serial)
+
+        radio.sync_in()
+
+        self.assertEqual(len(serial.read_addresses), ra89.MEM_SIZE // 32)
+
+    def test_failed_mode_entry_still_ends_the_session(self):
+        # 1.0.99 skipped E5 when the session start failed (UID 1669), which
+        # could leave the radio in programming mode for the next attempt.
+        serial = FakeRA89Serial(_image())
+        serial.ack_enter_read = False
+        radio = self._radio(pipe=serial)
+
+        with mock.patch.object(ra89, "COMMAND_TIMEOUT", 0.02):
+            with self.assertRaises(errors.RadioNoResponse):
+                radio.sync_in()
+
+        self.assertEqual(serial.writes[-1], ra89.EXIT_SESSION)
+        self.assertEqual(serial.read_addresses, [])
+
+    def test_lost_read_reply_is_resent(self):
+        serial = FakeRA89Serial(_image())
+        serial.silent_reads = 1
+        radio = self._radio(pipe=serial)
+
+        with mock.patch.object(ra89, "COMMAND_TIMEOUT", 0.02):
+            radio.sync_in()
+
+        self.assertEqual(serial.read_addresses[0], 0)
+        self.assertEqual(len(serial.read_addresses), ra89.MEM_SIZE // 32)
+        self.assertEqual(
+            sum(
+                1 for data in serial.writes
+                if data == ra89.make_read_frame(0, 32)
+            ),
+            2,
+        )
+
+    def test_unacknowledged_block_write_is_never_resent(self):
+        serial = FakeRA89Serial(_image())
+        serial.silent_write_addresses = {0x0040}
+        radio = self._radio(pipe=serial)
+
+        with mock.patch.object(ra89, "COMMAND_TIMEOUT", 0.02):
+            with self.assertRaises(errors.RadioError):
+                radio.sync_out()
+
+        self.assertEqual(serial.write_addresses, [0x0000, 0x0020, 0x0040])
         self.assertEqual(serial.writes[-1], ra89.EXIT_SESSION)
 
     def test_channel_fields_names_and_tones_round_trip(self):
@@ -311,7 +466,8 @@ class RA89DriverTest(unittest.TestCase):
             serial.write_addresses,
         )
         self.assertIn(ra89.WRITE_SKIP_END, serial.write_addresses)
-        self.assertEqual(serial.writes[3], ra89.ENTER_WRITE)
+        self.assertEqual(serial.writes[2], ra89.ENTER_WRITE)
+        self.assertNotIn(ra89.SET_BAUD, serial.writes)
         self.assertEqual(serial.writes[-1], ra89.EXIT_SESSION)
 
     def test_core_settings_and_startup_text_apply_in_place(self):
@@ -353,8 +509,9 @@ class RA89DriverTest(unittest.TestCase):
                 serial = FakeRA89Serial(_image())
                 setattr(serial, attribute, True)
                 radio = self.radio_class(serial)
-                with self.assertRaises(errors.RadioError):
-                    radio.sync_in()
+                with mock.patch.object(ra89, "COMMAND_TIMEOUT", 0.02):
+                    with self.assertRaises(errors.RadioError):
+                        radio.sync_in()
                 self.assertEqual(serial.writes[-1], ra89.EXIT_SESSION)
 
     def test_saved_image_matching(self):

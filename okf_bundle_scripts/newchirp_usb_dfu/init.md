@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-01T12:24:38Z"
+timestamp: "2026-12-23T15:03:14Z"
 concept_id: newchirp_usb_dfu/init
 language: python
 ---
@@ -31,7 +31,7 @@ def __init__(self, port)
 | `port` | `—` | `—` |
 
 ## Source
-Lines 271–322 in `newchirp_usb_dfu.py`
+Lines 278–329 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

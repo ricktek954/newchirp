@@ -112,6 +112,13 @@ def _load_library():
             return ctypes.CDLL(candidate)
         except OSError as exc:
             failures.append(str(exc))
+    if sys.platform.startswith("win"):
+        raise DfuError(
+            "This NewChirp build is missing libusb-1.0.dll, which USB radios "
+            "such as the TYT MD-UV380 need. Install the next NewChirp update; "
+            "the TYT CPS still works meanwhile. %s"
+            % ("; ".join(failures[-2:]) or "")
+        )
     raise DfuError(
         "The libusb 1.0 runtime was not found; install libusb or set "
         "NEWCHIRP_LIBUSB. %s" % ("; ".join(failures[-2:]) or "")

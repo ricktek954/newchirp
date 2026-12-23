@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-23 13:54:25",
+  "kind": "bug",
+  "manufacturer": "Retevis",
+  "model": "RA89",
+  "occurred_at": null,
+  "priority": "high",
+  "reporter": "",
+  "source": "mailbox:UID 1669",
+  "source_ref": "",
+  "status": "fix_committed",
+  "summary": "UIDs 1668/1669/1674. RA89 never answers E6 (Retevis CPS V1.4.7, CHIRP and Web Programmer skip it). Driver drops E6, retries identify 6x like the CPS, aligns replies on FE FE EF EE, always sends E5 on failure, retries unanswered reads; writes never resent.",
+  "title": "Session stops at the V1.08 E6 baud frame; single-shot identify",
+  "uid": "w-20261223-434a"
+}
