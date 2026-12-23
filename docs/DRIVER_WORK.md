@@ -650,7 +650,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-7300
 
-- **#w-20261223-e157 bug | fix_committed | high:** Write stops with KeyError 'skip' on a channel marked Skip
+- **#w-20261223-e157 bug | awaiting_user | high:** Write stops with KeyError 'skip' on a channel marked Skip
   IcomCIVRadio.set_memory sets memobj.skip for S without a guard; only IC-7000/IC-7410 layouts have it. New newchirp_icomciv_skip_compat wraps set_memory; bridge keeps the driver's skip when not in valid_skips. Covers IC-7610, IC-9700, IC-7200, IC-746, IC-7400, IC-910, IC-7100.
   Source: `mailbox:UID 1670` 
 
