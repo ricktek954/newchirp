@@ -70,6 +70,7 @@ Last updated: 2026-12-17
 | KSUN UV-K60 Plus | `drivers/newchirp_uvk60plus.py` | MH-580 clone serial, 38400 8N1 | Sparse `0x2A00` image, 199 channels | Full-image MH-580 write, offline-tested only | Hidden | Experimental; write not yet hardware-tested |
 | Connect Systems CS750 | `drivers/newchirp_cs750.py` | NewChirp raw SCSI/RAP; CPS `.rdb` import | Yes, untested hardware; Windows opens read-only | Disabled | Hidden | Experimental |
 | Baofeng UV-32 (WaveX 9.0 firmware) | `drivers/newchirp_uv32_wavex.py` | WaveX cable link: FF knock, `5A A5` frames with CRC-16/XMODEM, 115200 8N1 | Channel list (1000) + built-in list fallback + zone names, offline-tested; refuses every WaveX version but 9.0 | Channel list `0x1F0000` and zone names `0x1F8000` only, head last, offline-tested | Zone names | Experimental |
+| Baofeng UV-5R Mini (Open UV-5R Mini firmware) | `drivers/newchirp_uv5r_mini_open.py` | Stock UV-5R Mini serial (`PROGRAMCOLORPROU`, `CO 7` scramble), 115200 8N1; requires the `M` reply `5RMINI  +L` | 999 channels, VFO, settings and DTMF (stock layout) + 24 MMZ1 zones, offline-tested | Same blocks plus the zone sector 0xC000-0xCFFF (written whole, last), offline-tested | Zone names and multi-zone membership | Experimental |
 | Baofeng GM-32 | `drivers/newchirp_gm32.py` | UV-32 clone serial, 115200 8N1 | Yes | Yes | Yes, including bank names | Experimental |
 | Baofeng DM-32UV | `drivers/newchirp_dm32uv.py` | CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS | Stock CHIRP driver; receive-only airband accepted | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Baofeng BF-V12D | `drivers/newchirp_baofeng_bfv12d.py` | CPS-derived P3107 clone serial, 9600 8N1 | Original-firmware sequence traced; hardware pending | Stock image/upload path | Stock channel decoder | Experimental |
@@ -220,6 +221,38 @@ Last updated: 2026-12-17
   `radio-did-not-respond` FAQ entry match. Whether the radio can be woken
   over the cable is not known. Driver SHA-256
   `40f181099ea31a0fdfc4f2e2fa8bdacb4d8d82311bfa2d0363fbc463746aa72f`.
+
+### Baofeng UV-5R Mini with Open UV-5R Mini firmware
+
+- Maintained driver: `drivers/newchirp_uv5r_mini_open.py`
+  (`Baofeng_UV-5R_Mini_Open_FW`), shown as "Baofeng UV-5R Mini (Open FW)".
+  Protocol: `docs/BAOFENG_UV5R_MINI_OPEN_PROTOCOL.md`. Web Programmer
+  profile `baofeng-uv-5r-mini-open-fw` (same ranges and identity check).
+- Source: Open UV-5R Mini (github.com/MegaTheLEGEND/Open-UV5R-Mini, MIT
+  with Commons Clause) release v1.0.26 (2026-12-17, built at `9637753`):
+  `src/app/program.c`, `src/store/zones.{h,c}`, `src/store/channels.{h,c}`,
+  `tests/chirp_host.py`. Static reading only; no firmware was downloaded.
+- Transport: the stock UV-5R Mini protocol at 115200 8N1. CHIRP's
+  `UV5RMini` handshake, encryption and channel format are used unchanged.
+- Implemented: everything the stock UV-5R Mini profile edits, plus the 24
+  firmware zones (MMZ1 v1: names of 12 characters, a channel may be in
+  several zones) as banks.
+- Read/write policy: refuses any radio whose `M` reply does not start
+  with `5RMINI  +L` before the first block, so the zone sector is never
+  written to a radio on Baofeng's firmware. Reads 0x0000-0x803F,
+  0x9000-0x903F, 0xA000-0xA1BF and 0xC000-0xCFFF; writes the same blocks
+  in order, the zone sector last and whole. The zone table is rebuilt
+  only after a zone edit. Experimental prompt.
+- Known limitations: 16-character channel names (`CHANNEL_NAMES16`
+  builds) and any firmware-only settings are not edited.
+- Driver SHA-256: `e5b312c16552f268157119583b2c85287ae8a04585a3ab30390ec877399eaa9e`
+- Evidence: offline emulation of `program.c` with an independent
+  CRC-16/XMODEM (`test/uv5r_mini_open_driver_test.py`) and Web Programmer
+  tests (`scripts/test-web-programmer.mjs`).
+- Hardware validation: none.
+- Next milestone: an owner on Open UV-5R Mini v1.0.26 reads, compares
+  channels and zones with the radio, then renames one channel, uploads,
+  power-cycles and reads back.
 
 ### Baofeng UV-32 with WaveX firmware
 

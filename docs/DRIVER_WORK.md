@@ -428,6 +428,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Firmware v0.05 / HW v1.7, FTDI cable, macOS 1.0.97: each PROGRAMCOLORPROU drew a 16-byte fragment then only 00 (line held low). Connection problem; message now explains plug/power. Mini CPS v1.0.7 unchanged.
   Source: `mail` mailbox UID 1563
 
+### UV-5R Mini (Open UV-5R Mini firmware)
+
+- **#w-20261224-6b61 new_driver | fix_committed | normal:** Baofeng UV-5R Mini on Open UV-5R Mini firmware (channels + MMZ1 zones)
+  User asked for support of the Open UV-5R Mini replacement firmware (github.com/MegaTheLEGEND/Open-UV5R-Mini, v1.0.26). Profile built from program.c/zones.c source: stock UV-5R Mini protocol plus the 0xC000 zone sector, gated on the M reply '5RMINI  +L'.
+  Source: `user` 
+
 ### UV-5R Plus
 
 - **#w-20261201-bf42 bug | awaiting_user | normal:** UV-5R Plus: NewChirp read stops (BT at block 0x00C0; USB desktop and Android) while legacy CHIRP reads it

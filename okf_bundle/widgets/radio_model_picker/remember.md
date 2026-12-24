@@ -11,7 +11,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T13:33:14Z"
+timestamp: "2026-12-24T20:34:17Z"
 concept_id: widgets/radio_model_picker/remember
 language: dart
 ---
@@ -31,7 +31,7 @@ void_remember(String? model)
 Moves [model] to the front of the recent list, keeping at most [_maxRecentModels].
 
 ## Source
-Lines 174–174 in `widgets/radio_model_picker.dart`
+Lines 177–177 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

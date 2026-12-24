@@ -19,6 +19,8 @@ const Map<String, String> _modelPickerHints = {
       'Also for F4HWN 7.0 firmware (same memory layout)',
   'Baofeng_UV-32_WaveX':
       'For UV-32 radios running WaveX 9.0 firmware (wavexradio.com)',
+  'Baofeng_UV-5R_Mini_Open_FW':
+      'For UV-5R Mini radios running Open UV-5R Mini firmware; zones included',
   'Quansheng_UV-K5_IJV_N3':
       'For IJV custom firmware VN3.x (radio reports V-N3.xx); read-only',
   'QYT_KT-780_Plus_VHF': '256-channel VHF model; read-only for now',
@@ -48,6 +50,7 @@ const Map<String, String> officialRadioModelNames = {
   'Baofeng_UV-25Plus': 'Baofeng UV-25 Plus',
   'Baofeng_AR-152Pro': 'Baofeng AR-152 Pro',
   'Baofeng_UV-32_WaveX': 'Baofeng UV-32 (WaveX)',
+  'Baofeng_UV-5R_Mini_Open_FW': 'Baofeng UV-5R Mini (Open FW)',
 };
 
 /// Name shown to people: the manufacturer's official spelling (e.g. "DR-735T")
