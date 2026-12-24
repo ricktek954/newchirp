@@ -1588,7 +1588,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### H777D
 
-- **#w-20261224-ba01 new_driver | open | normal:** Retevis H777D support request
+- **#w-20261224-ba01 new_driver | fix_committed | normal:** Retevis H777D support request
   Requested in a YouTube comment on the NewChirp channel. Not in the pinned CHIRP catalog (H777, H777 Plus, H777S, H777H are). Need the radio's label/frequency range and Retevis's H777D CPS to check whether it matches an existing H777-family protocol.
   Source: `youtube` 
 
