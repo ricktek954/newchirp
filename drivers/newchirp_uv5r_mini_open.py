@@ -5,7 +5,11 @@
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 
-"""Experimental profile for UV-5R Mini radios running Open UV-5R Mini.
+"""Profile for UV-5R Mini radios running Open UV-5R Mini firmware.
+
+Core read and write hardware-confirmed 2026-12-24 (ledger
+w-20261224-6b61): full read, a channel name and a new zone written, read
+back identical, and still there after a power cycle.
 
 Open UV-5R Mini (github.com/MegaTheLEGEND/Open-UV5R-Mini, release
 v1.0.26 built at 9637753, MIT with Commons Clause) replaces the UV-5R
@@ -33,6 +37,7 @@ Two things differ from the stock profile:
 """
 
 import logging
+import time
 
 from chirp import chirp_common, directory, errors
 from chirp.drivers import baofeng_common as bfc
@@ -181,7 +186,42 @@ def encode_zone_name(name, index):
     return text[:ZONE_NAME_LEN].encode("ascii")
 
 
+IDLE_END_S = 3.5    # program.c IDLE_END_MS 3000: session ends, then flush
+
+
+def _end_session(radio):
+    """Send E: program.c ends the session and flushes its sector buffer.
+
+    Stock CHIRP never sends it, so the radio stayed in the read session
+    for 3 s and took the next hello as commands (2026-12-24 hardware
+    test: a write started right after a read got no ACK).
+    """
+    try:
+        bfc._rawsend(radio, b"E")
+    except Exception as exc:  # the session also ends after 3 s idle
+        LOG.debug("End of session not sent: %s", exc)
+
+
 def _do_ident_open(radio):
+    """Hello; if unanswered, wait out a previous session and retry once.
+
+    Inside a session program.c parses the hello as commands (two reads,
+    no write: a P frame starting "PRO" is dropped), so waiting for the
+    3 s idle end and saying hello again is safe.
+    """
+    try:
+        return _ident_once(radio)
+    except errors.RadioError as exc:
+        if "not running Open" in str(exc):
+            raise
+        LOG.info("No hello ACK (%s); waiting for the radio's session to "
+                 "end", exc)
+        time.sleep(IDLE_END_S)
+        bfc._clean_buffer(radio)
+        return _ident_once(radio)
+
+
+def _ident_once(radio):
     """Stock UV-17Pro hello, then require the Open UV-5R Mini reply."""
     saw_data = False
     for ident in radio._idents:
@@ -230,6 +270,13 @@ def _read_block(radio, addr):
 
 def _download(radio):
     _do_ident_open(radio)
+    try:
+        return _download_blocks(radio)
+    finally:
+        _end_session(radio)
+
+
+def _download_blocks(radio):
     data = b""
     status = chirp_common.Status()
     status.cur = 0
@@ -261,6 +308,14 @@ def _upload(radio):
     0x80-byte blocks; the firmware accepts up to 0x80.
     """
     _do_ident_open(radio)
+    try:
+        _upload_blocks(radio)
+    finally:
+        # E also makes the firmware write its last sector now.
+        _end_session(radio)
+
+
+def _upload_blocks(radio):
     blocksize = (radio.BLE_UP_BLOCK_SIZE if radio._is_on_ble
                  else radio.BLOCK_SIZE)
     status = chirp_common.Status()
@@ -362,7 +417,7 @@ class OpenZoneModel(chirp_common.MTOBankModel):
 
 
 @directory.register
-class UV5RMiniOpenFirmware(uv17.UV5RMini, chirp_common.ExperimentalRadio):
+class UV5RMiniOpenFirmware(uv17.UV5RMini):
     """Baofeng UV-5R Mini running Open UV-5R Mini firmware."""
 
     VENDOR = "Baofeng"
@@ -381,13 +436,6 @@ class UV5RMiniOpenFirmware(uv17.UV5RMini, chirp_common.ExperimentalRadio):
     @classmethod
     def get_prompts(cls):
         prompts = chirp_common.RadioPrompts()
-        prompts.experimental = (
-            "Experimental profile for UV-5R Mini radios running Open "
-            "UV-5R Mini firmware (github.com/MegaTheLEGEND/Open-UV5R-Mini). "
-            "It was built from the firmware's source and has not yet been "
-            "checked on a real radio. Read first and keep the saved image. "
-            "Radios on Baofeng's own firmware need the Baofeng UV-5R Mini "
-            "profile; this one stops before reading or writing them.")
         prompts.info = (
             "Reads and writes the 999 channels, VFO, settings and DTMF "
             "blocks in the stock UV-5R Mini layout, plus the firmware's 24 "

@@ -430,7 +430,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-5R Mini (Open UV-5R Mini firmware)
 
-- **#w-20261224-6b61 new_driver | fix_committed | normal:** Baofeng UV-5R Mini on Open UV-5R Mini firmware (channels + MMZ1 zones)
+- **#w-20261224-6b61 new_driver | hardware_tested | normal:** Baofeng UV-5R Mini on Open UV-5R Mini firmware (channels + MMZ1 zones)
   User asked for support of the Open UV-5R Mini replacement firmware (github.com/MegaTheLEGEND/Open-UV5R-Mini, v1.0.26). Profile built from program.c/zones.c source: stock UV-5R Mini protocol plus the 0xC000 zone sector, gated on the M reply '5RMINI  +L'.
   Source: `user` 
 

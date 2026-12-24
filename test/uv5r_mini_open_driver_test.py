@@ -67,6 +67,12 @@ class FakeOpenMini:
         self._rx = deque()
         self._buf = b""
         self._session = False
+        self.ends = 0
+
+    def idle_timeout(self):
+        """3 s of silence: program.c leaves the session."""
+        self._session = False
+        self._buf = b""
 
     # --- program.c ranges ---------------------------------------------
     @staticmethod
@@ -94,11 +100,6 @@ class FakeOpenMini:
                 return
             if not self._buf:
                 return
-            if self._buf.startswith(IDENT):
-                # A new hello after the previous operation: the real
-                # radio has left its session after 3 s idle by then.
-                self._session = False
-                continue
             cmd = self._buf[:1]
             if cmd == b"F":
                 self._buf = self._buf[1:]
@@ -145,6 +146,7 @@ class FakeOpenMini:
             elif cmd == b"E":
                 self._buf = self._buf[1:]
                 self._session = False
+                self.ends += 1
             else:
                 self._buf = self._buf[1:]
 
@@ -229,9 +231,10 @@ class UV5RMiniOpenDriverTest(unittest.TestCase):
                                                   ("UHF", {1})])
         return fake
 
-    def test_registered_as_experimental_open_fw_variant(self):
+    def test_registered_as_supported_open_fw_variant(self):
         self.assertEqual(self.radio_class.VARIANT, "Open FW")
-        self.assertTrue(self.radio_class.get_prompts().experimental)
+        # Core read/write hardware-confirmed 2026-12-24.
+        self.assertFalse(self.radio_class.get_prompts().experimental)
         stock = self.directory.get_radio("Baofeng_UV-5R_Mini")
         self.assertIsNot(stock, self.radio_class)
 
@@ -267,6 +270,7 @@ class UV5RMiniOpenDriverTest(unittest.TestCase):
                 radio.sync_in()
         self.assertFalse(fake.reads)
         radio = self._sync_in(self._seeded())
+        fake.idle_timeout()                 # the refused read's session
         radio.pipe = fake
         with mock.patch("time.sleep", return_value=None):
             with self.assertRaisesRegex(Exception, "not running Open"):
@@ -307,6 +311,32 @@ class UV5RMiniOpenDriverTest(unittest.TestCase):
         self.assertEqual(
             self.module.parse_zone_table(fake.flash[0xC000:0xD000]),
             [("Local", {0}), ("UHF", {1}), ("Simplex", {0})])
+
+    def test_each_operation_ends_the_session(self):
+        fake = self._seeded()
+        radio = self._sync_in(fake)
+        self.assertEqual(fake.ends, 1)
+        with mock.patch("time.sleep", return_value=None):
+            radio.sync_out()
+        self.assertEqual(fake.ends, 2)
+
+    def test_hello_inside_an_open_session_waits_and_retries(self):
+        fake = self._seeded()
+        fake.write(IDENT)                   # a session left open
+        fake.read(1)
+        sleeps = []
+
+        def sleep(seconds):
+            sleeps.append(seconds)
+            if seconds >= 3:
+                fake.idle_timeout()
+
+        radio = self._radio(fake)
+        with mock.patch("time.sleep", side_effect=sleep):
+            radio.sync_in()
+        self.assertIn(self.module.IDLE_END_S, sleeps)
+        self.assertEqual(len(radio.get_mmap()), 0x9240)
+        self.assertFalse(fake.writes)
 
     def test_invalid_table_reads_as_no_zones(self):
         fake = self._seeded()

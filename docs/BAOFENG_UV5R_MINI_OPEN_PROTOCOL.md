@@ -6,7 +6,9 @@ Web Programmer profile `baofeng-uv-5r-mini-open-fw`.
 
 ## Evidence
 
-Static reading only. Nothing here has been checked on a radio.
+Built from static reading. Core read and write were then confirmed on a
+physical UV-5R Mini on this firmware on 2026-12-24 (cable, macOS): read,
+channel and zone write, read-back and power cycle.
 
 - Project: github.com/MegaTheLEGEND/Open-UV5R-Mini (MIT with the Commons
   Clause and a credit condition). Release v1.0.26, published 2026-12-17,
@@ -97,6 +99,12 @@ firmware; NewChirp keeps every byte of the sector it does not rebuild.
   are kept without gaps up to the last one with a member or a non-default
   name. A `15` reply stops the upload; the message notes that builds
   without `SETTINGS_ENABLE_SAVE` refuse every write.
+- Every read and write ends with `E`. The firmware only leaves a session
+  on `E` or after 3000 ms of silence, and inside a session it parses a new
+  hello as commands (in `PROGRAMCOLORPROU` that is two reads, `R 41 4D 43`
+  and `R 50 52 4F`; a `P` frame that starts `PRO` is dropped), so a write
+  started straight after a read got no ACK on hardware. If the hello still
+  goes unanswered, the driver waits 3.5 s and tries once more.
 - Never sends `P`/`Q` (power-on picture), never touches 0x9040, 0x9044,
   the names window 0xD000-0xEFFF or the update mode.
 - Zones appear as 24 banks; one channel may be in several zones.
