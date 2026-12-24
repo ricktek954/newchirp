@@ -1436,7 +1436,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### GA-510 V2
 
-- **#w-20261224-dfc4 bug | fix_committed | high:** Read stops: memory map missing block 4 (descriptors 02 24 06 00 00 16)
+- **#w-20261224-dfc4 bug | awaiting_user | high:** Read stops: memory map missing block 4 (descriptors 02 24 06 00 00 16)
   UID 1694, Windows 1.0.100. Driver scanned only pages 1-6 and dropped undecodable descriptors (page shift hazard). CPS v1.00.36 REA: range from memory-size reply, raw markers, 0x00 free, missing block relocated on write.
   Source: `email` INBOX:1694
 - **#41 maintenance | experimental | normal:** Current driver status

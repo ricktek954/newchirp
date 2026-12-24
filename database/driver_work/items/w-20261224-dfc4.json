@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "INBOX:1694",
-  "status": "fix_committed",
+  "status": "awaiting_user",
   "summary": "UID 1694, Windows 1.0.100. Driver scanned only pages 1-6 and dropped undecodable descriptors (page shift hazard). CPS v1.00.36 REA: range from memory-size reply, raw markers, 0x00 free, missing block relocated on write.",
   "title": "Read stops: memory map missing block 4 (descriptors 02 24 06 00 00 16)",
   "uid": "w-20261224-dfc4"
