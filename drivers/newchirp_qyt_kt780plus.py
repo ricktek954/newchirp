@@ -381,3 +381,49 @@ class MoonrakerMetis(btech.KT5000):
 
     def sync_out(self):
         _metis_upload(self)
+
+
+@directory.register
+class ZastoneD500(MoonrakerMetis):
+    """Zastone D500 VHF/UHF mini mobile, read-only (Zastone D500 CPS V1).
+
+    Zastone's "D500 Software V1" (D500_EVIP_CPS.exe, SHA-256
+    55ad0926c7eef77ff9378fdfe4535d1e1800ca27a0792d325e1299b223c1b820) is a
+    rebuilt QYT KT5500_CPS V22.08.12, the Metis software: the same KT-5000
+    magic, 9600 8N1, 64-byte reads, and the same rule that accepts any
+    50-byte identification whose last byte is 0x55 (0x482b95). A D500 read
+    with CHIRP's KT-5000 entry stopped on the WP9114 fingerprint (mailbox
+    UID 1679). Writes stay off until an owner's read shows what the D500
+    keeps at the Metis fingerprint offset. The "V2 all-band" D500 software
+    uses another magic (55 20 25 07 06 FF DC 02) and is not covered.
+    """
+    VENDOR = "Zastone"
+    MODEL = "D500"
+    NEWCHIRP_WRITE_DISABLED = True
+
+    @classmethod
+    def get_prompts(cls):
+        prompts = super().get_prompts()
+        prompts.experimental = (
+            "NewChirp's Zastone D500 support is new and read-only. The "
+            "connection follows Zastone's D500 software (V1, two-band), and "
+            "the channel layout follows the QYT KT-5000 it is built on. "
+            "Writing stays off until a read has been checked against a real "
+            "radio. Please save the image you read and send a report.")
+        prompts.pre_download = (
+            "Connect the programming cable to the radio, turn it on, close "
+            "the Zastone software and any other program using the port, "
+            "then click OK.")
+        prompts.pre_upload = None
+        return prompts
+
+    def set_memory(self, memory):
+        raise errors.RadioError("%s support is read-only." % self.MODEL)
+
+    def sync_in(self):
+        _download(self, "d500_ident")
+
+    def sync_out(self):
+        raise errors.RadioError(
+            "%s support is read-only until a read has been checked against "
+            "a real radio." % self.MODEL)
