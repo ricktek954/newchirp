@@ -1,4 +1,4 @@
-"""Offline tests for the experimental Abbree AR-8118 / IC-980Pro driver.
+"""Offline tests for the Abbree AR-8118 / IC-980Pro driver.
 
 The simulated radio answers the way Abbree's SF-8118 CPS expects
 (docs/ABBREE_AR8118_PROTOCOL.md). These tests prove the framing, block order
@@ -160,10 +160,10 @@ class AR8118Test(unittest.TestCase):
                                  "NEWCHIRP_WRITE_DISABLED", False))
         aliases = [(a.VENDOR, a.MODEL) for a in self.radio_class.ALIASES]
         self.assertEqual(aliases, [("Hiroyasu", "IC-980Pro")])
-        self.assertTrue(issubclass(self.radio_class,
+        self.assertFalse(issubclass(self.radio_class,
                                    chirp_common.ExperimentalRadio))
         prompts = self.radio_class.get_prompts()
-        self.assertIn("experimental", prompts.experimental)
+        self.assertFalse(getattr(prompts, "experimental", None))
         self.assertIn("ASER-471", prompts.info)
 
     def test_read_session_order(self):

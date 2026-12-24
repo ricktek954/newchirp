@@ -10,7 +10,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-24T21:44:28Z"
 concept_id: services/module_sandbox/findBubblewrap
 language: dart
 ---
@@ -24,7 +24,7 @@ Future_findBubblewrap_findBubblewrap
 ```
 
 ## Source
-Lines 737–737 in `services/module_sandbox.dart`
+Lines 917–917 in `services/module_sandbox.dart`
 
 ## Relationships
 

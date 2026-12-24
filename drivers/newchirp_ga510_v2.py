@@ -9,10 +9,13 @@
 
 from __future__ import annotations
 
+import logging
 import time
 
 from chirp import chirp_common, directory, errors
 from chirp.drivers import ga510
+
+LOG = logging.getLogger(__name__)
 
 
 ACK = b"\x06"
@@ -21,7 +24,13 @@ BLOCK_SIZE = 0x40
 INFO_BLOCKS = (0, 0x10, 0x20)
 BLOCK_ORDER = (2, 4, 6, 16, 24)
 IMAGE_SIZE = len(BLOCK_ORDER) * 0x1000
-DESCRIPTOR_ADDRESSES = (0x1FFF, 0x2FFF, 0x3FFF, 0x4FFF, 0x5FFF, 0x6FFF)
+# Physical 4 KiB pages are scanned for their one-byte descriptor at
+# (page << 12) | 0xFFF. CPS v1.00.36 (FUN_00404aa0, 0x404ea9-0x40506f) takes
+# the page range from the memory-size reply; when that reply is short or
+# implausible, scan pages 1-16 as stock CHIRP's working V2 sequence does.
+FALLBACK_PAGES = tuple(range(1, 17))
+MAX_SCAN_PAGES = 0x40
+FREE_PAGE = 0x00
 COMMAND_TIMEOUT = 0.5
 DATA_TIMEOUT = 2.0
 
@@ -207,6 +216,25 @@ def _query_memory_layout(pipe):
 
     _send(pipe, HOST_UNLOCK)
     _dmr_handshake(pipe)
+    return _page_range(payload)
+
+
+def _page_range(payload):
+    """Physical pages to scan, from the memory-size reply (CPS rule).
+
+    The reply holds two 24-bit little-endian addresses, at bytes 0-2 and
+    4-6; the CPS scans page (start >> 12) through page (end >> 12).
+    """
+    if len(payload) >= 7:
+        start = (payload[1] >> 4) | (payload[2] << 4)
+        end = max((payload[5] >> 4) | (payload[6] << 4), start)
+        end = min(end, 0xFF)
+        if (start >= 1 and end - start + 1 >= len(BLOCK_ORDER)
+                and end - start + 1 <= MAX_SCAN_PAGES):
+            return tuple(range(start, end + 1))
+    LOG.debug("GA-510 V2 memory-size reply %s; scanning pages 1-16",
+              bytes(payload).hex(" "))
+    return FALLBACK_PAGES
 
 
 def _read_block(pipe, address, size):
@@ -259,36 +287,51 @@ def _write_block(pipe, address, data):
         )
 
 
-def _decode_page_number(value):
-    high = (value >> 4) & 0x0F
-    low = value & 0x0F
-    if high > 9 or low > 9:
-        return None
-    return high * 10 + low
-
-
 def _encode_page_number(number):
     return ((number // 10) << 4) | (number % 10)
 
 
-def _memory_map(pipe):
-    pages = []
-    for address in DESCRIPTOR_ADDRESSES:
-        value = _read_block(pipe, address, 1)[0]
-        page = _decode_page_number(value)
-        if page is not None:
-            pages.append(page)
-    missing = [number for number in BLOCK_ORDER if number not in pages]
-    if missing:
-        raise errors.RadioError(
-            "The GA-510 V2 memory map is missing block%s %s. Do not write "
-            "an image until the radio has been recovered with Radioddity CPS."
-            % (
-                "" if len(missing) == 1 else "s",
-                ", ".join(str(number) for number in missing),
-            )
+def _memory_map(pipe, pages):
+    """Read each page's descriptor: {physical page: raw marker byte}.
+
+    As in CPS v1.00.36, markers are compared raw (no decoding), a marker
+    already seen on an earlier page makes the later page free (0x00), and
+    0x00 is the only free marker; 0xA5, 0xFF and anything else simply hold
+    no wanted block. Every page keeps its own number, so an unknown byte
+    never shifts the pages after it.
+    """
+    descriptors = {}
+    seen = set()
+    for page in pages:
+        value = _read_block(pipe, (page << 12) | 0xFFF, 1)[0]
+        if value != FREE_PAGE and value in seen:
+            value = FREE_PAGE
+        seen.add(value)
+        descriptors[page] = value
+    return descriptors
+
+
+def _find_page(descriptors, block_number):
+    marker = _encode_page_number(block_number)
+    for page, value in descriptors.items():
+        if value == marker:
+            return page
+    return None
+
+
+def _missing_message(missing, descriptors):
+    return (
+        "The GA-510 V2 memory map has no block%s %s (radio settings or "
+        "channels). An interrupted write can leave a radio like this. Read "
+        "and then write the radio once with Radioddity's GA-510 CPS, which "
+        "rebuilds the missing block, then read it again in NewChirp. "
+        "Descriptors: %s"
+        % (
+            "" if len(missing) == 1 else "s",
+            ", ".join(str(number) for number in missing),
+            " ".join("%X:%02X" % item for item in descriptors.items()),
         )
-    return pages
+    )
 
 
 def _enter_programming_mode(radio, writing=False):
@@ -300,8 +343,9 @@ def _enter_programming_mode(radio, writing=False):
     _drain(pipe)
     _identify(pipe)
     _protocol_handshake(pipe, writing)
-    _query_memory_layout(pipe)
+    pipe._newchirp_ga510_pages = _query_memory_layout(pipe)
     pipe._newchirp_ga510_ready = True
+    return pipe._newchirp_ga510_pages
 
 
 def _session_ready(radio):
@@ -314,7 +358,15 @@ def _download(radio):
     if not _session_ready(radio):
         _enter_programming_mode(radio)
 
-    pages = _memory_map(radio.pipe)
+    descriptors = _memory_map(
+        radio.pipe,
+        getattr(radio.pipe, "_newchirp_ga510_pages", FALLBACK_PAGES),
+    )
+    locations = {number: _find_page(descriptors, number)
+                 for number in BLOCK_ORDER}
+    missing = [number for number, page in locations.items() if page is None]
+    if missing:
+        raise errors.RadioError(_missing_message(missing, descriptors))
     status = chirp_common.Status()
     status.msg = "Downloading GA-510 V2"
     status.cur = 0
@@ -322,8 +374,7 @@ def _download(radio):
 
     image = bytearray()
     for destination, block_number in enumerate(BLOCK_ORDER):
-        physical_page = pages.index(block_number) + 1
-        start = physical_page * 0x1000
+        start = locations[block_number] << 12
         logical = destination * 0x1000
         for offset in range(0, 0x1000, BLOCK_SIZE):
             image.extend(_read_block(radio.pipe, start + offset, BLOCK_SIZE))
@@ -335,8 +386,26 @@ def _download(radio):
 
 
 def _upload(radio):
-    _enter_programming_mode(radio, writing=True)
-    pages = _memory_map(radio.pipe)
+    pages = _enter_programming_mode(radio, writing=True)
+    descriptors = _memory_map(radio.pipe, pages)
+    # Plan every page before the first write. A missing block goes to the
+    # first free (0x00) page, as CPS v1.00.36 does (0x405200); with no free
+    # page nothing is written.
+    locations = {}
+    free = [page for page, value in descriptors.items() if value == FREE_PAGE]
+    relocated = set()
+    for number in BLOCK_ORDER:
+        page = _find_page(descriptors, number)
+        if page is None:
+            if not free:
+                raise errors.RadioError(
+                    "The GA-510 V2 memory map has no block %i and no free "
+                    "page to put it on. Nothing was written. Descriptors: %s"
+                    % (number, " ".join(
+                        "%X:%02X" % item for item in descriptors.items())))
+            page = free.pop(0)
+            relocated.add(number)
+        locations[number] = page
     image = radio._mmap.get_packed()
     status = chirp_common.Status()
     status.msg = "Uploading GA-510 V2"
@@ -344,9 +413,12 @@ def _upload(radio):
     status.max = len(BLOCK_ORDER) * 0x1000 // BLOCK_SIZE
 
     for source, block_number in enumerate(BLOCK_ORDER):
-        physical_page = pages.index(block_number) + 1
-        start = physical_page * 0x1000
+        start = locations[block_number] << 12
         logical = source * 0x1000
+        if block_number in relocated:
+            # CPS order: claim the page with its descriptor byte first.
+            _write_block(radio.pipe, start | 0xFFF,
+                         bytes((_encode_page_number(block_number),)))
         for offset in range(0, 0x1000, BLOCK_SIZE):
             payload = bytearray(
                 image[logical + offset:logical + offset + BLOCK_SIZE]

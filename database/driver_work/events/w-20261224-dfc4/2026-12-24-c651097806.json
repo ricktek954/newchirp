@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-24 21:35:17",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/GA510_V2_PROTOCOL.md",
+  "item": "w-20261224-dfc4",
+  "occurred_at": "2026-12-24",
+  "summary": "Static REA of GA-510 CPS v1.00.36 (ZIP e4e9638d..5067f5, exe 28e86507..31b9): FUN_00404aa0 scans pages from the memory-size reply; raw marker compare; repeats -> free; 0x00 only free marker; read skips missing block; write relocates it to first 0x00 page (descriptor byte first)"
+}

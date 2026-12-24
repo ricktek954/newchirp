@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-24 21:30:33",
+  "details": "",
+  "event_type": "note",
+  "external_ref": "mailbox:UID-1692",
+  "item": "64",
+  "occurred_at": "2026-12-24",
+  "summary": "UID 1692: owner programmed the RA89 with the Web Programmer over Bluetooth (MS browser) without issues after stock CHIRP failed; power-cycle read-back not stated"
+}

@@ -133,6 +133,12 @@ class FakeFerrite:
                     self.busy_once = False
                     self._answer(kind, seq, 7, bytes([applied]))
                     return
+                name = record[8:24].rstrip(b"\x00") if length else b""
+                if name.endswith(b" "):
+                    # LINK-41.4, as a FerriteFW 0.9 radio answered (UID 1700).
+                    self._answer(kind, seq, 9, bytes([applied])
+                                 + b"name: no trailing space")
+                    return
                 if index == self.invalid_index:
                     self._answer(kind, seq, 9, bytes([applied])
                                  + b"power: this channel is RX only")
@@ -344,6 +350,29 @@ class FerriteDriverTest(unittest.TestCase):
                                     "Channel 4000: power: this channel"):
             radio.sync_out()
         self.assertEqual(fake.requests[-1], self.d.END)
+
+    def test_names_never_end_in_a_space(self):
+        # Field report (mailbox UID 1700): a write stopped at channel 13
+        # with "name: no trailing space" after 7 of 21 changes.
+        channels, zones = self.sample()
+        radio = self.read_radio(FakeFerrite(self.d, channels, zones))
+        mem = radio.get_memory(5)
+        mem.name = "REPEATER  "
+        radio.set_memory(mem)
+        self.assertEqual(radio.get_memory(5).name, "REPEATER")
+        mem.name = "ABCDEFGHIJKLMNO PQ"  # cut at 16 ends in a space
+        radio.set_memory(mem)
+        self.assertEqual(radio.get_memory(5).name, "ABCDEFGHIJKLMNO")
+        mem.name = "   "
+        radio.set_memory(mem)
+        self.assertEqual(radio.get_memory(5).name, "")
+        mem.name = " LEAD"
+        radio.set_memory(mem)
+        fake = FakeFerrite(self.d, channels, zones)
+        radio.pipe = fake
+        radio.status_fn = lambda _s: None
+        radio.sync_out()
+        self.assertEqual(fake.channels[4][8:24].rstrip(b"\x00"), b" LEAD")
 
     def test_zone_choice_writes_zone_index(self):
         channels, zones = self.sample()

@@ -10,7 +10,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-24T21:44:28Z"
 concept_id: widgets/radio_model_picker/dispose
 language: dart
 ---
@@ -24,7 +24,7 @@ voiddispose()
 ```
 
 ## Source
-Lines 610–610 in `widgets/radio_model_picker.dart`
+Lines 613–613 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

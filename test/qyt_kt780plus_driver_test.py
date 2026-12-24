@@ -117,6 +117,7 @@ class KT780PlusTest(unittest.TestCase):
         cls.vhf = cls.directory.get_radio("QYT_KT-780_Plus_VHF")
         cls.uhf = cls.directory.get_radio("QYT_KT-780_Plus_UHF")
         cls.metis = cls.directory.get_radio("Moonraker_Metis")
+        cls.d500 = cls.directory.get_radio("Zastone_D500")
 
     def _read(self, radio_class, serial):
         radio = radio_class(serial)
@@ -292,6 +293,34 @@ class MoonrakerMetisTest(unittest.TestCase):
         with self.assertRaisesRegex(Exception, "identified itself"):
             self._write(radio, other)
         self.assertEqual(other.writes, [METIS_MAGIC])
+
+
+
+class ZastoneD500Test(unittest.TestCase):
+    setUpClass = classmethod(KT780PlusTest.setUpClass.__func__)
+    _read = KT780PlusTest._read
+
+    def test_d500_reads_without_the_kt5000_fingerprint_and_is_read_only(self):
+        # Mailbox UID 1679: the D500 answered the KT-5000 magic with a
+        # 50-byte identification that CHIRP rejected for lacking WP9114.
+        # Zastone's D500 CPS V1 accepts any identification ending in 0x55.
+        self.assertTrue(self.d500.NEWCHIRP_WRITE_DISABLED)
+        image = bytearray(_image())
+        image[0x3F70:0x3F76] = b"ZS0500"
+        serial = FakeKT780(METIS_MAGIC, bytes(image))
+        radio = self._read(self.d500, serial)
+        self.assertEqual(serial.writes[0], METIS_MAGIC)
+        self.assertIn("d500_ident", radio.metadata)
+        self.assertEqual(radio.get_memory(0).freq, 146520000)
+        self.assertEqual(radio.get_features().memory_bounds, (0, 199))
+        self.assertIn("read-only", self.d500.get_prompts().experimental)
+        with self.assertRaisesRegex(Exception, "read-only"):
+            radio.set_memory(radio.get_memory(0))
+        radio.set_pipe(FakeKT780(METIS_MAGIC, bytes(image)))
+        with self.assertRaisesRegex(Exception, "read-only"):
+            radio.sync_out()
+        with self.assertRaisesRegex(Exception, "did not answer"):
+            self._read(self.d500, FakeKT780(METIS_MAGIC, ident_last=0x00))
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-24T21:44:28Z"
 concept_id: services/module_sandbox/moduleSandboxEnvironment
 language: dart
 ---
@@ -32,7 +32,7 @@ Environment for the sandboxed helper: home and temp folders point at its
 private work folder, and Python ignores user site-packages.
 
 ## Source
-Lines 196–196 in `services/module_sandbox.dart`
+Lines 301–301 in `services/module_sandbox.dart`
 
 ## Relationships
 

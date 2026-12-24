@@ -1270,6 +1270,73 @@ def _finish_loading(directory, module_path):
     return directory
 
 
+SANDBOX_SERIAL_HANDLE_ENV = "NEWCHIRP_SANDBOX_SERIAL_HANDLE"
+SANDBOX_SERIAL_PORT_ENV = "NEWCHIRP_SANDBOX_SERIAL_PORT"
+
+
+def _sandbox_port_name(name):
+    """COM3 for "COM3", "com3" or "\\\\.\\COM3"; None for anything else."""
+    text = str(name or "").strip().upper()
+    if text.startswith("\\\\.\\"):
+        text = text[4:]
+    return text if re.match(r"^COM[1-9][0-9]{0,2}$", text) else None
+
+
+def adopt_sandbox_serial_handle(environ=None, win32=None, kernel32=None):
+    """Inside the Windows module sandbox, open the port from an inherited handle.
+
+    An AppContainer can't open \\\\.\\COMn itself, so newchirp_win_sandbox.py
+    opens it and passes the handle. pyserial (and any driver that calls it)
+    still asks for the port by name; this answers that one name with a fresh
+    duplicate of the inherited handle, so close and reopen keep working.
+    Returns True when the patch was installed.
+    """
+    environ = os.environ if environ is None else environ
+    raw_handle = environ.get(SANDBOX_SERIAL_HANDLE_ENV)
+    port = _sandbox_port_name(environ.get(SANDBOX_SERIAL_PORT_ENV))
+    if not raw_handle or port is None:
+        return False
+    try:
+        inherited = int(raw_handle)
+    except ValueError:
+        return False
+    if win32 is None:
+        if os.name != "nt":
+            return False
+        from serial import win32
+    if kernel32 is None:
+        import ctypes
+        from ctypes import wintypes
+
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+        kernel32.DuplicateHandle.argtypes = [
+            wintypes.HANDLE, wintypes.HANDLE, wintypes.HANDLE,
+            ctypes.POINTER(wintypes.HANDLE), wintypes.DWORD, wintypes.BOOL,
+            wintypes.DWORD,
+        ]
+
+    original = win32.CreateFile
+
+    def create_file(name, *args, **kwargs):
+        if _sandbox_port_name(name) != port:
+            return original(name, *args, **kwargs)
+        import ctypes
+        from ctypes import wintypes
+
+        process = kernel32.GetCurrentProcess()
+        copy = wintypes.HANDLE()
+        # DUPLICATE_SAME_ACCESS = 2; the copy is not inheritable.
+        if not kernel32.DuplicateHandle(
+            process, inherited, process, ctypes.byref(copy), 0, False, 2
+        ):
+            return win32.INVALID_HANDLE_VALUE
+        return copy.value
+
+    win32.CreateFile = create_file
+    return True
+
+
 def load_chirp(
     source, vendor, newchirp_driver_dir=None, module_path=None
 ):
@@ -1287,6 +1354,7 @@ def load_chirp(
             "NewChirp's bundled serial backend could not be loaded. "
             "Reinstall NewChirp so its support files are restored."
         ) from exc
+    adopt_sandbox_serial_handle()
     from chirp import directory
 
     # Some packaged builds install NewChirp overrides beside CHIRP's own

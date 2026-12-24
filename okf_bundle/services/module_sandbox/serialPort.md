@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-24T21:44:28Z"
 concept_id: services/module_sandbox/serialPort
 language: dart
 ---
@@ -31,7 +31,7 @@ String_serialPort_serialPort
 The serial port to expose, or null if none; throws for unexpected names.
 
 ## Source
-Lines 684–684 in `services/module_sandbox.dart`
+Lines 855–855 in `services/module_sandbox.dart`
 
 ## Relationships
 

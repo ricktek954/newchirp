@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-24T21:44:28Z"
 concept_id: services/module_sandbox/sandboxFilesIn
 language: dart
 ---
@@ -31,7 +31,7 @@ SandboxFilessandboxFilesIn(List<String> arguments)
 The image, channels, settings and port files named in the helper's arguments.
 
 ## Source
-Lines 223–223 in `services/module_sandbox.dart`
+Lines 328–328 in `services/module_sandbox.dart`
 
 ## Relationships
 

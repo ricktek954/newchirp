@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-24 21:13:47",
+  "kind": "bug",
+  "manufacturer": "Retevis",
+  "model": "HA1G",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "INBOX:1699",
+  "status": "awaiting_user",
+  "summary": "Same image written to three HA1G radios (firmware v01.01.14.002); the fourth never answered the 15 handshake tries, so nothing was written. Cable seating / radio state suspected.",
+  "title": "4th radio: no answer to the write handshake",
+  "uid": "w-20261224-bc02"
+}

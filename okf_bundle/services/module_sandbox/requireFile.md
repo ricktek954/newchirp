@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-24T21:44:28Z"
 concept_id: services/module_sandbox/requireFile
 language: dart
 ---
@@ -31,7 +31,7 @@ voidrequireFile(String path)
 Throws unless [path] is a safe file path to expose.
 
 ## Source
-Lines 384–384 in `services/module_sandbox.dart`
+Lines 490–490 in `services/module_sandbox.dart`
 
 ## Relationships
 

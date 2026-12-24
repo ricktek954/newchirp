@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-24 21:30:34",
+  "details": "",
+  "event_type": "note",
+  "external_ref": "mailbox:UID-1693",
+  "item": "w-20261223-72a7",
+  "occurred_at": "2026-12-24",
+  "summary": "UID 1693: firmware V0.13; 446.00625 on ch 5 disappears after the write and cannot be entered on the keypad either. Radio firmware blocks 446.0-446.2 MHz; not a NewChirp bug. FAQ #channel-vanishes-on-radio added"
+}

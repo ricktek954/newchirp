@@ -82,9 +82,22 @@ write mode checks response byte 2. A marker of `A5` invokes the static OEM
 ## Memory map and data operations
 
 The CPS requests one-byte descriptors from the end of physical 4 KiB pages,
-starting at `0x1FFF` and continuing through `0x6FFF`. A descriptor stores the
-logical page number as two decimal digits in hexadecimal nibbles. For example,
-`0x16` means logical block 16.
+at `(page << 12) | 0xFFF`. The page range is not fixed: CPS v1.00.36
+(`FUN_00404aa0`, 0x404ea9-0x40506f) parses the memory-size reply to
+`56 00 00 00 0A`, whose payload holds a start address (bytes 0-2) and an end
+address (bytes 4-6), 24-bit little-endian, and scans page `start >> 12`
+through page `end >> 12` (end raised to at least start, capped at 0xFF).
+(An earlier version of this note said 0x1FFF-0x6FFF; that was wrong.)
+
+A descriptor is the logical block number as two decimal digits in
+hexadecimal nibbles (`0x16` = block 16), but the CPS compares the raw bytes
+(0x02, 0x04, 0x06, 0x16, 0x24) and never decodes them. A marker already seen
+on an earlier page makes the later page free; `0x00` is the only free
+marker (0xA5 and 0xFF are not free). On read, a block missing from the map
+is skipped without an error. On write, a missing block is given the first
+free page: the CPS writes the one-byte descriptor at `page | 0xFFF` first,
+then the 4 KiB block, whose last byte is the marker. NewChirp refuses a read
+with a missing block instead of returning stale data.
 
 The supported V2 image is assembled from five logical 4 KiB blocks in this
 order:

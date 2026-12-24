@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-24 21:35:18",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:f6b967513",
+  "item": "w-20261224-dfc4",
+  "occurred_at": "2026-12-24",
+  "summary": "Scan reported range (fallback pages 1-16), positional pages, refuse read with repair advice, relocate missing block on write with full pre-plan"
+}

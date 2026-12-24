@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-24T21:44:28Z"
 concept_id: services/module_sandbox/linuxBubblewrapArguments
 language: dart
 ---
@@ -32,7 +32,7 @@ Linux bubblewrap (bwrap) arguments: an empty root with read-only system and
 Python folders, the work folder writable, and the serial port if one is used.
 
 ## Source
-Lines 362–375 in `services/module_sandbox.dart`
+Lines 468–481 in `services/module_sandbox.dart`
 
 ## Relationships
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-24 21:13:47",
+  "details": "Same image written to three HA1G radios (firmware v01.01.14.002); the fourth never answered the 15 handshake tries, so nothing was written. Cable seating / radio state suspected.",
+  "event_type": "created",
+  "external_ref": "INBOX:1699",
+  "item": "w-20261224-bc02",
+  "occurred_at": "2026-12-24",
+  "summary": "4th radio: no answer to the write handshake"
+}

@@ -3,48 +3,6 @@
   "manifest_version": 2,
   "source_root": "/home/rlopez/newchirp.net/scripts",
   "files": {
-    "generate_international_frequency_pdfs.py": {
-      "path": "generate_international_frequency_pdfs.py",
-      "mtime_ns": 1795530135131873201,
-      "hash": "7dd3b872a679e6a1f7e3481e85e82158ed73eeba716bc7d4a3b040f812d226a4",
-      "concept_ids": [
-        "generate_international_frequency_pdfs",
-        "generate_international_frequency_pdfs/uhf_rows",
-        "generate_international_frequency_pdfs/draw_table",
-        "generate_international_frequency_pdfs/make_pdf",
-        "generate_international_frequency_pdfs/main"
-      ]
-    },
-    "generate_repeater_counties.py": {
-      "path": "generate_repeater_counties.py",
-      "mtime_ns": 1793443811375767137,
-      "hash": "5b41696728c60fba0706a10867eadf154b89b4d803f0ed4e9038319bc7fe3c24",
-      "concept_ids": [
-        "generate_repeater_counties",
-        "generate_repeater_counties/display_name",
-        "generate_repeater_counties/dart_string",
-        "generate_repeater_counties/read_source",
-        "generate_repeater_counties/generate",
-        "generate_repeater_counties/main"
-      ]
-    },
-    "check_linux_release_abi.py": {
-      "path": "check_linux_release_abi.py",
-      "mtime_ns": 1794684549201277265,
-      "hash": "5c1e7c15252615df653bacb9d7e54d6e9017657d73d3462009e0fa63a2f3ad64",
-      "concept_ids": [
-        "check_linux_release_abi",
-        "check_linux_release_abi/version_tuple",
-        "check_linux_release_abi/read_os_release",
-        "check_linux_release_abi/command_version",
-        "check_linux_release_abi/require_release_host",
-        "check_linux_release_abi/elf_files",
-        "check_linux_release_abi/required_glibc_versions",
-        "check_linux_release_abi/check_roots",
-        "check_linux_release_abi/parse_args",
-        "check_linux_release_abi/main"
-      ]
-    },
     "build_macos_dmg.py": {
       "path": "build_macos_dmg.py",
       "mtime_ns": 1792753458974638894,
@@ -54,6 +12,44 @@
         "build_macos_dmg/project_version",
         "build_macos_dmg/build_background",
         "build_macos_dmg/main"
+      ]
+    },
+    "upstream_review.py": {
+      "path": "upstream_review.py",
+      "mtime_ns": 1795862153959326771,
+      "hash": "02a2674cfb8bec5ae1a63d42a27da2a9fdab6df1c90d7fa4814cc8e59af25e00",
+      "concept_ids": [
+        "upstream_review",
+        "upstream_review/pinned",
+        "upstream_review/resolve_target",
+        "upstream_review/prepare_tree",
+        "upstream_review/pinned_tree",
+        "upstream_review/upstream_commits",
+        "upstream_review/changed_files",
+        "upstream_review/line_delta",
+        "upstream_review/export_catalog",
+        "upstream_review/newchirp_references",
+        "upstream_review/module_users",
+        "upstream_review/run_python_tests",
+        "upstream_review/flutter_binary",
+        "upstream_review/run_dart_tests",
+        "upstream_review/module_name",
+        "upstream_review/mentions",
+        "upstream_review/family",
+        "upstream_review/newchirp_models",
+        "upstream_review/maintained_collisions",
+        "upstream_review/write_report",
+        "upstream_review/main"
+      ]
+    },
+    "check_bundle_drivers.py": {
+      "path": "check_bundle_drivers.py",
+      "mtime_ns": 1795865645022967793,
+      "hash": "2cef3181863d93873a8c45b2df4dfe75cd2dc9e4b5bddcf5048b340a862b85b2",
+      "concept_ids": [
+        "check_bundle_drivers",
+        "check_bundle_drivers/digest",
+        "check_bundle_drivers/main"
       ]
     },
     "driver_work.py": {
@@ -98,56 +94,10 @@
         "driver_work/StoreError"
       ]
     },
-    "check_website_catalog.py": {
-      "path": "check_website_catalog.py",
-      "mtime_ns": 1797516788822714863,
-      "hash": "ff4389f7ef022e4fb9f2040ce59d75e32e8a89e9db641f59853fb50e485c3bf5",
-      "concept_ids": [
-        "check_website_catalog",
-        "check_website_catalog/chirp_source",
-        "check_website_catalog/load_bridge",
-        "check_website_catalog/newchirp_radios",
-        "check_website_catalog/website_catalog",
-        "check_website_catalog/website_catalog_from_models",
-        "check_website_catalog/key",
-        "check_website_catalog/candidates",
-        "check_website_catalog/website_entry",
-        "check_website_catalog/skipped",
-        "check_website_catalog/missing_radios",
-        "check_website_catalog/mislabeled_radios",
-        "check_website_catalog/main"
-      ]
-    },
-    "newchirp_usb_hid.py": {
-      "path": "newchirp_usb_hid.py",
-      "mtime_ns": 1797516788826714849,
-      "hash": "3263851fb4429fd1ef5cd89e468427e770a0debfe3b81e862156694b337cdc5b",
-      "concept_ids": [
-        "newchirp_usb_hid",
-        "newchirp_usb_hid/port_for",
-        "newchirp_usb_hid/product_for",
-        "newchirp_usb_hid/output_report_length",
-        "newchirp_usb_hid/linux_devices",
-        "newchirp_usb_hid/init",
-        "newchirp_usb_hid/write_report",
-        "newchirp_usb_hid/read_report",
-        "newchirp_usb_hid/close",
-        "newchirp_usb_hid/platform_devices",
-        "newchirp_usb_hid/matches",
-        "newchirp_usb_hid/list_devices",
-        "newchirp_usb_hid/open",
-        "newchirp_usb_hid/write",
-        "newchirp_usb_hid/discard_input",
-        "newchirp_usb_hid/reset_input_buffer",
-        "newchirp_usb_hid/HidError",
-        "newchirp_usb_hid/LinuxHid",
-        "newchirp_usb_hid/HidTransport"
-      ]
-    },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1798038194524301611,
-      "hash": "d9f344ec4b244498f2b73582269097a35d27ddcb8491e2c2961abe01d6c1a649",
+      "mtime_ns": 1798148668084314524,
+      "hash": "5363875473c2da01120e7826e78bbe6a672d97d52b667773fb2840ae99408c47",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -187,6 +137,8 @@
         "chirp_bridge/prefer_newchirp_drivers",
         "chirp_bridge/upstream_driver_modules",
         "chirp_bridge/finish_loading",
+        "chirp_bridge/sandbox_port_name",
+        "chirp_bridge/adopt_sandbox_serial_handle",
         "chirp_bridge/load_chirp",
         "chirp_bridge/selectable_radio",
         "chirp_bridge/alias_models",
@@ -267,6 +219,185 @@
         "chirp_bridge/SubdeviceExtras"
       ]
     },
+    "check_website_catalog.py": {
+      "path": "check_website_catalog.py",
+      "mtime_ns": 1797516788822714863,
+      "hash": "ff4389f7ef022e4fb9f2040ce59d75e32e8a89e9db641f59853fb50e485c3bf5",
+      "concept_ids": [
+        "check_website_catalog",
+        "check_website_catalog/chirp_source",
+        "check_website_catalog/load_bridge",
+        "check_website_catalog/newchirp_radios",
+        "check_website_catalog/website_catalog",
+        "check_website_catalog/website_catalog_from_models",
+        "check_website_catalog/key",
+        "check_website_catalog/candidates",
+        "check_website_catalog/website_entry",
+        "check_website_catalog/skipped",
+        "check_website_catalog/missing_radios",
+        "check_website_catalog/mislabeled_radios",
+        "check_website_catalog/main"
+      ]
+    },
+    "generate_repeater_counties.py": {
+      "path": "generate_repeater_counties.py",
+      "mtime_ns": 1793443811375767137,
+      "hash": "5b41696728c60fba0706a10867eadf154b89b4d803f0ed4e9038319bc7fe3c24",
+      "concept_ids": [
+        "generate_repeater_counties",
+        "generate_repeater_counties/display_name",
+        "generate_repeater_counties/dart_string",
+        "generate_repeater_counties/read_source",
+        "generate_repeater_counties/generate",
+        "generate_repeater_counties/main"
+      ]
+    },
+    "generate_international_frequency_pdfs.py": {
+      "path": "generate_international_frequency_pdfs.py",
+      "mtime_ns": 1795530135131873201,
+      "hash": "7dd3b872a679e6a1f7e3481e85e82158ed73eeba716bc7d4a3b040f812d226a4",
+      "concept_ids": [
+        "generate_international_frequency_pdfs",
+        "generate_international_frequency_pdfs/uhf_rows",
+        "generate_international_frequency_pdfs/draw_table",
+        "generate_international_frequency_pdfs/make_pdf",
+        "generate_international_frequency_pdfs/main"
+      ]
+    },
+    "newchirp_mass_storage.py": {
+      "path": "newchirp_mass_storage.py",
+      "mtime_ns": 1794997713630910284,
+      "hash": "6f449f1034003a5e5a5584c1f96a5fc7759fb7f2fc5d19b2c82afb700f2f57cc",
+      "concept_ids": [
+        "newchirp_mass_storage",
+        "newchirp_mass_storage/windows_open_access",
+        "newchirp_mass_storage/windows_open_error",
+        "newchirp_mass_storage/windows_io_error",
+        "newchirp_mass_storage/helper_path",
+        "newchirp_mass_storage/init",
+        "newchirp_mass_storage/read_exact",
+        "newchirp_mass_storage/transfer",
+        "newchirp_mass_storage/close",
+        "newchirp_mass_storage/list_devices",
+        "newchirp_mass_storage/rap_packet",
+        "newchirp_mass_storage/parse_rap_packet",
+        "newchirp_mass_storage/send",
+        "newchirp_mass_storage/receive",
+        "newchirp_mass_storage/command",
+        "newchirp_mass_storage/read_codeplug",
+        "newchirp_mass_storage/MassStorageError",
+        "newchirp_mass_storage/MacScsiPassthrough",
+        "newchirp_mass_storage/WindowsScsiPassthrough",
+        "newchirp_mass_storage/LinuxScsiPassthrough",
+        "newchirp_mass_storage/ScsiPassthrough",
+        "newchirp_mass_storage/RapMassStorageRadio",
+        "newchirp_mass_storage/CS750Profile"
+      ]
+    },
+    "newchirp_win_sandbox.py": {
+      "path": "newchirp_win_sandbox.py",
+      "mtime_ns": 1798148668084314524,
+      "hash": "86e085fb4c45272e3209d16976ccb0c56e019d64ce1f38e84f3cc403441dd045",
+      "concept_ids": [
+        "newchirp_win_sandbox",
+        "newchirp_win_sandbox/safe_windows_path",
+        "newchirp_win_sandbox/safe_serial_port",
+        "newchirp_win_sandbox/exposes_profile",
+        "newchirp_win_sandbox/child_environment",
+        "newchirp_win_sandbox/environment_block",
+        "newchirp_win_sandbox/parse_arguments",
+        "newchirp_win_sandbox/win32",
+        "newchirp_win_sandbox/container_sid",
+        "newchirp_win_sandbox/sid_string",
+        "newchirp_win_sandbox/dacl_allows",
+        "newchirp_win_sandbox/icacls",
+        "newchirp_win_sandbox/grant",
+        "newchirp_win_sandbox/revoke",
+        "newchirp_win_sandbox/open_port",
+        "newchirp_win_sandbox/inheritable",
+        "newchirp_win_sandbox/job",
+        "newchirp_win_sandbox/run_sandboxed",
+        "newchirp_win_sandbox/self_test",
+        "newchirp_win_sandbox/main",
+        "newchirp_win_sandbox/SandboxError"
+      ]
+    },
+    "check_linux_release_abi.py": {
+      "path": "check_linux_release_abi.py",
+      "mtime_ns": 1794684549201277265,
+      "hash": "5c1e7c15252615df653bacb9d7e54d6e9017657d73d3462009e0fa63a2f3ad64",
+      "concept_ids": [
+        "check_linux_release_abi",
+        "check_linux_release_abi/version_tuple",
+        "check_linux_release_abi/read_os_release",
+        "check_linux_release_abi/command_version",
+        "check_linux_release_abi/require_release_host",
+        "check_linux_release_abi/elf_files",
+        "check_linux_release_abi/required_glibc_versions",
+        "check_linux_release_abi/check_roots",
+        "check_linux_release_abi/parse_args",
+        "check_linux_release_abi/main"
+      ]
+    },
+    "check_private_data.py": {
+      "path": "check_private_data.py",
+      "mtime_ns": 1794997713629910298,
+      "hash": "db09f722486206a9fc07a537b7e254276292433191a74d026143052efe0f6c01",
+      "concept_ids": [
+        "check_private_data",
+        "check_private_data/allowed_email",
+        "check_private_data/tracked_files",
+        "check_private_data/main"
+      ]
+    },
+    "generate_gmrs_frs_pdf.py": {
+      "path": "generate_gmrs_frs_pdf.py",
+      "mtime_ns": 1791109641589702091,
+      "hash": "df1a1f0a1b83f1e4347450ea7480e921a0268146a2aa1ad640f71d44348ff7ac",
+      "concept_ids": [
+        "generate_gmrs_frs_pdf",
+        "generate_gmrs_frs_pdf/esc",
+        "generate_gmrs_frs_pdf/rgb",
+        "generate_gmrs_frs_pdf/init",
+        "generate_gmrs_frs_pdf/set_fill",
+        "generate_gmrs_frs_pdf/set_stroke",
+        "generate_gmrs_frs_pdf/rect",
+        "generate_gmrs_frs_pdf/line",
+        "generate_gmrs_frs_pdf/text",
+        "generate_gmrs_frs_pdf/text_in_rect",
+        "generate_gmrs_frs_pdf/table_cell",
+        "generate_gmrs_frs_pdf/as_pdf",
+        "generate_gmrs_frs_pdf/row_color",
+        "generate_gmrs_frs_pdf/main",
+        "generate_gmrs_frs_pdf/PdfWriter"
+      ]
+    },
+    "newchirp_usb_hid.py": {
+      "path": "newchirp_usb_hid.py",
+      "mtime_ns": 1797516788826714849,
+      "hash": "3263851fb4429fd1ef5cd89e468427e770a0debfe3b81e862156694b337cdc5b",
+      "concept_ids": [
+        "newchirp_usb_hid",
+        "newchirp_usb_hid/port_for",
+        "newchirp_usb_hid/product_for",
+        "newchirp_usb_hid/output_report_length",
+        "newchirp_usb_hid/linux_devices",
+        "newchirp_usb_hid/init",
+        "newchirp_usb_hid/write_report",
+        "newchirp_usb_hid/read_report",
+        "newchirp_usb_hid/close",
+        "newchirp_usb_hid/platform_devices",
+        "newchirp_usb_hid/matches",
+        "newchirp_usb_hid/list_devices",
+        "newchirp_usb_hid/open",
+        "newchirp_usb_hid/write",
+        "newchirp_usb_hid/discard_input",
+        "newchirp_usb_hid/reset_input_buffer",
+        "newchirp_usb_hid/HidError",
+        "newchirp_usb_hid/LinuxHid",
+        "newchirp_usb_hid/HidTransport"
+      ]
+    },
     "export_radio_catalog.py": {
       "path": "export_radio_catalog.py",
       "mtime_ns": 1795862153958326776,
@@ -278,34 +409,6 @@
         "export_radio_catalog/load_alias_map",
         "export_radio_catalog/collect",
         "export_radio_catalog/main"
-      ]
-    },
-    "upstream_review.py": {
-      "path": "upstream_review.py",
-      "mtime_ns": 1795862153959326771,
-      "hash": "02a2674cfb8bec5ae1a63d42a27da2a9fdab6df1c90d7fa4814cc8e59af25e00",
-      "concept_ids": [
-        "upstream_review",
-        "upstream_review/pinned",
-        "upstream_review/resolve_target",
-        "upstream_review/prepare_tree",
-        "upstream_review/pinned_tree",
-        "upstream_review/upstream_commits",
-        "upstream_review/changed_files",
-        "upstream_review/line_delta",
-        "upstream_review/export_catalog",
-        "upstream_review/newchirp_references",
-        "upstream_review/module_users",
-        "upstream_review/run_python_tests",
-        "upstream_review/flutter_binary",
-        "upstream_review/run_dart_tests",
-        "upstream_review/module_name",
-        "upstream_review/mentions",
-        "upstream_review/family",
-        "upstream_review/newchirp_models",
-        "upstream_review/maintained_collisions",
-        "upstream_review/write_report",
-        "upstream_review/main"
       ]
     },
     "newchirp_usb_dfu.py": {
@@ -342,250 +445,9 @@
         "newchirp_usb_dfu/DeviceDescriptor",
         "newchirp_usb_dfu/DfuTransport"
       ]
-    },
-    "newchirp_mass_storage.py": {
-      "path": "newchirp_mass_storage.py",
-      "mtime_ns": 1794997713630910284,
-      "hash": "6f449f1034003a5e5a5584c1f96a5fc7759fb7f2fc5d19b2c82afb700f2f57cc",
-      "concept_ids": [
-        "newchirp_mass_storage",
-        "newchirp_mass_storage/windows_open_access",
-        "newchirp_mass_storage/windows_open_error",
-        "newchirp_mass_storage/windows_io_error",
-        "newchirp_mass_storage/helper_path",
-        "newchirp_mass_storage/init",
-        "newchirp_mass_storage/read_exact",
-        "newchirp_mass_storage/transfer",
-        "newchirp_mass_storage/close",
-        "newchirp_mass_storage/list_devices",
-        "newchirp_mass_storage/rap_packet",
-        "newchirp_mass_storage/parse_rap_packet",
-        "newchirp_mass_storage/send",
-        "newchirp_mass_storage/receive",
-        "newchirp_mass_storage/command",
-        "newchirp_mass_storage/read_codeplug",
-        "newchirp_mass_storage/MassStorageError",
-        "newchirp_mass_storage/MacScsiPassthrough",
-        "newchirp_mass_storage/WindowsScsiPassthrough",
-        "newchirp_mass_storage/LinuxScsiPassthrough",
-        "newchirp_mass_storage/ScsiPassthrough",
-        "newchirp_mass_storage/RapMassStorageRadio",
-        "newchirp_mass_storage/CS750Profile"
-      ]
-    },
-    "generate_gmrs_frs_pdf.py": {
-      "path": "generate_gmrs_frs_pdf.py",
-      "mtime_ns": 1791109641589702091,
-      "hash": "df1a1f0a1b83f1e4347450ea7480e921a0268146a2aa1ad640f71d44348ff7ac",
-      "concept_ids": [
-        "generate_gmrs_frs_pdf",
-        "generate_gmrs_frs_pdf/esc",
-        "generate_gmrs_frs_pdf/rgb",
-        "generate_gmrs_frs_pdf/init",
-        "generate_gmrs_frs_pdf/set_fill",
-        "generate_gmrs_frs_pdf/set_stroke",
-        "generate_gmrs_frs_pdf/rect",
-        "generate_gmrs_frs_pdf/line",
-        "generate_gmrs_frs_pdf/text",
-        "generate_gmrs_frs_pdf/text_in_rect",
-        "generate_gmrs_frs_pdf/table_cell",
-        "generate_gmrs_frs_pdf/as_pdf",
-        "generate_gmrs_frs_pdf/row_color",
-        "generate_gmrs_frs_pdf/main",
-        "generate_gmrs_frs_pdf/PdfWriter"
-      ]
-    },
-    "check_private_data.py": {
-      "path": "check_private_data.py",
-      "mtime_ns": 1794997713629910298,
-      "hash": "db09f722486206a9fc07a537b7e254276292433191a74d026143052efe0f6c01",
-      "concept_ids": [
-        "check_private_data",
-        "check_private_data/allowed_email",
-        "check_private_data/tracked_files",
-        "check_private_data/main"
-      ]
-    },
-    "check_bundle_drivers.py": {
-      "path": "check_bundle_drivers.py",
-      "mtime_ns": 1795865645022967793,
-      "hash": "2cef3181863d93873a8c45b2df4dfe75cd2dc9e4b5bddcf5048b340a862b85b2",
-      "concept_ids": [
-        "check_bundle_drivers",
-        "check_bundle_drivers/digest",
-        "check_bundle_drivers/main"
-      ]
     }
   },
   "concepts": {
-    "generate_international_frequency_pdfs": {
-      "concept_id": "generate_international_frequency_pdfs",
-      "type": "Module",
-      "resource": "generate_international_frequency_pdfs.py",
-      "render_hash": "stale",
-      "edge_hash": "87a61881f5d0f6a3d724361c94957620f8ea4a15299b9c0369c71a1bcc75720d",
-      "enriched": false
-    },
-    "generate_international_frequency_pdfs/uhf_rows": {
-      "concept_id": "generate_international_frequency_pdfs/uhf_rows",
-      "type": "Function",
-      "resource": "generate_international_frequency_pdfs.py",
-      "render_hash": "stale",
-      "edge_hash": "97f1a8f8ff3457911fbfc82345620730304b74fcc46efdc73cbc342ac0745e2b",
-      "enriched": false
-    },
-    "generate_international_frequency_pdfs/draw_table": {
-      "concept_id": "generate_international_frequency_pdfs/draw_table",
-      "type": "Function",
-      "resource": "generate_international_frequency_pdfs.py",
-      "render_hash": "stale",
-      "edge_hash": "b84d0ddf88f3c79c08f97c480dda3595e34356d409c1afa750a3c61ec4cf285f",
-      "enriched": false
-    },
-    "generate_international_frequency_pdfs/make_pdf": {
-      "concept_id": "generate_international_frequency_pdfs/make_pdf",
-      "type": "Function",
-      "resource": "generate_international_frequency_pdfs.py",
-      "render_hash": "stale",
-      "edge_hash": "67821f78237fa0994c6713d07ea1fca00132358d495530901573c0c78e9246e2",
-      "enriched": false
-    },
-    "generate_international_frequency_pdfs/main": {
-      "concept_id": "generate_international_frequency_pdfs/main",
-      "type": "Function",
-      "resource": "generate_international_frequency_pdfs.py",
-      "render_hash": "stale",
-      "edge_hash": "f96148df3690a7317a187017a4dd0d345526234da7978362a12830e1756712bb",
-      "enriched": false
-    },
-    "generate_repeater_counties": {
-      "concept_id": "generate_repeater_counties",
-      "type": "Module",
-      "resource": "generate_repeater_counties.py",
-      "render_hash": "stale",
-      "edge_hash": "9dc51318105e974d8a2c7df074056741154812ba16ff0376c45f0dcdce27f38f",
-      "enriched": false
-    },
-    "generate_repeater_counties/display_name": {
-      "concept_id": "generate_repeater_counties/display_name",
-      "type": "Function",
-      "resource": "generate_repeater_counties.py",
-      "render_hash": "stale",
-      "edge_hash": "c3299c817a7b4e2bb92c76bbceae8c846ba318c1cc25528b95e75f2be129ed75",
-      "enriched": false
-    },
-    "generate_repeater_counties/dart_string": {
-      "concept_id": "generate_repeater_counties/dart_string",
-      "type": "Function",
-      "resource": "generate_repeater_counties.py",
-      "render_hash": "stale",
-      "edge_hash": "c3299c817a7b4e2bb92c76bbceae8c846ba318c1cc25528b95e75f2be129ed75",
-      "enriched": false
-    },
-    "generate_repeater_counties/read_source": {
-      "concept_id": "generate_repeater_counties/read_source",
-      "type": "Function",
-      "resource": "generate_repeater_counties.py",
-      "render_hash": "stale",
-      "edge_hash": "c5c77c2f09d8ad4bcf14c65fc2b62ab358443fbc0b19fabe9e0c0dbe3b5ecf93",
-      "enriched": false
-    },
-    "generate_repeater_counties/generate": {
-      "concept_id": "generate_repeater_counties/generate",
-      "type": "Function",
-      "resource": "generate_repeater_counties.py",
-      "render_hash": "stale",
-      "edge_hash": "fc7201fb770b9e32997e106f36ac081efe370a250ef07f4080dd1851b3d7ad2c",
-      "enriched": false
-    },
-    "generate_repeater_counties/main": {
-      "concept_id": "generate_repeater_counties/main",
-      "type": "Function",
-      "resource": "generate_repeater_counties.py",
-      "render_hash": "stale",
-      "edge_hash": "deee21e70885a393c2066a2ea0a6cff2ecd4459ecbeae14ff05d4687af3dd90a",
-      "enriched": false
-    },
-    "check_linux_release_abi": {
-      "concept_id": "check_linux_release_abi",
-      "type": "Module",
-      "resource": "check_linux_release_abi.py",
-      "render_hash": "stale",
-      "edge_hash": "aeca388cf4773766a3b4d0ec13fb2f49f5ba9893b21a3779d173c7abf338d03d",
-      "enriched": false
-    },
-    "check_linux_release_abi/version_tuple": {
-      "concept_id": "check_linux_release_abi/version_tuple",
-      "type": "Function",
-      "resource": "check_linux_release_abi.py",
-      "render_hash": "stale",
-      "edge_hash": "db51bb425a5a488f3448467370a24d9c72dcbbc953756bf6cb82500a6c272004",
-      "enriched": false
-    },
-    "check_linux_release_abi/read_os_release": {
-      "concept_id": "check_linux_release_abi/read_os_release",
-      "type": "Function",
-      "resource": "check_linux_release_abi.py",
-      "render_hash": "stale",
-      "edge_hash": "9a4dd6efdcb938969457017fddfe3980da83dad61c0a26156bb22fa9400e12af",
-      "enriched": false
-    },
-    "check_linux_release_abi/command_version": {
-      "concept_id": "check_linux_release_abi/command_version",
-      "type": "Function",
-      "resource": "check_linux_release_abi.py",
-      "render_hash": "stale",
-      "edge_hash": "9a4dd6efdcb938969457017fddfe3980da83dad61c0a26156bb22fa9400e12af",
-      "enriched": false
-    },
-    "check_linux_release_abi/require_release_host": {
-      "concept_id": "check_linux_release_abi/require_release_host",
-      "type": "Function",
-      "resource": "check_linux_release_abi.py",
-      "render_hash": "stale",
-      "edge_hash": "9834569b972a5be9854c6dbbce8fc61c37218c48501fa599f7833f4576ce3291",
-      "enriched": false
-    },
-    "check_linux_release_abi/elf_files": {
-      "concept_id": "check_linux_release_abi/elf_files",
-      "type": "Function",
-      "resource": "check_linux_release_abi.py",
-      "render_hash": "stale",
-      "edge_hash": "3b2f4947e4d8620c49fc37e951e3482a37bbdae5b77b810b6327154ae2e1c9bb",
-      "enriched": false
-    },
-    "check_linux_release_abi/required_glibc_versions": {
-      "concept_id": "check_linux_release_abi/required_glibc_versions",
-      "type": "Function",
-      "resource": "check_linux_release_abi.py",
-      "render_hash": "stale",
-      "edge_hash": "3b2f4947e4d8620c49fc37e951e3482a37bbdae5b77b810b6327154ae2e1c9bb",
-      "enriched": false
-    },
-    "check_linux_release_abi/check_roots": {
-      "concept_id": "check_linux_release_abi/check_roots",
-      "type": "Function",
-      "resource": "check_linux_release_abi.py",
-      "render_hash": "stale",
-      "edge_hash": "2e291b1cff178f23615ace8a03458d2dc5653bfb90fcb4c3bfdd555b6eff7bae",
-      "enriched": false
-    },
-    "check_linux_release_abi/parse_args": {
-      "concept_id": "check_linux_release_abi/parse_args",
-      "type": "Function",
-      "resource": "check_linux_release_abi.py",
-      "render_hash": "stale",
-      "edge_hash": "cb0a886c8184ec16c3cbe4a72341eedfefec25d38f104bc43b0c7144304e5917",
-      "enriched": false
-    },
-    "check_linux_release_abi/main": {
-      "concept_id": "check_linux_release_abi/main",
-      "type": "Function",
-      "resource": "check_linux_release_abi.py",
-      "render_hash": "stale",
-      "edge_hash": "863b1523acc45a5d092de1df91f10b37cdeec090f927f4f00f618da933fd62b2",
-      "enriched": false
-    },
     "build_macos_dmg": {
       "concept_id": "build_macos_dmg",
       "type": "Module",
@@ -616,6 +478,198 @@
       "resource": "build_macos_dmg.py",
       "render_hash": "stale",
       "edge_hash": "b96e8550d398efd86197237757e656cc8cb2a3247666697a23f7f6bd9b6250f9",
+      "enriched": false
+    },
+    "upstream_review": {
+      "concept_id": "upstream_review",
+      "type": "Module",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "04976f379099cd6474c20b2b37f3888d57c5308f2674fabfbc9a1231ae9f2857",
+      "enriched": false
+    },
+    "upstream_review/pinned": {
+      "concept_id": "upstream_review/pinned",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/resolve_target": {
+      "concept_id": "upstream_review/resolve_target",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/prepare_tree": {
+      "concept_id": "upstream_review/prepare_tree",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/pinned_tree": {
+      "concept_id": "upstream_review/pinned_tree",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/upstream_commits": {
+      "concept_id": "upstream_review/upstream_commits",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/changed_files": {
+      "concept_id": "upstream_review/changed_files",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/line_delta": {
+      "concept_id": "upstream_review/line_delta",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/export_catalog": {
+      "concept_id": "upstream_review/export_catalog",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/newchirp_references": {
+      "concept_id": "upstream_review/newchirp_references",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/module_users": {
+      "concept_id": "upstream_review/module_users",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/run_python_tests": {
+      "concept_id": "upstream_review/run_python_tests",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/flutter_binary": {
+      "concept_id": "upstream_review/flutter_binary",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "ca98227060110207bceb0ccbfe672f7f4cb28f981b3ddcb2429d4700462e2069",
+      "enriched": false
+    },
+    "upstream_review/run_dart_tests": {
+      "concept_id": "upstream_review/run_dart_tests",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "60fb8c13c16a3fd72b8f80d554571fdbf790750dd167f9f1f9c0e826fd7535b0",
+      "enriched": false
+    },
+    "upstream_review/module_name": {
+      "concept_id": "upstream_review/module_name",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/mentions": {
+      "concept_id": "upstream_review/mentions",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/family": {
+      "concept_id": "upstream_review/family",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e81fd81f886e052eb8c231dad8dfc8e3805c33c0fed8b08f58d8420fe5ea4113",
+      "enriched": false
+    },
+    "upstream_review/newchirp_models": {
+      "concept_id": "upstream_review/newchirp_models",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "c088c2c62977d5877a6de0423fe2d93f5fbb040b0266f0ef8d543b2f6e94d5bf",
+      "enriched": false
+    },
+    "upstream_review/maintained_collisions": {
+      "concept_id": "upstream_review/maintained_collisions",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e3b8a17e4e6e63f5bcf9fafc039647f9e9d1c37eaa67425c8f3e61953e27f1c1",
+      "enriched": false
+    },
+    "upstream_review/write_report": {
+      "concept_id": "upstream_review/write_report",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
+      "enriched": false
+    },
+    "upstream_review/main": {
+      "concept_id": "upstream_review/main",
+      "type": "Function",
+      "resource": "upstream_review.py",
+      "render_hash": "stale",
+      "edge_hash": "5c28a0fa5fd73f9097d39389722b09c0254cbd80a417d0af0e83ce0c5a584a7a",
+      "enriched": false
+    },
+    "check_bundle_drivers": {
+      "concept_id": "check_bundle_drivers",
+      "type": "Module",
+      "resource": "check_bundle_drivers.py",
+      "render_hash": "stale",
+      "edge_hash": "695185f10e9c1f7f54f123fd8faff24eb95482fedee1297fd2540717b7d64cfa",
+      "enriched": false
+    },
+    "check_bundle_drivers/digest": {
+      "concept_id": "check_bundle_drivers/digest",
+      "type": "Function",
+      "resource": "check_bundle_drivers.py",
+      "render_hash": "stale",
+      "edge_hash": "91afcc53a6ac22aca349b045fe62f5bd9608a6d79db58f8210b6ba5774b2ec14",
+      "enriched": false
+    },
+    "check_bundle_drivers/main": {
+      "concept_id": "check_bundle_drivers/main",
+      "type": "Function",
+      "resource": "check_bundle_drivers.py",
+      "render_hash": "stale",
+      "edge_hash": "701a1f015ac3442e0f53135ec4d8f0f84564e1b3d42a3358173a9e790e0b44ea",
       "enriched": false
     },
     "driver_work": {
@@ -898,268 +952,12 @@
       "edge_hash": "d85b2c749c27e77de9243468a765a5f317f2752c6ba12f99b69cab1452de8db0",
       "enriched": false
     },
-    "check_website_catalog": {
-      "concept_id": "check_website_catalog",
-      "type": "Module",
-      "resource": "check_website_catalog.py",
-      "render_hash": "stale",
-      "edge_hash": "c682876006ce25feb1f6f4784ca15b98da8fab76f30ef685b587bb99609c4416",
-      "enriched": false
-    },
-    "check_website_catalog/chirp_source": {
-      "concept_id": "check_website_catalog/chirp_source",
-      "type": "Function",
-      "resource": "check_website_catalog.py",
-      "render_hash": "stale",
-      "edge_hash": "c59a3653ae5cb21b5e2e9774732755ac1512cdb4f3d75bfb68ae673e41d62543",
-      "enriched": false
-    },
-    "check_website_catalog/load_bridge": {
-      "concept_id": "check_website_catalog/load_bridge",
-      "type": "Function",
-      "resource": "check_website_catalog.py",
-      "render_hash": "stale",
-      "edge_hash": "c59a3653ae5cb21b5e2e9774732755ac1512cdb4f3d75bfb68ae673e41d62543",
-      "enriched": false
-    },
-    "check_website_catalog/newchirp_radios": {
-      "concept_id": "check_website_catalog/newchirp_radios",
-      "type": "Function",
-      "resource": "check_website_catalog.py",
-      "render_hash": "stale",
-      "edge_hash": "76377d0e13e22ec888f173d07ec709710d696e565aa256511883f4f708b10a43",
-      "enriched": false
-    },
-    "check_website_catalog/website_catalog": {
-      "concept_id": "check_website_catalog/website_catalog",
-      "type": "Function",
-      "resource": "check_website_catalog.py",
-      "render_hash": "stale",
-      "edge_hash": "c65132dcccb07fa725ab1792c0f9f1f3b8f3922133d05ced54b638252880b3c2",
-      "enriched": false
-    },
-    "check_website_catalog/website_catalog_from_models": {
-      "concept_id": "check_website_catalog/website_catalog_from_models",
-      "type": "Function",
-      "resource": "check_website_catalog.py",
-      "render_hash": "stale",
-      "edge_hash": "4aff663dff1502515b270092819a3ecdc5a04cb9ac3d478475cbbab5514cba8c",
-      "enriched": false
-    },
-    "check_website_catalog/key": {
-      "concept_id": "check_website_catalog/key",
-      "type": "Function",
-      "resource": "check_website_catalog.py",
-      "render_hash": "stale",
-      "edge_hash": "a6051befb2faf432f43a90afa67ffe5b81b4bae882c0b20ad4e255d6b70a54ea",
-      "enriched": false
-    },
-    "check_website_catalog/candidates": {
-      "concept_id": "check_website_catalog/candidates",
-      "type": "Function",
-      "resource": "check_website_catalog.py",
-      "render_hash": "stale",
-      "edge_hash": "1a88f7e52a81cd6d25a4a1dbc04c3b61972c456c4b237ee0f76c930adea76621",
-      "enriched": false
-    },
-    "check_website_catalog/website_entry": {
-      "concept_id": "check_website_catalog/website_entry",
-      "type": "Function",
-      "resource": "check_website_catalog.py",
-      "render_hash": "stale",
-      "edge_hash": "c3d04fb0b8c021f5772a0fbe50db4aa74fba617b706ad3d4050addc4b79c374d",
-      "enriched": false
-    },
-    "check_website_catalog/skipped": {
-      "concept_id": "check_website_catalog/skipped",
-      "type": "Function",
-      "resource": "check_website_catalog.py",
-      "render_hash": "stale",
-      "edge_hash": "3e81a56c8ed25555627f89e71067a770c04b91065525e75f8b395224461c25ac",
-      "enriched": false
-    },
-    "check_website_catalog/missing_radios": {
-      "concept_id": "check_website_catalog/missing_radios",
-      "type": "Function",
-      "resource": "check_website_catalog.py",
-      "render_hash": "stale",
-      "edge_hash": "b70d0556d13779f2a2b8aca5f308a1887be3a60cf0756c8beca7e4121cfc8b2e",
-      "enriched": false
-    },
-    "check_website_catalog/mislabeled_radios": {
-      "concept_id": "check_website_catalog/mislabeled_radios",
-      "type": "Function",
-      "resource": "check_website_catalog.py",
-      "render_hash": "stale",
-      "edge_hash": "b70d0556d13779f2a2b8aca5f308a1887be3a60cf0756c8beca7e4121cfc8b2e",
-      "enriched": false
-    },
-    "check_website_catalog/main": {
-      "concept_id": "check_website_catalog/main",
-      "type": "Function",
-      "resource": "check_website_catalog.py",
-      "render_hash": "stale",
-      "edge_hash": "f314fad8d02a8694acdb45bc2ed51ad1fdb1bd4b4794694d08f4409d4f1f75cc",
-      "enriched": false
-    },
-    "newchirp_usb_hid": {
-      "concept_id": "newchirp_usb_hid",
-      "type": "Module",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "f45b496a177fd8488ef112f0b6696ae375c27524e76290ea26f80a76cc9cb0a8",
-      "enriched": false
-    },
-    "newchirp_usb_hid/port_for": {
-      "concept_id": "newchirp_usb_hid/port_for",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "b42d92c342cd5a7854fb0a7971f171ad05c353117bc176c30ef0a489d4195ca7",
-      "enriched": false
-    },
-    "newchirp_usb_hid/product_for": {
-      "concept_id": "newchirp_usb_hid/product_for",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "f77a1b252b64add9fd8d37ec0468c0e6656349d60ea4f4dccfb9d8890b1a7148",
-      "enriched": false
-    },
-    "newchirp_usb_hid/output_report_length": {
-      "concept_id": "newchirp_usb_hid/output_report_length",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "9663c801b69f3e0575e17dcd344e404d93c6954deaf4062236dc123a7a4c2ce3",
-      "enriched": false
-    },
-    "newchirp_usb_hid/linux_devices": {
-      "concept_id": "newchirp_usb_hid/linux_devices",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "6580fa03d9978a7ce4ba5b756ea604321740549c0bfdba6aa7aa696db6c3346a",
-      "enriched": false
-    },
-    "newchirp_usb_hid/init": {
-      "concept_id": "newchirp_usb_hid/init",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "23fd20bba11bd79a99a6cd2a97b2758e16954cb30f260d5ec86bfc9d86e05f40",
-      "enriched": false
-    },
-    "newchirp_usb_hid/write_report": {
-      "concept_id": "newchirp_usb_hid/write_report",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "85447e42623a26b7ba2bd710cc3519fe267be1f5eb5a6da1365364b9f4a828ae",
-      "enriched": false
-    },
-    "newchirp_usb_hid/read_report": {
-      "concept_id": "newchirp_usb_hid/read_report",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "31d857d08cf72965da01a2bc36a98a623cb56a0758e93adfec9f779a47fc39fa",
-      "enriched": false
-    },
-    "newchirp_usb_hid/close": {
-      "concept_id": "newchirp_usb_hid/close",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "cb4667bf791264f1840d237ac13425222357f7222bccb892770416dbf642f4a4",
-      "enriched": false
-    },
-    "newchirp_usb_hid/platform_devices": {
-      "concept_id": "newchirp_usb_hid/platform_devices",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "6480fff9e7b92de45c6b75fdd667cbea58922210e5be6628261c320a048d59b5",
-      "enriched": false
-    },
-    "newchirp_usb_hid/matches": {
-      "concept_id": "newchirp_usb_hid/matches",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "048b9b8501973db0fd217eed2a0177fb34d3c33f243fbc1c38c5ce9a054d7d80",
-      "enriched": false
-    },
-    "newchirp_usb_hid/list_devices": {
-      "concept_id": "newchirp_usb_hid/list_devices",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "b1631e06b035f19f6b7eef80a6fcbb9084349414e387ba24ea2410d73b359954",
-      "enriched": false
-    },
-    "newchirp_usb_hid/open": {
-      "concept_id": "newchirp_usb_hid/open",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "63136f4e2a7470f517b989ce09fa57409812ca540187fc0d468fc8a205ca800d",
-      "enriched": false
-    },
-    "newchirp_usb_hid/write": {
-      "concept_id": "newchirp_usb_hid/write",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "c16f66b9aa99ed76bfa89bffcf5cd905220753c33c120282b07a74fe93d4bdb9",
-      "enriched": false
-    },
-    "newchirp_usb_hid/discard_input": {
-      "concept_id": "newchirp_usb_hid/discard_input",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "322fa5f8b29b647aab536b44bf91c68ad7f45674bf3324b57f264a8a40178ca2",
-      "enriched": false
-    },
-    "newchirp_usb_hid/reset_input_buffer": {
-      "concept_id": "newchirp_usb_hid/reset_input_buffer",
-      "type": "Function",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "5a709ef62754d4f6b8e508bc1b6419cb12b769525d2ec60b294704415bebc2df",
-      "enriched": false
-    },
-    "newchirp_usb_hid/HidError": {
-      "concept_id": "newchirp_usb_hid/HidError",
-      "type": "Class",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "b709703fc388ca42beb3c4bc4d7ef1503beb2e26a3aa89abaa4b5218ebc28649",
-      "enriched": false
-    },
-    "newchirp_usb_hid/LinuxHid": {
-      "concept_id": "newchirp_usb_hid/LinuxHid",
-      "type": "Class",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "b02d9b71b237cc44cd479c5b7068b502a4cf31b6eeaa83b2faa8356de537550e",
-      "enriched": false
-    },
-    "newchirp_usb_hid/HidTransport": {
-      "concept_id": "newchirp_usb_hid/HidTransport",
-      "type": "Class",
-      "resource": "newchirp_usb_hid.py",
-      "render_hash": "stale",
-      "edge_hash": "fb80e71ab019adff349050364b4385fd5dc378bc5aa91e8b8b02b3322a553337",
-      "enriched": false
-    },
     "chirp_bridge": {
       "concept_id": "chirp_bridge",
       "type": "Module",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "9956172ccb481cfacbbdb0245a169afa088d17d3465d3a2fd692026190e04ea5",
+      "edge_hash": "a77e12dbe99f9c41d62715e8fa6e68c4bd79b1a98ed8d3adacebeebc4d2165ac",
       "enriched": false
     },
     "chirp_bridge/uvk5_firmware_from_hello": {
@@ -1458,12 +1256,28 @@
       "edge_hash": "39f924ffbe7ee6b30af23d8fef94a5427952a30172c47c3fdfcc3cae1e9d569c",
       "enriched": false
     },
+    "chirp_bridge/sandbox_port_name": {
+      "concept_id": "chirp_bridge/sandbox_port_name",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "190a1fe1e415f6142984b073acf3dff06dcac8d5e0b3d2096d686a4a86d8b0c0",
+      "enriched": false
+    },
+    "chirp_bridge/adopt_sandbox_serial_handle": {
+      "concept_id": "chirp_bridge/adopt_sandbox_serial_handle",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "2de08b0c8f51a99d51ef1d77e70ca18f0988523cc0d85908877a7d12269cc646",
+      "enriched": false
+    },
     "chirp_bridge/load_chirp": {
       "concept_id": "chirp_bridge/load_chirp",
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "8f5e1ddf2a9d4293791a90efc0d73e0a87bafdbdc3c02942e57604a96bf17048",
+      "edge_hash": "f49a9f4999fdfeb4fd7cc55a06052ad7640941a59658664245cba302c4bb41dd",
       "enriched": false
     },
     "chirp_bridge/selectable_radio": {
@@ -2082,6 +1896,934 @@
       "edge_hash": "5c7ffc52d96618fbc86b02334a75af62fddac5d701c8ee37a89d7a0cae6736d2",
       "enriched": false
     },
+    "check_website_catalog": {
+      "concept_id": "check_website_catalog",
+      "type": "Module",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "c682876006ce25feb1f6f4784ca15b98da8fab76f30ef685b587bb99609c4416",
+      "enriched": false
+    },
+    "check_website_catalog/chirp_source": {
+      "concept_id": "check_website_catalog/chirp_source",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "c59a3653ae5cb21b5e2e9774732755ac1512cdb4f3d75bfb68ae673e41d62543",
+      "enriched": false
+    },
+    "check_website_catalog/load_bridge": {
+      "concept_id": "check_website_catalog/load_bridge",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "c59a3653ae5cb21b5e2e9774732755ac1512cdb4f3d75bfb68ae673e41d62543",
+      "enriched": false
+    },
+    "check_website_catalog/newchirp_radios": {
+      "concept_id": "check_website_catalog/newchirp_radios",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "76377d0e13e22ec888f173d07ec709710d696e565aa256511883f4f708b10a43",
+      "enriched": false
+    },
+    "check_website_catalog/website_catalog": {
+      "concept_id": "check_website_catalog/website_catalog",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "c65132dcccb07fa725ab1792c0f9f1f3b8f3922133d05ced54b638252880b3c2",
+      "enriched": false
+    },
+    "check_website_catalog/website_catalog_from_models": {
+      "concept_id": "check_website_catalog/website_catalog_from_models",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "4aff663dff1502515b270092819a3ecdc5a04cb9ac3d478475cbbab5514cba8c",
+      "enriched": false
+    },
+    "check_website_catalog/key": {
+      "concept_id": "check_website_catalog/key",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "a6051befb2faf432f43a90afa67ffe5b81b4bae882c0b20ad4e255d6b70a54ea",
+      "enriched": false
+    },
+    "check_website_catalog/candidates": {
+      "concept_id": "check_website_catalog/candidates",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "1a88f7e52a81cd6d25a4a1dbc04c3b61972c456c4b237ee0f76c930adea76621",
+      "enriched": false
+    },
+    "check_website_catalog/website_entry": {
+      "concept_id": "check_website_catalog/website_entry",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "c3d04fb0b8c021f5772a0fbe50db4aa74fba617b706ad3d4050addc4b79c374d",
+      "enriched": false
+    },
+    "check_website_catalog/skipped": {
+      "concept_id": "check_website_catalog/skipped",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "3e81a56c8ed25555627f89e71067a770c04b91065525e75f8b395224461c25ac",
+      "enriched": false
+    },
+    "check_website_catalog/missing_radios": {
+      "concept_id": "check_website_catalog/missing_radios",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "b70d0556d13779f2a2b8aca5f308a1887be3a60cf0756c8beca7e4121cfc8b2e",
+      "enriched": false
+    },
+    "check_website_catalog/mislabeled_radios": {
+      "concept_id": "check_website_catalog/mislabeled_radios",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "b70d0556d13779f2a2b8aca5f308a1887be3a60cf0756c8beca7e4121cfc8b2e",
+      "enriched": false
+    },
+    "check_website_catalog/main": {
+      "concept_id": "check_website_catalog/main",
+      "type": "Function",
+      "resource": "check_website_catalog.py",
+      "render_hash": "stale",
+      "edge_hash": "f314fad8d02a8694acdb45bc2ed51ad1fdb1bd4b4794694d08f4409d4f1f75cc",
+      "enriched": false
+    },
+    "generate_repeater_counties": {
+      "concept_id": "generate_repeater_counties",
+      "type": "Module",
+      "resource": "generate_repeater_counties.py",
+      "render_hash": "stale",
+      "edge_hash": "9dc51318105e974d8a2c7df074056741154812ba16ff0376c45f0dcdce27f38f",
+      "enriched": false
+    },
+    "generate_repeater_counties/display_name": {
+      "concept_id": "generate_repeater_counties/display_name",
+      "type": "Function",
+      "resource": "generate_repeater_counties.py",
+      "render_hash": "stale",
+      "edge_hash": "c3299c817a7b4e2bb92c76bbceae8c846ba318c1cc25528b95e75f2be129ed75",
+      "enriched": false
+    },
+    "generate_repeater_counties/dart_string": {
+      "concept_id": "generate_repeater_counties/dart_string",
+      "type": "Function",
+      "resource": "generate_repeater_counties.py",
+      "render_hash": "stale",
+      "edge_hash": "c3299c817a7b4e2bb92c76bbceae8c846ba318c1cc25528b95e75f2be129ed75",
+      "enriched": false
+    },
+    "generate_repeater_counties/read_source": {
+      "concept_id": "generate_repeater_counties/read_source",
+      "type": "Function",
+      "resource": "generate_repeater_counties.py",
+      "render_hash": "stale",
+      "edge_hash": "c5c77c2f09d8ad4bcf14c65fc2b62ab358443fbc0b19fabe9e0c0dbe3b5ecf93",
+      "enriched": false
+    },
+    "generate_repeater_counties/generate": {
+      "concept_id": "generate_repeater_counties/generate",
+      "type": "Function",
+      "resource": "generate_repeater_counties.py",
+      "render_hash": "stale",
+      "edge_hash": "fc7201fb770b9e32997e106f36ac081efe370a250ef07f4080dd1851b3d7ad2c",
+      "enriched": false
+    },
+    "generate_repeater_counties/main": {
+      "concept_id": "generate_repeater_counties/main",
+      "type": "Function",
+      "resource": "generate_repeater_counties.py",
+      "render_hash": "stale",
+      "edge_hash": "deee21e70885a393c2066a2ea0a6cff2ecd4459ecbeae14ff05d4687af3dd90a",
+      "enriched": false
+    },
+    "generate_international_frequency_pdfs": {
+      "concept_id": "generate_international_frequency_pdfs",
+      "type": "Module",
+      "resource": "generate_international_frequency_pdfs.py",
+      "render_hash": "stale",
+      "edge_hash": "87a61881f5d0f6a3d724361c94957620f8ea4a15299b9c0369c71a1bcc75720d",
+      "enriched": false
+    },
+    "generate_international_frequency_pdfs/uhf_rows": {
+      "concept_id": "generate_international_frequency_pdfs/uhf_rows",
+      "type": "Function",
+      "resource": "generate_international_frequency_pdfs.py",
+      "render_hash": "stale",
+      "edge_hash": "97f1a8f8ff3457911fbfc82345620730304b74fcc46efdc73cbc342ac0745e2b",
+      "enriched": false
+    },
+    "generate_international_frequency_pdfs/draw_table": {
+      "concept_id": "generate_international_frequency_pdfs/draw_table",
+      "type": "Function",
+      "resource": "generate_international_frequency_pdfs.py",
+      "render_hash": "stale",
+      "edge_hash": "b84d0ddf88f3c79c08f97c480dda3595e34356d409c1afa750a3c61ec4cf285f",
+      "enriched": false
+    },
+    "generate_international_frequency_pdfs/make_pdf": {
+      "concept_id": "generate_international_frequency_pdfs/make_pdf",
+      "type": "Function",
+      "resource": "generate_international_frequency_pdfs.py",
+      "render_hash": "stale",
+      "edge_hash": "67821f78237fa0994c6713d07ea1fca00132358d495530901573c0c78e9246e2",
+      "enriched": false
+    },
+    "generate_international_frequency_pdfs/main": {
+      "concept_id": "generate_international_frequency_pdfs/main",
+      "type": "Function",
+      "resource": "generate_international_frequency_pdfs.py",
+      "render_hash": "stale",
+      "edge_hash": "f96148df3690a7317a187017a4dd0d345526234da7978362a12830e1756712bb",
+      "enriched": false
+    },
+    "newchirp_mass_storage": {
+      "concept_id": "newchirp_mass_storage",
+      "type": "Module",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "588d9e7a15b4201ca2ca11a0f49f1f76862edd4586b43fad960df3716e603648",
+      "enriched": false
+    },
+    "newchirp_mass_storage/windows_open_access": {
+      "concept_id": "newchirp_mass_storage/windows_open_access",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "7b54cbf7a325d0fbf8f4ae383bd355e95be9529647064865f122394e871ef1ba",
+      "enriched": false
+    },
+    "newchirp_mass_storage/windows_open_error": {
+      "concept_id": "newchirp_mass_storage/windows_open_error",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "7b54cbf7a325d0fbf8f4ae383bd355e95be9529647064865f122394e871ef1ba",
+      "enriched": false
+    },
+    "newchirp_mass_storage/windows_io_error": {
+      "concept_id": "newchirp_mass_storage/windows_io_error",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "7b54cbf7a325d0fbf8f4ae383bd355e95be9529647064865f122394e871ef1ba",
+      "enriched": false
+    },
+    "newchirp_mass_storage/helper_path": {
+      "concept_id": "newchirp_mass_storage/helper_path",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "7b54cbf7a325d0fbf8f4ae383bd355e95be9529647064865f122394e871ef1ba",
+      "enriched": false
+    },
+    "newchirp_mass_storage/init": {
+      "concept_id": "newchirp_mass_storage/init",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "bc9afc54ce28e83e16df6ee9982fa97781b86371cf46883cfb9be06205e9db20",
+      "enriched": false
+    },
+    "newchirp_mass_storage/read_exact": {
+      "concept_id": "newchirp_mass_storage/read_exact",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "5f37da631fcb9ccb37eb9b76c35d357a880131429e4890c8fc3dc577a3abfdad",
+      "enriched": false
+    },
+    "newchirp_mass_storage/transfer": {
+      "concept_id": "newchirp_mass_storage/transfer",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "900aaea1bf41e8f64fbcacdba270a0b2c3887be6b1bace77e8d448a4f8fbca9b",
+      "enriched": false
+    },
+    "newchirp_mass_storage/close": {
+      "concept_id": "newchirp_mass_storage/close",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "bc9afc54ce28e83e16df6ee9982fa97781b86371cf46883cfb9be06205e9db20",
+      "enriched": false
+    },
+    "newchirp_mass_storage/list_devices": {
+      "concept_id": "newchirp_mass_storage/list_devices",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "7b54cbf7a325d0fbf8f4ae383bd355e95be9529647064865f122394e871ef1ba",
+      "enriched": false
+    },
+    "newchirp_mass_storage/rap_packet": {
+      "concept_id": "newchirp_mass_storage/rap_packet",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "3696cca081b054fa70cc480d3f60f16eed7655f7546313ad2da67e388f8fdf8d",
+      "enriched": false
+    },
+    "newchirp_mass_storage/parse_rap_packet": {
+      "concept_id": "newchirp_mass_storage/parse_rap_packet",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "f925085b8740f49e90f965856fa4422febf9adaf6582587af74223a68ae06c80",
+      "enriched": false
+    },
+    "newchirp_mass_storage/send": {
+      "concept_id": "newchirp_mass_storage/send",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "a3adcfb9fa72cc2cc0201ecefc94f7aca22ea4c3198dedfd50f9249892595a8e",
+      "enriched": false
+    },
+    "newchirp_mass_storage/receive": {
+      "concept_id": "newchirp_mass_storage/receive",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "6613e3bfa48896d923eb5402cce7f4cd2eebf6530e33067598f1f9a1c2f979f3",
+      "enriched": false
+    },
+    "newchirp_mass_storage/command": {
+      "concept_id": "newchirp_mass_storage/command",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "643577ccebc7f088637d6ef2b915f36c99ae0310d193d8ab987baa134c53d145",
+      "enriched": false
+    },
+    "newchirp_mass_storage/read_codeplug": {
+      "concept_id": "newchirp_mass_storage/read_codeplug",
+      "type": "Function",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "4b53c67d19473c460b870a81947c38ed32d9727f7bfb24d6388439bf796c89b8",
+      "enriched": false
+    },
+    "newchirp_mass_storage/MassStorageError": {
+      "concept_id": "newchirp_mass_storage/MassStorageError",
+      "type": "Class",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "1fe4705e1e98924f945358619f5125325bf8569f16c6f851b868741037463ee3",
+      "enriched": false
+    },
+    "newchirp_mass_storage/MacScsiPassthrough": {
+      "concept_id": "newchirp_mass_storage/MacScsiPassthrough",
+      "type": "Class",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "413ff69fccfec6d9253a0662c044d38c2410cd748191444c2682b28f6663f067",
+      "enriched": false
+    },
+    "newchirp_mass_storage/WindowsScsiPassthrough": {
+      "concept_id": "newchirp_mass_storage/WindowsScsiPassthrough",
+      "type": "Class",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "af34890fa0a1802fe4542f592275fe245d4fdfc6ae54cc5cb48569909724f693",
+      "enriched": false
+    },
+    "newchirp_mass_storage/LinuxScsiPassthrough": {
+      "concept_id": "newchirp_mass_storage/LinuxScsiPassthrough",
+      "type": "Class",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "af34890fa0a1802fe4542f592275fe245d4fdfc6ae54cc5cb48569909724f693",
+      "enriched": false
+    },
+    "newchirp_mass_storage/ScsiPassthrough": {
+      "concept_id": "newchirp_mass_storage/ScsiPassthrough",
+      "type": "Class",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "5cff261434b41f6dd1c5b3cf659a97ae0281f79e4aa6e5d634b78c02428709c5",
+      "enriched": false
+    },
+    "newchirp_mass_storage/RapMassStorageRadio": {
+      "concept_id": "newchirp_mass_storage/RapMassStorageRadio",
+      "type": "Class",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "ecb727797b9d42d33cb960c2e1db297fce61bb7872d1f4296808958a2a0a809f",
+      "enriched": false
+    },
+    "newchirp_mass_storage/CS750Profile": {
+      "concept_id": "newchirp_mass_storage/CS750Profile",
+      "type": "Class",
+      "resource": "newchirp_mass_storage.py",
+      "render_hash": "stale",
+      "edge_hash": "601a3429e911565a0e5b67bf274bd70e3b749361f324524d447011e373602e0b",
+      "enriched": false
+    },
+    "newchirp_win_sandbox": {
+      "concept_id": "newchirp_win_sandbox",
+      "type": "Module",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "d501abc2685add4da7ab26fe65146522f9962a7b0b88f851abcd49c391588dca",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/safe_windows_path": {
+      "concept_id": "newchirp_win_sandbox/safe_windows_path",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "d72e26042f198b1330b2c0c790f344b60e3284bab73d43c44b3c7a3ae9318aeb",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/safe_serial_port": {
+      "concept_id": "newchirp_win_sandbox/safe_serial_port",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "041c61af968d2417dd5c74007697a087746e8b114aa543ca0007b3c2b20a0de0",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/exposes_profile": {
+      "concept_id": "newchirp_win_sandbox/exposes_profile",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "d72e26042f198b1330b2c0c790f344b60e3284bab73d43c44b3c7a3ae9318aeb",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/child_environment": {
+      "concept_id": "newchirp_win_sandbox/child_environment",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "18516405d239c02d75cd2826e0e0d74ab1b99df00d215abad85d3b3f5bc11f3a",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/environment_block": {
+      "concept_id": "newchirp_win_sandbox/environment_block",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "18516405d239c02d75cd2826e0e0d74ab1b99df00d215abad85d3b3f5bc11f3a",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/parse_arguments": {
+      "concept_id": "newchirp_win_sandbox/parse_arguments",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "a33d65077c94f3c96a00aaf4f20dc0e85da924e7bce018abf24bceb15dcaee2a",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/win32": {
+      "concept_id": "newchirp_win_sandbox/win32",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "18516405d239c02d75cd2826e0e0d74ab1b99df00d215abad85d3b3f5bc11f3a",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/container_sid": {
+      "concept_id": "newchirp_win_sandbox/container_sid",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "5bf449be0d805f6bc415aaa05ea7ac979acb9716690042efe2a524265dce8b9c",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/sid_string": {
+      "concept_id": "newchirp_win_sandbox/sid_string",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "5bf449be0d805f6bc415aaa05ea7ac979acb9716690042efe2a524265dce8b9c",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/dacl_allows": {
+      "concept_id": "newchirp_win_sandbox/dacl_allows",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "b6dd18559f150ada58b7a8113caa39b9d922b4d82b4dcd4220c2512d8ecda566",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/icacls": {
+      "concept_id": "newchirp_win_sandbox/icacls",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "f68f0d217a9060152f16425a96c531fa49d7f1f7e699e2efee33ee4545aaeadb",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/grant": {
+      "concept_id": "newchirp_win_sandbox/grant",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "70166bd404d1a4e693b0a9d77c904b2bb6083d5b2abaeaa7f28299dfc8599445",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/revoke": {
+      "concept_id": "newchirp_win_sandbox/revoke",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "b093947892b7636080b8236db53418b0c811279ce57f45cdd23c052a290d7e82",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/open_port": {
+      "concept_id": "newchirp_win_sandbox/open_port",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "5bf449be0d805f6bc415aaa05ea7ac979acb9716690042efe2a524265dce8b9c",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/inheritable": {
+      "concept_id": "newchirp_win_sandbox/inheritable",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "18516405d239c02d75cd2826e0e0d74ab1b99df00d215abad85d3b3f5bc11f3a",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/job": {
+      "concept_id": "newchirp_win_sandbox/job",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "5bf449be0d805f6bc415aaa05ea7ac979acb9716690042efe2a524265dce8b9c",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/run_sandboxed": {
+      "concept_id": "newchirp_win_sandbox/run_sandboxed",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "b47002eb27d0b03c0d645c4f5c17b05b4a765855911578a7f578fa956e8ee39e",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/self_test": {
+      "concept_id": "newchirp_win_sandbox/self_test",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "9a33ef161601d8443264e9733ed34401507e752c4fddc7afb0dfc41a15b106bf",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/main": {
+      "concept_id": "newchirp_win_sandbox/main",
+      "type": "Function",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "aa2ae6685c22976c970dbe05ddeef59b5b7be8780f8886dbf7ef38a5e610c03e",
+      "enriched": false
+    },
+    "newchirp_win_sandbox/SandboxError": {
+      "concept_id": "newchirp_win_sandbox/SandboxError",
+      "type": "Class",
+      "resource": "newchirp_win_sandbox.py",
+      "render_hash": "stale",
+      "edge_hash": "17365f7a7223336f3750a03b2d5cf505450e7afbd3362e86f86b8dde872b6009",
+      "enriched": false
+    },
+    "check_linux_release_abi": {
+      "concept_id": "check_linux_release_abi",
+      "type": "Module",
+      "resource": "check_linux_release_abi.py",
+      "render_hash": "stale",
+      "edge_hash": "aeca388cf4773766a3b4d0ec13fb2f49f5ba9893b21a3779d173c7abf338d03d",
+      "enriched": false
+    },
+    "check_linux_release_abi/version_tuple": {
+      "concept_id": "check_linux_release_abi/version_tuple",
+      "type": "Function",
+      "resource": "check_linux_release_abi.py",
+      "render_hash": "stale",
+      "edge_hash": "db51bb425a5a488f3448467370a24d9c72dcbbc953756bf6cb82500a6c272004",
+      "enriched": false
+    },
+    "check_linux_release_abi/read_os_release": {
+      "concept_id": "check_linux_release_abi/read_os_release",
+      "type": "Function",
+      "resource": "check_linux_release_abi.py",
+      "render_hash": "stale",
+      "edge_hash": "9a4dd6efdcb938969457017fddfe3980da83dad61c0a26156bb22fa9400e12af",
+      "enriched": false
+    },
+    "check_linux_release_abi/command_version": {
+      "concept_id": "check_linux_release_abi/command_version",
+      "type": "Function",
+      "resource": "check_linux_release_abi.py",
+      "render_hash": "stale",
+      "edge_hash": "9a4dd6efdcb938969457017fddfe3980da83dad61c0a26156bb22fa9400e12af",
+      "enriched": false
+    },
+    "check_linux_release_abi/require_release_host": {
+      "concept_id": "check_linux_release_abi/require_release_host",
+      "type": "Function",
+      "resource": "check_linux_release_abi.py",
+      "render_hash": "stale",
+      "edge_hash": "9834569b972a5be9854c6dbbce8fc61c37218c48501fa599f7833f4576ce3291",
+      "enriched": false
+    },
+    "check_linux_release_abi/elf_files": {
+      "concept_id": "check_linux_release_abi/elf_files",
+      "type": "Function",
+      "resource": "check_linux_release_abi.py",
+      "render_hash": "stale",
+      "edge_hash": "3b2f4947e4d8620c49fc37e951e3482a37bbdae5b77b810b6327154ae2e1c9bb",
+      "enriched": false
+    },
+    "check_linux_release_abi/required_glibc_versions": {
+      "concept_id": "check_linux_release_abi/required_glibc_versions",
+      "type": "Function",
+      "resource": "check_linux_release_abi.py",
+      "render_hash": "stale",
+      "edge_hash": "3b2f4947e4d8620c49fc37e951e3482a37bbdae5b77b810b6327154ae2e1c9bb",
+      "enriched": false
+    },
+    "check_linux_release_abi/check_roots": {
+      "concept_id": "check_linux_release_abi/check_roots",
+      "type": "Function",
+      "resource": "check_linux_release_abi.py",
+      "render_hash": "stale",
+      "edge_hash": "2e291b1cff178f23615ace8a03458d2dc5653bfb90fcb4c3bfdd555b6eff7bae",
+      "enriched": false
+    },
+    "check_linux_release_abi/parse_args": {
+      "concept_id": "check_linux_release_abi/parse_args",
+      "type": "Function",
+      "resource": "check_linux_release_abi.py",
+      "render_hash": "stale",
+      "edge_hash": "2a7053ade57f070be34a2e1e3d0dc2bdaea49497848cffccd51969f92aad6213",
+      "enriched": false
+    },
+    "check_linux_release_abi/main": {
+      "concept_id": "check_linux_release_abi/main",
+      "type": "Function",
+      "resource": "check_linux_release_abi.py",
+      "render_hash": "stale",
+      "edge_hash": "863b1523acc45a5d092de1df91f10b37cdeec090f927f4f00f618da933fd62b2",
+      "enriched": false
+    },
+    "check_private_data": {
+      "concept_id": "check_private_data",
+      "type": "Module",
+      "resource": "check_private_data.py",
+      "render_hash": "stale",
+      "edge_hash": "a5e3d83847d71da05974d97fbbf0ca58255af2599ed40eb87bf7e8b36a02cecc",
+      "enriched": false
+    },
+    "check_private_data/allowed_email": {
+      "concept_id": "check_private_data/allowed_email",
+      "type": "Function",
+      "resource": "check_private_data.py",
+      "render_hash": "stale",
+      "edge_hash": "1659f7c1dcffa78ad93093fcfc40f4091e4a88dcafbd64c983f9eda7f82c0c17",
+      "enriched": false
+    },
+    "check_private_data/tracked_files": {
+      "concept_id": "check_private_data/tracked_files",
+      "type": "Function",
+      "resource": "check_private_data.py",
+      "render_hash": "stale",
+      "edge_hash": "1659f7c1dcffa78ad93093fcfc40f4091e4a88dcafbd64c983f9eda7f82c0c17",
+      "enriched": false
+    },
+    "check_private_data/main": {
+      "concept_id": "check_private_data/main",
+      "type": "Function",
+      "resource": "check_private_data.py",
+      "render_hash": "stale",
+      "edge_hash": "a47f32785e44139fd9f1d77c9ef66ecfb726c752de0d02846b996eabe9c12e39",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf": {
+      "concept_id": "generate_gmrs_frs_pdf",
+      "type": "Module",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "f67e93972f6e2b79819889a5805508d4500f30222d146970db7dee2da1bd5d79",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/esc": {
+      "concept_id": "generate_gmrs_frs_pdf/esc",
+      "type": "Function",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "74f4e35997304b91e835098d1726509837a14276a228eec9b8b82b30b8c6f49b",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/rgb": {
+      "concept_id": "generate_gmrs_frs_pdf/rgb",
+      "type": "Function",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "b2b6fe5c7c5628a699842882a877fa405fff20608150c3f8ceb71042cd03c001",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/init": {
+      "concept_id": "generate_gmrs_frs_pdf/init",
+      "type": "Function",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "ad5a96287a56ed6e24a754dd8aadf312d2438657a7f182b0653a2d9d59366b5e",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/set_fill": {
+      "concept_id": "generate_gmrs_frs_pdf/set_fill",
+      "type": "Function",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "c9be9b4b01e28a4add432763de1b89979b0fef8109ac9bbe5902010513dd667a",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/set_stroke": {
+      "concept_id": "generate_gmrs_frs_pdf/set_stroke",
+      "type": "Function",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "1271d6657c2c216973e3dee09fc0b06ddd8af94ac1a9ebb4b83deb354f794360",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/rect": {
+      "concept_id": "generate_gmrs_frs_pdf/rect",
+      "type": "Function",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "3f964706382f1b0c9c7818e407d635208d826a0a9a53a69796ec618ce45b0a31",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/line": {
+      "concept_id": "generate_gmrs_frs_pdf/line",
+      "type": "Function",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "ea2d67aa59ec0b9048695692683f2a3ac1c3082ac609abe4f76f15e3cc42a092",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/text": {
+      "concept_id": "generate_gmrs_frs_pdf/text",
+      "type": "Function",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "5b11cf8c9d8c27c39318c1a6cf1bd8123067db4a70f54f2cee825980b4898ae6",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/text_in_rect": {
+      "concept_id": "generate_gmrs_frs_pdf/text_in_rect",
+      "type": "Function",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "7ec76b575122b51f190358b3be09320ab19e45c12f3abd411f78b4d258619bda",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/table_cell": {
+      "concept_id": "generate_gmrs_frs_pdf/table_cell",
+      "type": "Function",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "4745e50440cfe7c375d31298b43f4ab4f25198aa544c058a2bb92a422eab14c8",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/as_pdf": {
+      "concept_id": "generate_gmrs_frs_pdf/as_pdf",
+      "type": "Function",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "9278d94d715a5245f0707e0a1ee779b3e84e8ec9761ad0c472832062ba325624",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/row_color": {
+      "concept_id": "generate_gmrs_frs_pdf/row_color",
+      "type": "Function",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "67da7af724bf7e68c3bfa5211729806d62f6dec83f9b4c3c8faef7013e8e0b08",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/main": {
+      "concept_id": "generate_gmrs_frs_pdf/main",
+      "type": "Function",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "93615e463f3811159ac608ee17419432dc00b63b0d9282e911435156a83526a1",
+      "enriched": false
+    },
+    "generate_gmrs_frs_pdf/PdfWriter": {
+      "concept_id": "generate_gmrs_frs_pdf/PdfWriter",
+      "type": "Class",
+      "resource": "generate_gmrs_frs_pdf.py",
+      "render_hash": "stale",
+      "edge_hash": "9551d00a2f71fb8e982264bdabba302d333094f7e6f78167e3bf2285a2cf825b",
+      "enriched": false
+    },
+    "newchirp_usb_hid": {
+      "concept_id": "newchirp_usb_hid",
+      "type": "Module",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "f45b496a177fd8488ef112f0b6696ae375c27524e76290ea26f80a76cc9cb0a8",
+      "enriched": false
+    },
+    "newchirp_usb_hid/port_for": {
+      "concept_id": "newchirp_usb_hid/port_for",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "b42d92c342cd5a7854fb0a7971f171ad05c353117bc176c30ef0a489d4195ca7",
+      "enriched": false
+    },
+    "newchirp_usb_hid/product_for": {
+      "concept_id": "newchirp_usb_hid/product_for",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "f77a1b252b64add9fd8d37ec0468c0e6656349d60ea4f4dccfb9d8890b1a7148",
+      "enriched": false
+    },
+    "newchirp_usb_hid/output_report_length": {
+      "concept_id": "newchirp_usb_hid/output_report_length",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "9663c801b69f3e0575e17dcd344e404d93c6954deaf4062236dc123a7a4c2ce3",
+      "enriched": false
+    },
+    "newchirp_usb_hid/linux_devices": {
+      "concept_id": "newchirp_usb_hid/linux_devices",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "6580fa03d9978a7ce4ba5b756ea604321740549c0bfdba6aa7aa696db6c3346a",
+      "enriched": false
+    },
+    "newchirp_usb_hid/init": {
+      "concept_id": "newchirp_usb_hid/init",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "23fd20bba11bd79a99a6cd2a97b2758e16954cb30f260d5ec86bfc9d86e05f40",
+      "enriched": false
+    },
+    "newchirp_usb_hid/write_report": {
+      "concept_id": "newchirp_usb_hid/write_report",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "85447e42623a26b7ba2bd710cc3519fe267be1f5eb5a6da1365364b9f4a828ae",
+      "enriched": false
+    },
+    "newchirp_usb_hid/read_report": {
+      "concept_id": "newchirp_usb_hid/read_report",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "31d857d08cf72965da01a2bc36a98a623cb56a0758e93adfec9f779a47fc39fa",
+      "enriched": false
+    },
+    "newchirp_usb_hid/close": {
+      "concept_id": "newchirp_usb_hid/close",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "cb4667bf791264f1840d237ac13425222357f7222bccb892770416dbf642f4a4",
+      "enriched": false
+    },
+    "newchirp_usb_hid/platform_devices": {
+      "concept_id": "newchirp_usb_hid/platform_devices",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "6480fff9e7b92de45c6b75fdd667cbea58922210e5be6628261c320a048d59b5",
+      "enriched": false
+    },
+    "newchirp_usb_hid/matches": {
+      "concept_id": "newchirp_usb_hid/matches",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "048b9b8501973db0fd217eed2a0177fb34d3c33f243fbc1c38c5ce9a054d7d80",
+      "enriched": false
+    },
+    "newchirp_usb_hid/list_devices": {
+      "concept_id": "newchirp_usb_hid/list_devices",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "b1631e06b035f19f6b7eef80a6fcbb9084349414e387ba24ea2410d73b359954",
+      "enriched": false
+    },
+    "newchirp_usb_hid/open": {
+      "concept_id": "newchirp_usb_hid/open",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "63136f4e2a7470f517b989ce09fa57409812ca540187fc0d468fc8a205ca800d",
+      "enriched": false
+    },
+    "newchirp_usb_hid/write": {
+      "concept_id": "newchirp_usb_hid/write",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "c16f66b9aa99ed76bfa89bffcf5cd905220753c33c120282b07a74fe93d4bdb9",
+      "enriched": false
+    },
+    "newchirp_usb_hid/discard_input": {
+      "concept_id": "newchirp_usb_hid/discard_input",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "322fa5f8b29b647aab536b44bf91c68ad7f45674bf3324b57f264a8a40178ca2",
+      "enriched": false
+    },
+    "newchirp_usb_hid/reset_input_buffer": {
+      "concept_id": "newchirp_usb_hid/reset_input_buffer",
+      "type": "Function",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "5a709ef62754d4f6b8e508bc1b6419cb12b769525d2ec60b294704415bebc2df",
+      "enriched": false
+    },
+    "newchirp_usb_hid/HidError": {
+      "concept_id": "newchirp_usb_hid/HidError",
+      "type": "Class",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "b709703fc388ca42beb3c4bc4d7ef1503beb2e26a3aa89abaa4b5218ebc28649",
+      "enriched": false
+    },
+    "newchirp_usb_hid/LinuxHid": {
+      "concept_id": "newchirp_usb_hid/LinuxHid",
+      "type": "Class",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "b02d9b71b237cc44cd479c5b7068b502a4cf31b6eeaa83b2faa8356de537550e",
+      "enriched": false
+    },
+    "newchirp_usb_hid/HidTransport": {
+      "concept_id": "newchirp_usb_hid/HidTransport",
+      "type": "Class",
+      "resource": "newchirp_usb_hid.py",
+      "render_hash": "stale",
+      "edge_hash": "fb80e71ab019adff349050364b4385fd5dc378bc5aa91e8b8b02b3322a553337",
+      "enriched": false
+    },
     "export_radio_catalog": {
       "concept_id": "export_radio_catalog",
       "type": "Module",
@@ -2128,174 +2870,6 @@
       "resource": "export_radio_catalog.py",
       "render_hash": "stale",
       "edge_hash": "723644bdcaef24ee900242b66c0f276c757015ddaf6d50ff7a4dd952304dfc0b",
-      "enriched": false
-    },
-    "upstream_review": {
-      "concept_id": "upstream_review",
-      "type": "Module",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "04976f379099cd6474c20b2b37f3888d57c5308f2674fabfbc9a1231ae9f2857",
-      "enriched": false
-    },
-    "upstream_review/pinned": {
-      "concept_id": "upstream_review/pinned",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/resolve_target": {
-      "concept_id": "upstream_review/resolve_target",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/prepare_tree": {
-      "concept_id": "upstream_review/prepare_tree",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/pinned_tree": {
-      "concept_id": "upstream_review/pinned_tree",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/upstream_commits": {
-      "concept_id": "upstream_review/upstream_commits",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/changed_files": {
-      "concept_id": "upstream_review/changed_files",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/line_delta": {
-      "concept_id": "upstream_review/line_delta",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/export_catalog": {
-      "concept_id": "upstream_review/export_catalog",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/newchirp_references": {
-      "concept_id": "upstream_review/newchirp_references",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/module_users": {
-      "concept_id": "upstream_review/module_users",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/run_python_tests": {
-      "concept_id": "upstream_review/run_python_tests",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/flutter_binary": {
-      "concept_id": "upstream_review/flutter_binary",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "ca98227060110207bceb0ccbfe672f7f4cb28f981b3ddcb2429d4700462e2069",
-      "enriched": false
-    },
-    "upstream_review/run_dart_tests": {
-      "concept_id": "upstream_review/run_dart_tests",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "60fb8c13c16a3fd72b8f80d554571fdbf790750dd167f9f1f9c0e826fd7535b0",
-      "enriched": false
-    },
-    "upstream_review/module_name": {
-      "concept_id": "upstream_review/module_name",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/mentions": {
-      "concept_id": "upstream_review/mentions",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/family": {
-      "concept_id": "upstream_review/family",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e81fd81f886e052eb8c231dad8dfc8e3805c33c0fed8b08f58d8420fe5ea4113",
-      "enriched": false
-    },
-    "upstream_review/newchirp_models": {
-      "concept_id": "upstream_review/newchirp_models",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "c088c2c62977d5877a6de0423fe2d93f5fbb040b0266f0ef8d543b2f6e94d5bf",
-      "enriched": false
-    },
-    "upstream_review/maintained_collisions": {
-      "concept_id": "upstream_review/maintained_collisions",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e3b8a17e4e6e63f5bcf9fafc039647f9e9d1c37eaa67425c8f3e61953e27f1c1",
-      "enriched": false
-    },
-    "upstream_review/write_report": {
-      "concept_id": "upstream_review/write_report",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "e61e2fabb4af627f00cbfc0d58b3dc97317f816bc97567e0183f33a0750ad674",
-      "enriched": false
-    },
-    "upstream_review/main": {
-      "concept_id": "upstream_review/main",
-      "type": "Function",
-      "resource": "upstream_review.py",
-      "render_hash": "stale",
-      "edge_hash": "5c28a0fa5fd73f9097d39389722b09c0254cbd80a417d0af0e83ce0c5a584a7a",
       "enriched": false
     },
     "newchirp_usb_dfu": {
@@ -2521,367 +3095,7 @@
       "render_hash": "stale",
       "edge_hash": "76b8aa6309f1bdf0f78eb3463e38a87b8e9ebb8eec8733abe3eb0781a6a84c05",
       "enriched": false
-    },
-    "newchirp_mass_storage": {
-      "concept_id": "newchirp_mass_storage",
-      "type": "Module",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "588d9e7a15b4201ca2ca11a0f49f1f76862edd4586b43fad960df3716e603648",
-      "enriched": false
-    },
-    "newchirp_mass_storage/windows_open_access": {
-      "concept_id": "newchirp_mass_storage/windows_open_access",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "7b54cbf7a325d0fbf8f4ae383bd355e95be9529647064865f122394e871ef1ba",
-      "enriched": false
-    },
-    "newchirp_mass_storage/windows_open_error": {
-      "concept_id": "newchirp_mass_storage/windows_open_error",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "7b54cbf7a325d0fbf8f4ae383bd355e95be9529647064865f122394e871ef1ba",
-      "enriched": false
-    },
-    "newchirp_mass_storage/windows_io_error": {
-      "concept_id": "newchirp_mass_storage/windows_io_error",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "7b54cbf7a325d0fbf8f4ae383bd355e95be9529647064865f122394e871ef1ba",
-      "enriched": false
-    },
-    "newchirp_mass_storage/helper_path": {
-      "concept_id": "newchirp_mass_storage/helper_path",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "7b54cbf7a325d0fbf8f4ae383bd355e95be9529647064865f122394e871ef1ba",
-      "enriched": false
-    },
-    "newchirp_mass_storage/init": {
-      "concept_id": "newchirp_mass_storage/init",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "bc9afc54ce28e83e16df6ee9982fa97781b86371cf46883cfb9be06205e9db20",
-      "enriched": false
-    },
-    "newchirp_mass_storage/read_exact": {
-      "concept_id": "newchirp_mass_storage/read_exact",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "5f37da631fcb9ccb37eb9b76c35d357a880131429e4890c8fc3dc577a3abfdad",
-      "enriched": false
-    },
-    "newchirp_mass_storage/transfer": {
-      "concept_id": "newchirp_mass_storage/transfer",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "900aaea1bf41e8f64fbcacdba270a0b2c3887be6b1bace77e8d448a4f8fbca9b",
-      "enriched": false
-    },
-    "newchirp_mass_storage/close": {
-      "concept_id": "newchirp_mass_storage/close",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "bc9afc54ce28e83e16df6ee9982fa97781b86371cf46883cfb9be06205e9db20",
-      "enriched": false
-    },
-    "newchirp_mass_storage/list_devices": {
-      "concept_id": "newchirp_mass_storage/list_devices",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "7b54cbf7a325d0fbf8f4ae383bd355e95be9529647064865f122394e871ef1ba",
-      "enriched": false
-    },
-    "newchirp_mass_storage/rap_packet": {
-      "concept_id": "newchirp_mass_storage/rap_packet",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "3696cca081b054fa70cc480d3f60f16eed7655f7546313ad2da67e388f8fdf8d",
-      "enriched": false
-    },
-    "newchirp_mass_storage/parse_rap_packet": {
-      "concept_id": "newchirp_mass_storage/parse_rap_packet",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "f925085b8740f49e90f965856fa4422febf9adaf6582587af74223a68ae06c80",
-      "enriched": false
-    },
-    "newchirp_mass_storage/send": {
-      "concept_id": "newchirp_mass_storage/send",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "a3adcfb9fa72cc2cc0201ecefc94f7aca22ea4c3198dedfd50f9249892595a8e",
-      "enriched": false
-    },
-    "newchirp_mass_storage/receive": {
-      "concept_id": "newchirp_mass_storage/receive",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "6613e3bfa48896d923eb5402cce7f4cd2eebf6530e33067598f1f9a1c2f979f3",
-      "enriched": false
-    },
-    "newchirp_mass_storage/command": {
-      "concept_id": "newchirp_mass_storage/command",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "643577ccebc7f088637d6ef2b915f36c99ae0310d193d8ab987baa134c53d145",
-      "enriched": false
-    },
-    "newchirp_mass_storage/read_codeplug": {
-      "concept_id": "newchirp_mass_storage/read_codeplug",
-      "type": "Function",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "4b53c67d19473c460b870a81947c38ed32d9727f7bfb24d6388439bf796c89b8",
-      "enriched": false
-    },
-    "newchirp_mass_storage/MassStorageError": {
-      "concept_id": "newchirp_mass_storage/MassStorageError",
-      "type": "Class",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "1fe4705e1e98924f945358619f5125325bf8569f16c6f851b868741037463ee3",
-      "enriched": false
-    },
-    "newchirp_mass_storage/MacScsiPassthrough": {
-      "concept_id": "newchirp_mass_storage/MacScsiPassthrough",
-      "type": "Class",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "413ff69fccfec6d9253a0662c044d38c2410cd748191444c2682b28f6663f067",
-      "enriched": false
-    },
-    "newchirp_mass_storage/WindowsScsiPassthrough": {
-      "concept_id": "newchirp_mass_storage/WindowsScsiPassthrough",
-      "type": "Class",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "af34890fa0a1802fe4542f592275fe245d4fdfc6ae54cc5cb48569909724f693",
-      "enriched": false
-    },
-    "newchirp_mass_storage/LinuxScsiPassthrough": {
-      "concept_id": "newchirp_mass_storage/LinuxScsiPassthrough",
-      "type": "Class",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "af34890fa0a1802fe4542f592275fe245d4fdfc6ae54cc5cb48569909724f693",
-      "enriched": false
-    },
-    "newchirp_mass_storage/ScsiPassthrough": {
-      "concept_id": "newchirp_mass_storage/ScsiPassthrough",
-      "type": "Class",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "5cff261434b41f6dd1c5b3cf659a97ae0281f79e4aa6e5d634b78c02428709c5",
-      "enriched": false
-    },
-    "newchirp_mass_storage/RapMassStorageRadio": {
-      "concept_id": "newchirp_mass_storage/RapMassStorageRadio",
-      "type": "Class",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "ecb727797b9d42d33cb960c2e1db297fce61bb7872d1f4296808958a2a0a809f",
-      "enriched": false
-    },
-    "newchirp_mass_storage/CS750Profile": {
-      "concept_id": "newchirp_mass_storage/CS750Profile",
-      "type": "Class",
-      "resource": "newchirp_mass_storage.py",
-      "render_hash": "stale",
-      "edge_hash": "601a3429e911565a0e5b67bf274bd70e3b749361f324524d447011e373602e0b",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf": {
-      "concept_id": "generate_gmrs_frs_pdf",
-      "type": "Module",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "f67e93972f6e2b79819889a5805508d4500f30222d146970db7dee2da1bd5d79",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/esc": {
-      "concept_id": "generate_gmrs_frs_pdf/esc",
-      "type": "Function",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "74f4e35997304b91e835098d1726509837a14276a228eec9b8b82b30b8c6f49b",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/rgb": {
-      "concept_id": "generate_gmrs_frs_pdf/rgb",
-      "type": "Function",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "b2b6fe5c7c5628a699842882a877fa405fff20608150c3f8ceb71042cd03c001",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/init": {
-      "concept_id": "generate_gmrs_frs_pdf/init",
-      "type": "Function",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "ad5a96287a56ed6e24a754dd8aadf312d2438657a7f182b0653a2d9d59366b5e",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/set_fill": {
-      "concept_id": "generate_gmrs_frs_pdf/set_fill",
-      "type": "Function",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "c9be9b4b01e28a4add432763de1b89979b0fef8109ac9bbe5902010513dd667a",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/set_stroke": {
-      "concept_id": "generate_gmrs_frs_pdf/set_stroke",
-      "type": "Function",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "1271d6657c2c216973e3dee09fc0b06ddd8af94ac1a9ebb4b83deb354f794360",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/rect": {
-      "concept_id": "generate_gmrs_frs_pdf/rect",
-      "type": "Function",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "3f964706382f1b0c9c7818e407d635208d826a0a9a53a69796ec618ce45b0a31",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/line": {
-      "concept_id": "generate_gmrs_frs_pdf/line",
-      "type": "Function",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "ea2d67aa59ec0b9048695692683f2a3ac1c3082ac609abe4f76f15e3cc42a092",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/text": {
-      "concept_id": "generate_gmrs_frs_pdf/text",
-      "type": "Function",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "5b11cf8c9d8c27c39318c1a6cf1bd8123067db4a70f54f2cee825980b4898ae6",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/text_in_rect": {
-      "concept_id": "generate_gmrs_frs_pdf/text_in_rect",
-      "type": "Function",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "7ec76b575122b51f190358b3be09320ab19e45c12f3abd411f78b4d258619bda",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/table_cell": {
-      "concept_id": "generate_gmrs_frs_pdf/table_cell",
-      "type": "Function",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "4745e50440cfe7c375d31298b43f4ab4f25198aa544c058a2bb92a422eab14c8",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/as_pdf": {
-      "concept_id": "generate_gmrs_frs_pdf/as_pdf",
-      "type": "Function",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "9278d94d715a5245f0707e0a1ee779b3e84e8ec9761ad0c472832062ba325624",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/row_color": {
-      "concept_id": "generate_gmrs_frs_pdf/row_color",
-      "type": "Function",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "67da7af724bf7e68c3bfa5211729806d62f6dec83f9b4c3c8faef7013e8e0b08",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/main": {
-      "concept_id": "generate_gmrs_frs_pdf/main",
-      "type": "Function",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "93615e463f3811159ac608ee17419432dc00b63b0d9282e911435156a83526a1",
-      "enriched": false
-    },
-    "generate_gmrs_frs_pdf/PdfWriter": {
-      "concept_id": "generate_gmrs_frs_pdf/PdfWriter",
-      "type": "Class",
-      "resource": "generate_gmrs_frs_pdf.py",
-      "render_hash": "stale",
-      "edge_hash": "9551d00a2f71fb8e982264bdabba302d333094f7e6f78167e3bf2285a2cf825b",
-      "enriched": false
-    },
-    "check_private_data": {
-      "concept_id": "check_private_data",
-      "type": "Module",
-      "resource": "check_private_data.py",
-      "render_hash": "stale",
-      "edge_hash": "a5e3d83847d71da05974d97fbbf0ca58255af2599ed40eb87bf7e8b36a02cecc",
-      "enriched": false
-    },
-    "check_private_data/allowed_email": {
-      "concept_id": "check_private_data/allowed_email",
-      "type": "Function",
-      "resource": "check_private_data.py",
-      "render_hash": "stale",
-      "edge_hash": "1659f7c1dcffa78ad93093fcfc40f4091e4a88dcafbd64c983f9eda7f82c0c17",
-      "enriched": false
-    },
-    "check_private_data/tracked_files": {
-      "concept_id": "check_private_data/tracked_files",
-      "type": "Function",
-      "resource": "check_private_data.py",
-      "render_hash": "stale",
-      "edge_hash": "1659f7c1dcffa78ad93093fcfc40f4091e4a88dcafbd64c983f9eda7f82c0c17",
-      "enriched": false
-    },
-    "check_private_data/main": {
-      "concept_id": "check_private_data/main",
-      "type": "Function",
-      "resource": "check_private_data.py",
-      "render_hash": "stale",
-      "edge_hash": "a47f32785e44139fd9f1d77c9ef66ecfb726c752de0d02846b996eabe9c12e39",
-      "enriched": false
-    },
-    "check_bundle_drivers": {
-      "concept_id": "check_bundle_drivers",
-      "type": "Module",
-      "resource": "check_bundle_drivers.py",
-      "render_hash": "stale",
-      "edge_hash": "695185f10e9c1f7f54f123fd8faff24eb95482fedee1297fd2540717b7d64cfa",
-      "enriched": false
-    },
-    "check_bundle_drivers/digest": {
-      "concept_id": "check_bundle_drivers/digest",
-      "type": "Function",
-      "resource": "check_bundle_drivers.py",
-      "render_hash": "stale",
-      "edge_hash": "91afcc53a6ac22aca349b045fe62f5bd9608a6d79db58f8210b6ba5774b2ec14",
-      "enriched": false
-    },
-    "check_bundle_drivers/main": {
-      "concept_id": "check_bundle_drivers/main",
-      "type": "Function",
-      "resource": "check_bundle_drivers.py",
-      "render_hash": "stale",
-      "edge_hash": "701a1f015ac3442e0f53135ec4d8f0f84564e1b3d42a3358173a9e790e0b44ea",
-      "enriched": false
     }
   },
-  "generated_at": "2026-12-23T15:04:04Z"
+  "generated_at": "2026-12-24T21:44:53Z"
 }

@@ -35,9 +35,7 @@ def _load_bridge():
 
 class FakeGA510V2Serial:
     BLOCK_ORDER = (2, 4, 6, 16, 24)
-    DESCRIPTORS = (0x1FFF, 0x2FFF, 0x3FFF, 0x4FFF, 0x5FFF, 0x6FFF)
-
-    def __init__(self, logical_image):
+    def __init__(self, logical_image, layout=None, span=None):
         self.timeout = 0.25
         self.writes = []
         self.unlocked = False
@@ -47,9 +45,18 @@ class FakeGA510V2Serial:
         self.read_reply_address_offset = 0
         self.responses = deque()
         self.logical = bytearray(logical_image)
-        self.physical = bytearray(0x7000)
-        for page_index, block_number in enumerate(self.BLOCK_ORDER, start=1):
-            logical_start = page_index - 1
+        self.physical = bytearray(0x11000)
+        self.span = span
+        # layout: physical page index (1-6) -> logical block number, or a raw
+        # descriptor byte given as ("raw", value) for a page holding no block.
+        layout = layout or dict(enumerate(self.BLOCK_ORDER, start=1))
+        for page_index, entry in layout.items():
+            if isinstance(entry, tuple):
+                self.physical[page_index * 0x1000 + 0xFFF] = entry[1]
+        for page_index, block_number in layout.items():
+            if isinstance(block_number, tuple):
+                continue
+            logical_start = self.BLOCK_ORDER.index(block_number)
             logical_start *= 0x1000
             physical_start = page_index * 0x1000
             self.physical[
@@ -117,7 +124,7 @@ class FakeGA510V2Serial:
         self.responses.extend(bytes((value,)) for value in data)
 
     def _record_read(self, address, size):
-        if address in self.DESCRIPTORS:
+        if size == 1 and address & 0xFFF == 0xFFF:
             payload = bytes((self.physical[address],))
         else:
             payload = bytes(self.physical[address:address + size])
@@ -142,6 +149,8 @@ class FakeGA510V2Serial:
         self._queue(struct.pack(">BBB", 0x56, 0, size) + payload)
 
     def _page_span_payload(self):
+        if self.span:
+            return self.span
         return bytes.fromhex("00 01 00 18 00 00 00 00 00 00")
 
 
@@ -232,7 +241,9 @@ class GA510V2CPSDriverTest(unittest.TestCase):
         radio.sync_in()
         self.assertEqual(radio._mmap.get_packed(), self.fixture_image)
         reads = [write for write in pipe.writes if write[:1] == b"R"]
-        self.assertEqual(len(reads), 6 + 5 * 64)
+        # The fixture's memory-size reply is not a page range, so the
+        # driver scans pages 1-16 like stock CHIRP.
+        self.assertEqual(len(reads), 16 + 5 * 64)
 
     def test_generic_entry_reads_a_w_framed_radio(self):
         pipe = FakeGA510V2Serial(self.fixture_image)
@@ -280,7 +291,7 @@ class GA510V2CPSDriverTest(unittest.TestCase):
         self.assertFalse(radio.get_memory(1).empty)
         self.assertEqual(radio.get_memory(1).freq, 444_000_000)
         reads = [write for write in pipe.writes if write[:1] == b"R"]
-        self.assertEqual(len(reads), 6 + 5 * 64)
+        self.assertEqual(len(reads), 16 + 5 * 64)  # pages 1-16 (CHIRP)
         self.assertEqual(
             reads[0],
             command_with_size(0x52, 0x1FFF, 1),
@@ -314,6 +325,94 @@ class GA510V2CPSDriverTest(unittest.TestCase):
             edited[0:16],
         )
         self.assertEqual(pipe.physical[0x1FFF], 0x02)
+
+    def test_undecodable_descriptor_keeps_later_pages_in_place(self):
+        # A page whose descriptor is not BCD (0xA5 here) must not shift the
+        # blocks after it onto the wrong physical page (field map, UID 1694).
+        layout = {1: 2, 2: ("raw", 0xA5), 3: 4, 4: 6, 5: 16, 6: 24}
+        pipe = FakeGA510V2Serial(self.fixture_image, layout)
+        radio = self._radio()
+        radio.pipe = pipe
+        radio.sync_in()
+        self.assertEqual(radio._mmap.get_packed(), self.fixture_image)
+
+        pipe = FakeGA510V2Serial(self.fixture_image, layout)
+        radio.pipe = pipe
+        edited = bytearray(self.fixture_image)
+        edited[0x1000:0x1010] = b"\x11" * 16  # logical block 4
+        radio._mmap = self.driver.ga510.memmap.MemoryMapBytes(bytes(edited))
+        radio.sync_out()
+        self.assertEqual(pipe.physical[0x3000:0x3010], b"\x11" * 16)
+        self.assertEqual(pipe.physical[0x2FFF], 0xA5)
+
+    def test_scan_follows_the_memory_size_reply(self):
+        # CPS v1.00.36: pages (start >> 12) .. (end >> 12) from the reply.
+        span = bytes.fromhex("00 10 00 00 ff 6f 00 00 00 00")
+        pipe = FakeGA510V2Serial(self.fixture_image, span=span)
+        radio = self._radio()
+        radio.pipe = pipe
+        radio.sync_in()
+        self.assertEqual(radio._mmap.get_packed(), self.fixture_image)
+        descriptor_reads = [w for w in pipe.writes
+                            if w[:1] == b"R" and w[4] == 1]
+        self.assertEqual(
+            [int.from_bytes(w[1:4], "little") for w in descriptor_reads],
+            [0x1FFF, 0x2FFF, 0x3FFF, 0x4FFF, 0x5FFF, 0x6FFF])
+
+    def test_block_on_a_later_page_is_found(self):
+        layout = {1: 2, 2: 24, 3: 6, 4: ("raw", 0), 5: ("raw", 0), 6: 16,
+                  9: 4}
+        pipe = FakeGA510V2Serial(self.fixture_image, layout)
+        radio = self._radio()
+        radio.pipe = pipe
+        radio.sync_in()
+        self.assertEqual(radio._mmap.get_packed(), self.fixture_image)
+
+    def test_missing_block_read_refuses_with_repair_advice(self):
+        # Field map from mailbox UID 1694: 02 24 06 00 00 16, no block 4.
+        from chirp import errors
+        span = bytes.fromhex("00 10 00 00 ff 6f 00 00 00 00")
+        layout = {1: 2, 2: 24, 3: 6, 4: ("raw", 0), 5: ("raw", 0), 6: 16}
+        pipe = FakeGA510V2Serial(self.fixture_image, layout, span)
+        radio = self._radio()
+        radio.pipe = pipe
+        with self.assertRaisesRegex(errors.RadioError,
+                                    "no block 4.*Radioddity's GA-510 CPS"):
+            radio.sync_in()
+
+    def test_write_puts_a_missing_block_on_the_first_free_page(self):
+        span = bytes.fromhex("00 10 00 00 ff 6f 00 00 00 00")
+        layout = {1: 2, 2: 24, 3: 6, 4: ("raw", 0), 5: ("raw", 0), 6: 16}
+        pipe = FakeGA510V2Serial(self.fixture_image, layout, span)
+        radio = self._radio()
+        radio.pipe = pipe
+        radio._mmap = self.driver.ga510.memmap.MemoryMapBytes(
+            self.fixture_image)
+        radio.sync_out()
+        writes = [w for w in pipe.writes if w[:1] == b"W"]
+        claim = command_with_size(0x57, 0x4FFF, 1) + b"\x04"
+        self.assertIn(claim, writes)
+        self.assertLess(writes.index(claim),
+                        writes.index(command_with_size(0x57, 0x4000, 0x40)
+                                     + self.fixture_image[0x1000:0x1040]))
+        self.assertEqual(pipe.physical[0x4000:0x4FFF],
+                         self.fixture_image[0x1000:0x1FFF])
+        self.assertEqual(pipe.physical[0x4FFF], 0x04)
+        self.assertEqual(pipe.physical[0x5FFF], 0x00)
+
+    def test_write_without_a_free_page_writes_nothing(self):
+        from chirp import errors
+        span = bytes.fromhex("00 10 00 00 ff 6f 00 00 00 00")
+        layout = {1: 2, 2: 24, 3: 6, 4: ("raw", 0xA5), 5: ("raw", 0xFF),
+                  6: 16}
+        pipe = FakeGA510V2Serial(self.fixture_image, layout, span)
+        radio = self._radio()
+        radio.pipe = pipe
+        radio._mmap = self.driver.ga510.memmap.MemoryMapBytes(
+            self.fixture_image)
+        with self.assertRaisesRegex(errors.RadioError, "Nothing was written"):
+            radio.sync_out()
+        self.assertFalse([w for w in pipe.writes if w[:1] == b"W"])
 
 
 if __name__ == "__main__":

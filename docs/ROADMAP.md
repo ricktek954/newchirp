@@ -96,8 +96,18 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179803762833.85696.2785376350357706448@newchirp.net>`
 - **2026-12-23** NewChirp Desktop (#w-20261223-4184, enhancement, open): Told reporter the RepeaterBook name truncation fix is on the list
   Ref: `mail:<179803763553.85696.18132582219529824351@newchirp.net>`
+- **2026-12-23** NewChirp Windows desktop (#w-20261223-3931, enhancement, fix_committed): Forum reply: Windows module loading is on the list; will post in the thread when a build includes it. Also asked where the RT-1000 Pro module came from.
+  Ref: `forum:topic/111`
 - **2026-12-23** Quansheng UV-K10 Pro (#w-20261223-023b, enhancement, open): Told reporter F4HWN v8 support for the UV-K10 Pro is on the list (UIDs 1660/1671)
   Ref: `mail:<179803762992.85696.6410249620555477393@newchirp.net>`
+- **2026-12-24** Baofeng UV-5R Mini (Open UV-5R Mini firmware) (#w-20261224-6b61, new_driver, hardware_tested): Forum announcement: Open FW profile will be in the next desktop update (Web Programmer live now); asked owners for Web Programmer and Bluetooth reports
+  Ref: `forum:open-uv5r-mini-announcement-2026-12-24`
+- **2026-12-24** Radioddity GA-510 V2 (#w-20261224-dfc4, bug, awaiting_user): Told reporter the GA-510 V2 page-scan fix is in the next desktop update
+  Ref: `mail:<179814854903.491777.13704013916037930423@newchirp.net>`
+- **2026-12-24** Radtel RT-950 Pro (#w-20261224-bb81, bug, fix_committed): Told reporter the trailing-space fix will be in the next desktop release
+  Ref: `mail:<179814707911.487802.15934088018111063647@newchirp.net>`
+- **2026-12-24** Zastone D500 (#w-20261224-f8b1, new_driver, fix_committed): Told reporter the Zastone D500 model will be in the next desktop update
+  Ref: `mail:<179814854918.491777.13990716899315408254@newchirp.net>`
 
 ## Requested radios and features
 
@@ -133,6 +143,7 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261223-4184, open, normal): RepeaterBook copy: truncate long names with a warning instead of disabling the row
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Web Programmer and desktop (#w-20261204-8025, fix_committed, normal): Expert mode: skip write confirmations, with a visible indicator
+- NewChirp Windows desktop (#w-20261223-3931, fix_committed, normal): Load CHIRP modules on Windows inside an AppContainer sandbox
 - Pxton PX-999S (#w-20261201-7003, experimental, normal): Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed
 - Quansheng UV-K10 Pro (#w-20261217-1158, fix_committed, normal): Import/export Quansheng CPS .dat backups
 - Quansheng UV-K10 Pro (#w-20261223-023b, open, normal): F4HWN v8.0.0 custom firmware for the UV-K10 Pro
@@ -149,7 +160,6 @@ close it with `--type promise_kept` (done, user told) or
 
 ### New radios
 
-- Abbree AR8118 (#w-20261126-044a, fix_committed, normal): Support request: Abbree AR8118
 - Ailunce HD2 (#w-20261201-d219, fix_committed, normal): Ailunce HD2 stock-firmware driver from contributor's MIT open-source CPS
 - AnyTone AT-D168UV (#w-20261205-b3b9, fix_committed, normal): Support the AT-D168UV (read-only first)
 - AnyTone AT-D878UVII Plus (#w-20261123-2772, experimental, normal): Support the AT-D878UVII Plus (read-only first)
@@ -169,9 +179,11 @@ close it with `--type promise_kept` (done, user told) or
 - QYT KT-780 Plus (#w-20261202-fece, awaiting_user, normal): New driver for QYT KT-780 Plus (VHF 256ch / UHF 200ch)
 - Radioddity TRIVOX (#w-20261221-7638, fix_committed, normal): Radioddity TRIVOX support (reads as RT-950; 800 MHz channels flagged out of band)
 - Radtel RT-950 Pro (#w-20261124-4400, experimental, low): Ferrite firmware (FerriteFW 0.9.x) support
+- Retevis H777D (#w-20261224-ba01, fix_committed, normal): Retevis H777D support request
 - Retevis NR40 (#w-20261217-d31c, fix_committed, normal): Retevis NR40 support (owner sent codeplug and CPS link)
 - Retevis RB38V (#w-20261219-783c, open, normal): Retevis RB38V support request
 - TIDRADIO TD-H3 Plus (#w-20261128-0ea3, awaiting_user, normal): Support request: TIDRADIO TD-H3 Plus
 - TYT TH-8600 (#w-20261222-074d, awaiting_user, normal): TYT TH-8600 support (YouTube request)
 - Wouxun KG-689 (#93, awaiting_user, normal): Legacy KG-689E programming support
 - Yaesu FT-991 (#w-20261205-0adf, experimental, normal): FT-991 (non-A, CAT ID 0570) live CAT driver
+- Zastone D500 (#w-20261224-f8b1, fix_committed, normal): Zastone D500 support (KT-5000 identification refused)

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-24T21:44:28Z"
 concept_id: chirp_bridge/external_memory_owner
 language: python
 ---
@@ -44,7 +44,7 @@ own keys in the parent's metadata.
 | `radio` | `—` | `—` |
 
 ## Source
-Lines 1445–1475 in `chirp_bridge.py`
+Lines 1513–1543 in `chirp_bridge.py`
 
 ## Relationships
 

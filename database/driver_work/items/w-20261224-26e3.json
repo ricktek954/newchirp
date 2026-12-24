@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-24 21:35:21",
+  "kind": "bug",
+  "manufacturer": "Radtel",
+  "model": "RT-950 Pro",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "INBOX:1686",
+  "status": "awaiting_user",
+  "summary": "UID 1686: 03, 00 and HELLO unanswered. Ferrite docs: Cable port must be Auto/Link (MENU 0 9 2 3), KISS on cable or a speaker mic silences the cable.",
+  "title": "Ferrite 0.9.17: no answer to wake bytes or HELLO (1.0.99, COM3)",
+  "uid": "w-20261224-26e3"
+}

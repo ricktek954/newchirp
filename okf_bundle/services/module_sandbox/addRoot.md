@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-24T21:44:28Z"
 concept_id: services/module_sandbox/addRoot
 language: dart
 ---
@@ -31,7 +31,7 @@ voidaddRoot(String path)
 Allows executing/reading under [path] after checking it is a safe allow-root.
 
 ## Source
-Lines 270–270 in `services/module_sandbox.dart`
+Lines 376–376 in `services/module_sandbox.dart`
 
 ## Relationships
 

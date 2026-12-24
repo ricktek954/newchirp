@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-24 21:27:12",
+  "details": "mailbox:UID 1688: repeated Web Programmer write of test channel, power-cycled the radio, channel still there; read-back identical (UID 1655)",
+  "event_type": "hardware_test",
+  "external_ref": "",
+  "item": "w-20261126-044a",
+  "occurred_at": "2026-12-24",
+  "summary": "reporter hardware test: pass"
+}

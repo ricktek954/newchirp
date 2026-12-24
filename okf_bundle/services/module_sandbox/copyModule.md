@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-24T21:44:28Z"
 concept_id: services/module_sandbox/copyModule
 language: dart
 ---
@@ -31,7 +31,7 @@ Future_copyModule_copyModule
 Copies the user's module into the work folder as module.py / module.mod.
 
 ## Source
-Lines 617–617 in `services/module_sandbox.dart`
+Lines 780–780 in `services/module_sandbox.dart`
 
 ## Relationships
 

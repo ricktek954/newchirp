@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:27Z"
+timestamp: "2026-12-24T21:44:40Z"
 concept_id: l10n/app_localizations_es/uiMacosBlockedNewchirpFromWritingTo
 language: dart
 ---

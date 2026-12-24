@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-24 21:39:54",
+  "kind": "new_driver",
+  "manufacturer": "Zastone",
+  "model": "D500",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "INBOX:1679",
+  "status": "fix_committed",
+  "summary": "UID 1679: D500 answered the KT-5000 magic; CHIRP needs WP9114. Zastone D500 CPS V1 = QYT KT5500 rebuild accepting any ident ending 0x55. Read-only ZastoneD500 (Metis subclass) + Web Programmer profile.",
+  "title": "Zastone D500 support (KT-5000 identification refused)",
+  "uid": "w-20261224-f8b1"
+}

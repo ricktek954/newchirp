@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-24 21:35:17",
+  "details": "UID 1694, Windows 1.0.100. Driver scanned only pages 1-6 and dropped undecodable descriptors (page shift hazard). CPS v1.00.36 REA: range from memory-size reply, raw markers, 0x00 free, missing block relocated on write.",
+  "event_type": "created",
+  "external_ref": "INBOX:1694",
+  "item": "w-20261224-dfc4",
+  "occurred_at": "2026-12-24",
+  "summary": "Read stops: memory map missing block 4 (descriptors 02 24 06 00 00 16)"
+}

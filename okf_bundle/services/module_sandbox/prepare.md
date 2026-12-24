@@ -11,7 +11,7 @@ tags:
   - "domain:module_sandbox.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-24T21:44:28Z"
 concept_id: services/module_sandbox/prepare
 language: dart
 ---
@@ -32,7 +32,7 @@ Prepares a sandboxed launch: private work folder, copies of the module and
 input files, then the sandbox-exec or bwrap command line to run.
 
 ## Source
-Lines 496–504 in `services/module_sandbox.dart`
+Lines 602–611 in `services/module_sandbox.dart`
 
 ## Relationships
 

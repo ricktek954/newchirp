@@ -41,4 +41,5 @@ Lines 162–180 in `check_linux_release_abi.py`
 | called_by | [main](/driver_work/main.md) |
 | called_by | [main](/export_radio_catalog/main.md) |
 | called_by | [main](/generate_repeater_counties/main.md) |
+| called_by | [parse_arguments](/newchirp_win_sandbox/parse_arguments.md) |
 | called_by | [main](/upstream_review/main.md) |

@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-24 20:43:06",
+  "details": "Maintainer's UV-5R Mini on Open UV-5R Mini firmware, USB cable, macOS: full read; channel 1 rename + new zone (ch 1-3) uploaded; read-back identical; unchanged after power cycle. Evidence local: build_support/hw-tests/uv5r-mini-open (pre-write, post-write, post-powercycle images).",
+  "item": "w-20261224-6b61",
+  "result": "pass",
+  "tested_at": "2026-12-24",
+  "tester": "maintainer"
+}
