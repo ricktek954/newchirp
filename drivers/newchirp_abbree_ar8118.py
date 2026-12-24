@@ -5,7 +5,7 @@
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 
-"""Experimental Abbree AR-8118 / Hiroyasu IC-980Pro driver (USB HID).
+"""Abbree AR-8118 / Hiroyasu IC-980Pro driver (USB HID).
 
 The protocol and memory layout were recovered statically from Abbree's
 SF-8118 / 8118.exe CPS and Hiroyasu's "IC-980Pro" CPS (both Borland C++
@@ -267,10 +267,7 @@ class AR8118Protocol(object):
 
 
 @directory.register
-class AbbreeAR8118Radio(
-    chirp_common.CloneModeRadio,
-    chirp_common.ExperimentalRadio,
-):
+class AbbreeAR8118Radio(chirp_common.CloneModeRadio):
     """Abbree AR-8118 25 W VHF/UHF mobile (USB-C, USB HID)."""
 
     VENDOR = "Abbree"
@@ -282,14 +279,6 @@ class AbbreeAR8118Radio(
     @classmethod
     def get_prompts(cls):
         prompts = chirp_common.RadioPrompts()
-        prompts.experimental = (
-            "%s %s support is experimental. NewChirp talks to the radio's "
-            "USB programming interface (ASER-471) the way the manufacturer's "
-            "software does. Reading has been confirmed on an AR-8118; "
-            "writing has not been tried on a radio yet. Read the radio and "
-            "save a backup before writing, change one channel at a time, and "
-            "check it on the radio after a power cycle."
-            % (cls.VENDOR, cls.MODEL))
         prompts.info = (
             "Turn the radio on and connect it with its USB-C data cable. "
             "Choose the ASER-471 USB programming interface. Close the "

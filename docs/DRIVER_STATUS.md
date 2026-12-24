@@ -90,7 +90,7 @@ Last updated: 2026-12-17
 | BTECH UV-PRO | `drivers/newchirp_btech_uvpro_compat.py` | Stock GAIA over Bluetooth SPP | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP write path, allowed on firmware 0.9.3 and 0.9.6 with read-back verification; channels shown 1-30 like the BTECH app (radio index N - 1) | Experimental compatibility override |
 | AnyTone AT-D578UVIII Plus | `drivers/newchirp_anytone_d578uviii.py` | D578UV CPS serial, 115200 8N1 | 4000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | TYT MD-UV380 | `drivers/newchirp_tyt_mduv380.py` | ST DfuSe USB 0483:DF11 + libusb | 3000 channels + zones | Yes, offline-tested | Hidden | Experimental |
-| Abbree AR-8118 (alias Hiroyasu IC-980Pro) | `drivers/newchirp_abbree_ar8118.py` | USB HID raw reports, product `ASER-471` (`scripts/newchirp_usb_hid.py`) | 240 channels, VFO/settings blocks kept | Channel write from static CPS analysis, offline-tested | Hidden | Experimental; read hardware-confirmed in the Web Programmer, write untested |
+| Abbree AR-8118 (alias Hiroyasu IC-980Pro) | `drivers/newchirp_abbree_ar8118.py` | USB HID raw reports, product `ASER-471` (`scripts/newchirp_usb_hid.py`) | 240 channels, VFO/settings blocks kept | Channel write from static CPS analysis, hardware-confirmed | Hidden | Supported; core read/write hardware-confirmed 2026-12-23 (settings not edited; IC-980Pro and desktop HID path untested) |
 | Hiroyasu CQ-7373 | `drivers/newchirp_hiroyasu_cq7373.py` | USB-C, USB device 0483:5770 opened by the CPS like a serial port (inferred USB CDC virtual serial port); 32-byte block read/write, no checksum | 1000 channels; settings kept as read | Whole-image write from static CPS analysis, offline-tested | Hidden | Experimental; not tried on a radio |
 | Baofeng UV-9G | Pinned CHIRP `baofeng_wp970i.py` with `drivers/newchirp_uv9g.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Stock CHIRP driver | Invalid service calibration values are read-only and preserved | Experimental compatibility override |
 | Baofeng UV-9R | `drivers/newchirp_uv9r.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Retry for missing write ACK | Stock CHIRP driver | Experimental |
@@ -4890,13 +4890,17 @@ Last updated: 2026-12-17
 - Driver SHA-256: `64e2b586de65fc7f2f4ff71573720483a01fe966bbcd73e31dc8ba2ea3909acc`
 - USB transport SHA-256: `3263851fb4429fd1ef5cd89e468427e770a0debfe3b81e862156694b337cdc5b`
 - Hardware validation: AR-8118 (GMRS) full read through the Web Programmer
-  on Windows, 2026-12-01 (mailbox UID 1184). The desktop HID transport, the
-  write, and any IC-980Pro operation are untested.
+  on Windows, 2026-12-01 (mailbox UID 1184). Core read/write confirmed
+  2026-12-23 (mailbox UIDs 1655 and 1688): a Web Programmer write of a test
+  channel (ch 38) read back identical to the written image, and the channel
+  was still there after a power cycle. The desktop HID transport and any
+  IC-980Pro operation are untested.
 - Known limitations: settings are not edited; Linux needs read/write access
   to the radio's hidraw node (udev rule); a radio with a programming
   password is refused.
-- Next milestone: an owner's desktop read, then a one-channel write that
-  reads back correctly after a power cycle; then an IC-980Pro read.
+- Status: left Experimental 2026-12-23 (ledger `w-20261126-044a`).
+- Next milestone: an owner's desktop read and an IC-980Pro read; the
+  settings page (ledger `w-20261223-cf1f`).
 
 ### Hiroyasu CQ-7373
 
