@@ -2138,6 +2138,10 @@ Last updated: 2026-12-17
   Low/Mid/High, skip/priority, and extras for zone, squelch, step, busy
   lockout, reverse, APRS and hidden. Zones are read and kept; settings,
   positions, APRS and other lists are untouched.
+- Names (2026-12-24, mailbox UID 1700): Ferrite's link refuses a name
+  ending in a space (LINK-41.4, reason `name: no trailing space`); a write
+  stopped at channel 13 after 7 of 21 changes. Desktop and Web Programmer
+  now drop trailing spaces after the 16-character cut.
 - Read/write policy: `READ_MANY` of channels and zones. Writes use
   `BEGIN`/`WRITE_MANY`/`END` for changed, new and deleted channels only,
   after checking each against the radio; the radio validates every record

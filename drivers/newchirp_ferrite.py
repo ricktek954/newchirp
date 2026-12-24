@@ -423,8 +423,12 @@ def encode_tone(mode, value, polarity):
 
 
 def clean_name(name):
+    # CHAN-31 name set; LINK-41.4: the link refuses a name ending in a space
+    # ("name: no trailing space"), so trailing spaces are dropped after the
+    # cut to 16 characters (a padded CSV name or a cut at a space).
     text = (name or "")[:NAME_LEN]
-    return "".join(char if char in NAME_CHARS else "-" for char in text)
+    text = "".join(char if char in NAME_CHARS else "-" for char in text)
+    return text.rstrip(" ")
 
 
 def new_record(index):
