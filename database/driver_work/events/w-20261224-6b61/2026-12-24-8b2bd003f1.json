@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-24 20:35:30",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:5f012a1ed",
+  "item": "w-20261224-6b61",
+  "occurred_at": "2026-12-24",
+  "summary": "Experimental driver Baofeng_UV-5R_Mini_Open_FW from Open UV-5R Mini v1.0.26 source: stock protocol, M-reply gate, MMZ1 zones; offline emulation tests pass; no hardware validation"
+}
