@@ -1565,6 +1565,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1476
 - **#w-20261219-3b8f bug | awaiting_user | high:** Stock write reported completed but the radio kept none of the channels; no read-back
   Source: `mailbox` UID 1579
+- **#w-20261224-bb81 bug | fix_committed | normal:** Ferrite write stops: name: no trailing space
+  Ferrite (LINK-41.4) refuses a channel name ending in a space; a write stopped at channel 13 after 7 of 21 changes. clean_name did not strip trailing spaces.
+  Source: `email` INBOX:1700
 - **#w-20261120-36d6 enhancement | released | normal:** Stock-firmware RT-950 Pro over Bluetooth
   Add experimental read-only Android Bluetooth support for the stock RT-950 Pro. The stock CPS 1.3.3 exposes a BT Write switch at function-settings byte 29; iOS/Android programming is advertised but the exact BLE wire behavior still requires app or hardware evidence. Bluetooth writes remain disabled.
   Source: `email` INBOX:854
@@ -1591,6 +1594,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261224-ba01 new_driver | fix_committed | normal:** Retevis H777D support request
   Requested in a YouTube comment on the NewChirp channel. Not in the pinned CHIRP catalog (H777, H777 Plus, H777S, H777H are). Need the radio's label/frequency range and Retevis's H777D CPS to check whether it matches an existing H777-family protocol.
   Source: `youtube` 
+
+### HA1G
+
+- **#w-20261224-bc02 bug | awaiting_user | normal:** 4th radio: no answer to the write handshake
+  Same image written to three HA1G radios (firmware v01.01.14.002); the fourth never answered the 15 handshake tries, so nothing was written. Cable seating / radio state suspected.
+  Source: `email` INBOX:1699
 
 ### MA1
 

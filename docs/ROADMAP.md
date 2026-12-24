@@ -102,6 +102,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179803762992.85696.6410249620555477393@newchirp.net>`
 - **2026-12-24** Baofeng UV-5R Mini (Open UV-5R Mini firmware) (#w-20261224-6b61, new_driver, hardware_tested): Forum announcement: Open FW profile will be in the next desktop update (Web Programmer live now); asked owners for Web Programmer and Bluetooth reports
   Ref: `forum:open-uv5r-mini-announcement-2026-12-24`
+- **2026-12-24** Radtel RT-950 Pro (#w-20261224-bb81, bug, fix_committed): Told reporter the trailing-space fix will be in the next desktop release
+  Ref: `mail:<179814707911.487802.15934088018111063647@newchirp.net>`
 
 ## Requested radios and features
 
