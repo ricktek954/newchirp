@@ -30,6 +30,7 @@ Last updated: 2026-12-17
 | Yaesu FT-991A | `drivers/newchirp_yaesu_ft991a.py` | Yaesu CAT serial, 4800-38400 auto-baud | 117 live memories | Known channel fields, offline-tested | Hidden | Experimental |
 | Yaesu VX-170 / VX-177 | `drivers/newchirp_yaesu_vx170.py` | Stock CHIRP Yaesu clone serial (FT-7800 family) | Split-tone squelch modes decoded as Cross | Stock path; split modes encoded to raw 5-7, offline-tested | Not exposed by stock driver | Experimental compatibility override |
 | Retevis RT22 | `drivers/newchirp_retevis_rt22.py` | Stock CHIRP clone serial, 9600 | Any complete 8-byte ID accepted for the plain RT22, as Retevis's software does | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
+| Retevis H777D (FRS) / H777D PMR | `drivers/newchirp_retevis_h777d.py` | UV-5R-style serial, 9600 8N1 with DTR/RTS, magic `50 BB FF 20 12 07 25` (Retevis CPS 0509) | 16 channels: tones, power, scan, BCL, PTT-ID, scramble, hop, 12-character names; offline-tested | The CPS frame list only (channel, settings and name rows, then `11 00`/`18 00` FF); offline-tested | Hidden (preserved) | Experimental; no hardware validation |
 | Retevis RA87 | `drivers/newchirp_retevis_ra87.py` | Stock CHIRP clone serial, 9600, echoing cable | Download identifies by model byte 0x1F05 = A5 (OEM CPS rule) instead of two fixed 8-byte fingerprints | Stock CHIRP driver (already checks 0x1F05) | Stock CHIRP driver | Experimental compatibility override |
 | Baofeng UV-5R Mini | `drivers/newchirp_uv5r_mini.py`, `drivers/newchirp_uv5rm_plus.py` | Stock CHIRP UV-17Pro-family serial | CPS handshake (skip non-ACK bytes, resend up to five times); unanswered block requests resent up to five times (OEM CPS rules) | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Baofeng UV-5R family (`uv5r.py` radios with the settings block: UV-5R, BF-F8HP, UV-82, UV-5RX3 and others) | `drivers/newchirp_uv5r_aux_first.py` | Stock CHIRP UV-5R serial | Download reads the settings block 0x1EC0-0x1FFF right after the firmware-version read, then channels 0x0000-0x17FF; same blocks, block sizes and image layout as stock (a radio on the 50 BB FF 20 12 07 25 handshake refused the jump back to 0x1EC0 after the channels, INBOX:985; the UV-5RX CPS never makes that jump) | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override; offline-tested, not hardware-confirmed |
@@ -1417,6 +1418,29 @@ Last updated: 2026-12-17
   password at `0x360` before writing; it never changes channel bytes 12, 14
   or 15.
 - Hardware validation: none.
+
+### Retevis H777D (FRS) and H777D PMR
+
+- Maintained file: `drivers/newchirp_retevis_h777d.py` (driver IDs
+  `Retevis_H777D` and `Retevis_H777D_PMR`). Driver SHA-256:
+  `29ce079e356c2b20ec1a92d7e51c312ad4161bd030209ceb734277000e8ebde7`
+- Request: YouTube comment on the NewChirp channel (ledger
+  `w-20261224-ba01`). Not in the pinned CHIRP catalog.
+- OEM evidence: Retevis H777D-FRS and H777D-PMR programming software 0509,
+  decompiled from the .NET program; hashes and the full wire contract are in
+  `docs/RETEVIS_H777D_PROTOCOL.md`. Static evidence only.
+- Read: the 40 CPS blocks (0x0000-0x00FF, 0x0800-0x10FF), headers and ACKs
+  checked. Write: exactly the CPS frame list; empty channels as one `FF`
+  byte, names always as full rows (the CPS's single-byte name clear would
+  leave a stale tail).
+- Frequency, duplex, offset and bandwidth are fixed per channel, as in the
+  CPS; the PMR variant also keeps power fixed. Radio settings are read and
+  written back unchanged, not edited.
+- Web Programmer: `retevis-h777d` and `retevis-h777d-pmr`
+  (`lib/retevis-h777d-web.ts`), same frames and policy.
+- Tests: `test/retevis_h777d_driver_test.py` (fake radio, 8 tests).
+- Hardware validation: none. Next milestone: an owner's full read, then a
+  channel edit that reads back after a power cycle.
 
 ### Retevis RA87
 
