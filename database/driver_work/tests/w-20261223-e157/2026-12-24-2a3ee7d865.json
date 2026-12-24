@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-24 21:30:32",
+  "details": "mailbox:UID 1691: after updating to 1.0.100, read and re-wrote the memory channels to the IC-7300",
+  "item": "w-20261223-e157",
+  "result": "pass",
+  "tested_at": "2026-12-24",
+  "tester": "reporter"
+}

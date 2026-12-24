@@ -8,7 +8,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### AR-152 Pro
 
-- **#w-20261209-2bdd bug | fix_committed | normal:** No response with the UV-5R model
+- **#w-20261209-2bdd bug | awaiting_user | normal:** No response with the UV-5R model
   Windows 1.0.90 COM4, Baofeng UV-5R model, radio settings read: no byte back to any UV-5R handshake. The original AR-152 is a UV-5R clone; Baofeng's BF-UVs Pro CPS v1.4.7 lists an AR-152 among its PROGRAMCOLORPROU (UV-17 Pro family, 115200) radios. Asked the owner to try the UV-17 Pro and 5RH Pro models and to reseat the plug.
   Source: `mailbox:UID 1364` 
 
@@ -17,7 +17,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261223-cf1f enhancement | open | normal:** AR-8118 radio settings page
   Owner asked for a settings tab like the UV-5R's (UID 1655). Driver exposes channels only (has_settings False); settings live at 0xB000+ per docs/ABBREE_AR8118_PROTOCOL.md
   Source: `email` mailbox:UID-1655
-- **#w-20261126-044a new_driver | fix_committed | normal:** Support request: Abbree AR8118
+- **#w-20261126-044a new_driver | hardware_tested | normal:** Support request: Abbree AR8118
   Requested via a Baofeng 5RM bug report (no other details). Not in CHIRP (Abbree AR-518/AR-63/AR-730/AR-869 are) and no public CPS found. Asked for label photo/FCC ID, firmware, and the programming software that came with it.
   Source: `email` mailbox:UID 1035
 
@@ -469,7 +469,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261126-978f bug | awaiting_user | normal:** Read sits at the start on COM4 (v2 and stock profiles), then COM3 not available
   1.0.75 Windows 10 (26100): reads with UV-5RM Plus v2 and UV-5RM Plus on COM4 stayed at 1% for ~30 s each; a later try on COM3 failed because that port does not exist. Report was from the COM3 error, so no trace of the stalled reads. Asked for setup checks and a report from the failing COM4 read.
   Source: `email` mailbox:UID 1040
-- **#w-20261223-72a7 bug | awaiting_user | normal:** PMR446 6.25 kHz-offset channels (446.00625 ...) 'no longer show'
+- **#w-20261223-72a7 bug | closed | normal:** PMR446 6.25 kHz-offset channels (446.00625 ...) 'no longer show'
   UID 1664 (French): channels at 446.00625/446.01875/... disappear. Driver and app both accept them (6.25 kHz step valid; record stores 10 Hz units, no step). Asked whether they vanish in NewChirp or on the radio, and firmware
   Source: `email` mailbox:UID-1664
 - **#28 maintenance | experimental | normal:** Current driver status
@@ -656,7 +656,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-7300
 
-- **#w-20261223-e157 bug | awaiting_user | high:** Write stops with KeyError 'skip' on a channel marked Skip
+- **#w-20261223-e157 bug | released | high:** Write stops with KeyError 'skip' on a channel marked Skip
   IcomCIVRadio.set_memory sets memobj.skip for S without a guard; only IC-7000/IC-7410 layouts have it. New newchirp_icomciv_skip_compat wraps set_memory; bridge keeps the driver's skip when not in valid_skips. Covers IC-7610, IC-9700, IC-7200, IC-746, IC-7400, IC-910, IC-7100.
   Source: `mailbox:UID 1670` 
 
@@ -1436,6 +1436,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### GA-510 V2
 
+- **#w-20261224-dfc4 bug | fix_committed | high:** Read stops: memory map missing block 4 (descriptors 02 24 06 00 00 16)
+  UID 1694, Windows 1.0.100. Driver scanned only pages 1-6 and dropped undecodable descriptors (page shift hazard). CPS v1.00.36 REA: range from memory-size reply, raw markers, 0x00 free, missing block relocated on write.
+  Source: `email` INBOX:1694
 - **#41 maintenance | experimental | normal:** Current driver status
   Transport: OEM CPS v1.00.36, 57,600 8N1, DTR/RTS. Read: Dynamic five-block `0x5000` image, offline-tested. Write: Mapped 64-byte blocks, offline-tested. Settings: Stock V2 decoder. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:65
@@ -1568,6 +1571,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261224-bb81 bug | fix_committed | normal:** Ferrite write stops: name: no trailing space
   Ferrite (LINK-41.4) refuses a channel name ending in a space; a write stopped at channel 13 after 7 of 21 changes. clean_name did not strip trailing spaces.
   Source: `email` INBOX:1700
+- **#w-20261224-26e3 bug | awaiting_user | normal:** Ferrite 0.9.17: no answer to wake bytes or HELLO (1.0.99, COM3)
+  UID 1686: 03, 00 and HELLO unanswered. Ferrite docs: Cable port must be Auto/Link (MENU 0 9 2 3), KISS on cable or a speaker mic silences the cable.
+  Source: `email` INBOX:1686
 - **#w-20261120-36d6 enhancement | released | normal:** Stock-firmware RT-950 Pro over Bluetooth
   Add experimental read-only Android Bluetooth support for the stock RT-950 Pro. The stock CPS 1.3.3 exposes a BT Write switch at function-settings byte 29; iOS/Android programming is advertised but the exact BLE wire behavior still requires app or hardware evidence. Bluetooth writes remain disabled.
   Source: `email` INBOX:854
@@ -2158,3 +2164,11 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#66 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu clone serial, 19200 8N1. Read: Unprogrammable stored slots are treated as empty. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:90
+
+## Zastone
+
+### D500
+
+- **#w-20261224-f8b1 new_driver | fix_committed | normal:** Zastone D500 support (KT-5000 identification refused)
+  UID 1679: D500 answered the KT-5000 magic; CHIRP needs WP9114. Zastone D500 CPS V1 = QYT KT5500 rebuild accepting any ident ending 0x55. Read-only ZastoneD500 (Metis subclass) + Web Programmer profile.
+  Source: `email` INBOX:1679

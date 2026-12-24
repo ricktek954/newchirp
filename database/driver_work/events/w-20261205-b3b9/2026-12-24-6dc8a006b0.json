@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-24 21:35:22",
+  "details": "",
+  "event_type": "email",
+  "external_ref": "mail:<179814791447.490079.5416522913969375338@newchirp.net>",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-24",
+  "summary": "UID 1684 macOS: picked the Mac's Bluetooth port /dev/cu.PaulsMacmini; told to use the radio's usbmodem port with a USB-C data cable"
+}

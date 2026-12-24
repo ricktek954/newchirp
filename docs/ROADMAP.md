@@ -156,7 +156,6 @@ close it with `--type promise_kept` (done, user told) or
 
 ### New radios
 
-- Abbree AR8118 (#w-20261126-044a, fix_committed, normal): Support request: Abbree AR8118
 - Ailunce HD2 (#w-20261201-d219, fix_committed, normal): Ailunce HD2 stock-firmware driver from contributor's MIT open-source CPS
 - AnyTone AT-D168UV (#w-20261205-b3b9, fix_committed, normal): Support the AT-D168UV (read-only first)
 - AnyTone AT-D878UVII Plus (#w-20261123-2772, experimental, normal): Support the AT-D878UVII Plus (read-only first)
@@ -183,3 +182,4 @@ close it with `--type promise_kept` (done, user told) or
 - TYT TH-8600 (#w-20261222-074d, awaiting_user, normal): TYT TH-8600 support (YouTube request)
 - Wouxun KG-689 (#93, awaiting_user, normal): Legacy KG-689E programming support
 - Yaesu FT-991 (#w-20261205-0adf, experimental, normal): FT-991 (non-A, CAT ID 0570) live CAT driver
+- Zastone D500 (#w-20261224-f8b1, fix_committed, normal): Zastone D500 support (KT-5000 identification refused)

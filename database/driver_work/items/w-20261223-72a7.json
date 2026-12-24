@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox:UID-1664",
-  "status": "awaiting_user",
+  "status": "closed",
   "summary": "UID 1664 (French): channels at 446.00625/446.01875/... disappear. Driver and app both accept them (6.25 kHz step valid; record stores 10 Hz units, no step). Asked whether they vanish in NewChirp or on the radio, and firmware",
   "title": "PMR446 6.25 kHz-offset channels (446.00625 ...) 'no longer show'",
   "uid": "w-20261223-72a7"
