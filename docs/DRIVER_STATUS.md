@@ -4950,9 +4950,21 @@ Do not claim released or hardware-tested status from synthetic tests alone.
   step away is an error). Deleted channels use `DCH,<n>`.
 - Exit: `EPG`, then `KEY,S,P` only if `STS` showed the scanner scanning before
   program mode. A scanner on hold is not toggled.
-- Hardware validation: none from NewChirp. The protocol was verified with the
-  standalone programmer; this driver has only offline tests with a fake
-  scanner port (`test/ubcd260dn_driver_test.py`).
+- Settings-only read: reading or writing settings skips the 1000 channels.
+  A settings write never touches channels, and an image that holds no
+  channels cannot be used to write them.
+- Hardware validation: 2026-12-24 on a physical UBCD260DN, firmware 1.01.00,
+  from Linux (Ubuntu 24.04). Driver SHA-256
+  `3d7c3d00781df54a35ddba4737226e0b0f94e9344b9c4b6aa6a088859214fcc2`.
+  - Through the app bridge: full download (24 channels, 6.1 s) and
+    settings-only read (0.5 s).
+  - Calling the driver directly: one channel written to an empty slot, read
+    back and deleted again; one bank name changed, read back and restored. A
+    full read afterwards matched the image taken before the writes (0 of 64320
+    bytes differ; saved file SHA-256 prefix `d4b21d3cd838b513`, not committed
+    because it holds the owner's channels).
+  - Not validated: writing the other scanner settings, writing from the app's
+    own screens, a read back after a power cycle, and UBCD160DN.
 - Reference: the owner's manual (`docs/BCD260DNom.pdf` in the standalone
   repository). Receive range 25-1300 MHz except 513-758 and 823.99-849.01 MHz
   (the app flags others from `valid_bands`); delay 0/1/2/5/10/30 s or -2/-5/-10 s;
@@ -4962,6 +4974,6 @@ Do not claim released or hardware-tested status from synthetic tests alone.
   has no battery menu, so battery save and charge time are not exposed.
 - Open questions: per-band frequency steps are only checked by the read-back,
   DMR slot 2, and whether `DCH` is accepted on every firmware
-- Next milestone: download and upload a small edit on a physical UBCD260DN from
-  NewChirp, then compare the read-back with the standalone programmer
+- Next milestone: upload a small edit from the app's own screens, power
+  cycle the scanner and read it back
 - Website catalog: not listed
