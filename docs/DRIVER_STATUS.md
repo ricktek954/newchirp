@@ -2580,6 +2580,22 @@ Last updated: 2026-12-17
   `ff0d68667a1ef8e4c0e5b2d49fdd1d6bd45289c9626ad0129c49b5abf4eca34c`.
   Offline-tested only; the CPS v1.00.36 package was not on this machine to
   re-check its header comparison at `0x419C50`.
+- 2026-12-24 page map (mailbox UID 1694, Windows 1.0.100, COM4): the
+  handshake completed and the descriptors at 0x1FFF-0x6FFF read
+  `02 24 06 00 00 16`, so block 4 (settings) was not in the six pages the
+  driver scanned. REA of CPS v1.00.36 (ZIP hash above, static only;
+  FUN_00404aa0): the CPS takes the page range from the memory-size reply
+  (start/end addresses at reply bytes 0-2 and 4-6, page = address >> 12),
+  compares raw marker bytes, treats a repeated marker as free, uses 0x00 as
+  the only free marker, skips a missing block on read, and on write puts it
+  on the first 0x00 page (descriptor byte first, then the 4 KiB). The driver
+  now scans that range (pages 1-16, as stock CHIRP, when the reply is not a
+  plausible range), keeps every page at its own number (an unknown byte used
+  to shift later pages, a write hazard), refuses a read with a missing block
+  and says how to repair it, and on write relocates a missing block to the
+  first free page, planning every page before writing anything. Driver
+  SHA-256 `77e94a7fd57c05eb91e89d434b25fd357c5b6e2beae286a473a9d5e4e53d11d9`.
+  Offline-tested only.
 - Hardware validation: none. This replaces the bundled CHIRP transport while
   retaining its pinned channel/settings decoder.
 - Next milestone: Don Huey should test the generic and explicit V2 entries on
