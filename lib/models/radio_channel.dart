@@ -259,6 +259,11 @@ bool isUnidenScanner(String? model) => model == unidenUbcd260dnModel;
 /// Channels per bank: the UBCD260DN has 10 banks of 100.
 int unidenBankSize(String? model) => 100;
 
+/// Whether empty slots may be inserted and removed, which renumbers the
+/// channels after them. The Uniden scanners keep channels at fixed numbers
+/// in their banks, so they do not offer it.
+bool supportsSlotShifting(String? model) => !isUnidenScanner(model);
+
 /// First location of the slot group that holds [location].
 int slotGroupStart(int location, int memoryStart, {int? bankSize}) =>
     bankSize == null

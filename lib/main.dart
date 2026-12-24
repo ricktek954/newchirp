@@ -13142,12 +13142,18 @@ class _ChannelTableState extends State<_ChannelTable> {
         ),
         PopupMenuItem(
           value: 5,
-          enabled: !isCleared && widget.reorderEnabled,
+          enabled:
+              !isCleared &&
+              widget.reorderEnabled &&
+              supportsSlotShifting(widget.radioModel),
           child: Text(context.l10n.uiInsertEmptySlotBefore),
         ),
         PopupMenuItem(
           value: 6,
-          enabled: isCleared && widget.reorderEnabled,
+          enabled:
+              isCleared &&
+              widget.reorderEnabled &&
+              supportsSlotShifting(widget.radioModel),
           child: Text(context.l10n.uiRemoveEmptySlot),
         ),
         PopupMenuItem(

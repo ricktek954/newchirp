@@ -407,6 +407,11 @@ void main() {
     expect(longName.validate(maximumNameLength: 30), isEmpty);
   });
 
+  test('Uniden scanners do not shift slots', () {
+    expect(supportsSlotShifting(unidenUbcd260dnModel), isFalse);
+    expect(supportsSlotShifting('Yaesu_FTM-150R'), isTrue);
+  });
+
   test('Uniden slot groups stop at bank borders', () {
     expect(slotGroupEnd(10, 1000, bankSize: 100), 100);
     expect(slotGroupEnd(100, 1000, bankSize: 100), 100);
