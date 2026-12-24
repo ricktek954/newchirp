@@ -19,11 +19,11 @@ import 'package:newchirp/services/radio_image_store.dart';
 import 'package:newchirp/services/radio_selection_store.dart';
 import 'package:newchirp/services/tab_session_store.dart';
 
-const _model = 'Test_Analog';
+var _model = 'Test_Analog';
 
 class _RememberedSelection extends RadioSelectionStore {
   @override
-  Future<RadioSelection?> load() async => const RadioSelection(model: _model);
+  Future<RadioSelection?> load() async => RadioSelection(model: _model);
 }
 
 final _capabilities = RadioCapabilities.fromJson({
@@ -48,7 +48,7 @@ class _ImageBridge extends RadioBridge {
 
   @override
   Future<RadioModelCatalog> modelCatalog() async =>
-      const RadioModelCatalog(models: [_model], groups: []);
+      RadioModelCatalog(models: [_model], groups: []);
 
   @override
   Future<RadioInstructions> instructions(String model) async =>
@@ -287,6 +287,32 @@ void main() {
     await tester.tap(find.text('CH1'));
     await tester.pumpAndSettle();
     expect(find.text('Channel details'), findsOneWidget);
+  });
+
+  testWidgets('channel form leaves out what the scanners do not store', (
+    tester,
+  ) async {
+    _model = unidenUbcd260dnModel;
+    addTearDown(() => _model = 'Test_Analog');
+    await _openRadioImage(tester);
+    await tester.tap(find.text('CH1'));
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tap(find.text('CH1'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Channel details'), findsOneWidget);
+    final form = find.byType(Dialog);
+    for (final label in ['Duplex', 'Offset (MHz)', 'Comment']) {
+      expect(
+        find.descendant(of: form, matching: find.textContaining(label)),
+        findsNothing,
+        reason: label,
+      );
+    }
+    expect(
+      find.descendant(of: form, matching: find.textContaining('Name')),
+      findsWidgets,
+    );
   });
 
   testWidgets('frequency typed in the row uses the radio band limits', (

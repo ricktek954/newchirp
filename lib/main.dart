@@ -3590,7 +3590,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     final selectedChannel = _current;
     final shiftEnd =
         _bankRangeAt(location)?.end ??
-        slotGroupEnd( location, null, bankSize: _slotBankSize);
+        slotGroupEnd(location, null, bankSize: _slotBankSize);
     _recordHistory();
     setState(() {
       final shiftedClears = clearedLocationsAfterEmptySlotRemoval(
@@ -4377,11 +4377,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     final memoryStart = _capabilities?.memoryStart;
     final minimum = memoryStart == null
         ? null
-        : slotGroupStart(
-            location,
-            memoryStart,
-            bankSize: _slotBankSize,
-          );
+        : slotGroupStart(location, memoryStart, bankSize: _slotBankSize);
     final maximum = slotGroupEnd(
       location,
       _capabilities?.memoryEnd,
@@ -14276,6 +14272,9 @@ class _ChannelEditor extends StatelessWidget {
       hasTuningStep: capabilities?.hasTuningStep ?? true,
     );
     final midland = showsMidlandChannelNumbers(radioModel);
+    // The scanners only receive, and store no duplex, offset, DTCS
+    // polarity or comment.
+    final scanner = isUnidenScanner(radioModel);
     final receiveLocked =
         midland && midlandReceiveChannelIsLocked(channel.location);
     final duplexLocked =
@@ -14503,54 +14502,56 @@ class _ChannelEditor extends StatelessWidget {
                     onValue: (v) => onChanged(() => channel.frequency = v),
                   ),
                 ],
-                const SizedBox(height: 12),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: _ChoiceField(
-                        key: midland
-                            ? ValueKey(
-                                'dup-${channel.location}-${channel.duplex}-${channel.frequency}',
-                              )
-                            : gm32
-                            ? ValueKey(
-                                'gm32-duplex-${gm32DuplexChoices(channel).keys.join()}-${channel.duplex}',
-                              )
-                            : null,
-                        label: context.l10n.fieldDuplex,
-                        value: channel.duplex,
-                        enabled: !duplexLocked,
-                        choices: midland
-                            ? midlandDuplexChoices(
-                                channel.location,
-                                channel.duplex,
-                                frequencyMhz: channel.frequency,
-                              )
-                            : gm32
-                            ? gm32DuplexChoices(channel)
-                            : _duplexChoices(context.l10n, capabilities),
-                        onValue: (v) => onChanged(() {
-                          channel.duplex = v;
-                          if (midland) channel.offset = v == '+' ? 5 : 0;
-                          if (gm32) applyGm32Rules(channel);
-                        }),
+                if (!scanner) ...[
+                  const SizedBox(height: 12),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: _ChoiceField(
+                          key: midland
+                              ? ValueKey(
+                                  'dup-${channel.location}-${channel.duplex}-${channel.frequency}',
+                                )
+                              : gm32
+                              ? ValueKey(
+                                  'gm32-duplex-${gm32DuplexChoices(channel).keys.join()}-${channel.duplex}',
+                                )
+                              : null,
+                          label: context.l10n.fieldDuplex,
+                          value: channel.duplex,
+                          enabled: !duplexLocked,
+                          choices: midland
+                              ? midlandDuplexChoices(
+                                  channel.location,
+                                  channel.duplex,
+                                  frequencyMhz: channel.frequency,
+                                )
+                              : gm32
+                              ? gm32DuplexChoices(channel)
+                              : _duplexChoices(context.l10n, capabilities),
+                          onValue: (v) => onChanged(() {
+                            channel.duplex = v;
+                            if (midland) channel.offset = v == '+' ? 5 : 0;
+                            if (gm32) applyGm32Rules(channel);
+                          }),
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: _NumberField(
-                        label: channel.duplex == 'split'
-                            ? context.l10n.fieldTxFrequency
-                            : context.l10n.fieldOffset,
-                        value: channel.offset,
-                        decimals: 6,
-                        readOnly: midland || gm32,
-                        onValue: (v) => onChanged(() => channel.offset = v),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _NumberField(
+                          label: channel.duplex == 'split'
+                              ? context.l10n.fieldTxFrequency
+                              : context.l10n.fieldOffset,
+                          value: channel.offset,
+                          decimals: 6,
+                          readOnly: midland || gm32,
+                          onValue: (v) => onChanged(() => channel.offset = v),
+                        ),
                       ),
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
+                ],
                 if (receiveOnly) ...[
                   const SizedBox(height: 8),
                   Text(
@@ -14652,18 +14653,20 @@ class _ChannelEditor extends StatelessWidget {
                         ),
                     ],
                   ),
-                  const SizedBox(height: 12),
-                  _ChoiceField(
-                    label: context.l10n.fieldDtcsPolarity,
-                    value: channel.dtcsPolarity,
-                    choices: {
-                      'NN': context.l10n.choiceNormalNormal,
-                      'NR': context.l10n.choiceNormalReverse,
-                      'RN': context.l10n.choiceReverseNormal,
-                      'RR': context.l10n.choiceReverseReverse,
-                    },
-                    onValue: (v) => onChanged(() => channel.dtcsPolarity = v),
-                  ),
+                  if (!scanner) ...[
+                    const SizedBox(height: 12),
+                    _ChoiceField(
+                      label: context.l10n.fieldDtcsPolarity,
+                      value: channel.dtcsPolarity,
+                      choices: {
+                        'NN': context.l10n.choiceNormalNormal,
+                        'NR': context.l10n.choiceNormalReverse,
+                        'RN': context.l10n.choiceReverseNormal,
+                        'RR': context.l10n.choiceReverseReverse,
+                      },
+                      onValue: (v) => onChanged(() => channel.dtcsPolarity = v),
+                    ),
+                  ],
                 ],
                 const SizedBox(height: 12),
                 Row(
@@ -14723,13 +14726,15 @@ class _ChannelEditor extends StatelessWidget {
                     onValue: (v) => onChanged(() => channel.power = v),
                   ),
                 ],
-                const SizedBox(height: 12),
-                _TextField(
-                  label: context.l10n.fieldComment,
-                  value: channel.comment,
-                  maxLines: 3,
-                  onValue: (v) => onChanged(() => channel.comment = v),
-                ),
+                if (!scanner) ...[
+                  const SizedBox(height: 12),
+                  _TextField(
+                    label: context.l10n.fieldComment,
+                    value: channel.comment,
+                    maxLines: 3,
+                    onValue: (v) => onChanged(() => channel.comment = v),
+                  ),
+                ],
                 if (channel.extras.isNotEmpty) ...[
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 18),
