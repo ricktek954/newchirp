@@ -181,11 +181,16 @@ code against a backup taken first:
   prohibit, color code): the bridge dropped extras for an empty slot. Fixed
   with `NEWCHIRP_NEW_CHANNEL_EXTRAS`, then rewritten and read back correctly.
 
-Not checked: a read after the owner switches the radio off and on (the radio
-only restarted by itself after each session), how the radio behaves with the
-written channels, and a comparison in the vendor CPS.
+Power-cycle check, same day: the changes were written again, the owner
+switched the radio off and on, and a full read differed in no byte from what
+had been written. The original values were then restored; only three unused
+bytes after the APRS comment differ (the radio had set them to FF, NewChirp
+writes 00).
+
+Not checked: how the radio behaves with the written channels, and a
+comparison in the vendor CPS.
 
 ## Remaining validation
 
-1. A channel change that reads back after the radio is switched off and on.
-2. Check the result in the vendor CPS and on the radio's own display.
+1. Check a written codeplug in the vendor CPS and on the radio's display.
+2. Frequency and tone edits, further settings and APRS behaviour on a radio.
