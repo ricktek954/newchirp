@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 13:35:44",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:cfc44eb2c",
+  "item": "w-20261223-3931",
+  "occurred_at": "2026-12-25",
+  "summary": "Included in Windows 1.0.101 (source cfc44eb2c); not yet verified on Windows"
+}

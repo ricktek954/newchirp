@@ -96,7 +96,7 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179803762833.85696.2785376350357706448@newchirp.net>`
 - **2026-12-23** NewChirp Desktop (#w-20261223-4184, enhancement, open): Told reporter the RepeaterBook name truncation fix is on the list
   Ref: `mail:<179803763553.85696.18132582219529824351@newchirp.net>`
-- **2026-12-23** NewChirp Windows desktop (#w-20261223-3931, enhancement, fix_committed): Forum reply: Windows module loading is on the list; will post in the thread when a build includes it. Also asked where the RT-1000 Pro module came from.
+- **2026-12-23** NewChirp Windows desktop (#w-20261223-3931, enhancement, awaiting_user): Forum reply: Windows module loading is on the list; will post in the thread when a build includes it. Also asked where the RT-1000 Pro module came from.
   Ref: `forum:topic/111`
 - **2026-12-23** Quansheng UV-K10 Pro (#w-20261223-023b, enhancement, open): Told reporter F4HWN v8 support for the UV-K10 Pro is on the list (UIDs 1660/1671)
   Ref: `mail:<179803762992.85696.6410249620555477393@newchirp.net>`
@@ -135,7 +135,7 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261223-4184, open, normal): RepeaterBook copy: truncate long names with a warning instead of disabling the row
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Web Programmer and desktop (#w-20261204-8025, fix_committed, normal): Expert mode: skip write confirmations, with a visible indicator
-- NewChirp Windows desktop (#w-20261223-3931, fix_committed, normal): Load CHIRP modules on Windows inside an AppContainer sandbox
+- NewChirp Windows desktop (#w-20261223-3931, awaiting_user, normal): Load CHIRP modules on Windows inside an AppContainer sandbox
 - Pxton PX-999S (#w-20261201-7003, experimental, normal): Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed
 - Quansheng UV-K10 Pro (#w-20261217-1158, fix_committed, normal): Import/export Quansheng CPS .dat backups
 - Quansheng UV-K10 Pro (#w-20261223-023b, open, normal): F4HWN v8.0.0 custom firmware for the UV-K10 Pro

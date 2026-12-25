@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "forum",
   "source_ref": "forum:Deveoper mode/load driver on Windows (auroran403, 2026-12-23)",
-  "status": "fix_committed",
+  "status": "awaiting_user",
   "summary": "Windows hides Load driver (3e0f661da) because modules cannot be sandboxed there. Design: launch the module helper Python with CreateAppContainerProfile + CreateProcessW/SECURITY_CAPABILITIES and no capabilities (no network, no user files); Job object (no child processes, kill on close); grant the container SID read on bundled Python/CHIRP/module and read-write on a per-session work folder used as TEMP; trusted parent opens the COM port and passes the handle via PROC_THREAD_ATTRIBUTE_HANDLE_LIST with a pyserial shim (or pipe relay). Rejected: low-IL/restricted tokens alone, Windows Sandbox VM, Python audit hooks. Must be built and verified on the Windows host: tests proving no network/user-file/process access plus a physical-radio read with a module. Requested on forum by an RT-1000 Pro owner.",
   "title": "Load CHIRP modules on Windows inside an AppContainer sandbox",
   "uid": "w-20261223-3931"
