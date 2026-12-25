@@ -100,8 +100,6 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `forum:topic/111`
 - **2026-12-23** Quansheng UV-K10 Pro (#w-20261223-023b, enhancement, open): Told reporter F4HWN v8 support for the UV-K10 Pro is on the list (UIDs 1660/1671)
   Ref: `mail:<179803762992.85696.6410249620555477393@newchirp.net>`
-- **2026-12-24** Baofeng UV-5R Mini (Open UV-5R Mini firmware) (#w-20261224-6b61, new_driver, released): Forum announcement: Open FW profile will be in the next desktop update (Web Programmer live now); asked owners for Web Programmer and Bluetooth reports
-  Ref: `forum:open-uv5r-mini-announcement-2026-12-24`
 
 ## Requested radios and features
 
