@@ -1070,7 +1070,7 @@ Last updated: 2026-12-17
 - Power cycle (2026-12-25): the same changes written again read back with no
   byte changed after the owner switched the radio off and on. Known
   limitations: frequency and tone edits and most settings not tried on a
-  radio; not compared in the vendor CPS; contacts, lists, messages, FM and
+  radio; contacts, lists, messages, FM and
   roaming not edited.
 - Web Programmer profile `anytone-at-d168uv` does not yet have this write
   path.

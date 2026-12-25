@@ -187,10 +187,18 @@ had been written. The original values were then restored; only three unused
 bytes after the APRS comment differ (the radio had set them to FF, NewChirp
 writes 00).
 
-Not checked: how the radio behaves with the written channels, and a
-comparison in the vendor CPS.
+Vendor CPS V1.07 check, same day: it read the memory saved after the power
+cycle (served by a fake radio, with the rest of the talk group index added from
+the radio), and its export matched NewChirp's decoding in 16 fields of all 642
+channels and in all 42 zones. The added channel, zone, APRS comment, power-on
+text and talk groups were shown. Writing that codeplug back to the fake radio
+changed none of the 711 bytes NewChirp had changed. It also read the real radio
+(values restored by then): 641 channels and 41 zones matched. Nothing was
+written to the radio with the vendor CPS.
+
+Not checked: how the radio behaves with the written channels.
 
 ## Remaining validation
 
-1. Check a written codeplug in the vendor CPS and on the radio's display.
+1. Check a written codeplug on the radio's display and on the air.
 2. Frequency and tone edits, further settings and APRS behaviour on a radio.
