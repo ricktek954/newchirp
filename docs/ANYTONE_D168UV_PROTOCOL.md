@@ -6,7 +6,7 @@ Last updated: 2026-12-25
 
 `drivers/newchirp_anytone_d168uv.py` reads the whole codeplug and writes
 channels (add, edit, delete), zones and radio settings. The write is
-experimental: NewChirp's own write has not been run on a radio. A physical
+experimental: checked on one radio (see "Physical write test"). A physical
 read of a factory-reset radio matched the owner's CPS v1.07 export on 8
 channels (mailbox UIDs 1488/1491). On 2026-12-25 the current driver read a
 maintainer radio (firmware V100; 571 channels, 39 zones, 75 talk groups),
@@ -166,8 +166,26 @@ owner's CPS export of the same radio state.
 - Unlike the Linux CPS editor, NewChirp does not save its own backup before
   writing.
 
+## Physical write test (2026-12-25)
+
+Maintainer radio, firmware V100, through the app's bridge commands, each
+result compared byte for byte by a separate full read with the Linux CPS
+code against a backup taken first:
+
+- Renamed a channel, changed its TX color code, added a channel and a zone,
+  changed power-on text line 2 and the APRS comment text. Only those bytes
+  and the two bitmaps changed.
+- Reverting (which deletes the added channel and zone) left nothing different
+  from the backup in what a read covers.
+- The first run showed that a new channel lost its option fields (PTT
+  prohibit, color code): the bridge dropped extras for an empty slot. Fixed
+  with `NEWCHIRP_NEW_CHANNEL_EXTRAS`, then rewritten and read back correctly.
+
+Not checked: a read after the owner switches the radio off and on (the radio
+only restarted by itself after each session), how the radio behaves with the
+written channels, and a comparison in the vendor CPS.
+
 ## Remaining validation
 
-1. CPS backup, NewChirp read, one channel name change, write, power cycle,
-   NewChirp read and CPS read compared.
-2. Then channel add/delete, a zone edit and one setting the same way.
+1. A channel change that reads back after the radio is switched off and on.
+2. Check the result in the vendor CPS and on the radio's own display.

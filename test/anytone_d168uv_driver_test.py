@@ -135,7 +135,7 @@ class AnyToneD168UVTest(unittest.TestCase):
     def test_registered_writable_and_experimental(self):
         self.assertEqual(self.d168.VENDOR, "AnyTone")
         self.assertFalse(self.d168.NEWCHIRP_WRITE_DISABLED)
-        self.assertIn("not yet been confirmed",
+        self.assertIn("checked on one radio",
                       self.d168.get_prompts().experimental)
         features = self.d168(None).get_features()
         self.assertTrue(features.has_settings)
@@ -413,6 +413,22 @@ class AnyToneD168UVTest(unittest.TestCase):
         self.assertIn(b"BRIDGE",
                       serial.stored(self.cp.channel_address(0), 0x40))
         self.assertEqual(radio.get_memory(9).name, "NEW")
+
+    def test_bridge_keeps_the_options_of_a_new_channel(self):
+        _serial, radio = self._read()
+        item = self.bridge.memory_json(radio.get_memory(2))
+        item.update(location=30, name="COPY")
+        wanted = {"ptt_prohibit": "On", "tx_color_code": 9,
+                  "tx_contact": "2: World", "time_slot": "2"}
+        for field in item["extras"]:
+            field["value"] = wanted.get(field["name"], field["value"])
+        skipped, _adjusted, written = self.bridge.prepare_upload_channels(
+            radio, [item])
+        self.assertEqual((skipped, written), ([], 1))
+        memory = radio.get_memory(30)
+        for name, value in wanted.items():
+            self.assertEqual(str(memory.extra[name].value), str(value), name)
+        self.assertEqual(str(memory.extra["channel_type"].value), "D-Digital")
 
     def test_d168_and_d878_refuse_each_other(self):
         for radio_class, model, wanted in (

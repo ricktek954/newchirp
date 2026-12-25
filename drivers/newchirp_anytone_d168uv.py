@@ -310,6 +310,8 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
     _model_ids = ("D168UV",)
     _family = "D168UV"
     NEWCHIRP_WRITE_DISABLED = False
+    # Ask the bridge to create a new channel before applying its options.
+    NEWCHIRP_NEW_CHANNEL_EXTRAS = True
 
     @classmethod
     def get_prompts(cls):
@@ -317,9 +319,9 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
         prompts.experimental = (
             "The AnyTone AT-D168UV driver is experimental. Reading has been "
             "checked against the official D168UV CPS 1.07. Writing uses the "
-            "method of the D168UV Linux CPS, but NewChirp's own write has "
-            "not yet been confirmed on a real radio. Save a backup with the "
-            "AnyTone CPS first. " + WRITE_SCOPE
+            "method of the D168UV Linux CPS and has been checked on one "
+            "radio only. Save a backup with the AnyTone CPS first. "
+            + WRITE_SCOPE
         )
         prompts.pre_download = (
             "1. Connect the radio's USB-C programming cable and turn the "

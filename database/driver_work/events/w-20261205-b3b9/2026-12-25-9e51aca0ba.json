@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 12:52:07",
+  "details": "",
+  "event_type": "test",
+  "external_ref": "",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-25",
+  "summary": "Physical write on maintainer radio (V100): rename, TX color code, add channel and zone, two settings; read back with CPS code, reverted to match backup; no owner power cycle yet"
+}

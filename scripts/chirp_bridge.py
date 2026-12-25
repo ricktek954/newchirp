@@ -2480,9 +2480,19 @@ def prepare_upload_channels(radio, items, progress_callback=None):
                 location = None
 
         if location is not None:
+            created = False
+            written_before = written
             try:
                 dropped_extras = []
                 power_notes = []
+                # An empty slot lists no extra fields, so the incoming ones
+                # would be lost. A driver that asks gets the channel created
+                # from its basic fields first.
+                if (mem.empty and item.get("extras")
+                        and getattr(radio, "NEWCHIRP_NEW_CHANNEL_EXTRAS",
+                                    False)):
+                    mem = memory_with_new_extras(radio, location, item)
+                    created = True
                 try:
                     locked_fields = apply_json(
                         radio, mem, item, notes=power_notes)
@@ -2576,6 +2586,8 @@ def prepare_upload_channels(radio, items, progress_callback=None):
                     "Could not prepare channel %s (%s): %s"
                     % (location, filtered_name, exc)
                 ) from exc
+            if created and written == written_before:
+                radio.erase_memory(location)  # skipped: leave the slot empty
 
         if progress_callback is not None:
             progress_callback(index, len(items))
