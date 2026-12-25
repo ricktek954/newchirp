@@ -1100,7 +1100,9 @@ Last updated: 2026-12-17
 - Backup before writing (2026-12-25): the radio's contents from the fresh
   pre-write read are saved, for channel and settings writes, and writing the
   file back reverses the write. Before this, "Undo last write" had nothing to
-  send for this radio. Fake radio only; not yet tried on a radio.
+  send for this radio. On the radio, a channel rename and "Undo last write"
+  in the app left no byte different; added or deleted channels, settings and
+  partial writes have only been tried on a fake radio or not at all.
 
 ### AnyTone AT-D878UVII Plus
 
