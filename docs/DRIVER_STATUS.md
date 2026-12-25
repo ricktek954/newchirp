@@ -4948,7 +4948,8 @@ Do not claim released or hardware-tested status from synthetic tests alone.
   saved before this read have no mask and never write one. A read-only query on
   a physical UBCD260DN (2026-12-25) returned `SCG,0001000000`. Writing the
   mask, and reading it through the driver, are only tested offline.
-- Not implemented: custom search ranges and their group mask (`CSG`), `SCO`/`DUD`/`BSP`/`SHK` settings, service searches, trunking
+- Not implemented: custom search ranges and their group mask (`CSG`),
+  `SCO`/`DUD`/`BSP`/`SHK` settings, service searches, trunking
 - Read policy: `MDL` must name a BCD/UBCD 160/260 (DN); 1000 `CIN,<n>` reads in
   program mode; unused slots read as frequency 0
 - Write policy: each channel is read first, only differing channels are
