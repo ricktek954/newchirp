@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 14:01:00",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:ecd07b0b4",
+  "item": "w-20261225-2d84",
+  "occurred_at": "2026-12-25",
+  "summary": "Read-only desktop driver (187-block CPS read, channels, 250 zones as banks); CPS write sequence implemented and tested but disabled pending skip-bit hardware read; 9 offline tests"
+}
