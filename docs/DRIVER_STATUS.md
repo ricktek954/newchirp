@@ -4946,8 +4946,9 @@ Do not claim released or hardware-tested status from synthetic tests alone.
   the Uniden BC125AT operation specification (a sibling model) gives it.
   Turning every bank off is refused. Written only when it differs. Images
   saved before this read have no mask and never write one. A read-only query on
-  a physical UBCD260DN (2026-12-25) returned `SCG,0001000000`. Writing the
-  mask, and reading it through the driver, are only tested offline.
+  a physical UBCD260DN (2026-12-25) returned `SCG,0001000000`. The owner then
+  reported that the Scan banks setting worked from the app on that scanner
+  (2026-12-25). A read back after a power cycle was not reported.
 - Not implemented: custom search ranges and their group mask (`CSG`),
   `SCO`/`DUD`/`BSP`/`SHK` settings, service searches, trunking
 - Read policy: `MDL` must name a BCD/UBCD 160/260 (DN); 1000 `CIN,<n>` reads in
