@@ -138,6 +138,7 @@ class _WritingBridge extends _AnalogBridge {
     required List<int> cleared,
     List<RadioMappingModel>? mappings,
     int? zone,
+    String? backupPath,
     void Function(RadioProgress)? onProgress,
   }) async {
     expect(port, 'TEST-NO-HARDWARE');

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 14:58:34",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-25",
+  "summary": "Save the radio's own contents before a write (channel and settings writes); writing the backup reverses the write, so Undo last write works. Tests and fake radio only."
+}

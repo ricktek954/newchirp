@@ -1,6 +1,7 @@
 """Offline tests for the AnyTone AT-D168UV driver against a pretend radio."""
 
 import importlib.util
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -352,6 +353,53 @@ class AnyToneD168UVTest(unittest.TestCase):
                 radio.sync_out()
             self.assertEqual(serial.writes, [], conflict)
             self.assertEqual(serial.log[-1], b"END")
+
+    def test_backup_holds_the_radio_and_writing_it_back_restores_it(self):
+        serial, radio = self._read()
+        memory = radio.get_memory(1)
+        memory.name = "CHANGED"
+        radio.set_memory(memory)
+        added = radio.get_memory(2).dupe()
+        added.number = 12
+        added.name = "ADDED"
+        radio.set_memory(added)
+        # A change made in the radio after the read belongs in the backup.
+        boot = self.cp.BOOT_LINES[0]
+        serial._put(boot, b"ON THE RADIO".ljust(16, b"\0"))
+        before = dict(serial.memory)
+        with tempfile.TemporaryDirectory() as folder:
+            radio.newchirp_backup_path = os.path.join(folder, "backup.img")
+            radio.sync_out()
+            # Without CHIRP's metadata the app cannot open the file.
+            self.assertIn(radio.MAGIC, Path(
+                radio.newchirp_backup_path).read_bytes())
+            written = dict(serial.memory)
+            self.assertNotEqual(written, before)
+            backup = self.d168(serial)
+            backup.status_fn = None
+            backup.load_mmap(radio.newchirp_backup_path)
+            self.assertEqual(backup.get_memory(1).name, "Channel 1")
+            self.assertTrue(backup.get_memory(12).empty)
+            backup.sync_out()
+        bitmap = self.cp.CHANNEL_BITMAP
+        self.assertEqual(serial.stored(bitmap, 16),
+                         b"".join([before[bitmap]]))
+        first = self.cp.channel_address(0)
+        self.assertEqual(serial.stored(first, 0x40),
+                         b"".join(before[first + n] for n in range(0, 64, 16)))
+        self.assertEqual(serial.stored(boot, 16), before[boot])
+
+    def test_no_backup_means_nothing_is_written(self):
+        serial, radio = self._read()
+        memory = radio.get_memory(1)
+        memory.name = "CHANGED"
+        radio.set_memory(memory)
+        radio.newchirp_backup_path = os.path.join(os.devnull, "backup.img")
+        with self.assertRaisesRegex(self.errors.RadioError,
+                                    "Nothing was written"):
+            radio.sync_out()
+        self.assertEqual(serial.writes, [])
+        self.assertEqual(serial.log[-1], b"END")
 
     def test_an_erased_record_does_not_stop_the_read(self):
         serial = FakeD168Serial()

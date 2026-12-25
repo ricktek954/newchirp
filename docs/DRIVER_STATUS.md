@@ -1097,6 +1097,10 @@ Last updated: 2026-12-17
   Opening a saved image by file name left it empty (the shared D578 base
   reset its image after CHIRP loaded it); fixed. Next: a controlled
   single-channel write and read-back before enabling writes.
+- Backup before writing (2026-12-25): the radio's contents from the fresh
+  pre-write read are saved, for channel and settings writes, and writing the
+  file back reverses the write. Before this, "Undo last write" had nothing to
+  send for this radio. Fake radio only; not yet tried on a radio.
 
 ### AnyTone AT-D878UVII Plus
 

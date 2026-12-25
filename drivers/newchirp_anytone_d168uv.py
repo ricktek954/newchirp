@@ -338,6 +338,9 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
         )
         return prompts
 
+    # Where to save the radio's own contents before a write; set by the caller.
+    newchirp_backup_path = None
+
     def __init__(self, pipe):
         self._baseline = None
         self._legacy = False
@@ -627,14 +630,16 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
             if all(current.blocks.get(a) == target.blocks[a]
                    for a in addresses):
                 addresses = []
+            if addresses and self.newchirp_backup_path:
+                self._save_backup(current, target)
             for position, address in enumerate(addresses, 1):
                 try:
                     self._write(address, target.blocks[address])
                 except (OSError, errors.RadioError) as error:
                     raise errors.RadioError(
                         "Writing stopped part way (%s). Keep the radio on, "
-                        "read it again and check it, or restore your AnyTone "
-                        "CPS backup." % error)
+                        "read it again and check it. %s"
+                        % (error, self._restore_advice()))
                 if position % 32 == 0 or position == len(addresses):
                     self._report("Writing AT-D168UV", position, len(addresses))
         finally:
@@ -649,6 +654,36 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
         image = _CP.read_set(target)
         self._sparse = image
         self._baseline = dict(image.blocks)
+
+    def _save_backup(self, current, target):
+        """Save what the radio holds now, before anything is sent.
+
+        The file records ``target`` as its baseline, so opening it and writing
+        it back reverses exactly this write, also one that stopped part way.
+        """
+        path = self.newchirp_backup_path
+        kept = self._sparse, self._baseline, self._mmap
+        # CHIRP adds the radio's identity only to a name ending in .img.
+        partial = path + ".partial.img"
+        try:
+            self._sparse = _CP.Image(blocks=dict(current.blocks))
+            self._baseline = dict(target.blocks)
+            self.save_mmap(partial)
+            os.chmod(partial, 0o600)
+            os.replace(partial, path)
+        except Exception as error:  # CHIRP raises a plain Exception
+            raise errors.RadioError(
+                "Could not save a backup of the radio (%s). Nothing was "
+                "written." % error)
+        finally:
+            self._sparse, self._baseline, self._mmap = kept
+
+    def _restore_advice(self):
+        if not self.newchirp_backup_path:
+            return "Restore your AnyTone CPS backup if needed."
+        return ("To put the old contents back, open NewChirp's backup %s and "
+                "write it, or restore your AnyTone CPS backup."
+                % self.newchirp_backup_path)
 
     def _verify(self, target, addresses):
         self._reconnect()
@@ -665,8 +700,8 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
         if wrong:
             raise errors.RadioError(
                 "Written, but %i blocks read back differently (first at "
-                "%08X). Read the radio again and check it, or restore your "
-                "AnyTone CPS backup." % (len(wrong), wrong[0]))
+                "%08X). Read the radio again and check it. %s"
+                % (len(wrong), wrong[0], self._restore_advice()))
 
     # Channels
 

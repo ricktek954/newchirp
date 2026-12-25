@@ -163,8 +163,11 @@ owner's CPS export of the same radio state.
 - Not edited: contacts, scan lists, receive group lists, radio ID list
   (except the radio's own call sign and ID), messages, FM presets, roaming,
   repeater offsets, VFOs.
-- Unlike the Linux CPS editor, NewChirp does not save its own backup before
-  writing.
+- Before the first frame of a write, the driver saves what it just read from
+  the radio to the app's write backup (`write-backups`, newest 20 kept). No
+  backup, no write. The file's baseline is what is about to be written, so
+  opening it and writing it (or "Undo last write") reverses that write, also
+  one that stopped part way. Checked against a fake radio only.
 
 ## Physical write test (2026-12-25)
 
