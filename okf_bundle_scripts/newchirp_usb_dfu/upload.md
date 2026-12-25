@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T13:29:19Z"
+timestamp: "2026-12-25T22:39:27Z"
 concept_id: newchirp_usb_dfu/upload
 language: python
 ---
@@ -35,7 +35,7 @@ def _upload(self, block, length, allow_short = False)
 | `allow_short` | `—` | `False` |
 
 ## Source
-Lines 410–416 in `newchirp_usb_dfu.py`
+Lines 420–426 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

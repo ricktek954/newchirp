@@ -196,6 +196,10 @@ class BaofengK67ProRadio(chirp_common.CloneModeRadio,
         rf.valid_name_length = 12
         rf.valid_characters = chirp_common.CHARSET_ASCII
         rf.valid_bands = [(65_000_000, 600_000_000)]
+        # Frequencies are stored in 100 Hz BCD, so 6.25 kHz offsets cannot be
+        # stored; CHIRP's default list (5 kHz and up) also refused 12.5 kHz.
+        rf.has_tuning_step = False
+        rf.valid_tuning_steps = [2.5, 5.0, 10.0, 12.5, 20.0, 25.0, 30.0, 50.0, 100.0]
         return rf
 
     def _read_count(self, count, timeout=2.0):

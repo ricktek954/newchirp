@@ -10,7 +10,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T13:29:19Z"
+timestamp: "2026-12-25T22:39:27Z"
 concept_id: newchirp_usb_dfu/DfuTransport
 language: python
 ---
@@ -23,8 +23,28 @@ ST DfuSe control-transfer transport for the MD-UV380 family.
 
 ST DfuSe control-transfer transport for the MD-UV380 family.
 
+## Methods
+
+- `__init__`
+- `libusb_exit`
+- `_transfer`
+- `_status`
+- `_wait_idle`
+- `_download`
+- `_upload`
+- `command`
+- `program_mode`
+- `identity`
+- `set_address`
+- `erase`
+- `_erase_page`
+- `read`
+- `write`
+- `reboot`
+- `close`
+
 ## Source
-Lines 275–541 in `newchirp_usb_dfu.py`
+Lines 275–551 in `newchirp_usb_dfu.py`
 
 ## Relationships
 
@@ -48,4 +68,3 @@ Lines 275–541 in `newchirp_usb_dfu.py`
 | related | [write](/newchirp_usb_dfu/write.md) |
 | related | [reboot](/newchirp_usb_dfu/reboot.md) |
 | related | [close](/newchirp_usb_dfu/close.md) |
-| called_by | [radio_for](/chirp_bridge/radio_for.md) |

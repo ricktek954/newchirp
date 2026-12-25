@@ -135,6 +135,9 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261221-17dc, fix_committed, normal): Repeater search: names longer than the radio allows blocked the repeater; shorten them instead
 - NewChirp Desktop (#w-20261221-e7cd, fix_committed, normal): Sort the Channel Library by name (renumbering slots)
 - NewChirp Desktop (#w-20261223-4184, open, normal): RepeaterBook copy: truncate long names with a warning instead of disabling the row
+- NewChirp Desktop (#w-20261225-1422, open, normal): Channel editor: fill the standard repeater offset when the frequency changes (2 m 600 kHz, 70 cm 5 MHz)
+- NewChirp Desktop (#w-20261225-4c31, awaiting_user, normal): Import Italian repeater list CSV (ponti-italia, columns QRG;TX, QRG;RX, Call, QTH...)
+- NewChirp Desktop (#w-20261225-c357, open, normal): Repeater search: show distances and radius in miles (imperial option)
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Web Programmer and desktop (#w-20261204-8025, fix_committed, normal): Expert mode: skip write confirmations, with a visible indicator
 - NewChirp Windows desktop (#w-20261223-3931, awaiting_user, normal): Load CHIRP modules on Windows inside an AppContainer sandbox
@@ -179,4 +182,5 @@ close it with `--type promise_kept` (done, user told) or
 - TIDRADIO TD-H3 Plus (#w-20261128-0ea3, awaiting_user, normal): Support request: TIDRADIO TD-H3 Plus
 - TYT TH-8600 (#w-20261222-074d, awaiting_user, normal): TYT TH-8600 support (YouTube request)
 - Wouxun KG-689 (#93, awaiting_user, normal): Legacy KG-689E programming support
+- Wouxun KG-945G (#w-20261225-0bee, awaiting_user, normal): KG-945G not supported; read attempted as KG-935G Plus (no response)
 - Yaesu FT-991 (#w-20261205-0adf, experimental, normal): FT-991 (non-A, CAT ID 0570) live CAT driver

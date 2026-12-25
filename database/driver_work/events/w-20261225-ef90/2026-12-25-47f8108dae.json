@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 22:48:18",
+  "details": "Windows 1.0.100 (UID 1717): COM1 is usually the PC's built-in port, not the cable.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1717",
+  "item": "w-20261225-ef90",
+  "occurred_at": "2026-12-25",
+  "summary": "PROGRAMBFNOR unanswered on COM1 (built-in port)"
+}

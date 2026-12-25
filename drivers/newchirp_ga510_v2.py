@@ -440,6 +440,12 @@ class RadioddityGA510V2(
 ):
     """GA-510 V2 with the exact transport traced from CPS v1.00.36."""
 
+    # Names occupy 11 bytes (10 characters and a NUL). Stock CHIRP caps
+    # them at 8, but a GA-510 V2 programmed by other software held
+    # "Col. Hghts" and "Moundsview" (mailbox UID 1726), so NewChirp
+    # refused names the radio already stores and displays.
+    LENGTH_NAME = 10
+
     @classmethod
     def get_prompts(cls):
         prompts = super().get_prompts()

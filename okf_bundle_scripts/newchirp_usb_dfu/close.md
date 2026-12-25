@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T13:29:19Z"
+timestamp: "2026-12-25T22:39:27Z"
 concept_id: newchirp_usb_dfu/close
 language: python
 ---
@@ -31,7 +31,7 @@ def close(self, reboot = True)
 | `reboot` | `—` | `True` |
 
 ## Source
-Lines 532–541 in `newchirp_usb_dfu.py`
+Lines 542–551 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

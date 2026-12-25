@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-25 22:48:17",
+  "kind": "bug",
+  "manufacturer": "Wouxun",
+  "model": "KG-935G Plus",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1714",
+  "status": "closed",
+  "summary": "1.0.96 (UID 1714); reporter downloaded with Chrome instead (UID 1715). FAQ windows-smartscreen covers it.",
+  "title": "Windows update download flagged as suspicious in Edge",
+  "uid": "w-20261225-c1d4"
+}

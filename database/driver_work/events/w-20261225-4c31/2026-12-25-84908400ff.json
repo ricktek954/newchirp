@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 22:48:01",
+  "details": "Windows 1.0.101: CSV not in CHIRP format. Asked for the file to add its format.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1724",
+  "item": "w-20261225-4c31",
+  "occurred_at": "2026-12-25",
+  "summary": "Import Italian repeater list CSV (ponti-italia, columns QRG;TX, QRG;RX, Call, QTH...)"
+}

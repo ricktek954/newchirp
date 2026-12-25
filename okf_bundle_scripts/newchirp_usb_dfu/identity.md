@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T13:29:19Z"
+timestamp: "2026-12-25T22:39:27Z"
 concept_id: newchirp_usb_dfu/identity
 language: python
 ---
@@ -29,7 +29,7 @@ def identity(self)
 | `self` | `—` | `—` |
 
 ## Source
-Lines 435–440 in `newchirp_usb_dfu.py`
+Lines 445–450 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

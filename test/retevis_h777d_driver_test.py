@@ -244,6 +244,26 @@ class RetevisH777DTest(unittest.TestCase):
         self.assertEqual(bytes(fake.mem[0x20:0x24]), lbcd(462612500))
         self.assertEqual(bytes(fake.mem[0x24:0x28]), lbcd(462612500))
 
+    def test_pmr446_6_25_khz_channel_validates(self):
+        # Mailbox UID 1721: enabling TSQL on PMR446 channel 7 was refused
+        # with "Unable to find a supported tuning step for 446.006250".
+        fake = self._fake()
+        radio = self._read(fake, self.pmr)
+        m = radio.get_memory(3)
+        m.empty = False
+        m.freq = 446006250
+        m.tmode = "TSQL"
+        m.ctone = 88.5
+        self.assertEqual(radio.validate_memory(m), [])
+        radio.set_memory(m)
+        with mock.patch("time.sleep", return_value=None):
+            radio.sync_out()
+        fake.end_session()
+        back = self._read(fake, self.pmr).get_memory(3)
+        self.assertEqual((back.freq, back.tmode, back.ctone),
+                         (446006250, "TSQL", 88.5))
+        self.assertEqual(bytes(fake.mem[0x20:0x24]), lbcd(446006250))
+
     def test_delete_writes_single_ff(self):
         fake = self._fake()
         radio = self._read(fake)

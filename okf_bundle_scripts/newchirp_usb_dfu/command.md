@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T13:29:19Z"
+timestamp: "2026-12-25T22:39:27Z"
 concept_id: newchirp_usb_dfu/command
 language: python
 ---
@@ -31,7 +31,7 @@ def command(self, command)
 | `command` | `—` | `—` |
 
 ## Source
-Lines 418–421 in `newchirp_usb_dfu.py`
+Lines 428–431 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

@@ -162,6 +162,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `github` github:ricktek954/newchirp#35
 - **#w-20261221-edad bug | closed | normal:** AR-5RM: PROGRAMBFNOR unanswered on COM14 (cable/port)
   Source: `email` mailbox:UID 1605
+- **#w-20261225-0b16 bug | awaiting_user | normal:** macOS: only the cable's echo (0x50) to PROGRAMBFNOR; radio silent
+  macOS 1.0.101 (UID 1723), reply in 0.00 s = cable echo. Advised seating the plug fully, radio on, volume up.
+  Source: `email` mailbox:UID 1723
 
 ### 5RX
 
@@ -195,6 +198,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-97fd bug | awaiting_user | normal:** Second write right after a completed write: no answer to PROGRAMBF
   macOS 1.0.80: reads and a 34-channel write OK; 90-channel write ~2 min later got no reply to the start command. Likely radio not ready; asked to power-cycle and retry.
   Source: `email` mailbox:UID 1169
+- **#w-20261225-c92d bug | awaiting_user | normal:** PROGRAMBF answered with single 0xAA; one read in six worked, write failed
+  Windows 1.0.100 COM3 (UID 1716). Intermittent: five reads got 0xAA in 0.14 s, one read succeeded, both writes got 0xAA. Advised power-cycle before each session, reseat plug, close other programs.
+  Source: `email` mailbox:UID 1716
 - **#w-20261216-d04a enhancement | fix_committed | normal:** Import RadioReference.com frequency CSV
   Rejected as not CHIRP format: Frequency Output/Input, Alpha Tag, PL Output/Input Tone, Mode columns.
   Source: `email` mailbox:UID 1487
@@ -255,6 +261,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1610
 - **#w-20261221-68da bug | awaiting_user | normal:** 1.0.99 COM5/COM8 PSEARCH unanswered; open tab is 'Baofeng UV-32 (WaveX)' (possible wrong model)
   Source: `email` mailbox:UID 1616
+- **#w-20261225-a656 bug | closed | normal:** Linux ttyUSB0 denied: user not in dialout group
+  Linux 1.0.100 (UID 1706); reporter fixed it with usermod -aG dialout (UID 1709). Also asked whether baud must be set by hand (no: driver sets it).
+  Source: `email` mailbox:UID 1706
 - **#24 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS. Read: Stock CHIRP driver; receive-only airband accepted. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:48
@@ -382,6 +391,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1447
 - **#w-20261221-4d7d bug | closed | normal:** Asked for CW mode on 2 m; radio is FM-only GMRS (read and write worked on COM9)
   Source: `email` mailbox:UID 1602
+- **#w-20261225-2142 bug | awaiting_user | normal:** First read: PROGRAMGMRS / PROGRAMCOLOR unanswered on COM8
+  Windows 1.0.101 (UID 1728). Cable/port/plug checks advised.
+  Source: `email` mailbox:UID 1728
 - **#32 maintenance | experimental | normal:** Current driver status
   Transport: UV-17-family serial, 115200 8N1. Read: Fixed GMRS frequencies; channels 15-22 retain stored duplex. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:56
@@ -472,6 +484,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261223-72a7 bug | closed | normal:** PMR446 6.25 kHz-offset channels (446.00625 ...) 'no longer show'
   UID 1664 (French): channels at 446.00625/446.01875/... disappear. Driver and app both accept them (6.25 kHz step valid; record stores 10 Hz units, no step). Asked whether they vanish in NewChirp or on the radio, and firmware
   Source: `email` mailbox:UID-1664
+- **#w-20261225-ef90 bug | awaiting_user | normal:** PROGRAMBFNOR unanswered on COM1 (built-in port)
+  Windows 1.0.100 (UID 1717): COM1 is usually the PC's built-in port, not the cable.
+  Source: `email` mailbox:UID 1717
 - **#28 maintenance | experimental | normal:** Current driver status
   Transport: UV-17-family serial, 115200 8N1 + DTR/RTS. Read: OEM-style handshake retry; stock channel decode. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:52
@@ -502,6 +517,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-8ea2 bug | released | normal:** macOS: Prolific PL2303G cable (cu.PL2303G-USBtoUART*) missing from the port list
   macOS 27.3, 1.0.80, PL2303G (067B:23A3) with Prolific's DriverKit driver: the port list stayed empty because only cu.usb/cu.SLAB/cu.wch names were shown.
   Source: `forum` forum topic 56 post 220; mailbox:UID 1152
+- **#w-20261225-824f bug | awaiting_user | normal:** Saving a channel at slot 93 'did nothing'
+  Windows 1.0.101. Attached image already has ch 93 = SEA 16 156.800, and slot 8 saved fine; no error logged. Asked whether SEA 16 is the channel they added and whether it was written to the radio.
+  Source: `email` mailbox:UID 1729
 
 ### UV-82HP
 
@@ -1014,6 +1032,15 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261223-4184 enhancement | open | normal:** RepeaterBook copy: truncate long names with a warning instead of disabling the row
   UID 1675 (UV-5R Mini, macOS): names over the radio's limit gray out the RepeaterBook selection; owner prefers truncation plus a warning
   Source: `email` mailbox:UID-1675
+- **#w-20261225-c357 enhancement | open | normal:** Repeater search: show distances and radius in miles (imperial option)
+  Repeater search shows km only (UID 1732).
+  Source: `email` mailbox:UID 1732
+- **#w-20261225-1422 enhancement | open | normal:** Channel editor: fill the standard repeater offset when the frequency changes (2 m 600 kHz, 70 cm 5 MHz)
+  Requested in UID 1731 so up/down offsets are foolproof.
+  Source: `email` mailbox:UID 1731
+- **#w-20261225-4c31 enhancement | awaiting_user | normal:** Import Italian repeater list CSV (ponti-italia, columns QRG;TX, QRG;RX, Call, QTH...)
+  Windows 1.0.101: CSV not in CHIRP format. Asked for the file to add its format.
+  Source: `email` mailbox:UID 1724
 - **#w-20261217-9490 maintenance | open | normal:** Native C/C++ radio bridge without the Python runtime
   Source: `email` Sent:40
 
@@ -1436,9 +1463,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### GA-510 V2
 
-- **#w-20261224-dfc4 bug | awaiting_user | high:** Read stops: memory map missing block 4 (descriptors 02 24 06 00 00 16)
+- **#w-20261224-dfc4 bug | hardware_tested | high:** Read stops: memory map missing block 4 (descriptors 02 24 06 00 00 16)
   UID 1694, Windows 1.0.100. Driver scanned only pages 1-6 and dropped undecodable descriptors (page shift hazard). CPS v1.00.36 REA: range from memory-size reply, raw markers, 0x00 free, missing block relocated on write.
   Source: `email` INBOX:1694
+- **#w-20261225-c99b bug | fix_committed | normal:** Names capped at 8 characters; radio stores 10 (11-byte field)
+  Windows 1.0.101: read and write worked, but 10-character names (Col. Hghts, Moundsview) were refused. Stock CHIRP GA510v2 LENGTH_NAME=8; image shows 10 chars + NUL. NewChirp V2 class now allows 10.
+  Source: `email` mailbox:UID 1726
 - **#41 maintenance | experimental | normal:** Current driver status
   Transport: OEM CPS v1.00.36, 57,600 8N1, DTR/RTS. Read: Dynamic five-block `0x5000` image, offline-tested. Write: Mapped 64-byte blocks, offline-tested. Settings: Stock V2 decoder. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:65
@@ -1603,6 +1633,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### H777D
 
+- **#w-20261225-789c bug | fix_committed | normal:** PMR446 446.00625 refused: 'Unable to find a supported tuning step' (driver used CHIRP default 5 kHz+ steps)
+  Windows 1.0.101: enabling TSQL on PMR ch 7 refused the write. Driver left valid_tuning_steps at CHIRP's default (5,10,15... kHz). Same gap in 10 other NewChirp drivers storing 10 Hz/1 Hz units; all given 2.5/6.25/12.5 kHz steps (K67 Pro: 12.5 only, 100 Hz BCD).
+  Source: `email` mailbox:UID 1721
 - **#w-20261224-ba01 new_driver | released | normal:** Retevis H777D support request
   Requested in a YouTube comment on the NewChirp channel. Not in the pinned CHIRP catalog (H777, H777 Plus, H777S, H777H are). Need the radio's label/frequency range and Retevis's H777D CPS to check whether it matches an existing H777-family protocol.
   Source: `youtube` 
@@ -1748,6 +1781,15 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261216-255f bug | fix_committed | normal:** Read stops on channel 90: '476.5' is not a valid rtone (damaged record)
   TD-H3-HAM, Windows 1.0.94. Channel 90 record lost a byte after RX: TX freq 002526FF, TX tone FF46.
   Source: `email` mailbox:UID 1485
+- **#w-20261225-9bc2 bug | awaiting_user | normal:** Windows COM6: 7-byte write never left the PC in 20 s (Bluetooth or cable driver)
+  Windows 1.0.101 (UID 1725). Write blocked at the OS: likely an outgoing Bluetooth COM port or a stalled cable driver. Advised the cable's own COM port and driver check.
+  Source: `email` mailbox:UID 1725
+
+### TD-H3 (nicFW, user module)
+
+- **#w-20261225-6602 bug | awaiting_user | normal:** User-loaded TH3NicFw module: channels 188-198 'index out of range' (image 0x1780 bytes)
+  Linux 1.0.100. Model comes from a third-party CHIRP module (rclass TH3NicFw), not a NewChirp driver. Saved image is 6016 bytes = VFO + 187 channels; higher channels lie past the end. Asked for the module file.
+  Source: `email` mailbox:UID 1712
 
 ### TD-H3 family
 
@@ -1837,6 +1879,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261223-6500 bug | fix_committed | high:** Windows: 'libusb 1.0 runtime was not found' (build shipped without libusb-1.0.dll)
   Windows 1.0.99 MD-UV380 read fails before USB access (UID 1658). bundle_windows_runtime.sh copied libusb-1.0.dll only if present; now it stops the build without it, and the Windows error names the missing DLL. Open question: Windows may also need a WinUSB driver bound to 0483:DF11 (TYT CPS installs the ST DFU driver)
   Source: `email` mailbox:UID-1658
+- **#w-20261225-e22f bug | fix_committed | normal:** Windows 1.0.101 COM4 chosen: 'DFU interface (0483:df11) was not found'
+  Same reporter as UID 1658; libusb now loads. Port COM4 means a serial K-plug cable; the MD-UV380 programs only over TYT's USB cable (STM32 DFU device). Not-found message now says so when a COM port was chosen.
+  Source: `email` mailbox:UID 1722
 - **#36 maintenance | experimental | normal:** Current driver status
   Transport: ST DfuSe USB 0483:DF11 + libusb. Read: 3000 channels + zones. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:60
@@ -1942,6 +1987,15 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261214-8d70 bug | fix_committed | normal:** CSV power in watts ignored: new channels written Low, existing kept old power
   macOS 1.0.93. Bridge apply_json matched power only by exact level label (L/M/H); numeric watts never matched, so mem.power stayed as the slot had it and the KG-935G driver defaults None to Low. Now matches label, case-insensitive word/prefix, and watts to the nearest level (in dBm); an unknown value is listed as an adjusted channel with the radio's levels.
   Source: `email` mailbox:UID1471
+- **#w-20261225-c1d4 bug | closed | normal:** Windows update download flagged as suspicious in Edge
+  1.0.96 (UID 1714); reporter downloaded with Chrome instead (UID 1715). FAQ windows-smartscreen covers it.
+  Source: `email` mailbox:UID 1714
+
+### KG-945G
+
+- **#w-20261225-0bee new_driver | awaiting_user | normal:** KG-945G not supported; read attempted as KG-935G Plus (no response)
+  macOS 1.0.100. No CHIRP or NewChirp KG-945G driver. Asked them to confirm the model and share the Wouxun software version they use.
+  Source: `email` mailbox:UID 1713
 
 ### KG-Q10H
 

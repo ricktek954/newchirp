@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-25 22:48:01",
+  "kind": "enhancement",
+  "manufacturer": "NewChirp",
+  "model": "Desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1724",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.101: CSV not in CHIRP format. Asked for the file to add its format.",
+  "title": "Import Italian repeater list CSV (ponti-italia, columns QRG;TX, QRG;RX, Call, QTH...)",
+  "uid": "w-20261225-4c31"
+}

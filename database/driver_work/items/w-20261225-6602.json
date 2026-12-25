@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-25 22:47:59",
+  "kind": "bug",
+  "manufacturer": "TIDRADIO",
+  "model": "TD-H3 (nicFW, user module)",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1712",
+  "status": "awaiting_user",
+  "summary": "Linux 1.0.100. Model comes from a third-party CHIRP module (rclass TH3NicFw), not a NewChirp driver. Saved image is 6016 bytes = VFO + 187 channels; higher channels lie past the end. Asked for the module file.",
+  "title": "User-loaded TH3NicFw module: channels 188-198 'index out of range' (image 0x1780 bytes)",
+  "uid": "w-20261225-6602"
+}

@@ -326,39 +326,32 @@
         "newchirp_mass_storage"
       ]
     },
-    "newchirp_usb_dfu.py": {
-      "path": "newchirp_usb_dfu.py",
-      "mtime_ns": 1798032559991636208,
-      "hash": "10a9b5cb4621216c98d9b6d63ed415f018f730f808ff875957648a7693f9d788",
+    "newchirp_win_sandbox.py": {
+      "path": "newchirp_win_sandbox.py",
+      "mtime_ns": 1798052282509122941,
+      "hash": "86e085fb4c45272e3209d16976ccb0c56e019d64ce1f38e84f3cc403441dd045",
       "concept_ids": [
-        "newchirp_usb_dfu/DeviceDescriptor",
-        "newchirp_usb_dfu/DfuError",
-        "newchirp_usb_dfu/DfuTransport",
-        "newchirp_usb_dfu/bind_library",
-        "newchirp_usb_dfu/candidate_libraries",
-        "newchirp_usb_dfu/close",
-        "newchirp_usb_dfu/command",
-        "newchirp_usb_dfu/devices",
-        "newchirp_usb_dfu/download",
-        "newchirp_usb_dfu/erase",
-        "newchirp_usb_dfu/erase_page",
-        "newchirp_usb_dfu/error_text",
-        "newchirp_usb_dfu/identity",
-        "newchirp_usb_dfu/init",
-        "newchirp_usb_dfu/libusb_exit",
-        "newchirp_usb_dfu/list_devices",
-        "newchirp_usb_dfu/load_library",
-        "newchirp_usb_dfu/program_mode",
-        "newchirp_usb_dfu/read",
-        "newchirp_usb_dfu/reboot",
-        "newchirp_usb_dfu/select_device",
-        "newchirp_usb_dfu/set_address",
-        "newchirp_usb_dfu/status",
-        "newchirp_usb_dfu/transfer",
-        "newchirp_usb_dfu/upload",
-        "newchirp_usb_dfu/wait_idle",
-        "newchirp_usb_dfu/write",
-        "newchirp_usb_dfu"
+        "newchirp_win_sandbox/SandboxError",
+        "newchirp_win_sandbox/child_environment",
+        "newchirp_win_sandbox/container_sid",
+        "newchirp_win_sandbox/dacl_allows",
+        "newchirp_win_sandbox/environment_block",
+        "newchirp_win_sandbox/exposes_profile",
+        "newchirp_win_sandbox/grant",
+        "newchirp_win_sandbox/icacls",
+        "newchirp_win_sandbox/inheritable",
+        "newchirp_win_sandbox/job",
+        "newchirp_win_sandbox/main",
+        "newchirp_win_sandbox/open_port",
+        "newchirp_win_sandbox/parse_arguments",
+        "newchirp_win_sandbox/revoke",
+        "newchirp_win_sandbox/run_sandboxed",
+        "newchirp_win_sandbox/safe_serial_port",
+        "newchirp_win_sandbox/safe_windows_path",
+        "newchirp_win_sandbox/self_test",
+        "newchirp_win_sandbox/sid_string",
+        "newchirp_win_sandbox/win32",
+        "newchirp_win_sandbox"
       ]
     },
     "upstream_review.py": {
@@ -389,32 +382,39 @@
         "upstream_review"
       ]
     },
-    "newchirp_win_sandbox.py": {
-      "path": "newchirp_win_sandbox.py",
-      "mtime_ns": 1798052282509122941,
-      "hash": "86e085fb4c45272e3209d16976ccb0c56e019d64ce1f38e84f3cc403441dd045",
+    "newchirp_usb_dfu.py": {
+      "path": "newchirp_usb_dfu.py",
+      "mtime_ns": 1798238367883159587,
+      "hash": "de8af5c7b8feb1f9f08a38d01d023eb49d1d6e4474935b0e146538cab8e99499",
       "concept_ids": [
-        "newchirp_win_sandbox",
-        "newchirp_win_sandbox/safe_windows_path",
-        "newchirp_win_sandbox/safe_serial_port",
-        "newchirp_win_sandbox/exposes_profile",
-        "newchirp_win_sandbox/child_environment",
-        "newchirp_win_sandbox/environment_block",
-        "newchirp_win_sandbox/parse_arguments",
-        "newchirp_win_sandbox/win32",
-        "newchirp_win_sandbox/container_sid",
-        "newchirp_win_sandbox/sid_string",
-        "newchirp_win_sandbox/dacl_allows",
-        "newchirp_win_sandbox/icacls",
-        "newchirp_win_sandbox/grant",
-        "newchirp_win_sandbox/revoke",
-        "newchirp_win_sandbox/open_port",
-        "newchirp_win_sandbox/inheritable",
-        "newchirp_win_sandbox/job",
-        "newchirp_win_sandbox/run_sandboxed",
-        "newchirp_win_sandbox/self_test",
-        "newchirp_win_sandbox/main",
-        "newchirp_win_sandbox/SandboxError"
+        "newchirp_usb_dfu",
+        "newchirp_usb_dfu/init",
+        "newchirp_usb_dfu/candidate_libraries",
+        "newchirp_usb_dfu/load_library",
+        "newchirp_usb_dfu/bind_library",
+        "newchirp_usb_dfu/error_text",
+        "newchirp_usb_dfu/devices",
+        "newchirp_usb_dfu/list_devices",
+        "newchirp_usb_dfu/select_device",
+        "newchirp_usb_dfu/libusb_exit",
+        "newchirp_usb_dfu/transfer",
+        "newchirp_usb_dfu/status",
+        "newchirp_usb_dfu/wait_idle",
+        "newchirp_usb_dfu/download",
+        "newchirp_usb_dfu/upload",
+        "newchirp_usb_dfu/command",
+        "newchirp_usb_dfu/program_mode",
+        "newchirp_usb_dfu/identity",
+        "newchirp_usb_dfu/set_address",
+        "newchirp_usb_dfu/erase",
+        "newchirp_usb_dfu/erase_page",
+        "newchirp_usb_dfu/read",
+        "newchirp_usb_dfu/write",
+        "newchirp_usb_dfu/reboot",
+        "newchirp_usb_dfu/close",
+        "newchirp_usb_dfu/DfuError",
+        "newchirp_usb_dfu/DeviceDescriptor",
+        "newchirp_usb_dfu/DfuTransport"
       ]
     },
     "newchirp_usb_hid.py": {
@@ -1534,7 +1534,7 @@
       "type": "Class",
       "resource": "newchirp_usb_dfu.py",
       "render_hash": "stale",
-      "edge_hash": "76b8aa6309f1bdf0f78eb3463e38a87b8e9ebb8eec8733abe3eb0781a6a84c05",
+      "edge_hash": "fa4b02d7785d37a18f4bef893d65ab7cd41a2fd8f82e7fb94a7f0150e4819d40",
       "enriched": false
     },
     "chirp_bridge/live_models_by_vendor": {
@@ -3226,5 +3226,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-23T18:58:03Z"
+  "generated_at": "2026-12-25T22:49:08Z"
 }
