@@ -1507,7 +1507,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### RT-1000 Pro
 
-- **#w-20261225-2d84 new_driver | fix_committed | normal:** Radtel RT-1000 Pro driver from the Radtel CPS
+- **#w-20261225-2d84 new_driver | awaiting_user | normal:** Radtel RT-1000 Pro driver from the Radtel CPS
   Forum user loads a third-party GPL CHIRP module (github RevEngOps/CHIRP-Radtel-RT-1000-Pro-Plugin @d8787d3e, 2026-07-03, lightly tested). Build a NewChirp driver with the Radtel CPS as the oracle; use the GPL module only as a cross-check.
   Source: `forum` forum:topic/111
 
