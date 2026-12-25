@@ -100,8 +100,20 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `forum:topic/111`
 - **2026-12-23** Quansheng UV-K10 Pro (#w-20261223-023b, enhancement, open): Told reporter F4HWN v8 support for the UV-K10 Pro is on the list (UIDs 1660/1671)
   Ref: `mail:<179803762992.85696.6410249620555477393@newchirp.net>`
+- **2026-12-25** NewChirp Desktop (#w-20261225-c357, enhancement, open): Told reporter miles in repeater search is on the list
+  Ref: `mail:<179823910940.522756.2423807797440815252@newchirp.net>`
+- **2026-12-25** NewChirp Desktop (#w-20261225-1422, enhancement, open): Told reporter automatic standard repeater offset is on the list
+  Ref: `mail:<179823910940.522756.2423807797440815252@newchirp.net>`
+- **2026-12-25** NewChirp Desktop (#w-20261225-4c31, enhancement, awaiting_user): Told reporter we will look at adding the ponti-italia CSV format once they send the file
+  Ref: `mail:<179823910888.522756.15053077709024840475@newchirp.net>`
+- **2026-12-25** Radioddity GA-510 V2 (#w-20261225-c99b, bug, fix_committed): Told reporter the GA-510 V2 10-character name fix is in the next update
+  Ref: `mail:<179823910913.522756.5795465482823368577@newchirp.net>`
 - **2026-12-25** Radtel RT-1000 Pro (#w-20261225-2d84, new_driver, awaiting_user): Forum reply: RT-1000 Pro reads in the Web Programmer now; built-in desktop driver in the next update; writing after an owner's read settles the skip bit
   Ref: `forum:topic/111`
+- **2026-12-25** Retevis H777D (#w-20261225-789c, bug, fix_committed): Told reporter the H777D 6.25 kHz fix is in the next NewChirp update
+  Ref: `mail:<179823910848.522756.6099149811197152249@newchirp.net>`
+- **2026-12-25** Wouxun KG-945G (#w-20261225-0bee, new_driver, awaiting_user): Told reporter the KG-945G is on the list of radios to support; will tell them when there is something to test
+  Ref: `mail:<179823910799.522756.12042321744090936436@newchirp.net>`
 
 ## Requested radios and features
 
