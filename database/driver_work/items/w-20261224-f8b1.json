@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "INBOX:1679",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "UID 1679: D500 answered the KT-5000 magic; CHIRP needs WP9114. Zastone D500 CPS V1 = QYT KT5500 rebuild accepting any ident ending 0x55. Read-only ZastoneD500 (Metis subclass) + Web Programmer profile.",
   "title": "Zastone D500 support (KT-5000 identification refused)",
   "uid": "w-20261224-f8b1"

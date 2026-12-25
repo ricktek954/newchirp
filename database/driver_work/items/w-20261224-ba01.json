@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "youtube",
   "source_ref": "",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "Requested in a YouTube comment on the NewChirp channel. Not in the pinned CHIRP catalog (H777, H777 Plus, H777S, H777H are). Need the radio's label/frequency range and Retevis's H777D CPS to check whether it matches an existing H777-family protocol.",
   "title": "Retevis H777D support request",
   "uid": "w-20261224-ba01"
