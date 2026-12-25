@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-25 15:27:51",
+  "details": "Desktop app, commit 90f29123c: read, renamed channel 1, wrote, confirmed by a separate full read, then Undo last write. Full read afterwards: no byte different from the one before the test.",
+  "item": "w-20261205-b3b9",
+  "result": "pass",
+  "tested_at": "2026-12-25",
+  "tester": "maintainer"
+}

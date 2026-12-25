@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 14:04:41",
+  "details": "",
+  "event_type": "test",
+  "external_ref": "",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-25",
+  "summary": "Vendor CPS V1.07 read the NewChirp-written memory (fake radio): 642 channels (16 fields) and 42 zones match; its write-back changed none of the bytes NewChirp had changed. It also read the real radio: channels and zones match. No vendor write to the radio."
+}

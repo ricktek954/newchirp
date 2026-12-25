@@ -1,13 +1,37 @@
 # AnyTone AT-D168UV protocol notes
 
-Last updated: 2026-12-17
+Last updated: 2026-12-25
 
 ## Status
 
-`drivers/newchirp_anytone_d168uv.py` reads conventional channels and zones
-and has an experimental, controlled channel write. A physical read of a
-factory-reset radio matched the owner's CPS v1.07 export on 8 channels
-(mailbox UIDs 1488/1491). The write has not yet been run on a radio.
+`drivers/newchirp_anytone_d168uv.py` reads the whole codeplug and writes
+channels (add, edit, delete), zones and radio settings. The write is
+experimental: checked on one radio (see "Physical write test"). A physical
+read of a factory-reset radio matched the owner's CPS v1.07 export on 8
+channels (mailbox UIDs 1488/1491). On 2026-12-25 the current driver read a
+maintainer radio (firmware V100; 571 channels, 39 zones, 75 talk groups),
+read-only, and re-encoding every channel and setting changed no byte.
+
+## Linux CPS source
+
+The layout and write method come from the D168UV Linux CPS
+(`anytone-atd168uv-cps`, branch `master`, commit
+`3736ef4`, GPL-3.0-or-later), worked out by
+watching the vendor CPS 1.07 talk to an emulated radio.
+`drivers/newchirp_anytone_d168uv_codeplug.py` holds its functions, copied
+unchanged except that `read_everything()` fetches records without decoding
+them. Do not edit the layout there by hand; change it in the CPS repository
+and copy it again. `drivers/newchirp_anytone_d168uv_aprs.py` is a copy of its
+`d168aprs.py`. The CPS repository records its own evidence in
+`docs/D168UV_PROTOCOL.md`: among it, a 2026-12-25 round trip through the
+vendor CPS wrote 11,062 blocks, all present in the editor's data, with
+channel and zone records identical.
+
+Per that repository, its editor has written a real radio successfully for:
+renaming a channel, adding and deleting one channel and one zone, and
+setting the call sign and DMR ID. Contacts, lists, further channel options
+and radio settings were checked only against an emulated radio and the
+vendor CPS.
 
 ## Evidence
 
@@ -105,32 +129,88 @@ owner's CPS export of the same radio state.
 | 0x1C | RX group-list index |
 | 0x20 | RX color code (the TX color code is extension byte 3) |
 | 0x21 | bit 0 time slot |
-| 0x22 | bit 3 DMR CRC ignore (D168UV, QDMR) |
+| 0x22 | bit 3 DMR CRC ignore according to QDMR; not used by NewChirp (see 0x34) |
+| 0x34 | bit 7 DMR CRC ignore: what the vendor CPS 1.07 changes; which byte the firmware reads is untested |
 | 0x23-0x32 | name, 16 ASCII, NUL padded |
 | 0x3F | D168-only value 13 (CPS column `DisturFreq`), preserved |
 
-## NewChirp write policy
+## NewChirp image and write policy
 
-- Writes only the 64-byte records of channels already set in the radio's
-  channel bitmap, in the same "W" frames as the CPS. The channel bitmap,
-  extension records, zones, zone A/B table, scan lists, contacts and
-  settings are not written.
-- After PROGRAM/identity and before the first write frame, the radio's
-  channel bitmap is read again; any difference from the image stops the
-  write with nothing written.
-- A record that the user did not change is written back unchanged; within
-  an edited record only the changed field groups (frequency/duplex, mode,
-  power, tones, name, contact, RX group, slot, RX only, talkaround) are
-  re-encoded. Mixed A+D channels keep their type unless the user changes
-  between analog and DMR.
-- Adding a channel, deleting one, editing zones and changing the color code
-  are refused (the CPS writes the extension record, zone references or the
-  TX color code for those). The first write frame that is not acknowledged
-  with 06 stops the write; frames are not retried.
+- The image holds every block the CPS reads, both as read and as edited.
+  Images from NewChirp 1.0.86-1.0.99 (channels and zones only) still open
+  but cannot be written.
+- A write does nothing when nothing changed. Otherwise it reads the codeplug
+  again and refuses, with nothing written, if the channel or zone bitmap
+  differs from the one read earlier, or a byte changed here was also changed
+  in the radio.
+- Only the changed bytes are applied to the fresh read, then the CPS write
+  set is sent (as the Linux CPS editor does), one acknowledged frame at a
+  time, with no frame retries. The radio restarts; NewChirp reconnects and
+  reads the written blocks back.
+- A new channel is a copy of the first channel and its extension record with
+  the options reset. Deleting removes the channel from zones and scan lists;
+  it is refused for the last channel or if a scan list would be empty. A
+  zone left without channels is removed; settings that named it are
+  repointed.
+- APRS (station, beacon, analog transmit, frequencies, fixed points, digital
+  reports) is shown under Settings; only changed fields are written. The
+  vendor CPS has read every field back except the fixed location beacon
+  (`0x02501477`, shared with the satellite location; unresolved there).
+  Never written to a real radio, and whether the firmware acts on it is not
+  known. A report channel of 4000 or above shows as "Current channel"
+  (the maintainer radio holds 4000).
+- A channel changed to digital only is set to 12.5 kHz.
+- Not edited: contacts, scan lists, receive group lists, radio ID list
+  (except the radio's own call sign and ID), messages, FM presets, roaming,
+  repeater offsets, VFOs.
+- Before the first frame of a write, the driver saves what it just read from
+  the radio to the app's write backup (`write-backups`, newest 20 kept). No
+  backup, no write. Writing that file back (or "Undo last write") writes the
+  whole saved snapshot, not only the differences, because **the radio erases
+  records that a write does not send again**: after a channel is deleted its
+  record reads `FF`. A restore that patched only the differences left a
+  restored channel erased (maintainer radio, 2026-12-25; repaired from the
+  backup). A restore therefore does not check for changes made in the radio.
+- Restore checked on the maintainer radio, each compared by a full read with a
+  backup taken before (0 bytes different): a rename plus Undo in the app; a
+  rename, a deleted and an added channel and a new zone; and a settings write
+  (the last two through the bridge commands). A write cut off part way has only
+  been tried on an erasing fake radio (every cut point of an edit to a copy of
+  the codeplug).
+
+## Physical write test (2026-12-25)
+
+Maintainer radio, firmware V100, through the app's bridge commands, each
+result compared byte for byte by a separate full read with the Linux CPS
+code against a backup taken first:
+
+- Renamed a channel, changed its TX color code, added a channel and a zone,
+  changed power-on text line 2 and the APRS comment text. Only those bytes
+  and the two bitmaps changed.
+- Reverting (which deletes the added channel and zone) left nothing different
+  from the backup in what a read covers.
+- The first run showed that a new channel lost its option fields (PTT
+  prohibit, color code): the bridge dropped extras for an empty slot. Fixed
+  with `NEWCHIRP_NEW_CHANNEL_EXTRAS`, then rewritten and read back correctly.
+
+Power-cycle check, same day: the changes were written again, the owner
+switched the radio off and on, and a full read differed in no byte from what
+had been written. The original values were then restored; only three unused
+bytes after the APRS comment differ (the radio had set them to FF, NewChirp
+writes 00).
+
+Vendor CPS V1.07 check, same day: it read the memory saved after the power
+cycle (served by a fake radio, with the rest of the talk group index added from
+the radio), and its export matched NewChirp's decoding in 16 fields of all 642
+channels and in all 42 zones. The added channel, zone, APRS comment, power-on
+text and talk groups were shown. Writing that codeplug back to the fake radio
+changed none of the 711 bytes NewChirp had changed. It also read the real radio
+(values restored by then): 641 channels and 41 zones matched. Nothing was
+written to the radio with the vendor CPS.
+
+Not checked: how the radio behaves with the written channels.
 
 ## Remaining validation
 
-1. Owner: CPS backup, NewChirp read, one channel name/frequency change,
-   write, power cycle, NewChirp read and CPS read compared.
-2. After that, add channel creation (with the extension record) and zone
-   writes using the CPS regions above.
+1. Check a written codeplug on the radio's display and on the air.
+2. Frequency and tone edits, further settings and APRS behaviour on a radio.

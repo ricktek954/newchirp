@@ -2480,9 +2480,19 @@ def prepare_upload_channels(radio, items, progress_callback=None):
                 location = None
 
         if location is not None:
+            created = False
+            written_before = written
             try:
                 dropped_extras = []
                 power_notes = []
+                # An empty slot lists no extra fields, so the incoming ones
+                # would be lost. A driver that asks gets the channel created
+                # from its basic fields first.
+                if (mem.empty and item.get("extras")
+                        and getattr(radio, "NEWCHIRP_NEW_CHANNEL_EXTRAS",
+                                    False)):
+                    mem = memory_with_new_extras(radio, location, item)
+                    created = True
                 try:
                     locked_fields = apply_json(
                         radio, mem, item, notes=power_notes)
@@ -2576,6 +2586,8 @@ def prepare_upload_channels(radio, items, progress_callback=None):
                     "Could not prepare channel %s (%s): %s"
                     % (location, filtered_name, exc)
                 ) from exc
+            if created and written == written_before:
+                radio.erase_memory(location)  # skipped: leave the slot empty
 
         if progress_callback is not None:
             progress_callback(index, len(items))
@@ -4093,6 +4105,7 @@ def main():
             command.add_argument("--channels", required=True)
             command.add_argument("--cleared", default="")
             command.add_argument("--mappings")
+            command.add_argument("--backup")
     read_settings = sub.add_parser("read-settings")
     read_settings.add_argument("--model", required=True)
     settings_source = read_settings.add_mutually_exclusive_group(required=True)
@@ -4103,6 +4116,7 @@ def main():
     write_settings.add_argument("--port", required=True)
     write_settings.add_argument("--image", required=True)
     write_settings.add_argument("--settings", required=True)
+    write_settings.add_argument("--backup")
     args = parser.parse_args()
     try:
         directory = load_chirp(
@@ -4282,6 +4296,10 @@ def main():
                 else None
             ),
         )
+        if is_write and hasattr(radio, "newchirp_backup_path"):
+            # The driver saves the radio's own contents here before writing.
+            radio.newchirp_backup_path = (
+                args.backup or args.image + ".before-write.img")
         try:
             if args.command == "download":
                 emit_read_ready(radio)

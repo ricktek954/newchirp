@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 11:43:39",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "cps:3736ef4",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-25",
+  "summary": "Wired CPS master 3736ef4: APRS settings, digital channels forced to 12.5K, digital/analog-only notes on channel options; offline tests and read-only re-encode on maintainer radio"
+}

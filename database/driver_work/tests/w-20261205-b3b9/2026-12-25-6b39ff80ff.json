@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-25 13:40:21",
+  "details": "V100: full read; channel rename, TX color code, added channel and zone, power-on text and APRS comment written, radio switched off and on, read back with the Linux CPS code with no byte changed; then restored. Desktop build of anytone-d168uv 808ca7c19.",
+  "item": "w-20261205-b3b9",
+  "result": "pass",
+  "tested_at": "2026-12-25",
+  "tester": "maintainer"
+}

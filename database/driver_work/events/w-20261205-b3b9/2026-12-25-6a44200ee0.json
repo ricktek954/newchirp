@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 12:52:06",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-25",
+  "summary": "New channels lost their option fields on upload (empty slot lists no extras); bridge now creates the channel first for drivers that ask (NEWCHIRP_NEW_CHANNEL_EXTRAS)"
+}

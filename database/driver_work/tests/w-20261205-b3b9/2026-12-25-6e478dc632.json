@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-25 16:20:18",
+  "details": "Restore after rename + deleted channel + added channel + new zone, and after a settings write, through the bridge commands: full reads differed in 0 bytes from the backup taken first. Interrupted writes not tried on a radio.",
+  "item": "w-20261205-b3b9",
+  "result": "pass",
+  "tested_at": "2026-12-25",
+  "tester": "maintainer"
+}

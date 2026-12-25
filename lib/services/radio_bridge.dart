@@ -928,6 +928,7 @@ class RadioBridge {
     required List<int> cleared,
     List<RadioMappingModel>? mappings,
     int? zone,
+    String? backupPath,
     void Function(RadioProgress)? onProgress,
   }) async {
     final temp = File(
@@ -962,6 +963,7 @@ class RadioBridge {
         '--cleared',
         cleared.join(','),
         if (mappingFile != null) ...['--mappings', mappingFile.path],
+        if (backupPath != null) ...['--backup', backupPath],
       ], onProgress: onProgress);
       final skipped = (data['skipped'] as List? ?? const [])
           .map((entry) => (entry as Map).cast<String, dynamic>())
@@ -1011,6 +1013,7 @@ class RadioBridge {
     required String port,
     required String imagePath,
     required List<Map<String, Object?>> changes,
+    String? backupPath,
     void Function(RadioProgress)? onProgress,
   }) async {
     final temp = File(
@@ -1029,6 +1032,7 @@ class RadioBridge {
         imagePath,
         '--settings',
         temp.path,
+        if (backupPath != null) ...['--backup', backupPath],
       ], onProgress: onProgress);
     } finally {
       if (await temp.exists()) await temp.delete();
