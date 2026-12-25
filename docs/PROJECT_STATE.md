@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,6 +8,29 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.101` is live from source commit `46487997e`. Since `1.0.100`
+  it adds the Open UV-5R Mini firmware profile (hardware-confirmed on the
+  maintainer's radio); graduates the Abbree AR-8118 after owner hardware
+  confirmation (UID 1688); adds the experimental Retevis H777D / H777D PMR;
+  drops trailing spaces from Ferrite names; makes GA-510 V2 scan the page
+  range the radio reports and relocate a missing block on write; and adds the
+  read-only Zastone D500. Verification: analyzer clean; all 322 Flutter tests
+  passed in a full serial run with the bundled Python 3.13 runtime; 1269
+  bundled Python tests passed with six fixture-dependent skips; Ubuntu 20.04
+  ABI maximum GLIBC `2.18`; the bundle-driver gate loaded 689 models across
+  77 vendors with zero problems and preserved all 100 NewChirp IDs; all four
+  packages embed version `1.0.101` and CHIRP `f28d9202`, contain Python
+  `3.13.15`, `libusb-1.0.so.0`, 108 driver modules in the dedicated folder,
+  no NewChirp modules under `chirp/drivers`, no bytecode caches, and no
+  GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests
+  passed; local, server, and public SHA-256 values matched; production
+  secrets passed before and after upload; all public downloads returned HTTP
+  200; and the Linux platform manifest reports `1.0.101`. Package SHA-256
+  values:
+  `6566877e05d058dd30844d16fb99a5c4821710cb23a20557abee75c0c25a0311`,
+  `07ad7bc079d7c7614709576a34fd343ed3c2ee189778c83ca331fdc4ca0a5b7b`,
+  `c2a31d79c32592e0424a559ebfac8a5e04a4cba08fc9ec5a47692b825ee4c95d`,
+  and `6ba0481b65f0b6b36a3c79c10674eb6aa2c7f8caf6b48013d901e1aee779f72c`.
 - Linux `1.0.100` is live from source commit `f5699c728`. Since `1.0.99`
   it adds the experimental TYT TH-8600 driver; channel sorting by name or
   frequency; IC-41S scan groups, UV-K10 Pro 6.25 kHz, and NFM defaults for
@@ -2961,6 +2984,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.101` artifact source commit: `46487997e`
 - Linux `1.0.100` artifact source commit: `f5699c728`
 - Linux `1.0.99` artifact source commit: `17d49a380`
 - Linux `1.0.98` artifact source commit: `47efc2bb4`
@@ -2994,8 +3018,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.100+100` (macOS `1.0.100`; Windows
-  `1.0.99`; Linux `1.0.100`)
+- Checked-out source version: `1.0.101+101` (macOS `1.0.101`; Windows
+  `1.0.101`; Linux `1.0.101`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -3009,9 +3033,9 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.100 |
-| Windows | 1.0.99 |
-| Linux | 1.0.100 |
+| macOS | 1.0.101 |
+| Windows | 1.0.101 |
+| Linux | 1.0.101 |
 
 Windows `1.0.99` artifact:
 
