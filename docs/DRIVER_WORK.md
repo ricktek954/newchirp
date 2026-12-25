@@ -17,7 +17,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261223-cf1f enhancement | open | normal:** AR-8118 radio settings page
   Owner asked for a settings tab like the UV-5R's (UID 1655). Driver exposes channels only (has_settings False); settings live at 0xB000+ per docs/ABBREE_AR8118_PROTOCOL.md
   Source: `email` mailbox:UID-1655
-- **#w-20261126-044a new_driver | hardware_tested | normal:** Support request: Abbree AR8118
+- **#w-20261126-044a new_driver | released | normal:** Support request: Abbree AR8118
   Requested via a Baofeng 5RM bug report (no other details). Not in CHIRP (Abbree AR-518/AR-63/AR-730/AR-869 are) and no public CPS found. Asked for label photo/FCC ID, firmware, and the programming software that came with it.
   Source: `email` mailbox:UID 1035
 
@@ -430,7 +430,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-5R Mini (Open UV-5R Mini firmware)
 
-- **#w-20261224-6b61 new_driver | hardware_tested | normal:** Baofeng UV-5R Mini on Open UV-5R Mini firmware (channels + MMZ1 zones)
+- **#w-20261224-6b61 new_driver | released | normal:** Baofeng UV-5R Mini on Open UV-5R Mini firmware (channels + MMZ1 zones)
   User asked for support of the Open UV-5R Mini replacement firmware (github.com/MegaTheLEGEND/Open-UV5R-Mini, v1.0.26). Profile built from program.c/zones.c source: stock UV-5R Mini protocol plus the 0xC000 zone sector, gated on the M reply '5RMINI  +L'.
   Source: `user` 
 
@@ -1568,7 +1568,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1476
 - **#w-20261219-3b8f bug | awaiting_user | high:** Stock write reported completed but the radio kept none of the channels; no read-back
   Source: `mailbox` UID 1579
-- **#w-20261224-bb81 bug | fix_committed | normal:** Ferrite write stops: name: no trailing space
+- **#w-20261224-bb81 bug | released | normal:** Ferrite write stops: name: no trailing space
   Ferrite (LINK-41.4) refuses a channel name ending in a space; a write stopped at channel 13 after 7 of 21 changes. clean_name did not strip trailing spaces.
   Source: `email` INBOX:1700
 - **#w-20261224-26e3 bug | awaiting_user | normal:** Ferrite 0.9.17: no answer to wake bytes or HELLO (1.0.99, COM3)
@@ -1597,7 +1597,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### H777D
 
-- **#w-20261224-ba01 new_driver | fix_committed | normal:** Retevis H777D support request
+- **#w-20261224-ba01 new_driver | released | normal:** Retevis H777D support request
   Requested in a YouTube comment on the NewChirp channel. Not in the pinned CHIRP catalog (H777, H777 Plus, H777S, H777H are). Need the radio's label/frequency range and Retevis's H777D CPS to check whether it matches an existing H777-family protocol.
   Source: `youtube` 
 
@@ -2169,6 +2169,6 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### D500
 
-- **#w-20261224-f8b1 new_driver | fix_committed | normal:** Zastone D500 support (KT-5000 identification refused)
+- **#w-20261224-f8b1 new_driver | released | normal:** Zastone D500 support (KT-5000 identification refused)
   UID 1679: D500 answered the KT-5000 magic; CHIRP needs WP9114. Zastone D500 CPS V1 = QYT KT5500 rebuild accepting any ident ending 0x55. Read-only ZastoneD500 (Metis subclass) + Web Programmer profile.
   Source: `email` INBOX:1679

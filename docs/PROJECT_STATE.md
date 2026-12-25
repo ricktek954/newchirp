@@ -298,6 +298,21 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.101` is uploaded from source commit `cfc44eb2c` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.100 (offline-tested only unless noted): Open UV-5R
+  Mini firmware profile (hardware-confirmed on the maintainer's radio);
+  Abbree AR-8118 leaves Experimental (owner hardware confirmation, UID
+  1688); new experimental Retevis H777D / H777D PMR; Ferrite names drop
+  trailing spaces; GA-510 V2 scans the page range the radio reports and
+  relocates a missing block on write; new read-only Zastone D500.
+  Verification: analyzer clean; 322 Flutter and 1269 Python tests pass;
+  embedded `1.0.101` / `101`; `check_bundle_drivers.py -B` ok on arm64 and
+  x64 (100 NewChirp IDs, 77 vendors, 689 models); Gatekeeper accepted;
+  notarization `d61c74c9-492f-4da1-a574-75d54fa064f8` (submitted from the
+  user's Terminal: this VS Code session could not see the `newchirp`
+  notarytool profile); local and server SHA-256
+  `198e8b60833265c494635d5cbdce9b0dee4a0bd36c318e1e965ed122755f5e74`.
 - macOS `1.0.100` is uploaded from source commit `e0ddcf97a` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.99 (offline-tested only unless noted): Quansheng

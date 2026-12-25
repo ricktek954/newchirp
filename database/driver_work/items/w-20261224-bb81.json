@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "INBOX:1700",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "Ferrite (LINK-41.4) refuses a channel name ending in a space; a write stopped at channel 13 after 7 of 21 changes. clean_name did not strip trailing spaces.",
   "title": "Ferrite write stops: name: no trailing space",
   "uid": "w-20261224-bb81"

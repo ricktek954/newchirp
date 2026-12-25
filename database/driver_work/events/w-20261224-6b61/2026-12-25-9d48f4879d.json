@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 09:10:40",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "artifact:sha256:198e8b60833265c494635d5cbdce9b0dee4a0bd36c318e1e965ed122755f5e74",
+  "item": "w-20261224-6b61",
+  "occurred_at": "2026-12-25",
+  "summary": "Included in macOS 1.0.101 (NewChirp-1.0.101.dmg, notarized)"
+}
