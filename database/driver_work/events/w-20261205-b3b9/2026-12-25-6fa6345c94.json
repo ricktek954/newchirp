@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 11:27:17",
+  "details": "",
+  "event_type": "test",
+  "external_ref": "",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-25",
+  "summary": "Read-only read of a maintainer radio (V100): 571 channels, 39 zones; re-encode changed no byte; no write, not compared with CPS"
+}

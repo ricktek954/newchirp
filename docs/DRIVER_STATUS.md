@@ -39,7 +39,7 @@ Last updated: 2026-12-17
 | QYT KT-8900D (and OTGSTUFF OTG Radio V1 alias) | `drivers/newchirp_qyt_kt8900d_power.py` | Stock CHIRP btech serial | Newer three-level radios store Low power as 2; stock offered only High/Low and failed each such channel with "list index out of range" (2026-12-16 report, mailbox UID 1524, MCU VC8192). When any used channel holds 2 the levels are High (0) / Mid (1) / Low (2), the DB25-G encoding and CHIRP issue #9960; otherwise stock High (0) / Low (1). An unknown raw 3 shows as High | Stock path with the chosen list; a channel whose power is not edited keeps its raw value | Stock CHIRP driver | Experimental compatibility override; not hardware-confirmed. Known limitations: a three-level radio with no Low channel still shows Mid as "Low" (stock behaviour); VFO A-D power settings still offer High/Low only |
 | TYT TH-UVF8D | `drivers/newchirp_tyt_uvf8d_ack.py` | Stock CHIRP serial, 9600 | Stock handshake (02 "PROGRAM" -> "PG", 02 -> 32-byte identity, "A" -> "A"); "Ack failed" now names the byte received (or no reply) and the start of the identity, and flags an identity that does not start "TYT-F10" (2026-12-16 report, mailbox UID 1519) | Stock CHIRP driver | Stock CHIRP driver | Diagnostic-only compatibility override; the exchange is unchanged |
 | Ailunce HD2 (V3 firmware) | `drivers/newchirp_ailunce_hd2.py` | Retevis RDTP frames (CRC-16/ARC) over the USB programming cable, 115200 8N1 | Channels, zones, DMR contact/RX group/radio ID/scan list names, offline-tested | Disabled | Information only (model, firmware, zone layout) | Experimental read-only |
-| AnyTone AT-D168UV | `drivers/newchirp_anytone_d168uv.py` | AnyTone D578UV/D878UV serial protocol over STM32 USB serial, 115200 8N1 | Conventional channels and zones; physical read matched CPS v1.07 (8 channels) | Controlled: existing channel records only, CPS write frame recovered statically, offline-tested | Hidden | Experimental; write awaiting owner test |
+| AnyTone AT-D168UV | `drivers/newchirp_anytone_d168uv.py` | AnyTone D578UV/D878UV serial protocol over STM32 USB serial, 115200 8N1 | Whole codeplug; channels, zones, radio settings; physical read matched CPS v1.07 (8 channels) | Controlled: channels (add/edit/delete), zones, settings; Linux CPS write method, offline-tested only in NewChirp | Call sign, DMR ID, power-on text, optional settings, custom tones, APRS | Experimental; write awaiting hardware test |
 | AnyTone AT-D878UVII Plus | `drivers/newchirp_anytone_d878uvii.py` | AnyTone D578UV/D878UV serial protocol, 115200 8N1 | Conventional channels and zones, offline-tested | Disabled | Hidden | Experimental read-only |
 | Quansheng UV-K5 with IJV firmware VN3.x | `drivers/newchirp_uvk5_ijv.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read), 38400 8N1 | 200 channels from IJV's own CHIRP module layout, offline-tested and decoded from an owner's V-N3.60 read; refuses VX3/VS3 and other firmware | Disabled | Hidden | Experimental read-only |
 | QYT KT-780 Plus VHF / UHF | `drivers/newchirp_qyt_kt780plus.py` | BTECH/QYT family serial from the QYT CPS: 9600 8N1, handshake 55 20 18 04 08 FF DC 02 (VHF) / 55 20 17 05 19 FF DC 02 (UHF), 50-byte ident, `06 53 AH AL 40` reads of 0x0000-0x3FFF | btech GMRS-50X1 channel layout (16-byte BCD records, names at 0x1000, High/Mid/Low), offline-tested only | Disabled | Hidden | Experimental read-only; layout unconfirmed |
@@ -1049,31 +1049,30 @@ Last updated: 2026-12-17
   FM/NFM/DMR, four power levels named as the official CPS shows them (Low, Mid,
   High, Turbo; the user manual says "super high"; no wattages published), name, CTCSS/DCS, color code, time slot,
   TX contact, RX group, receive-only, talkaround, and 250 zones.
-- CPS write path (2026-12-17, static disassembly of `D168UV.exe`, never
-  run): write frame `57 addr[4 BE] 10 data[16] sum 06` built at
-  `0x5826d9`-`0x582a51`, checksum = low byte of bytes 1-21 (`0x5b6980`),
-  1-byte 06 reply, one frame at a time, "END" to close; the channel
-  encoder `0x555dc0` marks the channel bitmap plus, per used channel, the
-  64-byte record and the extension record at +0x2000; zones also write the
-  zone A/B channel table `0x02500100`. Details in the protocol notes.
-- Read/write policy: experimental controlled write. `sync_out` re-reads the
-  radio's channel bitmap and refuses (nothing written) unless it matches
-  the image, then writes only the 64-byte records of channels already in
-  the radio. Never written: channel bitmap, extension records (TX color
-  code, 5-tone IDs), zones, zone A/B table, scan lists, contacts,
-  settings. Unchanged field groups keep their bytes (mixed A+D types, CPS
-  defaults, D168-only bytes). Adding or deleting channels, zone edits and
-  color-code changes are refused with a message. No frame retries.
-  "No answer to PROGRAM" explains the USB-C data cable and the VirtualCOM
-  driver shipped with the CPS. Web Programmer profile `anytone-at-d168uv`
-  is still read-only (website not changed in this commit).
+- Layout and write method (2026-12-25): from the D168UV Linux CPS, `master`
+  commit `3736ef4`, copied into
+  `drivers/newchirp_anytone_d168uv_codeplug.py` and, for APRS,
+  `drivers/newchirp_anytone_d168uv_aprs.py`. APRS was never written to a real
+  radio. Its editor has written a real
+  radio (channel rename, one channel and zone added and deleted, call sign
+  and DMR ID); other fields were checked against an emulated radio only.
+- Read/write policy: experimental. A write re-reads the radio, refuses if
+  channels or zones were added or deleted there or a changed byte differs,
+  applies only the changed bytes, writes the CPS write set and reads it back
+  after the radio restarts. Contacts, lists, messages, FM, roaming and VFOs
+  are not edited. Details in the protocol notes.
+- Physical read (2026-12-25, maintainer radio, firmware V100): 571 channels,
+  39 zones, 75 talk groups; re-encoding channels and settings changed no
+  byte. Not compared with the CPS. No write was run.
+- Web Programmer profile `anytone-at-d168uv` does not yet have this write
+  path.
 - Fixed while adding the write (D168 only): power is matched by label (the
   inherited D578 code compared label-only levels by dBm and would have
   written every edited channel as Low); TSQL writes the same tone both
   ways; DCS polarity follows CHIRP's TX-then-RX order; cross tone modes are
   shown and written. The D578/D878 base still swaps DCS polarity and uses
   the TX tone for TSQL; left unchanged here.
-- Driver SHA-256: `be61d54a25e4cfbbc31d7c325e35229307624f74c01e3bead3f48f11001c5e38`
+- Driver SHA-256: `e07f5c631d4b3ef01742675c5452113dcff33859b402c9e633862a6fdc4f6805`; codec SHA-256: `12b257b266967d7ee54a0150b83e84078e8cce1217d5a74da004a21caabb1285`; APRS SHA-256: `0f06c66196ab383381a8b5fb9e5bb3779dd350d4b4a5fc213a9e0502872d7eed`
 - Request: owner of an AT-D168UV offered to test (mailbox UID 1266).
 - Hardware validation: physical read matched the CPS (below); write not yet
   run on a radio

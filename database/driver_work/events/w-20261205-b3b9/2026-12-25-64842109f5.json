@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 11:27:16",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "cps:ee8ef265",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-25",
+  "summary": "Desktop wired to the D168UV Linux CPS layout and write method: add/delete channels, zone edits, TX color code, channel options, radio settings; offline tests and fake-radio round trip"
+}
