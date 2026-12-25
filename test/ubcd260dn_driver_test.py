@@ -60,6 +60,7 @@ class FakeScannerPort:
             "VOL": "5", "SQL": "3", "KBP": "0,0", "BSV": "1,14",
             "BKL": "MIDL,WHITE", "CNT": "8",
             "OMS": "Uniden Bearcat,UBCD260DN,,", "PRI": "0,100,2",
+            "SCG": "0111111111",
         }
         self.banks = {n: "Bank %i" % n for n in range(1, 11)}
         self._reply = b""
@@ -472,6 +473,49 @@ class UBCD260DNDriverTest(unittest.TestCase):
             ["BIN,1,Ham", "BIN,10,Air band"])
         self.assertEqual(port.banks[1], "Ham")
         self.assertEqual(port.banks[3], "Marine")
+
+    def test_scan_banks_are_read_edited_and_written(self):
+        port = FakeScannerPort()
+        radio = self.radio(port)
+        radio.sync_in()
+        tree = radio.get_settings()
+        scan = {s.get_name(): s for g in tree for s in g
+                if s.get_name().startswith("scan")}
+        self.assertEqual(10, len(scan))
+        self.assertTrue(bool(scan["scan1"].value))
+        self.assertFalse(bool(scan["scan2"].value))
+
+        port.sent = []
+        radio.sync_out()
+        self.assertFalse([s for s in port.sent if s.startswith("SCG,")])
+
+        scan["scan3"].value = True
+        radio.set_settings(tree)
+        radio.sync_out()
+        self.assertEqual("0101111111", port.settings["SCG"])
+
+    def test_scan_banks_cannot_all_be_off(self):
+        radio = self.radio(FakeScannerPort())
+        radio.sync_in()
+        tree = radio.get_settings()
+        for group in tree:
+            for setting in group:
+                if setting.get_name() == "scan1":
+                    setting.value = False
+        with self.assertRaises(self.errors.InvalidValueError):
+            radio.set_settings(tree)
+
+    def test_image_without_a_scan_mask_never_writes_one(self):
+        port = FakeScannerPort()
+        radio = self.radio(port)
+        port.settings["SCG"] = ""
+        radio.sync_in()
+        self.assertNotIn(
+            "scan_banks", [g.get_name() for g in radio.get_settings()])
+        port.settings["SCG"] = "0111111111"
+        port.sent = []
+        radio.sync_out()
+        self.assertFalse([s for s in port.sent if s.startswith("SCG,")])
 
     def test_blank_image_never_writes_settings(self):
         port = FakeScannerPort()

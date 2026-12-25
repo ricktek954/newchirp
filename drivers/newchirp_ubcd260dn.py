@@ -21,8 +21,8 @@ The layout comes from ARC260 captures and from reads of a physical UBCD260DN
 
 NewChirp keeps the channels in a fixed-record image of its own so CHIRP can
 load, edit, save and compare them like any other radio. Bank names, custom
-search ranges, the scan bank mask and the scanner-wide settings are not
-exposed and are never written.
+search ranges are not exposed and are never written. Bank names, the scan bank
+mask (SCG) and the scanner-wide settings are part of the radio settings.
 """
 
 import struct
@@ -153,11 +153,12 @@ NEW_CHANNEL = dict(EMPTY, lockout=0, record=1)
 # Scanner-wide settings: a block of the image of its own. `valid` is 0 until a
 # download fills it, so an image that never held the scanner's settings never
 # writes them.
-SETTINGS = struct.Struct(">BBBBBBBBBBB4s8s64s41x")
+SETTINGS = struct.Struct(">BBBBBBBBBBB4s8s64s10s31x")
 SETTING_FIELDS = (
     "valid", "volume", "squelch", "beep", "key_lock", "battery_save",
     "charge_time", "contrast", "priority_mode", "priority_max",
     "priority_interval", "dimmer", "color", "message",
+    "scan_mask",
 )
 MESSAGE_LINES = 4
 MESSAGE_WIDTH = 16
@@ -173,13 +174,22 @@ PRIORITY_MODES = {0: "Off", 1: "On", 2: "Plus on", 3: "DND"}
 # VOL and SQL work in scan mode; the rest need program mode.
 LIVE_COMMANDS = ("VOL", "SQL")
 # BSV (battery save, charge time) is left out: the DN has no battery pack.
-PROGRAM_COMMANDS = ("KBP", "BKL", "CNT", "OMS", "PRI")
+PROGRAM_COMMANDS = ("KBP", "BKL", "CNT", "OMS", "PRI", "SCG")
 DEFAULT_SETTINGS = {
     "valid": 0, "volume": 5, "squelch": 3, "beep": BEEP_AUTO,
     "key_lock": 0, "battery_save": 1, "charge_time": 14, "contrast": 8,
     "priority_mode": 0, "priority_max": 100, "priority_interval": 2,
     "dimmer": "MIDL", "color": "WHITE", "message": [""] * MESSAGE_LINES,
+    # SCG: one digit per bank, 1 to 10; 0 is scanned, 1 is skipped. Empty when
+    # unknown (not read, or an image saved before the mask was): never written.
+    "scan_mask": "",
 }
+
+
+def scan_mask(text):
+    """`text` if it is a bank scan mask, else ''."""
+    valid = len(text) == BANK_COUNT and set(text) <= {"0", "1"}
+    return text if valid else ""
 
 
 def pack_settings(values):
@@ -190,7 +200,7 @@ def pack_settings(values):
                 .ljust(MESSAGE_WIDTH)
                 for line in values["message"]
             )
-        if name in ("dimmer", "color"):
+        if name in ("dimmer", "color", "scan_mask"):
             return values[name].encode("ascii")
         return values[name]
 
@@ -201,6 +211,8 @@ def unpack_settings(raw):
     values = dict(zip(SETTING_FIELDS, SETTINGS.unpack(bytes(raw))))
     for name in ("dimmer", "color"):
         values[name] = values[name].split(b"\x00", 1)[0].decode("ascii")
+    values["scan_mask"] = scan_mask(
+        values["scan_mask"].decode("ascii", "replace"))
     text = values["message"].decode("ascii", "replace")
     values["message"] = [
         text[i:i + MESSAGE_WIDTH].rstrip()
@@ -229,6 +241,7 @@ def settings_from_replies(replies):
         values["dimmer"] = backlight[0]
     if backlight[1] in BACKLIGHT_COLORS:
         values["color"] = backlight[1]
+    values["scan_mask"] = scan_mask("".join(replies.get("SCG") or []))
     lines = list(replies.get("OMS", [])) + [""] * MESSAGE_LINES
     values["message"] = [
         line.rstrip()[:MESSAGE_WIDTH] for line in lines[:MESSAGE_LINES]
@@ -240,7 +253,7 @@ def settings_from_replies(replies):
 def settings_lines(values):
     """The write line of each settings command, keyed by command. A blank
     opening message line is sent as spaces; an empty field would leave it."""
-    return {
+    lines = {
         "VOL": "VOL,%i" % values["volume"],
         "SQL": "SQL,%i" % values["squelch"],
         "KBP": "KBP,%i,%i" % (values["beep"], values["key_lock"]),
@@ -255,6 +268,9 @@ def settings_lines(values):
             values["priority_mode"], values["priority_max"],
             values["priority_interval"]),
     }
+    if values["scan_mask"]:
+        lines["SCG"] = "SCG,%s" % values["scan_mask"]
+    return lines
 
 
 DIGITAL_OFF = "Off (analog)"
@@ -470,10 +486,10 @@ class UBCD260DNRadio(chirp_common.CloneModeRadio,
             "writes the 1000 conventional channels (frequency, tag, mode, "
             "CTCSS/DCS or digital code, delay, lockout, priority, "
             "attenuator, record, alert and volume offset) over the "
-            "scanner's USB serial port. Bank names, custom search ranges, "
-            "and the scan bank mask are left untouched. The scanner "
-            "settings (volume, squelch, key beep, backlight, contrast, "
-            "opening message, priority) are read and written with the "
+            "scanner's USB serial port. Custom search ranges are left "
+            "untouched. The scanner settings (volume, squelch, key beep, "
+            "backlight, contrast, opening message, priority, bank names and "
+            "which banks are scanned) are read and written with the "
             "channels. Every channel write is read back."
         )
         prompts.info = (
@@ -751,7 +767,7 @@ class UBCD260DNRadio(chirp_common.CloneModeRadio,
         current = settings_lines(
             settings_from_replies(self._read_settings(commands)))
         for command, line in settings_lines(wanted).items():
-            if command in commands and line != current[command]:
+            if command in commands and line != current.get(command):
                 self._exchange(line)
 
     def _bank_names(self):
@@ -881,7 +897,20 @@ class UBCD260DNRadio(chirp_common.CloneModeRadio,
                 "Name of bank %i (channels %i to %i)."
                 % (index, (index - 1) * BANK_SIZE + 1, index * BANK_SIZE),
             ))
-        return RadioSettings(group, banks)
+        groups = [group, banks]
+        if values["scan_mask"]:
+            scan = RadioSettingGroup("scan_banks", "Scan banks")
+            scan.set_doc("The scan bank mask: the banks the scanner scans. "
+                         "At least one must stay on.")
+            for index, digit in enumerate(values["scan_mask"], 1):
+                scan.append(_setting(
+                    "scan%i" % index, "Scan bank %i" % index,
+                    RadioSettingValueBoolean(digit == "0"),
+                    "Scan bank %i (channels %i to %i)."
+                    % (index, (index - 1) * BANK_SIZE + 1, index * BANK_SIZE),
+                ))
+            groups.append(scan)
+        return RadioSettings(*groups)
 
     def set_settings(self, ui_settings):
         values = self._settings()
@@ -892,6 +921,7 @@ class UBCD260DNRadio(chirp_common.CloneModeRadio,
         by_label = {v: k for k, v in DIMMERS.items()}
         by_priority = {v: k for k, v in PRIORITY_MODES.items()}
         names = self._bank_names()
+        mask = list(values["scan_mask"])
 
         def apply(element):
             if not isinstance(element, RadioSetting):
@@ -912,6 +942,8 @@ class UBCD260DNRadio(chirp_common.CloneModeRadio,
                 values["color"] = str(value)
             elif name == "priority_mode":
                 values["priority_mode"] = by_priority[str(value)]
+            elif name.startswith("scan") and mask:
+                mask[int(name[4:]) - 1] = "0" if bool(value) else "1"
             elif name.startswith("bank"):
                 names[int(name[4:]) - 1] = encode_tag(
                     str(value), BANK_NAME_LENGTH)
@@ -927,6 +959,10 @@ class UBCD260DNRadio(chirp_common.CloneModeRadio,
 
         for element in ui_settings:
             apply(element)
+        if mask and "0" not in mask:
+            raise errors.InvalidValueError(
+                "Leave at least one bank on in Scan banks")
+        values["scan_mask"] = "".join(mask)
         self._mmap.set(SETTINGS_OFFSET, pack_settings(values))
         self._mmap.set(BANK_NAMES_OFFSET, pack_bank_names(names))
 

@@ -4941,8 +4941,14 @@ Do not claim released or hardware-tested status from synthetic tests alone.
   rest in program mode. An image that never held settings writes none.
 - Bank names (Bank names group, `BIN,<n>`): ten names of up to 16 characters,
   read with the channels and written only where they differ.
-- Not implemented: custom search ranges, the scan bank mask
-  (`SCG`/`CSG`), `SCO`/`DUD`/`BSP`/`SHK` settings, service searches, trunking
+- Scan banks (Scan banks group, `SCG`): which of the ten banks are scanned,
+  one digit per bank 1-10, `0` scanned and `1` skipped, in program mode, as
+  the Uniden BC125AT operation specification (a sibling model) gives it.
+  Turning every bank off is refused. Written only when it differs. Images
+  saved before this read have no mask and never write one. A read-only query on
+  a physical UBCD260DN (2026-12-25) returned `SCG,0001000000`. Writing the
+  mask, and reading it through the driver, are only tested offline.
+- Not implemented: custom search ranges and their group mask (`CSG`), `SCO`/`DUD`/`BSP`/`SHK` settings, service searches, trunking
 - Read policy: `MDL` must name a BCD/UBCD 160/260 (DN); 1000 `CIN,<n>` reads in
   program mode; unused slots read as frequency 0
 - Write policy: each channel is read first, only differing channels are
