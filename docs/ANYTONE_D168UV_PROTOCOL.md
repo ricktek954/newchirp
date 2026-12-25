@@ -165,12 +165,18 @@ owner's CPS export of the same radio state.
   repeater offsets, VFOs.
 - Before the first frame of a write, the driver saves what it just read from
   the radio to the app's write backup (`write-backups`, newest 20 kept). No
-  backup, no write. The file's baseline is what is about to be written, so
-  opening it and writing it (or "Undo last write") reverses that write, also
-  one that stopped part way. Checked on the maintainer radio through the app:
-  a channel rename, then "Undo last write", left no byte different from a full
-  read taken before. Undoing an added or deleted channel, a settings write or a
-  partial write has not been tried on a radio.
+  backup, no write. Writing that file back (or "Undo last write") writes the
+  whole saved snapshot, not only the differences, because **the radio erases
+  records that a write does not send again**: after a channel is deleted its
+  record reads `FF`. A restore that patched only the differences left a
+  restored channel erased (maintainer radio, 2026-12-25; repaired from the
+  backup). A restore therefore does not check for changes made in the radio.
+- Restore checked on the maintainer radio, each compared by a full read with a
+  backup taken before (0 bytes different): a rename plus Undo in the app; a
+  rename, a deleted and an added channel and a new zone; and a settings write
+  (the last two through the bridge commands). A write cut off part way has only
+  been tried on an erasing fake radio (every cut point of an edit to a copy of
+  the codeplug).
 
 ## Physical write test (2026-12-25)
 

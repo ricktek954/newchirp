@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 16:20:17",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "",
+  "item": "w-20261205-b3b9",
+  "occurred_at": "2026-12-25",
+  "summary": "Restore from a write backup writes the whole snapshot. The radio erases records a write does not send, so patching differences left a deleted-then-restored channel erased (seen on the maintainer radio, repaired). The restore code in 90f29123c has this defect."
+}

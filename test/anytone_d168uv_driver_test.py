@@ -88,9 +88,27 @@ class FakeD168Serial(FakeD878Serial):
             self.memory.get(a, b"\xff" * 16)
             for a in range(address, address + length, 16))[:length]
 
+    # The connection drops after this many write frames.
+    fail_after = None
+
     def write(self, data):
+        if (self.fail_after is not None and bytes(data[:1]) == b"W"
+                and len(self.writes) >= self.fail_after):
+            raise OSError("unplugged")
+        if bytes(data) == b"PROGRAM":
+            self.erased = False
+        elif bytes(data[:1]) == b"W" and not self.erased:
+            # Like the radio: channel records that a write session does not
+            # send again are erased. Erased up front, which is the worst
+            # case for a write that stops part way.
+            self.erased = True
+            for address in self.memory:
+                if 0x00800000 <= address < 0x01000000:
+                    self.memory[address] = b"\xff" * 16
         self.log.append(bytes(data))
         return super().write(data)
+
+    erased = False
 
 
 class AnyToneD168UVTest(unittest.TestCase):
@@ -388,6 +406,59 @@ class AnyToneD168UVTest(unittest.TestCase):
         self.assertEqual(serial.stored(first, 0x40),
                          b"".join(before[first + n] for n in range(0, 64, 16)))
         self.assertEqual(serial.stored(boot, 16), before[boot])
+
+    def test_a_write_cut_off_anywhere_is_recovered_from_the_backup(self):
+        def edited():
+            serial, radio = self._read()
+            # Zone "Home" has its third channel selected on side A.
+            serial._put(self.cp.ZONE_SELECTED[0],
+                        b"\x02\x00".ljust(16, b"\0"))
+            radio.sync_in()
+            serial.writes.clear()
+            serial.log.clear()
+            added = radio.get_memory(2).dupe()
+            # Far enough that the channel bitmap changes in two blocks.
+            added.number = 201
+            radio.set_memory(added)
+            radio.erase_memory(3)
+            memory = radio.get_memory(1)
+            memory.name = "CHANGED"
+            radio.set_memory(memory)
+            return serial, radio
+
+        def holds(serial, before):
+            return [a for a, data in before.items()
+                    if serial.memory.get(a) != data]
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = os.path.join(folder, "backup.img")
+            serial, radio = edited()
+            before = dict(serial.memory)
+            radio.sync_out()
+            # Stop after each frame that changes something, bar the last.
+            changing = []
+            for n, frame in enumerate(serial.writes[:-1]):
+                address = int.from_bytes(frame[1:5], "big")
+                data = frame[6:-2]
+                if address in before:
+                    if before[address] != data:
+                        changing.append(n)
+                elif set(data) - {0, 0xFF}:
+                    changing.append(n)
+            self.assertGreater(len(changing), 3)
+            for cut in changing:
+                serial, radio = edited()
+                radio.newchirp_backup_path = path
+                serial.fail_after = cut + 1
+                with self.assertRaisesRegex(self.errors.RadioError,
+                                            "Writing stopped part way"):
+                    radio.sync_out()
+                serial.fail_after = None
+                backup = self.d168(serial)
+                backup.status_fn = None
+                backup.load_mmap(path)
+                backup.sync_out()
+                self.assertEqual(holds(serial, before), [], "cut %i" % cut)
 
     def test_no_backup_means_nothing_is_written(self):
         serial, radio = self._read()

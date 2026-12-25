@@ -110,6 +110,8 @@ WRITE_SCOPE = (
 # Image file: magic, then the blocks as edited and as read from the radio,
 # each a count followed by (address, 16 bytes) entries.
 IMAGE_MAGIC = b"NCD168\x00\x01"
+# Marks a backup saved before a write, after the two sets of blocks.
+RESTORE_MARK = b"UNDO"
 # Images saved by NewChirp 1.0.86-1.0.99 hold only channels and zones.
 LEGACY_IMAGE_SIZE = sum(size for _name, size in _D578._SparseImage.BLOCKS)
 # Above this many talk groups a channel names its contact by number: the app
@@ -344,6 +346,7 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
     def __init__(self, pipe):
         self._baseline = None
         self._legacy = False
+        self._restore = False
         self._option_cache = (None, {})
         super().__init__(pipe)
 
@@ -369,7 +372,8 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
 
     def _packed(self):
         return (IMAGE_MAGIC + _pack_blocks(self._sparse.blocks)
-                + _pack_blocks(self._baseline or {}))
+                + _pack_blocks(self._baseline or {})
+                + (RESTORE_MARK if self._restore else b""))
 
     def process_mmap(self):
         data = self._mmap.get_packed()
@@ -379,7 +383,8 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
         if data[:len(IMAGE_MAGIC)] != IMAGE_MAGIC:
             raise errors.RadioError("This is not an AT-D168UV image")
         blocks, position = _unpack_blocks(data, len(IMAGE_MAGIC))
-        baseline, _position = _unpack_blocks(data, position)
+        baseline, position = _unpack_blocks(data, position)
+        self._restore = data[position:].startswith(RESTORE_MARK)
         self._sparse = _CP.Image(blocks=blocks)
         self._baseline = baseline
         self._legacy = False
@@ -407,6 +412,7 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
         self._sparse = image
         self._baseline = None
         self._legacy = True
+        self._restore = False
 
     def save_mmap(self, filename):
         if self._sparse is not None and not self._legacy:
@@ -503,6 +509,7 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
         self._sparse = image
         self._baseline = dict(image.blocks)
         self._legacy = False
+        self._restore = False
         self._mmap = memmap.MemoryMapBytes(self._packed())
 
     def _changed_blocks(self):
@@ -513,6 +520,13 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
 
     def _merge(self, current):
         """What the radio should hold: ``current`` plus the changes here."""
+        if self._restore:
+            # A backup is written back whole. The radio erases records that
+            # a write does not send again, so after a write (above all one
+            # that stopped part way) it cannot be patched from what it holds.
+            target = _CP.Image(blocks=dict(current.blocks))
+            target.blocks.update(self._sparse.blocks)
+            return target
         baseline = _CP.Image(blocks=self._baseline)
         for address, length, what in (
                 (_CP.CHANNEL_BITMAP, 500, "Channels"),
@@ -580,7 +594,13 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
                 kept = old[position]
                 _CP.put(target, channel_at, bytes(
                     [new.index(kept) if kept in new else 255]))
-        _CP.keep_selection(current, target)
+        if not self._restore:
+            _CP.keep_selection(current, target)
+            return
+        # A backup says which channel was selected in each zone. Working it
+        # out from a half-written radio would get it wrong.
+        for table in _CP.ZONE_SELECTED:
+            _CP.put(target, table, self._sparse.get(table, 500))
 
     def _reconnect(self):
         """Open a new session once the radio has restarted."""
@@ -610,18 +630,19 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
                 "hold the whole codeplug. Read the radio again, then make "
                 "the change. Nothing was sent to the radio.")
         self._newchirp_blocks_written = 0
-        if not self._changed_blocks():
+        if not self._restore and not self._changed_blocks():
             return
 
         self._begin()
         try:
             current = self._read_codeplug("Reading AT-D168UV before writing")
             try:
-                _CP.check_shape(current)
+                _CP.check_shape(self._sparse if self._restore else current)
             except ValueError as error:
                 raise errors.RadioError("%s Nothing was written." % error)
             target = self._merge(current)
-            self._finalize(current, target)
+            # A half-written radio says nothing useful about where things were.
+            self._finalize(self._sparse if self._restore else current, target)
             wanted = _CP.read_set(target)
             addresses = _CP.write_set(wanted)
             for address in addresses:  # not all of it is part of a read
@@ -654,6 +675,7 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
         image = _CP.read_set(target)
         self._sparse = image
         self._baseline = dict(image.blocks)
+        self._restore = False
 
     def _save_backup(self, current, target):
         """Save what the radio holds now, before anything is sent.
@@ -662,12 +684,13 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
         it back reverses exactly this write, also one that stopped part way.
         """
         path = self.newchirp_backup_path
-        kept = self._sparse, self._baseline, self._mmap
+        kept = self._sparse, self._baseline, self._mmap, self._restore
         # CHIRP adds the radio's identity only to a name ending in .img.
         partial = path + ".partial.img"
         try:
             self._sparse = _CP.Image(blocks=dict(current.blocks))
             self._baseline = dict(target.blocks)
+            self._restore = True
             self.save_mmap(partial)
             os.chmod(partial, 0o600)
             os.replace(partial, path)
@@ -676,7 +699,7 @@ class AnyToneD168UVRadio(_BASE.AnyToneD878UVIIPlusRadio):
                 "Could not save a backup of the radio (%s). Nothing was "
                 "written." % error)
         finally:
-            self._sparse, self._baseline, self._mmap = kept
+            self._sparse, self._baseline, self._mmap, self._restore = kept
 
     def _restore_advice(self):
         if not self.newchirp_backup_path:

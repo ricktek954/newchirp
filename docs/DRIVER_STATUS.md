@@ -1099,10 +1099,10 @@ Last updated: 2026-12-17
   single-channel write and read-back before enabling writes.
 - Backup before writing (2026-12-25): the radio's contents from the fresh
   pre-write read are saved, for channel and settings writes, and writing the
-  file back reverses the write. Before this, "Undo last write" had nothing to
-  send for this radio. On the radio, a channel rename and "Undo last write"
-  in the app left no byte different; added or deleted channels, settings and
-  partial writes have only been tried on a fake radio or not at all.
+  file back restores that whole snapshot (the radio erases records a write
+  does not send). On the radio, restores after a rename, added and deleted
+  channels, a new zone and a settings write left no byte different. A write
+  cut off part way has only been tried on a fake radio.
 
 ### AnyTone AT-D878UVII Plus
 
