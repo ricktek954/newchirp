@@ -805,7 +805,7 @@ class UploadHandshakeTest(unittest.TestCase):
             "Quansheng_UV-K5_IJV_N3", "Quansheng_UV-K5_RO-KO_512K",
             "Kenwood_TK-863G", "Kenwood_TM-V71_CloneMode",
             "Radioddity_DB35-G", "Radtel_RT-860",
-            "Retevis_NR40", "Retevis_RT97L",
+            "Radtel_RT-1000_Pro", "Retevis_NR40", "Retevis_RT97L",
             "Zastone_D500",
         ]))
         # Writable subclasses must not inherit the flag.
