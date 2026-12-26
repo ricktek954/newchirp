@@ -298,6 +298,20 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.102` is uploaded from source commit `5e998f83d` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.101 (offline-tested only): new read-only Radtel
+  RT-1000 Pro driver (CPS V1.09); explicit 2.5/6.25/12.5 kHz steps for the
+  Retevis H777D and ten other NewChirp drivers that fell back to CHIRP's
+  5 kHz+ default (K67 Pro: 12.5 kHz only); GA-510 V2 names up to 10
+  characters; MD-UV380 DFU not-found message explains the USB cable when a
+  COM port was chosen. Verification: analyzer clean; 322 Flutter and 1282
+  Python tests pass; embedded `1.0.102` / `102`; `check_bundle_drivers.py
+  -B` ok on arm64 and x64 (101 NewChirp IDs, 77 vendors, 690 models);
+  Gatekeeper accepted DMG and app; notarization
+  `b385efd5-8c2b-429d-948d-038fe048f994` (submitted from this session; the
+  `newchirp` profile worked unsandboxed this time); local and server SHA-256
+  `7bac7261e3ba0fdb85f5bcd5cded2308f8e479ecfc390e8e35781d8e6147523b`.
 - macOS `1.0.101` is uploaded from source commit `cfc44eb2c` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.100 (offline-tested only unless noted): Open UV-5R

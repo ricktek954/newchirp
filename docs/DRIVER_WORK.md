@@ -1254,6 +1254,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `release` desktop:3d2dfcda0
 - **#w-20261219-9988 release | released | normal:** macOS 1.0.98 published (IC-41S UHF CB transmit block, UV-25 Plus, paste fix, RT97L GMRS supported, clearer DM-32UV/778UV/UV-32/nicFW950/AnyTone messages)
   Source: `build` desktop:b9d26e738
+- **#w-20261225-14cb release | released | normal:** macOS 1.0.102 published (RT-1000 Pro read-only driver, 6.25/12.5 kHz steps for H777D and 10 drivers, GA-510 V2 10-char names, MD-UV380 cable hint)
+  Source 5e998f83d; universal DMG notarized b385efd5-8c2b-429d-948d-038fe048f994, stapled; SHA-256 7bac7261e3ba0fdb85f5bcd5cded2308f8e479ecfc390e8e35781d8e6147523b
+  Source: `build` downloads/NewChirp-1.0.102.dmg
 
 ### Upstream CHIRP
 

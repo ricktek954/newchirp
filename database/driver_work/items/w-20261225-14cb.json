@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-26 01:26:10",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "macOS desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "build",
+  "source_ref": "downloads/NewChirp-1.0.102.dmg",
+  "status": "released",
+  "summary": "Source 5e998f83d; universal DMG notarized b385efd5-8c2b-429d-948d-038fe048f994, stapled; SHA-256 7bac7261e3ba0fdb85f5bcd5cded2308f8e479ecfc390e8e35781d8e6147523b",
+  "title": "macOS 1.0.102 published (RT-1000 Pro read-only driver, 6.25/12.5 kHz steps for H777D and 10 drivers, GA-510 V2 10-char names, MD-UV380 cable hint)",
+  "uid": "w-20261225-14cb"
+}

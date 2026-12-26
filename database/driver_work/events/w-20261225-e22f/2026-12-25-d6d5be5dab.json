@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 01:26:12",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "artifact:NewChirp-1.0.102.dmg sha256:7bac7261e3ba0fdb85f5bcd5cded2308f8e479ecfc390e8e35781d8e6147523b",
+  "item": "w-20261225-e22f",
+  "occurred_at": "2026-12-25",
+  "summary": "Included in macOS 1.0.102 (not yet in Windows/Linux)"
+}
