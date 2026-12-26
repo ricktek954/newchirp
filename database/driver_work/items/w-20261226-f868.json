@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "internal",
   "source_ref": "",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "chirp_bridge upload wrote edits to the radio, then sync_out wrote the pre-edit snapshot over them and reported success. Affects live radios with bands or zones. Found with a simulated radio; fixed in the bridge.",
   "title": "Channel edits reverted by the old snapshot on zoned live uploads",
   "uid": "w-20261226-f868"
