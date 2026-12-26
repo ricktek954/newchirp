@@ -16,6 +16,12 @@ import time
 import urllib.error
 import urllib.request
 import warnings
+
+try:
+    import grp
+    import pwd
+except ImportError:
+    grp = pwd = None
 PROGRESS_PREFIX = "__NEWCHIRP_PROGRESS__ "
 RADIO_TRACE_MARKER = "\n\nRadio communication trace:\n"
 _UVK5_HELLO_XOR = bytes.fromhex(
@@ -635,6 +641,51 @@ def reported_model_choice(message, model):
     return vendor, reported
 
 
+def linux_serial_access_message(port):
+    group = in_group = in_process = None
+    if grp is not None and pwd is not None:
+        try:
+            gid = os.stat(port).st_gid
+            entry = grp.getgrgid(gid)
+            user = pwd.getpwuid(os.getuid())
+            group = entry.gr_name
+            in_group = user.pw_name in entry.gr_mem or user.pw_gid == gid
+            in_process = gid == os.getegid() or gid in os.getgroups()
+        except (OSError, KeyError):
+            group = None
+    if group is None:
+        return (
+            "Linux could not open %s because the port is denied or already "
+            "in use. Close CHIRP, terminal software, ModemManager, and any "
+            "vendor programmer before retrying. If this is a permissions "
+            "error, add your user to the group that owns the port, dialout "
+            "on most distributions (uucp on Arch Linux), with "
+            "`sudo usermod -aG dialout $USER`, then log out and back in "
+            "before reconnecting the cable." % port
+        )
+    if in_process:
+        return (
+            "Linux could not open %s because another program is using it. "
+            "Close CHIRP, terminal software, ModemManager, and any vendor "
+            "programmer, then unplug and reconnect the cable and try again."
+            % port
+        )
+    if in_group:
+        return (
+            "Linux could not open %s. Your user is already in the %s group, "
+            "but NewChirp was started from a login session that began before "
+            "you joined it. Log out and back in (or restart the computer), "
+            "then try again. To use it right away, start NewChirp from a "
+            "terminal after running `newgrp %s`." % (port, group, group)
+        )
+    return (
+        "Linux could not open %s. The port belongs to the %s group and your "
+        "user is not in it. Add yourself with `sudo usermod -aG %s $USER`, "
+        "then log out and back in before reconnecting the cable."
+        % (port, group, group)
+    )
+
+
 def bridge_error_message(exc, command=None, model=None, port=None):
     """Add safe, command-specific recovery guidance to bridge failures."""
     message = str(exc).strip() or exc.__class__.__name__
@@ -689,17 +740,11 @@ def bridge_error_message(exc, command=None, model=None, port=None):
         or "permission denied" in lowered_message
     ):
         port_match = re.search(r"port '([^']+)'", message)
-        port = port_match.group(1) if port_match else "the selected serial port"
+        port = port_match.group(1) if port_match else (
+            port or "the selected serial port"
+        )
         if sys.platform.startswith("linux"):
-            message = (
-                "Linux could not open %s because the port is denied or "
-                "already in use. Close CHIRP, terminal software, ModemManager, "
-                "and any vendor programmer before retrying. If this is a "
-                "permissions error, add your user to the dialout group with "
-                "`sudo usermod -aG dialout $USER`, then log out and back in "
-                "before reconnecting the cable."
-                % port
-            )
+            message = linux_serial_access_message(port)
         elif sys.platform == "darwin":
             message = (
                 "macOS could not open %s because the port is denied or "
