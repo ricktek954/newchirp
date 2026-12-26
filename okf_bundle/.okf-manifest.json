@@ -5,7 +5,7 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1798038105933704451,
+      "mtime_ns": 1798148910992758510,
       "hash": "9e70834df2774815c3247b94416ed7eb1e146c83c05c489cba765c74ded441f8",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
@@ -150,7 +150,7 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1798038105901225713,
+      "mtime_ns": 1798148910959200553,
       "hash": "876f777439171f917ee67a6aa3f671510eba71592b35edcdd2941e0259264f84",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
@@ -289,7 +289,7 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1798038105911507878,
+      "mtime_ns": 1798148910969501431,
       "hash": "9958c74fba3af31abef955f49f2989eba61b79bc155df79461028cc677c11cd6",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
@@ -428,7 +428,7 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1798038105923719660,
+      "mtime_ns": 1798148910982224966,
       "hash": "a0c241da87c99db582f8e1b40b6c6124f9450657860fd30838cb9453b8e4170d",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
@@ -1308,8 +1308,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1798148677090110213,
-      "hash": "e26de5e2a24a6187a44fc6565a06da2602ef15fb5d19e9876aaefbeb7088712a",
+      "mtime_ns": 1798247893291044425,
+      "hash": "e2977cc3b0e1dc6c695fef93ec0117bbd7b15888ffb01e78210f6c5063dcc864",
       "concept_ids": [
         "main",
         "main/WindowCloseListener",
@@ -12924,5 +12924,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-24T21:44:39Z"
+  "generated_at": "2026-12-26T01:18:15Z"
 }
