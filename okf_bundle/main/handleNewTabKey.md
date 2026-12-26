@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:43:03Z"
+timestamp: "2026-12-26T18:06:39Z"
 concept_id: main/handleNewTabKey
 language: dart
 ---
@@ -32,7 +32,7 @@ A focus-scoped shortcut missed it after clicking empty space (seen
 when driving the macOS app, 2026-12-03).
 
 ## Source
-Lines 1876–1876 in `main.dart`
+Lines 1880–1880 in `main.dart`
 
 ## Relationships
 

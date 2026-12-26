@@ -11,7 +11,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:27:59Z"
+timestamp: "2026-12-26T18:06:39Z"
 concept_id: widgets/radio_model_picker/openPicker
 language: dart
 ---
@@ -31,7 +31,7 @@ Future_openPicker_openPicker
 Opens the full model catalog dialog and reports the choice.
 
 ## Source
-Lines 191–191 in `widgets/radio_model_picker.dart`
+Lines 194–194 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

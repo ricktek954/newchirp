@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:43:03Z"
+timestamp: "2026-12-26T18:06:39Z"
 concept_id: main/apply
 language: dart
 ---
@@ -30,7 +30,7 @@ void_apply()
 Returns the chosen mode (validating the start location when adding).
 
 ## Source
-Lines 10620–10620 in `main.dart`
+Lines 10624–10624 in `main.dart`
 
 ## Relationships
 

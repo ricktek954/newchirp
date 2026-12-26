@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:43:03Z"
+timestamp: "2026-12-26T18:06:39Z"
 concept_id: main/loadRadioInstructions
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_loadRadioInstructions_loadRadioInstructions
 Loads the selected driver's instructions, with the busy indicator.
 
 ## Source
-Lines 5053–5053 in `main.dart`
+Lines 5057–5057 in `main.dart`
 
 ## Relationships
 

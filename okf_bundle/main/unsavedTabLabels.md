@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:43:03Z"
+timestamp: "2026-12-26T18:06:39Z"
 concept_id: main/unsavedTabLabels
 language: dart
 ---
@@ -30,7 +30,7 @@ List_unsavedTabLabels_unsavedTabLabels
 Labels of tabs with unsaved channel or settings changes.
 
 ## Source
-Lines 2435–2435 in `main.dart`
+Lines 2439–2439 in `main.dart`
 
 ## Relationships
 

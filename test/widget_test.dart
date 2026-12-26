@@ -522,6 +522,30 @@ void main() {
     );
   });
 
+  test('FT-817 Clone mode steps name the MODE keys and wait for [A]', () {
+    const steps =
+        '3. Press and hold in the [MODE &lt;] and [MODE &gt;] keys while\n'
+        '     turning the radio on ("CLONE MODE" will appear on the\n'
+        '     display).\n';
+    final read = adaptRadioPromptButton(
+      '$steps'
+          '4. <b>After clicking OK</b>, press the [A] key to send image.\n',
+      'Radio is ready',
+    );
+    expect(read, contains('hold in the [MODE <] and [MODE >] keys'));
+    expect(
+      read,
+      contains(
+        '4. After clicking "Radio is ready", wait until the transfer window '
+        'says "Radio is ready - press...", then press the [A] key',
+      ),
+    );
+    expect(
+      adaptRadioPromptButton('Hold [F&amp;W] &amp;lt;', 'Radio is ready'),
+      'Hold [F&W] &lt;',
+    );
+  });
+
   test('send-key read prompts wait for the bridge ready cue', () {
     // 2026-11-21 FT-1D and 2026-11-22 FTM-300DR reports: the radio's key
     // was pressed before the port was open, so its data was lost or arrived

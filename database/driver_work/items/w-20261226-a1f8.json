@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-26 18:16:28",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "FT-817ND",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "youtube",
+  "source_ref": "",
+  "status": "investigating",
+  "summary": "Reads work, but the instructions are incomplete: the radio needs Clone mode (both MODE keys at power-on, then [A]). Desktop showed the steps with raw &lt; and &gt;; the Web Programmer and Android showed none, and the web page waited only 4 s for [A] and read back automatically after a write, which needs Clone mode again.",
+  "title": "FT-817ND instructions leave out Clone mode",
+  "uid": "w-20261226-a1f8"
+}

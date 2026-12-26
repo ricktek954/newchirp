@@ -174,6 +174,7 @@ close it with `--type promise_kept` (done, user told) or
 - Ailunce HD2 (#w-20261201-d219, fix_committed, normal): Ailunce HD2 stock-firmware driver from contributor's MIT open-source CPS
 - AnyTone AT-D168UV (#w-20261205-b3b9, fix_committed, normal): Support the AT-D168UV (read-only first)
 - AnyTone AT-D878UVII Plus (#w-20261123-2772, experimental, normal): Support the AT-D878UVII Plus (read-only first)
+- Baofeng DM-32UV (OpenDMR firmware) (#w-20261226-e0cd, experimental, normal): Baofeng DM-32UV (OpenDMR firmware)
 - Baofeng DM-32UV (WaveX firmware) (#w-20261226-a806, experimental, normal): Baofeng DM-32UV (WaveX firmware)
 - Baofeng K67 Pro (#68, experimental, high): CPS-derived read-only driver and Web Programmer profile
 - Baofeng UV-25 Plus (#w-20261218-7e5d, experimental, normal): UV-25 Plus read as UV-25: PROGRAMBFNORMALU answered 00

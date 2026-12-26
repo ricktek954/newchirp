@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:27:59Z"
+timestamp: "2026-12-26T17:59:30Z"
 concept_id: chirp_bridge/settings_payload
 language: python
 ---
@@ -29,7 +29,7 @@ def settings_payload(radio)
 | `radio` | `—` | `—` |
 
 ## Source
-Lines 4064–4071 in `chirp_bridge.py`
+Lines 4065–4072 in `chirp_bridge.py`
 
 ## Relationships
 

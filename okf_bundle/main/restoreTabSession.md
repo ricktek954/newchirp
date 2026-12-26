@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:43:03Z"
+timestamp: "2026-12-26T18:06:39Z"
 concept_id: main/restoreTabSession
 language: dart
 ---
@@ -31,7 +31,7 @@ Reopens the tabs open when NewChirp last quit, unless the person has
 started working before the restore finished.
 
 ## Source
-Lines 2266–2266 in `main.dart`
+Lines 2270–2270 in `main.dart`
 
 ## Relationships
 

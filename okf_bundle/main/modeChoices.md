@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:43:03Z"
+timestamp: "2026-12-26T18:06:39Z"
 concept_id: main/modeChoices
 language: dart
 ---
@@ -30,7 +30,7 @@ Map_modeChoices_modeChoices
 Modulation modes the radio allows (shared by the editor and the row menu).
 
 ## Source
-Lines 13884–13887 in `main.dart`
+Lines 13888–13891 in `main.dart`
 
 ## Relationships
 

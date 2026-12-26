@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:43:03Z"
+timestamp: "2026-12-26T18:06:39Z"
 concept_id: main/switchRadioZone
 language: dart
 ---
@@ -31,7 +31,7 @@ Switches to another zone/band of the radio image, asking first if there are
 unsaved edits. Live-read radios (e.g. IC-9700) re-read the band from the radio.
 
 ## Source
-Lines 2048–2048 in `main.dart`
+Lines 2052–2052 in `main.dart`
 
 ## Relationships
 

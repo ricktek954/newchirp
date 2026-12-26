@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:43:03Z"
+timestamp: "2026-12-26T18:06:39Z"
 concept_id: main/showQuickSetMenu
 language: dart
 ---
@@ -31,7 +31,7 @@ Second menu listing the radio's values for a quick-set [field]; the
 value every selected channel already has is checked.
 
 ## Source
-Lines 12886–12891 in `main.dart`
+Lines 12890–12895 in `main.dart`
 
 ## Relationships
 

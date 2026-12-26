@@ -3403,8 +3403,9 @@ MULTI_MEMBERSHIP_BANK_MODELS = {"VX3BankModel"}
 
 # Bank models whose list grows and shrinks with the zones in use: zones are
 # numbered without gaps, one empty spare follows the last, and emptying the
-# last zone removes it (DM-32UV, on Baofeng's firmware and on WaveX).
-GROWING_MAPPING_MODELS = {"DM32UVZoneModel", "WaveXDM32ZoneModel"}
+# last zone removes it (DM-32UV, on Baofeng's, WaveX and OpenDMR firmware).
+GROWING_MAPPING_MODELS = {"DM32UVZoneModel", "WaveXDM32ZoneModel",
+                          "OpenDMRZoneModel"}
 
 
 def mapping_model_allows_multiple(model):

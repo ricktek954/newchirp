@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:43:03Z"
+timestamp: "2026-12-26T18:06:39Z"
 concept_id: main/pasteChannelsAtLocation
 language: dart
 ---
@@ -31,7 +31,7 @@ Pastes the clipboard starting at [location], asking before overwriting
 channels and refusing to go past the radio's last slot.
 
 ## Source
-Lines 4501–4501 in `main.dart`
+Lines 4505–4505 in `main.dart`
 
 ## Relationships
 

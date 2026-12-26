@@ -271,6 +271,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   A Windows 11 user reports that the new-version download is cancelled because the installer is not commonly downloaded. Collect the exact browser warning and downloaded filename; no radio driver defect is indicated.
   Source: `email` INBOX:739
 
+### DM-32UV (OpenDMR firmware)
+
+- **#w-20261226-e0cd new_driver | experimental | normal:** Baofeng DM-32UV (OpenDMR firmware)
+  Asked about in a YouTube comment. Experimental channel and zone driver for OpenDMR 0.13.1, built from its source and web CPS 0.15.1; desktop, Web Programmer and Android. Offline-tested only.
+  Source: `youtube` 
+
 ### DM-32UV (WaveX firmware)
 
 - **#w-20261226-a806 new_driver | experimental | normal:** Baofeng DM-32UV (WaveX firmware)
@@ -2150,6 +2156,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261123-2df0 enhancement | fix_committed | normal:** Offer to shorten names longer than the radio allows
   VX-7 channels (8-char names) imported into an FT-70D (6-char) block writing until ~100 names are edited by hand. Added a 'Shorten N names to X' action on the attention banner with a preview, duplicate warning and one-step undo.
   Source: `email` INBOX:939
+
+### FT-817ND
+
+- **#w-20261226-a1f8 bug | investigating | normal:** FT-817ND instructions leave out Clone mode
+  Reads work, but the instructions are incomplete: the radio needs Clone mode (both MODE keys at power-on, then [A]). Desktop showed the steps with raw &lt; and &gt;; the Web Programmer and Android showed none, and the web page waited only 4 s for [A] and read back automatically after a write, which needs Clone mode again.
+  Source: `youtube` 
 
 ### FT-857/897
 

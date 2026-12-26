@@ -5,7 +5,7 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1798283465872016391,
+      "mtime_ns": 1798296204217619162,
       "hash": "4af83d2619742487fe63c89ac38f82f6a2749ab1aa443b6b834bc31ae3832b0b",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
@@ -151,7 +151,7 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1798283465833429493,
+      "mtime_ns": 1798296204179486511,
       "hash": "9a3ca548daa959b5af264a43ae9366ce503689874d08eb1221935ff7d8a08dc3",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
@@ -291,7 +291,7 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1798283465845160783,
+      "mtime_ns": 1798296204190883677,
       "hash": "734c2e810a8c79cfe22e14c1ff016335d5030ccca2c8642ce1f01a6aedc77978",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
@@ -431,7 +431,7 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1798283465860340060,
+      "mtime_ns": 1798296204205845580,
       "hash": "338d31d493b05093521a708ce07a303c1d09fbbd3ed047e8e29203da6568ba95",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
@@ -1278,44 +1278,44 @@
     },
     "widgets/radio_model_picker.dart": {
       "path": "widgets/radio_model_picker.dart",
-      "mtime_ns": 1798295279798501817,
-      "hash": "b84fb3e06f06627c04aa5e7f17a69bd2d8f394d269449691b0e1d2eebe96f8d5",
+      "mtime_ns": 1798308399059122083,
+      "hash": "00fbe22f43133c1d7449d96a92eee532fe538776742f2529e722888b363a642f",
       "concept_ids": [
-        "widgets/radio_model_picker/ModelChoice",
-        "widgets/radio_model_picker/ModelEntry",
-        "widgets/radio_model_picker/ModelResultsList",
-        "widgets/radio_model_picker/ModelResultsListState",
-        "widgets/radio_model_picker/RadioModelDialog",
-        "widgets/radio_model_picker/RadioModelDialogState",
+        "widgets/radio_model_picker",
+        "widgets/radio_model_picker/VendorModels",
         "widgets/radio_model_picker/RadioModelPicker",
         "widgets/radio_model_picker/RadioModelPickerState",
-        "widgets/radio_model_picker/SectionHeader",
+        "widgets/radio_model_picker/RadioModelDialog",
+        "widgets/radio_model_picker/RadioModelDialogState",
         "widgets/radio_model_picker/VendorChoice",
+        "widgets/radio_model_picker/ModelResultsList",
+        "widgets/radio_model_picker/ModelResultsListState",
         "widgets/radio_model_picker/VendorHeading",
-        "widgets/radio_model_picker/VendorModels",
-        "widgets/radio_model_picker/build",
-        "widgets/radio_model_picker/cacheGroups",
-        "widgets/radio_model_picker/createState",
-        "widgets/radio_model_picker/didUpdateWidget",
+        "widgets/radio_model_picker/ModelEntry",
+        "widgets/radio_model_picker/SectionHeader",
+        "widgets/radio_model_picker/ModelChoice",
         "widgets/radio_model_picker/displayRadioModelName",
-        "widgets/radio_model_picker/dispose",
-        "widgets/radio_model_picker/groupModels",
-        "widgets/radio_model_picker/initState",
-        "widgets/radio_model_picker/matchingGroups",
-        "widgets/radio_model_picker/modelNameWithinVendor",
         "widgets/radio_model_picker/modelSearchText",
-        "widgets/radio_model_picker/openPicker",
-        "widgets/radio_model_picker/remember",
-        "widgets/radio_model_picker/selectVendor",
-        "widgets/radio_model_picker/submitSearch",
         "widgets/radio_model_picker/vendorSlug",
-        "widgets/radio_model_picker"
+        "widgets/radio_model_picker/modelNameWithinVendor",
+        "widgets/radio_model_picker/groupModels",
+        "widgets/radio_model_picker/createState",
+        "widgets/radio_model_picker/initState",
+        "widgets/radio_model_picker/didUpdateWidget",
+        "widgets/radio_model_picker/remember",
+        "widgets/radio_model_picker/openPicker",
+        "widgets/radio_model_picker/build",
+        "widgets/radio_model_picker/dispose",
+        "widgets/radio_model_picker/matchingGroups",
+        "widgets/radio_model_picker/cacheGroups",
+        "widgets/radio_model_picker/selectVendor",
+        "widgets/radio_model_picker/submitSearch"
       ]
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1798296183964187391,
-      "hash": "07d4fc08af12d7101e699dd501faae07894ed4db7d5c1e6696f1d3fb3f9c3e96",
+      "mtime_ns": 1798308399056645469,
+      "hash": "a095e81a7e7a3490c96dbab102da78c3029ddf83c8c7ded45442a2acc8b6282a",
       "concept_ids": [
         "main",
         "main/WindowCloseListener",
@@ -12978,5 +12978,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-26T14:43:06Z"
+  "generated_at": "2026-12-26T18:06:41Z"
 }

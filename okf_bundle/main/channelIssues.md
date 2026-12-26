@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:43:03Z"
+timestamp: "2026-12-26T18:06:39Z"
 concept_id: main/channelIssues
 language: dart
 ---
@@ -30,7 +30,7 @@ List_channelIssues_channelIssues
 Problems that would stop [channel] being written to the selected radio.
 
 ## Source
-Lines 3170–3170 in `main.dart`
+Lines 3174–3174 in `main.dart`
 
 ## Relationships
 

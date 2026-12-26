@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 18:16:29",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "zip-sha256:30c776ef41451770bdabeca73d4fcea44facc7527351cbcdf8626596c9030e15",
+  "item": "w-20261226-e0cd",
+  "occurred_at": "2026-12-26",
+  "summary": "OpenDMR 0.13.1 package, CPS 0.15.1 and source checked against the release checksums; protocol and codeplug documented in docs/DM32_OPENDMR_PROTOCOL.md"
+}
