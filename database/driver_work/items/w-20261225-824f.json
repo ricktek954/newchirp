@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-25 22:48:00",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-82",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1729",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.101. Attached image already has ch 93 = SEA 16 156.800, and slot 8 saved fine; no error logged. Asked whether SEA 16 is the channel they added and whether it was written to the radio.",
+  "title": "Saving a channel at slot 93 'did nothing'",
+  "uid": "w-20261225-824f"
+}

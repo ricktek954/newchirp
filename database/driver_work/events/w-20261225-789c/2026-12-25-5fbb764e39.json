@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 22:47:58",
+  "details": "Windows 1.0.101: enabling TSQL on PMR ch 7 refused the write. Driver left valid_tuning_steps at CHIRP's default (5,10,15... kHz). Same gap in 10 other NewChirp drivers storing 10 Hz/1 Hz units; all given 2.5/6.25/12.5 kHz steps (K67 Pro: 12.5 only, 100 Hz BCD).",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1721",
+  "item": "w-20261225-789c",
+  "occurred_at": "2026-12-25",
+  "summary": "PMR446 446.00625 refused: 'Unable to find a supported tuning step' (driver used CHIRP default 5 kHz+ steps)"
+}

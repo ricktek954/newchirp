@@ -30,7 +30,7 @@ Last updated: 2026-12-17
 | Yaesu FT-991A | `drivers/newchirp_yaesu_ft991a.py` | Yaesu CAT serial, 4800-38400 auto-baud | 117 live memories | Known channel fields, offline-tested | Hidden | Experimental |
 | Yaesu VX-170 / VX-177 | `drivers/newchirp_yaesu_vx170.py` | Stock CHIRP Yaesu clone serial (FT-7800 family) | Split-tone squelch modes decoded as Cross | Stock path; split modes encoded to raw 5-7, offline-tested | Not exposed by stock driver | Experimental compatibility override |
 | Retevis RT22 | `drivers/newchirp_retevis_rt22.py` | Stock CHIRP clone serial, 9600 | Any complete 8-byte ID accepted for the plain RT22, as Retevis's software does | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
-| Retevis H777D (FRS) / H777D PMR | `drivers/newchirp_retevis_h777d.py` | UV-5R-style serial, 9600 8N1 with DTR/RTS, magic `50 BB FF 20 12 07 25` (Retevis CPS 0509) | 16 channels: tones, power, scan, BCL, PTT-ID, scramble, hop, 12-character names; offline-tested | The CPS frame list only (channel, settings and name rows, then `11 00`/`18 00` FF); offline-tested | Hidden (preserved) | Experimental; no hardware validation |
+| Retevis H777D (FRS) / H777D PMR | `drivers/newchirp_retevis_h777d.py` | UV-5R-style serial, 9600 8N1 with DTR/RTS, magic `50 BB FF 20 12 07 25` (Retevis CPS 0509) | 16 channels: tones, power, scan, BCL, PTT-ID, scramble, hop, 12-character names, 6.25 kHz steps; read hardware-confirmed (UID 1721) | The CPS frame list only (channel, settings and name rows, then `11 00`/`18 00` FF); offline-tested | Hidden (preserved) | Experimental; read hardware-confirmed, write pending |
 | Retevis RA87 | `drivers/newchirp_retevis_ra87.py` | Stock CHIRP clone serial, 9600, echoing cable | Download identifies by model byte 0x1F05 = A5 (OEM CPS rule) instead of two fixed 8-byte fingerprints | Stock CHIRP driver (already checks 0x1F05) | Stock CHIRP driver | Experimental compatibility override |
 | Baofeng UV-5R Mini | `drivers/newchirp_uv5r_mini.py`, `drivers/newchirp_uv5rm_plus.py` | Stock CHIRP UV-17Pro-family serial | CPS handshake (skip non-ACK bytes, resend up to five times); unanswered block requests resent up to five times (OEM CPS rules) | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Baofeng UV-5R family (`uv5r.py` radios with the settings block: UV-5R, BF-F8HP, UV-82, UV-5RX3 and others) | `drivers/newchirp_uv5r_aux_first.py` | Stock CHIRP UV-5R serial | Download reads the settings block 0x1EC0-0x1FFF right after the firmware-version read, then channels 0x0000-0x17FF; same blocks, block sizes and image layout as stock (a radio on the 50 BB FF 20 12 07 25 handshake refused the jump back to 0x1EC0 after the channels, INBOX:985; the UV-5RX CPS never makes that jump) | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override; offline-tested, not hardware-confirmed |
@@ -51,6 +51,7 @@ Last updated: 2026-12-17
 | Radtel RT-950 Pro | `drivers/newchirp_rt950pro.py` | USB: RT-950 Pro CPS 1.3.3 clone serial, 115200 8N1 + RTS/DTR; Bluetooth: experimental raw FFE1 stream | 990 channels + full CPS map (272 blocks); USB old-map read hardware-confirmed; Bluetooth read unvalidated | USB: CPS write path, owner write confirmed; Bluetooth: refused | Hidden | Experimental; stock-firmware Bluetooth read pending hardware validation; Bluetooth write not implemented |
 | Radioddity TRIVOX | `drivers/newchirp_rt950pro.py` (`RadioddityTrivoxRadio`) | RT-950 Pro CPS 1.3.3 transport (TRIVOX CPS 1.3.3 is the same build), 115200 8N1 + RTS/DTR | 990 channels + Pro map (272 blocks); owner read with the RT-950 Pro profile (mailbox UIDs 1644/1645) | Pro CPS write path + channel read-back; no TRIVOX write yet | Hidden | Experimental; bands 18-64, 64-136 (RX), 136-580, 760-1000 MHz from the TRIVOX manual |
 | Radtel RT-880G | `drivers/newchirp_radtel_rt880g.py` | Stock CHIRP clone serial, 115200 8N1; write ACK wait from RT-880 CPS V1.10 | Stock CHIRP driver | Stock block order and bytes; waits up to 10 s per block ACK, never resends | Stock CHIRP driver | Experimental compatibility override |
+| Radtel RT-1000 Pro | `drivers/newchirp_radtel_rt1000pro.py` | Iradio clone serial (RT-880G family), 115200 8N1 + DTR, connect `34 52 05 10 9B` (Radtel CPS V1.09/V1.06) | 187 CPS blocks; 1024 channels (tones, mode, power, skip, RX/TX, TOT, tail tone, busy lock, scrambler, 16-character names) and 250 zones as banks; offline-tested | Disabled (CPS write sequence implemented and tested offline: settings merged with the radio's password and bytes 960-1023) | Hidden (preserved) | Experimental, read-only; no hardware validation |
 | Radtel RT-860 | `drivers/newchirp_rt860.py` | iRadio/Iradio clone serial, 115200 8N1 + DTR | 1,024 channels + 256 zones, offline-tested | Disabled | Hidden | Experimental |
 | Radtel RT-950 Pro, Bajeton BJ-9000 with nicFW950 | `drivers/newchirp_nicfw950.py` | nicFW serial, 38400 → 460800 8N1 | Yes | Changed blocks | Global settings and group names | Hardware-tested on one 6.00.16c unit; other versions/aliases experimental |
 | Radtel RT-950 Pro with Ferrite | `drivers/newchirp_ferrite.py` | Ferrite link protocol 1, COBS frames, 115200 8N1 | Yes (channels, zones) | Changed channels through the radio's own checks | Not exposed | Experimental; offline-tested only |
@@ -1420,11 +1421,42 @@ Last updated: 2026-12-17
   or 15.
 - Hardware validation: none.
 
+### Radtel RT-1000 Pro
+
+- Maintained file: `drivers/newchirp_radtel_rt1000pro.py` (driver ID
+  `Radtel_RT-1000_Pro`, the same ID and 1 MiB image as the third-party GPL
+  module github.com/RevEngOps/CHIRP-Radtel-RT-1000-Pro-Plugin, whose code is
+  not used). Driver SHA-256:
+  `916a1727eba1d2a622424504764fefd5f08358f1e91222c4beccd7ad17e36ef6`
+- Request: forum (Windows module-loading thread, ledger `w-20261225-2d84`).
+  Not in the pinned CHIRP catalog.
+- OEM evidence: Radtel RT-1000 Pro CPS V1.09 260806
+  (`afa7470c134255418d6a81e2a8658e0706c67f47509022ec66c9d5677fd54804`) and
+  V1.06 260611 (`eb13a5f61780bf5c12719ae9e427fa748778af62152b16475bb0db5d9f5c4cf2`)
+  from radtels.com, decompiled (.NET), not run; identical serial code. Full
+  contract in `docs/RADTEL_RT1000PRO_PROTOCOL.md`. Static evidence only. The
+  connect/end commands and `R`+block+sum8 framing are the same as CHIRP's
+  hardware-used Radtel RT-880G driver.
+- Read: the CPS's 187 blocks in CPS order; replies checked for length,
+  checksum and block number, each block re-requested up to three times; END
+  always sent. No identity check exists in the CPS; the radio's password is
+  checked only by the CPS, so reads are never refused.
+- Write: disabled. Blockers: the CPS writes the scan "Remove" flag to channel
+  byte 3 bit 7 but reads bit 6; unknown radio-owned areas (block 0,
+  0x1C000-0x1C0FF, block 964, block 1019, settings bytes 960-1023). The CPS
+  sequence (read block 0 and 8, then 186 frames; settings merged with the
+  radio's password and bytes 960-1023) is implemented and tested offline.
+- Web Programmer: `radtel-rt-1000-pro` (`lib/radtel-rt1000pro-web.ts`), same
+  read and read-only policy.
+- Tests: `test/radtel_rt1000pro_driver_test.py` (fake radio, 9 tests).
+- Hardware validation: none. Next milestone: an owner's full read, with one
+  channel set to skip on the radio, to settle the skip bit; then enable writes.
+
 ### Retevis H777D (FRS) and H777D PMR
 
 - Maintained file: `drivers/newchirp_retevis_h777d.py` (driver IDs
   `Retevis_H777D` and `Retevis_H777D_PMR`). Driver SHA-256:
-  `29ce079e356c2b20ec1a92d7e51c312ad4161bd030209ceb734277000e8ebde7`
+  `229595eb8acce43201e283aa575aa47ca9dffbb57958945ddcec77b603813499`
 - Request: YouTube comment on the NewChirp channel (ledger
   `w-20261224-ba01`). Not in the pinned CHIRP catalog.
 - OEM evidence: Retevis H777D-FRS and H777D-PMR programming software 0509,
@@ -1439,9 +1471,14 @@ Last updated: 2026-12-17
   written back unchanged, not edited.
 - Web Programmer: `retevis-h777d` and `retevis-h777d-pmr`
   (`lib/retevis-h777d-web.ts`), same frames and policy.
-- Tests: `test/retevis_h777d_driver_test.py` (fake radio, 8 tests).
-- Hardware validation: none. Next milestone: an owner's full read, then a
-  channel edit that reads back after a power cycle.
+- Channel frequencies accept 2.5, 6.25 and 12.5 kHz steps. Until
+  2026-12-25 the driver used CHIRP's default step list (5 kHz and up) and
+  refused PMR446 channel 1 (446.00625) on write (mailbox UID 1721).
+- Tests: `test/retevis_h777d_driver_test.py` (fake radio, 9 tests).
+- Hardware validation: a full read of an H777D PMR (16 channels) completed
+  on Windows 1.0.101 (mailbox UID 1721); the write was stopped by the step
+  check above. Next milestone: a channel edit that reads back after a power
+  cycle.
 
 ### Retevis RA87
 
@@ -2597,7 +2634,16 @@ Last updated: 2026-12-17
   first free page, planning every page before writing anything. Driver
   SHA-256 `77e94a7fd57c05eb91e89d434b25fd357c5b6e2beae286a473a9d5e4e53d11d9`.
   Offline-tested only.
-- Hardware validation: none. This replaces the bundled CHIRP transport while
+- 2026-12-25 (mailbox UID 1726, Windows 1.0.101, COM4, same owner as UID
+  1694): the full read completed (22 channels), a write completed and the
+  changes read back. NewChirp refused the radio's 10-character names: stock
+  CHIRP caps GA-510 V2 names at 8, but the 11-byte name field holds 10
+  characters and a NUL (`Col. Hghts`, `Moundsview` in the owner's image).
+  The V2 class now allows 10. Driver SHA-256
+  `08d5823b1a3b476ef65545ea9128520543a21184c9b0f039edf2a78df1bbe578`.
+- Hardware validation: read, write and read-back confirmed by an owner
+  (UID 1726); a read after a power cycle is not yet confirmed, so the radio
+  stays Experimental. This replaces the bundled CHIRP transport while
   retaining its pinned channel/settings decoder.
 - Next milestone: Don Huey should test the generic and explicit V2 entries on
   the same COM4 cable, compare a full read with CPS, then perform one channel

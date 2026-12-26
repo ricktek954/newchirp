@@ -223,6 +223,37 @@ class DfuStateLibusb:
         return -1
 
 
+class DfuNotFoundTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location(
+            "newchirp_usb_dfu_missing_test",
+            ROOT / "scripts/newchirp_usb_dfu.py")
+        cls.dfu = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.dfu)
+
+    def _open(self, port):
+        lib = mock.Mock()
+        lib.libusb_init.return_value = 0
+        with mock.patch.object(self.dfu, "_load_library", return_value=lib), \
+                mock.patch.object(self.dfu, "_bind_library"), \
+                mock.patch.object(self.dfu, "_devices", return_value=iter([])):
+            with self.assertRaises(self.dfu.DfuError) as caught:
+                self.dfu.DfuTransport(port)
+        return str(caught.exception)
+
+    def test_com_port_choice_names_the_usb_cable(self):
+        # Mailbox UIDs 1658 and 1722: COM4 chosen, no DFU device present.
+        message = self._open("COM4")
+        self.assertIn("COM4 is a serial port", message)
+        self.assertIn("TYT's USB programming cable", message)
+
+    def test_saved_usb_interface_keeps_the_short_message(self):
+        self.assertEqual(
+            self._open("usb-dfu:1:5"),
+            "The TYT USB DFU interface (0483:df11) was not found")
+
+
 class DfuEraseTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

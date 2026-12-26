@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-25 22:48:17",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "BF-F8HP-PRO",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1716",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.100 COM3 (UID 1716). Intermittent: five reads got 0xAA in 0.14 s, one read succeeded, both writes got 0xAA. Advised power-cycle before each session, reseat plug, close other programs.",
+  "title": "PROGRAMBF answered with single 0xAA; one read in six worked, write failed",
+  "uid": "w-20261225-c92d"
+}

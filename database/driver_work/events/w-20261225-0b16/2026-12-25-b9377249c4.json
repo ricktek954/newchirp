@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 22:48:18",
+  "details": "macOS 1.0.101 (UID 1723), reply in 0.00 s = cable echo. Advised seating the plug fully, radio on, volume up.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1723",
+  "item": "w-20261225-0b16",
+  "occurred_at": "2026-12-25",
+  "summary": "macOS: only the cable's echo (0x50) to PROGRAMBFNOR; radio silent"
+}

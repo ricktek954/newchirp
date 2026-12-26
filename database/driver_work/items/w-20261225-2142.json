@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-25 22:48:19",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-5G Mini",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1728",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.101 (UID 1728). Cable/port/plug checks advised.",
+  "title": "First read: PROGRAMGMRS / PROGRAMCOLOR unanswered on COM8",
+  "uid": "w-20261225-2142"
+}

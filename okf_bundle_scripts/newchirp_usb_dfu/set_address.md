@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-26T01:18:17Z"
 concept_id: newchirp_usb_dfu/set_address
 language: python
 ---
@@ -31,7 +31,7 @@ def set_address(self, address)
 | `address` | `—` | `—` |
 
 ## Source
-Lines 442–446 in `newchirp_usb_dfu.py`
+Lines 452–456 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-26T01:18:17Z"
 concept_id: newchirp_usb_dfu/erase_page
 language: python
 ---
@@ -31,7 +31,7 @@ def _erase_page(self, address)
 | `address` | `—` | `—` |
 
 ## Source
-Lines 471–497 in `newchirp_usb_dfu.py`
+Lines 481–507 in `newchirp_usb_dfu.py`
 
 ## Relationships
 

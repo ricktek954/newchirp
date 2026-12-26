@@ -309,6 +309,10 @@ class RetevisNR40(chirp_common.CloneModeRadio):
         rf.has_cross = True
         rf.has_dtcs_polarity = True
         rf.has_tuning_step = False
+        # Frequencies are stored in 10 Hz units; CHIRP's default step list
+        # (5 kHz and up) refused 6.25/12.5 kHz channels such as
+        # PMR446 446.00625 (mailbox UID 1721).
+        rf.valid_tuning_steps = [2.5, 5.0, 6.25, 10.0, 12.5, 20.0, 25.0, 30.0, 50.0, 100.0]
         rf.has_settings = False
         rf.has_comment = False
         rf.valid_modes = ["FM", "NFM", "DMR"]

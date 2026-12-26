@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 22:48:19",
+  "details": "Windows 1.0.101 (UID 1725). Write blocked at the OS: likely an outgoing Bluetooth COM port or a stalled cable driver. Advised the cable's own COM port and driver check.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1725",
+  "item": "w-20261225-9bc2",
+  "occurred_at": "2026-12-25",
+  "summary": "Windows COM6: 7-byte write never left the PC in 20 s (Bluetooth or cable driver)"
+}

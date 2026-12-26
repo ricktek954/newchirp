@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 22:48:19",
+  "details": "Windows 1.0.101 (UID 1728). Cable/port/plug checks advised.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1728",
+  "item": "w-20261225-2142",
+  "occurred_at": "2026-12-25",
+  "summary": "First read: PROGRAMGMRS / PROGRAMCOLOR unanswered on COM8"
+}

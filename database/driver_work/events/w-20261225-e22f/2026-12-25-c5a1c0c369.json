@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 22:47:59",
+  "details": "Same reporter as UID 1658; libusb now loads. Port COM4 means a serial K-plug cable; the MD-UV380 programs only over TYT's USB cable (STM32 DFU device). Not-found message now says so when a COM port was chosen.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1722",
+  "item": "w-20261225-e22f",
+  "occurred_at": "2026-12-25",
+  "summary": "Windows 1.0.101 COM4 chosen: 'DFU interface (0483:df11) was not found'"
+}

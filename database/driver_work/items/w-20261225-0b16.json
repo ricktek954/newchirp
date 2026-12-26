@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-25 22:48:18",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "5RM",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1723",
+  "status": "awaiting_user",
+  "summary": "macOS 1.0.101 (UID 1723), reply in 0.00 s = cable echo. Advised seating the plug fully, radio on, volume up.",
+  "title": "macOS: only the cable's echo (0x50) to PROGRAMBFNOR; radio silent",
+  "uid": "w-20261225-0b16"
+}

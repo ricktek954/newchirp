@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 22:48:30",
+  "details": "Windows 1.0.101 COM4 (mailbox UID 1726): full read completes (22 channels), write and read-back of changes OK; power cycle not stated",
+  "event_type": "hardware_test",
+  "external_ref": "",
+  "item": "w-20261224-dfc4",
+  "occurred_at": "2026-12-25",
+  "summary": "reporter hardware test: pass"
+}

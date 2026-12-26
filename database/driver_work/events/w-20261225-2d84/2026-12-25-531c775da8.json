@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 14:00:59",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/RADTEL_RT1000PRO_PROTOCOL.md",
+  "item": "w-20261225-2d84",
+  "occurred_at": "2026-12-25",
+  "summary": "Recovered the full protocol and memory map from Radtel RT-1000 Pro CPS V1.09 260806 (zip afa7470c...4804) and V1.06 (eb13a5f6...cf2), .NET decompiled, not run; serial code identical; Iradio framing shared with CHIRP's RT-880G. GPL module matches framing/blocks but sends settings block 8 verbatim (overwrites radio's password and bytes 960-1023)"
+}

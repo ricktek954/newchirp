@@ -477,6 +477,10 @@ class AilunceHD2Radio(chirp_common.CloneModeRadio,
         rf.has_rx_dtcs = True
         rf.has_dtcs_polarity = True
         rf.has_tuning_step = False
+        # Frequencies are stored in 1 Hz units; CHIRP's default step list
+        # (5 kHz and up) refused 6.25/12.5 kHz channels such as
+        # PMR446 446.00625 (mailbox UID 1721).
+        rf.valid_tuning_steps = [2.5, 5.0, 6.25, 10.0, 12.5, 20.0, 25.0, 30.0, 50.0, 100.0]
         rf.can_odd_split = True
         rf.valid_modes = ["FM", "NFM", "DMR"]
         rf.valid_tmodes = ["", "Tone", "TSQL", "DTCS", "Cross"]

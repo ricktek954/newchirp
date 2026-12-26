@@ -100,6 +100,20 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `forum:topic/111`
 - **2026-12-23** Quansheng UV-K10 Pro (#w-20261223-023b, enhancement, open): Told reporter F4HWN v8 support for the UV-K10 Pro is on the list (UIDs 1660/1671)
   Ref: `mail:<179803762992.85696.6410249620555477393@newchirp.net>`
+- **2026-12-25** NewChirp Desktop (#w-20261225-c357, enhancement, open): Told reporter miles in repeater search is on the list
+  Ref: `mail:<179823910940.522756.2423807797440815252@newchirp.net>`
+- **2026-12-25** NewChirp Desktop (#w-20261225-1422, enhancement, open): Told reporter automatic standard repeater offset is on the list
+  Ref: `mail:<179823910940.522756.2423807797440815252@newchirp.net>`
+- **2026-12-25** NewChirp Desktop (#w-20261225-4c31, enhancement, awaiting_user): Told reporter we will look at adding the ponti-italia CSV format once they send the file
+  Ref: `mail:<179823910888.522756.15053077709024840475@newchirp.net>`
+- **2026-12-25** Radioddity GA-510 V2 (#w-20261225-c99b, bug, fix_committed): Told reporter the GA-510 V2 10-character name fix is in the next update
+  Ref: `mail:<179823910913.522756.5795465482823368577@newchirp.net>`
+- **2026-12-25** Radtel RT-1000 Pro (#w-20261225-2d84, new_driver, awaiting_user): Forum reply: RT-1000 Pro reads in the Web Programmer now; built-in desktop driver in the next update; writing after an owner's read settles the skip bit
+  Ref: `forum:topic/111`
+- **2026-12-25** Retevis H777D (#w-20261225-789c, bug, fix_committed): Told reporter the H777D 6.25 kHz fix is in the next NewChirp update
+  Ref: `mail:<179823910848.522756.6099149811197152249@newchirp.net>`
+- **2026-12-25** Wouxun KG-945G (#w-20261225-0bee, new_driver, awaiting_user): Told reporter the KG-945G is on the list of radios to support; will tell them when there is something to test
+  Ref: `mail:<179823910799.522756.12042321744090936436@newchirp.net>`
 
 ## Requested radios and features
 
@@ -133,6 +147,9 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261221-17dc, fix_committed, normal): Repeater search: names longer than the radio allows blocked the repeater; shorten them instead
 - NewChirp Desktop (#w-20261221-e7cd, fix_committed, normal): Sort the Channel Library by name (renumbering slots)
 - NewChirp Desktop (#w-20261223-4184, open, normal): RepeaterBook copy: truncate long names with a warning instead of disabling the row
+- NewChirp Desktop (#w-20261225-1422, open, normal): Channel editor: fill the standard repeater offset when the frequency changes (2 m 600 kHz, 70 cm 5 MHz)
+- NewChirp Desktop (#w-20261225-4c31, awaiting_user, normal): Import Italian repeater list CSV (ponti-italia, columns QRG;TX, QRG;RX, Call, QTH...)
+- NewChirp Desktop (#w-20261225-c357, open, normal): Repeater search: show distances and radius in miles (imperial option)
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Web Programmer and desktop (#w-20261204-8025, fix_committed, normal): Expert mode: skip write confirmations, with a visible indicator
 - NewChirp Windows desktop (#w-20261223-3931, awaiting_user, normal): Load CHIRP modules on Windows inside an AppContainer sandbox
@@ -170,10 +187,12 @@ close it with `--type promise_kept` (done, user told) or
 - Quansheng UV-K5 V1 (Robzyl RO-KO 512K) (#w-20261123-211e, experimental, normal): Read-only profile for Robzyl RO-KO firmware on a 512K-EEPROM UV-K5 V1
 - QYT KT-780 Plus (#w-20261202-fece, awaiting_user, normal): New driver for QYT KT-780 Plus (VHF 256ch / UHF 200ch)
 - Radioddity TRIVOX (#w-20261221-7638, fix_committed, normal): Radioddity TRIVOX support (reads as RT-950; 800 MHz channels flagged out of band)
+- Radtel RT-1000 Pro (#w-20261225-2d84, awaiting_user, normal): Radtel RT-1000 Pro driver from the Radtel CPS
 - Radtel RT-950 Pro (#w-20261124-4400, experimental, low): Ferrite firmware (FerriteFW 0.9.x) support
 - Retevis NR40 (#w-20261217-d31c, fix_committed, normal): Retevis NR40 support (owner sent codeplug and CPS link)
 - Retevis RB38V (#w-20261219-783c, open, normal): Retevis RB38V support request
 - TIDRADIO TD-H3 Plus (#w-20261128-0ea3, awaiting_user, normal): Support request: TIDRADIO TD-H3 Plus
 - TYT TH-8600 (#w-20261222-074d, awaiting_user, normal): TYT TH-8600 support (YouTube request)
 - Wouxun KG-689 (#93, awaiting_user, normal): Legacy KG-689E programming support
+- Wouxun KG-945G (#w-20261225-0bee, awaiting_user, normal): KG-945G not supported; read attempted as KG-935G Plus (no response)
 - Yaesu FT-991 (#w-20261205-0adf, experimental, normal): FT-991 (non-A, CAT ID 0570) live CAT driver

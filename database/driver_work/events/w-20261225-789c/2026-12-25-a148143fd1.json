@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 22:48:19",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "evidence:mail UID 1721 image",
+  "item": "w-20261225-789c",
+  "occurred_at": "2026-12-25",
+  "summary": "Explicit tuning steps (2.5/6.25/12.5 kHz) for H777D and 10 other NewChirp drivers; reporter's image replays the TSQL edit on 446.08125 cleanly; regression test added"
+}

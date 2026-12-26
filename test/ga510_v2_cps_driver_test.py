@@ -189,6 +189,22 @@ class GA510V2CPSDriverTest(unittest.TestCase):
         self.assertIn("CPS v1.00.36", prompts.experimental)
         self.assertIn("GA-510 V2", prompts.info)
 
+    def test_ten_character_names_fit(self):
+        # Mailbox UID 1726: the radio stores 10-character names
+        # ("Col. Hghts") in its 11-byte name field; stock CHIRP allows 8.
+        radio = self._radio()
+        radio.load_mmap(str(FIXTURE))
+        self.assertEqual(radio.get_features().valid_name_length, 10)
+        mem = radio.get_memory(1)
+        mem.empty = False
+        mem.freq = 444750000
+        mem.name = "Col. Hghts"
+        self.assertEqual(radio.validate_memory(mem), [])
+        radio.set_memory(mem)
+        self.assertEqual(radio.get_memory(1).name, "Col. Hghts")
+        self.assertEqual(
+            radio._memobj.names1[0].get_raw(), b"Col. Hghts\x00")
+
     def test_generic_entry_steers_a_v2_radio_to_the_cps_driver(self):
         pipe = FakeGA510V2Serial(self.fixture_image)
         detected = self.generic_class.detect_from_serial(pipe)

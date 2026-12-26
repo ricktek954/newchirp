@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 22:48:00",
+  "details": "Repeater search shows km only (UID 1732).",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 1732",
+  "item": "w-20261225-c357",
+  "occurred_at": "2026-12-25",
+  "summary": "Repeater search: show distances and radius in miles (imperial option)"
+}

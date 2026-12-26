@@ -295,9 +295,19 @@ class DfuTransport:
         )
         if selected is None:
             self.libusb_exit()
-            raise DfuError(
-                "The TYT USB DFU interface (0483:df11) was not found"
-            )
+            message = "The TYT USB DFU interface (0483:df11) was not found"
+            if match is None and str(port or "").strip():
+                # Mailbox UIDs 1658 and 1722: COM4 chosen, no DFU device.
+                # The MD-UV380's own cable is a plain USB device; a COM
+                # port means a serial (K-plug) cable, which it ignores.
+                message += (
+                    ". %s is a serial port, but the MD-UV380 programs only "
+                    "through TYT's USB programming cable, which appears as "
+                    "a USB device (STM32 DFU), not a COM port. Connect "
+                    "that cable, switch the radio on, refresh the port "
+                    "list and choose the TYT USB interface." % port
+                )
+            raise DfuError(message)
         if selected is _AMBIGUOUS:
             self.libusb_exit()
             raise DfuError(
