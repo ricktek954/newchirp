@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 15:21:35",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mobile:ecf70d1",
+  "item": "w-20261226-900f",
+  "occurred_at": "2026-12-26",
+  "summary": "First hardware attempt: radio found by its Nordic UART service, GATT connect and service discovery worked with the wrong model selected; the next connect with a 20 s timeout failed before pairing, cause not confirmed. App never cancelled the timed-out iOS request; fixed. Build 41 on the maintainer's phone"
+}
