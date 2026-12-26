@@ -72,6 +72,7 @@ Last updated: 2026-12-17
 | KSUN UV-K60 rebrand | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Stock UV-K5-family profile | Stock UV-K5-family policy | Stock UV-K5-family policy | Experimental |
 | KSUN UV-K60 Plus | `drivers/newchirp_uvk60plus.py` | MH-580 clone serial, 38400 8N1 | Sparse `0x2A00` image, 199 channels | Full-image MH-580 write, offline-tested only | Hidden | Experimental; write not yet hardware-tested |
 | Connect Systems CS750 | `drivers/newchirp_cs750.py` | NewChirp raw SCSI/RAP; CPS `.rdb` import | Yes, untested hardware; Windows opens read-only | Disabled | Hidden | Experimental |
+| Baofeng DM-32UV (WaveX 1.7/1.8 firmware) | `drivers/newchirp_dm32_wavex.py` | WaveX PC link: `AB CD` frames with 8-bit sum, 115200 8N1, CRC-32 per sector | 4000 channels (FM, AM, SSB, DMR, P25, NXDN, dPMR, YSF, D-STAR, M17) + 128 zones, offline-tested; refuses other WaveX versions | Changed channel sectors only, zone list last, checked by CRC-32; receive lists kept; offline-tested | Hidden | Experimental; no physical radio yet |
 | Baofeng UV-32 (WaveX 9.0 firmware) | `drivers/newchirp_uv32_wavex.py` | WaveX cable link: FF knock, `5A A5` frames with CRC-16/XMODEM, 115200 8N1 | Channel list (1000) + built-in list fallback + zone names, offline-tested; refuses every WaveX version but 9.0 | Channel list `0x1F0000` and zone names `0x1F8000` only, head last, offline-tested | Zone names | Experimental |
 | Baofeng UV-5R Mini (Open UV-5R Mini firmware) | `drivers/newchirp_uv5r_mini_open.py` | Stock UV-5R Mini serial (`PROGRAMCOLORPROU`, `CO 7` scramble), 115200 8N1; requires the `M` reply `5RMINI  +L` | 999 channels, VFO, settings and DTMF (stock layout) + 24 MMZ1 zones, hardware-confirmed | Same blocks plus the zone sector 0xC000-0xCFFF (written whole, last), hardware-confirmed | Zone names and multi-zone membership | Supported; core read/write hardware-confirmed 2026-12-24 (16-character names and firmware-only settings not edited) |
 | Baofeng GM-32 | `drivers/newchirp_gm32.py` | UV-32 clone serial, 115200 8N1 | Yes | Yes | Yes, including bank names | Experimental |
@@ -3844,6 +3845,22 @@ Last updated: 2026-12-17
 - Hardware validation: none.
 - Next milestone: read the IC-746PRO with CI-V address `66h` and
   CI-V Transceive off, then perform one controlled memory edit and read-back.
+
+### Baofeng DM-32UV (WaveX firmware)
+
+- Maintained driver: `drivers/newchirp_dm32_wavex.py`
+  (`Baofeng_DM-32UV_WaveX`); protocol and hashes in
+  `docs/DM32_WAVEX_PROTOCOL.md`.
+- Evidence: static reading of the WaveX 1.8 source and web CPS. Offline tests
+  use a fake radio written from that source. No physical validation.
+- Writes are enabled as experimental: only channel sectors 0-42 can be
+  written, every sector is checked by CRC-32 and the zone list goes last.
+- Web Programmer: `baofeng-dm-32uv-wavex`, same transport and policy; it
+  produced the same bytes as the desktop driver for 1,500 random edits.
+- Known limitations: no settings, contacts, talk group names or receive list
+  contents; reflector, room and D-STAR routing fields are kept but not shown.
+- Next milestone: an owner's read, then one channel write that survives a
+  power cycle with zones and receive lists intact.
 
 ### Icom IC-7110
 

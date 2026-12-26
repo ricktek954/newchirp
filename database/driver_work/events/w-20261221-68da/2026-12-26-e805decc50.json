@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 14:38:07",
+  "details": "",
+  "event_type": "note",
+  "external_ref": "",
+  "item": "w-20261221-68da",
+  "occurred_at": "2026-12-26",
+  "summary": "Possible cause to check: a DM-32 on WaveX firmware ignores PSEARCH exactly like this, while the owner's UV-32 works. Ask which firmware the DM-32 runs; WaveX radios need the new Baofeng DM-32UV (WaveX) profile (w-20261226-a806)"
+}

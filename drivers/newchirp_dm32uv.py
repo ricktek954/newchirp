@@ -369,6 +369,28 @@ if not getattr(
     baofeng_dm32uv.DM32UVZone.get_name = _zone_get_name
 
 
+_current_search = baofeng_dm32uv._search
+_original_search = getattr(
+    _current_search, "newchirp_original", _current_search)
+
+
+def _search_naming_wavex(link):
+    """WaveX firmware ignores PSEARCH, so its silence looks like a dead
+    cable; name the profile that talks to it."""
+    try:
+        return _original_search(link)
+    except errors.RadioError as exc:
+        if "did not respond" not in str(exc):
+            raise
+        raise errors.RadioError(
+            "%s If this radio runs WaveX firmware, choose Baofeng DM-32UV "
+            "(WaveX) instead." % exc) from exc
+
+
+_search_naming_wavex.newchirp_original = _original_search
+baofeng_dm32uv._search = _search_naming_wavex
+
+
 directory.enable_reregistrations()
 
 

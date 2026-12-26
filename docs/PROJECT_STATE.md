@@ -298,6 +298,9 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- Not in a released build yet: experimental Baofeng DM-32UV (WaveX 1.7/1.8)
+  driver, `docs/DM32_WAVEX_PROTOCOL.md`, offline-tested only
+  (`w-20261226-a806`). The stock DM-32UV no-answer error now names it.
 - macOS `1.0.104` is uploaded from source commit `482904e21` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.103 (offline-tested only): writes to live radios

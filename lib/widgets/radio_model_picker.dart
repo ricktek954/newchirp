@@ -19,6 +19,8 @@ const Map<String, String> _modelPickerHints = {
       'Also for F4HWN 7.0 firmware (same memory layout)',
   'Baofeng_UV-32_WaveX':
       'For UV-32 radios running WaveX 9.0 firmware (wavexradio.com)',
+  'Baofeng_DM-32UV_WaveX':
+      'For DM-32 radios running WaveX 1.7 or 1.8 firmware (wavexradio.com)',
   'Baofeng_UV-5R_Mini_Open_FW':
       'For UV-5R Mini radios running Open UV-5R Mini firmware; zones included',
   'Quansheng_UV-K5_IJV_N3':
@@ -50,6 +52,7 @@ const Map<String, String> officialRadioModelNames = {
   'Baofeng_UV-25Plus': 'Baofeng UV-25 Plus',
   'Baofeng_AR-152Pro': 'Baofeng AR-152 Pro',
   'Baofeng_UV-32_WaveX': 'Baofeng UV-32 (WaveX)',
+  'Baofeng_DM-32UV_WaveX': 'Baofeng DM-32UV (WaveX)',
   'Baofeng_UV-5R_Mini_Open_FW': 'Baofeng UV-5R Mini (Open FW)',
 };
 

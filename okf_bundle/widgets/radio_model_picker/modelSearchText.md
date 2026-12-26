@@ -11,7 +11,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T20:34:17Z"
+timestamp: "2026-12-26T14:27:59Z"
 concept_id: widgets/radio_model_picker/modelSearchText
 language: dart
 ---
@@ -32,7 +32,7 @@ Everything the picker search matches against: official name, CHIRP spelling,
 vendor and any hint words.
 
 ## Source
-Lines 63–63 in `widgets/radio_model_picker.dart`
+Lines 66–66 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

@@ -271,6 +271,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   A Windows 11 user reports that the new-version download is cancelled because the installer is not commonly downloaded. Collect the exact browser warning and downloaded filename; no radio driver defect is indicated.
   Source: `email` INBOX:739
 
+### DM-32UV (WaveX firmware)
+
+- **#w-20261226-a806 new_driver | experimental | normal:** Baofeng DM-32UV (WaveX firmware)
+  Asked about in a YouTube comment. Experimental channel and zone driver for WaveX 1.7/1.8, built from the WaveX 1.8 source; offline-tested only.
+  Source: `youtube` 
+
 ### GM-21
 
 - **#80 bug | awaiting_user | normal:** No response to known handshakes
