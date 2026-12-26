@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T18:51:20Z"
+timestamp: "2026-12-26T10:48:49Z"
 concept_id: chirp_bridge/live_readback
 language: python
 ---
@@ -47,7 +47,7 @@ UID 1282: five timeouts, five such channels after a 410-channel write).
 | `matches` | `—` | `—` |
 
 ## Source
-Lines 3008–3032 in `chirp_bridge.py`
+Lines 3030–3054 in `chirp_bridge.py`
 
 ## Relationships
 

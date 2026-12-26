@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T18:51:20Z"
+timestamp: "2026-12-26T10:48:49Z"
 concept_id: chirp_bridge/prepare_upload_channels
 language: python
 ---
@@ -40,7 +40,7 @@ Validate and apply imported channels without touching invalid slots.
 | `progress_callback` | `—` | `None` |
 
 ## Source
-Lines 2423–2583 in `chirp_bridge.py`
+Lines 2423–2586 in `chirp_bridge.py`
 
 ## Relationships
 

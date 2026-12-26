@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T18:51:20Z"
+timestamp: "2026-12-26T10:48:49Z"
 concept_id: chirp_bridge/main
 language: python
 ---
@@ -23,7 +23,7 @@ def main()
 ```
 
 ## Source
-Lines 4052–4503 in `chirp_bridge.py`
+Lines 4074–4536 in `chirp_bridge.py`
 
 ## Relationships
 

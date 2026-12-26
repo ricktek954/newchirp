@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T18:51:20Z"
+timestamp: "2026-12-26T10:48:49Z"
 concept_id: chirp_bridge/mapping_models_by_index
 language: python
 ---
@@ -29,7 +29,7 @@ def _mapping_models_by_index(radio)
 | `radio` | `—` | `—` |
 
 ## Source
-Lines 3397–3401 in `chirp_bridge.py`
+Lines 3419–3423 in `chirp_bridge.py`
 
 ## Relationships
 

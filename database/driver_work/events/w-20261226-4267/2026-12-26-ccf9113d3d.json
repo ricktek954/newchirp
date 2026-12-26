@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 10:54:18",
+  "details": "Requested in a YouTube comment. Experimental CI-V driver from Icom's CI-V guide; CS-7110 1.01 used as a static check. No physical radio tested.",
+  "event_type": "created",
+  "external_ref": "youtube",
+  "item": "w-20261226-4267",
+  "occurred_at": "2026-12-26",
+  "summary": "Icom IC-7110 support over CI-V"
+}

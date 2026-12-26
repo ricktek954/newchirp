@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-26 10:54:18",
+  "kind": "new_driver",
+  "manufacturer": "Icom",
+  "model": "IC-7110",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "youtube",
+  "source_ref": "",
+  "status": "experimental",
+  "summary": "Requested in a YouTube comment. Experimental CI-V driver from Icom's CI-V guide; CS-7110 1.01 used as a static check. No physical radio tested.",
+  "title": "Icom IC-7110 support over CI-V",
+  "uid": "w-20261226-4267"
+}
