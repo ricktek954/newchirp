@@ -8,6 +8,26 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.104` is live from source commit `cb2dadc22`. Since `1.0.103`,
+  writes to live radios with zones (IC-9700 bands) no longer put the old
+  channels back while reporting success (`w-20261226-f868`); new experimental
+  Icom IC-7110 CI-V driver, simulator-tested only (`w-20261226-4267`).
+  Verification: analyzer clean; all 325 Flutter tests passed in a full serial
+  run with the bundled Python 3.13 runtime; 1300 bundled Python tests passed
+  with six fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`;
+  the bundle-driver gate loaded 691 models across 77 vendors with zero
+  problems and preserved all 102 NewChirp IDs; all four packages embed version
+  `1.0.104` and CHIRP `f28d9202`, contain Python `3.13.15`,
+  `libusb-1.0.so.0`, 110 driver modules in the dedicated folder, no NewChirp
+  modules under `chirp/drivers`, no bytecode caches, and no GLVND/EGL/GLES
+  loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests passed; local,
+  server, and public SHA-256 values matched; production secrets passed before
+  and after upload; all public downloads returned HTTP 200; and the Linux
+  platform manifest reports `1.0.104`. Package SHA-256 values:
+  `f6b9749657266f1a8787c14b71028b94a741debf470de1f9393ba2f708672f49`,
+  `7e1919a98d4a1b253302ae63a1e1abccaa80eec66ba5d1f794c36b20a2995017`,
+  `42a23b7035c45373bba28504074de127a95e2c60d6f779c6fd3360f12f434f82`,
+  and `7c35f4d3b137762ba9b9997bf53a3e92b9026fabab2bfc9fd9d5956a46b66827`.
 - Linux `1.0.103` is live from source commit `6af2de61a`. Since `1.0.102`,
   saving a channel into a deleted slot no longer leaves a blank or randomly
   shown duplicate row (UV-82, UIDs 1729/1739); the fixed banks/zones footer
@@ -3062,6 +3082,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.104` artifact source commit: `cb2dadc22`
 - Linux `1.0.103` artifact source commit: `6af2de61a`
 - Linux `1.0.102` artifact source commit: `70baaf599`
 - Linux `1.0.101` artifact source commit: `46487997e`
@@ -3098,8 +3119,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.103+103` (macOS `1.0.103`; Windows
-  `1.0.103`; Linux `1.0.103`)
+- Checked-out source version: `1.0.104+104` (macOS `1.0.104`; Windows
+  `1.0.104`; Linux `1.0.104`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -3113,9 +3134,9 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.103 |
-| Windows | 1.0.103 |
-| Linux | 1.0.103 |
+| macOS | 1.0.104 |
+| Windows | 1.0.104 |
+| Linux | 1.0.104 |
 
 Windows `1.0.99` artifact:
 
