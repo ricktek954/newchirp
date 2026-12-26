@@ -2720,6 +2720,12 @@ abstract class AppLocalizations {
   /// **'Find a channel'**
   String get uiFindAChannel;
 
+  /// No description provided for @uiFindAChannelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, frequency or channel number. 3* shows 300 to 399.'**
+  String get uiFindAChannelHint;
+
   /// No description provided for @uiChannel.
   ///
   /// In en, this message translates to:

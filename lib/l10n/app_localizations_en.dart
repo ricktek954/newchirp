@@ -1550,6 +1550,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiFindAChannel => 'Find a channel';
 
   @override
+  String get uiFindAChannelHint =>
+      'Name, frequency or channel number. 3* shows 300 to 399.';
+
+  @override
   String uiChannel(Object p0) {
     return 'Channel $p0';
   }
