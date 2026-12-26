@@ -1001,6 +1001,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261202-ffc8 release | released | normal:** Android 1.0.32 published (Ferrite Bluetooth PIN)
   NewChirp Mobile Android 1.0.32+31 (APK sha256 d2b46c33...baa8e8, signer c141808d...) on newchirp.net; /api/releases/mobile/latest reports 1.0.32. Ferrite over Bluetooth now sends the radio's PIN with AUTH when a PIN-locked radio asks. Android-only; no iOS build (iOS has no CHIRP engine).
   Source: `release` mobile:73319b1
+- **#w-20261226-a2d8 release | released | normal:** Android 1.0.39 published (iOS 1.0.27 build 43 uploaded)
+  NewChirp Mobile Android 1.0.39+43 (APK sha256 18715277fd17ee667d1404f272f7b403cdda4adf80af754b3b0956e282d6ff9b, same signer as 1.0.38) on newchirp.net; /api/releases/mobile/latest reports 1.0.39 and the public download matches. Desktop drivers through 2026-12-26 (111 overrides, 618 models, counted in the emulator), Open UV-5R Mini over Bluetooth, scan list fix, native UV-29 Pro, UV-25 Plus and read-only AR-152 Pro. iOS 1.0.27 build 43 from the same code uploaded to App Store Connect, not submitted for review.
+  Source: `release` mobile:4ba4724
 
 ### Desktop
 
