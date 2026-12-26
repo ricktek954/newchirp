@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,6 +8,26 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.103` is live from source commit `6af2de61a`. Since `1.0.102`,
+  saving a channel into a deleted slot no longer leaves a blank or randomly
+  shown duplicate row (UV-82, UIDs 1729/1739); the fixed banks/zones footer
+  names the selected zone's channel range (GM-30 Plus, UID 1740).
+  Verification: analyzer clean; all 325 Flutter tests passed in a full serial
+  run with the bundled Python 3.13 runtime; 1282 bundled Python tests passed
+  with six fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`;
+  the bundle-driver gate loaded 690 models across 77 vendors with zero
+  problems and preserved all 101 NewChirp IDs; all four packages embed version
+  `1.0.103` and CHIRP `f28d9202`, contain Python `3.13.15`,
+  `libusb-1.0.so.0`, 109 driver modules in the dedicated folder, no NewChirp
+  modules under `chirp/drivers`, no bytecode caches, and no GLVND/EGL/GLES
+  loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests passed; local,
+  server, and public SHA-256 values matched; production secrets passed before
+  and after upload; all public downloads returned HTTP 200; and the Linux
+  platform manifest reports `1.0.103`. Package SHA-256 values:
+  `32ab6640e0819f907c78f9f42bada8b1a3078f7fb8d201251779cf391eafe9bc`,
+  `c7d6ed3ecf1b547809420a2fb8e2c0fca73a4b6c1d3bf289cf72087ed158c64d`,
+  `19627cae263919b93039dbc5ad5caf47a28bde94fde77b3b3d91441aea04bc18`,
+  and `8b4233e70d361c86047a6e36216b04d1406277f3c919aa6961d55dbb60f7b000`.
 - Linux `1.0.102` is live from source commit `70baaf599`. Since `1.0.101`
   it adds the read-only Radtel RT-1000 Pro driver from CPS V1.09; explicit
   2.5/6.25/12.5 kHz steps for Retevis H777D and ten other NewChirp drivers
@@ -3031,6 +3051,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.103` artifact source commit: `6af2de61a`
 - Linux `1.0.102` artifact source commit: `70baaf599`
 - Linux `1.0.101` artifact source commit: `46487997e`
 - Linux `1.0.100` artifact source commit: `f5699c728`
@@ -3066,8 +3087,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.102+102` (macOS `1.0.102`; Windows
-  `1.0.102`; Linux `1.0.102`)
+- Checked-out source version: `1.0.103+103` (macOS `1.0.103`; Windows
+  `1.0.103`; Linux `1.0.103`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -3081,9 +3102,9 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.102 |
-| Windows | 1.0.102 |
-| Linux | 1.0.102 |
+| macOS | 1.0.103 |
+| Windows | 1.0.103 |
+| Linux | 1.0.103 |
 
 Windows `1.0.99` artifact:
 
