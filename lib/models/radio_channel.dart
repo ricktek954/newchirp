@@ -250,6 +250,34 @@ Set<int> clearedLocationsAfterEmptySlotRemoval({
   return shifted;
 }
 
+/// CHIRP id for the experimental Uniden UBCD260DN driver.
+const unidenUbcd260dnModel = 'Uniden_UBCD260DN';
+
+/// The Uniden scanners whose channels are shown as bank and channel.
+bool isUnidenScanner(String? model) => model == unidenUbcd260dnModel;
+
+/// Channels per bank: the UBCD260DN has 10 banks of 100.
+int unidenBankSize(String? model) => 100;
+
+/// Whether empty slots may be inserted and removed, which renumbers the
+/// channels after them. The Uniden scanners keep channels at fixed numbers
+/// in their banks, so they do not offer it.
+bool supportsSlotShifting(String? model) => !isUnidenScanner(model);
+
+/// First location of the slot group that holds [location].
+int slotGroupStart(int location, int memoryStart, {int? bankSize}) =>
+    bankSize == null
+    ? memoryStart
+    : (location - 1) ~/ bankSize * bankSize + 1;
+
+/// Last location of the slot group that holds [location]. Inserting or
+/// removing a slot shifts channels only up to here, so they never cross a
+/// bank border.
+int? slotGroupEnd(int location, int? memoryEnd, {int? bankSize}) =>
+    bankSize == null
+    ? memoryEnd
+    : ((location - 1) ~/ bankSize + 1) * bankSize;
+
 /// CHIRP id for the hardware-tested Midland MXT295 driver.
 const midlandMxt295Model = 'Midland_MXT295';
 
@@ -277,6 +305,14 @@ bool? frequencyFilterMatches(double mhz, String typed) {
 }
 
 String channelNumberLabel(String? model, int location) {
+  if (isUnidenScanner(model) && location >= 1 &&
+      location <= 1000) {
+    // B3-07 is bank 3, channel 7. The number in parentheses is the channel
+    // number the scanner stores.
+    final index = location - 1;
+    final size = unidenBankSize(model);
+    return 'B${index ~/ size + 1}-${(index % size + 1).toString().padLeft(2, '0')} ($location)';
+  }
   if (!showsMidlandChannelNumbers(model)) return '$location';
   if (location < 1 || location > 107) return '$location';
   if (location <= 15) return '$location';
@@ -1038,7 +1074,6 @@ List<RadioChannel> gmrsStarterChannels() {
       ),
   ];
 }
-
 
 /// Mode for a newly added channel: FM when the radio offers it, otherwise
 /// the radio's first mode. 2026-12-21 IC-41S report (mailbox UID 1624): the
