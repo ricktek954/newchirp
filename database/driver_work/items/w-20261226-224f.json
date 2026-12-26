@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox:UID 1741",
-  "status": "investigating",
+  "status": "awaiting_user",
   "summary": "HW 1.0.2 FW 1.0.38 (FW 1.0.38 read fine before, UID 1210); same port read a BF-888 minutes earlier, so the cable works; radio silent to the PVOJH magic",
   "title": "Windows 1.0.102 COM3: 7-byte G4 handshake unanswered; BF-888 read fine on the same cable",
   "uid": "w-20261226-224f"

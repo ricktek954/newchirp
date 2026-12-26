@@ -1861,7 +1861,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### TD-H9-HAM
 
-- **#w-20261226-224f bug | investigating | normal:** Windows 1.0.102 COM3: 7-byte G4 handshake unanswered; BF-888 read fine on the same cable
+- **#w-20261226-224f bug | awaiting_user | normal:** Windows 1.0.102 COM3: 7-byte G4 handshake unanswered; BF-888 read fine on the same cable
   HW 1.0.2 FW 1.0.38 (FW 1.0.38 read fine before, UID 1210); same port read a BF-888 minutes earlier, so the cable works; radio silent to the PVOJH magic
   Source: `email` mailbox:UID 1741
 
