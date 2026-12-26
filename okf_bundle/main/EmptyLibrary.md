@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:19:52Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: main/EmptyLibrary
 language: dart
 ---
@@ -27,7 +27,7 @@ class _EmptyLibrary
 - `build`
 
 ## Source
-Lines 14966–14984 in `main.dart`
+Lines 14964–14982 in `main.dart`
 
 ## Relationships
 

@@ -898,6 +898,20 @@
   "uiType": "Type",
   "uiThisRadioDoesNotExposeEditable": "This radio does not expose editable banks.",
   "uiTheseBanksAreFixedByThe": "These banks are fixed by the radio and are shown for reference.",
+  "uiFixedBankChannelRange": "{bank} is fixed by the radio: it holds channels {first}–{last}. To change it, edit those channels in the channel list.",
+  "@uiFixedBankChannelRange": {
+    "placeholders": {
+      "bank": {
+        "type": "String"
+      },
+      "first": {
+        "type": "int"
+      },
+      "last": {
+        "type": "int"
+      }
+    }
+  },
   "uiUseTheseChanges": "Use these changes",
   "uiFindAChannel": "Find a channel",
   "uiChannel": "Channel {p0}",

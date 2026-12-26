@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:19:52Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: main/useGmrsStarter
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_useGmrsStarter_useGmrsStarter
 Loads the 22 GMRS starter channels.
 
 ## Source
-Lines 3879–3879 in `main.dart`
+Lines 3877–3877 in `main.dart`
 
 ## Relationships
 

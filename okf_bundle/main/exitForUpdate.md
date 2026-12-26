@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:19:52Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: main/exitForUpdate
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_exitForUpdate_exitForUpdate
 Quits so the installer can replace the app.
 
 ## Source
-Lines 6113–6113 in `main.dart`
+Lines 6111–6111 in `main.dart`
 
 ## Relationships
 

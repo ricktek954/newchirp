@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:19:52Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: main/RepeaterProvider
 language: dart
 ---
@@ -30,7 +30,7 @@ enum _RepeaterProvider
 - `myGmrs`
 
 ## Source
-Lines 10646–10646 in `main.dart`
+Lines 10644–10644 in `main.dart`
 
 ## Relationships
 

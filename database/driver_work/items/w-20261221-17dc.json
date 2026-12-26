@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox:UID 1620",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "",
   "title": "Repeater search: names longer than the radio allows blocked the repeater; shorten them instead",
   "uid": "w-20261221-17dc"

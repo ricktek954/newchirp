@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:40Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: l10n/app_localizations_es/uiRadioReadAsNewerFirmwareModel
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiRadioReadAsNewerFirmwareModel(String model)
 ```
 
 ## Source
-Lines 1676–1676 in `l10n/app_localizations_es.dart`
+Lines 1681–1681 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

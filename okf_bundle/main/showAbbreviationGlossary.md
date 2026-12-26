@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:19:52Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: main/showAbbreviationGlossary
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_showAbbreviationGlossary_showAbbreviationGlossary
 Opens the abbreviation glossary (CTCSS, DCS, ...).
 
 ## Source
-Lines 9520–9520 in `main.dart`
+Lines 9518–9518 in `main.dart`
 
 ## Relationships
 

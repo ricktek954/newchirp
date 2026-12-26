@@ -3333,9 +3333,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
   }
 
   /// Sorts the channel list by memory location.
-  void _sortChannelsByLocation() {
-    _channels.sort((left, right) => left.location.compareTo(right.location));
-  }
+  void _sortChannelsByLocation() => sortChannelsByLocation(_channels);
 
   /// Drag-and-drop reorder: moves a channel in the list, and channels keep the
   /// slot numbers in their new order (zones follow). Disabled while searching.

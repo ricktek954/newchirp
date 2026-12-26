@@ -87,6 +87,7 @@
 - [uiDeleteChannel](uiDeleteChannel.md) — No description provided for @uiDeleteChannel.
 - [uiDownloadingNewchirp](uiDownloadingNewchirp.md) — No description provided for @uiDownloadingNewchirp.
 - [uiFilterCounties](uiFilterCounties.md) — No description provided for @uiFilterCounties.
+- [uiFixedBankChannelRange](uiFixedBankChannelRange.md) — No description provided for @uiFixedBankChannelRange.
 - [uiGiveEveryEntryANameBefore](uiGiveEveryEntryANameBefore.md) — No description provided for @uiGiveEveryEntryANameBefore.
 - [uiIncludeTheRadioImage](uiIncludeTheRadioImage.md) — No description provided for @uiIncludeTheRadioImage.
 - [uiInsertedAnEmptySlotBeforeChannel](uiInsertedAnEmptySlotBeforeChannel.md) — No description provided for @uiInsertedAnEmptySlotBeforeChannel.

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:19:52Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: main/buildRadioSettingsGroup
 language: dart
 ---
@@ -33,7 +33,7 @@ Widget_buildRadioSettingsGroup(
 One settings group as a card; nested groups are indented.
 
 ## Source
-Lines 8499–8502 in `main.dart`
+Lines 8497–8500 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:40Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: l10n/app_localizations_en/repeaterRangeZip
 language: dart
 ---
@@ -24,7 +24,7 @@ StringrepeaterRangeZip(String km, String zip, String location)
 ```
 
 ## Source
-Lines 2210–2210 in `l10n/app_localizations_en.dart`
+Lines 2215–2215 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: models/radio_channel/midlandReceiveChannelValue
 language: dart
 ---
@@ -31,7 +31,7 @@ StringmidlandReceiveChannelValue(int location, double frequencyMhz)
 Selected value for [midlandReceiveChannelChoices].
 
 ## Source
-Lines 402–402 in `models/radio_channel.dart`
+Lines 424–424 in `models/radio_channel.dart`
 
 ## Relationships
 

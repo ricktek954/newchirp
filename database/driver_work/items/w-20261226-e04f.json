@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-26 09:55:45",
+  "kind": "enhancement",
+  "manufacturer": "Radioddity",
+  "model": "GM-30 Plus",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:UID 1740",
+  "status": "fix_committed",
+  "summary": "Zones are fixed 100-channel blocks (zone 2 = 101-200); owner thought zones 2-10 could not be written",
+  "title": "Fixed zones read as 'not writable'; dialog now names each zone's channel range",
+  "uid": "w-20261226-e04f"
+}

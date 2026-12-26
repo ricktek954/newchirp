@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:19:52Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: main/resizeBy
 language: dart
 ---
@@ -30,7 +30,7 @@ voidresizeBy(double dx, double dy)
 Resizes the dialog by a drag, within the screen-based limits.
 
 ## Source
-Lines 11560–11560 in `main.dart`
+Lines 11558–11558 in `main.dart`
 
 ## Relationships
 

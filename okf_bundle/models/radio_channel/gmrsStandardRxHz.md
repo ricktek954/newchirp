@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: models/radio_channel/gmrsStandardRxHz
 language: dart
 ---
@@ -31,7 +31,7 @@ intgmrsStandardRxHzgmrsStandardRxHz
 Official receive frequency in Hz for one of the 22 GMRS channels.
 
 ## Source
-Lines 324–324 in `models/radio_channel.dart`
+Lines 346–346 in `models/radio_channel.dart`
 
 ## Relationships
 

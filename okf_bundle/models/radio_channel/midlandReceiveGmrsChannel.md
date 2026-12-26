@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: models/radio_channel/midlandReceiveGmrsChannel
 language: dart
 ---
@@ -32,7 +32,7 @@ GMRS channel shown for this row. Fixed rows use the slot. Other rows
 use the stored receive frequency.
 
 ## Source
-Lines 364–364 in `models/radio_channel.dart`
+Lines 386–386 in `models/radio_channel.dart`
 
 ## Relationships
 

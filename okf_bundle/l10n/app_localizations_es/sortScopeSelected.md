@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:40Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: l10n/app_localizations_es/sortScopeSelected
 language: dart
 ---
@@ -24,7 +24,7 @@ StringsortScopeSelected(int count)
 ```
 
 ## Source
-Lines 2641–2641 in `l10n/app_localizations_es.dart`
+Lines 2646–2646 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

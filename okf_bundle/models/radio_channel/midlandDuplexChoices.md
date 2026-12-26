@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: models/radio_channel/midlandDuplexChoices
 language: dart
 ---
@@ -36,7 +36,7 @@ any other row also stays simplex. The current value stays in the list
 when it is not legal, so the editor shows what is stored.
 
 ## Source
-Lines 440–444 in `models/radio_channel.dart`
+Lines 462–466 in `models/radio_channel.dart`
 
 ## Relationships
 

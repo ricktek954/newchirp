@@ -434,6 +434,7 @@
   "uiType": "Type",
   "uiThisRadioDoesNotExposeEditable": "Cette radio ne propose pas de banques modifiables.",
   "uiTheseBanksAreFixedByThe": "Ces banques sont fixées par la radio et affichées pour référence.",
+  "uiFixedBankChannelRange": "{bank} est fixé par la radio : il contient les canaux {first}–{last}. Pour le modifier, modifiez ces canaux dans la liste des canaux.",
   "uiUseTheseChanges": "Utiliser ces modifications",
   "uiFindAChannel": "Trouver un canal",
   "uiChannel": "Canal {p0}",

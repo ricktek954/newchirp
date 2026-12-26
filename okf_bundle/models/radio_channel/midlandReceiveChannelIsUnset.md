@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: models/radio_channel/midlandReceiveChannelIsUnset
 language: dart
 ---
@@ -31,7 +31,7 @@ boolmidlandReceiveChannelIsUnset(double frequencyMhz)
 A new row has no receive channel yet. 146.52 MHz is the old placeholder.
 
 ## Source
-Lines 371–371 in `models/radio_channel.dart`
+Lines 393–393 in `models/radio_channel.dart`
 
 ## Relationships
 

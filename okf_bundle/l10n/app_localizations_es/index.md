@@ -78,6 +78,7 @@
 - [uiDeleteChannel](uiDeleteChannel.md)
 - [uiDownloadingNewchirp](uiDownloadingNewchirp.md)
 - [uiFilterCounties](uiFilterCounties.md)
+- [uiFixedBankChannelRange](uiFixedBankChannelRange.md)
 - [uiGiveEveryEntryANameBefore](uiGiveEveryEntryANameBefore.md)
 - [uiIncludeTheRadioImage](uiIncludeTheRadioImage.md)
 - [uiInsertedAnEmptySlotBeforeChannel](uiInsertedAnEmptySlotBeforeChannel.md)

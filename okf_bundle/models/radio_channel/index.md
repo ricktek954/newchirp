@@ -45,6 +45,7 @@
 - [scanLabel](scanLabel.md) — Word shown for a stored scan code. Unknown codes stay visible.
 - [shouldShowTransmitPower](shouldShowTransmitPower.md) — Power is irrelevant when the channel has transmit disabled.
 - [showsMidlandChannelNumbers](showsMidlandChannelNumbers.md) — This radio's list uses Midland's channel numbers instead of raw slots.
+- [sortChannelsByLocation](sortChannelsByLocation.md) — Sorts [channels] by slot, dropping cleared placeholders that share a slot
 - [toJson](toJson.md) — Serialized form sent to the Python bridge.
 - [useGmrsReceiveChannel](useGmrsReceiveChannel.md) — Sets this row to one of the 22 GMRS receive channels.
 - [validate](validate.md) — Problems that would stop this channel being written to the selected radio

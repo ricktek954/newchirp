@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:40Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: l10n/app_localizations_fr
 language: dart
 ---
@@ -81,6 +81,7 @@ language: dart
 | related | [uiMove](/l10n/app_localizations_fr/uiMove.md) |
 | related | [uiSource](/l10n/app_localizations_fr/uiSource.md) |
 | related | [uiChannelsTransmitCapableReceiveOnly](/l10n/app_localizations_fr/uiChannelsTransmitCapableReceiveOnly.md) |
+| related | [uiFixedBankChannelRange](/l10n/app_localizations_fr/uiFixedBankChannelRange.md) |
 | related | [uiChannel](/l10n/app_localizations_fr/uiChannel.md) |
 | related | [uiMacosBlockedNewchirpFromWritingTo](/l10n/app_localizations_fr/uiMacosBlockedNewchirpFromWritingTo.md) |
 | related | [uiOnLinuxThisUsuallyMeansYour](/l10n/app_localizations_fr/uiOnLinuxThisUsuallyMeansYour.md) |

@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:40Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: l10n/app_localizations/uiContainsDataPastingWillReplaceIt
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'“{p0}” contains data. Pasting will replace it.'**
 
 ## Source
-Lines 2877–2877 in `l10n/app_localizations.dart`
+Lines 2883–2883 in `l10n/app_localizations.dart`
 
 ## Relationships
 

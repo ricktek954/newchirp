@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:40Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: l10n/app_localizations/uiLockedFieldSEverythingElseWas
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'locked field(s): {p0}; everything else was written'**
 
 ## Source
-Lines 2955–2955 in `l10n/app_localizations.dart`
+Lines 2961–2961 in `l10n/app_localizations.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: models/radio_channel/isZeroMhz
 language: dart
 ---
@@ -24,7 +24,7 @@ bool_isZeroMhz(double offset)
 ```
 
 ## Source
-Lines 432–432 in `models/radio_channel.dart`
+Lines 454–454 in `models/radio_channel.dart`
 
 ## Relationships
 

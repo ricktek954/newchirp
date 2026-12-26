@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 09:55:36",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID1739",
+  "item": "w-20261225-824f",
+  "occurred_at": "2026-12-26",
+  "summary": "Reporter: had deleted channels, then added a GMRS repeater at 93 and 7 more at 93-100; rows stayed blank or showed at random, editor showed saved data; read later timed out; bug-report rate limit hit"
+}

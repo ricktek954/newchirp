@@ -1563,6 +1563,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ces banques sont fixées par la radio et affichées pour référence.';
 
   @override
+  String uiFixedBankChannelRange(String bank, int first, int last) {
+    return '$bank est fixé par la radio : il contient les canaux $first–$last. Pour le modifier, modifiez ces canaux dans la liste des canaux.';
+  }
+
+  @override
   String get uiUseTheseChanges => 'Utiliser ces modifications';
 
   @override

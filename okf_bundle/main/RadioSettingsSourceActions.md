@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:19:52Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: main/RadioSettingsSourceActions
 language: dart
 ---
@@ -27,7 +27,7 @@ class RadioSettingsSourceActions
 - `build`
 
 ## Source
-Lines 9286–9325 in `main.dart`
+Lines 9284–9323 in `main.dart`
 
 ## Relationships
 

@@ -2708,6 +2708,12 @@ abstract class AppLocalizations {
   /// **'These banks are fixed by the radio and are shown for reference.'**
   String get uiTheseBanksAreFixedByThe;
 
+  /// No description provided for @uiFixedBankChannelRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{bank} is fixed by the radio: it holds channels {first}–{last}. To change it, edit those channels in the channel list.'**
+  String uiFixedBankChannelRange(String bank, int first, int last);
+
   /// No description provided for @uiUseTheseChanges.
   ///
   /// In en, this message translates to:

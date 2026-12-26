@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:40Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: l10n/app_localizations_fr/tabsReopenSkipped
 language: dart
 ---
@@ -24,7 +24,7 @@ StringtabsReopenSkipped(String names)
 ```
 
 ## Source
-Lines 2445–2445 in `l10n/app_localizations_fr.dart`
+Lines 2450–2450 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

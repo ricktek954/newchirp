@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: models/radio_channel/gmrsStarterChannels
 language: dart
 ---
@@ -31,7 +31,7 @@ ListgmrsStarterChannelsgmrsStarterChannels
 The 22 standard GMRS channels as a starter list (repeater channels 15-22 with +5 MHz).
 
 ## Source
-Lines 1002–1002 in `models/radio_channel.dart`
+Lines 1024–1024 in `models/radio_channel.dart`
 
 ## Relationships
 

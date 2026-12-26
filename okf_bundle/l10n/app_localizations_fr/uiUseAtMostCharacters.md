@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:40Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: l10n/app_localizations_fr/uiUseAtMostCharacters
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiUseAtMostCharacters(Object p0)
 ```
 
 ## Source
-Lines 1919–1919 in `l10n/app_localizations_fr.dart`
+Lines 1924–1924 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

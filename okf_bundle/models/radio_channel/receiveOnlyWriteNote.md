@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: models/radio_channel/receiveOnlyWriteNote
 language: dart
 ---
@@ -34,7 +34,7 @@ StringreceiveOnlyWriteNote(
 Write-confirmation note naming the receive-only channels, or '' if none.
 
 ## Source
-Lines 492–495 in `models/radio_channel.dart`
+Lines 514–517 in `models/radio_channel.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:19:52Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: main/applyQuickSetValue
 language: dart
 ---
@@ -34,7 +34,7 @@ void_applyQuickSetValue(
 Sets a quick-set [field] on [channel] the way the editor's dropdown does.
 
 ## Source
-Lines 13943–13947 in `main.dart`
+Lines 13941–13945 in `main.dart`
 
 ## Relationships
 

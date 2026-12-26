@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 09:55:36",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:UID1739",
+  "item": "w-20261225-824f",
+  "occurred_at": "2026-12-26",
+  "summary": "Root cause: deleting leaves a cleared placeholder; saving into that slot appended a second entry (sourceIndex ignores cleared) and the unstable List.sort picked placeholder or channel at random for the row"
+}

@@ -10,7 +10,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: models/radio_channel/RadioChannel
 language: dart
 ---
@@ -44,7 +44,7 @@ RadioChannel({
 ```
 
 ## Source
-Lines 573–593 in `models/radio_channel.dart`
+Lines 595–615 in `models/radio_channel.dart`
 
 ## Relationships
 

@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-23T15:03:14Z"
+timestamp: "2026-12-26T10:01:58Z"
 concept_id: models/radio_channel/frequencyFilterMatches
 language: dart
 ---
@@ -40,7 +40,7 @@ frequency in that MHz.
 Returns null when [typed] is not a frequency.
 
 ## Source
-Lines 269–269 in `models/radio_channel.dart`
+Lines 291–291 in `models/radio_channel.dart`
 
 ## Relationships
 
