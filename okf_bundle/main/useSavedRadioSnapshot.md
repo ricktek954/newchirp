@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:18:13Z"
+timestamp: "2026-12-26T09:54:14Z"
 concept_id: main/useSavedRadioSnapshot
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_useSavedRadioSnapshot_useSavedRadioSnapshot
 Reloads settings from the saved image, asking first if there are unsaved changes.
 
 ## Source
-Lines 4017–4017 in `main.dart`
+Lines 4015–4015 in `main.dart`
 
 ## Relationships
 

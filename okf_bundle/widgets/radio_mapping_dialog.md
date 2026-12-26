@@ -10,7 +10,7 @@ tags:
   - "domain:radio_mapping_dialog.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:50Z"
+timestamp: "2026-12-26T09:52:05Z"
 concept_id: widgets/radio_mapping_dialog
 language: dart
 ---
@@ -27,6 +27,7 @@ language: dart
 | related | [initState](/widgets/radio_mapping_dialog/initState.md) |
 | related | [_selectInitialMapping](/widgets/radio_mapping_dialog/selectInitialMapping.md) |
 | related | [dispose](/widgets/radio_mapping_dialog/dispose.md) |
+| related | [_fixedBankMessage](/widgets/radio_mapping_dialog/fixedBankMessage.md) |
 | related | [_selectModel](/widgets/radio_mapping_dialog/selectModel.md) |
 | related | [_selectMapping](/widgets/radio_mapping_dialog/selectMapping.md) |
 | related | [_replaceMapping](/widgets/radio_mapping_dialog/replaceMapping.md) |

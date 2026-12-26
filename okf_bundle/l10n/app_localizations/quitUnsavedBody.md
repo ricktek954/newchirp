@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations/quitUnsavedBody
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'These tabs have unsaved changes: {names}. Quitting discards them. Next time, tabs reopen from their saved file or their last radio read.'**
 
 ## Source
-Lines 3957–3957 in `l10n/app_localizations.dart`
+Lines 3963–3963 in `l10n/app_localizations.dart`
 
 ## Relationships
 

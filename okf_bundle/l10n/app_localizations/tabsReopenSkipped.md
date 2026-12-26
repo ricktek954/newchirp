@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations/tabsReopenSkipped
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Couldn\'t reopen {names}: the file or the saved radio image is no longer there.'**
 
 ## Source
-Lines 3945–3945 in `l10n/app_localizations.dart`
+Lines 3951–3951 in `l10n/app_localizations.dart`
 
 ## Relationships
 

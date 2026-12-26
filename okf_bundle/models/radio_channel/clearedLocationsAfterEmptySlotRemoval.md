@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-26T09:54:26Z"
 concept_id: models/radio_channel/clearedLocationsAfterEmptySlotRemoval
 language: dart
 ---
@@ -33,7 +33,7 @@ slots move down by one, and the old highest slot (within [rangeEnd], if given)
 becomes cleared because everything after it shifted up.
 
 ## Source
-Lines 219–224 in `models/radio_channel.dart`
+Lines 241–246 in `models/radio_channel.dart`
 
 ## Relationships
 

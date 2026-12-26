@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations/uiUndecodedChannelsBody
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'NewChirp couldn\'t decode channel(s) {p0}, so they are not in the list. They are left exactly as they are in the radio, and writes will not change them. Please send a report so the driver can be fixed; it includes the raw channel data.'**
 
 ## Source
-Lines 3867–3867 in `l10n/app_localizations.dart`
+Lines 3873–3873 in `l10n/app_localizations.dart`
 
 ## Relationships
 

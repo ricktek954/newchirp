@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:18:13Z"
+timestamp: "2026-12-26T09:54:14Z"
 concept_id: main/cell
 language: dart
 ---
@@ -35,7 +35,7 @@ Widgetcell(
 One chart cell.
 
 ## Source
-Lines 7967–7972 in `main.dart`
+Lines 7965–7970 in `main.dart`
 
 ## Relationships
 

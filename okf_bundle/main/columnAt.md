@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:18:13Z"
+timestamp: "2026-12-26T09:54:14Z"
 concept_id: main/columnAt
 language: dart
 ---
@@ -30,7 +30,7 @@ String_columnAt_columnAt
 Id of the column at [dx] (row-local x), or null over the drag handle.
 
 ## Source
-Lines 13419–13423 in `main.dart`
+Lines 13417–13421 in `main.dart`
 
 ## Relationships
 

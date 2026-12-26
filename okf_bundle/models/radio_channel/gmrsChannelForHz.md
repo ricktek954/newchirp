@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-26T09:54:26Z"
 concept_id: models/radio_channel/gmrsChannelForHz
 language: dart
 ---
@@ -31,7 +31,7 @@ intgmrsChannelForHzgmrsChannelForHz
 GMRS channel 1-22 for a receive frequency, or null when it is not one.
 
 ## Source
-Lines 338–338 in `models/radio_channel.dart`
+Lines 360–360 in `models/radio_channel.dart`
 
 ## Relationships
 

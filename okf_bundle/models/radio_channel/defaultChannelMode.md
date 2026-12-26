@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-26T09:54:26Z"
 concept_id: models/radio_channel/defaultChannelMode
 language: dart
 ---
@@ -34,7 +34,7 @@ radio is NFM only, so a new channel's FM was flagged until the owner
 picked NFM by hand.
 
 ## Source
-Lines 1047–1047 in `models/radio_channel.dart`
+Lines 1068–1068 in `models/radio_channel.dart`
 
 ## Relationships
 

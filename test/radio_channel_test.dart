@@ -546,4 +546,37 @@ void main() {
       expect(defaultChannelMode(const ['NFM']), 'NFM');
     });
   });
+
+  group('sortChannelsByLocation', () {
+    test('a channel saved into a deleted slot replaces its placeholder', () {
+      // UV-82 (mailbox UID 1739): delete channels, then add 93-100; more
+      // than 32 entries makes List.sort unstable, so test a full list.
+      final channels = [for (var n = 1; n <= 100; n++) channelAt(n)];
+      for (final channel in channels.where((c) => c.location >= 93)) {
+        channel.clear();
+      }
+      for (var n = 93; n <= 100; n++) {
+        channels.add(channelAt(n)..name = 'NEW $n');
+      }
+
+      sortChannelsByLocation(channels);
+
+      expect(channels.length, 100);
+      expect(channels.map((c) => c.location), [
+        for (var n = 1; n <= 100; n++) n,
+      ]);
+      expect(channels.where((c) => c.cleared), isEmpty);
+      expect(channels.last.name, 'NEW 100');
+    });
+
+    test('keeps one placeholder for a slot that is still empty', () {
+      final channels = [channelAt(3), channelAt(1), channelAt(2)..clear()];
+      channels.add(channelAt(2)..clear());
+
+      sortChannelsByLocation(channels);
+
+      expect(channels.map((c) => c.location), [1, 2, 3]);
+      expect(channels[1].cleared, isTrue);
+    });
+  });
 }

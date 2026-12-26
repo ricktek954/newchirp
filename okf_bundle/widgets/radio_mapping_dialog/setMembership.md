@@ -11,7 +11,7 @@ tags:
   - "domain:radio_mapping_dialog.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:50Z"
+timestamp: "2026-12-26T09:52:05Z"
 concept_id: widgets/radio_mapping_dialog/setMembership
 language: dart
 ---
@@ -31,7 +31,7 @@ void_setMembership(int location, bool selected)
 Adds or removes channel [location] from the selected zone/bank (editable types only).
 
 ## Source
-Lines 119–119 in `widgets/radio_mapping_dialog.dart`
+Lines 140–140 in `widgets/radio_mapping_dialog.dart`
 
 ## Relationships
 

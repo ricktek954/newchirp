@@ -10,7 +10,7 @@ tags:
   - "domain:radio_mapping_dialog.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:50Z"
+timestamp: "2026-12-26T09:52:05Z"
 concept_id: widgets/radio_mapping_dialog/RadioMappingDialogState
 language: dart
 ---
@@ -28,6 +28,7 @@ class _RadioMappingDialogState
 - `initState`
 - `_selectInitialMapping`
 - `dispose`
+- `_fixedBankMessage`
 - `_selectModel`
 - `_selectMapping`
 - `_replaceMapping`
@@ -38,7 +39,7 @@ class _RadioMappingDialogState
 - `_buildMappingEditor`
 
 ## Source
-Lines 23–451 in `widgets/radio_mapping_dialog.dart`
+Lines 23–470 in `widgets/radio_mapping_dialog.dart`
 
 ## Relationships
 

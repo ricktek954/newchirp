@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations_fr/uiShownOfLoadedDataFrom
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiShownOfLoadedDataFrom(Object p0, Object p1, Object p2)
 ```
 
 ## Source
-Lines 2073–2073 in `l10n/app_localizations_fr.dart`
+Lines 2078–2078 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

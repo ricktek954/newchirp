@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-26T09:54:26Z"
 concept_id: models/radio_channel/prepareMxt295Editor
 language: dart
 ---
@@ -34,7 +34,7 @@ Channels 23 through 99 keep their frequency. An illegal duplex on
 those rows is left in place so the editor can explain it.
 
 ## Source
-Lines 664–664 in `models/radio_channel.dart`
+Lines 686–686 in `models/radio_channel.dart`
 
 ## Relationships
 

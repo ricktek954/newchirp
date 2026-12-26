@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations_fr/uiValueMustBeAtMost
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiValueMustBeAtMost(Object p0)
 ```
 
 ## Source
-Lines 1909–1909 in `l10n/app_localizations_fr.dart`
+Lines 1914–1914 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

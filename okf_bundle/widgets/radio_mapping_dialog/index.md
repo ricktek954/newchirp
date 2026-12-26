@@ -8,6 +8,7 @@
 ## Functions
 
 - [_buildMappingEditor](buildMappingEditor.md) — Right pane: name field, channel search and a checkbox per channel.
+- [_fixedBankMessage](fixedBankMessage.md) — Explains a fixed zone/bank, naming its channel range when contiguous.
 - [_renameMapping](renameMapping.md) — Renames the selected zone/bank.
 - [_replaceMapping](replaceMapping.md) — Replaces the selected zone/bank with [updated] in the working copy.
 - [_save](save.md) — Requires a name for every zone/bank that has channels, then returns the edited models.

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:18:13Z"
+timestamp: "2026-12-26T09:54:14Z"
 concept_id: main/showNoEmptyChannelSlot
 language: dart
 ---
@@ -30,7 +30,7 @@ void_showNoEmptyChannelSlot()
 Tells the user there is no empty memory slot left.
 
 ## Source
-Lines 3626–3626 in `main.dart`
+Lines 3624–3624 in `main.dart`
 
 ## Relationships
 

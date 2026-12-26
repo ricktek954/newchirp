@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations_fr/uiDeleteChannel
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiDeleteChannel(Object p0)
 ```
 
 ## Source
-Lines 1772–1772 in `l10n/app_localizations_fr.dart`
+Lines 1777–1777 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

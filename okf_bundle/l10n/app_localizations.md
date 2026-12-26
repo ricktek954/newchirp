@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations
 language: dart
 ---
@@ -82,6 +82,7 @@ language: dart
 | related | [uiMove](/l10n/app_localizations/uiMove.md) |
 | related | [uiSource](/l10n/app_localizations/uiSource.md) |
 | related | [uiChannelsTransmitCapableReceiveOnly](/l10n/app_localizations/uiChannelsTransmitCapableReceiveOnly.md) |
+| related | [uiFixedBankChannelRange](/l10n/app_localizations/uiFixedBankChannelRange.md) |
 | related | [uiChannel](/l10n/app_localizations/uiChannel.md) |
 | related | [uiMacosBlockedNewchirpFromWritingTo](/l10n/app_localizations/uiMacosBlockedNewchirpFromWritingTo.md) |
 | related | [uiOnLinuxThisUsuallyMeansYour](/l10n/app_localizations/uiOnLinuxThisUsuallyMeansYour.md) |
@@ -218,6 +219,7 @@ language: dart
 | related | [uiMove](/l10n/app_localizations/uiMove.md) |
 | related | [uiSource](/l10n/app_localizations/uiSource.md) |
 | related | [uiChannelsTransmitCapableReceiveOnly](/l10n/app_localizations/uiChannelsTransmitCapableReceiveOnly.md) |
+| related | [uiFixedBankChannelRange](/l10n/app_localizations/uiFixedBankChannelRange.md) |
 | related | [uiChannel](/l10n/app_localizations/uiChannel.md) |
 | related | [uiMacosBlockedNewchirpFromWritingTo](/l10n/app_localizations/uiMacosBlockedNewchirpFromWritingTo.md) |
 | related | [uiOnLinuxThisUsuallyMeansYour](/l10n/app_localizations/uiOnLinuxThisUsuallyMeansYour.md) |

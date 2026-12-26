@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations/shortenNamesDuplicates
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{count, plural, =1{1 shortened name will match another channel\'s name. Check it before writing.} other{{count} shortened names will match other channel names. Check them before writing.}}'**
 
 ## Source
-Lines 3849–3849 in `l10n/app_localizations.dart`
+Lines 3855–3855 in `l10n/app_localizations.dart`
 
 ## Relationships
 

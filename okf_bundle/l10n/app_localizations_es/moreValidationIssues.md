@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations_es/moreValidationIssues
 language: dart
 ---
@@ -24,7 +24,7 @@ StringmoreValidationIssues(int count)
 ```
 
 ## Source
-Lines 2277–2277 in `l10n/app_localizations_es.dart`
+Lines 2282–2282 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

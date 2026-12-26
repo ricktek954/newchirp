@@ -73,6 +73,27 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
     super.dispose();
   }
 
+  /// Explains a fixed zone/bank, naming its channel range when contiguous.
+  ///
+  /// A GM-30 Plus owner read "fixed by the radio" as "zones 2-10 cannot be
+  /// written" (mailbox UID 1740); those zones are channels 101-1000.
+  String _fixedBankMessage(BuildContext context) {
+    final mapping = _mapping;
+    final locations = mapping == null
+        ? const <int>[]
+        : (List.of(mapping.channelLocations)..sort());
+    if (mapping != null &&
+        locations.isNotEmpty &&
+        locations.last - locations.first == locations.length - 1) {
+      return context.l10n.uiFixedBankChannelRange(
+        mapping.name,
+        locations.first,
+        locations.last,
+      );
+    }
+    return context.l10n.uiTheseBanksAreFixedByThe;
+  }
+
   /// Switches to another mapping type (e.g. zones vs banks) and resets the selection.
   void _selectModel(int index) {
     setState(() {
@@ -320,9 +341,7 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
                 child: Row(
                   children: [
                     if (!_model.editable)
-                      Expanded(
-                        child: Text(context.l10n.uiTheseBanksAreFixedByThe),
-                      )
+                      Expanded(child: Text(_fixedBankMessage(context)))
                     else
                       Expanded(
                         child: Text(

@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations_en/uiAddSelected2
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiAddSelected2(Object p0)
 ```
 
 ## Source
-Lines 2051–2051 in `l10n/app_localizations_en.dart`
+Lines 2056–2056 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

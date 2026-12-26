@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations_en/uiClearSelectedChannels
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiClearSelectedChannels(Object p0)
 ```
 
 ## Source
-Lines 2074–2074 in `l10n/app_localizations_en.dart`
+Lines 2079–2079 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

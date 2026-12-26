@@ -84,8 +84,6 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179786652481.68836.8209031973160241768@newchirp.net>`
 - **2026-12-21** Baofeng UV-5RM (#w-20261218-fbb8, bug, released): Told first TD-BL-1 owner a new iOS build will follow; will email when there is one to try
   Ref: `mail:<179784499413.73462.4738016255114033157@newchirp.net>`
-- **2026-12-21** NewChirp Desktop (#w-20261221-17dc, enhancement, fix_committed): Told reporter the next update shortens long repeater names
-  Ref: `mail:<179784502720.73739.14288380154801009230@newchirp.net>`
 - **2026-12-21** NewChirp Desktop (#w-20261221-e7cd, enhancement, fix_committed): Told requester sorting the Channel Library by name is on the list
   Ref: `mail:<179786652559.68836.17980061680961721290@newchirp.net>`
 - **2026-12-21** Radioddity TRIVOX (#w-20261221-7638, new_driver, fix_committed): Told TRIVOX owner it is on the list; will email if added
@@ -144,7 +142,6 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261217-122d, open, normal): Screen-reader accessibility (NVDA/JAWS) for radio connection and channel editing
 - NewChirp Desktop (#w-20261217-ccfa, open, normal): Bluetooth programming on desktop (Windows/macOS/Linux)
 - NewChirp Desktop (#w-20261219-9d0d, open, normal): Save and reopen a full radio image (.img: channels + settings) from the main window
-- NewChirp Desktop (#w-20261221-17dc, fix_committed, normal): Repeater search: names longer than the radio allows blocked the repeater; shorten them instead
 - NewChirp Desktop (#w-20261221-e7cd, fix_committed, normal): Sort the Channel Library by name (renumbering slots)
 - NewChirp Desktop (#w-20261223-4184, open, normal): RepeaterBook copy: truncate long names with a warning instead of disabling the row
 - NewChirp Desktop (#w-20261225-1422, open, normal): Channel editor: fill the standard repeater offset when the frequency changes (2 m 600 kHz, 70 cm 5 MHz)
@@ -157,6 +154,7 @@ close it with `--type promise_kept` (done, user told) or
 - Quansheng UV-K10 Pro (#w-20261217-1158, fix_committed, normal): Import/export Quansheng CPS .dat backups
 - Quansheng UV-K10 Pro (#w-20261223-023b, open, normal): F4HWN v8.0.0 custom firmware for the UV-K10 Pro
 - Quansheng UV-K5 (F4HWN 4.x) (#w-20261201-726a, fix_committed, normal): F4HWN v4.3 on UV-K5 is read-only (no profile); egzumer profile refuses it
+- Radioddity GM-30 Plus (#w-20261226-e04f, fix_committed, normal): Fixed zones read as 'not writable'; dialog now names each zone's channel range
 - Radtel RT-950 (#w-20261217-8b67, fix_committed, normal): Enable writes on the stock-firmware RT-950 after a validated write/read-back sequence
 - Retevis MA1 model A9305B (#w-20261217-1d9d, fix_committed, normal): Edit scan-list membership (ScanList1..n)
 - Retevis RA89R (#w-20261211-3c14, pending_validation, normal): RA89R not in the model list

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 09:56:17",
+  "details": "Reporter: latest updates fixed the long repeater name issue on the TD-H8-GMRS G4 (mailbox UID 1738)",
+  "event_type": "hardware_test",
+  "external_ref": "",
+  "item": "w-20261221-17dc",
+  "occurred_at": "2026-12-26",
+  "summary": "reporter hardware test: pass"
+}

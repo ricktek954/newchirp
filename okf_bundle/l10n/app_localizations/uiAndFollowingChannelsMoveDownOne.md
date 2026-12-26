@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations/uiAndFollowingChannelsMoveDownOne
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{p0} and following channels move down one slot.'**
 
 ## Source
-Lines 2847–2847 in `l10n/app_localizations.dart`
+Lines 2853–2853 in `l10n/app_localizations.dart`
 
 ## Relationships
 

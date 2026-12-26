@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations/undoWriteBody
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'This writes back what was in {model} before the last write. Your edits stay in the channel list.'**
 
 ## Source
-Lines 4041–4041 in `l10n/app_localizations.dart`
+Lines 4047–4047 in `l10n/app_localizations.dart`
 
 ## Relationships
 

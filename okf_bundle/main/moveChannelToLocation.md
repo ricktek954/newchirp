@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:18:13Z"
+timestamp: "2026-12-26T09:54:14Z"
 concept_id: main/moveChannelToLocation
 language: dart
 ---
@@ -30,7 +30,7 @@ void_moveChannelToLocation(int fromIndex, int targetLocation)
 Moves a channel to [targetLocation], replacing an empty slot there.
 
 ## Source
-Lines 3403–3403 in `main.dart`
+Lines 3401–3401 in `main.dart`
 
 ## Relationships
 

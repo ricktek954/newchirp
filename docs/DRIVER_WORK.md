@@ -517,7 +517,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261201-8ea2 bug | released | normal:** macOS: Prolific PL2303G cable (cu.PL2303G-USBtoUART*) missing from the port list
   macOS 27.3, 1.0.80, PL2303G (067B:23A3) with Prolific's DriverKit driver: the port list stayed empty because only cu.usb/cu.SLAB/cu.wch names were shown.
   Source: `forum` forum topic 56 post 220; mailbox:UID 1152
-- **#w-20261225-824f bug | awaiting_user | normal:** Saving a channel at slot 93 'did nothing'
+- **#w-20261225-824f bug | fix_committed | normal:** Saving a channel at slot 93 'did nothing'
   Windows 1.0.101. Attached image already has ch 93 = SEA 16 156.800, and slot 8 saved fine; no error logged. Asked whether SEA 16 is the channel they added and whether it was written to the radio.
   Source: `email` mailbox:UID 1729
 
@@ -1025,7 +1025,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261219-9d0d enhancement | open | normal:** Save and reopen a full radio image (.img: channels + settings) from the main window
   Linux 1.0.97 user with two models wants to keep confirmed settings and roll back; Save writes CSV only; the image is only reachable from the bug report.
   Source: `mail` mailbox UID 1570
-- **#w-20261221-17dc enhancement | fix_committed | normal:** Repeater search: names longer than the radio allows blocked the repeater; shorten them instead
+- **#w-20261221-17dc enhancement | released | normal:** Repeater search: names longer than the radio allows blocked the repeater; shorten them instead
   Source: `email` mailbox:UID 1620
 - **#w-20261221-e7cd enhancement | fix_committed | normal:** Sort the Channel Library by name (renumbering slots)
   Source: `email` mailbox:UID 1625
@@ -1496,6 +1496,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261213-bdda bug | awaiting_user | normal:** Linux 1.0.88 ttyUSB0: no response to PROGRAMCOLOR
   Linux 1.0.88: PROGRAMCOLOR unanswered after 1.5 s. Old version; latest Linux is 1.0.94.
   Source: `email` mailbox:UID 1443
+- **#w-20261226-e04f enhancement | fix_committed | normal:** Fixed zones read as 'not writable'; dialog now names each zone's channel range
+  Zones are fixed 100-channel blocks (zone 2 = 101-200); owner thought zones 2-10 could not be written
+  Source: `email` mailbox:UID 1740
 
 ### GS-10B
 
@@ -1855,6 +1858,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261221-f4a2 bug | awaiting_user | normal:** COM12: first handshake unanswered (cable/port)
   Source: `email` mailbox:UID 1617
+
+### TD-H9-HAM
+
+- **#w-20261226-224f bug | investigating | normal:** Windows 1.0.102 COM3: 7-byte G4 handshake unanswered; BF-888 read fine on the same cable
+  HW 1.0.2 FW 1.0.38 (FW 1.0.38 read fine before, UID 1210); same port read a BF-888 minutes earlier, so the cable works; radio silent to the PVOJH magic
+  Source: `email` mailbox:UID 1741
 
 ## Trivox
 

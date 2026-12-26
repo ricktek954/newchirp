@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations/uiYouAreRunningNewchirpCanDownload
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'You are running {p0}. NewChirp can download and install {p1} for you, then reopen automatically. No visit to the website is required.'**
 
 ## Source
-Lines 2985–2985 in `l10n/app_localizations.dart`
+Lines 2991–2991 in `l10n/app_localizations.dart`
 
 ## Relationships
 

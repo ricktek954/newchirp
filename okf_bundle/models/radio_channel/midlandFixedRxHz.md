@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-26T09:54:26Z"
 concept_id: models/radio_channel/midlandFixedRxHz
 language: dart
 ---
@@ -34,7 +34,7 @@ Returns null for channels 23 through 99. Those rows pick one of the
 same 22 GMRS channels from the list.
 
 ## Source
-Lines 356–356 in `models/radio_channel.dart`
+Lines 378–378 in `models/radio_channel.dart`
 
 ## Relationships
 

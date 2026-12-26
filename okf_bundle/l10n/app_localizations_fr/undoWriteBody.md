@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations_fr/undoWriteBody
 language: dart
 ---
@@ -24,7 +24,7 @@ StringundoWriteBody(String model)
 ```
 
 ## Source
-Lines 2503–2503 in `l10n/app_localizations_fr.dart`
+Lines 2508–2508 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

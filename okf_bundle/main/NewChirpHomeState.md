@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:18:13Z"
+timestamp: "2026-12-26T09:54:14Z"
 concept_id: main/NewChirpHomeState
 language: dart
 ---
@@ -209,7 +209,7 @@ class _NewChirpHomeState
 - `_buildRadio`
 
 ## Source
-Lines 534–8892 in `main.dart`
+Lines 534–8890 in `main.dart`
 
 ## Relationships
 

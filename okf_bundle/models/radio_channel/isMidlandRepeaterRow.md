@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-26T09:54:26Z"
 concept_id: models/radio_channel/isMidlandRepeaterRow
 language: dart
 ---
@@ -31,7 +31,7 @@ boolisMidlandRepeaterRow(String? model, int location)
 Whether [location] is one of the eight repeater rows on this radio.
 
 ## Source
-Lines 309–309 in `models/radio_channel.dart`
+Lines 331–331 in `models/radio_channel.dart`
 
 ## Relationships
 

@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-26T09:54:26Z"
 concept_id: models/radio_channel/showsMidlandChannelNumbers
 language: dart
 ---
@@ -31,7 +31,7 @@ boolshowsMidlandChannelNumbers(String? model)
 This radio's list uses Midland's channel numbers instead of raw slots.
 
 ## Source
-Lines 257–257 in `models/radio_channel.dart`
+Lines 279–279 in `models/radio_channel.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations_es/shortenNamesDuplicates
 language: dart
 ---
@@ -24,7 +24,7 @@ StringshortenNamesDuplicates(int count)
 ```
 
 ## Source
-Lines 2352–2352 in `l10n/app_localizations_es.dart`
+Lines 2357–2357 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

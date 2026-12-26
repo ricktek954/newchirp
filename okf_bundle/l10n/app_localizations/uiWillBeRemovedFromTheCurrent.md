@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations/uiWillBeRemovedFromTheCurrent
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'“{p0}” will be removed from the current configuration.'**
 
 ## Source
-Lines 3033–3033 in `l10n/app_localizations.dart`
+Lines 3039–3039 in `l10n/app_localizations.dart`
 
 ## Relationships
 

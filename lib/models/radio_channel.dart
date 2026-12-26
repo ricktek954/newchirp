@@ -213,6 +213,28 @@ List<RadioChannel> compatibleChannelsForUpload(
   List<String> Function(RadioChannel channel) issuesFor,
 ) => channels.where((channel) => issuesFor(channel).isEmpty).toList();
 
+/// Sorts [channels] by slot, dropping cleared placeholders that share a slot
+/// with a real channel.
+///
+/// Deleting a channel leaves a cleared placeholder in its slot. Saving a new
+/// channel there used to add a second entry for the slot, and because
+/// `List.sort` is not stable the table showed either the placeholder (a blank
+/// row) or the channel at random (UV-82 report, mailbox UIDs 1729 and 1739).
+void sortChannelsByLocation(List<RadioChannel> channels) {
+  final active = {
+    for (final channel in channels)
+      if (!channel.cleared) channel.location,
+  };
+  final seenCleared = <int>{};
+  channels.removeWhere(
+    (channel) =>
+        channel.cleared &&
+        (active.contains(channel.location) ||
+            !seenCleared.add(channel.location)),
+  );
+  channels.sort((left, right) => left.location.compareTo(right.location));
+}
+
 /// Cleared-slot set after deleting the empty slot at [location]: later cleared
 /// slots move down by one, and the old highest slot (within [rangeEnd], if given)
 /// becomes cleared because everything after it shifted up.
@@ -1038,7 +1060,6 @@ List<RadioChannel> gmrsStarterChannels() {
       ),
   ];
 }
-
 
 /// Mode for a newly added channel: FM when the radio offers it, otherwise
 /// the radio's first mode. 2026-12-21 IC-41S report (mailbox UID 1624): the

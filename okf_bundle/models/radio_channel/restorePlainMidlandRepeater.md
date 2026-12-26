@@ -11,7 +11,7 @@ tags:
   - "domain:radio_channel.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:08:07Z"
+timestamp: "2026-12-26T09:54:26Z"
 concept_id: models/radio_channel/restorePlainMidlandRepeater
 language: dart
 ---
@@ -33,7 +33,7 @@ Puts the standard GMRS repeater back in this row and clears the name.
 Does nothing when [location] is not one of the eight repeater slots.
 
 ## Source
-Lines 701–701 in `models/radio_channel.dart`
+Lines 723–723 in `models/radio_channel.dart`
 
 ## Relationships
 

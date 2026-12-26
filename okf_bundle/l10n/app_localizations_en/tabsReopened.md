@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations_en/tabsReopened
 language: dart
 ---
@@ -24,7 +24,7 @@ StringtabsReopened(int count)
 ```
 
 ## Source
-Lines 2395–2395 in `l10n/app_localizations_en.dart`
+Lines 2400–2400 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

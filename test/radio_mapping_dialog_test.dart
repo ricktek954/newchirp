@@ -118,4 +118,36 @@ void main() {
     expect(captured.value!.single.mappings[0].channelLocations, [1]);
     expect(captured.value!.single.mappings[2].channelLocations, [1]);
   });
+
+  testWidgets('a fixed zone names the channels it holds', (tester) async {
+    // GM-30 Plus: ten fixed 100-channel zones (mailbox UID 1740).
+    final zones = RadioMappingModel(
+      index: 0,
+      name: 'Zones',
+      editable: false,
+      multiple: false,
+      mappings: [
+        for (var zone = 1; zone <= 10; zone++)
+          RadioMappingEntry(
+            index: '$zone',
+            name: 'Zone $zone',
+            channelLocations: [
+              for (var c = (zone - 1) * 100 + 1; c <= zone * 100; c++) c,
+            ],
+            nameEditable: false,
+          ),
+      ],
+    );
+    await _showDialog(tester, model: zones);
+
+    expect(
+      find.textContaining(
+        'Zone 1 is fixed by the radio: it holds channels 1–100',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Zone 2').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('it holds channels 101–200'), findsOneWidget);
+  });
 }

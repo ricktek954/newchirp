@@ -11,7 +11,7 @@ tags:
   - "domain:radio_mapping_dialog.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:00:50Z"
+timestamp: "2026-12-26T09:52:05Z"
 concept_id: widgets/radio_mapping_dialog/save
 language: dart
 ---
@@ -31,7 +31,7 @@ void_save()
 Requires a name for every zone/bank that has channels, then returns the edited models.
 
 ## Source
-Lines 153–153 in `widgets/radio_mapping_dialog.dart`
+Lines 174–174 in `widgets/radio_mapping_dialog.dart`
 
 ## Relationships
 

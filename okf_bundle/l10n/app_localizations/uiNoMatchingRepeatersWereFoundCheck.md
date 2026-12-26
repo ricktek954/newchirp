@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-21T15:31:50Z"
+timestamp: "2026-12-26T09:52:10Z"
 concept_id: l10n/app_localizations/uiNoMatchingRepeatersWereFoundCheck
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'No matching repeaters were found{p0}. Check the selected region or increase the radius.{p1}'**
 
 ## Source
-Lines 3435–3435 in `l10n/app_localizations.dart`
+Lines 3441–3441 in `l10n/app_localizations.dart`
 
 ## Relationships
 

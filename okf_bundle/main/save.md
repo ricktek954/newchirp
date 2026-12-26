@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T01:18:13Z"
+timestamp: "2026-12-26T09:54:14Z"
 concept_id: main/save
 language: dart
 ---
@@ -30,7 +30,7 @@ Futuresavesave
 Saves the draft, asking what to do if its new location is already used.
 
 ## Source
-Lines 6399–6399 in `main.dart`
+Lines 6397–6397 in `main.dart`
 
 ## Relationships
 
