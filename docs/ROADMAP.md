@@ -112,6 +112,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179823910848.522756.6099149811197152249@newchirp.net>`
 - **2026-12-25** Wouxun KG-945G (#w-20261225-0bee, new_driver, awaiting_user): Told reporter the KG-945G is on the list of radios to support; will tell them when there is something to test
   Ref: `mail:<179823910799.522756.12042321744090936436@newchirp.net>`
+- **2026-12-26** Baofeng UV-5R Mini (Open UV-5R Mini firmware) (#w-20261226-900f, bug, fix_committed): Told the reporter in the forum thread we will post there when iOS 1.0.27 is in the App Store
+  Ref: `forum:topic/112`
 - **2026-12-26** Baofeng UV-82 (#w-20261225-824f, bug, fix_committed): Told reporter the next update fixes blank rows after deleting and re-adding channels
   Ref: `mail:<179827918249.530739.1859669412511711724@newchirp.net>`
 
