@@ -298,6 +298,17 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.103` is uploaded from source commit `40f884b29` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.102 (offline-tested only): saving a channel into a
+  deleted slot no longer leaves a blank or randomly shown duplicate row
+  (UV-82, UIDs 1729/1739); the fixed banks/zones footer names the selected
+  zone's channel range (GM-30 Plus, UID 1740). Verification: analyzer clean;
+  325 Flutter and 1282 Python tests pass; embedded `1.0.103` / `103`;
+  `check_bundle_drivers.py -B` ok on arm64 and x64 (101 NewChirp IDs, 77
+  vendors, 690 models); Gatekeeper accepted DMG and app; notarization
+  `2a2a02d7-5b03-42a9-b359-377f5ffbb82d`; local and server SHA-256
+  `da6ff7d6471fd147182f801c931574cce5644e4449e8e4ac77cd3882c010dc3f`.
 - macOS `1.0.102` is uploaded from source commit `5e998f83d` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.101 (offline-tested only): new read-only Radtel

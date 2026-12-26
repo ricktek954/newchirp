@@ -1257,6 +1257,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261225-14cb release | released | normal:** macOS 1.0.102 published (RT-1000 Pro read-only driver, 6.25/12.5 kHz steps for H777D and 10 drivers, GA-510 V2 10-char names, MD-UV380 cable hint)
   Source 5e998f83d; universal DMG notarized b385efd5-8c2b-429d-948d-038fe048f994, stapled; SHA-256 7bac7261e3ba0fdb85f5bcd5cded2308f8e479ecfc390e8e35781d8e6147523b
   Source: `build` downloads/NewChirp-1.0.102.dmg
+- **#w-20261226-4b46 release | released | normal:** macOS 1.0.103 published (deleted-slot blank row fix, fixed-zone channel ranges)
+  Source 40f884b29; universal DMG notarized 2a2a02d7-5b03-42a9-b359-377f5ffbb82d, stapled; SHA-256 da6ff7d6471fd147182f801c931574cce5644e4449e8e4ac77cd3882c010dc3f
+  Source: `build` downloads/NewChirp-1.0.103.dmg
 
 ### Upstream CHIRP
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 10:10:43",
+  "details": "Source 40f884b29; universal DMG notarized 2a2a02d7-5b03-42a9-b359-377f5ffbb82d, stapled; SHA-256 da6ff7d6471fd147182f801c931574cce5644e4449e8e4ac77cd3882c010dc3f",
+  "event_type": "created",
+  "external_ref": "downloads/NewChirp-1.0.103.dmg",
+  "item": "w-20261226-4b46",
+  "occurred_at": "2026-12-26",
+  "summary": "macOS 1.0.103 published (deleted-slot blank row fix, fixed-zone channel ranges)"
+}
