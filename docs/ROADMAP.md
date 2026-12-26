@@ -116,6 +116,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `forum:topic/112`
 - **2026-12-26** Baofeng UV-82 (#w-20261225-824f, bug, fix_committed): Told reporter the next update fixes blank rows after deleting and re-adding channels
   Ref: `mail:<179827918249.530739.1859669412511711724@newchirp.net>`
+- **2026-12-26** Yaesu FT-817ND (#w-20261226-a1f8, bug, fix_committed): YouTube reply posted by the owner: the desktop and Android apps get the FT-817ND instruction fix in their next versions
+  Ref: `youtube:reply-2026-12-26`
 
 ## Requested radios and features
 

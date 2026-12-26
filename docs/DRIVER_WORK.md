@@ -2159,7 +2159,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### FT-817ND
 
-- **#w-20261226-a1f8 bug | investigating | normal:** FT-817ND instructions leave out Clone mode
+- **#w-20261226-a1f8 bug | fix_committed | normal:** FT-817ND instructions leave out Clone mode
   Reads work, but the instructions are incomplete: the radio needs Clone mode (both MODE keys at power-on, then [A]). Desktop showed the steps with raw &lt; and &gt;; the Web Programmer and Android showed none, and the web page waited only 4 s for [A] and read back automatically after a write, which needs Clone mode again.
   Source: `youtube` 
 
