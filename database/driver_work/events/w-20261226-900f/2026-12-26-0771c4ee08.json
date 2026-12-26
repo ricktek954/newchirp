@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 15:08:02",
+  "details": "",
+  "event_type": "note",
+  "external_ref": "ipa-sha256:403c8948744d32d78c8e002b2e289ce41c19a59915d7c9a4da596f6e16017f74",
+  "item": "w-20261226-900f",
+  "occurred_at": "2026-12-26",
+  "summary": "iOS 1.0.27 (build 39) uploaded to App Store Connect; not submitted for review. Hardware test on the maintainer's radio first. Android fix needs its own release"
+}
