@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T11:02:15Z"
+timestamp: "2026-12-26T14:43:14Z"
 concept_id: chirp_bridge/format
 language: python
 ---

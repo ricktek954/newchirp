@@ -10,7 +10,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:28Z"
+timestamp: "2026-12-26T14:43:14Z"
 concept_id: widgets/radio_model_picker/VendorChoice
 language: dart
 ---
@@ -28,7 +28,7 @@ class _VendorChoice
 - `build`
 
 ## Source
-Lines 555–591 in `widgets/radio_model_picker.dart`
+Lines 558–594 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 
