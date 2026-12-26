@@ -8,6 +8,27 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.105` is live from source commit `f7f35085b`. Since `1.0.104`,
+  it adds the experimental Baofeng DM-32UV (WaveX 1.7/1.8) channel and zone
+  driver, offline-tested only (`w-20261226-a806`), with bridge, model-picker,
+  and stock DM-32UV no-answer guidance updates. Verification: analyzer clean;
+  all 325 Flutter tests passed in a full serial run in the Ubuntu 20.04
+  release environment with the bundled Python 3.13 runtime; 1324 bundled
+  Python tests passed with six fixture-dependent skips; Ubuntu 20.04 ABI
+  maximum GLIBC `2.18`; the bundle-driver gate loaded 692 models across 77
+  vendors with zero problems and preserved all 103 NewChirp IDs; all four
+  packages embed version `1.0.105` and build `105`, CHIRP `f28d9202`, Python
+  `3.13.15`, `libusb-1.0.so.0`, and 111 driver modules in the dedicated
+  folder, with no NewChirp modules under `chirp/drivers`, no bytecode caches,
+  and no GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke
+  tests passed; local, server, and public SHA-256 values matched; production
+  secrets checks passed before and after upload; all public downloads returned
+  HTTP 200; and the Linux platform manifest reports `1.0.105`. Package
+  SHA-256 values:
+  `05cc54693fbd069cba1d36dadaa455dbc244f34a32835a4a5b4487cc3cc5b670`,
+  `0ddad953ead3a76d5bb7a503273b3fac35dfdf5a69355256b07e41e427ae333d`,
+  `adb2ce792b0e24ed3a4f2162ffdecff97daa9a565511dc3302b1bc262779f490`,
+  and `e5b7265aebd69b19fa51a4ca8ab4ab409961fef2413f486f1c9ef2055a7be065`.
 - Linux `1.0.104` is live from source commit `cb2dadc22`. Since `1.0.103`,
   writes to live radios with zones (IC-9700 bands) no longer put the old
   channels back while reporting success (`w-20261226-f868`); new experimental
@@ -3093,6 +3114,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.105` artifact source commit: `f7f35085b`
 - Linux `1.0.104` artifact source commit: `cb2dadc22`
 - Linux `1.0.103` artifact source commit: `6af2de61a`
 - Linux `1.0.102` artifact source commit: `70baaf599`
@@ -3130,8 +3152,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.104+104` (macOS `1.0.104`; Windows
-  `1.0.104`; Linux `1.0.104`)
+- Checked-out source version: `1.0.105+105` (macOS `1.0.105`; Windows
+  `1.0.104`; Linux `1.0.105`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -3145,9 +3167,9 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.104 |
+| macOS | 1.0.105 |
 | Windows | 1.0.104 |
-| Linux | 1.0.104 |
+| Linux | 1.0.105 |
 
 Windows `1.0.99` artifact:
 
