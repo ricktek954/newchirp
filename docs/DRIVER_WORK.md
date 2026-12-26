@@ -656,7 +656,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261217-8976 bug | awaiting_user | normal:** DV (D-STAR) channels: mode 0x17 unknown and short memory replies crash the read
   Owner research (manual p.20-11/20-16): mode byte BCD 17 = DV; stock icomciv puts DV at 0x18. Memory replies 90-121 bytes; stock layout assumes 114. Stock writes rebuild from template and lose D-STAR call signs.
   Source: `email` mailbox:UID 1534
-- **#w-20261226-5ab4 bug | fix_committed | high:** Web Programmer: CI-V frequencies ten times too high, offsets byte-reversed
+- **#w-20261226-5ab4 bug | released | high:** Web Programmer: CI-V frequencies ten times too high, offsets byte-reversed
   All Icom CI-V web profiles used a 10 Hz BCD helper for 1 Hz fields: reads showed 10x, typed frequencies were written at 1/10. Offsets on IC-7100, IC-9700 and IC-910 were read in reverse byte order. Fixed in the website.
   Source: `internal` 
 - **#53 maintenance | experimental | normal:** Current driver status
@@ -728,7 +728,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261120-8a28 bug | fix_committed | normal:** Switching to the 430 band fails with Unknown file format
   1.0.61 read 28 channels from the radio, then choosing '430 band (99 channels)' re-read the one-band live CSV snapshot as a clone image and failed.
   Source: `email` INBOX:825
-- **#w-20261226-f868 bug | investigating | high:** Channel edits reverted by the old snapshot on zoned live uploads
+- **#w-20261226-f868 bug | fix_committed | high:** Channel edits reverted by the old snapshot on zoned live uploads
   chirp_bridge upload wrote edits to the radio, then sync_out wrote the pre-edit snapshot over them and reported success. Affects live radios with bands or zones. Found with a simulated radio; fixed in the bridge.
   Source: `internal` 
 - **#51 maintenance | experimental | normal:** Current driver status
