@@ -728,7 +728,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261120-8a28 bug | fix_committed | normal:** Switching to the 430 band fails with Unknown file format
   1.0.61 read 28 channels from the radio, then choosing '430 band (99 channels)' re-read the one-band live CSV snapshot as a clone image and failed.
   Source: `email` INBOX:825
-- **#w-20261226-f868 bug | fix_committed | high:** Channel edits reverted by the old snapshot on zoned live uploads
+- **#w-20261226-f868 bug | released | high:** Channel edits reverted by the old snapshot on zoned live uploads
   chirp_bridge upload wrote edits to the radio, then sync_out wrote the pre-edit snapshot over them and reported success. Affects live radios with bands or zones. Found with a simulated radio; fixed in the bridge.
   Source: `internal` 
 - **#51 maintenance | experimental | normal:** Current driver status
