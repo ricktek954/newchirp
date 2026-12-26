@@ -120,6 +120,7 @@ Last updated: 2026-12-17
 | Icom CI-V live radios (IC-910, IC-7410, IC-7300, IC-7610, IC-9700 and others) | Pinned CHIRP `icomciv.py` with `drivers/newchirp_icomciv_tone_compat.py`, `drivers/newchirp_icomciv_template_compat.py` and `drivers/newchirp_icomciv_skip_compat.py` | Icom CI-V serial | Unset CTCSS tones read as 88.5 Hz instead of stopping the read | Writes no longer stop when the template memory (IC-7410: 99) is empty, or when a channel is marked Skip on a radio with no scan-skip field (IC-7300 `KeyError: 'skip'`) | Stock CHIRP driver | Compatibility override; offline-tested |
 | Icom IC-7200 | `drivers/newchirp_icom_ic7200.py` | Icom CI-V serial, 19200 8N1 | Corrected memory grammar | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Icom IC-7100 | `drivers/newchirp_icom_ic7100.py` | Icom CI-V serial, auto-baud | DV is mode 0x17 (manual p.20-11); memory replies of any length up to FD (90-121 bytes); reserved mode bytes read-only | DV and short records edited in place (call signs, DSQL, TX block kept); unknown modes blocked before I/O; CI-V NG reported | Stock IC-7100 settings | Experimental compatibility override |
+| Icom IC-7110 | `drivers/newchirp_icom_ic7110.py` | Icom CI-V over USB (port A) or [REMOTE], address BAh, auto-baud | One of 100 groups or the Call channels per read; split, cross tones, DTCS polarity, filter, data mode, Select, D-STAR call signs and squelch | Changed channels only; needs the radio's OK reply and a matching read-back | None | Experimental; simulator-tested only, no physical radio yet |
 | Icom IC-E90 / IC-T90A | `drivers/newchirp_icx90.py` | NewChirp ICF clone transport, 9600 8N1 | Four identity attempts; checksum-validated contiguous full image; invisible-slot guard | NewChirp clone-in boundary, 362 32-byte blocks, required `E6 00` | Stock ICX90 decoder | Experimental |
 | Icom IC-746PRO | `drivers/newchirp_icom_ic746pro.py` | Icom CI-V serial, 9600 8N1 | Stock IC-746 family logic | Stock IC-746 family logic | Stock IC-746 family logic | Experimental model profile |
 | Icom ID-50 | `drivers/newchirp_icom_id50_id52.py` | Icom `IcomCloneFormat3` serial, 9600 8N1 | Yes, physical image verified | Disabled | Hidden | Experimental |
@@ -3843,6 +3844,22 @@ Last updated: 2026-12-17
 - Hardware validation: none.
 - Next milestone: read the IC-746PRO with CI-V address `66h` and
   CI-V Transceive off, then perform one controlled memory edit and read-back.
+
+### Icom IC-7110
+
+- Maintained driver: `drivers/newchirp_icom_ic7110.py`; protocol and hashes in
+  `docs/ICOM_IC7110_PROTOCOL.md`.
+- Evidence: Icom's IC-7110 CI-V Reference Guide (memory record, p. 22), with
+  option lists and split layout checked statically against CS-7110 1.01.
+  Offline tests use a simulated radio. No physical validation.
+- Writes are enabled as experimental because the command is documented by Icom,
+  affects one channel, and is acknowledged and read back.
+- Web Programmer: `icom-ic-7110`, groups 00-04 only (rows 1-500), same write
+  rules.
+- Known limitations: no radio settings, group names, scan edges or D-STAR
+  lists.
+- Next milestone: an owner's read of one group, then one channel write that
+  survives a power cycle. Check first how the radio answers for a blank slot.
 
 ### Icom IC-7100
 

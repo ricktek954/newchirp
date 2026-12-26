@@ -2467,6 +2467,9 @@ def prepare_upload_channels(radio, items, progress_callback=None):
             item["name"] = filtered_name
             try:
                 mem = radio.get_memory(location)
+                load_live_extras = getattr(radio, "load_live_extras", None)
+                if load_live_extras is not None:
+                    load_live_extras(mem)
             except Exception as exc:
                 skipped.append({
                     "location": location,
@@ -2749,6 +2752,25 @@ def headless_live_adapter(live_radio):
             if not memory.empty:
                 memory.power = self._live_power(memory.power)
             return memory
+
+        def validate_memory(self, memory):
+            # A zone's own limits (bands, offsets) belong to its driver.
+            if getattr(self, "_newchirp_zone_context", None) is not None:
+                return self._live_radio.validate_memory(memory)
+            return super().validate_memory(memory)
+
+        def load_live_extras(self, memory):
+            """Give a snapshot channel its driver's extra fields again.
+
+            Snapshots are CSV, which has no extras, so an edited filter or
+            D-STAR call sign had no field to go into and was dropped. A
+            driver opts in with NEWCHIRP_LIVE_EXTRAS and returns extras for
+            blank slots too.
+            """
+            if (getattr(self._live_radio, "NEWCHIRP_LIVE_EXTRAS", False)
+                    and not memory.extra):
+                memory.extra = self._live_radio.get_memory(
+                    memory.number).extra
 
         def get_prompts(self):
             return self._live_radio.get_prompts()
@@ -4371,8 +4393,19 @@ def main():
                             0.03 + 0.06 * (index + 1) / total,
                         )
 
+                # A live radio's zone is written from its snapshot by
+                # sync_out below. Edits made straight on the live zone were
+                # then overwritten with the snapshot's old values while the
+                # write reported success (IC-9700; found 2026-12-26 with a
+                # simulated IC-7110). Edit the snapshot instead.
+                edit_radio = (
+                    radio
+                    if getattr(radio, "_newchirp_zone_context", None)
+                    is not None
+                    else channel_radio
+                )
                 skipped, adjusted, written = prepare_upload_channels(
-                    channel_radio,
+                    edit_radio,
                     items,
                     channel_progress,
                 )
@@ -4394,11 +4427,11 @@ def main():
                     # Every unused slot arrives here; only a slot that still
                     # holds a channel needs the delete to succeed.
                     try:
-                        current = channel_radio.get_memory(location)
+                        current = edit_radio.get_memory(location)
                     except Exception:
                         current = None
                     try:
-                        erase_memory_with_extras(channel_radio, location)
+                        erase_memory_with_extras(edit_radio, location)
                     except Exception as exc:
                         if current is None or current.empty:
                             continue

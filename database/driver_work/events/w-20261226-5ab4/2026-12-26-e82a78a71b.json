@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 10:54:20",
+  "details": "All Icom CI-V web profiles used a 10 Hz BCD helper for 1 Hz fields: reads showed 10x, typed frequencies were written at 1/10. Offsets on IC-7100, IC-9700 and IC-910 were read in reverse byte order. Fixed in the website, not committed or deployed yet.",
+  "event_type": "created",
+  "external_ref": "internal",
+  "item": "w-20261226-5ab4",
+  "occurred_at": "2026-12-26",
+  "summary": "Web Programmer: CI-V frequencies ten times too high, offsets byte-reversed"
+}

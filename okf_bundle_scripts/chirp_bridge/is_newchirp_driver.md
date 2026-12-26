@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:28Z"
+timestamp: "2026-12-26T11:02:15Z"
 concept_id: chirp_bridge/is_newchirp_driver
 language: python
 ---
@@ -36,5 +36,4 @@ Lines 1236–1241 in `chirp_bridge.py`
 | Type | Target |
 |------|--------|
 | related | [chirp_bridge](/chirp_bridge.md) |
-| called_by | [main](/check_bundle_drivers/main.md) |
 | called_by | [_prefer_newchirp_drivers](/chirp_bridge/prefer_newchirp_drivers.md) |

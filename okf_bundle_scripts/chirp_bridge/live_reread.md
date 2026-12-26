@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:28Z"
+timestamp: "2026-12-26T11:02:15Z"
 concept_id: chirp_bridge/live_reread
 language: python
 ---
@@ -38,7 +38,7 @@ Read one live channel again, from the radio and not the cache.
 | `number` | `—` | `—` |
 
 ## Source
-Lines 2991–3005 in `chirp_bridge.py`
+Lines 3013–3027 in `chirp_bridge.py`
 
 ## Relationships
 

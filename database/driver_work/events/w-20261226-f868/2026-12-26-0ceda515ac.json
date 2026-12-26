@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 10:54:20",
+  "details": "chirp_bridge upload wrote edits to the radio, then sync_out wrote the pre-edit snapshot over them and reported success. Affects live radios with bands or zones. Found with a simulated radio; fixed in the bridge, not committed yet.",
+  "event_type": "created",
+  "external_ref": "internal",
+  "item": "w-20261226-f868",
+  "occurred_at": "2026-12-26",
+  "summary": "Channel edits reverted by the old snapshot on zoned live uploads"
+}

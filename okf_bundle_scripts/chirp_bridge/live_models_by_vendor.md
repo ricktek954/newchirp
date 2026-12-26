@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:28Z"
+timestamp: "2026-12-26T11:02:15Z"
 concept_id: chirp_bridge/live_models_by_vendor
 language: python
 ---
@@ -48,5 +48,4 @@ Lines 1468–1483 in `chirp_bridge.py`
 | related | [chirp_bridge](/chirp_bridge.md) |
 | calls | [_selectable_radio](/chirp_bridge/selectable_radio.md) |
 | calls | [alias_models](/chirp_bridge/alias_models.md) |
-| called_by | [main](/check_bundle_drivers/main.md) |
 | called_by | [main](/chirp_bridge/main.md) |

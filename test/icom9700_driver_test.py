@@ -1,8 +1,12 @@
 """Offline checks for NewChirp's strict IC-9700 CI-V connection setup."""
 
-from pathlib import Path
+import contextlib
 import importlib.util
+import io
+import json
+from pathlib import Path
 import sys
+import tempfile
 import unittest
 from unittest import mock
 
@@ -157,6 +161,63 @@ class Icom9700DriverTest(unittest.TestCase):
         self.assertEqual(serial.baudrate, 115200)
         self.assertEqual(radio._live_radio.VARIANT, "144 band")
         self.assertGreater(len(serial.writes), 6)
+
+    def test_zone_upload_is_not_reverted_by_the_old_snapshot(self):
+        """2026-12-26: the write reported success and restored old values."""
+        class Radio(_IC9700Serial):
+            memory = {}
+
+            def write(self, data):
+                data = bytes(data)
+                if data[:6] != b"\xfe\xfe\xa2\xe0\x1a\x00":
+                    return super().write(data)
+                payload = data[6:-1]
+                if len(payload) == 3:
+                    reply = b"\x1a\x00" + self.memory.get(
+                        payload, payload + b"\xff")
+                elif payload[3:] == b"\xff":
+                    self.memory.pop(payload[:3], None)
+                    reply = b"\xfb"
+                else:
+                    self.memory[payload[:3]] = payload
+                    reply = b"\xfb"
+                self.response = b"\xfe\xfe\xe0\xa2" + reply + b"\xfd"
+                return len(data)
+
+        serial = Radio()
+        stored = (
+            bytes.fromhex("01000100000052460105010000000008850008850000230"
+                          "0000000")
+            + b" " * 24 + b"Old name".ljust(16))
+        self.assertEqual(len(stored), 67)
+        serial.memory[stored[:3]] = stored
+
+        def run(*arguments):
+            output = io.StringIO()
+            argv = ["chirp_bridge.py", "--source", str(SOURCE),
+                    "--vendor", str(PYTHON_VENDOR),
+                    "--newchirp-driver-dir", str(ROOT / "drivers"),
+                    *arguments]
+            with mock.patch.object(self.bridge, "open_serial",
+                                   return_value=serial), \
+                    mock.patch.object(sys, "argv", argv), \
+                    contextlib.redirect_stdout(output), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                self.assertFalse(self.bridge.main())
+            return json.loads(output.getvalue().strip().splitlines()[-1])
+
+        common = ("--model", "Icom_IC-9700", "--port", "X", "--zone", "0")
+        read = run("download", *common)
+        channel = read["channels"][0]
+        self.assertEqual(channel["name"], "Old name")
+        channel["name"] = "New name"
+        with tempfile.TemporaryDirectory() as folder:
+            channels = Path(folder) / "channels.json"
+            channels.write_text(json.dumps([channel]))
+            run("upload", *common, "--image", read["imagePath"],
+                "--channels", str(channels))
+        self.assertEqual(
+            serial.memory[stored[:3]][-16:].rstrip(), b"New name")
 
     def test_trace_identifies_civ_command_without_recording_payload(self):
         trace = self.bridge.RadioCommunicationTrace()

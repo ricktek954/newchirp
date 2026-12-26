@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 11:01:18",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:40b7e475d",
+  "item": "w-20261226-f868",
+  "occurred_at": "2026-12-26",
+  "summary": "Zoned live uploads edit the snapshot before sync_out; regression test fails on the old bridge"
+}
