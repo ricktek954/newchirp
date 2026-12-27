@@ -887,7 +887,8 @@ release requirements.
   `03e65a0d6ff97f2315018d70d386c66956ea376916fbdba22e4a2f4efd99e907`.
 - macOS `1.0.108` is uploaded from source commit `f82914bad` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
-  reports it. Build Windows and Linux 1.0.108 from the same commit or later.
+  reports it. Windows and Linux 1.0.108 were uploaded the same afternoon,
+  before the VX-8 fix (`ff8bbe0cc`), so they do not contain it.
   Since 1.0.107: Retevis RA89 tones, power and settings decoded as the Retevis
   CPS does (`w-20261227-9d9c`; 1.0.107 can store wrong values), AR-8118 write
   with opened band limits (`w-20261227-7de1`), AR-8118 settings page
