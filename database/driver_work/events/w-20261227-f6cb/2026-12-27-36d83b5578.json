@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 17:02:38",
+  "details": "Asked for in a YouTube comment. Experimental channel driver sharing the IC-7110 CI-V record at address A4h, desktop and Web Programmer. Simulator-tested only; cross-tone channels are not rewritten because the guide does not document their memory code.",
+  "event_type": "created",
+  "external_ref": "youtube:comment-2026-12-27",
+  "item": "w-20261227-f6cb",
+  "occurred_at": "2026-12-27",
+  "summary": "Icom IC-705 support over CI-V"
+}

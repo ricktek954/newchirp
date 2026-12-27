@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 17:02:38",
+  "kind": "new_driver",
+  "manufacturer": "Icom",
+  "model": "IC-705",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "youtube",
+  "source_ref": "youtube:comment-2026-12-27",
+  "status": "experimental",
+  "summary": "Asked for in a YouTube comment. Experimental channel driver sharing the IC-7110 CI-V record at address A4h, desktop and Web Programmer. Simulator-tested only; cross-tone channels are not rewritten because the guide does not document their memory code.",
+  "title": "Icom IC-705 support over CI-V",
+  "uid": "w-20261227-f6cb"
+}

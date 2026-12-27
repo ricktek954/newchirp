@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 17:28:55",
+  "details": "",
+  "event_type": "implementation",
+  "external_ref": "drivers/newchirp_kg905g_original.py",
+  "item": "w-20261227-4930",
+  "occurred_at": "2026-12-27",
+  "summary": "Added experimental desktop driver and matching Web Programmer profile: channels and names read/write, changed blocks only, settings hidden and never written."
+}

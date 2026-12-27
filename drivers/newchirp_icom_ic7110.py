@@ -5,7 +5,7 @@
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 
-"""Experimental Icom IC-7110 driver over CI-V.
+"""Experimental Icom IC-7110 and IC-705 driver over CI-V.
 
 Icom's IC-7110 CI-V Reference Guide documents the whole memory record
 (command 1A 00, p. 22), so channels are read and written one at a time with
@@ -17,11 +17,16 @@ The radio keeps up to 500 channels anywhere in 100 groups of 100 slots, plus
 four Call channels. Each group is a sub-device (a zone in NewChirp), so one
 read asks for 100 addresses instead of 10,000.
 
-No physical IC-7110 has been tested yet. Every write therefore reads the
+The IC-705 CI-V Reference Guide (p. 18) documents the same 115-byte record,
+groups and limits at address A4h, but only tone codes 0-3. See
+docs/ICOM_IC705_PROTOCOL.md.
+
+Neither radio has been tested yet. Every write therefore reads the
 slot first, sends nothing when the channel is unchanged, requires the
 radio's OK reply, and reads the slot back before the next one is written.
 """
 
+import collections
 import logging
 
 from chirp import chirp_common, directory, errors
@@ -38,7 +43,6 @@ from chirp.settings import (
 
 LOG = logging.getLogger(__name__)
 
-RADIO_ADDRESS = 0xBA
 CONTROLLER_ADDRESS = 0xE0
 CMD_OK = 0xFB
 CMD_NG = 0xFA
@@ -108,13 +112,28 @@ CALL_CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 /"
 NAME_CHARSET = (chirp_common.CHARSET_ALPHANUMERIC
                 + "!#$%&\\?\"'`^+-*/.,:;=<>()[]{}|_~@")
 
-SETUP_HELP = (
+# What differs between the radios sharing this record. tones holds the memory
+# tone codes the radio's CI-V guide documents.
+Model = collections.namedtuple("Model", "name address help tones")
+
+IC7110_HELP = (
     "Connect a USB cable to the RF unit or the controller and choose "
     "\"Serial Port A (CI-V)\", not port B. For the controller's USB port, "
     "set USB (Controller) on FUNCTION screen 2 to COM. In MENU > SET > "
     "Connectors > CI-V, CI-V Address must be BAh. Close CS-7110 and any "
     "logging or remote-control program using the port."
 )
+IC705_HELP = (
+    "Connect a USB cable to the radio's [microUSB] port. The radio shows up "
+    "as two serial ports; choose \"Serial Port A (CI-V)\", not port B. If "
+    "they are not labeled, try the other one. In MENU > SET > Connectors > "
+    "CI-V, CI-V Address must be A4h. Close CS-705 and any logging or "
+    "remote-control program using the port."
+)
+IC7110 = Model("IC-7110", 0xBA, IC7110_HELP, frozenset(TONE_MODES))
+# The IC-705 has cross tones too (command 16 5D), but its guide does not say
+# how a memory stores them, so those channels are never rewritten.
+IC705 = Model("IC-705", 0xA4, IC705_HELP, frozenset(range(4)))
 
 
 def _to_bcd(value, length):
@@ -209,7 +228,21 @@ def _blank_extra():
     return _build_extra(0, _blank_block())
 
 
-def decode_record(record, memory):
+def _undocumented(receive, tones):
+    """Name the first receive value this driver cannot write back."""
+    mode = receive[MODE][0]
+    if mode not in MODES:
+        return "mode 0x%02X" % mode
+    tone = receive[DUPLEX_TONE][0] & 0x0F
+    if tone not in tones:
+        return "tone setting %i" % tone
+    duplex = receive[DUPLEX_TONE][0] >> 4
+    if duplex not in DUPLEXES:
+        return "duplex setting %i" % duplex
+    return None
+
+
+def decode_record(record, memory, tones=IC7110.tones):
     """Fill memory from a complete 115-byte record."""
     record = bytes(record)
     if len(record) != RECORD_SIZE:
@@ -220,15 +253,16 @@ def decode_record(record, memory):
 
     memory.freq = _from_lbcd(receive[FREQ])
     memory.name = _text(record[NAME:])
-    mode = receive[MODE][0]
-    memory.mode = MODES.get(mode, "FM")
-    if mode not in MODES:
+    memory.mode = MODES.get(receive[MODE][0], "FM")
+    unknown = _undocumented(receive, tones)
+    if unknown:
         memory.immutable = list(memory.immutable) + ["mode"]
         memory.comment = (
-            "Unknown mode 0x%02X; this channel cannot be changed" % mode)
+            "Unknown %s; this channel cannot be changed" % unknown)
 
     tone = receive[DUPLEX_TONE][0] & 0x0F
-    memory.tmode, cross = TONE_MODES.get(tone, ("", None))
+    memory.tmode, cross = (
+        TONE_MODES[tone] if tone in tones else ("", None))
     if cross:
         memory.cross_mode = cross
     for attribute, field in (("rtone", RTONE), ("ctone", CTONE)):
@@ -322,18 +356,19 @@ def encode_record(memory, address, existing=None):
             + _pad(memory.name, NAME_LENGTH))
 
 
-def _canonical(record):
+def _canonical(record, tones):
     """The record as this driver would write it back unedited."""
     record = bytes(record)
-    memory = decode_record(record, chirp_common.Memory())
+    memory = decode_record(record, chirp_common.Memory(), tones)
     return encode_record(memory, record[:4], record)
 
 
 class _CivLink:
     """One CI-V connection, shared by the radio and its groups."""
 
-    def __init__(self, pipe):
+    def __init__(self, pipe, model):
         self.pipe = pipe
+        self.model = model
         self.detected = False
 
     def _discard_input(self):
@@ -347,8 +382,8 @@ class _CivLink:
             char = self.pipe.read(1)
             if not char:
                 raise errors.RadioNoResponse(
-                    "The IC-7110 did not answer (%i bytes received). %s"
-                    % (len(data), SETUP_HELP))
+                    "The %s did not answer (%i bytes received). %s"
+                    % (self.model.name, len(data), self.model.help))
             data += char
             if char != b"\xfd":
                 continue
@@ -365,12 +400,13 @@ class _CivLink:
         """
         self._discard_input()
         self.pipe.write(
-            bytes([0xFE, 0xFE, RADIO_ADDRESS, CONTROLLER_ADDRESS, 0x1A, 0x00])
+            bytes([0xFE, 0xFE, self.model.address, CONTROLLER_ADDRESS,
+                   0x1A, 0x00])
             + bytes(payload) + b"\xfd")
         for _attempt in range(MAX_SKIPPED_FRAMES):
             frame = self._read_frame()
             if (frame[2] != CONTROLLER_ADDRESS
-                    or frame[3] != RADIO_ADDRESS):
+                    or frame[3] != self.model.address):
                 continue
             if frame[4] in (CMD_OK, CMD_NG):
                 return frame[4], b""
@@ -391,13 +427,14 @@ class _CivLink:
                     self.transact(_address(0, 0))
                 except errors.RadioError:
                     continue
-                LOG.info("IC-7110 answered at %i baud", baud)
+                LOG.info("%s answered at %i baud", self.model.name, baud)
                 self.detected = True
                 return
         finally:
             self.pipe.timeout = 1
         raise errors.RadioNoResponse(
-            "The IC-7110 did not answer at any CI-V speed. " + SETUP_HELP)
+            "The %s did not answer at any CI-V speed. %s"
+            % (self.model.name, self.model.help))
 
     def read_record(self, group, channel):
         """Return the channel's record, or None when the slot is blank."""
@@ -406,21 +443,22 @@ class _CivLink:
         command, data = self.transact(address)
         if command != 0x1A:
             raise errors.RadioError(
-                "The IC-7110 refused to read group %s channel %02i (CI-V "
-                "reply %02X)." % (_group_label(group), channel, command))
+                "The %s refused to read group %s channel %02i (CI-V reply "
+                "%02X)." % (self.model.name, _group_label(group), channel,
+                            command))
         if data[:4] != address:
             raise errors.RadioError(
-                "The IC-7110 answered for a different channel (%s instead "
-                "of %s)." % (data[:4].hex(), address.hex()))
+                "The %s answered for a different channel (%s instead of "
+                "%s)." % (self.model.name, data[:4].hex(), address.hex()))
         if data[4:] == b"\xff":
             return None
         if len(data) != RECORD_SIZE:
             raise errors.RadioError(
-                "The IC-7110 sent %i bytes for group %s channel %02i; its "
+                "The %s sent %i bytes for group %s channel %02i; its "
                 "CI-V guide documents %i. Close other programs sharing the "
                 "port and try again. If it happens again, please send the "
-                "debug log." % (len(data), _group_label(group), channel,
-                                RECORD_SIZE))
+                "debug log." % (self.model.name, len(data),
+                                _group_label(group), channel, RECORD_SIZE))
         return data
 
 
@@ -428,9 +466,8 @@ def _group_label(group):
     return "CALL" if group == CALL_GROUP else "%02i" % group
 
 
-class _IC7110Base(icf.IcomLiveRadio):
+class _GroupRadio(icf.IcomLiveRadio):
     VENDOR = "Icom"
-    MODEL = "IC-7110"
     BAUD_RATE = 115200
     # RTS can key the transmitter (USB SEND/Keying menu); DTR stays on as in
     # CHIRP's other CI-V drivers.
@@ -438,6 +475,7 @@ class _IC7110Base(icf.IcomLiveRadio):
     # Snapshots are CSV and lose extras; the bridge asks the radio for them.
     NEWCHIRP_LIVE_EXTRAS = True
 
+    _civ = None
     _group = 0
     _slots = GROUP_SLOTS
 
@@ -449,16 +487,19 @@ class _IC7110Base(icf.IcomLiveRadio):
         rf.has_dtcs = True
         rf.has_dtcs_polarity = True
         rf.has_rx_dtcs = False
-        rf.has_cross = True
+        cross_modes = [TONE_MODES[code][1] for code in sorted(self._civ.tones)
+                       if TONE_MODES[code][1]]
+        rf.has_cross = bool(cross_modes)
         rf.has_tuning_step = False
         rf.has_nostep_tuning = True
         rf.can_odd_split = True
         rf.memory_bounds = (0, self._slots - 1)
         rf.valid_modes = list(MODES.values())
         rf.valid_duplexes = ["", "-", "+", "split"]
-        rf.valid_tmodes = ["", "Tone", "TSQL", "DTCS", "Cross"]
-        rf.valid_cross_modes = [
-            cross for _tmode, cross in TONE_MODES.values() if cross]
+        rf.valid_tmodes = ["", "Tone", "TSQL", "DTCS"]
+        if cross_modes:
+            rf.valid_tmodes.append("Cross")
+            rf.valid_cross_modes = cross_modes
         rf.valid_skips = []
         rf.valid_bands = [(30000, 200000000), (400000000, 470000000)]
         rf.valid_characters = NAME_CHARSET
@@ -470,8 +511,8 @@ class _IC7110Base(icf.IcomLiveRadio):
         if not mem.empty and mem.duplex in ("+", "-"):
             if not 0 <= mem.offset < 10000000 or mem.offset % 100:
                 messages.append(chirp_common.ValidationError(
-                    "The IC-7110 stores offsets below 10 MHz in 100 Hz "
-                    "steps; use split for this channel"))
+                    "The %s stores offsets below 10 MHz in 100 Hz steps; "
+                    "use split for this channel" % self._civ.name))
         return messages
 
     def _check_number(self, number):
@@ -495,7 +536,7 @@ class _IC7110Base(icf.IcomLiveRadio):
             memory.extra = _blank_extra()
             return memory
         try:
-            return decode_record(record, memory)
+            return decode_record(record, memory, self._civ.tones)
         except ValueError as exc:
             raise errors.InvalidDataError(
                 "Group %s channel %02i: %s"
@@ -508,7 +549,7 @@ class _IC7110Base(icf.IcomLiveRadio):
             return
         if self._group == CALL_GROUP:
             error = errors.RadioError(
-                "The IC-7110 cannot clear a Call channel")
+                "The %s cannot clear a Call channel" % self._civ.name)
             error.newchirp_delete_refused = True
             error.channel_name = _text(existing[NAME:])
             raise error
@@ -516,68 +557,74 @@ class _IC7110Base(icf.IcomLiveRadio):
         self._send(address + b"\xff", number)
         if self._link.read_record(self._group, number) is not None:
             raise errors.RadioError(
-                "The IC-7110 accepted the command but did not clear group "
-                "%s channel %02i." % (_group_label(self._group), number))
+                "The %s accepted the command but did not clear group %s "
+                "channel %02i." % (self._civ.name,
+                                   _group_label(self._group), number))
 
     def set_memory(self, memory):
         if memory.empty:
             self.erase_memory(memory.number)
             return
         self._check_number(memory.number)
+        tones = self._civ.tones
+        if not any(TONE_MODES[code][0] == memory.tmode for code in tones):
+            raise errors.InvalidValueError(
+                "NewChirp cannot write %s tones to the %s."
+                % (memory.tmode, self._civ.name))
         existing = self._link.read_record(self._group, memory.number)
         address = _address(self._group, memory.number)
         record = encode_record(memory, address, existing)
         if existing is not None:
-            if record == _canonical(existing):
+            if record == _canonical(existing, tones):
                 return
-            mode = existing[RX_BLOCK:TX_BLOCK][MODE][0]
-            if mode not in MODES:
+            unknown = _undocumented(existing[RX_BLOCK:TX_BLOCK], tones)
+            if unknown:
                 raise errors.InvalidValueError(
-                    "Group %s channel %02i uses unknown mode 0x%02X, so "
-                    "NewChirp will not change it."
-                    % (_group_label(self._group), memory.number, mode))
+                    "Group %s channel %02i uses unknown %s, so NewChirp "
+                    "will not change it."
+                    % (_group_label(self._group), memory.number, unknown))
         self._send(record, memory.number)
         stored = self._link.read_record(self._group, memory.number)
-        if stored is None or _canonical(stored) != record:
+        if stored is None or _canonical(stored, tones) != record:
             raise errors.RadioError(
-                "The IC-7110 accepted group %s channel %02i but stored it "
+                "The %s accepted group %s channel %02i but stored it "
                 "differently. The write stopped there. Please send the "
-                "debug log." % (_group_label(self._group), memory.number))
+                "debug log." % (self._civ.name, _group_label(self._group),
+                                memory.number))
 
     def _send(self, payload, number):
         command, _data = self._link.transact(payload)
         if command != CMD_OK:
             raise errors.RadioError(
-                "The IC-7110 rejected group %s channel %02i. Check the "
+                "The %s rejected group %s channel %02i. Check the "
                 "frequency and mode, and that the radio is not already "
                 "holding its limit of %i channels. The write stopped there."
-                % (_group_label(self._group), number, MAX_CHANNELS))
+                % (self._civ.name, _group_label(self._group), number,
+                   MAX_CHANNELS))
 
 
-directory.enable_reregistrations()
+class _GroupedRadio(_GroupRadio, chirp_common.ExperimentalRadio):
+    """The whole radio: one sub-device per memory group."""
 
-
-@directory.register
-class IcomIC7110Radio(_IC7110Base, chirp_common.ExperimentalRadio):
-    """Icom IC-7110."""
+    _software = ""
 
     def __init__(self, pipe):
         super().__init__(pipe)
-        self._link = _CivLink(pipe)
+        self._link = _CivLink(pipe, self._civ)
 
     @classmethod
     def get_prompts(cls):
         prompts = chirp_common.RadioPrompts()
         prompts.experimental = (
-            "Icom IC-7110 support is new and has not been tried on a real "
+            "Icom %s support is new and has not been tried on a real "
             "radio. It follows Icom's published CI-V guide. Before your "
             "first write, save the radio's settings to its microSD card or "
-            "with CS-7110, then change one channel and check it on the "
-            "radio.\n"
+            "with %s, then change one channel and check it on the "
+            "radio.\n" % (cls.MODEL, cls._software)
         )
-        prompts.info = SETUP_HELP
+        prompts.info = cls._civ.help
         prompts.pre_download = (
-            SETUP_HELP + "\n\nNewChirp reads one memory group (00-99) or "
+            cls._civ.help + "\n\nNewChirp reads one memory group (00-99) or "
             "the Call channels at a time. It starts with group 00; choose "
             "another group after the read."
         )
@@ -594,20 +641,42 @@ class IcomIC7110Radio(_IC7110Base, chirp_common.ExperimentalRadio):
         return rf
 
     def get_sub_devices(self):
-        return [IcomIC7110Group(self, group)
-                for group in range(GROUP_COUNT + 1)]
+        return [_Group(self, group) for group in range(GROUP_COUNT + 1)]
 
 
-class IcomIC7110Group(_IC7110Base):
+class _Group(_GroupRadio):
     """One memory group, or the Call channels."""
 
     def __init__(self, parent, group):
         super().__init__(parent.pipe)
         self._parent = parent
         self._link = parent._link
+        self._civ = parent._civ
+        self.MODEL = parent.MODEL
         self._group = group
         if group == CALL_GROUP:
             self._slots = CALL_COUNT
             self.VARIANT = "Call (144 C1, C2, 430 C1, C2)"
         else:
             self.VARIANT = "Group %02i" % group
+
+
+directory.enable_reregistrations()
+
+
+@directory.register
+class IcomIC7110Radio(_GroupedRadio):
+    """Icom IC-7110."""
+
+    MODEL = "IC-7110"
+    _civ = IC7110
+    _software = "CS-7110"
+
+
+@directory.register
+class IcomIC705Radio(_GroupedRadio):
+    """Icom IC-705."""
+
+    MODEL = "IC-705"
+    _civ = IC705
+    _software = "CS-705"

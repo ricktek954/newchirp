@@ -112,12 +112,14 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179823910848.522756.6099149811197152249@newchirp.net>`
 - **2026-12-25** Wouxun KG-945G (#w-20261225-0bee, new_driver, awaiting_user): Told reporter the KG-945G is on the list of radios to support; will tell them when there is something to test
   Ref: `mail:<179823910799.522756.12042321744090936436@newchirp.net>`
-- **2026-12-26** Baofeng UV-5R Mini (Open UV-5R Mini firmware) (#w-20261226-900f, bug, fix_committed): Told the reporter in the forum thread we will post there when iOS 1.0.27 is in the App Store
-  Ref: `forum:topic/112`
 - **2026-12-26** Baofeng UV-82 (#w-20261225-824f, bug, fix_committed): Told reporter the next update fixes blank rows after deleting and re-adding channels
   Ref: `mail:<179827918249.530739.1859669412511711724@newchirp.net>`
 - **2026-12-26** Yaesu FT-817ND (#w-20261226-a1f8, bug, fix_committed): YouTube reply posted by the owner: the desktop and Android apps get the FT-817ND instruction fix in their next versions
   Ref: `youtube:reply-2026-12-26`
+- **2026-12-27** Icom IC-705 (#w-20261227-f6cb, new_driver, experimental): YouTube reply posted by the owner: IC-705 is in the Web Programmer now and comes to the desktop app in the next version; asked for a read report
+  Ref: `youtube:reply-2026-12-27`
+- **2026-12-27** Wouxun KG-905G (#w-20261227-4930, new_driver, experimental): Told the YouTube viewer the original KG-905G will be in the next desktop update
+  Ref: `youtube:kg905g-reply-2026-12-27`
 
 ## Requested radios and features
 
@@ -183,6 +185,7 @@ close it with `--type promise_kept` (done, user told) or
 - Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, fix_committed, normal): Baofeng UV-32 (WaveX firmware)
 - Hiroyasu CQ7373 (#w-20261217-92f0, fix_committed, normal): Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
 - Hiroyasu IC-980Pro (#w-20261217-5d38, fix_committed, normal): Hiroyasu IC-980Pro (uses the Abbree AR-8118 software)
+- Icom IC-705 (#w-20261227-f6cb, experimental, normal): Icom IC-705 support over CI-V
 - Icom IC-7110 (#w-20261226-4267, experimental, normal): Icom IC-7110 support over CI-V
 - Icom IC-F60V (#w-20261119-dada, awaiting_user, normal): IC-F60V commercial VHF handheld support
 - Icom ID-5200 (#w-20261217-1ae2, fix_committed, normal): Icom ID-5200 support (owner sent .icf clone file)
@@ -201,5 +204,6 @@ close it with `--type promise_kept` (done, user told) or
 - TIDRADIO TD-H3 Plus (#w-20261128-0ea3, awaiting_user, normal): Support request: TIDRADIO TD-H3 Plus
 - TYT TH-8600 (#w-20261222-074d, awaiting_user, normal): TYT TH-8600 support (YouTube request)
 - Wouxun KG-689 (#93, awaiting_user, normal): Legacy KG-689E programming support
+- Wouxun KG-905G (#w-20261227-4930, experimental, normal): Original KG-905G support (not the Plus)
 - Wouxun KG-945G (#w-20261225-0bee, awaiting_user, normal): KG-945G not supported; read attempted as KG-935G Plus (no response)
 - Yaesu FT-991 (#w-20261205-0adf, experimental, normal): FT-991 (non-A, CAT ID 0570) live CAT driver

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 17:28:39",
+  "details": "YouTube viewer asked for the Wouxun KG-905G. Only the Plus was supported; the original uses an unrelated protocol, so it needs its own driver.",
+  "event_type": "created",
+  "external_ref": "youtube:comment-2026-12-27",
+  "item": "w-20261227-4930",
+  "occurred_at": "2026-12-27",
+  "summary": "Original KG-905G support (not the Plus)"
+}

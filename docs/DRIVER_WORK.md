@@ -660,6 +660,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: Legacy Icom clone serial, 9600 8N1. Read: Yes, hardware pending. Write: Yes, experimental. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:82
 
+### IC-705
+
+- **#w-20261227-f6cb new_driver | experimental | normal:** Icom IC-705 support over CI-V
+  Asked for in a YouTube comment. Experimental channel driver sharing the IC-7110 CI-V record at address A4h, desktop and Web Programmer. Simulator-tested only; cross-tone channels are not rewritten because the guide does not document their memory code.
+  Source: `youtube` youtube:comment-2026-12-27
+
 ### IC-7100
 
 - **#73 bug | fix_committed | high:** Unknown CI-V mode aborts download
@@ -2074,6 +2080,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261208-d92f bug | awaiting_user | normal:** Read: Failed to read full block (67!=68)
   Windows 1.0.90 COM7, upstream CHIRP wouxun.py: identify and transfer mode OK, then one block came a byte short. Speaker-line cable; volume/quiet channel advice as for the KG-UV9D Plus.
   Source: `mailbox:UID 1361`
+
+### KG-905G
+
+- **#w-20261227-4930 new_driver | experimental | normal:** Original KG-905G support (not the Plus)
+  YouTube viewer asked for the Wouxun KG-905G. Only the Plus was supported; the original uses an unrelated protocol, so it needs its own driver.
+  Source: `youtube` youtube:comment-2026-12-27
 
 ### KG-905G Plus
 
