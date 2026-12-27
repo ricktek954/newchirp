@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 10:01:09",
+  "details": "",
+  "event_type": "note",
+  "external_ref": "mobile:ca030ac",
+  "item": "w-20261227-b332",
+  "occurred_at": "2026-12-27",
+  "summary": "iOS 1.0.28 build 44 from the same code uploaded to App Store Connect, not submitted for review (IPA sha256 fa4fd5bba59597633f052d7eacdf52d498b06d52fe056c63afc52e71e85a232f). The CHIRP-engine changes do not apply on iOS. iOS 1.0.27 not yet in the App Store lookup"
+}
