@@ -873,6 +873,21 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.108` is uploaded from source commit `f82914bad` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Build Windows and Linux 1.0.108 from the same commit or later.
+  Since 1.0.107: Retevis RA89 tones, power and settings decoded as the Retevis
+  CPS does (`w-20261227-9d9c`; 1.0.107 can store wrong values), AR-8118 write
+  with opened band limits (`w-20261227-7de1`), AR-8118 settings page
+  (`w-20261223-cf1f`), Linux USB rule and retry after USB errors
+  (`w-20261227-e2f0`), and the newchirp.net sidebar link
+  (`w-20261227-b8a6`). None of the radio changes is confirmed on a radio.
+  Verification: analyzer clean; 327 Flutter tests and all Python test files
+  passed on the same code before the version bump; embedded `1.0.108` /
+  `108`; `check_bundle_drivers.py -B` ok on arm64 and x64 (106 NewChirp IDs,
+  77 vendors, 695 models); Gatekeeper accepted DMG and app; notarization
+  `a23a444a-97fa-45a2-bba8-2a0bb89892c8`; local, server and public SHA-256
+  `7336104a41a85b360058e413ef2c780aaeb11f93b1d8e9774debb5e7af443a08`.
 - macOS `1.0.107` is uploaded from source commit `e30fb798e` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.106: new experimental Icom IC-705
@@ -3375,7 +3390,7 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.107+107` (macOS `1.0.107`; Windows
+- Checked-out source version: `1.0.108+108` (macOS `1.0.108`; Windows
   `1.0.107`; Linux `1.0.107`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
