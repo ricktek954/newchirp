@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox UID 1790",
-  "status": "open",
+  "status": "awaiting_user",
   "summary": "WaveX profile gets no answer on N2UGS firmware. Need documentation of its cable protocol.",
   "title": "N2UGS firmware support request",
   "uid": "w-20261227-9d14"

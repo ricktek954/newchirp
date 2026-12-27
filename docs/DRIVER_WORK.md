@@ -282,7 +282,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### DM-32UV (N2UGS firmware)
 
-- **#w-20261227-9d14 new_driver | open | low:** N2UGS firmware support request
+- **#w-20261227-9d14 new_driver | awaiting_user | low:** N2UGS firmware support request
   WaveX profile gets no answer on N2UGS firmware. Need documentation of its cable protocol.
   Source: `email` mailbox UID 1790
 
