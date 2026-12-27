@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 21:37:01",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "forum:topic 113",
+  "item": "w-20261227-fb49",
+  "occurred_at": "2026-12-27",
+  "summary": "Correction: the reporter's screenshot of 1.0.24 shows the Open download page dialog, not Download and install, so the signature rejection was not their failure. Most likely the button did nothing because that code refuses links containing # (present since 1.0.11, fixed 1.0.26). The self-install rejection still affects other old Windows builds: app downloads of the Windows installer appear in the server log."
+}

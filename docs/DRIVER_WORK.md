@@ -1112,7 +1112,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261214-f337 bug | fix_committed | normal:** Write-done banner with Undo never closes and covers buttons
   Flutter SnackBar persist defaults to true when it has an action; duration ignored (Windows 1.0.93 screenshot).
   Source: `email` mailbox:UID 1449
-- **#w-20261227-fb49 bug | investigating | normal:** Update from inside Windows 1.0.22-1.0.25 always fails
+- **#w-20261227-fb49 bug | pending_validation | normal:** Update from inside Windows 1.0.22-1.0.25 always fails
   Those versions download the installer, then reject it because it is not signed; their download-page button also does nothing because they refuse an address containing #. Fix ready on the server side: the reply to old versions has no Windows installer link and gives /download, which redirects to /#download. scripts/test-release-manifest.mjs passes, and fails on the old server. Not deployed yet.
   Source: `forum` forum topic 113, post 253
 - **#w-20261122-685e enhancement | released | low:** Print the channel list

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 21:37:02",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "web:5728a3e",
+  "item": "w-20261227-fb49",
+  "occurred_at": "2026-12-27",
+  "summary": "Server fix live: no Windows installer link for old versions, /download redirect. Not run on a real old Windows copy. Forum reply posted, but it wrongly says 1.0.24 downloaded the update and refused to install it; needs correcting"
+}
