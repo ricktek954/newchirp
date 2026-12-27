@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 19:23:06",
+  "details": "Drivers extracted from the published installers and compared with e30fb798e. Applies to every driver in that commit, including FT-817ND, IC-705 and KG-905G.",
+  "event_type": "release",
+  "external_ref": "desktop:e30fb798e",
+  "item": "w-20261226-a1f8",
+  "occurred_at": "2026-12-27",
+  "summary": "Windows and Linux 1.0.107 checked: all 113 driver modules match macOS 1.0.107"
+}
