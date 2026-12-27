@@ -223,10 +223,14 @@ def encode_tone(mode, value, polarity):
 
 
 def band_limits_plausible(image):
-    """The radio's band limits at 0xB048 (VHF lo/hi, UHF lo/hi, u32 Hz)."""
+    """Whether 0xB048 holds band limits (VHF lo/hi, UHF lo/hi, u32 Hz).
+
+    This only tells a radio read from a blank image. Radios with opened
+    limits are normal: an owner's stores 110-299.9999 and 300-590 MHz
+    (mailbox UID 1789).
+    """
     vlo, vhi, ulo, uhi = struct.unpack_from("<IIII", image, BAND_LIMITS)
-    return (100000000 <= vlo < vhi <= 200000000
-            and 300000000 <= ulo < uhi <= 600000000)
+    return 10000000 <= vlo < vhi <= ulo < uhi <= 1300000000
 
 
 def stamp_write_time(image, now):

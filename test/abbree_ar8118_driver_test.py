@@ -329,6 +329,24 @@ class AR8118Test(unittest.TestCase):
             radio.sync_out()
         self.assertEqual(fake.sent, [])
 
+    def test_radio_with_opened_band_limits_can_be_written(self):
+        """An owner's radio stores 110-300 / 300-590 MHz (UID 1789)."""
+        memory = _radio_memory()
+        limits = struct.pack("<IIII", 110000000, 299999900,
+                             300000000, 590000000)
+        memory[0xB048:0xB058] = limits
+        radio, fake = self._read(FakeRadio(memory))
+        radio.sync_out()
+        self.assertTrue(fake.writes)
+        self.assertEqual(bytes(fake.memory[0xB048:0xB058]), limits)
+        plausible = self.module.band_limits_plausible
+        for bad in (b"\xff" * 16, bytes(16),
+                    struct.pack("<IIII", 174000000, 136000000,
+                                400000000, 470000000)):
+            image = bytearray(MEMSIZE)
+            image[0xB048:0xB058] = bad
+            self.assertFalse(plausible(image), bad)
+
     def test_silent_radio_retries_three_times(self):
         from chirp import errors
 

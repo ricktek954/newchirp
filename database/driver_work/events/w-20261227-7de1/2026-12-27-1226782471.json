@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 19:28:01",
+  "details": "macOS 1.0.105/1.0.106: read works (40 channels), write stops with 'This image has no AR-8118 settings from a radio read'. The radio stores 110-299.9999 and 300-590 MHz; the blank-image check only accepted 100-200 and 300-600 MHz.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1771, 1789",
+  "item": "w-20261227-7de1",
+  "occurred_at": "2026-12-27",
+  "summary": "Write refused on radios with opened band limits"
+}

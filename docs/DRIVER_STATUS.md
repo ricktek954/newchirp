@@ -5067,7 +5067,10 @@ Last updated: 2026-12-27
   0xB000-0xB0BF as in the GMRS and IC-980Pro CPS, used channels). Write
   follows the CPS `Write` order: used channels, bitmap, 0xA000-0xA05F,
   0xB000-0xB0BF (0xB0B0 only when it was read), with the CPS write time
-  stamp at 0xB000. 0xC000 (password) is never written. Each frame must be
+  stamp at 0xB000. An image is refused only when its band limits are blank
+  or out of order; radios with opened limits (110-300 / 300-590 MHz, mailbox
+  UID 1789) were wrongly refused until 2026-12-27. That fix is checked
+  offline only. 0xC000 (password) is never written. Each frame must be
   answered by `06`; a refusal or a 5 s timeout stops the write with no
   retry and sends "E".
 - Evidence: Abbree `GMRS AR-8118 Programming Software.rar` SHA-256
@@ -5087,7 +5090,7 @@ Last updated: 2026-12-27
 - IC-980Pro: same HID identity, handshake, session and channel layout as
   the GMRS AR-8118 CPS; its CPS maps one more settings byte (0xB088), which
   NewChirp keeps as read (1750 Hz tone hold). Listed as an alias with the same policy.
-- Driver SHA-256: `1ec96397206b0397398c1c68cc66bbff164bb8e75b302ccec0f725c811b518c5`
+- Driver SHA-256: `6b593356d5fc3ea376f1d311ca541add85d1828d6e879316ab9afca62ebc2493`
 - USB transport SHA-256: `7d3fcfedb8ad21ece55fbbc642c093987fd794c81572066b2c2036bdc4276814`
 - Hardware validation: AR-8118 (GMRS) full read through the Web Programmer
   on Windows, 2026-12-01 (mailbox UID 1184). Core read/write confirmed
