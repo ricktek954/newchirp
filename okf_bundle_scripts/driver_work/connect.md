@@ -9,7 +9,7 @@ tags:
   - "module:driver_work.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T11:39:55Z"
+timestamp: "2026-12-17T12:11:09Z"
 concept_id: driver_work/connect
 language: python
 ---
@@ -41,6 +41,7 @@ Lines 118–132 in `driver_work.py`
 |------|--------|
 | related | [driver_work](/driver_work.md) |
 | calls | [rebuild_cache](/driver_work/rebuild_cache.md) |
+| called_by | [main](/check_private_data/main.md) |
 | called_by | [main](/driver_work/main.md) |
 | called_by | [migrate_from_sqlite](/driver_work/migrate_from_sqlite.md) |
 | called_by | [rebuild_cache](/driver_work/rebuild_cache.md) |

@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_dfu.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-25T22:39:27Z"
+timestamp: "2026-12-26T01:18:17Z"
 concept_id: newchirp_usb_dfu/erase_page
 language: python
 ---

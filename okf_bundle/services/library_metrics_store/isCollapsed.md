@@ -11,7 +11,7 @@ tags:
   - "domain:library_metrics_store.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T08:58:48Z"
+timestamp: "2026-11-27T09:31:49Z"
 concept_id: services/library_metrics_store/isCollapsed
 language: dart
 ---

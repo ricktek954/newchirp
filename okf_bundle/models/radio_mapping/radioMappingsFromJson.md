@@ -11,7 +11,7 @@ tags:
   - "domain:radio_mapping.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-03T17:57:52Z"
+timestamp: "2026-12-03T19:41:18Z"
 concept_id: models/radio_mapping/radioMappingsFromJson
 language: dart
 ---

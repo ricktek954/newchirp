@@ -10,7 +10,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261209-2bdd bug | awaiting_user | normal:** No response with the UV-5R model
   Windows 1.0.90 COM4, Baofeng UV-5R model, radio settings read: no byte back to any UV-5R handshake. The original AR-152 is a UV-5R clone; Baofeng's BF-UVs Pro CPS v1.4.7 lists an AR-152 among its PROGRAMCOLORPROU (UV-17 Pro family, 115200) radios. Asked the owner to try the UV-17 Pro and 5RH Pro models and to reseat the plug.
-  Source: `mailbox:UID 1364` 
+  Source: `mailbox:UID 1364`
 
 ### AR8118
 
@@ -107,7 +107,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261207-504e bug | awaiting_user | normal:** AR-5 not found in the picker; BF-888 read on COM3 ended with port not available
   Windows 1.0.80: Retevis RT22 works; Arcshell AR-5 not listed (CHIRP alias of BF-888, listed in the picker since 57077570b). BF-888 reads on COM3 ran ~10 s then 'COM3 not available'.
-  Source: `mailbox UID 1326` 
+  Source: `mailbox UID 1326`
 
 ## Bajeton
 
@@ -275,13 +275,13 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261226-e0cd new_driver | experimental | normal:** Baofeng DM-32UV (OpenDMR firmware)
   Asked about in a YouTube comment. Experimental channel and zone driver for OpenDMR 0.13.1, built from its source and web CPS 0.15.1; desktop, Web Programmer and Android. Offline-tested only.
-  Source: `youtube` 
+  Source: `youtube`
 
 ### DM-32UV (WaveX firmware)
 
 - **#w-20261226-a806 new_driver | experimental | normal:** Baofeng DM-32UV (WaveX firmware)
   Asked about in a YouTube comment. Experimental channel and zone driver for WaveX 1.7/1.8, built from the WaveX 1.8 source; offline-tested only.
-  Source: `youtube` 
+  Source: `youtube`
 
 ### GM-21
 
@@ -365,10 +365,10 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` INBOX:915
 - **#w-20261124-70d9 bug | released | normal:** Android Bluetooth: connects but cannot read
   Forum topic 59 posts 208-210: first device failed with UniversalBle unknown error 147; second device connected GATT (trace truncated by the forum after the 1800/1801 services); user reports it connected but cannot read. Need the full Bluetooth diagnostics.
-  Source: `forum topic 59 (INBOX:942/944/945)` 
+  Source: `forum topic 59 (INBOX:942/944/945)`
 - **#w-20261124-91a3 bug | awaiting_user | normal:** COM13 replies do not look like a UV-32 (repeating pattern, then '-' bytes)
   Windows 1.0.70 COM13: PROGRAMCOLORPROU got '02 24 00 03 00 10 00 03' x2, then silence; a retry got repeated 0x2D. Likely a Bluetooth serial port or other device, not the programming cable.
-  Source: `email INBOX:951/952` 
+  Source: `email INBOX:951/952`
 - **#w-20261202-dba0 bug | fix_committed | normal:** iOS Bluetooth: connects as 'walkie-talkie' but radio does not answer the read within 3 s
   iOS app connected to the UV-32 (firmware 0.29, hardware 1.00) Bluetooth module 'walkie-talkie'; Read radio failed: 'did not respond within 3 seconds'. Asked for app version and whether another app ever read it over Bluetooth.
   Source: `mailbox` UID 1194
@@ -447,7 +447,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` INBOX:885/886 <2f9de842-1d9b-dc3d-5a27-e45a36374471@newchirp.net> <69ebea44-574d-fd41-9a84-077b4c1c2697@newchirp.net>
 - **#w-20261124-87c9 bug | fix_committed | normal:** PROGRAMCOLORPROU answered 'P' (echoed command); stock stops as 'Unexpected response'
   Windows 1.0.70 COM5 (same cable/port read a UV-5RM fine) and macOS 1.0.70: the first handshake byte was 0x50, the start of the echoed PROGRAMCOLORPROU. CPS v1.0.7 HandShake reads byte by byte, ignores non-ACK bytes and resends every 1 s up to 5 times; stock CHIRP reads one byte and aborts. Likely plug not fully seated on the Mini.
-  Source: `email INBOX:948/950` 
+  Source: `email INBOX:948/950`
 - **#w-20261218-00a3 bug | released | normal:** Fragment then all-00 handshake replies shown as 'Unexpected response'
   Firmware v0.05 / HW v1.7, FTDI cable, macOS 1.0.97: each PROGRAMCOLORPROU drew a 16-byte fragment then only 00 (line held low). Connection problem; message now explains plug/power. Mini CPS v1.0.7 unchanged.
   Source: `mail` mailbox UID 1563
@@ -456,10 +456,10 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261226-900f bug | fix_committed | normal:** iOS Bluetooth: 'does not expose a writable, notifying radio programming characteristic' on Open UV-5R Mini 1.0.26
   Forum report: NewChirp iOS finds the radio (BT CPS 1.5) but refuses it. The firmware's Bluetooth link is a Nordic UART service with separate write and notify characteristics and needs a paired phone; the app only accepted one FFE1-style characteristic.
-  Source: `forum` 
+  Source: `forum`
 - **#w-20261224-6b61 new_driver | released | normal:** Baofeng UV-5R Mini on Open UV-5R Mini firmware (channels + MMZ1 zones)
   User asked for support of the Open UV-5R Mini replacement firmware (github.com/MegaTheLEGEND/Open-UV5R-Mini, v1.0.26). Profile built from program.c/zones.c source: stock UV-5R Mini protocol plus the 0xC000 zone sector, gated on the M reply '5RMINI  +L'.
-  Source: `user` 
+  Source: `user`
 
 ### UV-5R Plus
 
@@ -673,7 +673,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1534
 - **#w-20261226-5ab4 bug | released | high:** Web Programmer: CI-V frequencies ten times too high, offsets byte-reversed
   All Icom CI-V web profiles used a 10 Hz BCD helper for 1 Hz fields: reads showed 10x, typed frequencies were written at 1/10. Offsets on IC-7100, IC-9700 and IC-910 were read in reverse byte order. Fixed in the website.
-  Source: `internal` 
+  Source: `internal`
 - **#53 maintenance | experimental | normal:** Current driver status
   Transport: Icom CI-V serial, auto-baud. Read: Opaque mode bytes decode read-only. Write: Disabled for opaque channels. Settings: Stock IC-7100 settings. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:77
@@ -682,7 +682,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261226-4267 new_driver | experimental | normal:** Icom IC-7110 support over CI-V
   Requested in a YouTube comment. Experimental CI-V driver from Icom's CI-V guide; CS-7110 1.01 used as a static check. No physical radio tested.
-  Source: `youtube` 
+  Source: `youtube`
 
 ### IC-7200
 
@@ -700,7 +700,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261223-e157 bug | released | high:** Write stops with KeyError 'skip' on a channel marked Skip
   IcomCIVRadio.set_memory sets memobj.skip for S without a guard; only IC-7000/IC-7410 layouts have it. New newchirp_icomciv_skip_compat wraps set_memory; bridge keeps the driver's skip when not in valid_skips. Covers IC-7610, IC-9700, IC-7200, IC-746, IC-7400, IC-910, IC-7100.
-  Source: `mailbox:UID 1670` 
+  Source: `mailbox:UID 1670`
 
 ### IC-7400
 
@@ -712,7 +712,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261209-fb3d bug | closed | normal:** Write stops with ord() expected a character: empty template memory 99
   Linux 1.0.92 /dev/ttyUSB0: read of 3 channels worked; every write stopped. icomciv set_memory edits memory 99 (the IC-7410 _template) into the channel; empty 99 answers 00 99 FF and the 42-byte layout over 3 bytes fails at the name.
-  Source: `mailbox:UID 1371` 
+  Source: `mailbox:UID 1371`
 - **#w-20261214-57de bug | awaiting_user | normal:** Linux 1.0.95 FTDI CI-V cable: fragmented replies, baud detect fails, Timeout
   Echo probes and 1A 00 replies arrive incomplete at 9600; owner asks for 19200. Same owner's IC-7200 reads over its built-in USB port.
   Source: `email` mailbox:UID 1462
@@ -745,7 +745,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` INBOX:825
 - **#w-20261226-f868 bug | released | high:** Channel edits reverted by the old snapshot on zoned live uploads
   chirp_bridge upload wrote edits to the radio, then sync_out wrote the pre-edit snapshot over them and reported success. Affects live radios with bands or zones. Found with a simulated radio; fixed in the bridge.
-  Source: `internal` 
+  Source: `internal`
 - **#51 maintenance | experimental | normal:** Current driver status
   Transport: Icom CI-V serial, auto-baud from 4800 to 115200. Read: Stock CHIRP driver. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:75
@@ -890,7 +890,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261124-dbed bug | fix_committed | normal:** Read stops at 0x7C memory session: 0 of 2 bytes
   Linux 1.0.72: PROGRAM, M0863 identity and a valid NRK record, then no reply to 0x7C. KPG-76D 0x403110 sets a 3000 ms read timeout (SetCommTimeouts helper 0x401340, not a sleep), sends 0x7C immediately and reads 2 bytes; the driver slept 3 s and then allowed 1 s. CPS framing is 9600,N,8,2; the driver used even parity.
-  Source: `email INBOX:943` 
+  Source: `email INBOX:943`
 - **#17 maintenance | experimental | normal:** Current driver status
   Transport: KPG-76D clone serial, 9600 8E2 with OEM baud fallback. Read: 128 channels + full 32 KiB image, offline-tested. Write: Disabled. Settings: Hidden. Ledger status: Experimental read-only.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:41
@@ -1187,6 +1187,60 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261204-3892 release | released | normal:** Linux 1.0.87 published
   Published DEB, RPM, AppImage, and Pacman packages from source commit 9b42c7d8c. This build adds Quick write, which skips routine write summaries and repeat instructions while retaining safety stops, creates a write-backup image before every write, and offers Undo from the saved image. It also lists the Pxton PX-999S as a BF-T20FRS alias, reads a TH-350 00 00 receive tone as no tone, skips a UV-K5 programming cable echo, and allows spreadsheet CSVs whose unused tone is 0.0 to write. Verification: analyzer clean; all 275 Flutter tests passed; 783 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 667 models across 76 vendors with zero problems and preserved all 80 NewChirp IDs; all four packages embed version 1.0.87 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local and server SHA-256 values match; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.87. Package SHA-256 values: 7eee526a283dd8a71e77d2a841344df5cbc760473cc995d6194d13324c0992e9, bf472a46dfb4a60fcb2961f25a5a0946e5dfb8049366c191c30f5bb942a4343a, 3e76f1c86dfed4191108d0f51e4bd64602fc5a3ffe8c5a94892860b2debc3fb4, and d7225e72fc9592b80aeb4829d2b7fca069bda94a9682d82e7c0c78cf1587e8c4.
   Source: `release` desktop:9b42c7d8c
+- **#w-20261205-bb2a release | released | normal:** Linux 1.0.88 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit 3bfe09b81. This release carries the fixes and report follow-ups since 1.0.87, including Baofeng K67 Pro table writes, the experimental read-only AnyTone AT-D168UV driver, MA1 A9305B skip recovery, IC-41S serial lines, GA-510 V2 ordering, FT-857 US selection, and the Linux window-size clamp. Verification: flutter analyze passed; all 275 Flutter tests passed with the bundled Python 3.13 runtime; 797 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 668 models across 76 vendors with zero problems and preserved all 81 NewChirp IDs; all four packages embed version 1.0.88 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local and server SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.88. Package SHA-256 values: 6ef51a85a6be7a13e7156d23af2e8b25ac774ba8b2924711ffc15c30320b2ba4, a6789776648173ed834b30b0c3dca9da64d51e116d3002cc0d6c45a019de86fd, ca343382760e7afaf29f816b5ccfc88d74503a5ea966a6043fa472dd3ba9bd0e, and c72384bb5f3023c9cbade9cecc7923a1276672199713e27d6b102651c1b0c894.
+  Source: `release` desktop:3bfe09b81
+- **#w-20261206-b51a release | released | normal:** Linux 1.0.89 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit 60c9e8b62. Since 1.0.88 this release adds the BTECH UV-PRO Bluetooth request retry, verifies live channel writes by reading them back, shows erased AnyTone 778UV in-use records as empty, reads the IC-41S 0x1980-byte clone safely as read-only, keeps channel comments in a separate zone, adds Yaesu FT-991 non-A CAT read/write support, and imports CSV files with separate RX/TX frequency and tone columns. Verification: flutter analyze passed; all 281 Flutter tests passed with the bundled Python 3.13 runtime; 820 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 669 models across 76 vendors with zero problems and preserved all 82 NewChirp IDs; all four packages embed version 1.0.89 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.89. Package SHA-256 values: 7bf726e9a91bf37c8a1258d40ba08a8f6949f2b3c12ca685fc1be72dc33df9f8, 5ef99ccbf9c67dda4547c69582542fabde17d7bc7ab51ee25d7b0e5cefcdf409, aa00317133bbc2fa000674dd83d25baf56000d14ac387f6175def6fb68cf33fc, and 84242bbc1837260f96474db04c0a10c90d0dcc0b779486c55aa3353ede420f80.
+  Source: `release` desktop:60c9e8b62
+- **#w-20261206-d1b8 release | released | normal:** Linux 1.0.90 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit 4532eb7f7. Since 1.0.89 this release restores the last session tabs at startup, warns before quitting with unsaved tabs, and paces and retries the TH-9800 handshake and block ACK as TYT CPS does. It also carries the IC-41S write-capture implementation while keeping that write path disabled. Verification: flutter analyze passed; all 291 Flutter tests passed with the bundled Python 3.13 runtime; 831 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 669 models across 76 vendors with zero problems and preserved all 82 NewChirp IDs; all four packages embed version 1.0.90 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.90. Package SHA-256 values: ebe6515ff3f0f77edba87c43b0e295c0e54d40ff4c7e984ff353a68fff86df46, 993eff8344c1b6b28615c246088c73332f4898f70bebeab6b946170af0d0d3ee, 1f53849f5c3133e62a255a72d2113189a464c65ad9bac27ae4c8e2f698d7a6ce, and c67a037a6e1b693ee96119440b6ebfde47b6c305d2c0eaa73ad7207476d9a9aa.
+  Source: `release` desktop:4532eb7f7
+- **#w-20261206-313d release | released | normal:** Linux 1.0.91 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit 06575bef1. Since 1.0.90 this release keeps an FTX-1 stored channel that the radio cannot erase, completes the write safely, and pins the Write settings bar below the radio-settings list. Verification: flutter analyze passed; all 291 Flutter tests passed with the bundled Python 3.13 runtime; 833 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 669 models across 76 vendors with zero problems and preserved all 82 NewChirp IDs; all four packages embed version 1.0.91 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.91. Package SHA-256 values: 664049df6869e4c82fafd79fd81160f1ac55494c213dc944aee4d2cf99c44257, af7613ee4f09a459fbf60a2d38779a068c11b1724e5bf52b1aad0e0aad19b15a, a94df013445854889786dcad9587bae254cdfd18bfdbe1412423e741b275d536, and d03dcc37e913618b7574b7bcc7a3b396a66b395fc4bdfb9e3ae659d8057b5225.
+  Source: `release` desktop:06575bef1
+- **#w-20261207-7dff release | released | normal:** Linux 1.0.92 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit f3510b59a. Since 1.0.91 this release fixes FT-991 receive ranges, decodes VX-3 channels across multiple banks, and handles stale input during the 778UV handshake. Verification: flutter analyze passed; all 291 Flutter tests passed with the bundled Python 3.13 runtime; 840 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 669 models across 76 vendors with zero problems and preserved all 82 NewChirp IDs; all four packages embed version 1.0.92 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.92. Package SHA-256 values: 60b832270cd4346f7dd1ff96b289a64fb383812fc03c9ce13d53a01d3983f9f3, a928feed27f99c94bbe0e2205d7cad69fe4f3f24b842d13756f7fdfafb7eb6bc, 06f7ebaf8468350f8e1c79a2894bb3924bfc41b74a2a15837d52d51e455b4d10, and 8b8be79480aa30a639dffab58d04299a33419300da608bb7a9b3750b48263875.
+  Source: `release` desktop:f3510b59a
+- **#w-20261209-dba4 release | released | normal:** Linux 1.0.93 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit 573e9f723. Since 1.0.92 this release carries the IC-41S identify handling, Yaesu FT-991A mode fixes, Baofeng 5RH Pro handshake handling, and Kenwood TK-863G block retries, plus the related Web Programmer deployment. Verification: flutter analyze passed; a full serial Flutter run passed all 291 tests with the bundled Python 3.13 runtime after one confirmed parallel-only CPS2 timing flake passed in isolation; 849 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 669 models across 76 vendors with zero problems and preserved all 82 NewChirp IDs; all four packages embed version 1.0.93 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.93. Package SHA-256 values: 37888b3688ca76fa9ccf140c50fd246382de15d43e957ae4127ec720f8eca5c2, a3d8de94703277864bbf41f4db9fa5941cb25c0dd965a097b5517915a15094b9, 5d9bb6ef88f0d308de7d36d8da6c80dfdcebdec52c7a28540c38b1ecce8d61ad, and 1e525d808d72588e572c062c6d04509ca10ba12124f5d377891fa1932d0890df.
+  Source: `release` desktop:573e9f723
+- **#w-20261210-58df release | released | normal:** Linux 1.0.94 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit 10315c1b9. Since 1.0.93 this release enables UV-PRO writes on firmware 0.9.6, permits reopening live-radio snapshots, preserves the DM-32UV TX-admit interpretation for mixed channel values, uses the KG-935G one-second read timeout, writes IC-7410 channels with an empty template memory, and adds the Baofeng 5RH Pro display-dark guidance plus the UV-17 Web Programmer split-tone fix. Verification: flutter analyze passed; all 291 Flutter tests passed in a full serial run with the bundled Python 3.13 runtime; 862 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 669 models across 76 vendors with zero problems and preserved all 82 NewChirp IDs; all four packages embed version 1.0.94 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.94. Package SHA-256 values: aca12d0f64ee7021b4beb7bc651b844c4363f806681520cdb8442c4f81abfe5a, 36c4146522a137cef9b4dd2473eeb68b11733d3e7aef151631bed5e1db41b0ed, 4d7ffa0bd4b1388abe39d5cf612fa4934dda54e88220bf6c9818fbffe90c23b9, and e563afaae7bc087c5ee11086027cb2be12bd9b4140bb178fe0f3badb0b80618f.
+  Source: `release` desktop:10315c1b9
+- **#w-20261213-4102 release | released | normal:** Linux 1.0.95 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit f4e9153a8. Since 1.0.94 this release adds the experimental Retevis RA89R driver; UV-PRO firmware 0.9.6 writes and live-snapshot reopening; FTX-1 AM-stored tones; Wouxun KG-UV8D CPS tone storage; GA-510 V2 FF identity follow-up; RT-880G write ACK pacing; AnyTone 5888UV all-FF empty slots; IC-41S 12.5 kHz channels; TD-H9 variant messaging; hidden macOS Bluetooth ports; compatibility checks that exclude flagged channels from uploads while preserving unsaved edits; and website catalog coverage validation. Verification: analyzer clean; all 298 Flutter tests in a full serial run with the bundled Python 3.13 runtime; 909 bundled Python tests with four fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18; the bundle-driver gate loaded 670 models across 76 vendors with zero problems and preserved all 84 NewChirp IDs; all four packages embed version 1.0.95 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.95. Package SHA-256 values: 7e84c532e16e906e4b2c1122724122b350a0ce5b95c4826bd27da23249ccd886, 89fb43962f1ea1dce8997deae07f95614742f7c4d16026bc91bb9bace99f56fb, e2a1e8e83d75bc54421ace05ef03ed95699030d11bf7876ffd771a9439876052, and ce670dec96b03b2e3c5755c90656a998461142a9d39dde2a87475ac906eeb7ec.
+  Source: `release` desktop:f4e9153a8
+- **#w-20261214-5421 release | released | normal:** Linux 1.0.96 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit 06206a534. Since 1.0.95 this release stops FTX-1 writes from copying the VFO into memories with AM, preserves every radio mode code and reports tone mismatches without stopping the write, masks the UV-PRO firmware 0.9.6 radio-set flag in read-back checks, auto-dismisses the write-done snack bar, and orders Quick write backup pruning by filename timestamp. Verification: analyzer clean; all 298 Flutter tests passed in a full serial run with the bundled Python 3.13 runtime; 914 bundled Python tests passed with four fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18; the bundle-driver gate loaded 670 models across 76 vendors with zero problems and preserved all 84 NewChirp IDs; all four packages embed version 1.0.96 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.96. Package SHA-256 values: daaf5c8cd1870da77ca84215e688840bb45ffc5661ab00637cefe7912f3fbe4c, 5df781abb4ac2c27b34a75115d39588b8fa11ea707500c02115f4cc93a27ecc8, 0d405d29784676d8c51e44847e1d1bc4096c5dfd7793c11dc743804961512870, and 3897e44f47e3389b69605adf89742f94aad802516e78d685bee9a04969c48936.
+  Source: `release` desktop:06206a534
+- **#w-20261217-895c release | released | normal:** Linux 1.0.97 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit 8afa979b9 (version commit 43b869475 plus the RPM packaging fix). Since 1.0.96 this release adds experimental writes for Abbree AR-8118, Baofeng UV-32 WaveX 9.0, Quansheng UV-K5 F4HWN v4.x, UV-K10 Pro, KSUN UV-K60 Plus, Moonraker Metis, AnyTone AT-D168UV, RT-950, IC-41S, and RT97L GMRS; read-only drivers for Ailunce HD2, Icom ID-5200, and Retevis NR40; Kenwood TK-350/TK-359 DQT tones, add/delete, rename, and TX-off; IC-7200 named-channel verification and split-mode TX matching; FTX-1 undefined-mode handling; TK-863G KPG-76D block reads and CSV power matching; TH-9800, TD-H3, UV-32, and CSV fixes; Linux display-backend selection; bundled Ubuntu 20.04 libusb-1.0; and an RPM fix that preserves the pre-stripped bundled Python runtime. Verification: analyzer clean; all 300 Flutter tests passed in a full serial run with the bundled Python 3.13 runtime; 1107 bundled Python tests passed with five fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18.0; the bundle-driver gate loaded 679 models across 77 vendors with zero problems and preserved all 91 NewChirp IDs; all four packages embed version 1.0.97 and CHIRP f28d9202, contain Python 3.13.15, libusb-1.0.so.0, 100 driver modules in the dedicated folder, no NewChirp modules under chirp/drivers, and no GLVND/EGL/GLES loaders; DEB, RPM, and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.97. Package SHA-256 values: 8333e5834f39922e02812ce6f83b5d45baedf5a9fff2b127df12955c8fc4015d, 0e1cf705aaeef04192127bf74e7cbe3bd32cb6e3fecd48a925e4d164d59cccd3, b58098e76f2f0f63eac391b325647c76e2c949d135b0b3124b4b00652018c618, and 65114110dfbb52a0e997ec3af7ffea75763c6ccb1f79fda44c561f5ef99efcc2.
+  Source: `release` desktop:8afa979b9
+- **#w-20261219-30cb release | released | normal:** Linux 1.0.98 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit 47efc2bb4. Since 1.0.97 this release adds the experimental Hiroyasu CQ-7373 read/write driver, inline channel-field editing from the channel table, Retevis MA1 A9305B scan-list editing, BTECH UV-PRO channel numbering 1-30, and the Baofeng UV-25 Plus profile; prevents IC-41S transmit on UHF CB 22/23 and 61-63; names reported TD-H8/TD-H9 G4 variants; explains UV-17 family held-low handshakes; refuses folders and document packages when opening channel files; starts Paste at the first row of a selected block; improves DM-32UV, AnyTone 778UV, nicFW950, and wrong-model error messages; and graduates RT97L GMRS out of Experimental. Verification: analyzer clean; all 308 Flutter tests passed in a full serial run with the bundled Python 3.13 runtime; 1155 bundled Python tests passed with five fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18.0; the bundle-driver gate loaded 681 models across 77 vendors with zero problems and preserved all 93 NewChirp IDs; all four packages embed version 1.0.98 and CHIRP f28d9202, contain Python 3.13.15, libusb-1.0.so.0, 102 driver modules in the dedicated folder, no NewChirp modules under chirp/drivers, and no GLVND/EGL/GLES loaders; DEB, RPM, and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.98. Package SHA-256 values: 3d31dadb10c21cbff40993f2b336671b65399d6e5657b69bfdfa77b3e06ea102, 1ae8bd230cf64139a532e6d85dfeb6291062f2ffaedf2f5c599567d2d53770c2, 665eaf682c8ce1b3c089dc5206037de5afa0d465d2cc4aa5676932646e39f8b4, and 97e1bb114de13eeca574aa659e72f5cec22b475e828d83ad2c297782075aa6d3.
+  Source: `release` desktop:47efc2bb4
+- **#w-20261220-a9fa release | released | normal:** Linux 1.0.99 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit 17d49a380. Since 1.0.98 this release re-reads IC-7100 cut-off memory records instead of using them for writes, reads RT-950 Pro channels back after a stock write, and handles Moonraker Metis first write blocks that begin with 06, accepting 05 then 06. Verification: analyzer clean; all 308 Flutter tests passed in a full serial run with the bundled Python 3.13 runtime; 1161 bundled Python tests passed with five fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18.0; the bundle-driver gate loaded 681 models across 77 vendors with zero problems and preserved all 93 NewChirp IDs; all four packages embed version 1.0.99 and CHIRP f28d9202, contain Python 3.13.15, libusb-1.0.so.0, 102 driver modules in the dedicated folder, no NewChirp modules under chirp/drivers, and no GLVND/EGL/GLES loaders; DEB, RPM, and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.99. Package SHA-256 values: 3fd6bce827ed2685ec9e72f0e07630f19b00b594ab02ff54ddf2b6e2336cc9f5, 7035e586c76c305550a2d07ad078448b381c0998d36352130a56912c20d49447, 676b5c5f627fdb3ce94a8b05ff34c7cfc9ca50d6d22c1047015a0b439a0f929f, and 8aa4200cff6657e8d00e39cf46c83ce3f23a1a12d53b906f3963dab6a7a38627.
+  Source: `release` desktop:17d49a380
+- **#w-20261223-14ea release | released | normal:** Linux 1.0.100 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit f5699c728. Since 1.0.99 this release adds the experimental TYT TH-8600 driver; channel sorting by name or frequency; IC-41S scan groups, UV-K10 Pro 6.25 kHz, and NFM defaults for new channels; TK-x80 invalid-table write refusal; repeater-name shortening; official AnyTone AT-778UV/AT-779UV variant names; and the shared 1.0.100 version bump. Verification: analyzer clean; all 318 Flutter tests passed serially with the bundled Python 3.13 runtime; 1232 bundled Python tests passed with five fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18.0; the bundle-driver gate loaded 685 models across 77 vendors with zero problems and preserved all 96 NewChirp IDs; all four packages embed version 1.0.100 and CHIRP f28d9202, contain Python 3.13.15, libusb-1.0.so.0, 106 driver modules in the dedicated folder, no NewChirp modules under chirp/drivers, no bytecode caches, and no GLVND/EGL/GLES loaders; DEB, RPM, and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.100. Package SHA-256 values: 1d046be63cf15b048afd4c4fbcdb5cbfeb3f047a7c441ae832fa6687233ed3b9, abe05d7f9f405f3b5f204b3459dff8fcc801f0ec2d40b5b74456bc2de62562b4, 40dc7774c74e579ee541ace3cef7fae4b042875ba376c63cb95cb0febaeda825, and dd752e5d35faff931b8b0349af1ca743d14f7c1ccc9b090250b191b93c1e18f6.
+  Source: `release` desktop:f5699c728
+- **#w-20261225-6454 release | released | normal:** Linux 1.0.101 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit 46487997e. Since 1.0.100 this release adds the Open UV-5R Mini firmware profile (hardware-confirmed on the maintainer's radio); graduates the Abbree AR-8118 after owner hardware confirmation (UID 1688); adds the experimental Retevis H777D / H777D PMR; drops trailing spaces from Ferrite names; makes GA-510 V2 scan the page range the radio reports and relocate a missing block on write; and adds the read-only Zastone D500. Verification: analyzer clean; all 322 Flutter tests passed in a full serial run with the bundled Python 3.13 runtime; 1269 bundled Python tests passed with six fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18; the bundle-driver gate loaded 689 models across 77 vendors with zero problems and preserved all 100 NewChirp IDs; all four packages embed version 1.0.101 and CHIRP f28d9202, contain Python 3.13.15, libusb-1.0.so.0, 108 driver modules in the dedicated folder, no NewChirp modules under chirp/drivers, no bytecode caches, and no GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests passed; local, server, and public SHA-256 values matched; production secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.101. Package SHA-256 values: 6566877e05d058dd30844d16fb99a5c4821710cb23a20557abee75c0c25a0311, 07ad7bc079d7c7614709576a34fd343ed3c2ee189778c83ca331fdc4ca0a5b7b, c2a31d79c32592e0424a559ebfac8a5e04a4cba08fc9ec5a47692b825ee4c95d, and 6ba0481b65f0b6b36a3c79c10674eb6aa2c7f8caf6b48013d901e1aee779f72c.
+  Source: `release` desktop:46487997e
+- **#w-20261225-5c95 release | released | normal:** Linux 1.0.102 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit 70baaf599. Since 1.0.101 this release adds the read-only Radtel RT-1000 Pro driver from CPS V1.09; explicit 2.5/6.25/12.5 kHz steps for Retevis H777D and ten other NewChirp drivers that fell back to CHIRP's 5 kHz+ default (K67 Pro: 12.5 kHz only); GA-510 V2 names up to 10 characters; and an MD-UV380 DFU message that explains the USB cable when a COM port was chosen. Verification: analyzer clean; all 322 Flutter tests passed in a full serial run with the bundled Python 3.13 runtime; 1282 bundled Python tests passed with six fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18; the bundle-driver gate loaded 690 models across 77 vendors with zero problems and preserved all 101 NewChirp IDs; all four packages embed version 1.0.102 and CHIRP f28d9202, contain Python 3.13.15, libusb-1.0.so.0, 109 driver modules in the dedicated folder, no NewChirp modules under chirp/drivers, no bytecode caches, and no GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests passed; local, server, and public SHA-256 values matched; production secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.102. Package SHA-256 values: 4d59bda357493f9d4546a7b658757790ad67ae3251f168f7e672f494c6056c1b, c2d3ada5ef4f50b612e8b86190ad761039364eea924a7a3715fbcbf3499d4448, 92cc60bf0cbf2b590d2dc36311e34c3f42b749b813b4342b43d8f760c220cf37, and 0555fdea34f923fc9fb4c7952cc7e92ab140ebcd92ac18da937adb2e26fa3e27.
+  Source: `release` desktop:70baaf599
+- **#w-20261226-964f release | released | normal:** Linux 1.0.103 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit 6af2de61a. Since 1.0.102, saving a channel into a deleted slot no longer leaves a blank or randomly shown duplicate row (UV-82, UIDs 1729/1739); the fixed banks/zones footer names the selected zone's channel range (GM-30 Plus, UID 1740). Verification: analyzer clean; all 325 Flutter tests passed in a full serial run with the bundled Python 3.13 runtime; 1282 bundled Python tests passed with six fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18; the bundle-driver gate loaded 690 models across 77 vendors with zero problems and preserved all 101 NewChirp IDs; all four packages embed version 1.0.103 and CHIRP f28d9202, contain Python 3.13.15, libusb-1.0.so.0, 109 driver modules in the dedicated folder, no NewChirp modules under chirp/drivers, no bytecode caches, and no GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests passed; local, server, and public SHA-256 values matched; production secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.103. Package SHA-256 values: 32ab6640e0819f907c78f9f42bada8b1a3078f7fb8d201251779cf391eafe9bc, c7d6ed3ecf1b547809420a2fb8e2c0fca73a4b6c1d3bf289cf72087ed158c64d, 19627cae263919b93039dbc5ad5caf47a28bde94fde77b3b3d91441aea04bc18, and 8b4233e70d361c86047a6e36216b04d1406277f3c919aa6961d55dbb60f7b000.
+  Source: `release` desktop:6af2de61a
+- **#w-20261226-b709 release | released | normal:** Linux 1.0.104 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit cb2dadc22. Since 1.0.103, writes to live radios with zones (IC-9700 bands) no longer put the old channels back while reporting success (w-20261226-f868); new experimental Icom IC-7110 CI-V driver, simulator-tested only (w-20261226-4267). Verification: analyzer clean; all 325 Flutter tests passed in a full serial run with the bundled Python 3.13 runtime; 1300 bundled Python tests passed with six fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18; the bundle-driver gate loaded 691 models across 77 vendors with zero problems and preserved all 102 NewChirp IDs; all four packages embed version 1.0.104 and CHIRP f28d9202, contain Python 3.13.15, libusb-1.0.so.0, 110 driver modules in the dedicated folder, no NewChirp modules under chirp/drivers, no bytecode caches, and no GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests passed; local, server, and public SHA-256 values matched; production secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.104. Package SHA-256 values: f6b9749657266f1a8787c14b71028b94a741debf470de1f9393ba2f708672f49, 7e1919a98d4a1b253302ae63a1e1abccaa80eec66ba5d1f794c36b20a2995017, 42a23b7035c45373bba28504074de127a95e2c60d6f779c6fd3360f12f434f82, and 7c35f4d3b137762ba9b9997bf53a3e92b9026fabab2bfc9fd9d5956a46b66827.
+  Source: `release` desktop:cb2dadc22
+- **#w-20261226-1a98 release | released | normal:** Linux 1.0.105 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit f7f35085b. Since 1.0.104, adds the experimental Baofeng DM-32UV (WaveX 1.7/1.8) channel and zone driver (w-20261226-a806), offline-tested only, with bridge, model-picker, and stock DM-32UV no-answer guidance updates. Verification: analyzer clean; all 325 Flutter tests passed in a full serial run in the Ubuntu 20.04 release environment with the bundled Python 3.13 runtime; 1324 bundled Python tests passed with six fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18; the bundle-driver gate loaded 692 models across 77 vendors with zero problems and preserved all 103 NewChirp IDs; all four packages embed version 1.0.105 and build 105, CHIRP f28d9202, Python 3.13.15, libusb-1.0.so.0, and 111 driver modules in the dedicated folder, with no NewChirp modules under chirp/drivers, no bytecode caches, and no GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests passed; local, server, and public SHA-256 values matched; production secrets checks passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.105. Package SHA-256 values: 05cc54693fbd069cba1d36dadaa455dbc244f34a32835a4a5b4487cc3cc5b670, 0ddad953ead3a76d5bb7a503273b3fac35dfdf5a69355256b07e41e427ae333d, adb2ce792b0e24ed3a4f2162ffdecff97daa9a565511dc3302b1bc262779f490, and e5b7265aebd69b19fa51a4ca8ab4ab409961fef2413f486f1c9ef2055a7be065.
+  Source: `release` desktop:f7f35085b
 
 ### macOS desktop
 
@@ -1464,7 +1518,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261124-a24a bug | awaiting_user | normal:** No response on COM1 (built-in port, not the CH340 cable)
   Windows 1.0.66: user installed CH340 driver but selected COM1; one 8-byte magic, no reply. Setup issue.
-  Source: `email INBOX:946` 
+  Source: `email INBOX:946`
 - **#w-20261216-e267 bug | closed | normal:** No response on COM7; reporter address undeliverable
   Windows 1.0.94: one 8-byte command, no answer. Reply-To domain has no mail server, so no reply possible.
   Source: `email` mailbox:UID 1484
@@ -1680,7 +1734,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1721
 - **#w-20261224-ba01 new_driver | released | normal:** Retevis H777D support request
   Requested in a YouTube comment on the NewChirp channel. Not in the pinned CHIRP catalog (H777, H777 Plus, H777S, H777H are). Need the radio's label/frequency range and Retevis's H777D CPS to check whether it matches an existing H777-family protocol.
-  Source: `youtube` 
+  Source: `youtube`
 
 ### HA1G
 
@@ -1714,7 +1768,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261208-92ce bug | investigating | normal:** Channels show ERROR! after a write; settings write refused (Radio Mode mismatch)
   Windows 1.0.90: radio identifies in US GMRS mode (ident byte 0x10), the tab image is wide-band mode 0; MURS and 2 m channels written to a GMRS-mode radio. User-side radio mode.
-  Source: `mailbox:UID 1357` 
+  Source: `mailbox:UID 1357`
 
 ### RA79
 
@@ -1738,7 +1792,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1380
 - **#w-20261223-434a bug | fix_committed | high:** Session stops at the V1.08 E6 baud frame; single-shot identify
   UIDs 1668/1669/1674. RA89 never answers E6 (Retevis CPS V1.4.7, CHIRP and Web Programmer skip it). Driver drops E6, retries identify 6x like the CPS, aligns replies on FE FE EF EE, always sends E5 on failure, retries unanswered reads; writes never resent.
-  Source: `mailbox:UID 1669` 
+  Source: `mailbox:UID 1669`
 - **#64 maintenance | experimental | normal:** Current driver status
   Transport: OEM addressed blocks, 57,600 8N1, DTR/RTS on. Read: 200 channels + core settings. Write: Yes, offline-tested. Settings: Core settings and startup text. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:88
@@ -1888,7 +1942,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `mail` mailbox UID 1600
 - **#w-20261124-dfcb new_driver | hardware_tested | normal:** TD-H9 identity TDH9 is unsupported
   macOS 1.0.70 with TD-H8 G4 selected: PVOJH\x1c\x14 -> 06, 02 -> 'TDH9\xff\xff\xffN', then 'Unsupported model'. ODMaster 2.6.4 IndexFragment reads TD-H9 with H8ReadUtil (same as TD-H8/TD-H3); its per-model map comes from the public readProtocol service (not bundled). Next: fetch the TD-H9 read/write templates and compare with the G4 map.
-  Source: `email INBOX:949` 
+  Source: `email INBOX:949`
 
 ### TD-H9-GMRS
 
@@ -2016,7 +2070,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261208-d92f bug | awaiting_user | normal:** Read: Failed to read full block (67!=68)
   Windows 1.0.90 COM7, upstream CHIRP wouxun.py: identify and transfer mode OK, then one block came a byte short. Speaker-line cable; volume/quiet channel advice as for the KG-UV9D Plus.
-  Source: `mailbox:UID 1361` 
+  Source: `mailbox:UID 1361`
 
 ### KG-905G Plus
 
@@ -2155,7 +2209,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` INBOX:937, INBOX:938 <c86ed89e-048b-0454-48f6-ce6ff79ee70f@newchirp.net>
 - **#w-20261223-2f6c bug | fix_committed | normal:** Squelch type and tuning step tables wrong for FT-70D
   Owner report: tone modes and steps mismatched the radio. 12-entry TMODES with Cross/TSQL-R; STEPS from CHIRP master (8.33, 9 kHz); unknown raw values preserved.
-  Source: `mailbox:UID 1657` 
+  Source: `mailbox:UID 1657`
 - **#w-20261123-2df0 enhancement | fix_committed | normal:** Offer to shorten names longer than the radio allows
   VX-7 channels (8-char names) imported into an FT-70D (6-char) block writing until ~100 names are edited by hand. Added a 'Shorten N names to X' action on the attention banner with a preview, duplicate warning and one-step undo.
   Source: `email` INBOX:939
@@ -2164,7 +2218,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261226-a1f8 bug | fix_committed | normal:** FT-817ND instructions leave out Clone mode
   Reads work, but the instructions are incomplete: the radio needs Clone mode (both MODE keys at power-on, then [A]). Desktop showed the steps with raw &lt; and &gt;; the Web Programmer and Android showed none, and the web page waited only 4 s for [A] and read back automatically after a write, which needs Clone mode again.
-  Source: `youtube` 
+  Source: `youtube`
 
 ### FT-857/897
 
@@ -2176,7 +2230,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261207-e642 bug | released | normal:** Live write stops at a receive-only (462.6625 MHz) or 60 m (5.3465 MHz) channel
   1.0.89 macOS: write stopped with 'Frequency 462.662500 is out of supported ranges 1.8-54MHz, 144-148MHz, 430-450MHz', then after a memory clear and full reset with 'Unable to find a supported tuning step for 5.346500'. The driver allowed only transmit bands and CHIRP's step check; one bad channel stopped the whole write.
-  Source: `mailbox UIDs 1316, 1317, 1319` 
+  Source: `mailbox UIDs 1316, 1317, 1319`
 - **#w-20261210-c528 bug | awaiting_user | normal:** Writes report complete but owner sees nothing on the radio; tab reopen fails
   macOS 1.0.92: three 21-channel writes completed and verified; the next read returned them at memories 2-22. Tab reopen failed ('NoneType' object has no attribute 'timeout'); snapshot held CSVRadio's sample channel 0.
   Source: `email` mailbox:UID 1395
@@ -2194,7 +2248,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1262
 - **#w-20261208-362f bug | fix_committed | normal:** Read stops on a DATA-USB channel: mode not in CHIRP's list
   Windows 1.0.90 COM9: get_memory set Memory.mode to 'DATA-USB', which CHIRP rejects; any CW/RTTY/DATA/C4FM channel did the same.
-  Source: `mailbox:UID 1355` 
+  Source: `mailbox:UID 1355`
 - **#w-20261210-ad2b bug | awaiting_user | normal:** Write stops after 3-7 memories
   Same owner as UID 1355: a write of all memories stops after the third to seventh memory. No error text or trace yet; asked for the error report to see whether an SPR read, SPW ack or bitmap update times out.
   Source: `email` mailbox:UID 1377
@@ -2259,7 +2313,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261207-9f6f bug | released | normal:** Write stops: 'Channel 53 can be in only one banks'
   1.0.89 macOS, write of a saved image (615 channels, banks changed). The image read from the radio has 27 channels in a band bank and a favourites bank (TRIAD); CHIRP's VX3BankModel is single-bank, so the bridge refused the radio's own layout. Image SHA-256 6e5d9c4a8aacfbbc9e0ef600344754af164d716a270ad5a94274507f8629e570.
-  Source: `mailbox UID 1321` 
+  Source: `mailbox UID 1321`
 
 ### VX-5
 

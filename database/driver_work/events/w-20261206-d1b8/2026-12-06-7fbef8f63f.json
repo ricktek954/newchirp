@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-06 19:46:37",
+  "details": "Published DEB, RPM, AppImage, and Pacman packages from source commit 4532eb7f7. Since 1.0.89 this release restores the last session tabs at startup, warns before quitting with unsaved tabs, and paces and retries the TH-9800 handshake and block ACK as TYT CPS does. It also carries the IC-41S write-capture implementation while keeping that write path disabled. Verification: flutter analyze passed; all 291 Flutter tests passed with the bundled Python 3.13 runtime; 831 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 669 models across 76 vendors with zero problems and preserved all 82 NewChirp IDs; all four packages embed version 1.0.90 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.90. Package SHA-256 values: ebe6515ff3f0f77edba87c43b0e295c0e54d40ff4c7e984ff353a68fff86df46, 993eff8344c1b6b28615c246088c73332f4898f70bebeab6b946170af0d0d3ee, 1f53849f5c3133e62a255a72d2113189a464c65ad9bac27ae4c8e2f698d7a6ce, and c67a037a6e1b693ee96119440b6ebfde47b6c305d2c0eaa73ad7207476d9a9aa.",
+  "event_type": "created",
+  "external_ref": "desktop:4532eb7f7",
+  "item": "w-20261206-d1b8",
+  "occurred_at": "2026-12-06",
+  "summary": "Linux 1.0.90 published"
+}

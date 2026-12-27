@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-09 17:14:14",
+  "details": "Published DEB, RPM, AppImage, and Pacman packages from source commit 573e9f723. Since 1.0.92 this release carries the IC-41S identify handling, Yaesu FT-991A mode fixes, Baofeng 5RH Pro handshake handling, and Kenwood TK-863G block retries, plus the related Web Programmer deployment. Verification: flutter analyze passed; a full serial Flutter run passed all 291 tests with the bundled Python 3.13 runtime after one confirmed parallel-only CPS2 timing flake passed in isolation; 849 bundled Python tests passed with two fixture-dependent skips; the Ubuntu 20.04 ABI check passed with maximum GLIBC 2.18; the bundle-driver gate loaded 669 models across 76 vendors with zero problems and preserved all 82 NewChirp IDs; all four packages embed version 1.0.93 and CHIRP f28d9202, keep NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and AppImage host Wayland/X11 launches passed; local, server, and public SHA-256 values match; production environment secrets passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.93. Package SHA-256 values: 37888b3688ca76fa9ccf140c50fd246382de15d43e957ae4127ec720f8eca5c2, a3d8de94703277864bbf41f4db9fa5941cb25c0dd965a097b5517915a15094b9, 5d9bb6ef88f0d308de7d36d8da6c80dfdcebdec52c7a28540c38b1ecce8d61ad, and 1e525d808d72588e572c062c6d04509ca10ba12124f5d377891fa1932d0890df.",
+  "event_type": "created",
+  "external_ref": "desktop:573e9f723",
+  "item": "w-20261209-dba4",
+  "occurred_at": "2026-12-09",
+  "summary": "Linux 1.0.93 published"
+}

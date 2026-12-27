@@ -11,7 +11,7 @@ tags:
   - "domain:channel_library_image_bar.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-10T14:50:54Z"
+timestamp: "2026-12-13T10:50:25Z"
 concept_id: widgets/channel_library_image_bar/ChannelLibraryImageBar
 language: dart
 ---

@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-20
+Last updated: 2026-12-26
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,6 +8,386 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.105` is live from source commit `f7f35085b`. Since `1.0.104`,
+  it adds the experimental Baofeng DM-32UV (WaveX 1.7/1.8) channel and zone
+  driver, offline-tested only (`w-20261226-a806`), with bridge, model-picker,
+  and stock DM-32UV no-answer guidance updates. Verification: analyzer clean;
+  all 325 Flutter tests passed in a full serial run in the Ubuntu 20.04
+  release environment with the bundled Python 3.13 runtime; 1324 bundled
+  Python tests passed with six fixture-dependent skips; Ubuntu 20.04 ABI
+  maximum GLIBC `2.18`; the bundle-driver gate loaded 692 models across 77
+  vendors with zero problems and preserved all 103 NewChirp IDs; all four
+  packages embed version `1.0.105` and build `105`, CHIRP `f28d9202`, Python
+  `3.13.15`, `libusb-1.0.so.0`, and 111 driver modules in the dedicated
+  folder, with no NewChirp modules under `chirp/drivers`, no bytecode caches,
+  and no GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke
+  tests passed; local, server, and public SHA-256 values matched; production
+  secrets checks passed before and after upload; all public downloads returned
+  HTTP 200; and the Linux platform manifest reports `1.0.105`. Package
+  SHA-256 values:
+  `05cc54693fbd069cba1d36dadaa455dbc244f34a32835a4a5b4487cc3cc5b670`,
+  `0ddad953ead3a76d5bb7a503273b3fac35dfdf5a69355256b07e41e427ae333d`,
+  `adb2ce792b0e24ed3a4f2162ffdecff97daa9a565511dc3302b1bc262779f490`,
+  and `e5b7265aebd69b19fa51a4ca8ab4ab409961fef2413f486f1c9ef2055a7be065`.
+- Linux `1.0.104` is live from source commit `cb2dadc22`. Since `1.0.103`,
+  writes to live radios with zones (IC-9700 bands) no longer put the old
+  channels back while reporting success (`w-20261226-f868`); new experimental
+  Icom IC-7110 CI-V driver, simulator-tested only (`w-20261226-4267`).
+  Verification: analyzer clean; all 325 Flutter tests passed in a full serial
+  run with the bundled Python 3.13 runtime; 1300 bundled Python tests passed
+  with six fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`;
+  the bundle-driver gate loaded 691 models across 77 vendors with zero
+  problems and preserved all 102 NewChirp IDs; all four packages embed version
+  `1.0.104` and CHIRP `f28d9202`, contain Python `3.13.15`,
+  `libusb-1.0.so.0`, 110 driver modules in the dedicated folder, no NewChirp
+  modules under `chirp/drivers`, no bytecode caches, and no GLVND/EGL/GLES
+  loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests passed; local,
+  server, and public SHA-256 values matched; production secrets passed before
+  and after upload; all public downloads returned HTTP 200; and the Linux
+  platform manifest reports `1.0.104`. Package SHA-256 values:
+  `f6b9749657266f1a8787c14b71028b94a741debf470de1f9393ba2f708672f49`,
+  `7e1919a98d4a1b253302ae63a1e1abccaa80eec66ba5d1f794c36b20a2995017`,
+  `42a23b7035c45373bba28504074de127a95e2c60d6f779c6fd3360f12f434f82`,
+  and `7c35f4d3b137762ba9b9997bf53a3e92b9026fabab2bfc9fd9d5956a46b66827`.
+- Linux `1.0.103` is live from source commit `6af2de61a`. Since `1.0.102`,
+  saving a channel into a deleted slot no longer leaves a blank or randomly
+  shown duplicate row (UV-82, UIDs 1729/1739); the fixed banks/zones footer
+  names the selected zone's channel range (GM-30 Plus, UID 1740).
+  Verification: analyzer clean; all 325 Flutter tests passed in a full serial
+  run with the bundled Python 3.13 runtime; 1282 bundled Python tests passed
+  with six fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`;
+  the bundle-driver gate loaded 690 models across 77 vendors with zero
+  problems and preserved all 101 NewChirp IDs; all four packages embed version
+  `1.0.103` and CHIRP `f28d9202`, contain Python `3.13.15`,
+  `libusb-1.0.so.0`, 109 driver modules in the dedicated folder, no NewChirp
+  modules under `chirp/drivers`, no bytecode caches, and no GLVND/EGL/GLES
+  loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests passed; local,
+  server, and public SHA-256 values matched; production secrets passed before
+  and after upload; all public downloads returned HTTP 200; and the Linux
+  platform manifest reports `1.0.103`. Package SHA-256 values:
+  `32ab6640e0819f907c78f9f42bada8b1a3078f7fb8d201251779cf391eafe9bc`,
+  `c7d6ed3ecf1b547809420a2fb8e2c0fca73a4b6c1d3bf289cf72087ed158c64d`,
+  `19627cae263919b93039dbc5ad5caf47a28bde94fde77b3b3d91441aea04bc18`,
+  and `8b4233e70d361c86047a6e36216b04d1406277f3c919aa6961d55dbb60f7b000`.
+- Linux `1.0.102` is live from source commit `70baaf599`. Since `1.0.101`
+  it adds the read-only Radtel RT-1000 Pro driver from CPS V1.09; explicit
+  2.5/6.25/12.5 kHz steps for Retevis H777D and ten other NewChirp drivers
+  that fell back to CHIRP's 5 kHz+ default (K67 Pro: 12.5 kHz only); GA-510
+  V2 names up to 10 characters; and an MD-UV380 DFU message that explains
+  the USB cable when a COM port was chosen. Verification: analyzer clean;
+  all 322 Flutter tests passed in a full serial run with the bundled Python
+  3.13 runtime; 1282 bundled Python tests passed with six fixture-dependent
+  skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the bundle-driver gate loaded
+  690 models across 77 vendors with zero problems and preserved all 101
+  NewChirp IDs; all four packages embed version `1.0.102` and CHIRP
+  `f28d9202`, contain Python `3.13.15`, `libusb-1.0.so.0`, 109 driver modules
+  in the dedicated folder, no NewChirp modules under `chirp/drivers`, no
+  bytecode caches, and no GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and
+  AppImage Xvfb smoke tests passed; local, server, and public SHA-256 values
+  matched; production secrets passed before and after upload; all public
+  downloads returned HTTP 200; and the Linux platform manifest reports
+  `1.0.102`. Package SHA-256 values:
+  `4d59bda357493f9d4546a7b658757790ad67ae3251f168f7e672f494c6056c1b`,
+  `c2d3ada5ef4f50b612e8b86190ad761039364eea924a7a3715fbcbf3499d4448`,
+  `92cc60bf0cbf2b590d2dc36311e34c3f42b749b813b4342b43d8f760c220cf37`,
+  and `0555fdea34f923fc9fb4c7952cc7e92ab140ebcd92ac18da937adb2e26fa3e27`.
+- Linux `1.0.101` is live from source commit `46487997e`. Since `1.0.100`
+  it adds the Open UV-5R Mini firmware profile (hardware-confirmed on the
+  maintainer's radio); graduates the Abbree AR-8118 after owner hardware
+  confirmation (UID 1688); adds the experimental Retevis H777D / H777D PMR;
+  drops trailing spaces from Ferrite names; makes GA-510 V2 scan the page
+  range the radio reports and relocate a missing block on write; and adds the
+  read-only Zastone D500. Verification: analyzer clean; all 322 Flutter tests
+  passed in a full serial run with the bundled Python 3.13 runtime; 1269
+  bundled Python tests passed with six fixture-dependent skips; Ubuntu 20.04
+  ABI maximum GLIBC `2.18`; the bundle-driver gate loaded 689 models across
+  77 vendors with zero problems and preserved all 100 NewChirp IDs; all four
+  packages embed version `1.0.101` and CHIRP `f28d9202`, contain Python
+  `3.13.15`, `libusb-1.0.so.0`, 108 driver modules in the dedicated folder,
+  no NewChirp modules under `chirp/drivers`, no bytecode caches, and no
+  GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests
+  passed; local, server, and public SHA-256 values matched; production
+  secrets passed before and after upload; all public downloads returned HTTP
+  200; and the Linux platform manifest reports `1.0.101`. Package SHA-256
+  values:
+  `6566877e05d058dd30844d16fb99a5c4821710cb23a20557abee75c0c25a0311`,
+  `07ad7bc079d7c7614709576a34fd343ed3c2ee189778c83ca331fdc4ca0a5b7b`,
+  `c2a31d79c32592e0424a559ebfac8a5e04a4cba08fc9ec5a47692b825ee4c95d`,
+  and `6ba0481b65f0b6b36a3c79c10674eb6aa2c7f8caf6b48013d901e1aee779f72c`.
+- Linux `1.0.100` is live from source commit `f5699c728`. Since `1.0.99`
+  it adds the experimental TYT TH-8600 driver; channel sorting by name or
+  frequency; IC-41S scan groups, UV-K10 Pro 6.25 kHz, and NFM defaults for
+  new channels; TK-x80 invalid-table write refusal; repeater-name shortening;
+  official AnyTone AT-778UV/AT-779UV variant names; and the shared `1.0.100`
+  version bump. Verification: analyzer clean; all 318 Flutter tests passed in
+  a full serial run with the bundled Python 3.13 runtime; 1232 bundled Python
+  tests passed with five fixture-dependent skips; Ubuntu 20.04 ABI maximum
+  GLIBC `2.18`; the bundle-driver gate loaded 685 models across 77 vendors
+  with zero problems and preserved all 96 NewChirp IDs; all four packages
+  embed version `1.0.100` and CHIRP `f28d9202`, contain Python `3.13.15`,
+  `libusb-1.0.so.0`, 106 driver modules in the dedicated folder, no NewChirp
+  modules under `chirp/drivers`, no bytecode caches, and no GLVND/EGL/GLES
+  loaders; DEB, RPM, and AppImage Xvfb smoke tests and AppImage host launches
+  under Wayland and X11 passed; local, server, and public SHA-256 values
+  matched; production secrets passed before and after upload; all public
+  downloads returned HTTP 200; and the Linux platform manifest reports
+  `1.0.100`. Package SHA-256 values:
+  `1d046be63cf15b048afd4c4fbcdb5cbfeb3f047a7c441ae832fa6687233ed3b9`,
+  `abe05d7f9f405f3b5f204b3459dff8fcc801f0ec2d40b5b74456bc2de62562b4`,
+  `40dc7774c74e579ee541ace3cef7fae4b042875ba376c63cb95cb0febaeda825`,
+  and `dd752e5d35faff931b8b0349af1ca743d14f7c1ccc9b090250b191b93c1e18f6`.
+- Linux `1.0.99` is live from source commit `17d49a380`. Since `1.0.98`
+  it re-reads IC-7100 cut-off memory records instead of using them for
+  writes, reads RT-950 Pro channels back after a stock write, and handles
+  Moonraker Metis first write blocks that begin with `06`, accepting `05`
+  then `06`. Verification: analyzer clean; all 308 Flutter tests passed in a
+  full serial run with the bundled Python 3.13 runtime; 1161 bundled Python
+  tests passed with five fixture-dependent skips; Ubuntu 20.04 ABI maximum
+  GLIBC `2.18`; the bundle-driver gate loaded 681 models across 77 vendors
+  with zero problems and preserved all 93 NewChirp IDs; all four packages
+  embed version `1.0.99` and CHIRP `f28d9202`, contain Python `3.13.15`,
+  `libusb-1.0.so.0`, 102 driver modules in the dedicated folder, no NewChirp
+  modules under `chirp/drivers`, and no GLVND/EGL/GLES loaders; DEB, RPM,
+  and AppImage Xvfb smoke tests and AppImage host launches under Wayland and
+  X11 passed; local, server, and public SHA-256 values matched; production
+  secrets passed before and after upload; all public downloads returned HTTP
+  200; and the Linux platform manifest reports `1.0.99`. Package SHA-256
+  values:
+  `3fd6bce827ed2685ec9e72f0e07630f19b00b594ab02ff54ddf2b6e2336cc9f5`,
+  `7035e586c76c305550a2d07ad078448b381c0998d36352130a56912c20d49447`,
+  `676b5c5f627fdb3ce94a8b05ff34c7cfc9ca50d6d22c1047015a0b439a0f929f`,
+  and `8aa4200cff6657e8d00e39cf46c83ce3f23a1a12d53b906f3963dab6a7a38627`.
+- Linux `1.0.98` is live from source commit `47efc2bb4`. Since `1.0.97`
+  it adds the experimental Hiroyasu CQ-7373 read/write driver, inline
+  channel-field editing from the channel table, Retevis MA1 A9305B
+  scan-list editing, BTECH UV-PRO channel numbering 1-30, and the Baofeng
+  UV-25 Plus profile; prevents IC-41S transmit on UHF CB 22/23 and 61-63;
+  names reported TD-H8/TD-H9 G4 variants; explains UV-17 family held-low
+  handshakes; refuses folders and document packages when opening channel
+  files; starts Paste at the first row of a selected block; improves
+  DM-32UV, AnyTone 778UV, nicFW950, and wrong-model error messages; and
+  graduates RT97L GMRS out of Experimental. Verification: analyzer clean;
+  all 308 Flutter tests passed in a full serial run with the bundled Python
+  3.13 runtime; 1155 bundled Python tests passed with five fixture-dependent
+  skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the bundle-driver gate loaded
+  681 models across 77 vendors with zero problems and preserved all 93
+  NewChirp IDs; all four packages embed version `1.0.98` and CHIRP
+  `f28d9202`, contain Python `3.13.15`, `libusb-1.0.so.0`, 102 driver
+  modules in the dedicated folder, no NewChirp modules under
+  `chirp/drivers`, and no GLVND/EGL/GLES loaders; DEB, RPM, and AppImage
+  Xvfb smoke tests and AppImage host launches under Wayland and X11 passed;
+  local, server, and public SHA-256 values matched; production secrets
+  passed before and after upload; all public downloads returned HTTP 200;
+  and the Linux platform manifest reports `1.0.98`. Package SHA-256 values:
+  `3d31dadb10c21cbff40993f2b336671b65399d6e5657b69bfdfa77b3e06ea102`,
+  `1ae8bd230cf64139a532e6d85dfeb6291062f2ffaedf2f5c599567d2d53770c2`,
+  `665eaf682c8ce1b3c089dc5206037de5afa0d465d2cc4aa5676932646e39f8b4`,
+  and `97e1bb114de13eeca574aa659e72f5cec22b475e828d83ad2c297782075aa6d3`.
+- Linux `1.0.97` is live from source commit `8afa979b9`. Since `1.0.96`
+  it adds experimental writes for Abbree AR-8118, Baofeng UV-32 WaveX 9.0,
+  Quansheng UV-K5 F4HWN v4.x and UV-K10 Pro, KSUN UV-K60 Plus, Moonraker
+  Metis, AnyTone AT-D168UV, RT-950, IC-41S, and RT97L GMRS; read-only
+  drivers for Ailunce HD2, Icom ID-5200, and Retevis NR40; Kenwood
+  TK-350/TK-359 DQT tones, add/delete, rename, and TX-off; IC-7200
+  named-channel verification and split-mode TX matching; FTX-1
+  undefined-mode handling; TK-863G KPG-76D block reads and CSV power
+  matching; TH-9800, TD-H3, UV-32, and CSV fixes; Linux display-backend
+  selection; bundled Ubuntu 20.04 libusb-1.0; and an RPM packaging fix that
+  preserves the pre-stripped bundled Python runtime. Verification: analyzer
+  clean; all 300 Flutter tests passed in a full serial run with the bundled
+  Python 3.13 runtime; 1107 bundled Python tests passed with five
+  fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the
+  bundle-driver gate loaded 679 models across 77 vendors with zero problems
+  and preserved all 91 NewChirp IDs; all four packages embed version `1.0.97`
+  and CHIRP `f28d9202`, contain Python `3.13.15`, `libusb-1.0.so.0`, 100
+  driver modules in the dedicated folder, no NewChirp modules under
+  `chirp/drivers`, and no GLVND/EGL/GLES loaders; DEB, RPM, and AppImage
+  Xvfb smoke tests and AppImage host launches under Wayland and X11 passed;
+  local, server, and public SHA-256 values matched; production secrets
+  passed before and after upload; all public downloads returned HTTP 200;
+  and the Linux platform manifest reports `1.0.97`. Package SHA-256 values:
+  `8333e5834f39922e02812ce6f83b5d45baedf5a9fff2b127df12955c8fc4015d`,
+  `0e1cf705aaeef04192127bf74e7cbe3bd32cb6e3fecd48a925e4d164d59cccd3`,
+  `b58098e76f2f0f63eac391b325647c76e2c949d135b0b3124b4b00652018c618`,
+  and `65114110dfbb52a0e997ec3af7ffea75763c6ccb1f79fda44c561f5ef99efcc2`.
+- Linux `1.0.96` is live from source commit `06206a534`. Since `1.0.95`
+  it stops FTX-1 writes from copying the VFO into memories with AM, preserves
+  every radio mode code and reports tone mismatches without stopping the
+  write, masks the UV-PRO firmware 0.9.6 radio-set flag in read-back checks,
+  auto-dismisses the write-done snack bar, and orders Quick write backup
+  pruning by filename timestamp. Verification: analyzer clean; all 298
+  Flutter tests passed in a full serial run with the bundled Python 3.13
+  runtime; 914 bundled Python tests passed with four fixture-dependent skips;
+  Ubuntu 20.04 ABI maximum GLIBC `2.18`; the bundle-driver gate loaded 670
+  models across 76 vendors with zero problems and preserved all 84 NewChirp
+  IDs; all four packages embed version `1.0.96` and CHIRP `f28d9202`, keep
+  NewChirp drivers in the dedicated folder, and omit GLVND/EGL/GLES loaders;
+  DEB and AppImage Xvfb smoke tests and AppImage host launches under Wayland
+  and X11 passed; local, server, and public SHA-256 values matched;
+  production secrets passed before and after upload; all public downloads
+  returned HTTP 200; and the Linux platform manifest reports `1.0.96`.
+  Package SHA-256 values:
+  `daaf5c8cd1870da77ca84215e688840bb45ffc5661ab00637cefe7912f3fbe4c`,
+  `5df781abb4ac2c27b34a75115d39588b8fa11ea707500c02115f4cc93a27ecc8`,
+  `0d405d29784676d8c51e44847e1d1bc4096c5dfd7793c11dc743804961512870`,
+  and `3897e44f47e3389b69605adf89742f94aad802516e78d685bee9a04969c48936`.
+- Linux `1.0.95` is live from source commit `f4e9153a8`. Since `1.0.94`
+  it adds the experimental Retevis RA89R driver; UV-PRO firmware 0.9.6
+  writes and live-snapshot reopening; FTX-1 AM-stored tones; Wouxun KG-UV8D
+  CPS tone storage; GA-510 V2 FF identity follow-up; RT-880G write ACK
+  pacing; AnyTone 5888UV all-FF empty slots; IC-41S 12.5 kHz channels;
+  TD-H9 variant messaging; hidden macOS Bluetooth ports; compatibility
+  checks that exclude flagged channels from uploads while preserving unsaved
+  edits; and website catalog coverage validation. Verification: analyzer
+  clean; all 298 Flutter tests in a full serial run with the bundled Python
+  3.13 runtime; 909 bundled Python tests with four fixture-dependent skips;
+  Ubuntu 20.04 ABI maximum GLIBC `2.18`; the bundle-driver gate loaded 670
+  models across 76 vendors with zero problems and preserved all 84 NewChirp
+  IDs; every package embeds version `1.0.95` and CHIRP `f28d9202`, keeps
+  NewChirp drivers in the dedicated folder, and omits GLVND/EGL/GLES
+  loaders; DEB and AppImage Xvfb smoke tests and AppImage host launches under
+  Wayland and X11 passed; local, server, and public hashes matched;
+  production secrets passed before and after upload; all public downloads
+  returned HTTP 200; and the Linux platform manifest reports `1.0.95`.
+  Package SHA-256 values:
+  `7e84c532e16e906e4b2c1122724122b350a0ce5b95c4826bd27da23249ccd886`,
+  `89fb43962f1ea1dce8997deae07f95614742f7c4d16026bc91bb9bace99f56fb`,
+  `e2a1e8e83d75bc54421ace05ef03ed95699030d11bf7876ffd771a9439876052`,
+  and `ce670dec96b03b2e3c5755c90656a998461142a9d39dde2a87475ac906eeb7ec`.
+- Linux `1.0.94` is live from source commit `10315c1b9`. Since `1.0.93`
+  it enables UV-PRO writes on firmware 0.9.6, permits reopening live-radio
+  snapshots, preserves the DM-32UV TX-admit interpretation for mixed channel
+  values, uses the KG-935G one-second read timeout, writes IC-7410 channels
+  with an empty template memory, and adds the Baofeng 5RH Pro display-dark
+  guidance plus the UV-17 Web Programmer split-tone fix. Verification:
+  analyzer clean; all 291 Flutter tests in a full serial run with the bundled
+  Python 3.13 runtime; 862 bundled Python tests with two fixture-dependent
+  skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the bundle-driver gate loaded
+  669 models across 76 vendors with zero problems and preserved all 82
+  NewChirp IDs; every package embeds version `1.0.94` and CHIRP `f28d9202`,
+  keeps NewChirp drivers in the dedicated folder, and omits GLVND/EGL/GLES
+  loaders; DEB and AppImage Xvfb smoke tests and AppImage host launches under
+  Wayland and X11 passed; local, server, and public hashes matched;
+  production secrets passed before and after upload; all public downloads
+  returned HTTP 200; and the Linux platform manifest reports `1.0.94`.
+  Package SHA-256 values:
+  `aca12d0f64ee7021b4beb7bc651b844c4363f806681520cdb8442c4f81abfe5a`,
+  `36c4146522a137cef9b4dd2473eeb68b11733d3e7aef151631bed5e1db41b0ed`,
+  `4d7ffa0bd4b1388abe39d5cf612fa4934dda54e88220bf6c9818fbffe90c23b9`,
+  and `e563afaae7bc087c5ee11086027cb2be12bd9b4140bb178fe0f3badb0b80618f`.
+- Linux `1.0.93` is live from source commit `573e9f723`. Since `1.0.92`
+  it adds IC-41S identify handling, Yaesu FT-991A mode fixes, Baofeng 5RH
+  Pro handshake handling, Kenwood TK-863G block retries, and the related Web
+  Programmer deployment. Verification: analyzer clean; the full serial
+  Flutter run passed all 291 tests with the bundled Python 3.13 runtime
+  after one parallel-only CPS2 timing flake passed in isolation; 849 bundled
+  Python tests with two fixture-dependent skips; Ubuntu 20.04 ABI maximum
+  GLIBC `2.18`; the bundle-driver gate loaded 669 models across 76 vendors
+  with zero problems and preserved all 82 NewChirp IDs; every package embeds
+  version `1.0.93` and CHIRP `f28d9202`, keeps NewChirp drivers in the
+  dedicated folder, and omits GLVND/EGL/GLES loaders; DEB and AppImage Xvfb
+  smoke tests and AppImage host launches under Wayland and X11 passed; local,
+  server, and public hashes matched; production secrets passed before and
+  after upload; all public downloads returned HTTP 200; and the Linux
+  platform manifest reports `1.0.93`. Package SHA-256 values:
+  `37888b3688ca76fa9ccf140c50fd246382de15d43e957ae4127ec720f8eca5c2`,
+  `a3d8de94703277864bbf41f4db9fa5941cb25c0dd965a097b5517915a15094b9`,
+  `5d9bb6ef88f0d308de7d36d8da6c80dfdcebdec52c7a28540c38b1ecce8d61ad`,
+  and `1e525d808d72588e572c062c6d04509ca10ba12124f5d377891fa1932d0890df`.
+- Linux `1.0.92` is live from source commit `f3510b59a`. Since `1.0.91`
+  it fixes FT-991 receive ranges, decodes VX-3 channels across multiple
+  banks, and handles stale input during the 778UV handshake. Verification:
+  analyzer clean; all 291 Flutter tests with the bundled Python 3.13 runtime;
+  840 bundled Python tests with two fixture-dependent skips; Ubuntu 20.04
+  ABI maximum GLIBC `2.18`; the bundle-driver gate loaded 669 models across
+  76 vendors with zero problems and preserved all 82 NewChirp IDs; every
+  package embeds version `1.0.92` and CHIRP `f28d9202`, keeps NewChirp
+  drivers in the dedicated folder, and omits GLVND/EGL/GLES loaders; DEB and
+  AppImage Xvfb smoke tests and AppImage host launches under Wayland and X11
+  passed; local, server, and public hashes matched; production secrets
+  passed before and after upload; all public downloads returned HTTP 200;
+  and the Linux platform manifest reports `1.0.92`. Package SHA-256 values:
+  `60b832270cd4346f7dd1ff96b289a64fb383812fc03c9ce13d53a01d3983f9f3`,
+  `a928feed27f99c94bbe0e2205d7cad69fe4f3f24b842d13756f7fdfafb7eb6bc`,
+  `06f7ebaf8468350f8e1c79a2894bb3924bfc41b74a2a15837d52d51e455b4d10`,
+  and `8b8be79480aa30a639dffab58d04299a33419300da608bb7a9b3750b48263875`.
+- Linux `1.0.91` is live from source commit `06575bef1`. Since `1.0.90`
+  it keeps an FTX-1 stored channel that the radio cannot erase and finishes
+  the write safely, and pins the Write settings bar below the radio-settings
+  list. Verification: analyzer clean; all 291 Flutter tests with the bundled
+  Python 3.13 runtime; 833 bundled Python tests with two fixture-dependent
+  skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the bundle-driver gate loaded
+  669 models across 76 vendors with zero problems and preserved all 82
+  NewChirp IDs; every package embeds version `1.0.91` and CHIRP `f28d9202`,
+  keeps NewChirp drivers in the dedicated folder, and omits GLVND/EGL/GLES
+  loaders; DEB and AppImage Xvfb smoke tests and AppImage host launches under
+  Wayland and X11 passed; local, server, and public hashes matched;
+  production secrets passed before and after upload; all public downloads
+  returned HTTP 200; and the Linux platform manifest reports `1.0.91`.
+  Package SHA-256 values:
+  `664049df6869e4c82fafd79fd81160f1ac55494c213dc944aee4d2cf99c44257`,
+  `af7613ee4f09a459fbf60a2d38779a068c11b1724e5bf52b1aad0e0aad19b15a`,
+  `a94df013445854889786dcad9587bae254cdfd18bfdbe1412423e741b275d536`,
+  and `d03dcc37e913618b7574b7bcc7a3b396a66b395fc4bdfb9e3ae659d8057b5225`.
+- Linux `1.0.90` is live from source commit `4532eb7f7`. Since `1.0.89`
+  it restores the last session's tabs at startup, warns before quitting with
+  unsaved tabs, and paces and retries the TH-9800 handshake and block ACK as
+  TYT's CPS does. It also carries the IC-41S write-capture implementation
+  while keeping that write path disabled. Verification: analyzer clean; all
+  291 Flutter tests with the bundled Python 3.13 runtime; 831 bundled Python
+  tests with two fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC
+  `2.18`; the bundle-driver gate loaded 669 models across 76 vendors with
+  zero problems and preserved all 82 NewChirp IDs; every package embeds
+  version `1.0.90` and CHIRP `f28d9202`, keeps NewChirp drivers in the
+  dedicated folder, and omits GLVND/EGL/GLES loaders; DEB and AppImage Xvfb
+  smoke tests and AppImage host launches under Wayland and X11 passed; local,
+  server, and public hashes matched; production secrets passed before and
+  after upload; all public downloads returned HTTP 200; and the Linux
+  platform manifest reports `1.0.90`. Package SHA-256 values:
+  `ebe6515ff3f0f77edba87c43b0e295c0e54d40ff4c7e984ff353a68fff86df46`,
+  `993eff8344c1b6b28615c246088c73332f4898f70bebeab6b946170af0d0d3ee`,
+  `1f53849f5c3133e62a255a72d2113189a464c65ad9bac27ae4c8e2f698d7a6ce`,
+  and `c67a037a6e1b693ee96119440b6ebfde47b6c305d2c0eaa73ad7207476d9a9aa`.
+- Linux `1.0.89` is live from source commit `60c9e8b62`. Since `1.0.88`
+  it adds the BTECH UV-PRO Bluetooth request retry, verifies live channel
+  writes by reading them back, shows erased AnyTone 778UV in-use records as
+  empty, reads the IC-41S `0x1980`-byte clone safely as read-only, keeps
+  channel comments in a separate zone, adds Yaesu FT-991 non-A CAT
+  read/write support, and imports CSV files with separate RX/TX frequency
+  and tone columns. Verification: analyzer clean; all 281 Flutter tests
+  with the bundled Python 3.13 runtime; 820 bundled Python tests with two
+  fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC `2.18`; the
+  bundle-driver gate loaded 669 models across 76 vendors with zero problems
+  and preserved all 82 NewChirp IDs; every package embeds version `1.0.89`
+  and CHIRP `f28d9202`, keeps NewChirp drivers in the dedicated folder, and
+  omits GLVND/EGL/GLES loaders; DEB and AppImage Xvfb smoke tests and
+  AppImage host launches under Wayland and X11 passed; local, server, and
+  public hashes matched; production secrets passed before and after upload;
+  all public downloads returned HTTP 200; and the Linux platform manifest
+  reports `1.0.89`. Package SHA-256 values:
+  `7bf726e9a91bf37c8a1258d40ba08a8f6949f2b3c12ca685fc1be72dc33df9f8`,
+  `5ef99ccbf9c67dda4547c69582542fabde17d7bc7ab51ee25d7b0e5cefcdf409`,
+  `aa00317133bbc2fa000674dd83d25baf56000d14ac387f6175def6fb68cf33fc`,
+  and `84242bbc1837260f96474db04c0a10c90d0dcc0b779486c55aa3353ede420f80`.
+- Linux `1.0.88` is live from source commit `3bfe09b81`. It carries the
+  fixes and report follow-ups since `1.0.87`, including Baofeng K67 Pro
+  table writes, the experimental read-only AnyTone AT-D168UV driver, MA1
+  A9305B skip recovery, IC-41S serial lines, GA-510 V2 ordering, FT-857 US
+  selection, and the Linux window-size clamp. Verification: analyzer clean;
+  all 275 Flutter tests with the bundled Python 3.13 runtime; 797 bundled
+  Python tests with two fixture-dependent skips; Ubuntu 20.04 ABI maximum
+  GLIBC `2.18`; the bundle-driver gate loaded 668 models across 76 vendors
+  with zero problems and preserved all 81 NewChirp IDs; every package
+  embeds version `1.0.88` and CHIRP `f28d9202`, keeps NewChirp drivers in
+  the dedicated folder, and omits GLVND/EGL/GLES loaders; DEB and AppImage
+  Xvfb smoke tests and AppImage host launches under Wayland and X11 passed;
+  local and server hashes matched; production secrets passed before and
+  after upload; all public downloads returned HTTP 200; and the Linux
+  platform manifest reports `1.0.88`. Package SHA-256 values:
+  `6ef51a85a6be7a13e7156d23af2e8b25ac774ba8b2924711ffc15c30320b2ba4`,
+  `a6789776648173ed834b30b0c3dca9da64d51e116d3002cc0d6c45a019de86fd`,
+  `ca343382760e7afaf29f816b5ccfc88d74503a5ea966a6043fa472dd3ba9bd0e`,
+  and `c72384bb5f3023c9cbade9cecc7923a1276672199713e27d6b102651c1b0c894`.
 - Windows `1.0.99` is live from source commit `b53ab1ee2`. The unsigned
   installer is `build/NewChirp-Installer-1.0.99.exe`, size `51,561,653` bytes,
   SHA-256
@@ -2748,6 +3128,24 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.105` artifact source commit: `f7f35085b`
+- Linux `1.0.104` artifact source commit: `cb2dadc22`
+- Linux `1.0.103` artifact source commit: `6af2de61a`
+- Linux `1.0.102` artifact source commit: `70baaf599`
+- Linux `1.0.101` artifact source commit: `46487997e`
+- Linux `1.0.100` artifact source commit: `f5699c728`
+- Linux `1.0.99` artifact source commit: `17d49a380`
+- Linux `1.0.98` artifact source commit: `47efc2bb4`
+- Linux `1.0.97` artifact source commit: `8afa979b9`
+- Linux `1.0.96` artifact source commit: `06206a534`
+- Linux `1.0.95` artifact source commit: `f4e9153a8`
+- Linux `1.0.94` artifact source commit: `10315c1b9`
+- Linux `1.0.93` artifact source commit: `573e9f723`
+- Linux `1.0.92` artifact source commit: `f3510b59a`
+- Linux `1.0.91` artifact source commit: `06575bef1`
+- Linux `1.0.90` artifact source commit: `4532eb7f7`
+- Linux `1.0.89` artifact source commit: `60c9e8b62`
+- Linux `1.0.88` artifact source commit: `3bfe09b81`
 - Linux `1.0.86` artifact source commit: `d5ef1d466`
 - Linux `1.0.85` artifact source commit: `8da66a319`
 - Linux `1.0.84` artifact source commit: `793351d6`
@@ -2768,8 +3166,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.99+99` (macOS `1.0.99`; Windows `1.0.99`;
-  Linux `1.0.98`)
+- Checked-out source version: `1.0.105+105` (macOS `1.0.105`; Windows
+  `1.0.104`; Linux `1.0.105`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -2783,9 +3181,9 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.99 |
-| Windows | 1.0.99 |
-| Linux | 1.0.98 |
+| macOS | 1.0.105 |
+| Windows | 1.0.104 |
+| Linux | 1.0.105 |
 
 Windows `1.0.99` artifact:
 
