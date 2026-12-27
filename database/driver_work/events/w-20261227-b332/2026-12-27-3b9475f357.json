@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 09:53:35",
+  "details": "NewChirp Mobile Android 1.0.40+44 (APK sha256 38eaaf657b33e482d47892d6617b0f38d89e72d2bcfb55b62ec15da552a05789, same signer as 1.0.39) on newchirp.net; /api/releases/mobile/latest reports 1.0.40 and the public download matches. Shows the CHIRP driver's own steps before a read or write, adds DM-32UV OpenDMR (112 overrides, 619 models counted in the emulator). No iOS build of this code.",
+  "event_type": "created",
+  "external_ref": "mobile:e7d4ac2",
+  "item": "w-20261227-b332",
+  "occurred_at": "2026-12-27",
+  "summary": "Android 1.0.40 published"
+}

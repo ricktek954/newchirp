@@ -298,6 +298,20 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.106` is uploaded from source commit `65cbd2fbe` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.105: new experimental Baofeng DM-32UV (OpenDMR
+  firmware) channel and zone driver, offline-tested only,
+  `docs/DM32_OPENDMR_PROTOCOL.md` (`w-20261226-e0cd`), named by the stock
+  DM-32UV no-answer error; CHIRP driver prompts show key names such as MODE
+  instead of raw `&lt;` codes, for example FT-817ND Clone mode
+  (`w-20261226-a1f8`). Verification: analyzer clean; 326 Flutter tests and
+  all Python test files passed on the same code before the version bump;
+  embedded `1.0.106` / `106`; `check_bundle_drivers.py -B` ok on arm64 and
+  x64 (104 NewChirp IDs, 77 vendors, 693 models); Gatekeeper accepted DMG
+  and app; notarization `55d2e174-226f-4bce-af22-16d822b31ad3`; local and
+  server SHA-256
+  `45df982e01259d67fc1c1abf704a7d3cd51b114d5d3699dc4aea6af04cf3f65b`.
 - macOS `1.0.105` is uploaded from source commit `f9873de06` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.104 (offline-tested only): new experimental Baofeng

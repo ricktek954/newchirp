@@ -1010,6 +1010,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261226-a2d8 release | released | normal:** Android 1.0.39 published (iOS 1.0.27 build 43 uploaded)
   NewChirp Mobile Android 1.0.39+43 (APK sha256 18715277fd17ee667d1404f272f7b403cdda4adf80af754b3b0956e282d6ff9b, same signer as 1.0.38) on newchirp.net; /api/releases/mobile/latest reports 1.0.39 and the public download matches. Desktop drivers through 2026-12-26 (111 overrides, 618 models, counted in the emulator), Open UV-5R Mini over Bluetooth, scan list fix, native UV-29 Pro, UV-25 Plus and read-only AR-152 Pro. iOS 1.0.27 build 43 from the same code uploaded to App Store Connect, not submitted for review.
   Source: `release` mobile:4ba4724
+- **#w-20261227-b332 release | released | normal:** Android 1.0.40 published
+  NewChirp Mobile Android 1.0.40+44 (APK sha256 38eaaf657b33e482d47892d6617b0f38d89e72d2bcfb55b62ec15da552a05789, same signer as 1.0.39) on newchirp.net; /api/releases/mobile/latest reports 1.0.40 and the public download matches. Shows the CHIRP driver's own steps before a read or write, adds DM-32UV OpenDMR (112 overrides, 619 models counted in the emulator). No iOS build of this code.
+  Source: `release` mobile:e7d4ac2
 
 ### Desktop
 
