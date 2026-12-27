@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 21:13:48",
+  "details": "The radio restarts when a session ends, so the browser's HIDDevice is dead and open() fails before the write or before the read-back. Separately, a deleted channel's leftover bytes caused a false read-back mismatch.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1798",
+  "item": "w-20261227-4e88",
+  "occurred_at": "2026-12-27",
+  "summary": "Web Programmer reads but cannot reopen the radio to write"
+}

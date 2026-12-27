@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 21:13:48",
+  "kind": "bug",
+  "manufacturer": "Abbree",
+  "model": "AR8118",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1798",
+  "status": "pending_validation",
+  "summary": "The radio restarts when a session ends, so the browser's HIDDevice is dead and open() fails before the write or before the read-back. Separately, a deleted channel's leftover bytes caused a false read-back mismatch.",
+  "title": "Web Programmer reads but cannot reopen the radio to write",
+  "uid": "w-20261227-4e88"
+}

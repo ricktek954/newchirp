@@ -20,6 +20,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-7de1 bug | pending_validation | high:** Write refused on radios with opened band limits
   macOS 1.0.105/1.0.106: read works (40 channels), write stops with 'This image has no AR-8118 settings from a radio read'. The radio stores 110-299.9999 and 300-590 MHz; the blank-image check only accepted 100-200 and 300-600 MHz.
   Source: `email` mailbox UID 1771, 1789
+- **#w-20261227-4e88 bug | pending_validation | normal:** Web Programmer reads but cannot reopen the radio to write
+  The radio restarts when a session ends, so the browser's HIDDevice is dead and open() fails before the write or before the read-back. Separately, a deleted channel's leftover bytes caused a false read-back mismatch.
+  Source: `email` mailbox UID 1798
 - **#w-20261223-cf1f enhancement | pending_validation | normal:** AR-8118 radio settings page
   Owner asked for a settings tab like the UV-5R's (UID 1655). Driver exposes channels only (has_settings False); settings live at 0xB000+ per docs/ABBREE_AR8118_PROTOCOL.md
   Source: `email` mailbox:UID-1655
