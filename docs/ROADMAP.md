@@ -86,8 +86,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179840079236.69357.7479384301569871539@newchirp.net`
 - **2026-12-27** Wouxun KG-905G (#w-20261227-4930, new_driver, experimental): Told the YouTube viewer the original KG-905G will be in the next desktop update
   Ref: `youtube:kg905g-reply-2026-12-27`
-- **2026-12-27** Yaesu VX-8R (#w-20261227-cf93, bug, open): Told reporter we will look at the VX-8R read failure and write back
-  Ref: `mail:179840254538.87025.1012064649088715060@newchirp.net`
+- **2026-12-27** Yaesu VX-8R (#w-20261227-cf93, bug, awaiting_user): Told reporter the corrected jack instructions will be in the next version
+  Ref: `mail:179840406552.99073.6989907339254469043@newchirp.net`
 
 ## Requested radios and features
 

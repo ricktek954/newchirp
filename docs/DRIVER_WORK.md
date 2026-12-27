@@ -2392,7 +2392,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### VX-8R
 
-- **#w-20261227-cf93 bug | open | normal:** Clone read stops with no response on Windows
+- **#w-20261227-cf93 bug | awaiting_user | normal:** Clone read stops with no response on Windows
   Windows 10, NewChirp 1.0.104: read stops about 40 s in. The trace shows only one 06 byte sent and 06 received. Not analysed yet.
   Source: `email` mailbox UID 1770
 
