@@ -328,6 +328,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Windows 1.0.85: tried Baofeng 5RM on COM6 (stalled at 1%), then GT-5R on COM4/COM5 (ports absent). Attached image is an older GT-5R file with FRS/MURS channels. Asked for the label model and the cable's COM port.
   Source: `email` mailbox:UID 1270
 
+### K6
+
+- **#w-20261227-46c0 hardware_validation | closed | normal:** K6 read and write work once the plug is fully seated
+  No reply until the plug was pushed fully in; owner then reports channels and settings read and write well. FAQ radio-did-not-respond already covers it.
+  Source: `mailbox` 1772, 1808
+
 ### K67 Pro
 
 - **#26 maintenance | experimental | normal:** Current driver status
@@ -1145,12 +1151,18 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-fb49 bug | pending_validation | normal:** Update from inside Windows 1.0.22-1.0.25 always fails
   Those versions download the installer, then reject it because it is not signed; their download-page button also does nothing because they refuse an address containing #. Fix ready on the server side: the reply to old versions has no Windows installer link and gives /download, which redirects to /#download. scripts/test-release-manifest.mjs passes, and fails on the old server. Not deployed yet.
   Source: `forum` forum topic 113, post 253
+- **#w-20261227-a679 bug | open | low:** Automatic port choice picked COM2 when the cable was COM3
+  K6 owner on Windows had to choose COM3 by hand; NewChirp preselected COM2. Port details not known.
+  Source: `mailbox` 1808
 - **#w-20261122-685e enhancement | released | low:** Print the channel list
   5RH Pro owner asked to print channels. The Print button only prints the GMRS/FRS reference; workaround: Save as... CSV and print from a spreadsheet.
   Source: `email` INBOX:889
 - **#w-20261203-5784 enhancement | released | normal:** Document tabs: several radios or files open at once, copy/paste between them
   Requested by email (Please add tabs; Joe) and forum (Managing multiple radios and using tabs?), both 2026-11-30. Explicit tabs only (New > New tab, Cmd/Ctrl+T); per-tab state and image files; shared clipboard. Earlier auto-tab version (37989cb42) was removed in a67709205.
   Source: `email` mailbox:UID1141
+- **#w-20261227-a6bc enhancement | open | normal:** Hint when the port name suggests the wrong programming cable
+  An owner read an AnyTone with a Baofeng cable by mistake and suggested using the port name as a clue. We said we would look at a warning.
+  Source: `mailbox` 1775, 1807
 
 ### Linux arm64 (Raspberry Pi)
 
@@ -1891,13 +1903,13 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261210-8b8c bug | awaiting_user | normal:** macOS 1.0.91: no reply to the first UV99 frame (PL2303G cable)
   macOS 13.4, /dev/cu.PL2303G-USBtoUART10: newchirp_ra89 got 0 of 36 bytes to the identify frame. Same symptom as #90, different owner. Needs OEM CPS confirmation and cable details.
   Source: `email` mailbox:UID 1380
-- **#w-20261223-434a bug | fix_committed | high:** Session stops at the V1.08 E6 baud frame; single-shot identify
+- **#w-20261223-434a bug | released | high:** Session stops at the V1.08 E6 baud frame; single-shot identify
   UIDs 1668/1669/1674. RA89 never answers E6 (Retevis CPS V1.4.7, CHIRP and Web Programmer skip it). Driver drops E6, retries identify 6x like the CPS, aligns replies on FE FE EF EE, always sends E5 on failure, retries unanswered reads; writes never resent.
   Source: `mailbox:UID 1669` 
-- **#w-20261227-9d9c bug | pending_validation | critical:** Tones, power and most settings decoded from the wrong bits
+- **#w-20261227-9d9c bug | released | critical:** Tones, power and most settings decoded from the wrong bits
   1.0.107 read the radio but 46 of 70 channels were refused on write (Tone 205.1, DTCS 004). Tone words were read big-endian and packed fields mirrored. The Web Programmer's TH-UV88 family had the same fault and a 32-byte channel stride instead of 21.
   Source: `email` mailbox UID 1768
-- **#64 maintenance | experimental | normal:** Current driver status
+- **#64 maintenance | hardware_tested | normal:** Current driver status
   Transport: OEM addressed blocks, 57,600 8N1, DTR/RTS on. Read: 200 channels + core settings. Write: Yes, offline-tested. Settings: Core settings and startup text. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:88
 

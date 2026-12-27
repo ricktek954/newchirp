@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 22:29:29",
+  "details": "An owner read an AnyTone with a Baofeng cable by mistake and suggested using the port name as a clue. We said we would look at a warning.",
+  "event_type": "created",
+  "external_ref": "1775, 1807",
+  "item": "w-20261227-a6bc",
+  "occurred_at": "2026-12-27",
+  "summary": "Hint when the port name suggests the wrong programming cable"
+}

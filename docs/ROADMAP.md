@@ -130,6 +130,7 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261225-4c31, awaiting_user, normal): Import Italian repeater list CSV (ponti-italia, columns QRG;TX, QRG;RX, Call, QTH...)
 - NewChirp Desktop (#w-20261225-c357, open, normal): Repeater search: show distances and radius in miles (imperial option)
 - NewChirp Desktop (#w-20261227-b8a6, fix_committed, normal): Visible link to newchirp.net in the apps
+- NewChirp Desktop app (#w-20261227-a6bc, open, normal): Hint when the port name suggests the wrong programming cable
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Web Programmer and desktop (#w-20261204-8025, fix_committed, normal): Expert mode: skip write confirmations, with a visible indicator
 - NewChirp Windows desktop (#w-20261223-3931, awaiting_user, normal): Load CHIRP modules on Windows inside an AppContainer sandbox

@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-27 22:29:26",
+  "details": "Owner changed a channel, wrote it, power-cycled the radio and read it back correctly on Windows (mailbox UID 1809)",
+  "item": "w-20261227-9d9c",
+  "result": "pass",
+  "tested_at": "2026-12-27",
+  "tester": "reporter"
+}

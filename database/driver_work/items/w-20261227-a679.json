@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 22:29:30",
+  "kind": "bug",
+  "manufacturer": "NewChirp",
+  "model": "Desktop app",
+  "occurred_at": null,
+  "priority": "low",
+  "reporter": "reporter",
+  "source": "mailbox",
+  "source_ref": "1808",
+  "status": "open",
+  "summary": "K6 owner on Windows had to choose COM3 by hand; NewChirp preselected COM2. Port details not known.",
+  "title": "Automatic port choice picked COM2 when the cable was COM3",
+  "uid": "w-20261227-a679"
+}

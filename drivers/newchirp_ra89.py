@@ -582,14 +582,6 @@ class NewChirpRA89Radio(
     @classmethod
     def get_prompts(cls):
         prompts = chirp_common.RadioPrompts()
-        prompts.experimental = (
-            "Retevis RA89 support is experimental. The 57,600-baud serial "
-            "transport, DTR/RTS setup, 32-byte addressed reads and writes, "
-            "checksum, protected region, channel memory, names, tones, and "
-            "core settings were recovered from the official Retevis RA89 "
-            "Programming Software V1.08. Save an unedited backup before "
-            "writing and verify an edited channel by reading it back."
-        )
         prompts.info = (
             "Use the RA89 programming cable, turn the radio on, and close the "
             "official programming software before starting. NewChirp asserts "

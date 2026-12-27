@@ -139,7 +139,7 @@ Last updated: 2026-12-27
 | Motorola MOTOTRBO R7 | `lib/services/mototrbo_cps2_xml.dart` | CPS 2.0 Zone XML import | Conventional channels | Disabled | Import-only extras | Experimental |
 | Retevis MA1 | Pinned CHIRP `th9800.py` | TYT clone serial, 38400 8N1 | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Retevis MA1 model A9305B | `drivers/newchirp_retevis_ma1_a9305b.py` | TYT addressed blocks, 9600 then 57600 8N1 | 1,000 channels | Yes, offline-tested | Hidden | Experimental |
-| Retevis RA89 | `drivers/newchirp_ra89.py` | OEM addressed blocks, 57,600 8N1, DTR/RTS on | 200 channels + core settings | Yes, offline-tested | Core settings and startup text | Experimental |
+| Retevis RA89 | `drivers/newchirp_ra89.py` | OEM addressed blocks, 57,600 8N1, DTR/RTS on | 200 channels + core settings | Yes, hardware-confirmed | Core settings and startup text | Supported; core read/write hardware-confirmed 2026-12-27. Settings writes, cross tones and the V1.08 programming code are not yet confirmed |
 | Retevis RA89R | `drivers/newchirp_ra89r.py` | OEM encoded frames with LRC, 57,600 8N1, DTR/RTS on, 512-byte blocks | 200 channels | Yes, offline-tested; whole 0x2F80 image like the CPS | None yet | Experimental |
 | Retevis NR40 | `drivers/newchirp_retevis_nr40.py` | RDTP frames (CHIRP HA1G family) from RetevisCps Client V1.3.8, 115200 8N1, CRC-16/ARC; handshake with blank model + empty read password, 17 region reads, exit type 0x6F | 128 channels (analog FM/NFM with CTCSS/DCS; DMR shown with color code, slot, contact, RX group as read-only extras), offline-tested only | Disabled | Hidden | Experimental read-only |
 | TYT TH-9800 | Pinned CHIRP `th9800.py` with `drivers/newchirp_th9800_compat.py` | TYT clone serial, 38400 8N1 | Reserved tone values no longer abort the read; handshake and block ACK paced and retried as TYT's CPS does | Stock CHIRP block format, CPS retry policy | Stock CHIRP driver (handshake retried) | Experimental compatibility override |
@@ -1128,7 +1128,9 @@ Last updated: 2026-12-27
   AT-D878UVII PLUS" (2026-11-21); the owner's radio rebooted harmlessly when
   the D578 profile refused its identity and ended PC mode. Ledger
   `w-20261123-2772`.
-- Hardware validation: none
+- Hardware validation: first owner read 2026-12-27 (UID 1807):
+  894 channels, which the owner says look like the radio. Not yet compared
+  with the official CPS or qDMR; zones not confirmed.
 - Next milestone: a physical read compared with the official CPS, then a
   controlled single-channel write and read-back before enabling writes
 - 2026-12-19: when the identity belongs to another NewChirp AnyTone driver
@@ -2121,7 +2123,7 @@ Last updated: 2026-12-27
   (class `CpsHelper.Spec.RA89Cps`), `RetevisCps.Utils.dll` SHA-256
   `523e28ee02f27e30862ef8b818d2a03e5f22d959fdcfd6e3036332a7797bb641`.
 - Driver SHA-256:
-  `3619549ed25110325646647a1d31ca83886120331a039594fa494018a32aec65`
+  `d9bca7d4d673754c0d3fc2cc0b0d2ce96b1371af245631329e0793097cc89e8d`
 - Transport: 57,600 baud, 8N1, DTR and RTS asserted, no hardware or software
   flow control. NewChirp waits 500 ms after opening the port (V1.08; V1.4.7
   waits 100 ms) and allows three seconds per response.
@@ -2167,8 +2169,10 @@ Last updated: 2026-12-27
   and region controls were removed because neither CPS confirms them; their
   bytes are kept.
 - Hardware validation: full read confirmed by an owner on Windows with
-  1.0.107 (2026-12-27, UID 1768); values and writes are not confirmed with
-  the corrected layout. The 2026-11-07 report from [redacted-email]
+  1.0.107 (2026-12-27, UID 1768). With the corrected layout the same owner's
+  61 channels matched the image, and a changed channel written to the radio
+  read back correctly after a power cycle (2026-12-27, UID 1809). Settings
+  writes, cross tones and the V1.08 programming code are not confirmed. The 2026-11-07 report from [redacted-email]
   stopped at the inherited CHIRP driver's 10-byte TYT handshake. The OEM CPS
   asserts DTR/RTS and emits the same `FEFEEEEFE055563939FD` identify frame
   after its 500 ms setup delay; this maintained driver now follows that path.
@@ -2180,9 +2184,7 @@ Last updated: 2026-12-27
   offline replay tests are in `test/ra89_driver_test.py`.
 - Known limitations: the `E7` programming-code path is static V1.08 evidence
   only; V1.4.7 never sends it.
-- Next milestone: an owner reads the radio on the next build, saves an
-  unedited image, and compares channels/settings with the CPS or radio display.
-  Enable the first controlled write only after that read succeeds.
+- Next milestone: an owner confirms a settings write.
 
 ### Radtel RT-950 Pro with Ferrite
 

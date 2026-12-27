@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 22:29:30",
+  "kind": "hardware_validation",
+  "manufacturer": "Baofeng",
+  "model": "K6",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "mailbox",
+  "source_ref": "1772, 1808",
+  "status": "closed",
+  "summary": "No reply until the plug was pushed fully in; owner then reports channels and settings read and write well. FAQ radio-did-not-respond already covers it.",
+  "title": "K6 read and write work once the plug is fully seated",
+  "uid": "w-20261227-46c0"
+}

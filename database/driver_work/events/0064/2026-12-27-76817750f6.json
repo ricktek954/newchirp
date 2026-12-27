@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 22:29:28",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:1809",
+  "item": "64",
+  "occurred_at": "2026-12-27",
+  "summary": "Graduated from Experimental: core read and write confirmed on hardware. Settings writes, cross tones and the V1.08 programming code stay listed as limitations"
+}

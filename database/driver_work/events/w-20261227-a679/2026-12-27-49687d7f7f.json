@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 22:29:30",
+  "details": "K6 owner on Windows had to choose COM3 by hand; NewChirp preselected COM2. Port details not known.",
+  "event_type": "created",
+  "external_ref": "1808",
+  "item": "w-20261227-a679",
+  "occurred_at": "2026-12-27",
+  "summary": "Automatic port choice picked COM2 when the cable was COM3"
+}
