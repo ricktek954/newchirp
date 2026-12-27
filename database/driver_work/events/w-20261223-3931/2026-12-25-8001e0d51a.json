@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 09:19:43",
+  "details": "scripts/newchirp_win_sandbox.py --self-test failed with the bundled build Python and the installed Program Files Python. The child exited 0xC0000142 (STATUS_DLL_INIT_FAILED) and wrote no result.json. A minimal probe reproduced exit code 3221225794 without creating its output file. Tracked as bug w-20261225-79d2.",
+  "event_type": "test",
+  "external_ref": "artifact:sha256:454e0b78074911a8a780380b7ebf5e46fc3305950c492d261d857dd0b068c3f5",
+  "item": "w-20261223-3931",
+  "occurred_at": "2026-12-25",
+  "summary": "Windows 1.0.101 AppContainer self-test failed; module loading remains unvalidated"
+}

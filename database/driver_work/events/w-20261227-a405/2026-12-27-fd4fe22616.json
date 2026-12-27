@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 18:31:31",
+  "details": "Unsigned Inno Setup installer built from desktop commit b95275c52 (version bump e30fb798e). Artifact SHA-256 e98cbe8b8228a0a8c3128fde004b908bdcea0d49ee78f79cc70bd57b300b63ed, size 51688605 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.107. Since Windows 1.0.106: new experimental Icom IC-705 CI-V driver sharing the IC-7110 record; new experimental driver for the original Wouxun KG-905G; and 1.0.107 is a version bump. Bundled Python 3.13.15; CHIRP f28d9202; 113 NewChirp driver files; driver gate ok with 106 IDs, 695 models across 77 vendors; five PDFs; libusb 1.0.30; no mixed or bytecode-cached driver files. App launch smoke passed. Known release issue remains: Windows CHIRP module loading still carries the AppContainer self-test failure because the sandbox code is unchanged; tracked by w-20261225-79d2.",
+  "event_type": "created",
+  "external_ref": "desktop:b95275c52",
+  "item": "w-20261227-a405",
+  "occurred_at": "2026-12-27",
+  "summary": "Windows 1.0.107 published (IC-705, Wouxun KG-905G original)"
+}

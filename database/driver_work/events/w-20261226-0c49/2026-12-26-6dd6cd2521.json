@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 10:17:43",
+  "details": "Unsigned Inno Setup installer built from desktop commit ddd1c3fe4 (code version 40f884b29). Artifact SHA-256 1da55805d67c95be515a4d398df67ce04ecacf7954f923d3305e36a638c69471, size 51667151 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.103. Windows code is otherwise unchanged from 1.0.102; the 1.0.103 commit is a version bump. Bundled Python 3.13.15; CHIRP f28d9202; 109 NewChirp driver files; driver gate ok with 101 IDs, 690 models across 77 vendors; five PDFs; libusb 1.0.30; no mixed or bytecode-cached driver files. App launch smoke passed. Known release issue remains: Windows CHIRP module loading still carries the AppContainer self-test failure from 1.0.101 because the sandbox code is unchanged; tracked by w-20261225-79d2.",
+  "event_type": "created",
+  "external_ref": "desktop:ddd1c3fe4",
+  "item": "w-20261226-0c49",
+  "occurred_at": "2026-12-26",
+  "summary": "Windows 1.0.103 published (version bump)"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 01:25:13",
+  "details": "Uploaded to /opt/newchirp/public/downloads/NewChirp-Installer-1.0.102.exe with mode 0644. Server, public-download, and local SHA-256 matched: 987dfc02e5279c36c6554b09477273fc42fdf6a7bfcf258839c74f5224c43dea. Public download was 51665019 bytes and returned HTTP 200; the Windows platform manifest reports 1.0.102. Installer metadata is 1.0.102.0 / 1.0.102; the release app reports 1.0.102+102; libusb 1.0.30 is bundled. The unchanged module-sandbox self-test failure remains tracked by w-20261225-79d2.",
+  "event_type": "release",
+  "external_ref": "artifact:sha256:987dfc02e5279c36c6554b09477273fc42fdf6a7bfcf258839c74f5224c43dea",
+  "item": "w-20261225-b473",
+  "occurred_at": "2026-12-25",
+  "summary": "Windows 1.0.102 uploaded and public verification passed"
+}

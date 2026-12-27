@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 09:19:37",
+  "details": "During Windows 1.0.101 release verification, scripts/newchirp_win_sandbox.py --self-test failed with both the bundled build Python and the installed Program Files Python. The sandboxed child exits 0xC0000142 (STATUS_DLL_INIT_FAILED) and writes no result.json. A minimal launch probe also exited 3221225794 without creating its output file. The work directory is created under the user profile Temp while only that leaf directory is granted to the AppContainer. CHIRP module loading on Windows is therefore not validated in 1.0.101 and needs a fix and follow-up release.",
+  "event_type": "created",
+  "external_ref": "desktop:18878cdf2",
+  "item": "w-20261225-79d2",
+  "occurred_at": "2026-12-25",
+  "summary": "Windows module sandbox self-test fails before Python starts"
+}

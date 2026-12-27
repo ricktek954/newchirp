@@ -8,6 +8,46 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.107` is live from source commit `b95275c52` (before the later
+  sidebar website-link change). Since `1.0.106`, it adds the experimental
+  Icom IC-705 CI-V driver sharing the IC-7110 record, simulator-tested only
+  (`w-20261227-f6cb`), and the experimental original Wouxun KG-905G driver,
+  offline-tested from CPS V3.0.4 (`w-20261227-4930`). Verification: analyzer
+  clean; all 326 Flutter tests passed in a full serial run in the Ubuntu 20.04
+  release environment with the bundled Python 3.13 runtime; 1373 bundled
+  Python tests passed with six fixture-dependent skips; Ubuntu 20.04 ABI
+  maximum GLIBC `2.18`; the bundle-driver gate loaded 695 models across 77
+  vendors with zero problems and preserved all 106 NewChirp IDs; all four
+  packages embed version `1.0.107` and build `107`, CHIRP `f28d9202`, Python
+  `3.13.15`, focal `libusb-1.0.so.0`, and 113 driver modules in the dedicated
+  folder, with no NewChirp modules under `chirp/drivers`, no bytecode caches,
+  and no GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke
+  tests passed; local, server, and public SHA-256 values matched; production
+  secrets checks passed before and after upload; all public downloads returned
+  HTTP 200; and the Linux platform manifest reports `1.0.107`. Package
+  SHA-256 values:
+  `face4b65c8529f9724fb166cbfe41925dbb248915d4fadfdb3ccd4abeb8eadd2`,
+  `132f85afb1f26db7b96d309c77c306575eb43743380418ee486a6a98fda367c5`,
+  `d1950e3427b23871c967b554a7463bffaf5bf253d7df318236be7414085b8fa3`,
+  and `1025881d9b9fc4825dd2c6a017768022bf0c8b172f3c066d05c7e545e02e1961`.
+- Windows `1.0.107` is live from official source commit `b95275c52` (version
+  bump `e30fb798e`). The unsigned installer is
+  `build/NewChirp-Installer-1.0.107.exe`, size `51,688,605` bytes, SHA-256
+  `e98cbe8b8228a0a8c3128fde004b908bdcea0d49ee78f79cc70bd57b300b63ed`.
+  Installer metadata is `1.0.107.0` / `1.0.107`; the release app reports
+  `1.0.107+107`, and the AOT binary contains `1.0.107`. Since Windows 1.0.106:
+  new experimental Icom IC-705 CI-V driver sharing the IC-7110 record; new
+  experimental driver for the original Wouxun KG-905G; and 1.0.107 is a
+  version bump. The bundle contains Python `3.13.15`, CHIRP `f28d9202`, 113
+  `newchirp_*.py` files, no NewChirp modules under `chirp\drivers`, no Python
+  bytecode caches, all five frequency-reference PDFs, libusb `1.0.30`, and a
+  passing driver gate with 106 NewChirp IDs, 695 models across 77 vendors, and
+  zero problems. App launch smoke passed; server, public-download, and local
+  SHA-256 matched; the public download returned HTTP 200; and the Windows
+  platform manifest reports `1.0.107`. **Known release issue remains:** the
+  Windows AppContainer module-sandbox code is unchanged from 1.0.101, so its
+  self-test failure is not fixed; tracked by `w-20261225-79d2`. Ledger item:
+  `w-20261227-a405`.
 - Linux `1.0.106` is live from source commit `ff2486d60`. Since `1.0.105`,
   it adds the experimental Baofeng DM-32UV (OpenDMR 0.13.1) channel and zone
   driver, offline-tested only (`w-20261226-e0cd`), with stock DM-32UV
@@ -31,6 +71,24 @@ release requirements.
   `c13f294711119ba627f5d5968903330c8331993857d2828ea58740383fc0917e`,
   `5274d78c13df19883d16e29ba5af8448a6d15ff717b6383460348d31defa2f6d`,
   and `895d68be32d4b03b907bdf16cd6ed730b32f58f12ba5a1bc4b20f4fbfa7d5ed7`.
+- Windows `1.0.106` is live from official source commit `f73d2753a` (code
+  version `65cbd2fbe`). The unsigned installer is
+  `build/NewChirp-Installer-1.0.106.exe`, size `51,679,756` bytes, SHA-256
+  `4e3c44c18887cfdf7cd1ce2afc9274cf075be473cda80970d2729c897dc11ae6`.
+  Installer metadata is `1.0.106.0` / `1.0.106`; the release app reports
+  `1.0.106+106`, and the AOT binary contains `1.0.106`. Since Windows 1.0.105:
+  new experimental Baofeng DM-32UV OpenDMR 0.13.1 firmware channel and zone
+  driver; CHIRP prompts now show MODE key names; and 1.0.106 is a version bump.
+  The bundle contains Python `3.13.15`, CHIRP `f28d9202`, 112
+  `newchirp_*.py` files, no NewChirp modules under `chirp\drivers`, no Python
+  bytecode caches, all five frequency-reference PDFs, libusb `1.0.30`, and a
+  passing driver gate with 104 NewChirp IDs, 693 models across 77 vendors, and
+  zero problems. App launch smoke passed; server, public-download, and local
+  SHA-256 matched; the public download returned HTTP 200; and the Windows
+  platform manifest reports `1.0.106`. **Known release issue remains:** the
+  Windows AppContainer module-sandbox code is unchanged from 1.0.101, so its
+  self-test failure is not fixed; tracked by `w-20261225-79d2`. Ledger item:
+  `w-20261227-b5a6`.
 - Linux `1.0.105` is live from source commit `f7f35085b`. Since `1.0.104`,
   it adds the experimental Baofeng DM-32UV (WaveX 1.7/1.8) channel and zone
   driver, offline-tested only (`w-20261226-a806`), with bridge, model-picker,
@@ -411,6 +469,120 @@ release requirements.
   `a6789776648173ed834b30b0c3dca9da64d51e116d3002cc0d6c45a019de86fd`,
   `ca343382760e7afaf29f816b5ccfc88d74503a5ea966a6043fa472dd3ba9bd0e`,
   and `c72384bb5f3023c9cbade9cecc7923a1276672199713e27d6b102651c1b0c894`.
+- Windows `1.0.105` is live from official source commit `f9873de06`. The
+  unsigned installer is `build/NewChirp-Installer-1.0.105.exe`, size
+  `51,675,701` bytes, SHA-256
+  `88edf500df1a872eac921938e322002f9d5151453688225a1bc3d62a7882a1f0`.
+  Installer metadata is `1.0.105.0` / `1.0.105`; the release app reports
+  `1.0.105+105`, and the AOT binary contains `1.0.105`. Since Windows 1.0.104:
+  new experimental Baofeng DM-32UV WaveX 1.7/1.8 channel and zone driver; the
+  1.0.105 commit is a version bump. The bundle contains Python `3.13.15`,
+  CHIRP `f28d9202`, 111 `newchirp_*.py` files, no NewChirp modules under
+  `chirp\drivers`, no Python bytecode caches, all five frequency-reference
+  PDFs, libusb `1.0.30`, and a passing driver gate with 103 NewChirp IDs, 692
+  models across 77 vendors, and zero problems. App launch smoke passed;
+  server, public-download, and local SHA-256 matched; the public download
+  returned HTTP 200; and the Windows platform manifest reports `1.0.105`.
+  **Known release issue remains:** the Windows AppContainer module-sandbox
+  code is unchanged from 1.0.101, so its self-test failure is not fixed;
+  tracked by `w-20261225-79d2`. Ledger item: `w-20261227-2434`.
+- Windows `1.0.104` is live from a local 1.0.104 version bump on top of
+  source commit `d3a1eb506`; no upstream 1.0.104 version-bump commit existed.
+  The unsigned installer is `build/NewChirp-Installer-1.0.104.exe`, size
+  `51,672,936` bytes, SHA-256
+  `16a27aa4caec5585f1417c900582334702f18b327b9817c1e89fb32dce069aeb`.
+  Installer metadata is `1.0.104.0` / `1.0.104`; the release app reports
+  `1.0.104+104`, and the AOT binary contains `1.0.104`. Since Windows 1.0.103:
+  new experimental Icom IC-7110 CI-V driver; reverted-zone live writes fixed
+  for IC-9700; and the web CI-V fix was deployed. The bundle contains Python
+  `3.13.15`, CHIRP `f28d9202`, 110 `newchirp_*.py` files, no NewChirp modules
+  under `chirp\drivers`, no Python bytecode caches, all five frequency-reference
+  PDFs, libusb `1.0.30`, and a passing driver gate with 102 NewChirp IDs, 691
+  models across 77 vendors, and zero problems. App launch smoke passed; server,
+  public-download, and local SHA-256 matched; the public download returned HTTP
+  200; and the Windows platform manifest reports `1.0.104`. **Known release
+  issue remains:** the Windows AppContainer module-sandbox code is unchanged
+  from 1.0.101, so its self-test failure is not fixed; tracked by
+  `w-20261225-79d2`. Ledger item: `w-20261226-bed8`.
+- Windows `1.0.103` is live from source commit `ddd1c3fe4` (code version
+  `40f884b29`). The unsigned installer is
+  `build/NewChirp-Installer-1.0.103.exe`, size `51,667,151` bytes, SHA-256
+  `1da55805d67c95be515a4d398df67ce04ecacf7954f923d3305e36a638c69471`.
+  Installer metadata is `1.0.103.0` / `1.0.103`; the release app reports
+  `1.0.103+103`, and the AOT binary contains `1.0.103`. Windows code is
+  otherwise unchanged from 1.0.102; the 1.0.103 commit is a version bump. The
+  bundle contains Python `3.13.15`, CHIRP `f28d9202`, 109 `newchirp_*.py`
+  files, no NewChirp modules under `chirp\drivers`, no Python bytecode caches,
+  all five frequency-reference PDFs, libusb `1.0.30`, and a passing driver gate
+  with 101 NewChirp IDs, 690 models across 77 vendors, and zero problems. App
+  launch smoke passed; server, public-download, and local SHA-256 matched; the
+  public download returned HTTP 200; and the Windows platform manifest reports
+  `1.0.103`. **Known release issue remains:** the Windows AppContainer
+  module-sandbox code is unchanged from 1.0.101, so its self-test failure is
+  not fixed; tracked by `w-20261225-79d2`. Ledger item: `w-20261226-0c49`.
+- Windows `1.0.102` is live from source commit `5e998f83d`. The unsigned
+  installer is `build/NewChirp-Installer-1.0.102.exe`, size `51,665,019`
+  bytes, SHA-256
+  `987dfc02e5279c36c6554b09477273fc42fdf6a7bfcf258839c74f5224c43dea`.
+  Installer metadata is `1.0.102.0` / `1.0.102`; the release app reports
+  `1.0.102+102`, and the AOT binary contains `1.0.102`. Since Windows 1.0.101:
+  new read-only Radtel RT-1000 Pro driver from Radtel CPS V1.09; 6.25/12.5 kHz
+  tuning steps across multiple drivers; GA-510 V2 accepts 10-character names;
+  MD-UV380 explains that its TYT programming cable appears as STM32 DFU rather
+  than a COM port; and USB DFU selection/error handling was tightened. The
+  1.0.102 commit itself is a version bump. The bundle contains Python
+  `3.13.15`, CHIRP `f28d9202`, 109 `newchirp_*.py` files, no NewChirp
+  modules under `chirp\drivers`, no Python bytecode caches, all five
+  frequency-reference PDFs, libusb `1.0.30`, and a passing driver gate with
+  101 NewChirp IDs, 690 models across 77 vendors, and zero problems. App
+  launch smoke passed; server, public-download, and local SHA-256 matched;
+  the public download returned HTTP 200; and the Windows platform manifest
+  reports `1.0.102`. **Known release issue remains:** the Windows AppContainer
+  module-sandbox code is unchanged from 1.0.101, so its self-test failure is
+  not fixed; tracked by `w-20261225-79d2`. Ledger item: `w-20261225-b473`.
+- Windows `1.0.101` is live from source commit `18878cdf2` (code version
+  `cfc44eb2c`). The unsigned installer is
+  `build/NewChirp-Installer-1.0.101.exe`, size `51,662,538` bytes, SHA-256
+  `454e0b78074911a8a780380b7ebf5e46fc3305950c492d261d857dd0b068c3f5`.
+  Installer metadata is `1.0.101.0` / `1.0.101`; the release app reports
+  `1.0.101+101`, and the AOT binary contains `1.0.101`. Since Windows 1.0.100:
+  Open UV-5R Mini firmware profile; Abbree AR-8118 graduates to supported;
+  new experimental Retevis H777D / H777D PMR; Ferrite names drop trailing
+  spaces; GA-510 V2 scans the page range the radio reports and relocates a
+  missing block on write; new read-only Zastone D500; and Windows CHIRP
+  module loading uses an AppContainer launcher. The bundle contains Python
+  `3.13.15`, CHIRP `f28d9202`, 108 `newchirp_*.py` files, no NewChirp
+  modules under `chirp\drivers`, no Python bytecode caches, all five
+  frequency-reference PDFs, libusb `1.0.30`, and a passing driver gate with
+  100 NewChirp IDs, 689 models across 77 vendors, and zero problems. App
+  launch smoke passed; existing source verification records 322 Flutter and
+  1269 Python tests passing. Server, public-download, and local SHA-256
+  matched; the public download returned HTTP 200; and the Windows platform
+  manifest reports `1.0.101`. **Known release issue:** the required Windows
+  AppContainer self-test failed with child exit `0xC0000142`
+  (`STATUS_DLL_INIT_FAILED`) and no `result.json`; Windows CHIRP module
+  loading is not validated. Ledger items: `w-20261225-49c7` and
+  `w-20261225-79d2`.
+- Windows `1.0.100` is live from source commit `de11a74f4` (code version
+  `e0ddcf97a`). The unsigned installer is
+  `build/NewChirp-Installer-1.0.100.exe`, size `51,635,327` bytes, SHA-256
+  `7e944ca1836434b1ea55335edd9516aa649c091695beaab573016aae31f6177f`.
+  Installer metadata is `1.0.100.0` / `1.0.100`; the release app reports
+  `1.0.100+100`, and the AOT binary contains `1.0.100`. Since Windows 1.0.99:
+  Quansheng UV-K10 Pro graduates to supported; RA89 skips the unanswered
+  V1.08 E6 frame and retries identify; Icom CI-V (IC-7300 and siblings) no
+  longer aborts on Skip channels; GA-510 V2 accepts 0x57-framed read replies;
+  FT-70D squelch/step tables; new Radioddity TRIVOX model; new read-only
+  Baofeng/Abbree AR-152 Pro; and the bundle now includes libusb `1.0.30`
+  instead of failing the bundle without it. The bundle contains Python
+  `3.13.15`, CHIRP `f28d9202`, 106 `newchirp_*.py` files, no NewChirp
+  modules under `chirp\drivers`, no Python bytecode caches, all five
+  frequency-reference PDFs, and a passing driver gate with 96 NewChirp IDs,
+  685 models across 77 vendors, and zero problems. App launch smoke passed;
+  existing source verification records 318 Flutter and 1232 Python tests
+  passing. Server, public-download, and local SHA-256 matched; the public
+  download returned HTTP 200; and the Windows platform manifest reports
+  `1.0.100`. Ledger item: `w-20261223-abde`.
 - Windows `1.0.99` is live from source commit `b53ab1ee2`. The unsigned
   installer is `build/NewChirp-Installer-1.0.99.exe`, size `51,561,653` bytes,
   SHA-256
@@ -3163,6 +3335,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.107` artifact source commit: `b95275c52`
 - Linux `1.0.106` artifact source commit: `ff2486d60`
 - Linux `1.0.105` artifact source commit: `f7f35085b`
 - Linux `1.0.104` artifact source commit: `cb2dadc22`
@@ -3203,7 +3376,7 @@ Session tools:
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
 - Checked-out source version: `1.0.107+107` (macOS `1.0.107`; Windows
-  `1.0.106`; Linux `1.0.106`)
+  `1.0.107`; Linux `1.0.107`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -3217,9 +3390,119 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.106 |
-| Windows | 1.0.105 |
-| Linux | 1.0.106 |
+| macOS | 1.0.107 |
+| Windows | 1.0.107 |
+| Linux | 1.0.107 |
+
+Windows `1.0.107` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.107.exe`
+- Size: `51,688,605` bytes
+- SHA-256:
+  `e98cbe8b8228a0a8c3128fde004b908bdcea0d49ee78f79cc70bd57b300b63ed`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.107`
+- Known issue: Windows CHIRP module-loading AppContainer self-test remains
+  broken; tracked by `w-20261225-79d2`
+
+Windows `1.0.106` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.106.exe`
+- Size: `51,679,756` bytes
+- SHA-256:
+  `4e3c44c18887cfdf7cd1ce2afc9274cf075be473cda80970d2729c897dc11ae6`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.106`
+- Known issue: Windows CHIRP module-loading AppContainer self-test remains
+  broken; tracked by `w-20261225-79d2`
+
+Windows `1.0.105` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.105.exe`
+- Size: `51,675,701` bytes
+- SHA-256:
+  `88edf500df1a872eac921938e322002f9d5151453688225a1bc3d62a7882a1f0`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.105`
+- Known issue: Windows CHIRP module-loading AppContainer self-test remains
+  broken; tracked by `w-20261225-79d2`
+
+Windows `1.0.104` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.104.exe`
+- Size: `51,672,936` bytes
+- SHA-256:
+  `16a27aa4caec5585f1417c900582334702f18b327b9817c1e89fb32dce069aeb`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.104`
+- Known issue: Windows CHIRP module-loading AppContainer self-test remains
+  broken; tracked by `w-20261225-79d2`
+
+Windows `1.0.103` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.103.exe`
+- Size: `51,667,151` bytes
+- SHA-256:
+  `1da55805d67c95be515a4d398df67ce04ecacf7954f923d3305e36a638c69471`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.103`
+- Known issue: Windows CHIRP module-loading AppContainer self-test remains
+  broken; tracked by `w-20261225-79d2`
+
+Windows `1.0.102` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.102.exe`
+- Size: `51,665,019` bytes
+- SHA-256:
+  `987dfc02e5279c36c6554b09477273fc42fdf6a7bfcf258839c74f5224c43dea`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.102`
+- Known issue: Windows CHIRP module-loading AppContainer self-test remains
+  broken; tracked by `w-20261225-79d2`
+
+Windows `1.0.101` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.101.exe`
+- Size: `51,662,538` bytes
+- SHA-256:
+  `454e0b78074911a8a780380b7ebf5e46fc3305950c492d261d857dd0b068c3f5`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.101`
+- Known issue: Windows CHIRP module-loading AppContainer self-test failed;
+  tracked by `w-20261225-79d2`
+
+Windows `1.0.100` artifact:
+
+- URL:
+  `https://newchirp.net/downloads/NewChirp-Installer-1.0.100.exe`
+- Size: `51,635,327` bytes
+- SHA-256:
+  `7e944ca1836434b1ea55335edd9516aa649c091695beaab573016aae31f6177f`
+- Public HTTP check returned `200 OK`
+- Server checksum, size, and permission (`0644`) matched the local artifact
+- Public download size and SHA-256 matched the local artifact
+- Windows platform manifest reports `1.0.100`
 
 Windows `1.0.99` artifact:
 
