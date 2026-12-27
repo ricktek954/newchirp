@@ -90,7 +90,7 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179787329950.93363.13749485584916066682@newchirp.net>`
 - **2026-12-21** TIDRADIO TD-BL-1 (#w-20261221-9c04, enhancement, awaiting_user): Told owner the iPhone app will learn to switch the TD-BL-1 to 9600 for old UV-5Rs; will email when there is an update
   Ref: `mail:<179784498907.73418.15674483509464929011@newchirp.net>`
-- **2026-12-23** Abbree AR8118 (#w-20261223-cf1f, enhancement, open): Told reporter an AR-8118 settings page is on the list; will email if added
+- **2026-12-23** Abbree AR8118 (#w-20261223-cf1f, enhancement, pending_validation): Told reporter an AR-8118 settings page is on the list; will email if added
   Ref: `mail:<179803762833.85696.2785376350357706448@newchirp.net>`
 - **2026-12-23** NewChirp Desktop (#w-20261223-4184, enhancement, open): Told reporter the RepeaterBook name truncation fix is on the list
   Ref: `mail:<179803763553.85696.18132582219529824351@newchirp.net>`
@@ -116,6 +116,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179827918249.530739.1859669412511711724@newchirp.net>`
 - **2026-12-26** Yaesu FT-817ND (#w-20261226-a1f8, bug, fix_committed): YouTube reply posted by the owner: the desktop and Android apps get the FT-817ND instruction fix in their next versions
   Ref: `youtube:reply-2026-12-26`
+- **2026-12-27** Abbree AR8118 (#w-20261227-e2f0, bug, fix_committed): Told the forum reporter by email that the USB rule, Errno 71 retry and settings page will be in the next Linux release
+  Ref: `forum:NCuser62-ar8118-linux`
 - **2026-12-27** Icom IC-705 (#w-20261227-f6cb, new_driver, experimental): YouTube reply posted by the owner: IC-705 is in the Web Programmer now and comes to the desktop app in the next version; asked for a read report
   Ref: `youtube:reply-2026-12-27`
 - **2026-12-27** NewChirp Desktop (#w-20261227-b8a6, enhancement, fix_committed): Forum reply posted by the owner: good idea, will add it
@@ -127,7 +129,7 @@ close it with `--type promise_kept` (done, user told) or
 
 ### Features and enhancements
 
-- Abbree AR8118 (#w-20261223-cf1f, open, normal): AR-8118 radio settings page
+- Abbree AR8118 (#w-20261223-cf1f, pending_validation, normal): AR-8118 radio settings page
 - Baofeng BF-F8HP-PRO (#w-20261216-d04a, fix_committed, normal): Import RadioReference.com frequency CSV
 - BTECH UV-PRO (#w-20261214-36a3, open, low): Edit channel-group names; read/write every group in one operation
 - BTECH UV-PRO (#w-20261217-7026, open, normal): Copy channels from Frequency Reference lists into a channel group

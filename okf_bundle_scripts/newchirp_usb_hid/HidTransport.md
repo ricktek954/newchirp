@@ -10,7 +10,7 @@ tags:
   - "module:newchirp_usb_hid.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:13:08Z"
+timestamp: "2026-12-27T18:43:03Z"
 concept_id: newchirp_usb_hid/HidTransport
 language: python
 ---
@@ -39,10 +39,11 @@ next input report (without a report ID byte), or None on timeout.
 - `read_report`
 - `discard_input`
 - `reset_input_buffer`
+- `reopen`
 - `close`
 
 ## Source
-Lines 605–664 in `newchirp_usb_hid.py`
+Lines 610–678 in `newchirp_usb_hid.py`
 
 ## Relationships
 
@@ -55,5 +56,5 @@ Lines 605–664 in `newchirp_usb_hid.py`
 | related | [read_report](/newchirp_usb_hid/read_report.md) |
 | related | [discard_input](/newchirp_usb_hid/discard_input.md) |
 | related | [reset_input_buffer](/newchirp_usb_hid/reset_input_buffer.md) |
+| related | [reopen](/newchirp_usb_hid/reopen.md) |
 | related | [close](/newchirp_usb_hid/close.md) |
-| called_by | [radio_for](/chirp_bridge/radio_for.md) |

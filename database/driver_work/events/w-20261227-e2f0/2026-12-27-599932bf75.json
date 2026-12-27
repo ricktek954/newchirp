@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 19:12:07",
+  "details": "Sent by Rick 2026-12-27; no Message-ID available. Asked for a write right after a read, a small settings change, and whether an actual IC-980Pro was used.",
+  "event_type": "promise",
+  "external_ref": "forum:NCuser62-ar8118-linux",
+  "item": "w-20261227-e2f0",
+  "occurred_at": "2026-12-27",
+  "summary": "Told the forum reporter by email that the USB rule, Errno 71 retry and settings page will be in the next Linux release"
+}

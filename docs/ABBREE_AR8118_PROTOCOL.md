@@ -1,6 +1,6 @@
 # Abbree AR-8118 programming protocol
 
-Status: **read confirmed on a radio; write from static analysis only.**
+Status: **read and channel write confirmed on a radio.**
 
 - 2026-11-29 (mailbox UID 1123): the radio enumerates as HID product
   `ASER-471` and answers "PROGR81\xff" with "S" (it beeps), then stays
@@ -10,8 +10,13 @@ Status: **read confirmed on a radio; write from static analysis only.**
 - 2026-12-17: write path, settings range and the Hiroyasu IC-980Pro CPS
   recovered statically (below). The desktop driver
   `drivers/newchirp_abbree_ar8118.py` and the HID transport
-  `scripts/newchirp_usb_hid.py` implement both. No write has been tried on
-  a radio yet.
+  `scripts/newchirp_usb_hid.py` implement both.
+- 2026-12-23 (mailbox UIDs 1655 and 1688): Web Programmer channel write read
+  back identical and survived a power cycle.
+- 2026-12-27 (forum post, Ubuntu desktop app): reads and writes work, but a
+  write right after a read failed on the first request with `[Errno 71]
+  Protocol error` until the radio was power-cycled. NewChirp now reopens the
+  interface and repeats that request only.
 
 The AR-8118 is a 25 W VHF/UHF mobile. A third-party manual (PA0SNY, mailbox
 UID 1050) says it is functionally the same as the Hiroyasu IC-980 Pro, the
@@ -206,6 +211,57 @@ same experimental read/write policy. A write confirmed on either radio
 exercises the same code path; the alias still needs its own read report
 before anyone calls it hardware-tested.
 
+## Radio settings map
+
+Recovered 2026-12-27 from the pack routines (`FUN_0041c984` in SF-8118.exe,
+`FUN_0041cc94` in the IC-980Pro CPS, `FUN_0041c6f8` in the clean dual-band
+8118.exe) and the control handlers. The three packers store every setting at
+the same address. Only two things differ: the IC-980Pro CPS also maps 0xB088
+(1750 Hz tone hold, Off or 1-5 s), and the dual-band program has no 0xB0AA,
+0xB0AB or 0xB0B5.
+
+| Address | Setting | Stored value |
+|---|---|---|
+| B006, 8 bytes; B0AB, 10 bytes | Power-on message | CPS writes both from one text and sets B0B5 = 1; zero padded |
+| B038, 8 bytes; B08C, 20 bytes | Power-on message 2 | both from one text |
+| B040, 8 bytes | User / call sign | zero padded |
+| B00E u16 | Transmit time-out | seconds: 0, 30-270 in steps of 30 |
+| B010 | Time-out warning | seconds, 0-10 |
+| B011 | Scan resume | 0 time, 1 carrier, 2 seek |
+| B012 u16 | Priority scan channel | 0 off, 1-240 |
+| B014 | Backlight | seconds 5/10/15/20, FF always on |
+| B015 | Key lock | 0 manual, 1 auto |
+| B016 u16 | Automatic power off | minutes: 0, 10, 30, 60-720 in steps of 60 |
+| B018 | Key beep | 0/1 |
+| B01B | Squelch | 0-9 |
+| B01C | VOX | 0 off, 1-9 |
+| B01D u16 | VOX delay | ms: 300, 500, 1000, 1500, 2000, 3000 |
+| B01F | Show channel names | 0/1 |
+| B021 | A/B switch | 0 auto, 1 on, 2 off |
+| B025 | Lock in channel mode | 0/1; CPS also sets both VFO modes to 1 and needs a channel |
+| B026 | "Menu" | 0/1; the CPS default is 1 |
+| B030 | Language | 0 Chinese, 1 English |
+| B086 | Roger beep | 0-3 |
+| B0A4 u16 | Home channel | 1-240 |
+| B0A6 | Single frequency display | 0/1 |
+| B0A7 | Microphone | 0 in hand, 1 radio body |
+| B0A8 | Microphone noise reduction | 0/1 |
+| B0A9 | Double watch | 0/1 |
+| B0AA | Power-on mode | 0 off, 1 on, 2 auto (only when B0B5 = 1) |
+
+VFO A is at A000 and VFO B at A030: +0D flags (bit 5 power, bit 4 wide, bit 1
+compander), +1E mode (0 frequency, 1 channel, 2 channel and frequency), +1F
+u32 step in Hz (2500, 5000, 6250, 10000, 12500, 20000, 25000, 30000, 50000).
+
+The CPS text boxes refuse the characters 0x21-0x29 and 0x7B-0x7E.
+
+NewChirp edits only these fields. It does not offer the controls the CPS
+hides (colours, battery saver ratio, FM radio, alarm mode, clock, DTMF/ANI,
+key assignments), the band limits at B048-B057, or 0xB088, because the
+AR-8118 and the IC-980Pro cannot be told apart. VFO frequency, tones, offset,
+busy lock, encryption and scrambler are also left as read. A stored value the
+CPS never writes is shown as "Radio value N" and kept.
+
 ## Third-party file-format cross-check
 
 On 2026-11-28 the AR-8118 owner (mailbox UID 1086) pointed to a public
@@ -239,6 +295,7 @@ This is community file-format evidence, not radio evidence.
   sizes the operating system reports; 64 bytes if it reports none).
 - The meaning of byte 12 bits 0-2 and byte 13 bit 0, and whether byte 13
   bits 2-3 are encryption or "Special DCS". NewChirp keeps them as read.
-- The settings layout at 0xA000 and 0xB000 beyond the band limits and the
-  power-on text. Settings are not edited yet.
+- Every edited setting below: the map is static CPS evidence, checked only
+  against the values in the owner's saved images (mailbox UID 1655). No
+  settings write has been tried on a radio.
 - A read from an IC-980Pro.

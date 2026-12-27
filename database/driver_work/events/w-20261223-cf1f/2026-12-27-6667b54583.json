@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 19:09:59",
+  "details": "Map recovered statically from the clean GMRS SF-8118, IC-980Pro and dual-band 8118 CPS programs; decodes the owner's saved images and leaves them byte-identical when unedited. Simulated writes only; no radio test. VFO frequency/tones/offset, the IC-980Pro 1750 Hz hold and the Web Programmer are not covered.",
+  "event_type": "implementation",
+  "external_ref": "path:docs/ABBREE_AR8118_PROTOCOL.md",
+  "item": "w-20261223-cf1f",
+  "occurred_at": "2026-12-27",
+  "summary": "Desktop settings page added to the AR-8118 / IC-980Pro driver"
+}

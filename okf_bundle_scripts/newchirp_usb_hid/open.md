@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_hid.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:13:08Z"
+timestamp: "2026-12-27T18:43:03Z"
 concept_id: newchirp_usb_hid/open
 language: python
 ---
@@ -33,7 +33,7 @@ def _open(product)
 | `product` | `—` | `—` |
 
 ## Source
-Lines 624–641 in `newchirp_usb_hid.py`
+Lines 629–646 in `newchirp_usb_hid.py`
 
 ## Relationships
 
@@ -45,3 +45,4 @@ Lines 624–641 in `newchirp_usb_hid.py`
 | calls | [_platform_devices](/newchirp_usb_hid/platform_devices.md) |
 | calls | [_matches](/newchirp_usb_hid/matches.md) |
 | called_by | [__init__](/newchirp_usb_hid/init.md) |
+| called_by | [reopen](/newchirp_usb_hid/reopen.md) |

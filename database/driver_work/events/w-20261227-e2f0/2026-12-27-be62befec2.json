@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 18:49:52",
+  "details": "Ubuntu owner needed a hand-made udev rule for hidraw, and had to power-cycle the radio between a read and a write because PROGRAM_REQUEST failed with EPROTO.",
+  "event_type": "created",
+  "external_ref": "forum:ABBREE AR-8118 Ubuntu NewChirp (2026-12-27)",
+  "item": "w-20261227-e2f0",
+  "occurred_at": "2026-12-27",
+  "summary": "Linux: no HID access, and [Errno 71] writing right after a read"
+}

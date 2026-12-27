@@ -16,18 +16,6 @@ language: python
 
 # PdfWriter
 
-## Methods
-
-- `__init__`
-- `set_fill`
-- `set_stroke`
-- `rect`
-- `line`
-- `text`
-- `text_in_rect`
-- `table_cell`
-- `as_pdf`
-
 ## Source
 Lines 49–210 in `generate_gmrs_frs_pdf.py`
 

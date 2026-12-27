@@ -1,0 +1,7 @@
+# Lets the logged-in user program radios that use USB HID instead of a serial
+# port. Installed to /usr/lib/udev/rules.d by the DEB, RPM and Pacman packages.
+# The number must stay below 73, where systemd applies the "uaccess" tag.
+
+# Abbree AR-8118 / Hiroyasu IC-980Pro. The product name matters: some LED name
+# badges share the same USB ID.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5750", ATTRS{product}=="ASER-471", TAG+="uaccess"

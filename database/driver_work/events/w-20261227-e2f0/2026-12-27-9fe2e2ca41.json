@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 18:49:53",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "linux/70-newchirp-radios.rules",
+  "item": "w-20261227-e2f0",
+  "occurred_at": "2026-12-27",
+  "summary": "DEB/RPM/Pacman install a udev rule limited to product ASER-471; clear access message instead of dialout advice; first request retried after reopening (desktop and Web Programmer); FAQ linux-usb-radio. Offline tests only: rule and retry not tried on Linux or a radio"
+}

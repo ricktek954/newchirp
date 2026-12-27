@@ -68,6 +68,7 @@ mkdir -p \
   "$PACKAGE_ROOT/DEBIAN" \
   "$PACKAGE_ROOT/opt/newchirp" \
   "$PACKAGE_ROOT/usr/bin" \
+  "$PACKAGE_ROOT/usr/lib/udev/rules.d" \
   "$PACKAGE_ROOT/usr/share/applications" \
   "$PACKAGE_ROOT/usr/share/doc/newchirp" \
   "$PACKAGE_ROOT/usr/share/icons/hicolor/16x16/apps" \
@@ -82,6 +83,8 @@ cp -a "$BUNDLE_DIR/." "$PACKAGE_ROOT/opt/newchirp/"
 find "$PACKAGE_ROOT/opt/newchirp" -type d -name __pycache__ -prune -exec rm -rf {} +
 find "$PACKAGE_ROOT/opt/newchirp" -type f -name '*.pyc' -delete
 ln -s /opt/newchirp/newchirp "$PACKAGE_ROOT/usr/bin/newchirp"
+install -m 0644 "$PROJECT_DIR/linux/70-newchirp-radios.rules" \
+  "$PACKAGE_ROOT/usr/lib/udev/rules.d/70-newchirp-radios.rules"
 
 for size in 16 32 64 128 256 512; do
   icon="$PROJECT_DIR/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_${size}.png"

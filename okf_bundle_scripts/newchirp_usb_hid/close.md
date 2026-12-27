@@ -9,7 +9,7 @@ tags:
   - "module:newchirp_usb_hid.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-17T14:13:08Z"
+timestamp: "2026-12-27T18:43:03Z"
 concept_id: newchirp_usb_hid/close
 language: python
 ---
@@ -29,10 +29,11 @@ def close(self)
 | `self` | `—` | `—` |
 
 ## Source
-Lines 663–664 in `newchirp_usb_hid.py`
+Lines 677–678 in `newchirp_usb_hid.py`
 
 ## Relationships
 
 | Type | Target |
 |------|--------|
 | related | [HidTransport](/newchirp_usb_hid/HidTransport.md) |
+| called_by | [reopen](/newchirp_usb_hid/reopen.md) |
