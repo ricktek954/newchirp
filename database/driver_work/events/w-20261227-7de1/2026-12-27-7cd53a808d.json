@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 19:31:32",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:eb833abfe",
+  "item": "w-20261227-7de1",
+  "occurred_at": "2026-12-27",
+  "summary": "Web Programmer fix live as index-FAksPmHU.js (website e522461); desktop fix committed, not yet in a build"
+}

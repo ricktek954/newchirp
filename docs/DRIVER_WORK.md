@@ -17,7 +17,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-e2f0 bug | fix_committed | normal:** Linux: no HID access, and [Errno 71] writing right after a read
   Ubuntu owner needed a hand-made udev rule for hidraw, and had to power-cycle the radio between a read and a write because PROGRAM_REQUEST failed with EPROTO.
   Source: `forum` forum:ABBREE AR-8118 Ubuntu NewChirp (2026-12-27)
-- **#w-20261227-7de1 bug | fix_committed | high:** Write refused on radios with opened band limits
+- **#w-20261227-7de1 bug | pending_validation | high:** Write refused on radios with opened band limits
   macOS 1.0.105/1.0.106: read works (40 channels), write stops with 'This image has no AR-8118 settings from a radio read'. The radio stores 110-299.9999 and 300-590 MHz; the blank-image check only accepted 100-200 and 300-600 MHz.
   Source: `email` mailbox UID 1771, 1789
 - **#w-20261223-cf1f enhancement | pending_validation | normal:** AR-8118 radio settings page
