@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:26:40Z"
+timestamp: "2026-12-27T21:56:07Z"
 concept_id: chirp_bridge/main
 language: python
 ---
@@ -23,7 +23,7 @@ def main()
 ```
 
 ## Source
-Lines 4122–4584 in `chirp_bridge.py`
+Lines 4267–4732 in `chirp_bridge.py`
 
 ## Relationships
 
@@ -53,6 +53,7 @@ Lines 4122–4584 in `chirp_bridge.py`
 | calls | [mapping_payload](/chirp_bridge/mapping_payload.md) |
 | calls | [features_json](/chirp_bridge/features_json.md) |
 | calls | [has_global_settings](/chirp_bridge/has_global_settings.md) |
+| calls | [drop_skipped_from_mappings](/chirp_bridge/drop_skipped_from_mappings.md) |
 | calls | [apply_mapping_payload](/chirp_bridge/apply_mapping_payload.md) |
 | calls | [download_decode_error_message](/chirp_bridge/download_decode_error_message.md) |
 | calls | [erase_memory_with_extras](/chirp_bridge/erase_memory_with_extras.md) |

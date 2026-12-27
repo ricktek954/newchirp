@@ -1,28 +1,28 @@
 ---
-description: 'Top-level OKF summary: 333 concepts across 16 domains and 16 modules'
+description: 'Top-level OKF summary: 337 concepts across 16 domains and 16 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-27T20:26:42Z'
+timestamp: '2026-12-27T21:56:08Z'
 title: okf_bundle_scripts — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle_scripts — Knowledge Summary
 
-> OKF v0.2 bundle | 333 concepts | 16 domains | 16 modules
+> OKF v0.2 bundle | 337 concepts | 16 domains | 16 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 298 |
+| Function | 302 |
 | Class | 19 |
 | Module | 16 |
 
 | Language | Concepts |
 |----------|----------|
-| python | 333 |
+| python | 337 |
 
 ## Domain Map
 
@@ -48,9 +48,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 
 - [check_website_catalog](check_website_catalog/index.md) (13 concepts) — Check that every radio a NewChirp driver registers is on the website list.
 
-### [chirp_bridge.py](chirp_bridge.py/index.md) — 119 concepts
+### [chirp_bridge.py](chirp_bridge.py/index.md) — 123 concepts
 
-- [chirp_bridge](chirp_bridge/index.md) (119 concepts) — Small JSON boundary between NewChirp and the audited CHIRP driver tree.
+- [chirp_bridge](chirp_bridge/index.md) (123 concepts) — Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 
 ### [driver_work.py](driver_work.py/index.md) — 35 concepts
 
@@ -115,9 +115,9 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [environment_block](/newchirp_win_sandbox/environment_block.md) | Function | `newchirp_win_sandbox.py` | CREATE_UNICODE_ENVIRONMENT block: sorted NAME=value, NUL-sep… |
 | [emit_progress](/chirp_bridge/emit_progress.md) | Function | `chirp_bridge.py` | Send structured transfer progress without touching the JSON … |
 | [download_decode_error_message](/chirp_bridge/download_decode_error_message.md) | Function | `chirp_bridge.py` | Explain a post-download map failure without losing the saved… |
+| [drop_skipped_from_mappings](/chirp_bridge/drop_skipped_from_mappings.md) | Function | `chirp_bridge.py` | Leave channels the radio could not take out of its banks and… |
 | [child_environment](/newchirp_win_sandbox/child_environment.md) | Function | `newchirp_win_sandbox.py` | Environment for the sandboxed helper; nothing from the user'… |
 | [exposes_profile](/newchirp_win_sandbox/exposes_profile.md) | Function | `newchirp_win_sandbox.py` | True when root is the user's profile folder or one of its pa… |
-| [uvk5_firmware_from_hello](/chirp_bridge/uvk5_firmware_from_hello.md) | Function | `chirp_bridge.py` | Decode the UV-K5 hello reply without trusting non-printable … |
 
 ## Usage with OpenCode
 

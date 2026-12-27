@@ -280,6 +280,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   A Windows 11 user reports that the new-version download is cancelled because the installer is not commonly downloaded. Collect the exact browser warning and downloaded filename; no radio driver defect is indicated.
   Source: `email` INBOX:739
 
+### DM-32UV (N2UGS firmware)
+
+- **#w-20261227-9d14 new_driver | open | low:** N2UGS firmware support request
+  WaveX profile gets no answer on N2UGS firmware. Need documentation of its cable protocol.
+  Source: `email` mailbox UID 1790
+
 ### DM-32UV (OpenDMR firmware)
 
 - **#w-20261226-e0cd new_driver | experimental | normal:** Baofeng DM-32UV (OpenDMR firmware)
@@ -309,6 +315,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#23 maintenance | experimental | normal:** Current driver status
   Transport: UV-32 clone serial, 115200 8N1. Read: Yes. Write: Yes. Settings: Yes, including bank names. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:47
+
+### GT-3
+
+- **#w-20261227-04fa bug | open | normal:** Web Programmer GT-3 backup does not open in the desktop app
+  Image metadata names the model "GT-3, GT-3 MK II (use UV-5R)", which the desktop has no driver ID for. Save the CHIRP model (UV-5R) in the metadata and accept existing files.
+  Source: `email` mailbox UID 1754
 
 ### GT-5R
 
@@ -460,6 +472,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261218-00a3 bug | released | normal:** Fragment then all-00 handshake replies shown as 'Unexpected response'
   Firmware v0.05 / HW v1.7, FTDI cable, macOS 1.0.97: each PROGRAMCOLORPROU drew a 16-byte fragment then only 00 (line held low). Connection problem; message now explains plug/power. Mini CPS v1.0.7 unchanged.
   Source: `mail` mailbox UID 1563
+- **#w-20261227-2eb5 bug | investigating | high:** macOS: handshake answered 00 00 0e 06, then 13 of 16 bytes, after earlier writes worked
+  Two owners (1.0.105, 1.0.106; CH340-style usbserial ports) got the identical reply. 3 extra bytes before the ack plus 13 after make 16, which suggests the last 3 bytes of an earlier reply stay queued; not confirmed. Asked for a power cycle and replug.
+  Source: `email` mailbox UID 1782, 1787, 1788
 
 ### UV-5R Mini (Open UV-5R Mini firmware)
 
@@ -572,6 +587,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: CHIRP WP970I clone serial, 9600 8N1. Read: Stock CHIRP driver. Write: Retry for missing write ACK. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:62
 
+### UV-9R Pro
+
+- **#w-20261227-d0af bug | investigating | normal:** V2 radios read but do not answer the first write block
+  1.0.106: identity and reads fine, first 20-byte write frame unanswered. UV-9R Pro is a CHIRP BF-A58 alias and does not use the retry in newchirp_uv9r.py. Need the V2 CPS.
+  Source: `email` mailbox UID 1785
+
 ## Binqi
 
 ### BQ-889 analog
@@ -611,6 +632,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261214-98ae bug | fix_committed | high:** 0.9.6 sets byte 13 bit 0x04 on every stored record; group rewrite stops half written
   Windows 1.0.93 COM26: erasing occupied slot 24 (sent 18 00..00, got ..04..) and writing memory 1 (byte 13 sent 80 got 84) both stopped as read-back mismatch; leftover channels looked duplicated.
   Source: `email` mailbox:UID 1450, 1451, 1452, 1453
+- **#w-20261227-a1ed bug | investigating | normal:** Write refused: a deleted slot still holds a DMR record
+  Group shows 4 channels, but slot 5 reads as DMR after the BTECH app deleted greyed-out channels. Same on 1.0.100 and 1.0.104.
+  Source: `email` mailbox UID 1755, 1756
 - **#w-20261214-36a3 enhancement | open | low:** Edit channel-group names; read/write every group in one operation
   Reporter requests (UID 1452). Current live driver works one channel group at a time.
   Source: `email` mailbox:UID 1452
@@ -788,6 +812,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261119-dada new_driver | awaiting_user | normal:** IC-F60V commercial VHF handheld support
   Feature request from a 1.0.61 user. Not in CHIRP. Needs the Icom CS-F60 programming software and a radio image or capture.
   Source: `email` INBOX:816
+
+### IC-V3500
+
+- **#w-20261227-8b0f new_driver | open | low:** IC-V3500 support request
+  Requested through a bug report.
+  Source: `email` mailbox UID 1767
 
 ### ID-50
 
@@ -1467,6 +1497,14 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Unsigned Inno Setup installer built from desktop commit b95275c52 (version bump e30fb798e). Artifact SHA-256 e98cbe8b8228a0a8c3128fde004b908bdcea0d49ee78f79cc70bd57b300b63ed, size 51688605 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.107. Since Windows 1.0.106: new experimental Icom IC-705 CI-V driver sharing the IC-7110 record; new experimental driver for the original Wouxun KG-905G; and 1.0.107 is a version bump. Bundled Python 3.13.15; CHIRP f28d9202; 113 NewChirp driver files; driver gate ok with 106 IDs, 695 models across 77 vendors; five PDFs; libusb 1.0.30; no mixed or bytecode-cached driver files. App launch smoke passed. Known release issue remains: Windows CHIRP module loading still carries the AppContainer self-test failure because the sandbox code is unchanged; tracked by w-20261225-79d2.
   Source: `release` desktop:b95275c52
 
+## Puxing
+
+### PX-888
+
+- **#w-20261227-f026 new_driver | open | normal:** Puxing PX-888 (not PX-888K) support
+  Author offers CHIRP pull request 1825 (400-480 MHz X888A, tested by the author on a real radio). Security and correctness review needed before use.
+  Source: `email` mailbox UID 1748
+
 ## Pxton
 
 ### PX-999S
@@ -1558,6 +1596,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### KT-780 Plus
 
+- **#w-20261227-8e57 bug | investigating | normal:** Names cut at a space
+  Owner read both VHF and UHF radios with the Web Programmer (first hardware reads). Names stop at a space, so the space is probably stored as 00 or FF; needs the backup file.
+  Source: `email` mailbox UID 1765 (forum topic 104)
 - **#w-20261202-fece new_driver | awaiting_user | normal:** New driver for QYT KT-780 Plus (VHF 256ch / UHF 200ch)
   Forum request (KT-780 Plus VHF and UHF). OEM CPS downloaded from qytradio.com and statically analysed: Wouxun-built VB6, 9600 8N1, handshake 55 20 18 04 08 FF DC 02, 'S' AH AL 40 reads of 0x0000-0x103F plus 0x3DF0. Channel layout not yet recovered. See docs/QYT_KT780PLUS_PROTOCOL.md.
   Source: `forum` QYT KT-780 Plus VHF and UHF topic (2026-12-01)
@@ -2047,6 +2088,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261225-e22f bug | fix_committed | normal:** Windows 1.0.101 COM4 chosen: 'DFU interface (0483:df11) was not found'
   Same reporter as UID 1658; libusb now loads. Port COM4 means a serial K-plug cable; the MD-UV380 programs only over TYT's USB cable (STM32 DFU device). Not-found message now says so when a COM port was chosen.
   Source: `email` mailbox:UID 1722
+- **#w-20261227-4cd1 bug | open | high:** OpenGD77 radio read as TYT firmware shows garbage
+  The attached image holds the OpenGD77 marker at 0x1E000 and ASCII names. Detect it, name OpenGD77 and block writes.
+  Source: `email` mailbox UID 1773
 - **#36 maintenance | experimental | normal:** Current driver status
   Transport: ST DfuSe USB 0483:DF11 + libusb. Read: 3000 channels + zones. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:60
@@ -2168,6 +2212,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   macOS 1.0.100. No CHIRP or NewChirp KG-945G driver. Asked them to confirm the model and share the Wouxun software version they use.
   Source: `email` mailbox:UID 1713
 
+### KG-Q10G
+
+- **#w-20261227-2fdc new_driver | open | normal:** KG-Q10G support
+  Owner offers to test. The KG-Q10H driver accepts the KG-Q10G identity but limits transmit to amateur bands. Ask for a read image first.
+  Source: `email` mailbox UID 1749
+
 ### KG-Q10H
 
 - **#50 maintenance | experimental | normal:** Current driver status
@@ -2279,6 +2329,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261223-2f6c bug | fix_committed | normal:** Squelch type and tuning step tables wrong for FT-70D
   Owner report: tone modes and steps mismatched the radio. 12-entry TMODES with Cross/TSQL-R; STEPS from CHIRP master (8.33, 9 kHz); unknown raw values preserved.
   Source: `mailbox:UID 1657` 
+- **#w-20261227-9b98 bug | investigating | high:** Write stops: a skipped channel in a bank gives "Channel N is empty and cannot be placed in a bank"
+  Reproduced offline in scripts/chirp_bridge.py with the attached FT-70D and DM-32UV images: prepare_upload_channels skips an incompatible channel (FT-70D: Duplex off not supported; DM-32UV: airband not receive-only), then apply_mapping_payload stops the whole write on the empty slot and hides the reason. Fix: drop skipped locations from the bank payload and report the skip reason.
+  Source: `email` mailbox UID 1757, 1763, 1774
 - **#w-20261123-2df0 enhancement | fix_committed | normal:** Offer to shorten names longer than the radio allows
   VX-7 channels (8-char names) imported into an FT-70D (6-char) block writing until ~100 names are edited by hand. Added a 'Shorten N names to X' action on the attention banner with a preview, duplicate warning and one-step undo.
   Source: `email` INBOX:939

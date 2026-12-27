@@ -13,6 +13,7 @@
 - [__getattr__](getattr.md)
 - [__init__](init.md)
 - [__setattr__](setattr.md)
+- [_accept_web_backups](accept_web_backups.md) — Let every image lookup open backups with the old web labels.
 - [_alinco_result](alinco_result.md)
 - [_allow_driver_specific_modes](allow_driver_specific_modes.md) — Permit declared radio modes rejected by CHIRP's shared memory map.
 - [_binary_label](binary_label.md)
@@ -38,6 +39,7 @@
 - [_tone_in_use](tone_in_use.md) — Whether a channel's tone mode uses rtone or ctone (CHIRP rules).
 - [_upstream_driver_modules](upstream_driver_modules.md)
 - [_valid_ctcss](valid_ctcss.md)
+- [_web_backup_key](web_backup_key.md)
 - [adopt_sandbox_serial_handle](adopt_sandbox_serial_handle.md) — Inside the Windows module sandbox, open the port from an inherited handle.
 - [alias_models](alias_models.md) — Rebadged radios CHIRP lists as aliases, mapped to their driver ID.
 - [apply_json](apply_json.md) — Apply a channel's JSON fields to a memory; return the locked fields.
@@ -53,6 +55,7 @@
 - [coerce_setting_value](coerce_setting_value.md) — Match JSON values to labels or native option values.
 - [display_mapping_name](display_mapping_name.md) — Return a safe display name for a CHIRP bank or zone.
 - [download_decode_error_message](download_decode_error_message.md) — Explain a post-download map failure without losing the saved image.
+- [drop_skipped_from_mappings](drop_skipped_from_mappings.md) — Leave channels the radio could not take out of its banks and zones.
 - [emit_progress](emit_progress.md) — Send structured transfer progress without touching the JSON stdout.
 - [emit_read_ready](emit_read_ready.md) — Tell the user when a manually triggered clone read can begin.
 - [erase_memory_extra](erase_memory_extra.md)
@@ -120,6 +123,7 @@
 - [status_progress](status_progress.md) — Translate a CHIRP Status message into a structured progress event.
 - [uvk5_firmware_from_hello](uvk5_firmware_from_hello.md) — Decode the UV-K5 hello reply without trusting non-printable bytes.
 - [verify_live_write](verify_live_write.md) — Read back live memories so a rejected write cannot report success.
+- [web_backup_class](web_backup_class.md) — The driver for a Web Programmer backup whose label no driver has.
 - [write](write.md)
 - [write_stall_message](write_stall_message.md)
 - [zip_lookup_cache_path](zip_lookup_cache_path.md)

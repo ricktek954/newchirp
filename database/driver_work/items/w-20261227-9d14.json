@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 21:47:27",
+  "kind": "new_driver",
+  "manufacturer": "Baofeng",
+  "model": "DM-32UV (N2UGS firmware)",
+  "occurred_at": null,
+  "priority": "low",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1790",
+  "status": "open",
+  "summary": "WaveX profile gets no answer on N2UGS firmware. Need documentation of its cable protocol.",
+  "title": "N2UGS firmware support request",
+  "uid": "w-20261227-9d14"
+}

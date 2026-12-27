@@ -36,6 +36,8 @@ SEGMENT0_ADDRESS = 0x002000
 SEGMENT0_SIZE = 0x03E000
 SEGMENT1_ADDRESS = 0x110000
 SEGMENT1_SIZE = 0x090000
+# Image offset of the marker OpenGD77 firmware keeps in its codeplug area.
+OPENGD77_OFFSET = 0x1E000
 CHANNELS_ADDRESS = 0x110000
 ZONES_ADDRESS = 0x0149E0
 ZONE_EXT_ADDRESS = 0x031000
@@ -251,6 +253,22 @@ class TYTMDUV380Radio(
     def get_bank_model(self):
         return MDUV380ZoneModel(self)
 
+    def _refuse_opengd77(self, image):
+        """Stop when the radio runs OpenGD77 instead of TYT's firmware.
+
+        OpenGD77 answers the same DFU commands but keeps its own codeplug
+        layout, so channels decoded as nonsense and a write would have
+        damaged them (mailbox UID 1773).
+        """
+        if bytes(image[OPENGD77_OFFSET:OPENGD77_OFFSET + 8]) == b"OpenGD77":
+            raise errors.RadioError(
+                "This radio runs the OpenGD77 firmware, which stores its "
+                "channels differently from TYT's own firmware. NewChirp "
+                "can't read or write it. Use the OpenGD77 CPS for this "
+                "radio. If you went back to TYT's firmware, write a "
+                "codeplug with TYT's CPS first. Nothing was changed."
+            )
+
     def process_mmap(self):
         data = self._mmap.get_packed()
         if len(data) != self._memsize:
@@ -258,6 +276,7 @@ class TYTMDUV380Radio(
                 "Unsupported MD-UV380 NewChirp image size %i; expected %i"
                 % (len(data), self._memsize)
             )
+        self._refuse_opengd77(data)
         self._image = bytearray(data)
 
     def _begin(self):
@@ -390,6 +409,7 @@ class TYTMDUV380Radio(
                 "MD-UV380 returned %i bytes; expected %i"
                 % (len(image), self._memsize)
             )
+        self._refuse_opengd77(image)
         self._image = image
         self._mmap = memmap.MemoryMapBytes(bytes(image))
 
@@ -397,6 +417,12 @@ class TYTMDUV380Radio(
         if self._image is None:
             raise errors.RadioError("No MD-UV380 image loaded")
         self._begin()
+        # The image may come from another radio, so look at this one's own
+        # flash before the first erase.
+        self._refuse_opengd77(
+            bytes(OPENGD77_OFFSET)
+            + bytes(self.pipe.read(SEGMENT0_ADDRESS + OPENGD77_OFFSET, 0x400))
+        )
         for address, size, data in (
             (SEGMENT0_ADDRESS, SEGMENT0_SIZE, self._segment0()),
             (SEGMENT1_ADDRESS, SEGMENT1_SIZE, self._segment1()),

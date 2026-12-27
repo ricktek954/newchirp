@@ -476,6 +476,29 @@ class TYTMDUV380Test(unittest.TestCase):
         self.assertEqual(readback.extra["color_code"].value, 7)
         self.assertEqual(readback.extra["time_slot"].value, "1")
 
+    def test_opengd77_radio_is_refused_before_any_erase(self):
+        # Mailbox UID 1773: OpenGD77 answers the same DFU commands.
+        from chirp import errors, memmap
+
+        gd77 = FakeDfuTransport()
+        gd77.segment0[0x1E000:0x1E008] = b"OpenGD77"
+        with self.assertRaisesRegex(errors.RadioError, "OpenGD77 CPS"):
+            self.radio_class(gd77).sync_in()
+
+        # A good TYT image must not be written to an OpenGD77 radio.
+        stock = self.radio_class(FakeDfuTransport())
+        stock.sync_in()
+        stock.pipe = gd77
+        with self.assertRaisesRegex(errors.RadioError, "OpenGD77 CPS"):
+            stock.sync_out()
+        self.assertEqual(gd77.erased, [])
+
+        saved = self.radio_class(None)
+        saved._mmap = memmap.MemoryMapBytes(
+            bytes(gd77.segment0 + gd77.segment1))
+        with self.assertRaisesRegex(errors.RadioError, "OpenGD77 CPS"):
+            saved.process_mmap()
+
     def test_saved_newchirp_image_reopens(self):
         from chirp import memmap
 

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 21:47:24",
+  "kind": "bug",
+  "manufacturer": "TYT",
+  "model": "MD-UV380",
+  "occurred_at": null,
+  "priority": "high",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1773",
+  "status": "open",
+  "summary": "The attached image holds the OpenGD77 marker at 0x1E000 and ASCII names. Detect it, name OpenGD77 and block writes.",
+  "title": "OpenGD77 radio read as TYT firmware shows garbage",
+  "uid": "w-20261227-4cd1"
+}

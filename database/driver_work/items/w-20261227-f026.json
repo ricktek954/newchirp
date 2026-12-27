@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 21:47:25",
+  "kind": "new_driver",
+  "manufacturer": "Puxing",
+  "model": "PX-888",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1748",
+  "status": "open",
+  "summary": "Author offers CHIRP pull request 1825 (400-480 MHz X888A, tested by the author on a real radio). Security and correctness review needed before use.",
+  "title": "Puxing PX-888 (not PX-888K) support",
+  "uid": "w-20261227-f026"
+}

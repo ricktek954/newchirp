@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:26:40Z"
+timestamp: "2026-12-27T21:56:07Z"
 concept_id: chirp_bridge
 language: python
 ---
@@ -46,6 +46,9 @@ Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 | related | [_is_newchirp_driver](/chirp_bridge/is_newchirp_driver.md) |
 | related | [_prefer_newchirp_drivers](/chirp_bridge/prefer_newchirp_drivers.md) |
 | related | [_upstream_driver_modules](/chirp_bridge/upstream_driver_modules.md) |
+| related | [_web_backup_key](/chirp_bridge/web_backup_key.md) |
+| related | [web_backup_class](/chirp_bridge/web_backup_class.md) |
+| related | [_accept_web_backups](/chirp_bridge/accept_web_backups.md) |
 | related | [_finish_loading](/chirp_bridge/finish_loading.md) |
 | related | [_sandbox_port_name](/chirp_bridge/sandbox_port_name.md) |
 | related | [adopt_sandbox_serial_handle](/chirp_bridge/adopt_sandbox_serial_handle.md) |
@@ -107,6 +110,7 @@ Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 | related | [mapping_model_allows_multiple](/chirp_bridge/mapping_model_allows_multiple.md) |
 | related | [_mapping_models_by_index](/chirp_bridge/mapping_models_by_index.md) |
 | related | [_mapping_entries_by_index](/chirp_bridge/mapping_entries_by_index.md) |
+| related | [drop_skipped_from_mappings](/chirp_bridge/drop_skipped_from_mappings.md) |
 | related | [apply_mapping_payload](/chirp_bridge/apply_mapping_payload.md) |
 | related | [fetch_repeaterbook_search](/chirp_bridge/fetch_repeaterbook_search.md) |
 | related | [repeaterbook_tone](/chirp_bridge/repeaterbook_tone.md) |

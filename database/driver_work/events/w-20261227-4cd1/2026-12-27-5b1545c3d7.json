@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 22:05:27",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "",
+  "item": "w-20261227-4cd1",
+  "occurred_at": "2026-12-27",
+  "summary": "Desktop and Web Programmer refuse an OpenGD77 MD-UV380 on read, open and before any erase; owner's image is refused with the new message. Full suites pass. Not committed or deployed"
+}

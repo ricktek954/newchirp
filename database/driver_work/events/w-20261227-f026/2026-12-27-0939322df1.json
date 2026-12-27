@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 21:47:25",
+  "details": "Author offers CHIRP pull request 1825 (400-480 MHz X888A, tested by the author on a real radio). Security and correctness review needed before use.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1748",
+  "item": "w-20261227-f026",
+  "occurred_at": "2026-12-27",
+  "summary": "Puxing PX-888 (not PX-888K) support"
+}

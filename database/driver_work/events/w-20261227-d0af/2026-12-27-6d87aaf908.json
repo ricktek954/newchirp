@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 22:05:47",
+  "details": "",
+  "event_type": "email",
+  "external_ref": "mailbox:1805",
+  "item": "w-20261227-d0af",
+  "occurred_at": "2026-12-27",
+  "summary": "Correction: the CPS question was NOT delivered; the reporter's mail host refused our server (dnsbl.spam.fail blocklist)"
+}

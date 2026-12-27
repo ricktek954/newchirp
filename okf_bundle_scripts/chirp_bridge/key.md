@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:26:40Z"
+timestamp: "2026-12-27T21:56:07Z"
 concept_id: chirp_bridge/key
 language: python
 ---
@@ -31,7 +31,7 @@ def _key(self, number)
 | `number` | `—` | `—` |
 
 ## Source
-Lines 1628–1633 in `chirp_bridge.py`
+Lines 1731–1736 in `chirp_bridge.py`
 
 ## Relationships
 

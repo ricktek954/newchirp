@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 21:47:23",
+  "kind": "bug",
+  "manufacturer": "QYT",
+  "model": "KT-780 Plus",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1765 (forum topic 104)",
+  "status": "investigating",
+  "summary": "Owner read both VHF and UHF radios with the Web Programmer (first hardware reads). Names stop at a space, so the space is probably stored as 00 or FF; needs the backup file.",
+  "title": "Names cut at a space",
+  "uid": "w-20261227-8e57"
+}

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 21:47:21",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-9R Pro",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1785",
+  "status": "investigating",
+  "summary": "1.0.106: identity and reads fine, first 20-byte write frame unanswered. UV-9R Pro is a CHIRP BF-A58 alias and does not use the retry in newchirp_uv9r.py. Need the V2 CPS.",
+  "title": "V2 radios read but do not answer the first write block",
+  "uid": "w-20261227-d0af"
+}

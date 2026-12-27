@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 21:47:19",
+  "details": "Reproduced offline in scripts/chirp_bridge.py with the attached FT-70D and DM-32UV images: prepare_upload_channels skips an incompatible channel (FT-70D: Duplex off not supported; DM-32UV: airband not receive-only), then apply_mapping_payload stops the whole write on the empty slot and hides the reason. Fix: drop skipped locations from the bank payload and report the skip reason.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1757, 1763, 1774",
+  "item": "w-20261227-9b98",
+  "occurred_at": "2026-12-27",
+  "summary": "Write stops: a skipped channel in a bank gives \"Channel N is empty and cannot be placed in a bank\""
+}

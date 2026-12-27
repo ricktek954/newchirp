@@ -1310,8 +1310,111 @@ def _upstream_driver_modules(source, newchirp_driver_dir):
     ]
 
 
+# Labels the Web Programmer saved for radios the desktop knows under another
+# maker or model name.
+WEB_BACKUP_NAMES = {
+    ("Radioddity", "UV-5G Pro"): ("Baofeng", "UV-5G Pro"),
+    ("LUITON", "LT-898UV"): ("Leixen", "VV-898"),
+}
+
+
+def _web_backup_key(*parts):
+    return re.sub(r"[^a-z0-9+]+", "", "".join(parts).lower())
+
+
+def web_backup_class(directory, metadata, filedata, filename):
+    """The driver for a Web Programmer backup whose label no driver has.
+
+    Until 2026-12-27 the Web Programmer labelled backups with its catalog
+    name. For a rebadged radio that is "GT-3, GT-3 MK II (use UV-5R)", and
+    for a model with a variant it is "FT5D" or "UV-32 WaveX". No driver has
+    those names, so the desktop refused the file with "Unsupported model"
+    (mailbox UID 1754). Returns None unless exactly one driver fits.
+    """
+    from chirp import chirp_common
+
+    vendor = str(metadata.get("vendor") or "")
+    model = str(metadata.get("model") or "")
+    if not model:
+        return None
+    vendor, model = WEB_BACKUP_NAMES.get((vendor, model), (vendor, model))
+    names = []
+    for radio_class in directory.DRV_TO_RADIO.values():
+        if not issubclass(radio_class, chirp_common.FileBackedRadio):
+            continue
+        for named in list(radio_class.ALIASES) + [radio_class]:
+            names.append((named, radio_class))
+
+    uses = re.findall(r"\([^)]*?\buse ([^)]+)\)", model, re.IGNORECASE)
+    if uses:
+        target = _web_backup_key(uses[-1])
+        full = [
+            entry for entry in names
+            if _web_backup_key(entry[0].VENDOR, entry[0].MODEL) == target
+        ]
+        bare = [
+            entry for entry in names
+            if _web_backup_key(entry[0].MODEL) == target
+        ]
+        makers = [part for part in vendor.split("/") if part]
+        found = full or [
+            entry for entry in bare if entry[0].VENDOR in makers
+        ] or bare
+        # "use UV-K5" means the stock radio, not a custom-firmware variant.
+        found = [entry for entry in found if not entry[0].VARIANT] or found
+    else:
+        target = _web_backup_key(model)
+        found = [
+            entry for entry in names
+            if entry[0].VENDOR == vendor
+            and target in (
+                _web_backup_key(entry[0].MODEL),
+                _web_backup_key(entry[0].MODEL, entry[0].VARIANT),
+            )
+        ]
+    classes = list(dict.fromkeys(entry[1] for entry in found))
+    if len(classes) > 1:
+        # FT2D and FT2D v2 differ only in the image's own model bytes.
+        classes = [
+            radio_class for radio_class in classes
+            if radio_class.match_model(filedata, filename)
+        ]
+    return classes[0] if len(classes) == 1 else None
+
+
+def _accept_web_backups(directory):
+    """Let every image lookup open backups with the old web labels."""
+    from chirp import chirp_common, errors
+
+    original = directory.get_radio_by_image
+    if getattr(original, "_newchirp_web_backups", False):
+        return
+
+    def get_radio_by_image(image_file):
+        try:
+            return original(image_file)
+        except errors.ImageMetadataInvalidModel as exc:
+            with open(image_file, "rb") as handle:
+                filedata = handle.read()
+            data, metadata = chirp_common.CloneModeRadio._strip_metadata(
+                filedata
+            )
+            if metadata.get("rclass") != "DynamicRadioAlias":
+                raise
+            radio_class = web_backup_class(
+                directory, metadata, data, image_file
+            )
+            if radio_class is None:
+                raise exc
+            return radio_class(image_file)
+
+    get_radio_by_image._newchirp_web_backups = True
+    directory.get_radio_by_image = get_radio_by_image
+
+
 def _finish_loading(directory, module_path):
     _prefer_newchirp_drivers(directory)
+    _accept_web_backups(directory)
     if module_path:
         _load_module(os.path.abspath(module_path), directory)
     return directory
@@ -3478,6 +3581,48 @@ def _mapping_entries_by_index(model):
     }
 
 
+def drop_skipped_from_mappings(radio, requested_models, skipped):
+    """Leave channels the radio could not take out of its banks and zones.
+
+    The client sends bank members before it knows which channels the driver
+    refuses. A refused channel's slot stays empty, and placing it in a bank
+    then stopped the whole write with "Channel 64 is empty and cannot be
+    placed in a bank", hiding the real reason (mailbox UIDs 1757/1774).
+    A slot that still holds an older channel keeps its place.
+    """
+    dropped = set()
+    for entry in skipped:
+        try:
+            location = int(entry.get("location"))
+        except (TypeError, ValueError):
+            continue
+        try:
+            if not radio.get_memory(location).empty:
+                continue
+        except Exception:
+            pass
+        dropped.add(location)
+    if not dropped:
+        return requested_models
+    return [
+        {
+            **model,
+            "mappings": [
+                {
+                    **entry,
+                    "channelLocations": [
+                        location
+                        for location in entry.get("channelLocations", [])
+                        if int(location) not in dropped
+                    ],
+                }
+                for entry in model.get("mappings", [])
+            ],
+        }
+        for model in requested_models
+    ]
+
+
 def apply_mapping_payload(radio, requested_models, active_locations):
     """Apply bank/zone names and memberships to an already loaded image.
 
@@ -4498,6 +4643,9 @@ def main():
                 if args.mappings:
                     with open(args.mappings, encoding="utf-8") as handle:
                         requested_mappings = json.load(handle)
+                    requested_mappings = drop_skipped_from_mappings(
+                        channel_radio, requested_mappings, skipped
+                    )
                     start, end = channel_radio.get_features().memory_bounds
                     active_locations = set()
                     for location in range(start, end + 1):

@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:26:40Z"
+timestamp: "2026-12-27T21:56:07Z"
 concept_id: chirp_bridge/finish_loading
 language: python
 ---
@@ -31,7 +31,7 @@ def _finish_loading(directory, module_path)
 | `module_path` | `—` | `—` |
 
 ## Source
-Lines 1313–1317 in `chirp_bridge.py`
+Lines 1415–1420 in `chirp_bridge.py`
 
 ## Relationships
 
@@ -39,5 +39,6 @@ Lines 1313–1317 in `chirp_bridge.py`
 |------|--------|
 | related | [chirp_bridge](/chirp_bridge.md) |
 | calls | [_prefer_newchirp_drivers](/chirp_bridge/prefer_newchirp_drivers.md) |
+| calls | [_accept_web_backups](/chirp_bridge/accept_web_backups.md) |
 | calls | [_load_module](/chirp_bridge/load_module.md) |
 | called_by | [load_chirp](/chirp_bridge/load_chirp.md) |

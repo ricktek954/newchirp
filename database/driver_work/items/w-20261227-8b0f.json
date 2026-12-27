@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 21:47:26",
+  "kind": "new_driver",
+  "manufacturer": "Icom",
+  "model": "IC-V3500",
+  "occurred_at": null,
+  "priority": "low",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1767",
+  "status": "open",
+  "summary": "Requested through a bug report.",
+  "title": "IC-V3500 support request",
+  "uid": "w-20261227-8b0f"
+}

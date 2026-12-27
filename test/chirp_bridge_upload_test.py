@@ -305,6 +305,45 @@ class UploadHandshakeTest(unittest.TestCase):
             ],
         )
 
+    def test_dm32uv_refused_channel_does_not_stop_the_zone_write(self):
+        # Mailbox UIDs 1757/1774: the driver refused a channel, its slot
+        # stayed empty, and the zone that listed it stopped the whole write.
+        radio = self.directory.get_radio_by_image(str(DM32UV_IMAGE))
+        channels, _undecoded = bridge.list_channels(radio)
+        good = dict(next(c for c in channels if c["location"] == 1))
+        good.update(location=30, name="GOOD")
+        airband = dict(
+            good, location=31, name="AIR", frequency=121.5, duplex="",
+            offset=0, mode="FM", tone="")
+        models = bridge.mapping_payload(radio)
+        models[0]["mappings"][0]["channelLocations"] += [30, 31]
+
+        skipped, _adjusted, written = bridge.prepare_upload_channels(
+            radio, [good, airband])
+        self.assertEqual(written, 1)
+        self.assertEqual([entry["location"] for entry in skipped], [31])
+        self.assertIn("out of supported ranges", skipped[0]["reason"])
+
+        requested = bridge.drop_skipped_from_mappings(radio, models, skipped)
+        updated = bridge.apply_mapping_payload(
+            radio, requested, self._dm32uv_active(radio))
+        zone = updated[0]["mappings"][0]["channelLocations"]
+        self.assertIn(30, zone)
+        self.assertNotIn(31, zone)
+
+        # An empty slot that no skip explains is still an error.
+        with self.assertRaisesRegex(RuntimeError, "Channel 31 is empty"):
+            bridge.apply_mapping_payload(
+                radio, models, self._dm32uv_active(radio))
+
+    def test_skipped_channel_that_still_exists_keeps_its_zone(self):
+        radio = self.directory.get_radio_by_image(str(DM32UV_IMAGE))
+        models = bridge.mapping_payload(radio)
+        requested = bridge.drop_skipped_from_mappings(
+            radio, models, [{"location": 1, "skipped": True},
+                            {"location": "x", "skipped": True}])
+        self.assertEqual(requested, models)
+
     def test_dm32uv_zone_that_cannot_be_created_still_fails(self):
         radio = self.directory.get_radio_by_image(str(DM32UV_IMAGE))
         models = bridge.mapping_payload(radio)

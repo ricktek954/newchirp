@@ -1355,6 +1355,10 @@ Last updated: 2026-12-27
   "Tuning step 2.50 not supported")
 - Preserved but not edited: contacts, RX-group members, scan lists, optional
   signalling, APRS, encryption, buttons, and radio-wide settings
+- OpenGD77 firmware (2026-12-27): a radio running it answers the same DFU
+  commands but uses its own codeplug layout. The desktop and Web Programmer
+  now refuse it on read, on opening an image, and before any erase. Checked
+  against one owner's image; not yet tried on a physical radio.
 - Evidence: official MD-UV380 CPS 2.42 executable SHA-256
   `62aa2101f75368ba61082fe3ceb999aa20573897f7b86a1ab616e47b390612bc`,
   REA 6.5.0/Ghidra 12.1.4, editcp commit

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 21:47:23",
+  "details": "Group shows 4 channels, but slot 5 reads as DMR after the BTECH app deleted greyed-out channels. Same on 1.0.100 and 1.0.104.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1755, 1756",
+  "item": "w-20261227-a1ed",
+  "occurred_at": "2026-12-27",
+  "summary": "Write refused: a deleted slot still holds a DMR record"
+}

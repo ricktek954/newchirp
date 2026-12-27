@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:26:40Z"
+timestamp: "2026-12-27T21:56:07Z"
 concept_id: chirp_bridge/read
 language: python
 ---
@@ -41,6 +41,7 @@ Lines 583–591 in `chirp_bridge.py`
 | calls | [_note_serial_state](/chirp_bridge/note_serial_state.md) |
 | calls | [received](/chirp_bridge/received.md) |
 | calls | [_note_serial_activity](/chirp_bridge/note_serial_activity.md) |
+| called_by | [_accept_web_backups](/chirp_bridge/accept_web_backups.md) |
 | called_by | [fetch_repeaterbook_search](/chirp_bridge/fetch_repeaterbook_search.md) |
 | called_by | [live_snapshot_radio](/chirp_bridge/live_snapshot_radio.md) |
 | called_by | [_load_module](/chirp_bridge/load_module.md) |

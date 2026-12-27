@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 21:47:25",
+  "kind": "new_driver",
+  "manufacturer": "Wouxun",
+  "model": "KG-Q10G",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1749",
+  "status": "open",
+  "summary": "Owner offers to test. The KG-Q10H driver accepts the KG-Q10G identity but limits transmit to amateur bands. Ask for a read image first.",
+  "title": "KG-Q10G support",
+  "uid": "w-20261227-2fdc"
+}

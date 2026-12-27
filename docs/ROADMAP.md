@@ -76,12 +76,22 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179823910799.522756.12042321744090936436@newchirp.net>`
 - **2026-12-26** Yaesu FT-817ND (#w-20261226-a1f8, bug, fix_committed): YouTube reply posted by the owner: the desktop and Android apps get the FT-817ND instruction fix in their next versions
   Ref: `youtube:reply-2026-12-26`
+- **2026-12-27** Baofeng DM-32UV (N2UGS firmware) (#w-20261227-9d14, new_driver, open): Told the reporter N2UGS firmware is on the request list; asked for documentation
+  Ref: `mail:179840832584.31633.7888147334552296458@newchirp.net`
 - **2026-12-27** Icom IC-705 (#w-20261227-f6cb, new_driver, experimental): YouTube reply posted by the owner: IC-705 is in the Web Programmer now and comes to the desktop app in the next version; asked for a read report
   Ref: `youtube:reply-2026-12-27`
+- **2026-12-27** Icom IC-V3500 (#w-20261227-8b0f, new_driver, open): Told the reporter we will email if the IC-V3500 is added; asked whether they can test
+  Ref: `mail:179840832311.31633.9129499092309522258@newchirp.net`
+- **2026-12-27** NewChirp Android app (#w-20261217-7519, enhancement, open): Told an owner we will email when the Android app is on Google Play
+  Ref: `mail:179840832044.31633.15342048383575168725@newchirp.net`
 - **2026-12-27** NewChirp Desktop (#w-20261227-b8a6, enhancement, fix_committed): Forum reply posted by the owner: good idea, will add it
   Ref: `forum:Link (2026-12-27)`
+- **2026-12-27** Puxing PX-888 (#w-20261227-f026, new_driver, open): Told the author we will review the pull request and email when the PX-888 is in a NewChirp version
+  Ref: `mail:179840831256.31633.1758499963182789207@newchirp.net`
 - **2026-12-27** Wouxun KG-905G (#w-20261227-4930, new_driver, experimental): Told the YouTube viewer the original KG-905G will be in the next desktop update
   Ref: `youtube:kg905g-reply-2026-12-27`
+- **2026-12-27** Wouxun KG-Q10G (#w-20261227-2fdc, new_driver, open): Told the owner a proper KG-Q10G entry could follow if a KG-Q10H-model read looks right; asked for the read image
+  Ref: `mail:179840831517.31633.15933729845900917222@newchirp.net`
 - **2026-12-27** Yaesu VX-8R (#w-20261227-cf93, bug, awaiting_user): Told reporter the corrected jack instructions will be in the next version
   Ref: `mail:179840406552.99073.6989907339254469043@newchirp.net`
 
@@ -143,6 +153,7 @@ close it with `--type promise_kept` (done, user told) or
 - Ailunce HD2 (#w-20261201-d219, fix_committed, normal): Ailunce HD2 stock-firmware driver from contributor's MIT open-source CPS
 - AnyTone AT-D168UV (#w-20261205-b3b9, fix_committed, normal): Support the AT-D168UV (read-only first)
 - AnyTone AT-D878UVII Plus (#w-20261123-2772, experimental, normal): Support the AT-D878UVII Plus (read-only first)
+- Baofeng DM-32UV (N2UGS firmware) (#w-20261227-9d14, open, low): N2UGS firmware support request
 - Baofeng DM-32UV (OpenDMR firmware) (#w-20261226-e0cd, experimental, normal): Baofeng DM-32UV (OpenDMR firmware)
 - Baofeng DM-32UV (WaveX firmware) (#w-20261226-a806, experimental, normal): Baofeng DM-32UV (WaveX firmware)
 - Baofeng K67 Pro (#68, experimental, high): CPS-derived read-only driver and Web Programmer profile
@@ -153,12 +164,14 @@ close it with `--type promise_kept` (done, user told) or
 - Icom IC-705 (#w-20261227-f6cb, experimental, normal): Icom IC-705 support over CI-V
 - Icom IC-7110 (#w-20261226-4267, experimental, normal): Icom IC-7110 support over CI-V
 - Icom IC-F60V (#w-20261119-dada, awaiting_user, normal): IC-F60V commercial VHF handheld support
+- Icom IC-V3500 (#w-20261227-8b0f, open, low): IC-V3500 support request
 - Icom ID-5200 (#w-20261217-1ae2, fix_committed, normal): Icom ID-5200 support (owner sent .icf clone file)
 - Kenwood TK-3101 (#w-20261126-565d, awaiting_user, normal): Support the Kenwood TK-3101
 - KSUN UV125D (#w-20261219-e766, open, low): KSUN UV125D support question
 - KSUN UV125D (#w-20261220-7e5e, open, normal): KSUN UV125D support ('UV TD' CPS, UV-10F Setup v1.01)
 - Moonraker Metis (#w-20261203-e693, awaiting_user, normal): Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)
 - Motorola GR1225 (#w-20261219-86d4, open, low): Motorola GR1225 repeater support request
+- Puxing PX-888 (#w-20261227-f026, open, normal): Puxing PX-888 (not PX-888K) support
 - Quansheng UV-K5 V1 (Robzyl RO-KO 512K) (#w-20261123-211e, experimental, normal): Read-only profile for Robzyl RO-KO firmware on a 512K-EEPROM UV-K5 V1
 - QYT KT-780 Plus (#w-20261202-fece, awaiting_user, normal): New driver for QYT KT-780 Plus (VHF 256ch / UHF 200ch)
 - Radioddity TRIVOX (#w-20261221-7638, fix_committed, normal): Radioddity TRIVOX support (reads as RT-950; 800 MHz channels flagged out of band)
@@ -171,4 +184,5 @@ close it with `--type promise_kept` (done, user told) or
 - Wouxun KG-689 (#93, awaiting_user, normal): Legacy KG-689E programming support
 - Wouxun KG-905G (#w-20261227-4930, experimental, normal): Original KG-905G support (not the Plus)
 - Wouxun KG-945G (#w-20261225-0bee, awaiting_user, normal): KG-945G not supported; read attempted as KG-935G Plus (no response)
+- Wouxun KG-Q10G (#w-20261227-2fdc, open, normal): KG-Q10G support
 - Yaesu FT-991 (#w-20261205-0adf, experimental, normal): FT-991 (non-A, CAT ID 0570) live CAT driver

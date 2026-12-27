@@ -324,8 +324,8 @@
     },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1798403200763836242,
-      "hash": "a575f85c9755e1f549ac0f3ca8eb85c0c08f5944529c52013fd28fde40a4537a",
+      "mtime_ns": 1798408567664743707,
+      "hash": "5d4a08b9d9f71ec2f46c65087c0889c524b385570465416e86663badde58db6c",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -365,6 +365,9 @@
         "chirp_bridge/is_newchirp_driver",
         "chirp_bridge/prefer_newchirp_drivers",
         "chirp_bridge/upstream_driver_modules",
+        "chirp_bridge/web_backup_key",
+        "chirp_bridge/web_backup_class",
+        "chirp_bridge/accept_web_backups",
         "chirp_bridge/finish_loading",
         "chirp_bridge/sandbox_port_name",
         "chirp_bridge/adopt_sandbox_serial_handle",
@@ -430,6 +433,7 @@
         "chirp_bridge/mapping_model_allows_multiple",
         "chirp_bridge/mapping_models_by_index",
         "chirp_bridge/mapping_entries_by_index",
+        "chirp_bridge/drop_skipped_from_mappings",
         "chirp_bridge/apply_mapping_payload",
         "chirp_bridge/fetch_repeaterbook_search",
         "chirp_bridge/repeaterbook_tone",
@@ -455,7 +459,7 @@
       "type": "Module",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "a77e12dbe99f9c41d62715e8fa6e68c4bd79b1a98ed8d3adacebeebc4d2165ac",
+      "edge_hash": "96738c7b98b1c7d4f51f02f5f6f8d670651e7c4b3cfedd37fce4d556e0415868",
       "enriched": false
     },
     "chirp_bridge/emit_progress": {
@@ -583,7 +587,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "03ac96292599d4b1759cda16824d3532e46a868e82dff17c44ead0bb65187441",
+      "edge_hash": "6ee70946778418bfd06b3cd415e125d52283ba2e3ef1f208d196722a7c6f11ac",
       "enriched": false
     },
     "build_macos_dmg": {
@@ -1095,7 +1099,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "e078883e8e4c81ead4ab2f28e5631b0e99edb0f778498a01188b2b162edc1271",
+      "edge_hash": "bf62ce997da43164d678a93df3949214149666768b950c23f01a06dd1a6d41f1",
       "enriched": false
     },
     "chirp_bridge/close": {
@@ -2495,7 +2499,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "39f924ffbe7ee6b30af23d8fef94a5427952a30172c47c3fdfcc3cae1e9d569c",
+      "edge_hash": "8e954c7f644d808033b6e165896c823dda8ece48bb49cc43d6e9ed5da7bdb851",
       "enriched": false
     },
     "check_bundle_drivers": {
@@ -3265,7 +3269,39 @@
       "render_hash": "stale",
       "edge_hash": "ce9c91bb4e236b319aea851dc742375cbc0ebae7f2fc9d564bec389e2167fc3a",
       "enriched": false
+    },
+    "chirp_bridge/web_backup_key": {
+      "concept_id": "chirp_bridge/web_backup_key",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "04c56e911980aa7a2fdfe3d374f2bf5542e762e531a3e6392a8f62482a357320",
+      "enriched": false
+    },
+    "chirp_bridge/web_backup_class": {
+      "concept_id": "chirp_bridge/web_backup_class",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "fb72aec75fa294833dd5c22014a7bb52820051a2359179f396f25ec11258ebf3",
+      "enriched": false
+    },
+    "chirp_bridge/accept_web_backups": {
+      "concept_id": "chirp_bridge/accept_web_backups",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "3b0ed4ef5298504b8501e4c6aea5c26b919614d148a10c6d7b829b893eb8b66c",
+      "enriched": false
+    },
+    "chirp_bridge/drop_skipped_from_mappings": {
+      "concept_id": "chirp_bridge/drop_skipped_from_mappings",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "03f7d47fab4c5e055fc9cbe171f905280fc75adae34dbee13aaeb0a3f0f650a9",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-27T20:26:42Z"
+  "generated_at": "2026-12-27T21:56:08Z"
 }
