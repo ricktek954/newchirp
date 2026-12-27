@@ -8,6 +8,28 @@ release requirements.
 
 ## Resume here
 
+- Linux `1.0.107` is live from source commit `b95275c52` (before the later
+  sidebar website-link change). Since `1.0.106`, it adds the experimental
+  Icom IC-705 CI-V driver sharing the IC-7110 record, simulator-tested only
+  (`w-20261227-f6cb`), and the experimental original Wouxun KG-905G driver,
+  offline-tested from CPS V3.0.4 (`w-20261227-4930`). Verification: analyzer
+  clean; all 326 Flutter tests passed in a full serial run in the Ubuntu 20.04
+  release environment with the bundled Python 3.13 runtime; 1373 bundled
+  Python tests passed with six fixture-dependent skips; Ubuntu 20.04 ABI
+  maximum GLIBC `2.18`; the bundle-driver gate loaded 695 models across 77
+  vendors with zero problems and preserved all 106 NewChirp IDs; all four
+  packages embed version `1.0.107` and build `107`, CHIRP `f28d9202`, Python
+  `3.13.15`, focal `libusb-1.0.so.0`, and 113 driver modules in the dedicated
+  folder, with no NewChirp modules under `chirp/drivers`, no bytecode caches,
+  and no GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke
+  tests passed; local, server, and public SHA-256 values matched; production
+  secrets checks passed before and after upload; all public downloads returned
+  HTTP 200; and the Linux platform manifest reports `1.0.107`. Package
+  SHA-256 values:
+  `face4b65c8529f9724fb166cbfe41925dbb248915d4fadfdb3ccd4abeb8eadd2`,
+  `132f85afb1f26db7b96d309c77c306575eb43743380418ee486a6a98fda367c5`,
+  `d1950e3427b23871c967b554a7463bffaf5bf253d7df318236be7414085b8fa3`,
+  and `1025881d9b9fc4825dd2c6a017768022bf0c8b172f3c066d05c7e545e02e1961`.
 - Linux `1.0.106` is live from source commit `ff2486d60`. Since `1.0.105`,
   it adds the experimental Baofeng DM-32UV (OpenDMR 0.13.1) channel and zone
   driver, offline-tested only (`w-20261226-e0cd`), with stock DM-32UV
@@ -3163,6 +3185,7 @@ Session tools:
 - macOS `1.0.59` artifact source commit: `170c63f3`
 - macOS `1.0.58` artifact source commit: `0ccff82c`
 - macOS `1.0.57` artifact source commit: `1d94b15f`
+- Linux `1.0.107` artifact source commit: `b95275c52`
 - Linux `1.0.106` artifact source commit: `ff2486d60`
 - Linux `1.0.105` artifact source commit: `f7f35085b`
 - Linux `1.0.104` artifact source commit: `cb2dadc22`
@@ -3203,7 +3226,7 @@ Session tools:
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
 - Checked-out source version: `1.0.107+107` (macOS `1.0.107`; Windows
-  `1.0.106`; Linux `1.0.106`)
+  `1.0.107`; Linux `1.0.107`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -3217,9 +3240,9 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.106 |
-| Windows | 1.0.105 |
-| Linux | 1.0.106 |
+| macOS | 1.0.107 |
+| Windows | 1.0.107 |
+| Linux | 1.0.107 |
 
 Windows `1.0.99` artifact:
 

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 18:42:19",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "Linux desktop",
+  "occurred_at": "2026-12-27",
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "desktop:b95275c52",
+  "status": "released",
+  "summary": "Published DEB, RPM, AppImage, and Pacman packages from source commit b95275c52. Since 1.0.106, adds the experimental Icom IC-705 CI-V driver sharing the IC-7110 record (w-20261227-f6cb), simulator-tested only, and the experimental original Wouxun KG-905G driver (w-20261227-4930), offline-tested from CPS V3.0.4. Verification: analyzer clean; all 326 Flutter tests passed in a full serial run in the Ubuntu 20.04 release environment with the bundled Python 3.13 runtime; 1373 bundled Python tests passed with six fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18; the bundle-driver gate loaded 695 models across 77 vendors with zero problems and preserved all 106 NewChirp IDs; all four packages embed version 1.0.107 and build 107, CHIRP f28d9202, Python 3.13.15, focal libusb-1.0.so.0, and 113 driver modules in the dedicated folder, with no NewChirp modules under chirp/drivers, no bytecode caches, and no GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests passed; local, server, and public SHA-256 values matched; production secrets checks passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.107. Package SHA-256 values: face4b65c8529f9724fb166cbfe41925dbb248915d4fadfdb3ccd4abeb8eadd2, 132f85afb1f26db7b96d309c77c306575eb43743380418ee486a6a98fda367c5, d1950e3427b23871c967b554a7463bffaf5bf253d7df318236be7414085b8fa3, and 1025881d9b9fc4825dd2c6a017768022bf0c8b172f3c066d05c7e545e02e1961.",
+  "title": "Linux 1.0.107 published",
+  "uid": "w-20261227-4a25"
+}

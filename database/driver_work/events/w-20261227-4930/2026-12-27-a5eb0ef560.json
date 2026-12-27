@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 18:42:23",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "deb-sha256:face4b65c8529f9724fb166cbfe41925dbb248915d4fadfdb3ccd4abeb8eadd2",
+  "item": "w-20261227-4930",
+  "occurred_at": "2026-12-27",
+  "summary": "Included in Linux 1.0.107 (published); offline-tested only, still no physical-radio evidence"
+}
