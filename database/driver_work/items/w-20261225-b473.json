@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-26 01:25:05",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "Windows desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "desktop:5e998f83d",
+  "status": "released",
+  "summary": "Unsigned Inno Setup installer built from desktop commit 5e998f83d. Artifact SHA-256 987dfc02e5279c36c6554b09477273fc42fdf6a7bfcf258839c74f5224c43dea, size 51665019 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.102. Since Windows 1.0.101: new read-only Radtel RT-1000 Pro driver from Radtel CPS V1.09; 6.25/12.5 kHz tuning steps across multiple drivers; GA-510 V2 accepts 10-character names; MD-UV380 explains that its TYT programming cable appears as STM32 DFU rather than a COM port; and USB DFU selection/error handling was tightened. The 1.0.102 commit itself is a version bump. Bundled Python 3.13.15; CHIRP f28d9202; 109 NewChirp driver files; driver gate ok with 101 IDs, 690 models across 77 vendors; five PDFs; libusb 1.0.30; no mixed or bytecode-cached driver files. App launch smoke passed. Known release issue remains: Windows CHIRP module loading still carries the AppContainer self-test failure from 1.0.101 because the sandbox code is unchanged; tracked by w-20261225-79d2.",
+  "title": "Windows 1.0.102 published (Radtel RT-1000 Pro, tuning steps, GA-510 V2 names, MD-UV380 cable hint)",
+  "uid": "w-20261225-b473"
+}

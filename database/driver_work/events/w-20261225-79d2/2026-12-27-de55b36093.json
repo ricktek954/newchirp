@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 18:31:24",
+  "details": "Release verification confirmed scripts/newchirp_win_sandbox.py, lib/services/module_sandbox.dart, and the script paths bundled into Windows 1.0.107 remain unchanged. The AppContainer self-test failure (child exit 0xC0000142, no result.json) therefore remains applicable and module loading is unvalidated.",
+  "event_type": "note",
+  "external_ref": "artifact:sha256:e98cbe8b8228a0a8c3128fde004b908bdcea0d49ee78f79cc70bd57b300b63ed",
+  "item": "w-20261225-79d2",
+  "occurred_at": "2026-12-27",
+  "summary": "Windows 1.0.107 still ships the unchanged failing module sandbox"
+}

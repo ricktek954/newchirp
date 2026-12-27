@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-25 09:19:57",
+  "details": "Uploaded to /opt/newchirp/public/downloads/NewChirp-Installer-1.0.101.exe with mode 0644. Server, public-download, and local SHA-256 matched: 454e0b78074911a8a780380b7ebf5e46fc3305950c492d261d857dd0b068c3f5. Public download was 51662538 bytes and returned HTTP 200; the Windows platform manifest reports 1.0.101. Installer metadata is 1.0.101.0 / 1.0.101; the release app reports 1.0.101+101; libusb 1.0.30 is bundled. The Windows AppContainer self-test failed with exit 0xC0000142 and no result.json; module loading is unvalidated and tracked by w-20261225-79d2.",
+  "event_type": "release",
+  "external_ref": "artifact:sha256:454e0b78074911a8a780380b7ebf5e46fc3305950c492d261d857dd0b068c3f5",
+  "item": "w-20261225-49c7",
+  "occurred_at": "2026-12-25",
+  "summary": "Windows 1.0.101 uploaded and public verification passed; module sandbox self-test failed"
+}

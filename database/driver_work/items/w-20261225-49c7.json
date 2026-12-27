@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-25 09:19:50",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "Windows desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "release",
+  "source_ref": "desktop:18878cdf2",
+  "status": "released",
+  "summary": "Unsigned Inno Setup installer built from desktop commit 18878cdf2 (code version cfc44eb2c). Artifact SHA-256 454e0b78074911a8a780380b7ebf5e46fc3305950c492d261d857dd0b068c3f5, size 51662538 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.101. Since Windows 1.0.100: Open UV-5R Mini firmware profile; Abbree AR-8118 graduates to supported; new experimental Retevis H777D/H777D PMR; Ferrite names drop trailing spaces; GA-510 V2 scans the page range the radio reports and relocates a missing block on write; new read-only Zastone D500; and Windows CHIRP module loading uses an AppContainer launcher. Bundled Python 3.13.15; CHIRP f28d9202; 108 NewChirp driver files; driver gate ok with 100 IDs, 689 models across 77 vendors; five PDFs; libusb 1.0.30; no mixed or bytecode-cached driver files. App launch smoke passed. Existing source verification records 322 Flutter and 1269 Python tests passing. Known release issue: the required Windows AppContainer self-test failed with child exit 0xC0000142 (STATUS_DLL_INIT_FAILED) and no result.json; Windows CHIRP module loading is not validated and is tracked by w-20261225-79d2.",
+  "title": "Windows 1.0.101 published (Open UV-5R Mini, AR-8118, H777D, Ferrite, GA-510 V2, Zastone D500)",
+  "uid": "w-20261225-49c7"
+}
