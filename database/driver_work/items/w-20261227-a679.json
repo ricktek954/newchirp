@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "mailbox",
   "source_ref": "1808",
-  "status": "open",
+  "status": "awaiting_user",
   "summary": "K6 owner on Windows had to choose COM3 by hand; NewChirp preselected COM2. Port details not known.",
   "title": "Automatic port choice picked COM2 when the cable was COM3",
   "uid": "w-20261227-a679"

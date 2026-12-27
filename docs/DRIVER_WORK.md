@@ -1151,7 +1151,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-fb49 bug | pending_validation | normal:** Update from inside Windows 1.0.22-1.0.25 always fails
   Those versions download the installer, then reject it because it is not signed; their download-page button also does nothing because they refuse an address containing #. Fix ready on the server side: the reply to old versions has no Windows installer link and gives /download, which redirects to /#download. scripts/test-release-manifest.mjs passes, and fails on the old server. Not deployed yet.
   Source: `forum` forum topic 113, post 253
-- **#w-20261227-a679 bug | open | low:** Automatic port choice picked COM2 when the cable was COM3
+- **#w-20261227-a679 bug | awaiting_user | low:** Automatic port choice picked COM2 when the cable was COM3
   K6 owner on Windows had to choose COM3 by hand; NewChirp preselected COM2. Port details not known.
   Source: `mailbox` 1808
 - **#w-20261122-685e enhancement | released | low:** Print the channel list
