@@ -660,6 +660,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: Legacy Icom clone serial, 9600 8N1. Read: Yes, hardware pending. Write: Yes, experimental. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:82
 
+### IC-705
+
+- **#w-20261227-f6cb new_driver | experimental | normal:** Icom IC-705 support over CI-V
+  Asked for in a YouTube comment. Experimental channel driver sharing the IC-7110 CI-V record at address A4h, desktop and Web Programmer. Simulator-tested only; cross-tone channels are not rewritten because the guide does not document their memory code.
+  Source: `youtube` youtube:comment-2026-12-27
+
 ### IC-7100
 
 - **#73 bug | fix_committed | high:** Unknown CI-V mode aborts download

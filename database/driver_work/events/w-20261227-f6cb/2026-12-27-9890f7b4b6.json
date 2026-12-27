@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 17:02:39",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "zip-sha256:6740a996d6307577b949a0d657591aab3f75b34d91431c3f6219f284ad50403b",
+  "item": "w-20261227-f6cb",
+  "occurred_at": "2026-12-27",
+  "summary": "CS-705 1.30 and the IC-705 CI-V, Basic and Advanced manuals from Icom checked; record identical to the IC-7110's; docs/ICOM_IC705_PROTOCOL.md"
+}

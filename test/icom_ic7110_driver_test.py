@@ -1,7 +1,7 @@
-"""Offline IC-7110 CI-V tests against a simulated radio.
+"""Offline IC-7110 and IC-705 CI-V tests against a simulated radio.
 
-The simulator follows Icom's IC-7110 CI-V Reference Guide p. 22. Nothing
-here is evidence from a physical radio.
+The simulator follows Icom's CI-V Reference Guides (IC-7110 p. 22, IC-705
+p. 18). Nothing here is evidence from a physical radio.
 """
 
 import contextlib
@@ -55,6 +55,8 @@ def record(group, channel, rx, tx=None, name="", split_select=0):
 class FakeIC7110:
     """Answers command 1A 00 like the guide describes."""
 
+    address = 0xBA
+
     def __init__(self, records=(), echo=False, limit=500, baud=None):
         self.memory = {bytes(item[:4]): bytes(item) for item in records}
         self.echo, self.limit, self.baud = echo, limit, baud
@@ -79,14 +81,16 @@ class FakeIC7110:
             self.output += data
         if self.baud and self.baudrate != self.baud:
             return len(data)
-        assert data[:6] == bytes.fromhex("fefebae01a00"), data.hex()
+        assert data[:6] == bytes([0xFE, 0xFE, self.address, 0xE0, 0x1A, 0]), (
+            data.hex())
         assert data[-1] == 0xFD
         payload = data[6:-1]
         self.output += self.noise
         address = payload[:4]
         if len(payload) == 4:
             stored = self.memory.get(address, address + b"\xff")
-            self.output += (bytes.fromhex("fefee0ba1a00") + stored + b"\xfd")
+            self.output += (bytes([0xFE, 0xFE, 0xE0, self.address, 0x1A, 0])
+                            + stored + b"\xfd")
             return len(data)
         self.sent.append(payload)
         ok = True
@@ -101,9 +105,13 @@ class FakeIC7110:
         else:
             self.memory[address] = (
                 self.corrupt(payload) if self.corrupt else payload)
-        self.output += bytes.fromhex("fefee0ba" + ("fb" if ok else "fa")
-                                     + "fd")
+        self.output += bytes([0xFE, 0xFE, 0xE0, self.address,
+                              0xFB if ok else 0xFA, 0xFD])
         return len(data)
+
+
+class FakeIC705(FakeIC7110):
+    address = 0xA4
 
 
 REPEATER = record(0, 0, block(
@@ -314,6 +322,75 @@ class IC7110Test(unittest.TestCase):
             self.assertTrue(radio.validate_memory(bad))
         self.assertTrue(radio.validate_memory(
             self.new_memory(radio, freq=250000000)))
+
+    # IC-705: same record, address A4h, tone codes 0-3 only
+
+    def group_705(self, serial, index=0):
+        return self.directory.get_radio("Icom_IC-705")(
+            serial).get_sub_devices()[index]
+
+    def test_ic705_reads_and_writes_at_its_own_address(self):
+        serial = FakeIC705([REPEATER, DSTAR, SPLIT], echo=True)
+        radio = self.group_705(serial)
+        self.assertEqual(radio.MODEL, "IC-705")
+        self.assertEqual(radio.get_memory(0).name, "Repeater")
+        self.assertEqual(extras(radio.get_memory(1))["r1_call"], "W1AW   B")
+        for number in range(4):
+            radio.set_memory(radio.get_memory(number))
+        self.assertEqual(serial.sent, [])
+        radio.set_memory(self.new_memory(
+            radio, 34, duplex="-", offset=600000, tmode="DTCS", dtcs=754,
+            dtcs_polarity="RN"))
+        self.assertEqual(serial.sent, [record(0, 34, block(
+            146520000, dup_tone=0x13, pol=0x10, dtcs="0754",
+            offset=600000), name="Simplex")])
+
+    def test_ic705_never_rewrites_or_sends_an_undocumented_tone(self):
+        for code in (4, 7, 9):
+            stored = record(0, 0, block(147000000, dup_tone=code),
+                            name="Cross")
+            serial = FakeIC705([stored])
+            radio = self.group_705(serial)
+            memory = radio.get_memory(0)
+            self.assertIn("tone setting %i" % code, memory.comment)
+            radio.set_memory(memory)
+            memory.name = "Edited"
+            with self.assertRaisesRegex(Exception, "unknown tone setting"):
+                radio.set_memory(memory)
+            self.assertEqual(serial.sent, [])
+        self.assertFalse(radio.get_features().has_cross)
+        self.assertNotIn("Cross", radio.get_features().valid_tmodes)
+        with self.assertRaisesRegex(Exception, "cannot write Cross tones"):
+            radio.set_memory(self.new_memory(
+                radio, tmode="Cross", cross_mode="Tone->Tone"))
+        self.assertEqual(serial.sent, [])
+
+    def test_ic705_messages_name_the_right_radio(self):
+        serial = FakeIC705(baud=1)
+        with self.assertRaisesRegex(Exception, "IC-705.*Port A.*A4h") as got:
+            self.group_705(serial).get_memory(0)
+        prompts = self.directory.get_radio("Icom_IC-705").get_prompts()
+        for text in (str(got.exception), prompts.experimental, prompts.info,
+                     prompts.pre_download, prompts.pre_upload):
+            self.assertNotIn("7110", text)
+
+    def test_ic705_app_round_trip(self):
+        serial = FakeIC705([REPEATER, DSTAR, SPLIT])
+        read = self.run_bridge(
+            serial, "download", "--model", "Icom_IC-705", "--port", "X",
+            "--zone", "0")
+        self.assertEqual(len(read["zones"]), 101)
+        edited = read["channels"][0]
+        edited["name"] = "Edited"
+        with tempfile.TemporaryDirectory() as folder:
+            channels = Path(folder) / "channels.json"
+            channels.write_text(json.dumps([edited]))
+            result = self.run_bridge(
+                serial, "upload", "--model", "Icom_IC-705", "--port", "X",
+                "--zone", "0", "--image", read["imagePath"],
+                "--channels", str(channels))
+        self.assertTrue(result["ok"])
+        self.assertEqual(serial.sent, [REPEATER[:99] + b"Edited".ljust(16)])
 
     # Through the bridge, as the app does it
 

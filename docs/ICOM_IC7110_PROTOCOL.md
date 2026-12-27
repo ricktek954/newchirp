@@ -75,7 +75,9 @@ Tone nibble: 0 off, 1 TONE, 2 TSQL, 3 DTCS, 4 DTCS(T), 5 TONE(T)/DTCS(R),
 2. Send the record and require `FB`.
 3. Read the slot back and stop at the first difference.
 
-Channels with an undocumented mode byte are never rewritten.
+Channels with an undocumented mode, tone or duplex value are never rewritten.
+
+The IC-705 shares this driver; see `docs/ICOM_IC705_PROTOCOL.md`.
 
 ## Not confirmed
 
