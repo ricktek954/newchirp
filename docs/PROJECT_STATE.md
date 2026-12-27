@@ -3202,8 +3202,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.106+106` (macOS `1.0.106`; Windows
-  `1.0.105`; Linux `1.0.106`)
+- Checked-out source version: `1.0.107+107` (macOS `1.0.107`; Windows
+  `1.0.106`; Linux `1.0.106`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
