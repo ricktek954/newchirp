@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 10:19:59",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "deb-sha256:60e27da4156672407d7130d13c3aaf70476cd2f0a50810e3876bf4bccdd8c05c",
+  "item": "w-20261226-a1f8",
+  "occurred_at": "2026-12-27",
+  "summary": "Fix published in Linux 1.0.106; Windows is still on 1.0.105, so the promise stays open for the next Windows build"
+}

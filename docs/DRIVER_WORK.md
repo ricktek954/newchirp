@@ -10,7 +10,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261209-2bdd bug | awaiting_user | normal:** No response with the UV-5R model
   Windows 1.0.90 COM4, Baofeng UV-5R model, radio settings read: no byte back to any UV-5R handshake. The original AR-152 is a UV-5R clone; Baofeng's BF-UVs Pro CPS v1.4.7 lists an AR-152 among its PROGRAMCOLORPROU (UV-17 Pro family, 115200) radios. Asked the owner to try the UV-17 Pro and 5RH Pro models and to reseat the plug.
-  Source: `mailbox:UID 1364` 
+  Source: `mailbox:UID 1364`
 
 ### AR8118
 
@@ -107,7 +107,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261207-504e bug | awaiting_user | normal:** AR-5 not found in the picker; BF-888 read on COM3 ended with port not available
   Windows 1.0.80: Retevis RT22 works; Arcshell AR-5 not listed (CHIRP alias of BF-888, listed in the picker since 57077570b). BF-888 reads on COM3 ran ~10 s then 'COM3 not available'.
-  Source: `mailbox UID 1326` 
+  Source: `mailbox UID 1326`
 
 ## Bajeton
 
@@ -275,13 +275,13 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261226-e0cd new_driver | experimental | normal:** Baofeng DM-32UV (OpenDMR firmware)
   Asked about in a YouTube comment. Experimental channel and zone driver for OpenDMR 0.13.1, built from its source and web CPS 0.15.1; desktop, Web Programmer and Android. Offline-tested only.
-  Source: `youtube` 
+  Source: `youtube`
 
 ### DM-32UV (WaveX firmware)
 
 - **#w-20261226-a806 new_driver | experimental | normal:** Baofeng DM-32UV (WaveX firmware)
   Asked about in a YouTube comment. Experimental channel and zone driver for WaveX 1.7/1.8, built from the WaveX 1.8 source; offline-tested only.
-  Source: `youtube` 
+  Source: `youtube`
 
 ### GM-21
 
@@ -365,10 +365,10 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` INBOX:915
 - **#w-20261124-70d9 bug | released | normal:** Android Bluetooth: connects but cannot read
   Forum topic 59 posts 208-210: first device failed with UniversalBle unknown error 147; second device connected GATT (trace truncated by the forum after the 1800/1801 services); user reports it connected but cannot read. Need the full Bluetooth diagnostics.
-  Source: `forum topic 59 (INBOX:942/944/945)` 
+  Source: `forum topic 59 (INBOX:942/944/945)`
 - **#w-20261124-91a3 bug | awaiting_user | normal:** COM13 replies do not look like a UV-32 (repeating pattern, then '-' bytes)
   Windows 1.0.70 COM13: PROGRAMCOLORPROU got '02 24 00 03 00 10 00 03' x2, then silence; a retry got repeated 0x2D. Likely a Bluetooth serial port or other device, not the programming cable.
-  Source: `email INBOX:951/952` 
+  Source: `email INBOX:951/952`
 - **#w-20261202-dba0 bug | fix_committed | normal:** iOS Bluetooth: connects as 'walkie-talkie' but radio does not answer the read within 3 s
   iOS app connected to the UV-32 (firmware 0.29, hardware 1.00) Bluetooth module 'walkie-talkie'; Read radio failed: 'did not respond within 3 seconds'. Asked for app version and whether another app ever read it over Bluetooth.
   Source: `mailbox` UID 1194
@@ -447,7 +447,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` INBOX:885/886 <2f9de842-1d9b-dc3d-5a27-e45a36374471@newchirp.net> <69ebea44-574d-fd41-9a84-077b4c1c2697@newchirp.net>
 - **#w-20261124-87c9 bug | fix_committed | normal:** PROGRAMCOLORPROU answered 'P' (echoed command); stock stops as 'Unexpected response'
   Windows 1.0.70 COM5 (same cable/port read a UV-5RM fine) and macOS 1.0.70: the first handshake byte was 0x50, the start of the echoed PROGRAMCOLORPROU. CPS v1.0.7 HandShake reads byte by byte, ignores non-ACK bytes and resends every 1 s up to 5 times; stock CHIRP reads one byte and aborts. Likely plug not fully seated on the Mini.
-  Source: `email INBOX:948/950` 
+  Source: `email INBOX:948/950`
 - **#w-20261218-00a3 bug | released | normal:** Fragment then all-00 handshake replies shown as 'Unexpected response'
   Firmware v0.05 / HW v1.7, FTDI cable, macOS 1.0.97: each PROGRAMCOLORPROU drew a 16-byte fragment then only 00 (line held low). Connection problem; message now explains plug/power. Mini CPS v1.0.7 unchanged.
   Source: `mail` mailbox UID 1563
@@ -456,10 +456,10 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261226-900f bug | fix_committed | normal:** iOS Bluetooth: 'does not expose a writable, notifying radio programming characteristic' on Open UV-5R Mini 1.0.26
   Forum report: NewChirp iOS finds the radio (BT CPS 1.5) but refuses it. The firmware's Bluetooth link is a Nordic UART service with separate write and notify characteristics and needs a paired phone; the app only accepted one FFE1-style characteristic.
-  Source: `forum` 
+  Source: `forum`
 - **#w-20261224-6b61 new_driver | released | normal:** Baofeng UV-5R Mini on Open UV-5R Mini firmware (channels + MMZ1 zones)
   User asked for support of the Open UV-5R Mini replacement firmware (github.com/MegaTheLEGEND/Open-UV5R-Mini, v1.0.26). Profile built from program.c/zones.c source: stock UV-5R Mini protocol plus the 0xC000 zone sector, gated on the M reply '5RMINI  +L'.
-  Source: `user` 
+  Source: `user`
 
 ### UV-5R Plus
 
@@ -673,7 +673,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1534
 - **#w-20261226-5ab4 bug | released | high:** Web Programmer: CI-V frequencies ten times too high, offsets byte-reversed
   All Icom CI-V web profiles used a 10 Hz BCD helper for 1 Hz fields: reads showed 10x, typed frequencies were written at 1/10. Offsets on IC-7100, IC-9700 and IC-910 were read in reverse byte order. Fixed in the website.
-  Source: `internal` 
+  Source: `internal`
 - **#53 maintenance | experimental | normal:** Current driver status
   Transport: Icom CI-V serial, auto-baud. Read: Opaque mode bytes decode read-only. Write: Disabled for opaque channels. Settings: Stock IC-7100 settings. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:77
@@ -682,7 +682,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261226-4267 new_driver | experimental | normal:** Icom IC-7110 support over CI-V
   Requested in a YouTube comment. Experimental CI-V driver from Icom's CI-V guide; CS-7110 1.01 used as a static check. No physical radio tested.
-  Source: `youtube` 
+  Source: `youtube`
 
 ### IC-7200
 
@@ -700,7 +700,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261223-e157 bug | released | high:** Write stops with KeyError 'skip' on a channel marked Skip
   IcomCIVRadio.set_memory sets memobj.skip for S without a guard; only IC-7000/IC-7410 layouts have it. New newchirp_icomciv_skip_compat wraps set_memory; bridge keeps the driver's skip when not in valid_skips. Covers IC-7610, IC-9700, IC-7200, IC-746, IC-7400, IC-910, IC-7100.
-  Source: `mailbox:UID 1670` 
+  Source: `mailbox:UID 1670`
 
 ### IC-7400
 
@@ -712,7 +712,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261209-fb3d bug | closed | normal:** Write stops with ord() expected a character: empty template memory 99
   Linux 1.0.92 /dev/ttyUSB0: read of 3 channels worked; every write stopped. icomciv set_memory edits memory 99 (the IC-7410 _template) into the channel; empty 99 answers 00 99 FF and the 42-byte layout over 3 bytes fails at the name.
-  Source: `mailbox:UID 1371` 
+  Source: `mailbox:UID 1371`
 - **#w-20261214-57de bug | awaiting_user | normal:** Linux 1.0.95 FTDI CI-V cable: fragmented replies, baud detect fails, Timeout
   Echo probes and 1A 00 replies arrive incomplete at 9600; owner asks for 19200. Same owner's IC-7200 reads over its built-in USB port.
   Source: `email` mailbox:UID 1462
@@ -745,7 +745,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` INBOX:825
 - **#w-20261226-f868 bug | released | high:** Channel edits reverted by the old snapshot on zoned live uploads
   chirp_bridge upload wrote edits to the radio, then sync_out wrote the pre-edit snapshot over them and reported success. Affects live radios with bands or zones. Found with a simulated radio; fixed in the bridge.
-  Source: `internal` 
+  Source: `internal`
 - **#51 maintenance | experimental | normal:** Current driver status
   Transport: Icom CI-V serial, auto-baud from 4800 to 115200. Read: Stock CHIRP driver. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:75
@@ -890,7 +890,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261124-dbed bug | fix_committed | normal:** Read stops at 0x7C memory session: 0 of 2 bytes
   Linux 1.0.72: PROGRAM, M0863 identity and a valid NRK record, then no reply to 0x7C. KPG-76D 0x403110 sets a 3000 ms read timeout (SetCommTimeouts helper 0x401340, not a sleep), sends 0x7C immediately and reads 2 bytes; the driver slept 3 s and then allowed 1 s. CPS framing is 9600,N,8,2; the driver used even parity.
-  Source: `email INBOX:943` 
+  Source: `email INBOX:943`
 - **#17 maintenance | experimental | normal:** Current driver status
   Transport: KPG-76D clone serial, 9600 8E2 with OEM baud fallback. Read: 128 channels + full 32 KiB image, offline-tested. Write: Disabled. Settings: Hidden. Ledger status: Experimental read-only.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:41
@@ -1241,6 +1241,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261226-1a98 release | released | normal:** Linux 1.0.105 published
   Published DEB, RPM, AppImage, and Pacman packages from source commit f7f35085b. Since 1.0.104, adds the experimental Baofeng DM-32UV (WaveX 1.7/1.8) channel and zone driver (w-20261226-a806), offline-tested only, with bridge, model-picker, and stock DM-32UV no-answer guidance updates. Verification: analyzer clean; all 325 Flutter tests passed in a full serial run in the Ubuntu 20.04 release environment with the bundled Python 3.13 runtime; 1324 bundled Python tests passed with six fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18; the bundle-driver gate loaded 692 models across 77 vendors with zero problems and preserved all 103 NewChirp IDs; all four packages embed version 1.0.105 and build 105, CHIRP f28d9202, Python 3.13.15, libusb-1.0.so.0, and 111 driver modules in the dedicated folder, with no NewChirp modules under chirp/drivers, no bytecode caches, and no GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests passed; local, server, and public SHA-256 values matched; production secrets checks passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.105. Package SHA-256 values: 05cc54693fbd069cba1d36dadaa455dbc244f34a32835a4a5b4487cc3cc5b670, 0ddad953ead3a76d5bb7a503273b3fac35dfdf5a69355256b07e41e427ae333d, adb2ce792b0e24ed3a4f2162ffdecff97daa9a565511dc3302b1bc262779f490, and e5b7265aebd69b19fa51a4ca8ab4ab409961fef2413f486f1c9ef2055a7be065.
   Source: `release` desktop:f7f35085b
+- **#w-20261227-5ecf release | released | normal:** Linux 1.0.106 published
+  Published DEB, RPM, AppImage, and Pacman packages from source commit ff2486d60. Since 1.0.105, adds the experimental Baofeng DM-32UV (OpenDMR 0.13.1) channel and zone driver (w-20261226-e0cd), offline-tested only, with stock DM-32UV no-answer guidance; CHIRP driver prompts show key names instead of raw HTML entities, fixing FT-817ND Clone mode instructions on desktop (w-20261226-a1f8). Verification: analyzer clean; all 326 Flutter tests passed in a full serial run in the Ubuntu 20.04 release environment with the bundled Python 3.13 runtime; 1347 bundled Python tests passed with six fixture-dependent skips; Ubuntu 20.04 ABI maximum GLIBC 2.18; the bundle-driver gate loaded 693 models across 77 vendors with zero problems and preserved all 104 NewChirp IDs; all four packages embed version 1.0.106 and build 106, CHIRP f28d9202, Python 3.13.15, focal libusb-1.0.so.0, and 112 driver modules in the dedicated folder, with no NewChirp modules under chirp/drivers, no bytecode caches, and no GLVND/EGL/GLES loaders; DEB, RPM, Pacman, and AppImage Xvfb smoke tests passed; local, server, and public SHA-256 values matched; production secrets checks passed before and after upload; all public downloads returned HTTP 200; and the Linux platform manifest reports 1.0.106. Package SHA-256 values: 60e27da4156672407d7130d13c3aaf70476cd2f0a50810e3876bf4bccdd8c05c, c13f294711119ba627f5d5968903330c8331993857d2828ea58740383fc0917e, 5274d78c13df19883d16e29ba5af8448a6d15ff717b6383460348d31defa2f6d, and 895d68be32d4b03b907bdf16cd6ed730b32f58f12ba5a1bc4b20f4fbfa7d5ed7.
+  Source: `release` desktop:ff2486d60
 
 ### macOS desktop
 
@@ -1518,7 +1521,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261124-a24a bug | awaiting_user | normal:** No response on COM1 (built-in port, not the CH340 cable)
   Windows 1.0.66: user installed CH340 driver but selected COM1; one 8-byte magic, no reply. Setup issue.
-  Source: `email INBOX:946` 
+  Source: `email INBOX:946`
 - **#w-20261216-e267 bug | closed | normal:** No response on COM7; reporter address undeliverable
   Windows 1.0.94: one 8-byte command, no answer. Reply-To domain has no mail server, so no reply possible.
   Source: `email` mailbox:UID 1484
@@ -1734,7 +1737,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1721
 - **#w-20261224-ba01 new_driver | released | normal:** Retevis H777D support request
   Requested in a YouTube comment on the NewChirp channel. Not in the pinned CHIRP catalog (H777, H777 Plus, H777S, H777H are). Need the radio's label/frequency range and Retevis's H777D CPS to check whether it matches an existing H777-family protocol.
-  Source: `youtube` 
+  Source: `youtube`
 
 ### HA1G
 
@@ -1768,7 +1771,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261208-92ce bug | investigating | normal:** Channels show ERROR! after a write; settings write refused (Radio Mode mismatch)
   Windows 1.0.90: radio identifies in US GMRS mode (ident byte 0x10), the tab image is wide-band mode 0; MURS and 2 m channels written to a GMRS-mode radio. User-side radio mode.
-  Source: `mailbox:UID 1357` 
+  Source: `mailbox:UID 1357`
 
 ### RA79
 
@@ -1792,7 +1795,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1380
 - **#w-20261223-434a bug | fix_committed | high:** Session stops at the V1.08 E6 baud frame; single-shot identify
   UIDs 1668/1669/1674. RA89 never answers E6 (Retevis CPS V1.4.7, CHIRP and Web Programmer skip it). Driver drops E6, retries identify 6x like the CPS, aligns replies on FE FE EF EE, always sends E5 on failure, retries unanswered reads; writes never resent.
-  Source: `mailbox:UID 1669` 
+  Source: `mailbox:UID 1669`
 - **#64 maintenance | experimental | normal:** Current driver status
   Transport: OEM addressed blocks, 57,600 8N1, DTR/RTS on. Read: 200 channels + core settings. Write: Yes, offline-tested. Settings: Core settings and startup text. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:88
@@ -1942,7 +1945,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `mail` mailbox UID 1600
 - **#w-20261124-dfcb new_driver | hardware_tested | normal:** TD-H9 identity TDH9 is unsupported
   macOS 1.0.70 with TD-H8 G4 selected: PVOJH\x1c\x14 -> 06, 02 -> 'TDH9\xff\xff\xffN', then 'Unsupported model'. ODMaster 2.6.4 IndexFragment reads TD-H9 with H8ReadUtil (same as TD-H8/TD-H3); its per-model map comes from the public readProtocol service (not bundled). Next: fetch the TD-H9 read/write templates and compare with the G4 map.
-  Source: `email INBOX:949` 
+  Source: `email INBOX:949`
 
 ### TD-H9-GMRS
 
@@ -2070,7 +2073,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261208-d92f bug | awaiting_user | normal:** Read: Failed to read full block (67!=68)
   Windows 1.0.90 COM7, upstream CHIRP wouxun.py: identify and transfer mode OK, then one block came a byte short. Speaker-line cable; volume/quiet channel advice as for the KG-UV9D Plus.
-  Source: `mailbox:UID 1361` 
+  Source: `mailbox:UID 1361`
 
 ### KG-905G Plus
 
@@ -2209,7 +2212,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` INBOX:937, INBOX:938 <c86ed89e-048b-0454-48f6-ce6ff79ee70f@newchirp.net>
 - **#w-20261223-2f6c bug | fix_committed | normal:** Squelch type and tuning step tables wrong for FT-70D
   Owner report: tone modes and steps mismatched the radio. 12-entry TMODES with Cross/TSQL-R; STEPS from CHIRP master (8.33, 9 kHz); unknown raw values preserved.
-  Source: `mailbox:UID 1657` 
+  Source: `mailbox:UID 1657`
 - **#w-20261123-2df0 enhancement | fix_committed | normal:** Offer to shorten names longer than the radio allows
   VX-7 channels (8-char names) imported into an FT-70D (6-char) block writing until ~100 names are edited by hand. Added a 'Shorten N names to X' action on the attention banner with a preview, duplicate warning and one-step undo.
   Source: `email` INBOX:939
@@ -2218,7 +2221,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261226-a1f8 bug | fix_committed | normal:** FT-817ND instructions leave out Clone mode
   Reads work, but the instructions are incomplete: the radio needs Clone mode (both MODE keys at power-on, then [A]). Desktop showed the steps with raw &lt; and &gt;; the Web Programmer and Android showed none, and the web page waited only 4 s for [A] and read back automatically after a write, which needs Clone mode again.
-  Source: `youtube` 
+  Source: `youtube`
 
 ### FT-857/897
 
@@ -2230,7 +2233,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261207-e642 bug | released | normal:** Live write stops at a receive-only (462.6625 MHz) or 60 m (5.3465 MHz) channel
   1.0.89 macOS: write stopped with 'Frequency 462.662500 is out of supported ranges 1.8-54MHz, 144-148MHz, 430-450MHz', then after a memory clear and full reset with 'Unable to find a supported tuning step for 5.346500'. The driver allowed only transmit bands and CHIRP's step check; one bad channel stopped the whole write.
-  Source: `mailbox UIDs 1316, 1317, 1319` 
+  Source: `mailbox UIDs 1316, 1317, 1319`
 - **#w-20261210-c528 bug | awaiting_user | normal:** Writes report complete but owner sees nothing on the radio; tab reopen fails
   macOS 1.0.92: three 21-channel writes completed and verified; the next read returned them at memories 2-22. Tab reopen failed ('NoneType' object has no attribute 'timeout'); snapshot held CSVRadio's sample channel 0.
   Source: `email` mailbox:UID 1395
@@ -2248,7 +2251,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email` mailbox:UID 1262
 - **#w-20261208-362f bug | fix_committed | normal:** Read stops on a DATA-USB channel: mode not in CHIRP's list
   Windows 1.0.90 COM9: get_memory set Memory.mode to 'DATA-USB', which CHIRP rejects; any CW/RTTY/DATA/C4FM channel did the same.
-  Source: `mailbox:UID 1355` 
+  Source: `mailbox:UID 1355`
 - **#w-20261210-ad2b bug | awaiting_user | normal:** Write stops after 3-7 memories
   Same owner as UID 1355: a write of all memories stops after the third to seventh memory. No error text or trace yet; asked for the error report to see whether an SPR read, SPW ack or bitmap update times out.
   Source: `email` mailbox:UID 1377
@@ -2313,7 +2316,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261207-9f6f bug | released | normal:** Write stops: 'Channel 53 can be in only one banks'
   1.0.89 macOS, write of a saved image (615 channels, banks changed). The image read from the radio has 27 channels in a band bank and a favourites bank (TRIAD); CHIRP's VX3BankModel is single-bank, so the bridge refused the radio's own layout. Image SHA-256 6e5d9c4a8aacfbbc9e0ef600344754af164d716a270ad5a94274507f8629e570.
-  Source: `mailbox UID 1321` 
+  Source: `mailbox UID 1321`
 
 ### VX-5
 
