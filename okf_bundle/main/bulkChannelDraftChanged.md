@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T18:34:03Z"
+timestamp: "2026-12-27T19:48:52Z"
 concept_id: main/bulkChannelDraftChanged
 language: dart
 ---

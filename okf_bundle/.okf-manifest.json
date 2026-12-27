@@ -1353,8 +1353,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1798396443200767321,
-      "hash": "6110a6d64d90357a7fc013487e7998aa8b899d99dbf7c617dac98e704ca86cf4",
+      "mtime_ns": 1798400932089705595,
+      "hash": "16fcae5d2637f364ae197e2a5bddc91d76d48fe192f975d74752ccd86abbf9f3",
       "concept_ids": [
         "main",
         "main/WindowCloseListener",
@@ -13014,5 +13014,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-27T18:34:05Z"
+  "generated_at": "2026-12-27T19:48:54Z"
 }

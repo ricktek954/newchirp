@@ -3,7 +3,7 @@ description: 'Top-level OKF summary: 1364 concepts across 5 domains and 44 modul
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-27T18:34:05Z'
+timestamp: '2026-12-27T19:48:54Z'
 title: okf_bundle — Knowledge Summary
 type: Index
 ---
