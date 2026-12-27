@@ -116,6 +116,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179827918249.530739.1859669412511711724@newchirp.net>`
 - **2026-12-26** Yaesu FT-817ND (#w-20261226-a1f8, bug, fix_committed): YouTube reply posted by the owner: the desktop and Android apps get the FT-817ND instruction fix in their next versions
   Ref: `youtube:reply-2026-12-26`
+- **2026-12-27** Icom IC-705 (#w-20261227-f6cb, new_driver, experimental): YouTube reply posted by the owner: IC-705 is in the Web Programmer now and comes to the desktop app in the next version; asked for a read report
+  Ref: `youtube:reply-2026-12-27`
 
 ## Requested radios and features
 
