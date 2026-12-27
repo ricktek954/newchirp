@@ -78,8 +78,6 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `youtube:reply-2026-12-26`
 - **2026-12-27** Abbree AR8118 (#w-20261227-e2f0, bug, fix_committed): Told the forum reporter by email that the USB rule, Errno 71 retry and settings page will be in the next Linux release
   Ref: `forum:NCuser62-ar8118-linux`
-- **2026-12-27** Abbree AR8118 (#w-20261227-7de1, bug, pending_validation): Told reporter the fix will be in the next macOS version; asked for a write and power-cycle read-back
-  Ref: `mail:179839987369.63842.13549556231498197575@newchirp.net`
 - **2026-12-27** Icom IC-705 (#w-20261227-f6cb, new_driver, experimental): YouTube reply posted by the owner: IC-705 is in the Web Programmer now and comes to the desktop app in the next version; asked for a read report
   Ref: `youtube:reply-2026-12-27`
 - **2026-12-27** NewChirp Desktop (#w-20261227-b8a6, enhancement, fix_committed): Forum reply posted by the owner: good idea, will add it
@@ -88,6 +86,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179840079236.69357.7479384301569871539@newchirp.net`
 - **2026-12-27** Wouxun KG-905G (#w-20261227-4930, new_driver, experimental): Told the YouTube viewer the original KG-905G will be in the next desktop update
   Ref: `youtube:kg905g-reply-2026-12-27`
+- **2026-12-27** Yaesu VX-8R (#w-20261227-cf93, bug, open): Told reporter we will look at the VX-8R read failure and write back
+  Ref: `mail:179840254538.87025.1012064649088715060@newchirp.net`
 
 ## Requested radios and features
 

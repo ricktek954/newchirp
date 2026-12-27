@@ -2390,6 +2390,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: Yaesu clone serial, 19200 8N1. Read: Unprogrammable stored slots are treated as empty. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental compatibility override.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:90
 
+### VX-8R
+
+- **#w-20261227-cf93 bug | open | normal:** Clone read stops with no response on Windows
+  Windows 10, NewChirp 1.0.104: read stops about 40 s in. The trace shows only one 06 byte sent and 06 received. Not analysed yet.
+  Source: `email` mailbox UID 1770
+
 ## Zastone
 
 ### D500

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 20:16:17",
+  "details": "",
+  "event_type": "email",
+  "external_ref": "mail:179840254538.87025.1012064649088715060@newchirp.net",
+  "item": "w-20261227-9d9c",
+  "occurred_at": "2026-12-27",
+  "summary": "Warned a second RA89 owner (browser read worked 2026-12-23) about the wrong decoding; asked for a fresh read and channel check before any write, and no Windows writes before 1.0.108"
+}

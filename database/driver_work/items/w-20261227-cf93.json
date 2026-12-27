@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 20:16:18",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "VX-8R",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1770",
+  "status": "open",
+  "summary": "Windows 10, NewChirp 1.0.104: read stops about 40 s in. The trace shows only one 06 byte sent and 06 received. Not analysed yet.",
+  "title": "Clone read stops with no response on Windows",
+  "uid": "w-20261227-cf93"
+}
