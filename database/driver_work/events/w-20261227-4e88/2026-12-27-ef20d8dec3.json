@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 22:21:37",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "",
+  "item": "w-20261227-4e88",
+  "occurred_at": "2026-12-27",
+  "summary": "Likely cause: after the restart the page needs the radio chosen again, but the request sat below the fold under a stuck progress label. It is now a dialog over the page; browser USB calls time out after 5 s; a radio chosen while starting is retried. Read, write and read-back pass in Chrome with a simulated restarting radio. Not deployed or tried on hardware"
+}

@@ -318,7 +318,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### GT-3
 
-- **#w-20261227-04fa bug | open | normal:** Web Programmer GT-3 backup does not open in the desktop app
+- **#w-20261227-04fa bug | fix_committed | normal:** Web Programmer GT-3 backup does not open in the desktop app
   Image metadata names the model "GT-3, GT-3 MK II (use UV-5R)", which the desktop has no driver ID for. Save the CHIRP model (UV-5R) in the metadata and accept existing files.
   Source: `email` mailbox UID 1754
 
@@ -2088,7 +2088,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261225-e22f bug | fix_committed | normal:** Windows 1.0.101 COM4 chosen: 'DFU interface (0483:df11) was not found'
   Same reporter as UID 1658; libusb now loads. Port COM4 means a serial K-plug cable; the MD-UV380 programs only over TYT's USB cable (STM32 DFU device). Not-found message now says so when a COM port was chosen.
   Source: `email` mailbox:UID 1722
-- **#w-20261227-4cd1 bug | open | high:** OpenGD77 radio read as TYT firmware shows garbage
+- **#w-20261227-4cd1 bug | fix_committed | high:** OpenGD77 radio read as TYT firmware shows garbage
   The attached image holds the OpenGD77 marker at 0x1E000 and ASCII names. Detect it, name OpenGD77 and block writes.
   Source: `email` mailbox UID 1773
 - **#36 maintenance | experimental | normal:** Current driver status
@@ -2329,7 +2329,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261223-2f6c bug | fix_committed | normal:** Squelch type and tuning step tables wrong for FT-70D
   Owner report: tone modes and steps mismatched the radio. 12-entry TMODES with Cross/TSQL-R; STEPS from CHIRP master (8.33, 9 kHz); unknown raw values preserved.
   Source: `mailbox:UID 1657` 
-- **#w-20261227-9b98 bug | investigating | high:** Write stops: a skipped channel in a bank gives "Channel N is empty and cannot be placed in a bank"
+- **#w-20261227-9b98 bug | fix_committed | high:** Write stops: a skipped channel in a bank gives "Channel N is empty and cannot be placed in a bank"
   Reproduced offline in scripts/chirp_bridge.py with the attached FT-70D and DM-32UV images: prepare_upload_channels skips an incompatible channel (FT-70D: Duplex off not supported; DM-32UV: airband not receive-only), then apply_mapping_payload stops the whole write on the empty slot and hides the reason. Fix: drop skipped locations from the bank payload and report the skip reason.
   Source: `email` mailbox UID 1757, 1763, 1774
 - **#w-20261123-2df0 enhancement | fix_committed | normal:** Offer to shorten names longer than the radio allows

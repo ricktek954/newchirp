@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox UID 1754",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "Image metadata names the model \"GT-3, GT-3 MK II (use UV-5R)\", which the desktop has no driver ID for. Save the CHIRP model (UV-5R) in the metadata and accept existing files.",
   "title": "Web Programmer GT-3 backup does not open in the desktop app",
   "uid": "w-20261227-04fa"
