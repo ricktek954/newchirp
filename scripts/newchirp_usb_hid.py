@@ -30,6 +30,10 @@ import time
 
 PORT_PREFIX = "usb-hid:"
 DEFAULT_REPORT_LENGTH = 64
+# These radios are not serial ports, so the dialout group does not help. The
+# DEB, RPM and Pacman packages install linux/70-newchirp-radios.rules; the
+# AppImage cannot.
+LINUX_ACCESS_HELP = "https://newchirp.net/faq#linux-usb-radio"
 
 # Product strings NewChirp may open, with the name shown in the port list.
 KNOWN_PRODUCTS = {
@@ -130,9 +134,10 @@ class _LinuxHid(object):
             self._fd = os.open(info["path"], os.O_RDWR)
         except PermissionError:
             raise HidError(
-                "Permission denied opening %s. Add a udev rule that gives "
-                "your user access to the radio's hidraw device, or run "
-                "NewChirp from a user in the matching group." % info["path"])
+                "Linux did not give NewChirp access to the radio's USB "
+                "interface (%s). Unplug the radio's USB cable and plug it "
+                "back in. If this message returns, follow the one-time "
+                "steps at %s" % (info["path"], LINUX_ACCESS_HELP))
         self.output_length = info["outputLength"] or DEFAULT_REPORT_LENGTH
 
     def write_report(self, payload):
@@ -659,6 +664,15 @@ class HidTransport(object):
 
     def reset_input_buffer(self):
         self.discard_input()
+
+    def reopen(self):
+        """Close and open the interface again after a USB failure."""
+        try:
+            self._backend.close()
+        except Exception:
+            pass
+        self._backend = self._open(self.product)
+        self.output_length = self._backend.output_length
 
     def close(self):
         self._backend.close()

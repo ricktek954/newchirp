@@ -80,6 +80,8 @@ mkdir -p "$SOURCES_DIR/project/macos/Runner/Assets.xcassets"
 cp -a "$PROJECT_DIR/macos/Runner/Assets.xcassets/AppIcon.appiconset" \
   "$SOURCES_DIR/project/macos/Runner/Assets.xcassets/"
 
+cp "$PROJECT_DIR/linux/70-newchirp-radios.rules" "$SOURCES_DIR/project/"
+
 cat > "$SPEC_DIR/newchirp.spec" <<SPEC
 Name:           newchirp
 Version:        $VERSION
@@ -108,6 +110,7 @@ rm -rf %{buildroot}
 mkdir -p \\
   %{buildroot}/opt/newchirp \\
   %{buildroot}/usr/bin \\
+  %{buildroot}/usr/lib/udev/rules.d \\
   %{buildroot}/usr/share/applications \\
   %{buildroot}/usr/share/doc/newchirp \\
   %{buildroot}/usr/share/icons/hicolor/16x16/apps \\
@@ -120,6 +123,8 @@ cp -a %{_sourcedir}/bundle/. %{buildroot}/opt/newchirp/
 find %{buildroot}/opt/newchirp -type d -name __pycache__ -prune -exec rm -rf {} +
 find %{buildroot}/opt/newchirp -type f -name '*.pyc' -delete
 ln -s /opt/newchirp/newchirp %{buildroot}/usr/bin/newchirp
+install -m 0644 %{_sourcedir}/project/70-newchirp-radios.rules \\
+  %{buildroot}/usr/lib/udev/rules.d/70-newchirp-radios.rules
 for size in 16 32 64 128 256 512; do
   icon="%{_sourcedir}/project/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_\${size}.png"
   if [ -f "\$icon" ]; then
@@ -148,6 +153,7 @@ find %{buildroot}/usr/share/icons -type f -exec chmod 0644 {} +
 %files
 /opt/newchirp
 /usr/bin/newchirp
+/usr/lib/udev/rules.d/70-newchirp-radios.rules
 /usr/share/applications/newchirp.desktop
 /usr/share/doc/newchirp/copyright
 /usr/share/icons/hicolor/*/apps/newchirp.png

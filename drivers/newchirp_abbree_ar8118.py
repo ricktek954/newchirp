@@ -11,8 +11,8 @@ The protocol and memory layout were recovered statically from Abbree's
 SF-8118 / 8118.exe CPS and Hiroyasu's "IC-980Pro" CPS (both Borland C++
 Builder; Ghidra). See docs/ABBREE_AR8118_PROTOCOL.md. The read path matches
 the NewChirp Web Programmer profile that read a real AR-8118 on 2026-12-01
-(mailbox UID 1184). The write path follows the CPS `Write` routine and has
-not been tried on a radio yet.
+(mailbox UID 1184). The write path follows the CPS `Write` routine; owners
+confirmed it on AR-8118 radios (see docs/DRIVER_STATUS.md).
 
 The image is the CPS's 64 KB buffer cut after 0xC01F, so addresses are image
 offsets. It is the same layout the Web Programmer saves.
@@ -23,8 +23,9 @@ import struct
 import time
 
 from chirp import chirp_common, directory, errors, memmap
-from chirp.settings import RadioSetting, RadioSettingGroup
-from chirp.settings import RadioSettingValueBoolean
+from chirp.settings import RadioSetting, RadioSettingGroup, RadioSettings
+from chirp.settings import RadioSettingValueBoolean, RadioSettingValueList
+from chirp.settings import RadioSettingValueString
 
 
 LOG = logging.getLogger(__name__)
@@ -39,6 +40,10 @@ DATA = 0x57   # "W" hi lo len + data (read reply and write frame)
 ACK = 0x06
 END = b"E"
 CONNECT_ATTEMPTS = 3
+# Seconds to wait before reopening the USB interface when the program request
+# itself fails. On Linux a write started right after a read can fail here with
+# EPROTO (forum report, 2026-12-27).
+USB_RETRY_DELAYS = (0.5, 1.0, 2.0)
 REPLY_TIMEOUT = 5.0  # Timer_TimeOut re-armed for every step
 
 BLOCK = 0x10
@@ -70,6 +75,112 @@ POWER_LEVELS = [
     chirp_common.PowerLevel("Low", watts=5),
     chirp_common.PowerLevel("High", watts=25),
 ]
+
+# Radio settings, from the CPS pack routine and the control handlers (SF-8118
+# FUN_0041c984; the IC-980Pro and dual-band 8118.exe store them at the same
+# addresses). Only controls the CPS shows are listed. Each choice is
+# (label, stored value).
+VFO_A = 0xA000
+VFO_B = 0xA030
+VFO_MODE = 0x1E
+VFO_CHANNEL_MODE = 1
+CHANNEL_LOCK = 0xB025
+MESSAGE_FLAG = 0xB0B5  # 1: the radio uses the 10-character message at 0xB0AB
+MESSAGE_LONG = 0xB0AB
+
+_OFF_ON = [("Off", 0), ("On", 1)]
+
+
+def _numbered(labels):
+    return [(label, index) for index, label in enumerate(labels)]
+
+
+_CHANNEL_CHOICES = [("Channel %i" % n, n) for n in range(1, CHANNELS + 1)]
+
+# (name, label, address, struct format, choices, help)
+_GENERAL = (
+    ("squelch", "Squelch", 0xB01B, "B",
+     [(str(n), n) for n in range(10)], "0 is open; 9 is the tightest."),
+    ("tot", "Transmit time-out", 0xB00E, "<H",
+     [("Off", 0)] + [("%i seconds" % n, n) for n in range(30, 271, 30)],
+     "Stops a transmission that runs longer than this."),
+    ("toa", "Time-out warning", 0xB010, "B",
+     [("Off", 0), ("1 second", 1)]
+     + [("%i seconds" % n, n) for n in range(2, 11)],
+     "How long before the transmit time-out the radio warns you."),
+    ("apo", "Automatic power off", 0xB016, "<H",
+     [("Off", 0), ("10 minutes", 10), ("30 minutes", 30), ("1 hour", 60)]
+     + [("%i hours" % n, n * 60) for n in range(2, 13)], None),
+    ("ab_switch", "A/B switch", 0xB021, "B",
+     _numbered(["Auto", "On", "Off"]), None),
+    ("double_watch", "Double watch", 0xB0A9, "B", _OFF_ON, None),
+    ("power_on_mode", "Power-on mode", 0xB0AA, "B",
+     _numbered(["Off", "On", "Auto"]),
+     "What the radio does when its supply is switched on."),
+)
+_AUDIO = (
+    ("key_beep", "Key beep", 0xB018, "B", _OFF_ON, None),
+    ("roger", "Roger beep", 0xB086, "B",
+     _numbered(["Off", "1", "2", "3"]), None),
+    ("vox", "VOX", 0xB01C, "B",
+     [("Off", 0)] + [(str(n), n) for n in range(1, 10)],
+     "Voice-operated transmit level."),
+    ("vox_delay", "VOX delay", 0xB01D, "<H",
+     [("0.3 seconds", 300), ("0.5 seconds", 500), ("1 second", 1000),
+      ("1.5 seconds", 1500), ("2 seconds", 2000), ("3 seconds", 3000)],
+     None),
+    ("mic", "Microphone", 0xB0A7, "B",
+     _numbered(["Hand microphone", "Radio body"]), None),
+    ("denoise", "Microphone noise reduction", 0xB0A8, "B", _OFF_ON, None),
+)
+_DISPLAY = (
+    ("backlight", "Backlight", 0xB014, "B",
+     [("5 seconds", 5), ("10 seconds", 10), ("15 seconds", 15),
+      ("20 seconds", 20), ("Always on", 0xFF)], None),
+    ("key_lock", "Key lock", 0xB015, "B",
+     _numbered(["Manual", "Auto"]), None),
+    ("language", "Language", 0xB030, "B",
+     _numbered(["Chinese", "English"]), None),
+    ("channel_names", "Show channel names", 0xB01F, "B", _OFF_ON, None),
+    ("single_frequency", "Show a single frequency", 0xB0A6, "B", _OFF_ON,
+     None),
+    ("menu", "Menu", 0xB026, "B", _OFF_ON,
+     "The manufacturer's software labels this only \"Menu\". On is the "
+     "normal setting."),
+)
+_SCAN = (
+    ("scan_resume", "Scan resume", 0xB011, "B",
+     _numbered(["Time", "Carrier", "Seek"]), None),
+    ("priority", "Priority scan channel", 0xB012, "<H",
+     [("Off", 0)] + _CHANNEL_CHOICES, None),
+    ("home", "Home channel", 0xB0A4, "<H", _CHANNEL_CHOICES, None),
+    ("channel_lock", "Lock in channel mode", CHANNEL_LOCK, "B", _OFF_ON,
+     "Turning this on also puts A and B in channel mode, as the "
+     "manufacturer's software does."),
+)
+_VFO = (
+    ("mode", "Display", VFO_MODE, "B",
+     _numbered(["Frequency", "Channel", "Channel and frequency"]), None),
+    ("step", "Tuning step", 0x1F, "<I",
+     [("%g kHz" % (hz / 1000), hz) for hz in
+      (2500, 5000, 6250, 10000, 12500, 20000, 25000, 30000, 50000)], None),
+)
+# VFO flag bits: (name, label, offset, shift, mask, labels)
+_VFO_BITS = (
+    ("power", "Transmit power", 0x0D, 5, 1, ["Low", "High"]),
+    ("width", "Bandwidth", 0x0D, 4, 1, ["Narrow", "Wide"]),
+    ("compander", "Compander", 0x0D, 1, 1, ["Off", "On"]),
+)
+# (name, label, length, addresses and sizes the CPS copies the text to)
+_CALL_SIGN = ("call_sign", "User name or call sign", 8, ((0xB040, 8),))
+_MESSAGE_2 = ("message_2", "Power-on message, line 2", 20,
+              ((0xB08C, 20), (0xB038, 8)))
+_MESSAGE_SHORT = ("message_1", "Power-on message, line 1", 8,
+                  ((0xB006, 8),))
+_MESSAGE_FULL = ("message_1", "Power-on message, line 1", 10,
+                 ((MESSAGE_LONG, 10), (0xB006, 8)))
+# The CPS text boxes refuse ! " # $ % & ' ( ) and { | } ~.
+TEXT_CHARSET = " " + "".join(chr(c) for c in range(0x2A, 0x7B))
 
 
 def channel_address(number):
@@ -125,6 +236,28 @@ def stamp_write_time(image, now):
         now.tm_mday, now.tm_hour, now.tm_min])
 
 
+def message_layout(image):
+    """The power-on text field this radio uses, or None if it is unknown."""
+    if image[MESSAGE_FLAG] == 1:
+        return _MESSAGE_FULL
+    unread = (image[LATE_SETTINGS_BLOCK:LATE_SETTINGS_BLOCK + BLOCK]
+              == b"\xff" * BLOCK)
+    start = bytes(image[MESSAGE_LONG:LATE_SETTINGS_BLOCK])
+    if unread and start.strip(b"\x00\xff"):
+        # A Web Programmer image of a newer radio: the end of its
+        # 10-character text was never read, so it cannot be edited safely.
+        return None
+    return _MESSAGE_SHORT
+
+
+def decode_text(image, spec):
+    address, size = spec[3][0]
+    raw = bytes(image[address:address + size])
+    raw = raw.split(b"\x00", 1)[0].split(b"\xff", 1)[0]
+    return "".join(chr(c) if chr(c) in TEXT_CHARSET else " "
+                   for c in raw).rstrip()
+
+
 class AR8118Protocol(object):
     """CPS session over a NewChirp HID transport (whole reports)."""
 
@@ -156,11 +289,32 @@ class AR8118Protocol(object):
             self.status_fn(status)
 
     def connect(self):
+        """Enter programming mode.
+
+        Only this request is ever repeated: nothing has been read or written
+        yet, so sending it again is safe.
+        """
         last = "no reply"
-        for _attempt in range(CONNECT_ATTEMPTS):
-            self.transport.discard_input()
-            self._send(PROGRAM_REQUEST)
-            report = self.transport.read_report(1.5)
+        attempts = usb_failures = 0
+        while attempts < CONNECT_ATTEMPTS:
+            try:
+                if usb_failures:
+                    self.transport.reopen()
+                self.transport.discard_input()
+                self._send(PROGRAM_REQUEST)
+                report = self.transport.read_report(1.5)
+            except Exception as exc:
+                LOG.warning("USB failure on the program request: %s", exc)
+                if usb_failures == len(USB_RETRY_DELAYS):
+                    raise errors.RadioError(
+                        "The USB connection to the %s failed before anything "
+                        "was sent to its memory (%s). Turn the radio off for "
+                        "3 seconds, turn it back on, then try again. The USB "
+                        "cable can stay connected." % (self.model, exc))
+                time.sleep(USB_RETRY_DELAYS[usb_failures])
+                usb_failures += 1
+                continue
+            attempts += 1
             if report is None:
                 continue
             if report[:1] == PROGRAM_REPLY:
@@ -289,7 +443,7 @@ class AbbreeAR8118Radio(chirp_common.CloneModeRadio):
             "3. Choose the ASER-471 interface and start the read.")
         prompts.pre_upload = (
             "Writing sends every used channel, the channel list, the VFO "
-            "and the radio settings read from this radio. Write only an "
+            "and the radio settings. Write only an "
             "image read from this radio, and keep the radio on until "
             "NewChirp finishes.")
         return prompts
@@ -298,7 +452,7 @@ class AbbreeAR8118Radio(chirp_common.CloneModeRadio):
         rf = chirp_common.RadioFeatures()
         rf.has_name = True
         rf.has_bank = False
-        rf.has_settings = False
+        rf.has_settings = True
         rf.has_tuning_step = False
         rf.has_ctone = True
         rf.has_rx_dtcs = True
@@ -485,6 +639,139 @@ class AbbreeAR8118Radio(chirp_common.CloneModeRadio):
         image[address:address + RECORD_SIZE] = record
         set_channel_used(image, number, True)
         self._mmap = memmap.MemoryMapBytes(bytes(image))
+
+    def _fields(self, image):
+        """Settings groups for this image: (name, label, fields).
+
+        A field is (name, label, help, kind, spec); kind is "choice",
+        "bits" or "text".
+        """
+        newer = image[MESSAGE_FLAG] == 1
+        message = message_layout(image)
+        texts = [_MESSAGE_2, _CALL_SIGN]
+        if message:
+            texts.insert(0, message)
+        groups = []
+        for name, label, table in (
+                ("general", "General", _GENERAL),
+                ("audio", "Audio and VOX", _AUDIO),
+                ("display", "Display and keys", _DISPLAY),
+                ("scan", "Scan and channels", _SCAN)):
+            fields = [
+                (item[0], item[1], item[5], "choice", item[2:5])
+                for item in table
+                # The older dual-band software has no power-on mode.
+                if item[0] != "power_on_mode" or newer]
+            groups.append((name, label, fields))
+        groups.append(("texts", "Power-on text", [
+            (spec[0], spec[1], None, "text", spec) for spec in texts]))
+        for name, label, base in (("vfo_a", "VFO A", VFO_A),
+                                  ("vfo_b", "VFO B", VFO_B)):
+            fields = [
+                ("%s_%s" % (name, item[0]), item[1], item[5], "choice",
+                 (base + item[2],) + item[3:5]) for item in _VFO]
+            fields += [
+                ("%s_%s" % (name, item[0]), item[1], None, "bits",
+                 (base + item[2],) + item[3:6]) for item in _VFO_BITS]
+            groups.append((name, label, fields))
+        return groups
+
+    @staticmethod
+    def _choices(image, kind, spec):
+        """(choices, stored value) of a list field."""
+        if kind == "bits":
+            address, shift, mask, labels = spec
+            return _numbered(labels), (image[address] >> shift) & mask
+        address, form, choices = spec
+        stored = struct.unpack_from(form, image, address)[0]
+        if stored not in [value for _label, value in choices]:
+            # Not a value the manufacturer's software writes: show it, and
+            # keep it unless the user picks something else.
+            choices = choices + [("Radio value %i" % stored, stored)]
+        return choices, stored
+
+    def get_settings(self):
+        image = self._image()
+        groups = []
+        for group_name, group_label, fields in self._fields(image):
+            group = RadioSettingGroup(group_name, group_label)
+            for name, label, doc, kind, spec in fields:
+                if kind == "text":
+                    value = RadioSettingValueString(
+                        0, spec[2], decode_text(image, spec), False,
+                        TEXT_CHARSET)
+                else:
+                    choices, stored = self._choices(image, kind, spec)
+                    if [text for text, _value in choices] == ["Off", "On"]:
+                        value = RadioSettingValueBoolean(bool(stored))
+                    else:
+                        value = RadioSettingValueList(
+                            [text for text, _value in choices],
+                            current_index=[
+                                v for _text, v in choices].index(stored))
+                setting = RadioSetting(name, label, value)
+                if doc:
+                    setting.set_doc(doc)
+                group.append(setting)
+            groups.append(group)
+        return RadioSettings(*groups)
+
+    def set_settings(self, settings):
+        image = self._image()
+        fields = {field[0]: field for _name, _label, group in
+                  self._fields(image) for field in group}
+        changed = set()
+        for setting in self._walk_settings(settings):
+            name = setting.get_name()
+            if name not in fields:
+                raise errors.InvalidValueError(
+                    "Unknown %s setting: %s" % (self.MODEL, name))
+            _name, _label, _doc, kind, spec = fields[name]
+            if kind == "text":
+                text = str(setting.value).rstrip()
+                if text != decode_text(image, spec):
+                    self._store_text(image, spec, text)
+                    changed.add(name)
+                continue
+            choices, stored = self._choices(image, kind, spec)
+            if isinstance(setting.value, RadioSettingValueBoolean):
+                value = int(bool(setting.value))
+            else:
+                value = dict(choices)[str(setting.value)]
+            if value == stored:
+                continue
+            if kind == "bits":
+                address, shift, mask, _labels = spec
+                image[address] = (image[address] & ~(mask << shift) & 0xFF
+                                  ) | (value << shift)
+            else:
+                struct.pack_into(spec[1], image, spec[0], value)
+            changed.add(name)
+        if image[CHANNEL_LOCK] == 1 and changed & {
+                "channel_lock", "vfo_a_mode", "vfo_b_mode"}:
+            # Same rule as the CPS (cWorkModeLockClick).
+            if not any(channel_used(image, n)
+                       for n in range(1, CHANNELS + 1)):
+                raise errors.InvalidValueError(
+                    "Add at least one channel before locking the radio in "
+                    "channel mode.")
+            image[VFO_A + VFO_MODE] = VFO_CHANNEL_MODE
+            image[VFO_B + VFO_MODE] = VFO_CHANNEL_MODE
+        if changed:
+            self._mmap = memmap.MemoryMapBytes(bytes(image))
+
+    def _walk_settings(self, elements):
+        for element in elements:
+            if isinstance(element, RadioSetting):
+                yield element
+            else:
+                yield from self._walk_settings(element)
+
+    @staticmethod
+    def _store_text(image, spec, text):
+        data = text.encode("ascii")
+        for address, size in spec[3]:
+            image[address:address + size] = data[:size].ljust(size, b"\x00")
 
     @classmethod
     def match_model(cls, filedata, filename):

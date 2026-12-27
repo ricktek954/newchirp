@@ -20,6 +20,7 @@
 - [port_for](port_for.md)
 - [product_for](product_for.md)
 - [read_report](read_report.md)
+- [reopen](reopen.md) — Close and open the interface again after a USB failure.
 - [reset_input_buffer](reset_input_buffer.md)
 - [write](write.md)
 - [write_report](write_report.md)

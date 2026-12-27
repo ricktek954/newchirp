@@ -94,7 +94,7 @@ Last updated: 2026-12-27
 | BTECH UV-PRO | `drivers/newchirp_btech_uvpro_compat.py` | Stock GAIA over Bluetooth SPP | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP write path, allowed on firmware 0.9.3 and 0.9.6 with read-back verification; channels shown 1-30 like the BTECH app (radio index N - 1) | Experimental compatibility override |
 | AnyTone AT-D578UVIII Plus | `drivers/newchirp_anytone_d578uviii.py` | D578UV CPS serial, 115200 8N1 | 4000 channels + zones | Yes, offline-tested | Hidden | Experimental |
 | TYT MD-UV380 | `drivers/newchirp_tyt_mduv380.py` | ST DfuSe USB 0483:DF11 + libusb | 3000 channels + zones | Yes, offline-tested | Hidden | Experimental |
-| Abbree AR-8118 (alias Hiroyasu IC-980Pro) | `drivers/newchirp_abbree_ar8118.py` | USB HID raw reports, product `ASER-471` (`scripts/newchirp_usb_hid.py`) | 240 channels, VFO/settings blocks kept | Channel write from static CPS analysis, hardware-confirmed | Hidden | Supported; core read/write hardware-confirmed 2026-12-23 (settings not edited; IC-980Pro and desktop HID path untested) |
+| Abbree AR-8118 (alias Hiroyasu IC-980Pro) | `drivers/newchirp_abbree_ar8118.py` | USB HID raw reports, product `ASER-471` (`scripts/newchirp_usb_hid.py`) | 240 channels, radio settings page | Channel write from static CPS analysis, hardware-confirmed | Hidden | Supported; core read/write hardware-confirmed 2026-12-23 (settings page not confirmed on a radio; IC-980Pro not confirmed) |
 | Hiroyasu CQ-7373 | `drivers/newchirp_hiroyasu_cq7373.py` | USB-C, USB device 0483:5770 opened by the CPS like a serial port (inferred USB CDC virtual serial port); 32-byte block read/write, no checksum | 1000 channels; settings kept as read | Whole-image write from static CPS analysis, offline-tested | Hidden | Experimental; not tried on a radio |
 | Baofeng UV-9G | Pinned CHIRP `baofeng_wp970i.py` with `drivers/newchirp_uv9g.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Stock CHIRP driver | Invalid service calibration values are read-only and preserved | Experimental compatibility override |
 | Baofeng UV-9R | `drivers/newchirp_uv9r.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Retry for missing write ACK | Stock CHIRP driver | Experimental |
@@ -5055,8 +5055,12 @@ Last updated: 2026-12-27
 - Implemented: 240 channels; RX/TX frequency (TX 0 = receive only, shown as
   duplex "off"), CTCSS/DCS per direction with DCS polarity, wide/narrow,
   High/Low power, scan add, 10-character name, busy lock and compander.
-  Byte 12 bits 0-2, byte 13 bits 0 and 2-3, the scrambler byte and every
-  VFO and settings byte are kept as read.
+  Byte 12 bits 0-2, byte 13 bits 0 and 2-3 and the scrambler byte are kept
+  as read.
+- Settings page (desktop): the controls the manufacturer's software shows for
+  general, audio/VOX, display/keys, scan, power-on text and basic VFO A/B
+  options. Map and exclusions are in the protocol notes. Every other settings
+  byte, including the band limits, is kept as read.
 - Frequency rules: 136-174 MHz and 400-470 MHz (the CPS `_config.ini`; the
   radio refuses airband, mailbox UID 1229), multiples of 5 or 6.25 kHz.
 - Read/write policy: read follows the CPS (ID block, bitmap, 0xA000-0xA05F,
@@ -5082,21 +5086,37 @@ Last updated: 2026-12-27
   Ghidra 12.2 headless, static only.
 - IC-980Pro: same HID identity, handshake, session and channel layout as
   the GMRS AR-8118 CPS; its CPS maps one more settings byte (0xB088), which
-  NewChirp keeps as read. Listed as an alias with the same policy.
-- Driver SHA-256: `64e2b586de65fc7f2f4ff71573720483a01fe966bbcd73e31dc8ba2ea3909acc`
-- USB transport SHA-256: `3263851fb4429fd1ef5cd89e468427e770a0debfe3b81e862156694b337cdc5b`
+  NewChirp keeps as read (1750 Hz tone hold). Listed as an alias with the same policy.
+- Driver SHA-256: `1ec96397206b0397398c1c68cc66bbff164bb8e75b302ccec0f725c811b518c5`
+- USB transport SHA-256: `7d3fcfedb8ad21ece55fbbc642c093987fd794c81572066b2c2036bdc4276814`
 - Hardware validation: AR-8118 (GMRS) full read through the Web Programmer
   on Windows, 2026-12-01 (mailbox UID 1184). Core read/write confirmed
   2026-12-23 (mailbox UIDs 1655 and 1688): a Web Programmer write of a test
   channel (ch 38) read back identical to the written image, and the channel
-  was still there after a power cycle. The desktop HID transport and any
-  IC-980Pro operation are untested.
-- Known limitations: settings are not edited; Linux needs read/write access
-  to the radio's hidraw node (udev rule); a radio with a programming
-  password is refused.
+  was still there after a power cycle. Desktop HID on Ubuntu: a forum post
+  (2026-12-27) reports channel reads and writes working after adding a udev
+  rule and power-cycling between a read and a write. The post says both
+  profiles work, but not whether an actual IC-980Pro was used.
+- Linux access: `linux/70-newchirp-radios.rules` (DEB, RPM, Pacman) gives the
+  logged-in user the ASER-471 hidraw node. AppImage users follow
+  `newchirp.net/faq#linux-usb-radio`. The rule has not been tried on Linux.
+- USB failure on the program request (EPROTO on Linux when writing right
+  after a read, same post): the interface is reopened and only that request
+  is repeated, after 0.5, 1 and 2 s; then the user is told to power-cycle.
+  Later USB failures still stop the session with no retry. The cause is not
+  known, and the retry is not confirmed on a radio.
+- Settings evidence: static analysis of all three CPS programs, plus an
+  owner's four saved images (mailbox UID 1655), which decode to sensible
+  values and stay byte-identical when nothing is edited. No settings write
+  has been tried on a radio.
+- Known limitations: VFO frequency, tones and offset, and the IC-980Pro's
+  1750 Hz tone hold, are not edited; the Web Programmer has no settings page
+  and keeps the settings as read; a radio with a programming password is
+  refused.
 - Status: left Experimental 2026-12-23 (ledger `w-20261126-044a`).
-- Next milestone: an owner's desktop read and an IC-980Pro read; the
-  settings page (ledger `w-20261223-cf1f`).
+- Next milestone: a Linux write right after a read, without a power cycle, on
+  a build with the retry; confirmation on an actual IC-980Pro; a
+  settings change confirmed on a radio (ledger `w-20261223-cf1f`).
 
 ### Hiroyasu CQ-7373
 

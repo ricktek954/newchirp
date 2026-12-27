@@ -74,6 +74,11 @@ rpm -qp --requires "$RPM" | grep -Fx 'libGLESv2.so.2()(64bit)'
 tar -xOf "$PACMAN" .PKGINFO | grep -Fx "pkgver = ${VERSION}-1"
 tar -xOf "$PACMAN" .PKGINFO | grep -Fx 'depend = libglvnd'
 tar -xOf "$PACMAN" .PKGINFO | grep -Fx 'depend = mesa'
+# USB HID radios (Abbree AR-8118) need this rule for non-root access.
+UDEV_RULE="usr/lib/udev/rules.d/70-newchirp-radios.rules"
+dpkg-deb -c "$DEB" | grep -F "./$UDEV_RULE"
+rpm -qpl "$RPM" | grep -Fx "/$UDEV_RULE"
+tar -tf "$PACMAN" | grep -Fx "$UDEV_RULE"
 
 SMOKE_ROOT="$(mktemp -d)"
 cleanup() {
