@@ -84,6 +84,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `youtube:reply-2026-12-27`
 - **2026-12-27** NewChirp Desktop (#w-20261227-b8a6, enhancement, fix_committed): Forum reply posted by the owner: good idea, will add it
   Ref: `forum:Link (2026-12-27)`
+- **2026-12-27** Retevis RA89 (#w-20261227-9d9c, bug, pending_validation): Told reporter the fix will be in the next Windows version; asked for a read, comparison, then one write and power-cycle read-back
+  Ref: `mail:179840079236.69357.7479384301569871539@newchirp.net`
 - **2026-12-27** Wouxun KG-905G (#w-20261227-4930, new_driver, experimental): Told the YouTube viewer the original KG-905G will be in the next desktop update
   Ref: `youtube:kg905g-reply-2026-12-27`
 
