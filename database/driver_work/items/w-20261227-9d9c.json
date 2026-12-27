@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 19:44:57",
+  "kind": "bug",
+  "manufacturer": "Retevis",
+  "model": "RA89",
+  "occurred_at": null,
+  "priority": "critical",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox UID 1768",
+  "status": "fix_committed",
+  "summary": "1.0.107 read the radio but 46 of 70 channels were refused on write (Tone 205.1, DTCS 004). Tone words were read big-endian and packed fields mirrored. The Web Programmer's TH-UV88 family had the same fault and a 32-byte channel stride instead of 21.",
+  "title": "Tones, power and most settings decoded from the wrong bits",
+  "uid": "w-20261227-9d9c"
+}

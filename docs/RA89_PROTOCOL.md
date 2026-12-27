@@ -1,6 +1,6 @@
 # Retevis RA89 CPS Protocol
 
-Last updated: 2026-11-07
+Last updated: 2026-12-27
 
 This document records the evidence behind
 `drivers/newchirp_ra89.py`. The implementation is derived from Retevis's
@@ -156,7 +156,7 @@ a read-side checksum mismatch.
 | `0x1180-0x1199` | 200-bit active-channel bitmap | Read/write |
 | `0x11A0-0x11B9` | 200-bit scan-skip bitmap | Read/write |
 | `0x1680-0x193F` | Factory/calibration/runtime protected region | Never written |
-| `0x191E` high nibble | Region code | Read-only presentation |
+| `0x191E` | Region code (CHIRP only, not in either CPS) | Preserved, not exposed |
 | `0x1940-0x195F` | Startup text lines, 16 bytes each | Editable |
 | `0x1960-0x1C2F` | 200 channel names, 10 bytes each | Read/write |
 | `0x2180-0x21DF` | 24 FM preset records | Preserved, not exposed |
@@ -171,11 +171,13 @@ Each channel record is 21 bytes:
 | --- | --- |
 | `0-3` | RX frequency, little-endian u32 in 10 Hz units |
 | `4-7` | TX frequency, little-endian u32 in 10 Hz units; `FFFFFFFF` means TX inhibited |
-| `8-9` | Scramble high nibble and RX tone/12-bit DCS value, stored big-endian |
-| `10-11` | RX/tx DCS polarity flags and TX tone/12-bit DCS value, stored big-endian |
-| `12` | Power, bandwidth, and bus-lock fields |
-| `13` | Optional signaling, name-display flag, and unknown bits |
-| `14` | PTT-ID, step, and unknown bits |
+| `8` | RX tone, low 8 bits |
+| `9` | Bits 0-3 RX tone high bits; bits 4-7 scrambler (0 off, 1 on) |
+| `10` | TX tone, low 8 bits |
+| `11` | Bits 0-3 TX tone high bits; bits 4-5 kept; bit 6 RX DCS inverted; bit 7 TX DCS inverted |
+| `12` | Bit 0 TX inhibit; bit 1 reverse; bits 2-3 busy lock; bits 4-5 width (0 wide, 1 mid, 2 narrow); bits 6-7 power (0 high, 1 mid, 2 low) |
+| `13` | Bit 1 talkaround; bit 2 show name; bits 3-4 optional signaling |
+| `14` | Bits 0-3 step; bits 4-5 DTMF PTT ID; bits 6-7 5-tone PTT ID |
 | `15-20` | First six name characters |
 
 The extra 10 name characters are in the separate name table. The first six
@@ -187,6 +189,31 @@ The vendor sample map validates the record interpretation with active channels
 at 435.230, 438.050, 439.075, 144.950, 145.000, 400.0625, and 400.075 MHz.
 Their RX and TX words are duplicated and their tone words are `FF0F`, matching
 the decoded off-tone representation.
+
+### Packed fields (corrected 2026-12-27)
+
+Up to NewChirp 1.0.107 this driver read the tone words big-endian and most
+bit fields from the wrong end of the byte. 100.0 Hz (`E8 03`) showed as
+205.1, 107.2 Hz (`30 04`) as DTCS 004 (mailbox UID 1768). The layout now
+comes from two decompiled official programs that agree with each other:
+V1.08 (`ChInformtion.DisdataGridViewPro`, `RadioSet.DisSetDataPro`) and
+V1.4.7 (`CpsHelper.dll`, `RA89Cps.ParseChannel`, `UpdateChannel`,
+`ParseSetting`). A tone value is the frequency times 10 (above 511), an
+octal DCS code (0-511), or off (above 2600). V1.4.7 also ships a factory file
+with raw bytes and decoded values; all channels and 20 settings match.
+
+Settings, as byte offset and bits: `0x1140` bit 4 A memory mode, bit 5 B
+memory mode; `0x1141`/`0x1142` A/B channel; `0x1160` side key 1 (0-3) and 2
+(4-7), `0x1161` the same for long presses; `0x116C` squelch 0-4; `0x116D`
+transmit channel 0 (0 main, 1 last), intro screen 3-4, beep 7; `0x116E`
+time-out 0-4; `0x116F` end tone 2-3, roger 6-7; `0x1170` LED mode 0-2, display
+4-5, scan type 6-7; `0x1174` light 0-3, dual wait 4, key lock 5, radio
+monitor 6, voice 7; `0x1175` VOX level 0-2, delay 3-6, switch 7; `0x1176` key
+mode 0-1, battery save 2-3.
+
+CHIRP's `th_uv88` differs from both CPS versions in two places: it swaps the
+RX and TX DCS inversion bits, and it lists "Last" before "Main" for the
+transmit channel. NewChirp follows the CPS.
 
 ## Implementation and write policy
 
@@ -212,7 +239,8 @@ Not exposed:
 - Static OEM CPS analysis: E1.
 - Synthetic OEM-wire replay and fragmented reads: E2.
 - Physical OEM CPS serial capture: not collected.
-- Physical NewChirp read compared with the CPS: pending.
+- Physical NewChirp read: completed by one owner with 1.0.107 (UID 1768);
+  comparison with the CPS pending on the corrected layout.
 - Controlled NewChirp write/read-back: pending.
 
 The reporter's next test should begin with a read and an unedited image backup.

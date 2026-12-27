@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 19:44:57",
+  "details": "1.0.107 read the radio but 46 of 70 channels were refused on write (Tone 205.1, DTCS 004). Tone words were read big-endian and packed fields mirrored. The Web Programmer's TH-UV88 family had the same fault and a 32-byte channel stride instead of 21.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1768",
+  "item": "w-20261227-9d9c",
+  "occurred_at": "2026-12-27",
+  "summary": "Tones, power and most settings decoded from the wrong bits"
+}

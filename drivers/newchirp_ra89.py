@@ -44,7 +44,6 @@ ACTIVE_BASE = 0x1180
 SKIP_BASE = 0x11A0
 WORKMODE_BASE = 0x1140
 SETTINGS_BASE = 0x1160
-REGION_OFFSET = 0x191E
 INTRO_BASE = 0x1940
 NAME_BASE = 0x1960
 NAME_EXTRA_SIZE = 10
@@ -507,39 +506,45 @@ def _encode_tone(spec):
     if mode == "":
         return 0x0FFF, "N"
     if mode == "Tone":
-        return int(float(value) * 10), "N"
+        return int(round(float(value) * 10)), "N"
     if mode == "DTCS":
         return int(str(value), 8) & 0x0FFF, polarity
     raise errors.InvalidDataError("Unsupported tone mode %r" % mode)
 
 
 def _tone_fields(raw):
-    rx_word = int.from_bytes(raw[8:10], "big")
-    tx_word = int.from_bytes(raw[10:12], "big")
-    rx_polarity = "R" if tx_word & (1 << 12) else "N"
-    tx_polarity = "R" if tx_word & (1 << 13) else "N"
+    """RX and TX tones of a channel record.
+
+    Both OEM programs agree (V1.08 ``ChInformtion.DisdataGridViewPro``,
+    V1.4.7 ``RA89Cps.ParseChannel``): each word is little-endian with the
+    tone in the low 12 bits. Byte 9 bits 4-7 hold the scrambler; byte 11
+    bit 6 inverts the RX DCS code and bit 7 the TX DCS code.
+    """
+    rx_value = raw[8] | ((raw[9] & 0x0F) << 8)
+    tx_value = raw[10] | ((raw[11] & 0x0F) << 8)
     return (
-        _decode_tone(rx_word, rx_polarity),
-        _decode_tone(tx_word, tx_polarity),
+        _decode_tone(rx_value, "R" if raw[11] & 0x40 else "N"),
+        _decode_tone(tx_value, "R" if raw[11] & 0x80 else "N"),
     )
 
 
 def _write_tone_fields(raw, tx_tone, rx_tone):
     rx_value, rx_polarity = _encode_tone(rx_tone)
     tx_value, tx_polarity = _encode_tone(tx_tone)
+    raw[8] = rx_value & 0xFF
+    raw[9] = (raw[9] & 0xF0) | (rx_value >> 8)
+    raw[10] = tx_value & 0xFF
+    raw[11] = (
+        (raw[11] & 0x30)
+        | (tx_value >> 8)
+        | (0x40 if rx_polarity == "R" else 0)
+        | (0x80 if tx_polarity == "R" else 0)
+    )
 
-    rx_word = int.from_bytes(raw[8:10], "big")
-    rx_word = (rx_word & 0xF000) | (rx_value & 0x0FFF)
-    raw[8:10] = rx_word.to_bytes(2, "big")
 
-    tx_word = int.from_bytes(raw[10:12], "big")
-    tx_word &= 0xCFFF
-    tx_word |= tx_value & 0x0FFF
-    if rx_polarity[0] == "R":
-        tx_word |= 1 << 12
-    if tx_polarity[0] == "R":
-        tx_word |= 1 << 13
-    raw[10:12] = tx_word.to_bytes(2, "big")
+def _scramble_on(raw):
+    """Scrambler nibble; the CPS shows 9 and above as off."""
+    return 0 < raw[9] >> 4 < 9
 
 
 def _extra_enabled(memory, name):
@@ -547,16 +552,6 @@ def _extra_enabled(memory, name):
         return bool(memory.extra[name].value)
     except (AttributeError, KeyError, TypeError):
         return False
-
-
-def _decode_region(image):
-    code = (image[REGION_OFFSET] >> 4) & 0x0F
-    labels = {
-        0: "Unlocked",
-        3: "EU",
-        4: "US",
-    }
-    return labels.get(code, "Unknown %i" % code)
 
 
 @directory.register
@@ -732,7 +727,8 @@ class NewChirpRA89Radio(
             return mem
 
         mem.freq = rx_freq
-        if raw[4:8] == b"\xFF\xFF\xFF\xFF":
+        # Byte 12 bit 0 is the CPS's own "Tx Inh" flag.
+        if raw[4:8] == b"\xFF\xFF\xFF\xFF" or raw[12] & 0x01:
             mem.duplex = "off"
             mem.offset = 0
         elif abs(rx_freq - tx_freq) > 25_000_000:
@@ -748,9 +744,9 @@ class NewChirpRA89Radio(
         rx_tone, tx_tone = _tone_fields(raw)
         chirp_common.split_tone_decode(mem, tx_tone, rx_tone)
 
-        mode_index = _get_bits(raw[12], 2, 2)
+        mode_index = _get_bits(raw[12], 4, 2)
         mem.mode = MODES[min(mode_index, len(MODES) - 1)]
-        power_index = _get_bits(raw[12], 0, 2)
+        power_index = _get_bits(raw[12], 6, 2)
         mem.power = POWER_LEVELS[min(power_index, len(POWER_LEVELS) - 1)]
         mem.skip = (
             ""
@@ -771,7 +767,7 @@ class NewChirpRA89Radio(
                 RadioSettingValueList(
                     B_LOCK_LIST,
                     current_index=min(
-                        _get_bits(raw[12], 4, 2),
+                        _get_bits(raw[12], 2, 2),
                         len(B_LOCK_LIST) - 1,
                     ),
                 ),
@@ -784,7 +780,7 @@ class NewChirpRA89Radio(
                 RadioSettingValueList(
                     LIST_STEPS,
                     current_index=min(
-                        _get_bits(raw[14], 5, 3),
+                        _get_bits(raw[14], 0, 4),
                         len(LIST_STEPS) - 1,
                     ),
                 ),
@@ -794,9 +790,7 @@ class NewChirpRA89Radio(
             RadioSetting(
                 "scramble",
                 "Scramble",
-                RadioSettingValueBoolean(
-                    bool(int.from_bytes(raw[8:10], "big") >> 12)
-                ),
+                RadioSettingValueBoolean(_scramble_on(raw)),
             )
         )
         mem.extra.append(
@@ -819,7 +813,7 @@ class NewChirpRA89Radio(
                 RadioSettingValueList(
                     PTTID_LIST,
                     current_index=min(
-                        _get_bits(raw[14], 2, 2),
+                        _get_bits(raw[14], 4, 2),
                         len(PTTID_LIST) - 1,
                     ),
                 ),
@@ -845,7 +839,7 @@ class NewChirpRA89Radio(
         if not _bit_is_set(image, ACTIVE_BASE, index):
             raw = bytearray(
                 b"\xFF" * 8
-                + bytes.fromhex("FF0FFF0F000006")
+                + bytes.fromhex("FF0FFF0F000004")
                 + b" " * 6
             )
 
@@ -871,21 +865,20 @@ class NewChirpRA89Radio(
         power_index = 0
         if memory.power in POWER_LEVELS:
             power_index = POWER_LEVELS.index(memory.power)
-        raw[12] = (raw[12] & ~0x03) | power_index
-        raw[12] = (
-            (raw[12] & ~0x0C)
-            | (MODES.index(memory.mode) << 2)
-        )
+        raw[12] = (raw[12] & 0x3F) | (power_index << 6)
+        raw[12] = (raw[12] & 0xCF) | (MODES.index(memory.mode) << 4)
+        if memory.duplex != "off":
+            raw[12] &= 0xFE
         if hasattr(memory.extra, "b_lock"):
             raw[12] = (
-                (raw[12] & ~0x30)
-                | (int(memory.extra["b_lock"].value) << 4)
+                (raw[12] & 0xF3)
+                | (int(memory.extra["b_lock"].value) << 2)
             )
 
         if memory.name:
-            raw[13] |= 0x20
+            raw[13] |= 0x04
         else:
-            raw[13] &= ~0x20
+            raw[13] &= 0xFB
         if hasattr(memory.extra, "signal"):
             raw[13] = (
                 (raw[13] & ~0x18)
@@ -894,22 +887,21 @@ class NewChirpRA89Radio(
 
         if hasattr(memory.extra, "pttid"):
             raw[14] = (
-                (raw[14] & ~0x0C)
-                | (int(memory.extra["pttid"].value) << 2)
+                (raw[14] & 0xCF)
+                | (int(memory.extra["pttid"].value) << 4)
             )
         if hasattr(memory.extra, "step"):
             raw[14] = (
-                (raw[14] & ~0xE0)
-                | (int(memory.extra["step"].value) << 5)
+                (raw[14] & 0xF0)
+                | int(memory.extra["step"].value)
             )
         scramble = (
             _extra_enabled(memory, "scramble")
             if hasattr(memory.extra, "scramble")
-            else bool(int.from_bytes(raw[8:10], "big") >> 12)
+            else _scramble_on(raw)
         )
-        rx_word = int.from_bytes(raw[8:10], "big")
-        rx_word = (rx_word & 0x0FFF) | ((1 if scramble else 0) << 12)
-        raw[8:10] = rx_word.to_bytes(2, "big")
+        if scramble != _scramble_on(raw):
+            raw[9] = (raw[9] & 0x0F) | (0x10 if scramble else 0)
 
         encoded_name = _encode_name(memory.name)
         raw[15:21] = encoded_name[:6]
@@ -993,16 +985,16 @@ class NewChirpRA89Radio(
             "txChSelect",
             "Priority Transmit",
             SETTINGS_BASE + 0x0D,
-            7,
+            0,
             1,
-            ["Last Channel", "Main Channel"],
+            ["Main Channel", "Last Channel"],
         )
         vox_level = RadioSettingValueInteger(
             1,
             7,
             min(
                 max(
-                    _get_bits(image[SETTINGS_BASE + 0x15], 5, 3) + 1,
+                    _get_bits(image[SETTINGS_BASE + 0x15], 0, 3) + 1,
                     1,
                 ),
                 7,
@@ -1012,7 +1004,7 @@ class NewChirpRA89Radio(
         def apply_vox_level(setting):
             self._update_image_bits(
                 SETTINGS_BASE + 0x15,
-                5,
+                0,
                 3,
                 int(setting.value) - 1,
             )
@@ -1029,8 +1021,8 @@ class NewChirpRA89Radio(
             "sqlLevel",
             "Squelch Level",
             SETTINGS_BASE + 0x0C,
-            4,
-            4,
+            0,
+            5,
             ["OFF"] + [str(value) for value in range(1, 10)],
         )
         add_bool(
@@ -1038,15 +1030,15 @@ class NewChirpRA89Radio(
             "dualWait",
             "Dual Wait/Standby",
             SETTINGS_BASE + 0x14,
-            3,
+            4,
         )
         add_list(
             basic,
             "ledMode",
             "LED Display Mode",
             SETTINGS_BASE + 0x10,
-            4,
-            4,
+            0,
+            3,
             ["Off", "On", "5s", "10s", "15s", "20s", "25s", "30s"],
         )
         add_list(
@@ -1054,31 +1046,31 @@ class NewChirpRA89Radio(
             "light",
             "Background Light Color",
             SETTINGS_BASE + 0x14,
-            5,
-            3,
+            0,
+            4,
             [str(value) for value in range(1, 8)],
         )
-        add_bool(basic, "beep", "Keypad Beep", SETTINGS_BASE + 0x0D, 0)
+        add_bool(basic, "beep", "Keypad Beep", SETTINGS_BASE + 0x0D, 7)
         add_list(
             basic,
             "tot",
             "Transmission Time-out Timer",
             SETTINGS_BASE + 0x0E,
-            4,
-            4,
+            0,
+            5,
             ["Off"] + [
                 "%s seconds" % seconds
                 for seconds in range(30, 300, 30)
             ],
         )
-        add_bool(basic, "voxSw", "VOX Switch", SETTINGS_BASE + 0x15, 0)
-        add_bool(basic, "roger", "Roger Beep", SETTINGS_BASE + 0x0F, 1)
+        add_bool(basic, "voxSw", "VOX Switch", SETTINGS_BASE + 0x15, 7)
+        add_bool(basic, "roger", "Roger Beep", SETTINGS_BASE + 0x0F, 6)
         add_list(
             basic,
             "saveMode",
             "Battery Save Mode",
             SETTINGS_BASE + 0x16,
-            4,
+            2,
             2,
             ["Off", "1:1", "1:2", "1:4"],
         )
@@ -1087,7 +1079,7 @@ class NewChirpRA89Radio(
             "scanType",
             "Scan Type",
             SETTINGS_BASE + 0x10,
-            0,
+            6,
             2,
             ["TO", "CO", "SE"],
         )
@@ -1096,14 +1088,14 @@ class NewChirpRA89Radio(
             "keylock",
             "Auto Key Lock",
             SETTINGS_BASE + 0x14,
-            2,
+            5,
         )
         add_bool(
             basic,
             "swAudio",
             "Voice Prompts",
             SETTINGS_BASE + 0x14,
-            0,
+            7,
         )
         add_list(
             basic,
@@ -1119,7 +1111,7 @@ class NewChirpRA89Radio(
             "keyMode",
             "Key Lock Mode",
             SETTINGS_BASE + 0x16,
-            6,
+            0,
             2,
             ["ALL", "PTT", "KEY", "Key & Side Key"],
         )
@@ -1128,7 +1120,7 @@ class NewChirpRA89Radio(
             "disMode",
             "Display Mode",
             SETTINGS_BASE + 0x10,
-            2,
+            4,
             2,
             ["Frequency", "Channel #", "Name"],
         )
@@ -1137,7 +1129,7 @@ class NewChirpRA89Radio(
             "radioMoni",
             "Radio Monitor",
             SETTINGS_BASE + 0x14,
-            1,
+            6,
         )
 
         add_list(
@@ -1145,7 +1137,7 @@ class NewChirpRA89Radio(
             "endToneElim",
             "End Tone Elim",
             SETTINGS_BASE + 0x0F,
-            4,
+            2,
             2,
             ["Frequency", "120", "180", "240"],
         )
@@ -1168,7 +1160,7 @@ class NewChirpRA89Radio(
             "voxDelay",
             "VOX Delay",
             SETTINGS_BASE + 0x15,
-            1,
+            3,
             4,
             [
                 "0.5S",
@@ -1183,12 +1175,6 @@ class NewChirpRA89Radio(
                 "5.0S",
             ],
         )
-        region = RadioSettingValueList(
-            [_decode_region(image)],
-            current_index=0,
-        )
-        region.set_mutable(False)
-        advanced.append(RadioSetting("region", "Region", region))
         for name, label, offset, shift in (
             ("sideKey1", "Side Key 1", SETTINGS_BASE, 0),
             ("sideKey1_long", "Side Key 1 Long", SETTINGS_BASE + 1, 0),
@@ -1210,7 +1196,7 @@ class NewChirpRA89Radio(
             "vfomrmode",
             "VFO/MR Mode",
             WORKMODE_BASE,
-            3,
+            4,
             1,
             ["Frequency", "Channel"],
         )
@@ -1219,20 +1205,10 @@ class NewChirpRA89Radio(
             "vfomrmodeb",
             "VFO/MR Mode B",
             WORKMODE_BASE,
-            2,
+            5,
             1,
             ["Frequency", "Channel"],
         )
-        add_list(
-            workmode,
-            "ab",
-            "A/B Select",
-            WORKMODE_BASE + 2,
-            5,
-            1,
-            ["B", "A"],
-        )
-
         mr_a = RadioSettingValueInteger(
             1,
             CHANNEL_COUNT,
@@ -1242,7 +1218,7 @@ class NewChirpRA89Radio(
             1,
             CHANNEL_COUNT,
             min(
-                max(_get_bits(image[WORKMODE_BASE + 2], 0, 5) + 1, 1),
+                max(image[WORKMODE_BASE + 2] + 1, 1),
                 CHANNEL_COUNT,
             ),
         )
@@ -1254,11 +1230,9 @@ class NewChirpRA89Radio(
             )
 
         def apply_mr_b(setting):
-            self._update_image_bits(
+            self._update_image(
                 WORKMODE_BASE + 2,
-                0,
-                5,
-                int(setting.value) - 1,
+                bytes((int(setting.value) - 1,)),
             )
 
         setting_a = RadioSetting("mrAch", "MR A Channel #", mr_a)

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 19:44:57",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "sha256:c52b2b983604c553d9b4f8d7ce197ec8e301abc8a4e68581dbe960f5fc928ab6",
+  "item": "w-20261227-9d9c",
+  "occurred_at": "2026-12-27",
+  "summary": "Decompiled CPS V1.08 and V1.4.7; both agree on every channel and settings field. V1.4.7 factory file: all channels and 20 settings match the corrected driver."
+}

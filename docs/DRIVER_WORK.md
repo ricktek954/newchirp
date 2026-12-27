@@ -1841,6 +1841,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261223-434a bug | fix_committed | high:** Session stops at the V1.08 E6 baud frame; single-shot identify
   UIDs 1668/1669/1674. RA89 never answers E6 (Retevis CPS V1.4.7, CHIRP and Web Programmer skip it). Driver drops E6, retries identify 6x like the CPS, aligns replies on FE FE EF EE, always sends E5 on failure, retries unanswered reads; writes never resent.
   Source: `mailbox:UID 1669` 
+- **#w-20261227-9d9c bug | fix_committed | critical:** Tones, power and most settings decoded from the wrong bits
+  1.0.107 read the radio but 46 of 70 channels were refused on write (Tone 205.1, DTCS 004). Tone words were read big-endian and packed fields mirrored. The Web Programmer's TH-UV88 family had the same fault and a 32-byte channel stride instead of 21.
+  Source: `email` mailbox UID 1768
 - **#64 maintenance | experimental | normal:** Current driver status
   Transport: OEM addressed blocks, 57,600 8N1, DTR/RTS on. Read: 200 channels + core settings. Write: Yes, offline-tested. Settings: Core settings and startup text. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:88

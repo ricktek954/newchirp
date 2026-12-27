@@ -412,11 +412,13 @@ class RA89DriverTest(unittest.TestCase):
                 467_562_500 // 10,
             )
             + struct.pack(
-                ">HH",
-                (0 << 12) | int("023", 8),
-                (0 << 13) | 885,
+                "<HH",
+                int("023", 8),
+                885,
             )
-            + bytes.fromhex("060204")
+            # Low power, Mid width (FM), busy lock Sub, name shown,
+            # 12.5 kHz step, as the CPS packs them.
+            + bytes.fromhex("940404")
             + b"CROSS-"
         )
         image[
@@ -446,6 +448,103 @@ class RA89DriverTest(unittest.TestCase):
         self.assertEqual(changed.name, mem.name)
         self.assertEqual(changed.tmode, mem.tmode)
         self.assertEqual(changed.cross_mode, mem.cross_mode)
+
+    def _record(self, tail):
+        image = _image()
+        ra89._set_bit(image, ra89.ACTIVE_BASE, 0, True)
+        image[0:21] = (
+            struct.pack("<II", 14_652_000, 14_652_000)
+            + bytes.fromhex(tail) + b" " * 6
+        )
+        image[ra89._name_offset(1):ra89._name_offset(1) + 10] = b" " * 10
+        return self._radio(image)
+
+    def test_uid1768_tones_use_the_cps_byte_order(self):
+        """1.0.107 showed 100.0 Hz as 205.1 and 107.2 Hz as DTCS 004."""
+        for tail, tone in (
+            ("ff0fe803100404", 100.0),
+            ("ff0f3004100404", 107.2),
+            ("ff0f3903100404", 82.5),
+            ("ff0f5504100404", 110.9),
+        ):
+            with self.subTest(tone=tone):
+                radio = self._record(tail)
+                mem = radio.get_memory(1)
+                self.assertEqual(mem.tmode, "Tone")
+                self.assertEqual(mem.rtone, tone)
+                self.assertEqual(radio.validate_memory(mem), [])
+                self.assertFalse(mem.extra["scramble"].value)
+                self.assertEqual(str(mem.extra["b_lock"].value), "OFF")
+                self.assertEqual(mem.mode, "FM")
+                mem.name = "W8FSA"
+                radio.set_memory(mem)
+                self.assertEqual(
+                    radio._packed()[8:15].hex(), tail,
+                    "nothing but the name may change",
+                )
+
+    def test_every_tone_round_trips(self):
+        radio = self._record("ff0fff0f000004")
+        for tone in ra89.TONES:
+            mem = radio.get_memory(1)
+            mem.tmode, mem.rtone, mem.ctone = "TSQL", tone, tone
+            radio.set_memory(mem)
+            word = struct.unpack_from("<H", radio._packed(), 8)[0]
+            self.assertEqual(word, round(tone * 10))
+            self.assertEqual(radio.get_memory(1).ctone, tone)
+        for code in chirp_common.DTCS_CODES:
+            for polarity in ("NN", "NR", "RN", "RR"):
+                mem = radio.get_memory(1)
+                mem.tmode, mem.dtcs, mem.rx_dtcs = "DTCS", code, code
+                mem.dtcs_polarity = polarity
+                radio.set_memory(mem)
+                # CPS: byte 11 bit 7 inverts TX, bit 6 inverts RX.
+                flags = radio._packed()[11] & 0xC0
+                self.assertEqual(
+                    flags,
+                    (0x80 if polarity[0] == "R" else 0)
+                    | (0x40 if polarity[1] == "R" else 0),
+                )
+                again = radio.get_memory(1)
+                self.assertEqual(again.dtcs, code)
+                self.assertEqual(again.dtcs_polarity, polarity)
+
+    def test_transmit_inhibit_flag_reads_as_duplex_off(self):
+        radio = self._record("ff0fff0f010004")
+        mem = radio.get_memory(1)
+        self.assertEqual(mem.duplex, "off")
+        mem.duplex = ""
+        radio.set_memory(mem)
+        self.assertEqual(radio._packed()[12] & 0x01, 0)
+
+    def test_real_radio_image_settings_match_the_cps_layout(self):
+        path = SOURCE / "tests/images/Retevis_RA89.img"
+        image = bytearray(path.read_bytes()[:ra89.MEM_SIZE])
+        radio = self._radio(image)
+        values = {
+            setting.get_name(): str(setting.value)
+            for group in radio.get_settings()
+            for setting in group
+        }
+        for name, value in {
+            "sqlLevel": "5", "voxLevel": "5", "light": "7",
+            "ledMode": "25s", "tot": "90 seconds", "saveMode": "1:4",
+            "scanType": "TO", "keyMode": "KEY", "disMode": "Frequency",
+            "beep": "True", "swAudio": "True", "dualWait": "False",
+            "keylock": "False", "voxSw": "False", "roger": "False",
+            "voxDelay": "0.5S", "endToneElim": "120",
+            "vfomrmode": "Channel", "mrAch": "4", "mrBch": "5",
+            # Both CPS versions list Main CH first; CHIRP has it reversed.
+            "txChSelect": "Last Channel",
+        }.items():
+            self.assertEqual(values[name], value, name)
+        radio.set_settings(radio.get_settings())
+        self.assertEqual(radio._packed(), bytes(image))
+        for number in range(1, 6):
+            mem = radio.get_memory(number)
+            self.assertEqual(str(mem.extra["step"].value), "12.5")
+            radio.set_memory(mem)
+        self.assertEqual(radio._packed(), bytes(image))
 
     def test_upload_skips_oem_protected_region(self):
         serial = FakeRA89Serial(_image())
@@ -493,7 +592,7 @@ class RA89DriverTest(unittest.TestCase):
         radio.set_settings(tree)
 
         image = radio._packed()
-        self.assertEqual(image[ra89.SETTINGS_BASE + 0x0D] & 0x01, 0)
+        self.assertEqual(image[ra89.SETTINGS_BASE + 0x0D], 0x7F)
         self.assertEqual(
             image[ra89.INTRO_BASE:ra89.INTRO_BASE + 16],
             b"NewChirp RA89   ",

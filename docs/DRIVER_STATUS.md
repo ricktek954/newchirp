@@ -2103,7 +2103,7 @@ Last updated: 2026-12-27
   (class `CpsHelper.Spec.RA89Cps`), `RetevisCps.Utils.dll` SHA-256
   `523e28ee02f27e30862ef8b818d2a03e5f22d959fdcfd6e3036332a7797bb641`.
 - Driver SHA-256:
-  `bb2fde5c2ac2b4bee6a8fbbd500a970637ee0ae7ca449fba939633a394f567eb`
+  `3619549ed25110325646647a1d31ca83886120331a039594fa494018a32aec65`
 - Transport: 57,600 baud, 8N1, DTR and RTS asserted, no hardware or software
   flow control. NewChirp waits 500 ms after opening the port (V1.08; V1.4.7
   waits 100 ms) and allows three seconds per response.
@@ -2141,7 +2141,16 @@ Last updated: 2026-12-27
   independently confirms the 21-byte channel records, 200-bit active/skip
   maps, 10-byte extended names, and sample frequencies. The pinned CHIRP
   `th_uv88.py` profile was used only as a field-semantic comparison.
-- Hardware validation: none. The 2026-11-07 report from [redacted-email]
+- Field layout corrected 2026-12-27 (mailbox UID 1768): up to 1.0.107 the
+  tone words were read big-endian and most packed fields (power, bandwidth,
+  busy lock, step, PTT ID, name flag and most settings) from the wrong end of
+  the byte. Both official CPS versions were decompiled and agree on every
+  field now used; see "Packed fields" in the protocol notes. The A/B select
+  and region controls were removed because neither CPS confirms them; their
+  bytes are kept.
+- Hardware validation: full read confirmed by an owner on Windows with
+  1.0.107 (2026-12-27, UID 1768); values and writes are not confirmed with
+  the corrected layout. The 2026-11-07 report from [redacted-email]
   stopped at the inherited CHIRP driver's 10-byte TYT handshake. The OEM CPS
   asserts DTR/RTS and emits the same `FEFEEEEFE055563939FD` identify frame
   after its 500 ms setup delay; this maintained driver now follows that path.
@@ -2150,8 +2159,7 @@ Last updated: 2026-12-27
   owner's COM4 attempt, UID 1668, got no identify reply); a second owner got
   no identify reply twice on COM14 although upstream CHIRP reads the radio
   (UID 1674). The `E6` frame is removed and identify is retried as above;
-  offline replay tests only (`test/ra89_driver_test.py`), no physical read
-  with the new session yet.
+  offline replay tests are in `test/ra89_driver_test.py`.
 - Known limitations: the `E7` programming-code path is static V1.08 evidence
   only; V1.4.7 never sends it.
 - Next milestone: an owner reads the radio on the next build, saves an
