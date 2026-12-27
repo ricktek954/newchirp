@@ -5,7 +5,7 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1798296204217619162,
+      "mtime_ns": 1798364700697897979,
       "hash": "4af83d2619742487fe63c89ac38f82f6a2749ab1aa443b6b834bc31ae3832b0b",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
@@ -44,6 +44,7 @@
         "l10n/app_localizations/pickerCount",
         "l10n/app_localizations/pickerHint",
         "l10n/app_localizations/pickerSemanticsSelected",
+        "l10n/app_localizations/quickSetSelected",
         "l10n/app_localizations/quitUnsavedBody",
         "l10n/app_localizations/repeaterCannotAdd",
         "l10n/app_localizations/repeaterFilterHint",
@@ -62,6 +63,8 @@
         "l10n/app_localizations/shortenNamesTitle",
         "l10n/app_localizations/shouldReload",
         "l10n/app_localizations/sidebarVersion",
+        "l10n/app_localizations/sortScopeSelected",
+        "l10n/app_localizations/sortedChannels",
         "l10n/app_localizations/tabCloseUnsavedTitle",
         "l10n/app_localizations/tabsReopenSkipped",
         "l10n/app_localizations/tabsReopened",
@@ -108,6 +111,7 @@
         "l10n/app_localizations/uiNoMatchingRepeatersWereFoundCheck",
         "l10n/app_localizations/uiNoMatchingRepeatersWereFoundCoordinates",
         "l10n/app_localizations/uiNoMatchingRepeatersWereFoundZip",
+        "l10n/app_localizations/uiNotAChannelFile",
         "l10n/app_localizations/uiOfCounties",
         "l10n/app_localizations/uiOnLinuxThisUsuallyMeansYour",
         "l10n/app_localizations/uiOverwriteChannel",
@@ -151,7 +155,7 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1798296204179486511,
+      "mtime_ns": 1798364700658590082,
       "hash": "9a3ca548daa959b5af264a43ae9366ce503689874d08eb1221935ff7d8a08dc3",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
@@ -185,6 +189,7 @@
         "l10n/app_localizations_en/pickerCount",
         "l10n/app_localizations_en/pickerHint",
         "l10n/app_localizations_en/pickerSemanticsSelected",
+        "l10n/app_localizations_en/quickSetSelected",
         "l10n/app_localizations_en/quitUnsavedBody",
         "l10n/app_localizations_en/repeaterCannotAdd",
         "l10n/app_localizations_en/repeaterFilterHint",
@@ -202,6 +207,8 @@
         "l10n/app_localizations_en/shortenNamesMore",
         "l10n/app_localizations_en/shortenNamesTitle",
         "l10n/app_localizations_en/sidebarVersion",
+        "l10n/app_localizations_en/sortScopeSelected",
+        "l10n/app_localizations_en/sortedChannels",
         "l10n/app_localizations_en/tabCloseUnsavedTitle",
         "l10n/app_localizations_en/tabsReopenSkipped",
         "l10n/app_localizations_en/tabsReopened",
@@ -248,6 +255,7 @@
         "l10n/app_localizations_en/uiNoMatchingRepeatersWereFoundCheck",
         "l10n/app_localizations_en/uiNoMatchingRepeatersWereFoundCoordinates",
         "l10n/app_localizations_en/uiNoMatchingRepeatersWereFoundZip",
+        "l10n/app_localizations_en/uiNotAChannelFile",
         "l10n/app_localizations_en/uiOfCounties",
         "l10n/app_localizations_en/uiOnLinuxThisUsuallyMeansYour",
         "l10n/app_localizations_en/uiOverwriteChannel",
@@ -291,7 +299,7 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1798296204190883677,
+      "mtime_ns": 1798364700670281289,
       "hash": "734c2e810a8c79cfe22e14c1ff016335d5030ccca2c8642ce1f01a6aedc77978",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
@@ -325,6 +333,7 @@
         "l10n/app_localizations_es/pickerCount",
         "l10n/app_localizations_es/pickerHint",
         "l10n/app_localizations_es/pickerSemanticsSelected",
+        "l10n/app_localizations_es/quickSetSelected",
         "l10n/app_localizations_es/quitUnsavedBody",
         "l10n/app_localizations_es/repeaterCannotAdd",
         "l10n/app_localizations_es/repeaterFilterHint",
@@ -342,6 +351,8 @@
         "l10n/app_localizations_es/shortenNamesMore",
         "l10n/app_localizations_es/shortenNamesTitle",
         "l10n/app_localizations_es/sidebarVersion",
+        "l10n/app_localizations_es/sortScopeSelected",
+        "l10n/app_localizations_es/sortedChannels",
         "l10n/app_localizations_es/tabCloseUnsavedTitle",
         "l10n/app_localizations_es/tabsReopenSkipped",
         "l10n/app_localizations_es/tabsReopened",
@@ -388,6 +399,7 @@
         "l10n/app_localizations_es/uiNoMatchingRepeatersWereFoundCheck",
         "l10n/app_localizations_es/uiNoMatchingRepeatersWereFoundCoordinates",
         "l10n/app_localizations_es/uiNoMatchingRepeatersWereFoundZip",
+        "l10n/app_localizations_es/uiNotAChannelFile",
         "l10n/app_localizations_es/uiOfCounties",
         "l10n/app_localizations_es/uiOnLinuxThisUsuallyMeansYour",
         "l10n/app_localizations_es/uiOverwriteChannel",
@@ -431,7 +443,7 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1798296204205845580,
+      "mtime_ns": 1798364700685346067,
       "hash": "338d31d493b05093521a708ce07a303c1d09fbbd3ed047e8e29203da6568ba95",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
@@ -465,6 +477,7 @@
         "l10n/app_localizations_fr/pickerCount",
         "l10n/app_localizations_fr/pickerHint",
         "l10n/app_localizations_fr/pickerSemanticsSelected",
+        "l10n/app_localizations_fr/quickSetSelected",
         "l10n/app_localizations_fr/quitUnsavedBody",
         "l10n/app_localizations_fr/repeaterCannotAdd",
         "l10n/app_localizations_fr/repeaterFilterHint",
@@ -482,6 +495,8 @@
         "l10n/app_localizations_fr/shortenNamesMore",
         "l10n/app_localizations_fr/shortenNamesTitle",
         "l10n/app_localizations_fr/sidebarVersion",
+        "l10n/app_localizations_fr/sortScopeSelected",
+        "l10n/app_localizations_fr/sortedChannels",
         "l10n/app_localizations_fr/tabCloseUnsavedTitle",
         "l10n/app_localizations_fr/tabsReopenSkipped",
         "l10n/app_localizations_fr/tabsReopened",
@@ -528,6 +543,7 @@
         "l10n/app_localizations_fr/uiNoMatchingRepeatersWereFoundCheck",
         "l10n/app_localizations_fr/uiNoMatchingRepeatersWereFoundCoordinates",
         "l10n/app_localizations_fr/uiNoMatchingRepeatersWereFoundZip",
+        "l10n/app_localizations_fr/uiNotAChannelFile",
         "l10n/app_localizations_fr/uiOfCounties",
         "l10n/app_localizations_fr/uiOnLinuxThisUsuallyMeansYour",
         "l10n/app_localizations_fr/uiOverwriteChannel",
@@ -583,10 +599,10 @@
       "hash": "fa7c7c6ad4af59e3c4005631e97e55e5c13c2c6f3d5cbcb4fcdff7fe9e9f6ef8",
       "concept_ids": [
         "models/channel_image_baseline/ChannelImageBaseline",
-        "models/channel_image_baseline/ChannelImageMatch",
-        "models/channel_image_baseline/ChannelLibrarySnapshot",
         "models/channel_image_baseline/ChannelLibraryStatsCache",
+        "models/channel_image_baseline/channelImageMatch",
         "models/channel_image_baseline/channelImageStatusText",
+        "models/channel_image_baseline/channelLibrarySnapshot",
         "models/channel_image_baseline/channelLibraryWriteReady",
         "models/channel_image_baseline/channelListSignature",
         "models/channel_image_baseline/clearedLocationsAfterReplacement",
@@ -594,6 +610,19 @@
         "models/channel_image_baseline/markDirty",
         "models/channel_image_baseline/read",
         "models/channel_image_baseline"
+      ]
+    },
+    "models/channel_sort.dart": {
+      "path": "models/channel_sort.dart",
+      "mtime_ns": 1797866634179277623,
+      "hash": "a8d92d02bceee15b9468afab2413e63ce43d699df31a3fad8303bf46fa8e1911",
+      "concept_ids": [
+        "models/channel_sort/ChannelSortKey",
+        "models/channel_sort/compare",
+        "models/channel_sort/compareNames",
+        "models/channel_sort/compareNatural",
+        "models/channel_sort/sortedChannelLocations",
+        "models/channel_sort"
       ]
     },
     "models/frequency_reference.dart": {
@@ -767,6 +796,15 @@
         "services/app_language/localeForLanguageCode",
         "services/app_language/save",
         "services/app_language"
+      ]
+    },
+    "services/channel_file_types.dart": {
+      "path": "services/channel_file_types.dart",
+      "mtime_ns": 1797594375619020546,
+      "hash": "cee936bb52e2bac5d47a01a46024cb857c54629815518eb1e581182e40f3f9cc",
+      "concept_ids": [
+        "services/channel_file_types/isOpenableChannelFile",
+        "services/channel_file_types"
       ]
     },
     "services/channel_list_pdf.dart": {
@@ -1119,6 +1157,7 @@
         "services/rx_tx_csv/applyTransmit",
         "services/rx_tx_csv/cell",
         "services/rx_tx_csv/decode",
+        "services/rx_tx_csv/digitalOnly",
         "services/rx_tx_csv/find",
         "services/rx_tx_csv/isNarrow",
         "services/rx_tx_csv/key",
@@ -1314,8 +1353,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1798364676254985719,
-      "hash": "15653c8ca1fd765913c65fa892ed8a963abf791957dd8011cfea620396d59895",
+      "mtime_ns": 1798395841827115333,
+      "hash": "b63f46822ad9a1ea5ec72a7cca4e9b07bd679265bcf74f84d0c35c850f5ca7f2",
       "concept_ids": [
         "main",
         "main/WindowCloseListener",
@@ -1634,18 +1673,6 @@
         "main/commit",
         "main/replaceText"
       ]
-    },
-    "models/channel_sort.dart": {
-      "path": "models/channel_sort.dart",
-      "mtime_ns": 1797866634179277623,
-      "hash": "a8d92d02bceee15b9468afab2413e63ce43d699df31a3fad8303bf46fa8e1911",
-      "concept_ids": []
-    },
-    "services/channel_file_types.dart": {
-      "path": "services/channel_file_types.dart",
-      "mtime_ns": 1797594375619020546,
-      "hash": "cee936bb52e2bac5d47a01a46024cb857c54629815518eb1e581182e40f3f9cc",
-      "concept_ids": []
     }
   },
   "concepts": {
@@ -12978,5 +13005,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-27T09:44:38Z"
+  "generated_at": "2026-12-27T18:24:04Z"
 }
