@@ -118,6 +118,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `youtube:reply-2026-12-26`
 - **2026-12-27** Icom IC-705 (#w-20261227-f6cb, new_driver, experimental): YouTube reply posted by the owner: IC-705 is in the Web Programmer now and comes to the desktop app in the next version; asked for a read report
   Ref: `youtube:reply-2026-12-27`
+- **2026-12-27** Wouxun KG-905G (#w-20261227-4930, new_driver, experimental): Told the YouTube viewer the original KG-905G will be in the next desktop update
+  Ref: `youtube:kg905g-reply-2026-12-27`
 
 ## Requested radios and features
 
