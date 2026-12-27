@@ -375,8 +375,8 @@ _original_search = getattr(
 
 
 def _search_naming_wavex(link):
-    """WaveX firmware ignores PSEARCH, so its silence looks like a dead
-    cable; name the profile that talks to it."""
+    """WaveX ignores PSEARCH and OpenDMR only answers "-", so both look
+    like a dead cable; name the profiles that talk to them."""
     try:
         return _original_search(link)
     except errors.RadioError as exc:
@@ -384,7 +384,8 @@ def _search_naming_wavex(link):
             raise
         raise errors.RadioError(
             "%s If this radio runs WaveX firmware, choose Baofeng DM-32UV "
-            "(WaveX) instead." % exc) from exc
+            "(WaveX) instead; for OpenDMR firmware choose Baofeng DM-32UV "
+            "(OpenDMR)." % exc) from exc
 
 
 _search_naming_wavex.newchirp_original = _original_search

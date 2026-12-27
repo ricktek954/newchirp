@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:44:44Z"
+timestamp: "2026-12-27T09:44:36Z"
 concept_id: main/redo
 language: dart
 ---
@@ -30,7 +30,7 @@ void_redo()
 Redoes the last undone change.
 
 ## Source
-Lines 1983–1983 in `main.dart`
+Lines 1987–1987 in `main.dart`
 
 ## Relationships
 

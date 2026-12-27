@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:44:44Z"
+timestamp: "2026-12-27T09:44:36Z"
 concept_id: main/useMarineTemplate
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_useMarineTemplate_useMarineTemplate
 Loads a marine VHF channel plan chosen in the template dialog.
 
 ## Source
-Lines 3891–3891 in `main.dart`
+Lines 3895–3895 in `main.dart`
 
 ## Relationships
 

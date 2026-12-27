@@ -112,8 +112,12 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179823910848.522756.6099149811197152249@newchirp.net>`
 - **2026-12-25** Wouxun KG-945G (#w-20261225-0bee, new_driver, awaiting_user): Told reporter the KG-945G is on the list of radios to support; will tell them when there is something to test
   Ref: `mail:<179823910799.522756.12042321744090936436@newchirp.net>`
+- **2026-12-26** Baofeng UV-5R Mini (Open UV-5R Mini firmware) (#w-20261226-900f, bug, fix_committed): Told the reporter in the forum thread we will post there when iOS 1.0.27 is in the App Store
+  Ref: `forum:topic/112`
 - **2026-12-26** Baofeng UV-82 (#w-20261225-824f, bug, fix_committed): Told reporter the next update fixes blank rows after deleting and re-adding channels
   Ref: `mail:<179827918249.530739.1859669412511711724@newchirp.net>`
+- **2026-12-26** Yaesu FT-817ND (#w-20261226-a1f8, bug, fix_committed): YouTube reply posted by the owner: the desktop and Android apps get the FT-817ND instruction fix in their next versions
+  Ref: `youtube:reply-2026-12-26`
 
 ## Requested radios and features
 
@@ -172,6 +176,7 @@ close it with `--type promise_kept` (done, user told) or
 - Ailunce HD2 (#w-20261201-d219, fix_committed, normal): Ailunce HD2 stock-firmware driver from contributor's MIT open-source CPS
 - AnyTone AT-D168UV (#w-20261205-b3b9, fix_committed, normal): Support the AT-D168UV (read-only first)
 - AnyTone AT-D878UVII Plus (#w-20261123-2772, experimental, normal): Support the AT-D878UVII Plus (read-only first)
+- Baofeng DM-32UV (OpenDMR firmware) (#w-20261226-e0cd, experimental, normal): Baofeng DM-32UV (OpenDMR firmware)
 - Baofeng DM-32UV (WaveX firmware) (#w-20261226-a806, experimental, normal): Baofeng DM-32UV (WaveX firmware)
 - Baofeng K67 Pro (#68, experimental, high): CPS-derived read-only driver and Web Programmer profile
 - Baofeng UV-25 Plus (#w-20261218-7e5d, experimental, normal): UV-25 Plus read as UV-25: PROGRAMBFNORMALU answered 00

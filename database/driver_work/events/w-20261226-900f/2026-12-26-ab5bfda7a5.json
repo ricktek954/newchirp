@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 15:08:01",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mobile:8b8d53a",
+  "item": "w-20261226-900f",
+  "occurred_at": "2026-12-26",
+  "summary": "Mobile: UV-5R Mini (Open FW) Bluetooth profile (Nordic UART, passkey pairing time, 64-byte writes, E after every session). Offline-tested only; no phone has programmed such a radio yet"
+}

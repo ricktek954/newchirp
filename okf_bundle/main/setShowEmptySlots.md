@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:44:44Z"
+timestamp: "2026-12-27T09:44:36Z"
 concept_id: main/setShowEmptySlots
 language: dart
 ---
@@ -30,7 +30,7 @@ void_setShowEmptySlots(bool show)
 Shows or hides empty memory slots in the table.
 
 ## Source
-Lines 2199–2199 in `main.dart`
+Lines 2203–2203 in `main.dart`
 
 ## Relationships
 

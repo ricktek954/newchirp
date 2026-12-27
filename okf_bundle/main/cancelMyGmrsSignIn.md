@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:44:44Z"
+timestamp: "2026-12-27T09:44:36Z"
 concept_id: main/cancelMyGmrsSignIn
 language: dart
 ---
@@ -30,7 +30,7 @@ void_cancelMyGmrsSignIn()
 Cancels a pending myGMRS sign-in.
 
 ## Source
-Lines 10965–10965 in `main.dart`
+Lines 10969–10969 in `main.dart`
 
 ## Relationships
 

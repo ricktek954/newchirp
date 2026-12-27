@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 18:29:43",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "web:e5bcd2a",
+  "item": "w-20261226-a1f8",
+  "occurred_at": "2026-12-26",
+  "summary": "Web Programmer steps live on newchirp.net; desktop (1b612a174) and Android (45c9312) fixes committed for the next builds"
+}

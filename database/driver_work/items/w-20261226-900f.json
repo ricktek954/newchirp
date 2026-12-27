@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-26 15:08:01",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-5R Mini (Open UV-5R Mini firmware)",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "forum",
+  "source_ref": "",
+  "status": "fix_committed",
+  "summary": "Forum report: NewChirp iOS finds the radio (BT CPS 1.5) but refuses it. The firmware's Bluetooth link is a Nordic UART service with separate write and notify characteristics and needs a paired phone; the app only accepted one FFE1-style characteristic.",
+  "title": "iOS Bluetooth: 'does not expose a writable, notifying radio programming characteristic' on Open UV-5R Mini 1.0.26",
+  "uid": "w-20261226-900f"
+}

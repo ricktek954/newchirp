@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 18:16:30",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "",
+  "item": "w-20261226-a1f8",
+  "occurred_at": "2026-12-26",
+  "summary": "Not released yet: desktop shows the MODE key names, the Web Programmer shows the Clone mode steps, waits two minutes for [A] and asks for a new read after a write, and Android shows the driver's steps before a read or write"
+}

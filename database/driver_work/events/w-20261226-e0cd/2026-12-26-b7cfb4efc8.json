@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 18:16:30",
+  "details": "",
+  "event_type": "test",
+  "external_ref": "",
+  "item": "w-20261226-e0cd",
+  "occurred_at": "2026-12-26",
+  "summary": "Offline only: 23 desktop tests on a fake radio, 6 web tests, and identical bytes from the desktop and web drivers for 4,500 random channel copies. No physical radio."
+}

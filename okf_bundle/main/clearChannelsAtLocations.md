@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:44:44Z"
+timestamp: "2026-12-27T09:44:36Z"
 concept_id: main/clearChannelsAtLocations
 language: dart
 ---
@@ -30,7 +30,7 @@ void_clearChannelsAtLocations(Iterable<int> locations)
 Clears the channels at [locations] in one undo step (Midland repeater rows are reset).
 
 ## Source
-Lines 4676–4676 in `main.dart`
+Lines 4680–4680 in `main.dart`
 
 ## Relationships
 

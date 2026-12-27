@@ -55,7 +55,7 @@ import 'widgets/radio_mapping_dialog.dart';
 
 const _menuChannel = MethodChannel('newchirp/menu');
 
-const String _newChirpVersion = '1.0.105';
+const String _newChirpVersion = '1.0.106';
 const bool _enableMyGmrsDirectory = true;
 
 /// True when a model is chosen and it exists in the loaded catalog.
@@ -87,7 +87,11 @@ String _formatBytes(int bytes) {
 String adaptRadioPromptButton(String message, String buttonLabel) {
   final normalized = message
       .replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n')
-      .replaceAll(RegExp(r'<[^>]+>'), '');
+      .replaceAll(RegExp(r'<[^>]+>'), '')
+      // After the tags: CHIRP's FT-817 prompt names the [MODE &lt;] key.
+      .replaceAll('&lt;', '<')
+      .replaceAll('&gt;', '>')
+      .replaceAll('&amp;', '&');
   final adapted = normalized.replaceAllMapped(
     RegExp(
       r'\b(Click|Clicking|Press|Pressing)\s+(?:the\s+)?["“]?OK["”]?(?:\s+button)?',

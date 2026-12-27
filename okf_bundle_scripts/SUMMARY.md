@@ -1,28 +1,28 @@
 ---
-description: 'Top-level OKF summary: 331 concepts across 16 domains and 16 modules'
+description: 'Top-level OKF summary: 309 concepts across 15 domains and 15 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-26T14:43:26Z'
+timestamp: '2026-12-26T17:59:31Z'
 title: okf_bundle_scripts — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle_scripts — Knowledge Summary
 
-> OKF v0.2 bundle | 331 concepts | 16 domains | 16 modules
+> OKF v0.2 bundle | 309 concepts | 15 domains | 15 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 296 |
-| Class | 19 |
-| Module | 16 |
+| Function | 278 |
+| Class | 16 |
+| Module | 15 |
 
 | Language | Concepts |
 |----------|----------|
-| python | 331 |
+| python | 309 |
 
 ## Domain Map
 
@@ -52,9 +52,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 
 - [chirp_bridge](chirp_bridge/index.md) (118 concepts) — Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 
-### [driver_work.py](driver_work.py/index.md) — 35 concepts
+### [driver_work.py](driver_work.py/index.md) — 32 concepts
 
-- [driver_work](driver_work/index.md) (35 concepts) — Manufacturer/model work ledger for NewChirp radio support.
+- [driver_work](driver_work/index.md) (32 concepts) — Manufacturer/model work ledger for NewChirp radio support.
 
 ### [export_radio_catalog.py](export_radio_catalog.py/index.md) — 6 concepts
 
@@ -79,10 +79,6 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 ### [newchirp_usb_dfu.py](newchirp_usb_dfu.py/index.md) — 28 concepts
 
 - [newchirp_usb_dfu](newchirp_usb_dfu/index.md) (28 concepts) — Minimal libusb DFU transport used by experimental STM32 radios.
-
-### [newchirp_usb_hid.py](newchirp_usb_hid.py/index.md) — 19 concepts
-
-- [newchirp_usb_hid](newchirp_usb_hid/index.md) (19 concepts) — Minimal raw-report USB HID transport for HID-programmed radios.
 
 ### [newchirp_win_sandbox.py](newchirp_win_sandbox.py/index.md) — 21 concepts
 
@@ -111,13 +107,13 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [prepare_upload_channels](/chirp_bridge/prepare_upload_channels.md) | Function | `chirp_bridge.py` | Validate and apply imported channels without touching invali… |
 | [website_catalog](/check_website_catalog/website_catalog.md) | Function | `check_website_catalog.py` | Return {vendor_lower: {model name: experimental}} from the w… |
 | [website_entry](/check_website_catalog/website_entry.md) | Function | `check_website_catalog.py` | Return (name, experimental) for the radio's website entry, o… |
-| [HidTransport](/newchirp_usb_hid/HidTransport.md) | Class | `newchirp_usb_hid.py` | One radio HID interface: whole output reports, whole input r… |
 | [environment_block](/newchirp_win_sandbox/environment_block.md) | Function | `newchirp_win_sandbox.py` | CREATE_UNICODE_ENVIRONMENT block: sorted NAME=value, NUL-sep… |
 | [emit_progress](/chirp_bridge/emit_progress.md) | Function | `chirp_bridge.py` | Send structured transfer progress without touching the JSON … |
 | [download_decode_error_message](/chirp_bridge/download_decode_error_message.md) | Function | `chirp_bridge.py` | Explain a post-download map failure without losing the saved… |
 | [child_environment](/newchirp_win_sandbox/child_environment.md) | Function | `newchirp_win_sandbox.py` | Environment for the sandboxed helper; nothing from the user'… |
 | [exposes_profile](/newchirp_win_sandbox/exposes_profile.md) | Function | `newchirp_win_sandbox.py` | True when root is the user's profile folder or one of its pa… |
 | [uvk5_firmware_from_hello](/chirp_bridge/uvk5_firmware_from_hello.md) | Function | `chirp_bridge.py` | Decode the UV-K5 hello reply without trusting non-printable … |
+| [radio_firmware](/chirp_bridge/radio_firmware.md) | Function | `chirp_bridge.py` | Return the best available firmware identity from a radio or … |
 
 ## Usage with OpenCode
 

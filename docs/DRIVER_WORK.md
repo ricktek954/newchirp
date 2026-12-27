@@ -271,6 +271,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   A Windows 11 user reports that the new-version download is cancelled because the installer is not commonly downloaded. Collect the exact browser warning and downloaded filename; no radio driver defect is indicated.
   Source: `email` INBOX:739
 
+### DM-32UV (OpenDMR firmware)
+
+- **#w-20261226-e0cd new_driver | experimental | normal:** Baofeng DM-32UV (OpenDMR firmware)
+  Asked about in a YouTube comment. Experimental channel and zone driver for OpenDMR 0.13.1, built from its source and web CPS 0.15.1; desktop, Web Programmer and Android. Offline-tested only.
+  Source: `youtube`
+
 ### DM-32UV (WaveX firmware)
 
 - **#w-20261226-a806 new_driver | experimental | normal:** Baofeng DM-32UV (WaveX firmware)
@@ -448,6 +454,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-5R Mini (Open UV-5R Mini firmware)
 
+- **#w-20261226-900f bug | fix_committed | normal:** iOS Bluetooth: 'does not expose a writable, notifying radio programming characteristic' on Open UV-5R Mini 1.0.26
+  Forum report: NewChirp iOS finds the radio (BT CPS 1.5) but refuses it. The firmware's Bluetooth link is a Nordic UART service with separate write and notify characteristics and needs a paired phone; the app only accepted one FFE1-style characteristic.
+  Source: `forum`
 - **#w-20261224-6b61 new_driver | released | normal:** Baofeng UV-5R Mini on Open UV-5R Mini firmware (channels + MMZ1 zones)
   User asked for support of the Open UV-5R Mini replacement firmware (github.com/MegaTheLEGEND/Open-UV5R-Mini, v1.0.26). Profile built from program.c/zones.c source: stock UV-5R Mini protocol plus the 0xC000 zone sector, gated on the M reply '5RMINI  +L'.
   Source: `user`
@@ -998,6 +1007,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261202-ffc8 release | released | normal:** Android 1.0.32 published (Ferrite Bluetooth PIN)
   NewChirp Mobile Android 1.0.32+31 (APK sha256 d2b46c33...baa8e8, signer c141808d...) on newchirp.net; /api/releases/mobile/latest reports 1.0.32. Ferrite over Bluetooth now sends the radio's PIN with AUTH when a PIN-locked radio asks. Android-only; no iOS build (iOS has no CHIRP engine).
   Source: `release` mobile:73319b1
+- **#w-20261226-a2d8 release | released | normal:** Android 1.0.39 published (iOS 1.0.27 build 43 uploaded)
+  NewChirp Mobile Android 1.0.39+43 (APK sha256 18715277fd17ee667d1404f272f7b403cdda4adf80af754b3b0956e282d6ff9b, same signer as 1.0.38) on newchirp.net; /api/releases/mobile/latest reports 1.0.39 and the public download matches. Desktop drivers through 2026-12-26 (111 overrides, 618 models, counted in the emulator), Open UV-5R Mini over Bluetooth, scan list fix, native UV-29 Pro, UV-25 Plus and read-only AR-152 Pro. iOS 1.0.27 build 43 from the same code uploaded to App Store Connect, not submitted for review.
+  Source: `release` mobile:4ba4724
 
 ### Desktop
 
@@ -2198,6 +2210,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261123-2df0 enhancement | fix_committed | normal:** Offer to shorten names longer than the radio allows
   VX-7 channels (8-char names) imported into an FT-70D (6-char) block writing until ~100 names are edited by hand. Added a 'Shorten N names to X' action on the attention banner with a preview, duplicate warning and one-step undo.
   Source: `email` INBOX:939
+
+### FT-817ND
+
+- **#w-20261226-a1f8 bug | fix_committed | normal:** FT-817ND instructions leave out Clone mode
+  Reads work, but the instructions are incomplete: the radio needs Clone mode (both MODE keys at power-on, then [A]). Desktop showed the steps with raw &lt; and &gt;; the Web Programmer and Android showed none, and the web page waited only 4 s for [A] and read back automatically after a write, which needs Clone mode again.
+  Source: `youtube`
 
 ### FT-857/897
 

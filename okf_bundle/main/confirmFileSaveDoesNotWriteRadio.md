@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T14:44:44Z"
+timestamp: "2026-12-27T09:44:36Z"
 concept_id: main/confirmFileSaveDoesNotWriteRadio
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_confirmFileSaveDoesNotWriteRadio_confirmFileSaveDoesNotWriteRadio
 Warns that saving a file doesn't write the radio (unless hidden); false if cancelled.
 
 ## Source
-Lines 3696–3696 in `main.dart`
+Lines 3700–3700 in `main.dart`
 
 ## Relationships
 

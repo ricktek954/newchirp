@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-26 18:16:28",
+  "details": "Reads work, but the instructions are incomplete: the radio needs Clone mode (both MODE keys at power-on, then [A]). Desktop showed the steps with raw &lt; and &gt;; the Web Programmer and Android showed none, and the web page waited only 4 s for [A] and read back automatically after a write, which needs Clone mode again.",
+  "event_type": "created",
+  "external_ref": "youtube",
+  "item": "w-20261226-a1f8",
+  "occurred_at": "2026-12-26",
+  "summary": "FT-817ND instructions leave out Clone mode"
+}
