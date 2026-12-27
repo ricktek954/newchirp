@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 17:28:55",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/KG905G_ORIGINAL_PROTOCOL.md",
+  "item": "w-20261227-4930",
+  "occurred_at": "2026-12-27",
+  "summary": "Recovered the protocol from the official CPS V3.0.4: 9600 baud, random challenge with two proof bytes, rolling XOR key, 16-byte blocks. Unrelated to the Plus."
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 17:28:56",
+  "details": "",
+  "event_type": "test",
+  "external_ref": "test/kg905g_original_driver_test.py",
+  "item": "w-20261227-4930",
+  "occurred_at": "2026-12-27",
+  "summary": "Offline only: handshake matches the CPS code on 5,000 challenges, Wouxun default codeplug re-encodes byte-identical, simulated sessions pass. No physical radio or serial capture."
+}

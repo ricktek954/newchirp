@@ -2078,6 +2078,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Windows 1.0.90 COM7, upstream CHIRP wouxun.py: identify and transfer mode OK, then one block came a byte short. Speaker-line cable; volume/quiet channel advice as for the KG-UV9D Plus.
   Source: `mailbox:UID 1361` 
 
+### KG-905G
+
+- **#w-20261227-4930 new_driver | experimental | normal:** Original KG-905G support (not the Plus)
+  YouTube viewer asked for the Wouxun KG-905G. Only the Plus was supported; the original uses an unrelated protocol, so it needs its own driver.
+  Source: `youtube` youtube:comment-2026-12-27
+
 ### KG-905G Plus
 
 - **#49 maintenance | experimental | normal:** Current driver status

@@ -202,5 +202,6 @@ close it with `--type promise_kept` (done, user told) or
 - TIDRADIO TD-H3 Plus (#w-20261128-0ea3, awaiting_user, normal): Support request: TIDRADIO TD-H3 Plus
 - TYT TH-8600 (#w-20261222-074d, awaiting_user, normal): TYT TH-8600 support (YouTube request)
 - Wouxun KG-689 (#93, awaiting_user, normal): Legacy KG-689E programming support
+- Wouxun KG-905G (#w-20261227-4930, experimental, normal): Original KG-905G support (not the Plus)
 - Wouxun KG-945G (#w-20261225-0bee, awaiting_user, normal): KG-945G not supported; read attempted as KG-935G Plus (no response)
 - Yaesu FT-991 (#w-20261205-0adf, experimental, normal): FT-991 (non-A, CAT ID 0570) live CAT driver

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 17:28:39",
+  "kind": "new_driver",
+  "manufacturer": "Wouxun",
+  "model": "KG-905G",
+  "occurred_at": "2026-12-27",
+  "priority": "normal",
+  "reporter": "YouTube viewer",
+  "source": "youtube",
+  "source_ref": "youtube:comment-2026-12-27",
+  "status": "experimental",
+  "summary": "YouTube viewer asked for the Wouxun KG-905G. Only the Plus was supported; the original uses an unrelated protocol, so it needs its own driver.",
+  "title": "Original KG-905G support (not the Plus)",
+  "uid": "w-20261227-4930"
+}

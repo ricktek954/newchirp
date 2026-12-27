@@ -8,7 +8,7 @@ manufacturer/model, use the driver ledger (`database/driver_work/`, queried
 through `scripts/driver_work.py`) as described in
 `database/README.md`. The generated readable timeline is `docs/DRIVER_WORK.md`.
 
-Last updated: 2026-12-17
+Last updated: 2026-12-27
 
 ## Status definitions
 
@@ -113,6 +113,7 @@ Last updated: 2026-12-17
 | Pxton PX-999S | Pinned CHIRP `radtel_t18.BFT20FRSRadio` listed as an alias by `drivers/newchirp_bft20frs_alias_compat.py` | BF-T20FRS serial (PROGRAM, fingerprint `P3107 F7 00 00`) | Same 22 channels and settings as the BF-T20FRS; the radio's R1-R8 GMRS repeater channels are not decoded. CHIRP's separate `999S (use Baofeng MP31)` entry is another variant and stays listed. Web Programmer `pxton-px-999s` matches the BF-T20FRS profile | Stock CHIRP driver | Stock CHIRP settings | Experimental. Owner read OK and changed settings stayed in the radio (mailbox UIDs 1155, 1203, 1238); a channel write read back after a power cycle is not yet confirmed |
 | Wouxun KG-UV8D | Pinned CHIRP `kguv8d.py` with `drivers/newchirp_kg_uv8d_compat.py` | Wouxun clone serial, 19200 8N1, 64-byte blocks | Reserved DCS words no longer abort channel decode; raw bytes preserved | Stock CHIRP driver, offline round-trip | Stock CHIRP settings | Experimental compatibility override |
 | Wouxun KG-689E / KG-699E | `drivers/newchirp_wouxun_kg689e.py` | Wouxun KG669V clone serial, 9600 8N1, DTR on (OEM CPS) | 128 channels + names, CPS block plan, replay-tested | CPS write spans with radio-limit check, replay-tested | Preserved, not decoded | Experimental; no hardware |
+| Wouxun KG-905G | `drivers/newchirp_kg905g_original.py` | Wouxun challenge/rolling-key serial, 9600 8N1, DTR on, RTS on | Yes, offline-tested | Yes, offline-tested | Hidden | Experimental |
 | Wouxun KG-905G Plus | `drivers/newchirp_kg905g.py` | Wouxun clone serial, 19200 8N1, DTR on, RTS on | Yes, offline-tested | Yes, offline-tested | Hidden | Experimental |
 | Wouxun KG-Q10H | `drivers/newchirp_kgq10h.py` | Wouxun encrypted clone serial, 115200 8N1, DTR on, RTS on | Yes, offline-tested | Yes, offline-tested | Hidden | Experimental |
 | Icom IC-F50V / IC-F60V | `drivers/newchirp_icom_f50v_capture.py` | Icom clone serial, 9600, model ID learned from the radio | Channel names and RX/TX from the image's section directory; tones and options not shown | Never | None | Experimental; read-only; one owner capture (Web Programmer) |
@@ -4852,6 +4853,40 @@ Last updated: 2026-12-17
   check. They were corrected on 2026-11-19 to match this driver.
 - Next milestone: a reporter reads the radio, saves the image, writes one
   channel name change, power-cycles and reads back.
+
+### Wouxun KG-905G
+
+- Maintained driver: `drivers/newchirp_kg905g_original.py` (the original
+  radio; the Plus is a different protocol and driver)
+- Protocol notes: `docs/KG905G_ORIGINAL_PROTOCOL.md`
+- Driver SHA-256:
+  `0379c238b374f6556357c02606a12413d41acd3961a2352cce86bc2601353cbb`.
+- Official programming software V3.0.4 package SHA-256:
+  `b34d3f82c97dc5d690dcd39fb3ab78b8d6aa6cc5e72a48b04107dfc71fe6e868`.
+- Extracted CPS SHA-256:
+  `2841c64ad2c53e868dbfdc8d5dc08e75f3e856b9733f405230e3e5f099c74758`.
+- Transport: 9600 8N1, DTR/RTS asserted, 16-byte random challenge with two
+  proof bytes and a model byte (`1E`), then 16-byte blocks under a rolling
+  XOR key.
+- Image: `0x1800` bytes, `0x17F0` from the radio plus NewChirp's marker and
+  the limits the radio reported.
+- Implemented: 256 channels, 6-character names, receive/transmit frequency,
+  transmit off, CTCSS/DCS per side, power, FM/NFM, and scan add. Busy lock,
+  mute mode, call ID and hand-typed tones are preserved.
+- Read policy: the CPS's 383 blocks, `0x0000-0x17EF`.
+- Write policy: re-read the radio, then send only changed channel, name and
+  bitmap blocks. Settings are never written. Transmit is limited to the 30
+  GMRS frequencies, as in the CPS, and to the limits the radio reports.
+- Offline validation: the handshake matches the CPS's own code on 5,000
+  challenges; Wouxun's default codeplug decodes correctly and re-encodes
+  byte-identical; full simulated read and write sessions, refusals and
+  wrong-model cases.
+- Hardware validation: pending. No radio or serial capture has been seen.
+- Known limitations: settings, VFO, DTMF and call IDs are not exposed.
+- Next milestone: an owner reads the radio, saves the image, changes one
+  channel name, power-cycles and reads it back.
+- Website catalog and Web Programmer: added as experimental with the same
+  read/write policy.
 
 ### Wouxun KG-905G Plus
 
