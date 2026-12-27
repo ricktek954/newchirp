@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 20:59:06",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:387ef8ed8",
+  "item": "w-20261227-cf93",
+  "occurred_at": "2026-12-27",
+  "summary": "Published in macOS 1.0.109; not confirmed in Windows or Linux 1.0.108"
+}

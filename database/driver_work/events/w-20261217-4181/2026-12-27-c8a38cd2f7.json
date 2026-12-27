@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 20:59:07",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:387ef8ed8",
+  "item": "w-20261217-4181",
+  "occurred_at": "2026-12-27",
+  "summary": "45 s extra listening window published in macOS 1.0.109"
+}

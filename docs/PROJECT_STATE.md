@@ -873,6 +873,18 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.109` is uploaded from source commit `387ef8ed8` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.108: VX-8R/DR instructions name the MIC/SP jack and
+  the cable type, silent Yaesu clone reads listen 45 s longer, and the VX-8
+  failure message explains an echoing cable (`w-20261227-cf93`; not confirmed
+  on a radio). Verification: analyzer clean; 327 Flutter tests and all 128
+  Python test files passed on the same code before the version bump; embedded
+  `1.0.109` / `109`; `check_bundle_drivers.py -B` ok on arm64 and x64 (106
+  NewChirp IDs, 77 vendors, 695 models); Gatekeeper accepted DMG and app;
+  notarization `2610f602-fd4b-4493-b81d-bfbf7b0e74f3`; local, server and
+  public SHA-256
+  `03e65a0d6ff97f2315018d70d386c66956ea376916fbdba22e4a2f4efd99e907`.
 - macOS `1.0.108` is uploaded from source commit `f82914bad` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Build Windows and Linux 1.0.108 from the same commit or later.
@@ -3390,8 +3402,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.108+108` (macOS `1.0.108`; Windows
-  `1.0.107`; Linux `1.0.107`)
+- Checked-out source version: `1.0.109+109` (macOS `1.0.109`; Windows
+  `1.0.108`; Linux `1.0.108`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
