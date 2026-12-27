@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations/uiIncludeTheRadioImage
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Include the radio image ({p0})'**
 
 ## Source
-Lines 3879–3879 in `l10n/app_localizations.dart`
+Lines 3897–3897 in `l10n/app_localizations.dart`
 
 ## Relationships
 

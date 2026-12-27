@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/Sidebar
 language: dart
 ---
@@ -27,7 +27,7 @@ class _Sidebar
 - `build`
 
 ## Source
-Lines 8898–9014 in `main.dart`
+Lines 8957–9073 in `main.dart`
 
 ## Relationships
 

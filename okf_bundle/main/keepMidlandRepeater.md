@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/keepMidlandRepeater
 language: dart
 ---
@@ -30,7 +30,7 @@ void_keepMidlandRepeater(RadioChannel channel)
 Resets a Midland repeater row to its plain fixed channel instead of deleting it.
 
 ## Source
-Lines 4768–4768 in `main.dart`
+Lines 4823–4823 in `main.dart`
 
 ## Relationships
 

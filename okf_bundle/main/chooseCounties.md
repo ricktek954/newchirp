@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/chooseCounties
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_chooseCounties_chooseCounties
 Lets the user pick counties to filter the results.
 
 ## Source
-Lines 11256–11256 in `main.dart`
+Lines 11315–11315 in `main.dart`
 
 ## Relationships
 

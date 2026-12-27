@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations_es/uiGiveEveryEntryANameBefore
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiGiveEveryEntryANameBefore(Object p0)
 ```
 
 ## Source
-Lines 2128–2128 in `l10n/app_localizations_es.dart`
+Lines 2143–2143 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

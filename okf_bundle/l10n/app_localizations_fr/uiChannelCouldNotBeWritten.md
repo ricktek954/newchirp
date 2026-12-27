@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations_fr/uiChannelCouldNotBeWritten
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiChannelCouldNotBeWritten(Object p0, Object p1, Object p2)
 ```
 
 ## Source
-Lines 1724–1724 in `l10n/app_localizations_fr.dart`
+Lines 1739–1739 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

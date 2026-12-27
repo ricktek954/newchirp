@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations_es/uiAndFollowingChannelsMoveDownOne
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiAndFollowingChannelsMoveDownOne(Object p0)
 ```
 
 ## Source
-Lines 1646–1646 in `l10n/app_localizations_es.dart`
+Lines 1661–1661 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

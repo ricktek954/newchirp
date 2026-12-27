@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 21:20:24",
+  "details": "macOS 1.0.108: a 5RH Pro was read and its settings written on this port, then a UV-50X3 .img was opened and written to it about 2.5 minutes later. V66LINK got 1 of 9 bytes, so the driver stopped before any memory block. Likely the wrong radio, not confirmed. 168 of the file's 170 channels validate for the 5RH Pro.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1800",
+  "item": "w-20261227-f0f8",
+  "occurred_at": "2026-12-27",
+  "summary": "UV-50X3 image written to a port where a 5RH Pro had just been read"
+}

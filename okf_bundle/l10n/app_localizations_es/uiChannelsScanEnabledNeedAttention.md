@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations_es/uiChannelsScanEnabledNeedAttention
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiChannelsScanEnabledNeedAttention(Object p0, Object p1, Object p2)
 ```
 
 ## Source
-Lines 1253–1253 in `l10n/app_localizations_es.dart`
+Lines 1268–1268 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

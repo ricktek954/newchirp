@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/buildFrequencyReference
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_buildFrequencyReference()
 Frequency Reference page: plan picker plus the US or international chart.
 
 ## Source
-Lines 7591–7591 in `main.dart`
+Lines 7650–7650 in `main.dart`
 
 ## Relationships
 

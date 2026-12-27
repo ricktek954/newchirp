@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations/shortenNamesButton
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{count, plural, =1{Shorten 1 name to {limit}} other{Shorten {count} names to {limit}}}'**
 
 ## Source
-Lines 3831–3831 in `l10n/app_localizations.dart`
+Lines 3849–3849 in `l10n/app_localizations.dart`
 
 ## Relationships
 

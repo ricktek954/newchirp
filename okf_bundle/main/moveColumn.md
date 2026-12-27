@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/moveColumn
 language: dart
 ---
@@ -34,7 +34,7 @@ void_moveColumn(
 Moves a column to where it was dropped and reports the new order.
 
 ## Source
-Lines 13360–13364 in `main.dart`
+Lines 13419–13423 in `main.dart`
 
 ## Relationships
 

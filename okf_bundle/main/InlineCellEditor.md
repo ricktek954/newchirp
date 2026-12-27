@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/InlineCellEditor
 language: dart
 ---
@@ -36,7 +36,7 @@ editable cell, and clicking elsewhere commits.
 - `createState`
 
 ## Source
-Lines 14047–14069 in `main.dart`
+Lines 14106–14128 in `main.dart`
 
 ## Relationships
 

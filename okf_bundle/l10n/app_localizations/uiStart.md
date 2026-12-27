@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations/uiStart
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Start {p0}?'**
 
 ## Source
-Lines 1877–1877 in `l10n/app_localizations.dart`
+Lines 1895–1895 in `l10n/app_localizations.dart`
 
 ## Relationships
 

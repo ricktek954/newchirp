@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations_en/applyTitle
 language: dart
 ---
@@ -24,7 +24,7 @@ StringapplyTitle(String label)
 ```
 
 ## Source
-Lines 156–156 in `l10n/app_localizations_en.dart`
+Lines 171–171 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

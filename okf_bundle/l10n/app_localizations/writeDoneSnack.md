@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations/writeDoneSnack
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Wrote {count} channels to {model}.'**
 
 ## Source
-Lines 4029–4029 in `l10n/app_localizations.dart`
+Lines 4047–4047 in `l10n/app_localizations.dart`
 
 ## Relationships
 

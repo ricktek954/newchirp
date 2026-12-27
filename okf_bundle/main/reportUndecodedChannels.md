@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/reportUndecodedChannels
 language: dart
 ---
@@ -31,7 +31,7 @@ Tells the user which slots the driver could not decode, logs the
 details for the bug report, and offers to send one.
 
 ## Source
-Lines 6150–6150 in `main.dart`
+Lines 6209–6209 in `main.dart`
 
 ## Relationships
 

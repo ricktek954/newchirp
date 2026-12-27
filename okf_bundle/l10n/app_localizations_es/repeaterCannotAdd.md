@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations_es/repeaterCannotAdd
 language: dart
 ---
@@ -24,7 +24,7 @@ StringrepeaterCannotAdd(String name, String issues)
 ```
 
 ## Source
-Lines 2551–2551 in `l10n/app_localizations_es.dart`
+Lines 2566–2566 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

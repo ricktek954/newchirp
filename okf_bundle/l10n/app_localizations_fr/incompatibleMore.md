@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations_fr/incompatibleMore
 language: dart
 ---
@@ -24,7 +24,7 @@ StringincompatibleMore(int count)
 ```
 
 ## Source
-Lines 115–115 in `l10n/app_localizations_fr.dart`
+Lines 130–130 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations/writeSameSettingsBody
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Nothing has changed since the last read or write. NewChirp will write this radio snapshot, its settings and its channels, to {model} through {port}. Use this to program another radio of the same model. Keep the radio connected and powered on.'**
 
 ## Source
-Lines 461–461 in `l10n/app_localizations.dart`
+Lines 479–479 in `l10n/app_localizations.dart`
 
 ## Relationships
 

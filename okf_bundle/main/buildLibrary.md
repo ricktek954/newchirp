@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/buildLibrary
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_buildLibrary()
 Channel library page: metrics, image status, toolbar and the channel table.
 
 ## Source
-Lines 6700–6700 in `main.dart`
+Lines 6759–6759 in `main.dart`
 
 ## Relationships
 

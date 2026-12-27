@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 21:34:10",
+  "kind": "bug",
+  "manufacturer": "NewChirp",
+  "model": "Desktop app",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "forum",
+  "source_ref": "forum topic 113, post 253",
+  "status": "investigating",
+  "summary": "Those versions download the installer, then reject it because it is not signed; their download-page button also does nothing because they refuse an address containing #. Fix ready on the server side: the reply to old versions has no Windows installer link and gives /download, which redirects to /#download. scripts/test-release-manifest.mjs passes, and fails on the old server. Not deployed yet.",
+  "title": "Update from inside Windows 1.0.22-1.0.25 always fails",
+  "uid": "w-20261227-fb49"
+}

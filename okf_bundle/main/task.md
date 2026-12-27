@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/task
 language: dart
 ---
@@ -31,7 +31,7 @@ Runs [action] with the busy indicator and [label] as the status; any error
 is shown to the user, and the status returns to Ready.
 
 ## Source
-Lines 2617–2617 in `main.dart`
+Lines 2621–2621 in `main.dart`
 
 ## Relationships
 

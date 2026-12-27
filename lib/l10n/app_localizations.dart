@@ -262,6 +262,24 @@ abstract class AppLocalizations {
   /// **'NewChirp can read this radio, but writing stays off until a write has been tested and checked on a real radio. That keeps an untested write from damaging your radio\'s setup.\n\nYou can still read the radio, edit channels, and save or export them. If you can help test writing, send a bug report and say so.'**
   String get writeUnavailableBody;
 
+  /// No description provided for @writeOtherRadioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the {model} connected?'**
+  String writeOtherRadioTitle(String model);
+
+  /// No description provided for @writeOtherRadioBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The last radio NewChirp used on {port} was a {lastModel}, but you\'re about to write to a {model}.\n\nIf the {lastModel} is still connected, cancel. A file made for one radio can\'t be written to a different one. To move channels across, copy them here and paste them into the {lastModel}\'s tab.\n\nIf you\'ve connected the {model}, you can continue.'**
+  String writeOtherRadioBody(String lastModel, String model, String port);
+
+  /// No description provided for @writeOtherRadioConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to the {model}'**
+  String writeOtherRadioConfirm(String model);
+
   /// No description provided for @incompatibleTitle.
   ///
   /// In en, this message translates to:

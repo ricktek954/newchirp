@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/switchTab
 language: dart
 ---
@@ -30,7 +30,7 @@ void_switchTab(int id)
 Switches to tab [id].
 
 ## Source
-Lines 1900–1900 in `main.dart`
+Lines 1904–1904 in `main.dart`
 
 ## Relationships
 

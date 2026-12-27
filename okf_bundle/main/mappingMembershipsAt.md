@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/mappingMembershipsAt
 language: dart
 ---
@@ -30,7 +30,7 @@ List_mappingMembershipsAt_mappingMembershipsAt
 Which editable zones/banks contain channel [location] (to restore on undo).
 
 ## Source
-Lines 1480–1480 in `main.dart`
+Lines 1484–1484 in `main.dart`
 
 ## Relationships
 

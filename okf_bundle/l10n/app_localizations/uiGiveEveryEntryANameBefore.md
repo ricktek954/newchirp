@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations/uiGiveEveryEntryANameBefore
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Give every {p0} entry a name before saving.'**
 
 ## Source
-Lines 3597–3597 in `l10n/app_localizations.dart`
+Lines 3615–3615 in `l10n/app_localizations.dart`
 
 ## Relationships
 

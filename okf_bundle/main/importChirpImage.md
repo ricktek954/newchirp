@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/importChirpImage
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_importChirpImage_importChirpImage
 Imports channels from a CHIRP .img file and stores it as the model's radio image.
 
 ## Source
-Lines 3013–3013 in `main.dart`
+Lines 3017–3017 in `main.dart`
 
 ## Relationships
 

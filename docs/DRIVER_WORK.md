@@ -588,6 +588,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   macOS 26.6.2, 1.0.92: three reads on /dev/cu.BLTH, each 'no serial device exists'. No programming cable was listed. Stock CHIRP GMRS-V2 driver; not a driver fault.
   Source: `email` mailbox:UID 1397
 
+### UV-50X3
+
+- **#w-20261227-f0f8 bug | awaiting_user | normal:** UV-50X3 image written to a port where a 5RH Pro had just been read
+  macOS 1.0.108: a 5RH Pro was read and its settings written on this port, then a UV-50X3 .img was opened and written to it about 2.5 minutes later. V66LINK got 1 of 9 bytes, so the driver stopped before any memory block. Likely the wrong radio, not confirmed. 168 of the file's 170 channels validate for the 5RH Pro.
+  Source: `email` mailbox UID 1800
+
 ### UV-PRO
 
 - **#w-20261206-cdba bug | awaiting_user | normal:** Read fails at GET_DEV_INFO: reply starts FE 00 instead of a GAIA FF 01 frame (firmware 0.9.6)
@@ -1106,6 +1112,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261214-f337 bug | fix_committed | normal:** Write-done banner with Undo never closes and covers buttons
   Flutter SnackBar persist defaults to true when it has an action; duration ignored (Windows 1.0.93 screenshot).
   Source: `email` mailbox:UID 1449
+- **#w-20261227-fb49 bug | investigating | normal:** Update from inside Windows 1.0.22-1.0.25 always fails
+  Those versions download the installer, then reject it because it is not signed; their download-page button also does nothing because they refuse an address containing #. Fix ready on the server side: the reply to old versions has no Windows installer link and gives /download, which redirects to /#download. scripts/test-release-manifest.mjs passes, and fails on the old server. Not deployed yet.
+  Source: `forum` forum topic 113, post 253
 - **#w-20261122-685e enhancement | released | low:** Print the channel list
   5RH Pro owner asked to print channels. The Print button only prints the GMRS/FRS reference; workaround: Save as... CSV and print from a spreadsheet.
   Source: `email` INBOX:889

@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations/incompatibleMore
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'…and {count} more.'**
 
 ## Source
-Lines 281–281 in `l10n/app_localizations.dart`
+Lines 299–299 in `l10n/app_localizations.dart`
 
 ## Relationships
 

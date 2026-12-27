@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations/applyReplaceZone
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Replace the channels in zone {zone}'**
 
 ## Source
-Lines 365–365 in `l10n/app_localizations.dart`
+Lines 383–383 in `l10n/app_localizations.dart`
 
 ## Relationships
 

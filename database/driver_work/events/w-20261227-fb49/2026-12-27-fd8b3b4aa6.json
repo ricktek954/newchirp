@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 21:34:10",
+  "details": "Those versions download the installer, then reject it because it is not signed; their download-page button also does nothing because they refuse an address containing #. Fix ready on the server side: the reply to old versions has no Windows installer link and gives /download, which redirects to /#download. scripts/test-release-manifest.mjs passes, and fails on the old server. Not deployed yet.",
+  "event_type": "created",
+  "external_ref": "forum topic 113, post 253",
+  "item": "w-20261227-fb49",
+  "occurred_at": "2026-12-27",
+  "summary": "Update from inside Windows 1.0.22-1.0.25 always fails"
+}

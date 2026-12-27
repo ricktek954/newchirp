@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/closeWindowAfterAsking
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_closeWindowAfterAsking_closeWindowAfterAsking
 macOS close button: ask, then close the window ourselves.
 
 ## Source
-Lines 2500–2500 in `main.dart`
+Lines 2504–2504 in `main.dart`
 
 ## Relationships
 

@@ -640,6 +640,10 @@ class _NewChirpHomeState extends State<NewChirpHome> {
   /// The radio's contents before the last write, for Undo.
   ({String backup, String model, String port, Set<int> written, int? zone})?
   _lastWrite;
+
+  /// Model that last answered a read or write on each port in this session.
+  /// Shared by all tabs; see [_confirmRadioOnPort].
+  final Map<String, String> _lastRadioOnPort = {};
   bool _savingLibrary = false;
   List<RadioChannel> _channelClipboard = [];
   List<List<_ChannelMappingMembership>> _channelClipboardMappings = [];
@@ -4087,6 +4091,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
             port: port,
             onProgress: _reportTransferProgress,
           );
+          _lastRadioOnPort[port] = model;
           final sourceImage = settings.imagePath;
           final storedImage = sourceImage == null
               ? null
@@ -4139,6 +4144,54 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     return changes;
   }
 
+  /// Asks before writing [model] to a [port] where a different radio last
+  /// answered: most likely that radio is still connected, and a file made for
+  /// one radio cannot be written to another (UV-50X3 file sent to a 5RH Pro,
+  /// mailbox UID 1800). Quick write does not skip this. Returns true when the
+  /// write may continue.
+  Future<bool> _confirmRadioOnPort(String model, String port) async {
+    final last = _lastRadioOnPort[port];
+    if (last == null || last == model) return true;
+    final lastName = displayRadioModelName(last);
+    final modelName = displayRadioModelName(model);
+    final proceed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(
+          Icons.warning_amber_rounded,
+          color: Color(0xFFC46A15),
+          size: 32,
+        ),
+        title: Text(context.l10n.writeOtherRadioTitle(modelName)),
+        content: Text(
+          context.l10n.writeOtherRadioBody(lastName, modelName, port),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(context.l10n.cancel),
+          ),
+          FilledButton(
+            key: const ValueKey('write-other-radio'),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(context.l10n.writeOtherRadioConfirm(modelName)),
+          ),
+        ],
+      ),
+    );
+    _diagnosticLog.record(
+      'radio',
+      'Different radio last used on this port',
+      context: {
+        'model': model,
+        'lastModel': last,
+        'port': port,
+        'continued': proceed == true,
+      },
+    );
+    return proceed == true && mounted;
+  }
+
   /// Writes the changed settings to the radio (blocked for read-only drivers).
   Future<void> _writeRadioSettings() async {
     if (await _writeBlockedByDriver() || !mounted) return;
@@ -4147,6 +4200,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     final image = _radioImage;
     if (model == null || port == null || image == null) return;
     if (_settingsHaveInvalidValues) return;
+    if (!await _confirmRadioOnPort(model, port) || !mounted) return;
     final changes = _radioSettingChanges();
     // With nothing edited, write the same snapshot again so several
     // identical radios can be programmed in a row (email INBOX:931).
@@ -4199,6 +4253,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
           changes: changes,
           onProgress: _reportTransferProgress,
         );
+        _lastRadioOnPort[port] = model;
       },
     );
     if (!mounted || !succeeded) return;
@@ -4838,6 +4893,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
         onProgress: _reportTransferProgress,
       );
       final switchedModel = result.switchedModel;
+      _lastRadioOnPort[_port!] = switchedModel ?? _model!;
       if (switchedModel != null && switchedModel != _model) {
         // The radio answered as newer firmware and was read as that model;
         // select it so later writes use the matching driver.
@@ -4913,6 +4969,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       );
       return;
     }
+    if (!await _confirmRadioOnPort(last.model, last.port) || !mounted) return;
     if (!_quickWrite) {
       final confirmed = await showDialog<bool>(
         context: context,
@@ -5143,6 +5200,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       return;
     }
     if (await _writeBlockedByDriver() || !mounted) return;
+    if (!await _confirmRadioOnPort(_model!, _port!) || !mounted) return;
     final mappingSignature = radioMappingsSignature(_radioMappings);
     final mappingsChanged =
         _radioMappings.isNotEmpty &&
@@ -5340,6 +5398,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       );
       changes = [...skippedByValidation, ...result.adjustments];
       nothingWritten = result.nothingWritten;
+      if (!nothingWritten) _lastRadioOnPort[writePort] = writeModel;
       writeSucceeded = true;
       final skippedChannels = changes.any((entry) => entry['skipped'] == true);
       // A live radio's image is a CSV snapshot that the bridge can open

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/commitInlineEdit
 language: dart
 ---
@@ -31,7 +31,7 @@ Commits typed text through the parent. On success with Tab, moves to the
 next (or previous) editable cell in the same row.
 
 ## Source
-Lines 12809–12815 in `main.dart`
+Lines 12868–12874 in `main.dart`
 
 ## Relationships
 

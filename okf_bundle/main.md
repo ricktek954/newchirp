@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main
 language: dart
 ---
@@ -250,6 +250,7 @@ language: dart
 | related | [_markRadioSettingsChanged](/main/markRadioSettingsChanged.md) |
 | related | [_radioSettingChanges](/main/radioSettingChanges.md) |
 | related | [walk](/main/walk.md) |
+| related | [_confirmRadioOnPort](/main/confirmRadioOnPort.md) |
 | related | [_writeRadioSettings](/main/writeRadioSettings.md) |
 | related | [_newChannelAt](/main/newChannelAt.md) |
 | related | [_endInsertionLocation](/main/endInsertionLocation.md) |

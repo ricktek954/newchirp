@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/radioChoices
 language: dart
 ---
@@ -31,7 +31,7 @@ Dropdown choices from the radio's own list, or [fallback] when the radio
 reports none. An empty stored value is labelled [emptyLabel] (or None).
 
 ## Source
-Lines 13902–13907 in `main.dart`
+Lines 13961–13966 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations_en/uiConnectTheAndChooseItsPort
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiConnectTheAndChooseItsPort(Object p0, Object p1)
 ```
 
 ## Source
-Lines 973–973 in `l10n/app_localizations_en.dart`
+Lines 988–988 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

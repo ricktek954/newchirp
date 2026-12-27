@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/showSortChannelsDialog
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_showSortChannelsDialog_showSortChannelsDialog
 Asks how to sort, then reorders the chosen channels within their slots.
 
 ## Source
-Lines 1063–1063 in `main.dart`
+Lines 1067–1067 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations_en/channelsNeedAttention
 language: dart
 ---
@@ -24,7 +24,7 @@ StringchannelsNeedAttention(int count)
 ```
 
 ## Source
-Lines 2244–2244 in `l10n/app_localizations_en.dart`
+Lines 2259–2259 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

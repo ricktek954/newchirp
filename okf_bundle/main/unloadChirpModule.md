@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/unloadChirpModule
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_unloadChirpModule_unloadChirpModule
 Unloads the CHIRP module and reloads the normal model catalog.
 
 ## Source
-Lines 2981–2981 in `main.dart`
+Lines 2985–2985 in `main.dart`
 
 ## Relationships
 

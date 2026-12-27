@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 21:34:05",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "",
+  "item": "w-20261227-f0f8",
+  "occurred_at": "2026-12-27",
+  "summary": "NewChirp now asks before writing when a different radio last answered on that port (channels, settings, undo; also in Quick write). test/write_other_radio_test.dart passes; not committed or released yet"
+}

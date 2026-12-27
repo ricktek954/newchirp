@@ -103,6 +103,21 @@ class AppLocalizationsEs extends AppLocalizations {
       'NewChirp puede leer esta radio, pero la escritura seguirá desactivada hasta que se haya probado y comprobado en una radio real. Así se evita que una escritura sin probar dañe la configuración de su radio.\n\nAún puede leer la radio, editar los canales y guardarlos o exportarlos. Si puede ayudar a probar la escritura, envíe un informe de error e indíquelo.';
 
   @override
+  String writeOtherRadioTitle(String model) {
+    return '¿Está conectada la $model?';
+  }
+
+  @override
+  String writeOtherRadioBody(String lastModel, String model, String port) {
+    return 'La última radio que NewChirp usó en $port fue una $lastModel, pero está a punto de escribir en una $model.\n\nSi la $lastModel sigue conectada, cancele. Un archivo creado para una radio no se puede escribir en otra distinta. Para pasar los canales, cópielos aquí y péguelos en la pestaña de la $lastModel.\n\nSi ya conectó la $model, puede continuar.';
+  }
+
+  @override
+  String writeOtherRadioConfirm(String model) {
+    return 'Escribir en la $model';
+  }
+
+  @override
   String get incompatibleTitle => 'Algunos canales son incompatibles';
 
   @override

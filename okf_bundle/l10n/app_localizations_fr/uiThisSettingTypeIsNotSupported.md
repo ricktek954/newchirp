@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations_fr/uiThisSettingTypeIsNotSupported
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiThisSettingTypeIsNotSupported(Object p0)
 ```
 
 ## Source
-Lines 1323–1323 in `l10n/app_localizations_fr.dart`
+Lines 1338–1338 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

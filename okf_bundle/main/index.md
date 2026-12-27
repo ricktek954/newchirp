@@ -109,6 +109,7 @@
 - [_confirmOverwriteChannel](confirmOverwriteChannel.md) — Asks before overwriting one channel.
 - [_confirmOverwriteChannels](confirmOverwriteChannels.md) — Asks before overwriting several channels (one channel uses the single-channel dialog).
 - [_confirmRadioInstructions](confirmRadioInstructions.md) — Shows the driver's instructions before a read or write; true when the user continues.
+- [_confirmRadioOnPort](confirmRadioOnPort.md) — Asks before writing [model] to a [port] where a different radio last
 - [_confirmReplaceLibrary](confirmReplaceLibrary.md) — Asks before replacing an edited channel list; true when it may be replaced.
 - [_copyChannelsAtLocations](copyChannelsAtLocations.md) — Copies channels to NewChirp's own clipboard.
 - [_currentPreferences](currentPreferences.md) — The dialog's current search settings.

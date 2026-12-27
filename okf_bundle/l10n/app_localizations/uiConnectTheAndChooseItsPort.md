@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations/uiConnectTheAndChooseItsPort
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Connect the {p0} and choose its port to read {p1}.'**
 
 ## Source
-Lines 1769–1769 in `l10n/app_localizations.dart`
+Lines 1787–1787 in `l10n/app_localizations.dart`
 
 ## Relationships
 

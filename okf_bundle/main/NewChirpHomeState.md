@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/NewChirpHomeState
 language: dart
 ---
@@ -141,6 +141,7 @@ class _NewChirpHomeState
 - `_markRadioSettingsChanged`
 - `_radioSettingChanges`
 - `walk`
+- `_confirmRadioOnPort`
 - `_writeRadioSettings`
 - `_newChannelAt`
 - `_endInsertionLocation`
@@ -209,7 +210,7 @@ class _NewChirpHomeState
 - `_buildRadio`
 
 ## Source
-Lines 538–8896 in `main.dart`
+Lines 538–8955 in `main.dart`
 
 ## Relationships
 

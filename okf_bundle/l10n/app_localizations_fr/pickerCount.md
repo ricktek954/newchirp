@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations_fr/pickerCount
 language: dart
 ---
@@ -24,7 +24,7 @@ StringpickerCount(int count)
 ```
 
 ## Source
-Lines 618–618 in `l10n/app_localizations_fr.dart`
+Lines 633–633 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

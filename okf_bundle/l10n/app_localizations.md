@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations
 language: dart
 ---
@@ -27,6 +27,9 @@ language: dart
 | related | [beforeReading](/l10n/app_localizations/beforeReading.md) |
 | related | [beforeWriting](/l10n/app_localizations/beforeWriting.md) |
 | related | [writeUnavailableTitle](/l10n/app_localizations/writeUnavailableTitle.md) |
+| related | [writeOtherRadioTitle](/l10n/app_localizations/writeOtherRadioTitle.md) |
+| related | [writeOtherRadioBody](/l10n/app_localizations/writeOtherRadioBody.md) |
+| related | [writeOtherRadioConfirm](/l10n/app_localizations/writeOtherRadioConfirm.md) |
 | related | [incompatibleSummary](/l10n/app_localizations/incompatibleSummary.md) |
 | related | [incompatibleMore](/l10n/app_localizations/incompatibleMore.md) |
 | related | [incompatibleSkipHint](/l10n/app_localizations/incompatibleSkipHint.md) |
@@ -164,6 +167,9 @@ language: dart
 | related | [beforeReading](/l10n/app_localizations/beforeReading.md) |
 | related | [beforeWriting](/l10n/app_localizations/beforeWriting.md) |
 | related | [writeUnavailableTitle](/l10n/app_localizations/writeUnavailableTitle.md) |
+| related | [writeOtherRadioTitle](/l10n/app_localizations/writeOtherRadioTitle.md) |
+| related | [writeOtherRadioBody](/l10n/app_localizations/writeOtherRadioBody.md) |
+| related | [writeOtherRadioConfirm](/l10n/app_localizations/writeOtherRadioConfirm.md) |
 | related | [incompatibleSummary](/l10n/app_localizations/incompatibleSummary.md) |
 | related | [incompatibleMore](/l10n/app_localizations/incompatibleMore.md) |
 | related | [incompatibleSkipHint](/l10n/app_localizations/incompatibleSkipHint.md) |

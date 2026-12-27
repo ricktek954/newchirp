@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations_en/uiInsertedAnEmptySlotBeforeChannel
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiInsertedAnEmptySlotBeforeChannel(Object p0)
 ```
 
 ## Source
-Lines 1014–1014 in `l10n/app_localizations_en.dart`
+Lines 1029–1029 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

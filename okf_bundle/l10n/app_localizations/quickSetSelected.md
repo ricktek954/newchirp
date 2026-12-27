@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations/quickSetSelected
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{field} on {count} channels'**
 
 ## Source
-Lines 4179–4179 in `l10n/app_localizations.dart`
+Lines 4197–4197 in `l10n/app_localizations.dart`
 
 ## Relationships
 

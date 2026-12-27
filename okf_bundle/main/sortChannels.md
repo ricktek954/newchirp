@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T20:53:24Z"
+timestamp: "2026-12-27T21:30:04Z"
 concept_id: main/sortChannels
 language: dart
 ---
@@ -36,7 +36,7 @@ channels at [locations] are sorted when given; otherwise all of them.
 Banks and zones follow their channels, and one Undo restores the list.
 
 ## Source
-Lines 1183–1187 in `main.dart`
+Lines 1187–1191 in `main.dart`
 
 ## Relationships
 

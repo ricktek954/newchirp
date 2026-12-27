@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations/imageStored
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Stored image for {model} is ready. You can write without reading again.'**
 
 ## Source
-Lines 1085–1085 in `l10n/app_localizations.dart`
+Lines 1103–1103 in `l10n/app_localizations.dart`
 
 ## Relationships
 

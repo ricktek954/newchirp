@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2026-12-27T21:30:06Z"
 concept_id: l10n/app_localizations_en/editorBulkSave
 language: dart
 ---
@@ -24,7 +24,7 @@ StringeditorBulkSave(int count)
 ```
 
 ## Source
-Lines 372–372 in `l10n/app_localizations_en.dart`
+Lines 387–387 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 
