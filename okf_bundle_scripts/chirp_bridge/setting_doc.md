@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T17:59:30Z"
+timestamp: "2026-12-27T20:26:40Z"
 concept_id: chirp_bridge/setting_doc
 language: python
 ---
@@ -29,7 +29,7 @@ def setting_doc(element)
 | `element` | `—` | `—` |
 
 ## Source
-Lines 1880–1887 in `chirp_bridge.py`
+Lines 1927–1934 in `chirp_bridge.py`
 
 ## Relationships
 

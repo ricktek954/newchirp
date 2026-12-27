@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T17:59:30Z"
+timestamp: "2026-12-27T20:26:40Z"
 concept_id: chirp_bridge/memory_with_new_extras
 language: python
 ---
@@ -48,7 +48,7 @@ the slot's kind; the reloaded memory then lists the matching choices.
 | `item` | `—` | `—` |
 
 ## Source
-Lines 2406–2420 in `chirp_bridge.py`
+Lines 2453–2467 in `chirp_bridge.py`
 
 ## Relationships
 

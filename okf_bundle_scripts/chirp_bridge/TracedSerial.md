@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T17:59:30Z"
+timestamp: "2026-12-27T20:26:40Z"
 concept_id: chirp_bridge/TracedSerial
 language: python
 ---
@@ -37,7 +37,7 @@ Delegate a serial port while recording sanitized CAT transactions.
 - `__exit__`
 
 ## Source
-Lines 536–598 in `chirp_bridge.py`
+Lines 548–610 in `chirp_bridge.py`
 
 ## Relationships
 

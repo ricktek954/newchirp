@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T17:59:30Z"
+timestamp: "2026-12-27T20:26:40Z"
 concept_id: chirp_bridge/SubdeviceExtras
 language: python
 ---
@@ -37,7 +37,7 @@ saved before this change keep their comments there; the others use
 - `erase_memory_extra`
 
 ## Source
-Lines 1569–1612 in `chirp_bridge.py`
+Lines 1616–1659 in `chirp_bridge.py`
 
 ## Relationships
 

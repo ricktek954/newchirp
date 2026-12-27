@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 20:26:57",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:UID-1557",
+  "item": "w-20261217-4181",
+  "occurred_at": "2026-12-27",
+  "summary": "Reporter read the VX-5 with 1.0.96 on Windows after waiting for the ready cue; write not reported"
+}

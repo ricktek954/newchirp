@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T17:59:30Z"
+timestamp: "2026-12-27T20:26:40Z"
 concept_id: chirp_bridge/RadioCommunicationTrace
 language: python
 ---
@@ -34,10 +34,11 @@ Keep a bounded, privacy-safe view of recent serial exchanges.
 - `_alinco_result`
 - `_finish_pending`
 - `last_reply_was_echo_only`
+- `last_reply_was_ack_echo`
 - `format`
 
 ## Source
-Lines 123–430 in `chirp_bridge.py`
+Lines 123–442 in `chirp_bridge.py`
 
 ## Relationships
 
@@ -53,4 +54,5 @@ Lines 123–430 in `chirp_bridge.py`
 | related | [_alinco_result](/chirp_bridge/alinco_result.md) |
 | related | [_finish_pending](/chirp_bridge/finish_pending.md) |
 | related | [last_reply_was_echo_only](/chirp_bridge/last_reply_was_echo_only.md) |
+| related | [last_reply_was_ack_echo](/chirp_bridge/last_reply_was_ack_echo.md) |
 | related | [format](/chirp_bridge/format.md) |

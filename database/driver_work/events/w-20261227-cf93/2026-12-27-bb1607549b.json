@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 20:27:05",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "sha256:b16870ff311c6bfc125b30dd437bb3ebac1800b27288a3da31619229669a34ae",
+  "item": "w-20261227-cf93",
+  "occurred_at": "2026-12-27",
+  "summary": "VX-8R/DR prompts name the MIC/SP jack and the cable type; silent Yaesu clone reads listen 45 s more; failure message explains the cable echo. Offline-tested; uncommitted"
+}

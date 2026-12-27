@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T17:59:30Z"
+timestamp: "2026-12-27T20:26:40Z"
 concept_id: chirp_bridge/exit
 language: python
 ---
@@ -35,7 +35,7 @@ def __exit__(self, exc_type, exc_value, traceback)
 | `traceback` | `—` | `—` |
 
 ## Source
-Lines 597–598 in `chirp_bridge.py`
+Lines 609–610 in `chirp_bridge.py`
 
 ## Relationships
 

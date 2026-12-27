@@ -37,3 +37,4 @@ Lines 665–666 in `newchirp_usb_hid.py`
 |------|--------|
 | related | [HidTransport](/newchirp_usb_hid/HidTransport.md) |
 | calls | [discard_input](/newchirp_usb_hid/discard_input.md) |
+| called_by | [radio_for](/chirp_bridge/radio_for.md) |

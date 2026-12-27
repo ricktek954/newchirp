@@ -12,12 +12,14 @@ import re
 import time
 
 from chirp import chirp_common, errors
-from chirp.drivers import ft1d, ft2d, ft4, yaesu_clone
+from chirp.drivers import ft1d, ft2d, ft4, vx8, yaesu_clone
 
 
 IDLE_TIMEOUT = 5.0
 # A radio still sending (or waiting for an ACK) answers within this time.
 RELEASE_IDLE = 1.0
+# Extra time to press the radio's key after the first silent window.
+LISTEN_AGAIN = 45.0
 _now = time.monotonic
 
 
@@ -126,35 +128,110 @@ def _release_waiting_radio(radio):
     return total
 
 
+class _PrefixedPipe:
+    """A serial port with the first bytes of a clone already read."""
+
+    def __init__(self, pipe, prefix):
+        self._pipe = pipe
+        self._prefix = prefix
+
+    def __getattr__(self, name):
+        return getattr(self._pipe, name)
+
+    def read(self, size=1):
+        data, self._prefix = self._prefix[:size], self._prefix[size:]
+        if len(data) < size:
+            data += self._pipe.read(size - len(data))
+        return data
+
+    def write(self, data):
+        return self._pipe.write(data)
+
+
+def _show_cue(radio, message):
+    if radio.status_fn:
+        status = chirp_common.Status()
+        status.msg = message
+        status.cur = 0
+        status.max = radio.get_memsize()
+        radio.status_fn(status)
+
+
+def _wait_for_first_byte(pipe, seconds):
+    """Listen without sending, so a key pressed at any moment is heard."""
+    start = _now()
+    while _now() - start < seconds:
+        data = pipe.read(1)
+        if data:
+            return data
+    return b""
+
+
 _ORIGINAL_CLONE_IN = yaesu_clone._clone_in
 
 
 def _clone_in(radio):
     try:
         return _ORIGINAL_CLONE_IN(radio)
-    except errors.RadioNoResponse:
-        if len(getattr(radio, "_block_lengths", ())) < 2:
-            raise
-        if not _release_waiting_radio(radio):
-            raise
+    except errors.RadioNoResponse as exc:
+        no_response = exc
+    released = (
+        len(getattr(radio, "_block_lengths", ())) >= 2
+        and _release_waiting_radio(radio)
+    )
     reset = getattr(radio.pipe, "reset_input_buffer", None)
     if callable(reset):
         try:
             reset()
         except Exception:
             pass
-    if radio.status_fn:
-        status = chirp_common.Status()
-        status.msg = _ready_cue(radio)
-        status.cur = 0
-        status.max = radio.get_memsize()
-        radio.status_fn(status)
-    return _ORIGINAL_CLONE_IN(radio)
+    if released:
+        _show_cue(radio, _ready_cue(radio))
+        return _ORIGINAL_CLONE_IN(radio)
+    # Nothing at all arrived. The first window is only 15 s, and a VX-8R
+    # that got no answer to an early press shows ERROR and must be put back
+    # in CLONE mode first (2026-12-27 VX-8R report, mailbox UID 1770), so
+    # keep the port open and listen on instead of failing at once.
+    _show_cue(radio, _ready_cue(radio) + " Nothing received yet; if the "
+              "display shows ERROR, put the radio back in CLONE mode first.")
+    pipe = radio.pipe
+    first = _wait_for_first_byte(pipe, LISTEN_AGAIN)
+    if not first:
+        raise no_response
+    radio.pipe = _PrefixedPipe(pipe, first)
+    try:
+        return _ORIGINAL_CLONE_IN(radio)
+    finally:
+        radio.pipe = pipe
 
 
 _clone_in.newchirp_release_waiting = True
 if not getattr(yaesu_clone._clone_in, "newchirp_release_waiting", False):
     yaesu_clone._clone_in = _clone_in
+
+
+# CHIRP tells every VX-8 owner to use the DATA jack. Only the VX-8GR/GE has
+# one; the VX-8R and VX-8DR clone through MIC/SP (VX-8R Operating Manual,
+# page 135, CT-134 cable; VX-8GE manual, CT-144 cable between DATA jacks).
+# They need separate TX and RX lines (G4HFQ FTBVX8 help file, 2014).
+_original_vx8_prompts = vx8.VX8Radio.get_prompts.__func__
+
+
+def _vx8_prompts(cls):
+    prompts = _original_vx8_prompts(cls)
+    if cls.MODEL != "VX-8GE":
+        for field in ("pre_download", "pre_upload"):
+            text = getattr(prompts, field) or ""
+            setattr(prompts, field, text.replace(
+                "to DATA jack.",
+                "to MIC/SP jack. Use a cable made for the VX-8;\n"
+                "     a 2-wire cable (such as a VX-7 cable) does not work."))
+    return prompts
+
+
+_vx8_prompts.newchirp_mic_sp_jack = True
+if not getattr(_original_vx8_prompts, "newchirp_mic_sp_jack", False):
+    vx8.VX8Radio.get_prompts = classmethod(_vx8_prompts)
 
 
 class _MTOYaesuSC35BankModel(

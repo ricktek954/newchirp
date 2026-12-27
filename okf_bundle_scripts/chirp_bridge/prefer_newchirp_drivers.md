@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T17:59:30Z"
+timestamp: "2026-12-27T20:26:40Z"
 concept_id: chirp_bridge/prefer_newchirp_drivers
 language: python
 ---
@@ -29,7 +29,7 @@ def _prefer_newchirp_drivers(directory)
 | `directory` | `—` | `—` |
 
 ## Source
-Lines 1244–1250 in `chirp_bridge.py`
+Lines 1291–1297 in `chirp_bridge.py`
 
 ## Relationships
 

@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T17:59:30Z"
+timestamp: "2026-12-27T20:26:40Z"
 concept_id: chirp_bridge/cable_send_message
 language: python
 ---
@@ -31,7 +31,7 @@ def cable_send_message(size, seconds)
 | `seconds` | `—` | `—` |
 
 ## Source
-Lines 467–475 in `chirp_bridge.py`
+Lines 479–487 in `chirp_bridge.py`
 
 ## Relationships
 

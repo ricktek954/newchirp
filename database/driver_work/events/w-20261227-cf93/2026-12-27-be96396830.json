@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-27 20:26:58",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "sha256:419488d418e15159c5593621bc8dc19d0f1dca5f52278090561247bd9243f256",
+  "item": "w-20261227-cf93",
+  "occurred_at": "2026-12-27",
+  "summary": "Radio sent nothing in the only 15 s window; our 06 ACK came straight back, which points to a cable with TX and RX joined. FTBVX8 help: the VX-8 needs separate TX/RX lines, 2-wire VX-7 cables are unsuitable. CHIRP prompt also named the wrong jack (manual p.135: MIC/SP). Cable cause likely, not confirmed."
+}

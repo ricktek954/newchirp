@@ -1651,9 +1651,23 @@ Last updated: 2026-12-27
   Applies to every radio using `yaesu_clone._clone_in`; a silent radio
   behaves as before. Offline-tested with a simulated one-wire VX-5. Driver
   SHA-256 `7d40c6c7188c430ac0280b148d7c67492c7a6e07ea89dfd32c522bcb8f3310c3`.
+- Longer listening and VX-8 cable (2026-12-27, mailbox UID 1770; VX-8R on
+  Windows COM5): the radio sent nothing during the single 15 s window and
+  our ACK came straight back. After a silent window NewChirp now repeats the
+  cue and listens 45 s more, without sending, on every radio using
+  `yaesu_clone._clone_in`. VX-8R/DR prompts now say MIC/SP jack (VX-8R
+  manual, page 135); only the VX-8GR/GE clones through a DATA jack (VX-8GE
+  manual). The VX-8 uses separate TX and RX lines, so a 2-wire VX-7 style
+  cable is unsuitable (help file of G4HFQ FTBVX8, installer SHA-256
+  `419488d418e15159c5593621bc8dc19d0f1dca5f52278090561247bd9243f256`; the
+  licence forbids decompiling, so only its help was used). The VX-8 failure
+  message explains this. The cable is the likely cause of the report, not a
+  confirmed one. Offline-tested only. A VX-8DR owner read 103 channels with
+  the same clone code on macOS 1.0.24 (mailbox UID 174).
 - Driver SHA-256:
-  `48b2a466a0e6207352d699909b0ae70eb5d9cc6e6921d8c58acbcfd5ef32def0`
-- Hardware validation: none for this timing override.
+  `b16870ff311c6bfc125b30dd437bb3ebac1800b27288a3da31619229669a34ae`
+- Hardware validation: a VX-5 owner read the radio with 1.0.96 after waiting
+  for the ready cue (mailbox UID 1557). None for the 45 s listening window.
 - Next milestone: FT5D owner retests the multi-bank write in the next normal
   build and confirms the bank memberships survive a radio read-back.
 

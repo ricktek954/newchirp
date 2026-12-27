@@ -411,6 +411,18 @@ class RadioCommunicationTrace:
             ECHO_ONLY_RESULT
         )
 
+    def last_reply_was_ack_echo(self):
+        """True when a lone clone ACK (06) came straight back.
+
+        A radio does not answer an ACK with an ACK, so this is a one-wire
+        cable's echo. One-byte echoes are not labelled as such in general.
+        """
+        self._finish_pending()
+        return bool(self._entries) and (
+            self._entries[-1]["command"] == "<binary command, 1 bytes: 06>"
+            and self._entries[-1]["result"] == "reply=06 (1 bytes)"
+        )
+
     def format(self):
         self._finish_pending()
         if not self._entries:
@@ -1021,6 +1033,41 @@ def bridge_error_message(exc, command=None, model=None, port=None):
                 "it still fails, select the COM port created by the "
                 "programming cable." % (key, manual_send_ready_message(key))
             )
+            if model in ("Yaesu_VX-8R", "Yaesu_VX-8DR", "Yaesu_VX-8GE"):
+                # 2026-12-27 VX-8R report (mailbox UID 1770): our ACK came
+                # straight back and no radio data arrived. The VX-8R/DR need
+                # separate TX and RX lines (G4HFQ FTBVX8 help, "Connection
+                # to the radio": 2-wire VX-7 cables are not suitable). The
+                # displays are from the VX-8R manual, page 135.
+                jack = "DATA" if model == "Yaesu_VX-8GE" else "MIC/SP"
+                if model == "Yaesu_VX-8GE":
+                    cable = ""
+                elif RADIO_TRACE.last_reply_was_ack_echo():
+                    cable = (
+                        "The cable on %s sent NewChirp's own data straight "
+                        "back, so it may be the wrong type. The VX-8R and "
+                        "VX-8DR need a cable made for the VX-8, with "
+                        "separate transmit and receive wires. A 2-wire "
+                        "cable, such as one for the VX-7, does not work.\n\n"
+                        % (port or "the selected port")
+                    )
+                else:
+                    cable = (
+                        "Check that the selected port is the one that "
+                        "appears when the cable is plugged in, and that the "
+                        "cable is made for the VX-8. A 2-wire cable, such "
+                        "as one for the VX-7, does not work.\n\n"
+                    )
+                message = (
+                    "NewChirp received nothing from the radio.\n\n%s"
+                    "If the cable is right, turn the radio off, push the "
+                    "cable fully into the %s jack, and hold [FW] while "
+                    "turning the radio on so CLONE appears. Start the read "
+                    "and press %s only after NewChirp says \"%s\" The "
+                    "radio should show --TX--. If it then shows ERROR, its "
+                    "data is not getting through the cable."
+                    % (cable, jack, key, manual_send_ready_message(key))
+                )
     if "firmware version is not supported by this driver" in message.lower():
         # 2026-11-22 report: F4HWN v7.0.0 read with the stock egzumer UV-K5
         # profile. F4HWN 5.0 and later exist only for the UV-K1 / UV-K5 V3

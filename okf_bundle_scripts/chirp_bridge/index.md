@@ -68,6 +68,7 @@
 - [get_radio_class](get_radio_class.md) — The driver class for a model ID, including CHIRP alias models.
 - [has_global_settings](has_global_settings.md)
 - [headless_live_adapter](headless_live_adapter.md) — Give a live radio the file-backed interfaces NewChirp requires.
+- [last_reply_was_ack_echo](last_reply_was_ack_echo.md) — True when a lone clone ACK (06) came straight back.
 - [last_reply_was_echo_only](last_reply_was_echo_only.md) — True when the last exchange returned only the command's echo.
 - [list_channels](list_channels.md) — Decode every channel, one at a time.
 - [live_channel_context](live_channel_context.md) — Choose a live-radio subdevice without probing every memory slot.

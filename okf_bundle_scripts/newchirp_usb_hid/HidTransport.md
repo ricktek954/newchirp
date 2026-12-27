@@ -19,10 +19,6 @@ language: python
 
 One radio HID interface: whole output reports, whole input reports.
 
-## Inheritance
-
-- `object`
-
 ## Docstring
 
 One radio HID interface: whole output reports, whole input reports.
@@ -30,17 +26,6 @@ One radio HID interface: whole output reports, whole input reports.
 `write(payload)` sends one output report (report ID 0) with the payload
 zero padded to the report length. `read_report(timeout)` returns the
 next input report (without a report ID byte), or None on timeout.
-
-## Methods
-
-- `__init__`
-- `_open`
-- `write`
-- `read_report`
-- `discard_input`
-- `reset_input_buffer`
-- `reopen`
-- `close`
 
 ## Source
 Lines 610–678 in `newchirp_usb_hid.py`
@@ -58,3 +43,4 @@ Lines 610–678 in `newchirp_usb_hid.py`
 | related | [reset_input_buffer](/newchirp_usb_hid/reset_input_buffer.md) |
 | related | [reopen](/newchirp_usb_hid/reopen.md) |
 | related | [close](/newchirp_usb_hid/close.md) |
+| called_by | [radio_for](/chirp_bridge/radio_for.md) |

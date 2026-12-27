@@ -155,10 +155,80 @@ class YaesuCloneEarlyKeyTest(unittest.TestCase):
 
         with self.assertRaises(errors.RadioNoResponse):
             radio.sync_in()
-        self.assertFalse(
-            [cue for cue in cues if cue.startswith("Radio is ready")])
+        ready = [cue for cue in cues if cue.startswith("Radio is ready")]
+        self.assertEqual(len(ready), 1)
+        self.assertIn("Nothing received yet", ready[0])
+        self.assertGreater(self.clock.now, self.driver.LISTEN_AGAIN)
         # Upstream's ACK after the silent window, and nothing more.
         self.assertEqual(pipe.writes, [ACK])
+
+    def test_key_pressed_after_the_first_window_is_still_read(self):
+        # 2026-12-27 VX-8R report: one silent 15 s window, then failure.
+        image = (SOURCE / "tests/images/Yaesu_VX-8R.img").read_bytes()
+        radio_class = self.directory.get_radio("Yaesu_VX-8R")
+        # The upstream test image was edited without updating its checksum.
+        from chirp import memmap
+        source = radio_class(None)
+        source._mmap = memmap.MemoryMapBytes(image[:radio_class._memsize])
+        source.update_checksums()
+        image = source._mmap.get_packed()
+        pipe = _FakeVX5(image, radio_class._block_lengths, self.clock,
+                        pressed_early=False)
+        press_at = []
+        original_read = pipe.read
+
+        def read(size=1):
+            if press_at and self.clock.now >= press_at[0]:
+                press_at.clear()
+                pipe.press()
+            return original_read(size)
+
+        pipe.read = read
+
+        def on_status(status):
+            if "Nothing received yet" in status.msg:
+                press_at.append(self.clock.now + 30)
+
+        radio = radio_class(pipe)
+        radio.status_fn = on_status
+        radio.sync_in()
+
+        self.assertEqual(radio.get_mmap().get_packed(), image)
+        self.assertIs(radio.pipe, pipe)
+
+    def test_vx8_failure_explains_what_the_display_means(self):
+        from chirp import errors
+
+        bridge = sys.modules["newchirp_chirp_bridge_yaesu_early_key"]
+        exc = errors.RadioNoResponse()
+        for echo in (True, False):
+            trace = bridge.RADIO_TRACE = bridge.RadioCommunicationTrace()
+            trace.begin(ACK)
+            if echo:
+                trace.received(ACK)
+            message = bridge.bridge_error_message(
+                exc, "download", "Yaesu_VX-8R", "COM5")
+            self.assertIn("received nothing from the radio", message)
+            self.assertIn("MIC/SP jack", message)
+            self.assertIn("ERROR", message)
+            self.assertEqual(
+                "The cable on COM5 sent NewChirp's own data" in message,
+                echo)
+            self.assertIn("does not work", message)
+        self.assertIn("into the DATA jack", bridge.bridge_error_message(
+            exc, "download", "Yaesu_VX-8GE", "COM5"))
+
+    def test_vx8_prompts_name_the_right_jack(self):
+        for model, jack in (("VX-8R", "MIC/SP jack"),
+                            ("VX-8DR", "MIC/SP jack"),
+                            ("VX-8GE", "DATA jack")):
+            prompts = self.directory.get_radio(
+                "Yaesu_" + model).get_prompts()
+            for text in (prompts.pre_download, prompts.pre_upload):
+                self.assertIn(jack, text, model)
+                self.assertEqual("2-wire" in text, model != "VX-8GE")
+                other = ({"MIC/SP jack", "DATA jack"} - {jack}).pop()
+                self.assertNotIn(other, text, model)
 
     def test_ready_cue_falls_back_without_a_named_key(self):
         class _Prompts:
