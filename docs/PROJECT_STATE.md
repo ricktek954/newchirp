@@ -678,6 +678,18 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.107` is uploaded from source commit `e30fb798e` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.106: new experimental Icom IC-705
+  (`w-20261227-f6cb`, `docs/ICOM_IC705_PROTOCOL.md`) and original Wouxun
+  KG-905G (`w-20261227-4930`, `docs/KG905G_ORIGINAL_PROTOCOL.md`) drivers,
+  both offline-tested only. Verification: analyzer clean; 326 Flutter tests
+  and all 128 Python test files passed on the same code before the version
+  bump; embedded `1.0.107` / `107`; `check_bundle_drivers.py -B` ok on arm64
+  and x64 (106 NewChirp IDs, 77 vendors, 695 models); Gatekeeper accepted DMG
+  and app; notarization `053263c6-33cd-4edc-a062-43e32bfa045c`; local and
+  server SHA-256
+  `15b2ad1165a313e1dd30e233897857eda2241f9e231906843713cb18915f0010`.
 - macOS `1.0.106` is uploaded from source commit `65cbd2fbe` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.105: new experimental Baofeng DM-32UV (OpenDMR
