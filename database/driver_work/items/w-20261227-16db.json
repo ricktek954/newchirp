@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-27 22:41:07",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "Desktop app",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "",
+  "source_ref": "",
+  "status": "released",
+  "summary": "Universal signed, notarized and stapled DMG from 0530a5a1a: different-radio warning, bank/zone write fix, OpenGD77 refusal, old web backups open, RA89 graduated. 328 Flutter tests and 129 Python files pass; bundle check ok on both runtimes; SHA-256 e12d42726b8d8cc70a5ba4c222c53ea22b33bfe7811605d053785aded9cffb3f",
+  "title": "macOS 1.0.110 published",
+  "uid": "w-20261227-16db"
+}

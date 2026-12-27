@@ -873,6 +873,20 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.110` is uploaded from source commit `0530a5a1a` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.109: a warning before writing when a different radio
+  last answered on the port; a refused channel no longer stops a bank or zone
+  write (`w-20261227-9b98`); OpenGD77 MD-UV380 radios are refused
+  (`w-20261227-4cd1`); old Web Programmer backups of rebadged and variant
+  models open (`w-20261227-04fa`); RA89 leaves Experimental. Only the RA89 is
+  confirmed on a radio. Verification: analyzer clean; 328 Flutter tests and
+  all 129 Python test files passed; embedded `1.0.110` / `110`;
+  `check_bundle_drivers.py -B` ok on arm64 and x64 (106 NewChirp IDs, 77
+  vendors, 695 models); Gatekeeper accepted DMG and app; notarization
+  `fd403034-de3a-4682-8d1d-0797c0c2295b`; local, server and public SHA-256
+  `e12d42726b8d8cc70a5ba4c222c53ea22b33bfe7811605d053785aded9cffb3f`.
+  Windows and Linux 1.0.109 do not have these changes yet.
 - macOS `1.0.109` is uploaded from source commit `387ef8ed8` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.108: VX-8R/DR instructions name the MIC/SP jack and
@@ -3403,8 +3417,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.109+109` (macOS `1.0.109`; Windows
-  `1.0.108`; Linux `1.0.108`)
+- Checked-out source version: `1.0.110+110` (macOS `1.0.110`; Windows
+  `1.0.109`; Linux `1.0.109`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
