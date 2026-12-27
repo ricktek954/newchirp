@@ -10,7 +10,7 @@ tags:
   - "domain:update_checker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-27T18:30:05Z"
 concept_id: services/update_checker/PlatformRelease
 language: dart
 ---

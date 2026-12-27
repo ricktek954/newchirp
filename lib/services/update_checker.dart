@@ -199,6 +199,9 @@ List<int> _versionParts(String version) {
 /// Download page used when a manifest link is missing or not on this site.
 const String officialDownloadPageUrl = 'https://newchirp.net/#download';
 
+/// NewChirp home page, opened by the website link in the sidebar.
+const String officialWebsiteUrl = 'https://newchirp.net/';
+
 /// True when [url] is an https link on newchirp.net, with no login or odd port.
 bool isAllowedDownloadUrl(String url) {
   final trimmed = url.trim();

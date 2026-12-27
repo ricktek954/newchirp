@@ -1080,6 +1080,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261225-4c31 enhancement | awaiting_user | normal:** Import Italian repeater list CSV (ponti-italia, columns QRG;TX, QRG;RX, Call, QTH...)
   Windows 1.0.101: CSV not in CHIRP format. Asked for the file to add its format.
   Source: `email` mailbox:UID 1724
+- **#w-20261227-b8a6 enhancement | fix_committed | normal:** Visible link to newchirp.net in the apps
+  Forum request for a visible website link. Desktop: newchirp.net link in the left menu on every page. Mobile (Android and iOS): link card at the top of the About page.
+  Source: `forum` forum:Link (2026-12-27)
 - **#w-20261217-9490 maintenance | open | normal:** Native C/C++ radio bridge without the Python runtime
   Source: `email` Sent:40
 

@@ -2228,9 +2228,12 @@ void main() {
     await tester.pumpAndSettle();
     await openGmrsStarter(tester);
 
-    final verticalList = find.byWidgetPredicate(
-      (widget) =>
-          widget is Scrollable && widget.axisDirection == AxisDirection.down,
+    final verticalList = find.descendant(
+      of: find.byType(ListView),
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is Scrollable && widget.axisDirection == AxisDirection.down,
+      ),
     );
     final before = tester.state<ScrollableState>(verticalList).position;
     final beforePixels = before.pixels;
@@ -2531,9 +2534,12 @@ void main() {
     await tester.pumpAndSettle();
     await openGmrsStarter(tester);
 
-    final verticalList = find.byWidgetPredicate(
-      (widget) =>
-          widget is Scrollable && widget.axisDirection == AxisDirection.down,
+    final verticalList = find.descendant(
+      of: find.byType(ListView),
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is Scrollable && widget.axisDirection == AxisDirection.down,
+      ),
     );
     Finder locationField() => find.descendant(
       of: find.byType(Dialog),
@@ -3825,6 +3831,30 @@ void main() {
     expect(find.textContaining('rick@newchirp.net'), findsNWidgets(2));
     expect(find.textContaining('Randolpho Cafe · Contributor'), findsOneWidget);
     expect(find.textContaining('[redacted-email]'), findsOneWidget);
+  });
+
+  testWidgets('sidebar always shows a link to the website', (tester) async {
+    // Shorter than the default macOS window.
+    tester.view.physicalSize = const Size(800, 540);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(testApp());
+    await tester.pumpAndSettle();
+    final link = find.byKey(const Key('website-link'));
+    for (final page in ['Channel library', 'About & licenses']) {
+      await tester.ensureVisible(find.text(page).first);
+      await tester.tap(find.text(page).first);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(
+        find.descendant(of: link, matching: find.text('newchirp.net')),
+        findsOneWidget,
+      );
+    }
+    expect(tester.widget<InkWell>(link).onTap, isNotNull);
+    expect(isAllowedDownloadUrl(officialWebsiteUrl), isTrue);
+    expect(trustedDownloadUrl(officialWebsiteUrl), officialWebsiteUrl);
   });
 
   testWidgets('frequency reference is available from the sidebar', (

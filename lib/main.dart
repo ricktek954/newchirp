@@ -5677,6 +5677,8 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                           page: _page,
                           onPage: _selectPage,
                           onFindRepeaters: _findRepeaters,
+                          onWebsite: () =>
+                              unawaited(_openDownloadPage(officialWebsiteUrl)),
                         ),
                         Expanded(
                           child: Column(
@@ -8898,10 +8900,12 @@ class _Sidebar extends StatelessWidget {
     required this.page,
     required this.onPage,
     required this.onFindRepeaters,
+    required this.onWebsite,
   });
   final int page;
   final ValueChanged<int> onPage;
   final VoidCallback onFindRepeaters;
+  final VoidCallback onWebsite;
 
   /// Left sidebar with the logo, page list and language menu.
   @override
@@ -8934,49 +8938,59 @@ class _Sidebar extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 32),
-          _NavItem(
-            label: context.l10n.navRadioConnection,
-            icon: Icons.settings_input_antenna,
-            selected: page == 1,
-            onTap: () => onPage(1),
+          const SizedBox(height: 24),
+          // Scrolls in short windows so the links below always stay visible.
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _NavItem(
+                    label: context.l10n.navRadioConnection,
+                    icon: Icons.settings_input_antenna,
+                    selected: page == 1,
+                    onTap: () => onPage(1),
+                  ),
+                  const SizedBox(height: 6),
+                  _NavItem(
+                    label: context.l10n.navChannelLibrary,
+                    icon: Icons.table_rows_outlined,
+                    selected: page == 0,
+                    onTap: () => onPage(0),
+                  ),
+                  const SizedBox(height: 6),
+                  _NavItem(
+                    label: context.l10n.navRadioSettings,
+                    icon: Icons.tune,
+                    selected: page == 4,
+                    onTap: () => onPage(4),
+                  ),
+                  const SizedBox(height: 6),
+                  _NavItem(
+                    label: context.l10n.navFindRepeaters,
+                    icon: Icons.travel_explore,
+                    selected: false,
+                    onTap: onFindRepeaters,
+                  ),
+                  const SizedBox(height: 6),
+                  _NavItem(
+                    label: context.l10n.navFrequencyReference,
+                    icon: Icons.table_chart_outlined,
+                    selected: page == 3,
+                    onTap: () => onPage(3),
+                  ),
+                  const SizedBox(height: 6),
+                  _NavItem(
+                    label: context.l10n.navAbout,
+                    icon: Icons.info_outline,
+                    selected: page == 2,
+                    onTap: () => onPage(2),
+                  ),
+                ],
+              ),
+            ),
           ),
-          const SizedBox(height: 6),
-          _NavItem(
-            label: context.l10n.navChannelLibrary,
-            icon: Icons.table_rows_outlined,
-            selected: page == 0,
-            onTap: () => onPage(0),
-          ),
-          const SizedBox(height: 6),
-          _NavItem(
-            label: context.l10n.navRadioSettings,
-            icon: Icons.tune,
-            selected: page == 4,
-            onTap: () => onPage(4),
-          ),
-          const SizedBox(height: 6),
-          _NavItem(
-            label: context.l10n.navFindRepeaters,
-            icon: Icons.travel_explore,
-            selected: false,
-            onTap: onFindRepeaters,
-          ),
-          const SizedBox(height: 6),
-          _NavItem(
-            label: context.l10n.navFrequencyReference,
-            icon: Icons.table_chart_outlined,
-            selected: page == 3,
-            onTap: () => onPage(3),
-          ),
-          const SizedBox(height: 6),
-          _NavItem(
-            label: context.l10n.navAbout,
-            icon: Icons.info_outline,
-            selected: page == 2,
-            onTap: () => onPage(2),
-          ),
-          const Spacer(),
+          _WebsiteLink(onTap: onWebsite),
           const _LanguageMenu(),
           Padding(
             padding: const EdgeInsets.all(10),
@@ -8997,6 +9011,44 @@ class _Sidebar extends StatelessWidget {
       ),
     );
   }
+}
+
+class _WebsiteLink extends StatelessWidget {
+  const _WebsiteLink({required this.onTap});
+
+  final VoidCallback onTap;
+
+  /// Sidebar link that opens newchirp.net in the browser.
+  @override
+  Widget build(BuildContext context) => Semantics(
+    link: true,
+    child: Material(
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(9),
+      child: InkWell(
+        key: const Key('website-link'),
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(9),
+        child: const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Row(
+            children: [
+              Icon(Icons.public, color: Color(0xFF9CB0A8), size: 18),
+              SizedBox(width: 11),
+              Expanded(
+                child: Text(
+                  'newchirp.net',
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: Color(0xFFB7C6C0), fontSize: 13),
+                ),
+              ),
+              Icon(Icons.open_in_new, color: Color(0xFF9CB0A8), size: 14),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 class _LanguageMenu extends StatelessWidget {

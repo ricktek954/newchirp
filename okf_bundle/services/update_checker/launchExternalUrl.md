@@ -11,7 +11,7 @@ tags:
   - "domain:update_checker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-27T18:30:05Z"
 concept_id: services/update_checker/launchExternalUrl
 language: dart
 ---
@@ -38,7 +38,7 @@ Explorer exits with a non-zero code even when it opens the page, so only a
 failure to start the process counts as a failed launch.
 
 ## Source
-Lines 292–292 in `services/update_checker.dart`
+Lines 295–295 in `services/update_checker.dart`
 
 ## Relationships
 

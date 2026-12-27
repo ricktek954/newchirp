@@ -5,7 +5,7 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1798364700697897979,
+      "mtime_ns": 1798395864209435444,
       "hash": "4af83d2619742487fe63c89ac38f82f6a2749ab1aa443b6b834bc31ae3832b0b",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
@@ -155,7 +155,7 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1798364700658590082,
+      "mtime_ns": 1798395864164617269,
       "hash": "9a3ca548daa959b5af264a43ae9366ce503689874d08eb1221935ff7d8a08dc3",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
@@ -299,7 +299,7 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1798364700670281289,
+      "mtime_ns": 1798395864180564198,
       "hash": "734c2e810a8c79cfe22e14c1ff016335d5030ccca2c8642ce1f01a6aedc77978",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
@@ -443,7 +443,7 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1798364700685346067,
+      "mtime_ns": 1798395864198371910,
       "hash": "338d31d493b05093521a708ce07a303c1d09fbbd3ed047e8e29203da6568ba95",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
@@ -1187,8 +1187,8 @@
     },
     "services/update_checker.dart": {
       "path": "services/update_checker.dart",
-      "mtime_ns": 1795769971835206534,
-      "hash": "641044cd4e95da55e26123397f5ab9753b86a83946179ed1f28f556249bf8db8",
+      "mtime_ns": 1798396205211888317,
+      "hash": "3c102517a9566e98c7554157c9ab0ebb6c6ff03832e26fddce91b9706b9ce033",
       "concept_ids": [
         "services/update_checker/PlatformRelease",
         "services/update_checker/UpdateCheckException",
@@ -1353,8 +1353,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1798395841827115333,
-      "hash": "b63f46822ad9a1ea5ec72a7cca4e9b07bd679265bcf74f84d0c35c850f5ca7f2",
+      "mtime_ns": 1798396443200767321,
+      "hash": "6110a6d64d90357a7fc013487e7998aa8b899d99dbf7c617dac98e704ca86cf4",
       "concept_ids": [
         "main",
         "main/WindowCloseListener",
@@ -1363,6 +1363,7 @@
         "main/NewChirpHome",
         "main/NewChirpHomeState",
         "main/Sidebar",
+        "main/WebsiteLink",
         "main/LanguageMenu",
         "main/ProgrammerCredit",
         "main/Logo",
@@ -2321,7 +2322,7 @@
       "type": "Module",
       "resource": "main.dart",
       "render_hash": "stale",
-      "edge_hash": "72fd5409d3802ef3a304c426924fa03e19006b41a444c73a7befe6a2bc3522e8",
+      "edge_hash": "216f8c0bdbf717c62391e6b4722727a236fd80e27b4be415940779775d19b072",
       "enriched": false
     },
     "main/WindowStateManager": {
@@ -13003,7 +13004,15 @@
       "render_hash": "stale",
       "edge_hash": "3239590f5028dcfdb25ec350f4afa359df850a98086ea77a4f579e6f00298df4",
       "enriched": false
+    },
+    "main/WebsiteLink": {
+      "concept_id": "main/WebsiteLink",
+      "type": "Class",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-27T18:24:04Z"
+  "generated_at": "2026-12-27T18:34:05Z"
 }

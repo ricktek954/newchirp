@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T18:24:01Z"
+timestamp: "2026-12-27T18:34:03Z"
 concept_id: main/selectCountry
 language: dart
 ---
@@ -30,7 +30,7 @@ void_selectCountry(String country)
 Selects a country and resets the region to one that exists there.
 
 ## Source
-Lines 10901–10901 in `main.dart`
+Lines 10953–10953 in `main.dart`
 
 ## Relationships
 
