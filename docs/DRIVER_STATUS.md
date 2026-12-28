@@ -70,6 +70,7 @@ Last updated: 2026-12-27
 | Quansheng UV-K5 with F4HWN firmware v4.x (also the UV-K1 / UV-K5 V3 v4.3.x port) | `drivers/newchirp_uvk5_f4hwn4.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read, 0x051D write), 38400 8N1 | 200 channels + 14 VFOs from F4HWN's own 4.x CHIRP module layout, offline-tested; two owners' F4HWN v4.3 reads decode cleanly | `0x0000-0x1CFF` only (never calibration or `0x1FF2` F4HWN settings), offline-tested | Hidden | Experimental; not hardware-confirmed |
 | Quansheng UV-K1 / UV-K5 V3 (F4HWN 6.3) | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | 1,024 channels + 14 VFOs, offline-tested | Program/configuration region only, offline-tested | Hidden | Experimental |
 | KSUN UV-K60 rebrand | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Stock UV-K5-family profile | Stock UV-K5-family policy | Stock UV-K5-family policy | Experimental |
+| KSUN UV125D | `drivers/newchirp_ksun_uv125d.py` | UV-17 family serial with `PROGRUV` identity, 57,600 8N1 | 1000 channels, mapped 4 KiB pages, offline-tested | Every mapped page except tuning data, offline-tested | Basic, display, keys, zone names; offline-tested | Experimental; no physical radio yet |
 | KSUN UV-K60 Plus | `drivers/newchirp_uvk60plus.py` | MH-580 clone serial, 38400 8N1 | Sparse `0x2A00` image, 199 channels | Full-image MH-580 write, offline-tested only | Hidden | Experimental; write not yet hardware-tested |
 | Connect Systems CS750 | `drivers/newchirp_cs750.py` | NewChirp raw SCSI/RAP; CPS `.rdb` import | Yes, untested hardware; Windows opens read-only | Disabled | Hidden | Experimental |
 | Baofeng DM-32UV (WaveX 1.7/1.8 firmware) | `drivers/newchirp_dm32_wavex.py` | WaveX PC link: `AB CD` frames with 8-bit sum, 115200 8N1, CRC-32 per sector | 4000 channels (FM, AM, SSB, DMR, P25, NXDN, dPMR, YSF, D-STAR, M17) + 128 zones, offline-tested; refuses other WaveX versions | Changed channel sectors only, zone list last, checked by CRC-32; receive lists kept; offline-tested | Hidden | Experimental; no physical radio yet |
@@ -115,7 +116,8 @@ Last updated: 2026-12-27
 | Wouxun KG-689E / KG-699E | `drivers/newchirp_wouxun_kg689e.py` | Wouxun KG669V clone serial, 9600 8N1, DTR on (OEM CPS) | 128 channels + names, CPS block plan, replay-tested | CPS write spans with radio-limit check, replay-tested | Preserved, not decoded | Experimental; no hardware |
 | Wouxun KG-905G | `drivers/newchirp_kg905g_original.py` | Wouxun challenge/rolling-key serial, 9600 8N1, DTR on, RTS on | Yes, offline-tested | Yes, offline-tested | Hidden | Experimental |
 | Wouxun KG-905G Plus | `drivers/newchirp_kg905g.py` | Wouxun clone serial, 19200 8N1, DTR on, RTS on | Yes, offline-tested | Yes, offline-tested | Hidden | Experimental |
-| Wouxun KG-Q10H | `drivers/newchirp_kgq10h.py` | Wouxun encrypted clone serial, 115200 8N1, DTR on, RTS on | Yes, offline-tested | Yes, offline-tested | Hidden | Experimental |
+| Wouxun KG-Q10H | `drivers/newchirp_kgq10h.py` | Wouxun encrypted clone serial, 115200 8N1, DTR on, RTS on | Yes, offline-tested | Yes, offline-tested | System settings and keys, offline-tested | Experimental |
+| Wouxun KG-Q10G | `drivers/newchirp_kgq10h.py` (`KGQ10GRadio`) | Same as the KG-Q10H | 999 channels, offline-tested; one radio confirmed the identity block | Nine CPS ranges; GMRS transmit only; offline-tested | System settings and keys, offline-tested | Experimental; no full read from a radio yet |
 | Icom IC-F50V / IC-F60V | `drivers/newchirp_icom_f50v_capture.py` | Icom clone serial, 9600, model ID learned from the radio | Channel names and RX/TX from the image's section directory; tones and options not shown | Never | None | Experimental; read-only; one owner capture (Web Programmer) |
 | Icom IC-F50V / IC-F60V (capture) | `drivers/newchirp_icom_f50v_capture.py` | Icom clone serial, 9600, model ID learned from the radio | Raw memory capture only, no channels decoded | Never | None | Experimental capture tool |
 | Icom IC-9700 | `drivers/newchirp_icom9700.py` | Icom CI-V serial, auto-baud from 4800 to 115200 | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental |
@@ -3270,6 +3272,26 @@ Last updated: 2026-12-27
   channel and settings fields with the stock UV-K5 profile, then perform a
   controlled write and read-back before promoting it beyond experimental.
 
+### KSUN UV125D
+
+- Maintained driver: `drivers/newchirp_ksun_uv125d.py`, SHA-256
+  `38e2e6070ef103aa662b910860cebfd9289831de0c1a6cacebef118c74f127a2`
+- Protocol notes and CPS hashes: `docs/KSUN_UV125D_PROTOCOL.md`
+- Implemented: 1000 channels with 10-character names, split, CTCSS/DCS and
+  cross tones, three power levels, narrow/middle/wide, scan, PTT ID, busy
+  lock, scrambler, compander, reverse/talk around, frequency hopping;
+  settings, key functions and zone names.
+- Read policy: find each page by its marker; stop if a channel, name or
+  settings page is missing. A password-locked radio is refused.
+- Write policy: whole pages in CPS order after all pages are located. Tuning
+  data (marker `02`) is never read or written. No page is created and no
+  failed block is retried.
+- Known limitations: DTMF, 2-tone, 5-tone, MDC1200, GPS, colours, passwords
+  and VFO records are preserved, not shown.
+- Hardware validation: none.
+- Next milestone: the owner's full read compared with the KSUN software, then
+  one changed channel written and read back after a power cycle.
+
 ### KSUN UV-K60 Plus
 
 - Maintained driver: `drivers/newchirp_uvk60plus.py`
@@ -5001,12 +5023,12 @@ Last updated: 2026-12-27
   write/read-back.
 - Website catalog: not listed
 
-### Wouxun KG-Q10H
+### Wouxun KG-Q10H and KG-Q10G
 
 - Maintained driver: `drivers/newchirp_kgq10h.py`
 - Protocol notes: `docs/KGQ10H_PROTOCOL.md`
 - Driver SHA-256:
-  `2e16877778f29f660db9934797f5c912b4de86ccccdad150f3a1c184209f254d`
+  `a959baa328022dee5a7bfadd948d5417466536671c966f52acea072630dad955`
 - Official programming software:
   `kg-q10h_setup_v2_1_.02.02_20231115_.zip`, SHA-256
   `a83483f9393fc4ff794faa2c0a703017a0f3bec7f054f62767bb2548b60807e7`
@@ -5024,8 +5046,12 @@ Last updated: 2026-12-27
 - Read policy: read the identity region followed by the nine program-data
   ranges assigned by `ReadFreqData_Init`.
 - Write policy: write only those nine program-data ranges and never write the
-  identity/calibration region. Transmit is limited to the KG-Q10H amateur
-  bands.
+  identity/calibration region. Transmit is limited to the amateur bands on
+  the KG-Q10H and to GMRS channels on the KG-Q10G.
+- KG-Q10G: added 2026-12-28 from its own CPS V2.03.01, which matches the
+  KG-Q10H transport and layout. Choosing the wrong one of the two models is
+  refused by name.
+- Settings: system settings, priority channel, start-up text and keys.
 - Identity failures report the decoded display name, internal model, and
   software string so Q10G-family variants can be diagnosed without exposing
   the raw identity-region image.
@@ -5039,8 +5065,7 @@ Last updated: 2026-12-27
 - Hardware validation: pending. The upstream prototype claimed physical
   round trips, but its seed and checksum differed from the official CPS and
   do not validate this implementation.
-- Next milestone: open the reporter's saved image, complete a physical read,
-  compare channels with the CPS, then perform one controlled write/read-back.
+- Next milestone: complete a physical read on each model, compare channels with the CPS, then perform one controlled write/read-back.
 - Website catalog: add as experimental when this driver is released.
 
 ### Motorola MOTOTRBO R7

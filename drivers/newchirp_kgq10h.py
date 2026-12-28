@@ -13,10 +13,12 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 
-"""Wouxun KG-Q10H experimental clone driver.
+"""Wouxun KG-Q10H and KG-Q10G experimental clone drivers.
 
 The transport and memory layout were recovered from Wouxun's official
-KG-Q10H Programming Software V2.02.02 (20231115).
+KG-Q10H Programming Software V2.02.02 (20231115) and KG-Q10G Programming
+Software V2.03.01 (20231115), which share both. The KG-Q10G is the GMRS
+model: other transmit limits, default channels, and a few key actions.
 """
 
 import struct
@@ -26,6 +28,9 @@ from chirp import chirp_common
 from chirp import directory
 from chirp import errors
 from chirp import memmap
+from chirp.settings import RadioSetting, RadioSettingGroup, RadioSettings
+from chirp.settings import RadioSettingValueInteger, RadioSettingValueList
+from chirp.settings import RadioSettingValueString
 
 
 MEM_SIZE = 0x8000
@@ -57,9 +62,7 @@ READ_RANGES = (SERIAL_RANGE,) + PROGRAM_RANGES
 IDENT_OFFSET = 0x036C
 INTERNAL_MODEL_OFFSET = 0x0382
 SOFTWARE_OFFSET = 0x0392
-IDENT_NAMES = (b"KG-Q10H", b"KG-Q10G")
 INTERNAL_MODEL = b"KG-Q332"
-SOFTWARE_PREFIX = b"VC"
 
 ENCRYPT_SEED = 0x57
 CMD_READ = 0x82
@@ -84,6 +87,17 @@ TX_BANDS = (
     (420_000_000, 450_000_000),
 )
 AIRBAND = (108_000_000, 136_000_000)
+CB_BAND = (26_000_000, 28_000_000)
+# The KG-Q10G manual's receive bands. It transmits on GMRS only.
+GMRS_RX_BANDS = (CB_BAND, *RX_BANDS)
+GMRS_TX = tuple(
+    base + index * 12_500
+    for base in (462_550_000, 467_550_000)
+    for index in range(15)
+)
+# 467 MHz interstitials (channels 8-14): 0.5 W and narrow, as the CPS
+# programs them.
+GMRS_LOW = GMRS_TX[16::2]
 TUNING_STEPS = (2.5, 5.0, 6.25, 8.33, 10.0, 12.5, 20.0, 25.0, 50.0, 100.0)
 
 POWER_LEVELS = (
@@ -91,6 +105,112 @@ POWER_LEVELS = (
     chirp_common.PowerLevel("Middle"),
     chirp_common.PowerLevel("High"),
     chirp_common.PowerLevel("Ultrahigh"),
+)
+
+
+# System settings, by offset from SETTINGS_BASE, with the CPS's own value
+# lists: (name, label, offset, options, value of the first option).
+SETTINGS_BASE = 0x0440
+PRIORITY_CHANNEL = 24
+TEXT_SIZE = 20
+TEXT_SETTINGS = {
+    "top_message": ("Top message", 137),
+    "area_message": ("Area message", 157),
+}
+
+
+def _seconds(count, step=1):
+    return ["%i s" % (index * step) for index in range(1, count + 1)]
+
+
+def _millis(first, last, step):
+    return ["%i ms" % (index * step) for index in range(first, last + 1)]
+
+
+OFF_ON = ["Off", "On"]
+LEVELS = [str(index) for index in range(1, 11)]
+ENDS = ["Off", "Start", "End", "Both"]
+WORK_MODES = ["VFO", "Channel number", "Channel frequency", "Channel name"]
+SCAN_RANGES = ["Current band", "Range", "All"]
+SIDE_KEYS = [
+    "Undefined", "Alarm", "Backlight", "Brightness+", "Favorite",
+    "Flashlight", "FM radio", "Display map", "Monitor", "Reverse", "Scan",
+    "Scan CTCSS", "Scan DCS", "SOS", "Strobe", "Talkaround", "Weather",
+    "Priority select",
+]
+# The KG-Q10G CPS inserts two actions before the last one.
+SIDE_KEYS_Q10G = SIDE_KEYS[:-1] + ["FM/AM", "Channel wizard", SIDE_KEYS[-1]]
+
+SETTING_GROUPS = (
+    ("General", (
+        ("menu_enable", "Menu available in channel mode", 0, OFF_ON, 0),
+        ("battery_save", "Battery save", 1, OFF_ON, 0),
+        ("roger", "Roger beep", 2, ENDS, 0),
+        ("tot", "Time-out timer", 3, ["Off"] + _seconds(60, 15), 0),
+        ("tot_alert", "Time-out pre-alert", 4, ["Off"] + _seconds(10), 0),
+        ("vox", "VOX", 7, ["Off"] + LEVELS, 0),
+        ("voice", "Voice guide", 9, OFF_ON, 0),
+        ("beep", "Beep", 10, OFF_ON, 0),
+        ("auto_lock", "Auto lock", 23, OFF_ON, 0),
+        ("weather_alert", "Weather alert", 5, OFF_ON, 0),
+        ("weather_notice", "Weather alert notification", 6,
+         ["Weather", "Icon only", "Tone", "Flash", "Tone and flash"], 0),
+        ("squelch_a", "Squelch, area A", 95, ["0"] + LEVELS[:9], 0),
+        ("squelch_b", "Squelch, area B", 96, ["0"] + LEVELS[:9], 0),
+        ("busy_lock_a", "Busy lockout, area A", 97, OFF_ON, 0),
+        ("busy_lock_b", "Busy lockout, area B", 98, OFF_ON, 0),
+        ("work_mode_a", "Work mode, area A", 87, WORK_MODES, 0),
+        ("work_mode_b", "Work mode, area B", 88, WORK_MODES, 0),
+        ("priority_scan", "Priority scan", 26,
+         ["Off", "Off while receiving", "Always on"], 0),
+    )),
+    ("Display", (
+        ("backlight", "Backlight", 12,
+         ["Always on"] + _seconds(20) + ["Always off"], 0),
+        ("bright_active", "Brightness, active", 13, LEVELS, 1),
+        ("bright_standby", "Brightness, standby", 14, ["Off"] + LEVELS, 0),
+        ("theme", "Theme", 36,
+         ["White 1", "White 2", "Black 1", "Black 2", "Cool", "Rain",
+          "NotARubi", "Sky", "BTWR", "Candy", "Custom 1", "Custom 2",
+          "Custom 3", "Custom 4"], 0),
+        ("startup", "Startup display", 15,
+         ["Startup display", "Battery voltage"], 0),
+        ("battery_display", "Battery indicator", 34,
+         ["Icon", "Voltage", "Percent"], 0),
+        ("time_display", "Display time", 38, OFF_ON, 0),
+        ("time_zone", "Time zone", 39,
+         ["GMT%+03d" % hour if hour else "GMT" for hour in range(-12, 13)],
+         0),
+    )),
+    ("Scan and repeater", (
+        ("scan_mode", "Scan mode", 11, ["Time", "Carrier", "Search"], 0),
+        ("scan_range_a", "VFO scan, area A", 113, SCAN_RANGES, 0),
+        ("scan_range_b", "VFO scan, area B", 114, SCAN_RANGES, 0),
+        ("scan_tone", "Tone detect while scanning", 32, OFF_ON, 0),
+        ("scan_save", "Save scanned tone to", 35, ["RX", "TX", "RX and TX"],
+         0),
+        ("sub_mute", "Sub-frequency mute", 33,
+         ["Off", "Receive", "Transmit", "Receive and transmit"], 0),
+        ("repeater_tone", "Repeater tone", 30, OFF_ON, 0),
+        ("repeater_hold", "Repeater hold time", 31,
+         ["Off"] + _millis(1, 50, 100), 0),
+        ("alert_tone", "Alert tone", 22,
+         ["1750 Hz", "2100 Hz", "1000 Hz", "1450 Hz"], 0),
+    )),
+    ("DTMF and GPS", (
+        ("ptt_id", "PTT-ID", 16, ENDS, 0),
+        ("ptt_id_delay", "PTT-ID delay", 17, _millis(1, 30, 100), 1),
+        ("sidetone", "Sidetone", 18,
+         ["Off", "Key", "ID code", "Key and ID code"], 0),
+        ("dtmf_length", "DTMF transmit time", 19, _millis(5, 50, 10), 5),
+        ("dtmf_gap", "DTMF interval time", 20, _millis(5, 50, 10), 5),
+        ("ring_time", "Ring time", 21, ["Off"] + _seconds(10), 0),
+        ("gps", "GPS", 41, OFF_ON, 0),
+        ("gps_receive", "GPS receive", 42, OFF_ON, 0),
+        ("gps_send", "GPS send", 40,
+         ["Off", "On PTT"] + ["%i min" % index for index in range(1, 11)],
+         0),
+    )),
 )
 
 
@@ -140,24 +260,25 @@ def end_frame():
     return build_frame(CMD_END)
 
 
-def _identity_matches(image):
+def _identity_model(image):
+    """Name the radio an image came from, or None.
+
+    The CPS accepts any radio whose internal model is KG-Q332 and never
+    enforces the software version (KG-Q10H VCx.xx, KG-Q10G VDx.xx), so the
+    display name tells the two radios apart.
+    """
     if len(image) != MEM_SIZE:
-        return False
-    display = bytes(image[IDENT_OFFSET:IDENT_OFFSET + 12]).rstrip(b"\x00 ")
+        return None
     internal = bytes(
-        image[
-            INTERNAL_MODEL_OFFSET:
-            INTERNAL_MODEL_OFFSET + len(INTERNAL_MODEL)
-        ]
-    )
-    software = bytes(
-        image[SOFTWARE_OFFSET:SOFTWARE_OFFSET + len(SOFTWARE_PREFIX)]
-    )
-    return (
-        any(display.startswith(name) for name in IDENT_NAMES)
-        and internal == INTERNAL_MODEL
-        and software == SOFTWARE_PREFIX
-    )
+        image[INTERNAL_MODEL_OFFSET:INTERNAL_MODEL_OFFSET + 16]
+    ).split(b"\x00")[0]
+    if internal.rstrip(b"\xff ") != INTERNAL_MODEL:
+        return None
+    display = bytes(image[IDENT_OFFSET:IDENT_OFFSET + 12])
+    for model in ("KG-Q10H", "KG-Q10G"):
+        if display.startswith(model.encode("ascii")):
+            return model
+    return None
 
 
 def _identity_details(image):
@@ -325,21 +446,40 @@ class KGQ10HRadio(
     WANTS_RTS = True
     _memsize = MEM_SIZE
 
+    _rx_bands = RX_BANDS
+    _am_bands = (AIRBAND,)
+    _tx_error = "Transmit frequency is outside the KG-Q10H amateur bands"
+    _cps = "V2.02.02 (20231115)"
+    _ptt2_high = "Ultrahigh power"
+    _side_keys = SIDE_KEYS
+    # Repeater menus the KG-Q10G CPS does not offer.
+    _repeater_items = (
+        ("repeater_mode", "Repeater mode", 27,
+         ["Cross-band one way", "Cross-band two way"], 1),
+        ("repeater_speaker", "Repeater speaker", 28, OFF_ON, 0),
+        ("repeater_ptt", "Repeater PTT", 29, OFF_ON, 0),
+    )
+
+    @classmethod
+    def _tx_allowed(cls, tx_hz):
+        return _in_bands(tx_hz, TX_BANDS)
+
     @classmethod
     def get_prompts(cls):
         prompts = chirp_common.RadioPrompts()
         prompts.experimental = (
-            "The KG-Q10H driver is experimental. Its transport and memory "
-            "layout were recovered from Wouxun Programming Software V2.02.02 "
-            "(20231115). Read and save an unedited backup before writing."
+            "The %s driver is experimental. Its transport and memory layout "
+            "were recovered from Wouxun Programming Software %s. Read and "
+            "save an unedited backup before writing." % (cls.MODEL, cls._cps)
         )
         prompts.info = (
             "Use a Wouxun K-plug programming cable. The radio uses 115200 "
             "baud, 8 data bits, no parity, one stop bit, DTR, and RTS."
         )
         prompts.pre_download = (
-            "Power on the KG-Q10H, connect the programming cable, and close "
+            "Power on the %s, connect the programming cable, and close "
             "the Wouxun programming software so it releases the serial port."
+            % cls.MODEL
         )
         prompts.pre_upload = (
             "Keep an unedited image from the Wouxun software and from "
@@ -351,14 +491,14 @@ class KGQ10HRadio(
     @classmethod
     def match_model(cls, filedata, filename):
         raw, _metadata = chirp_common.CloneModeRadio._strip_metadata(filedata)
-        return _identity_matches(raw)
+        return _identity_model(raw) == cls.MODEL
 
     def process_mmap(self):
         self._validated_image()
 
     def get_features(self):
         rf = chirp_common.RadioFeatures()
-        rf.has_settings = False
+        rf.has_settings = True
         rf.has_ctone = True
         rf.has_rx_dtcs = True
         rf.has_cross = True
@@ -380,7 +520,7 @@ class KGQ10HRadio(
         rf.valid_power_levels = list(POWER_LEVELS)
         rf.valid_name_length = NAME_SIZE
         rf.valid_duplexes = ["", "-", "+", "split", "off"]
-        rf.valid_bands = list(RX_BANDS)
+        rf.valid_bands = list(self._rx_bands)
         rf.valid_characters = chirp_common.CHARSET_ASCII
         rf.memory_bounds = (1, CHANNEL_COUNT)
         rf.valid_tuning_steps = list(TUNING_STEPS)
@@ -480,14 +620,12 @@ class KGQ10HRadio(
             raise errors.InvalidValueError(
                 "Station frequencies must use 10 Hz steps"
             )
-        if not _in_bands(rx_hz, RX_BANDS):
+        if not _in_bands(rx_hz, self._rx_bands):
             raise errors.InvalidValueError(
                 "Receive frequency is outside this radio's channel bands"
             )
-        if tx_hz and not _in_bands(tx_hz, TX_BANDS):
-            raise errors.InvalidValueError(
-                "Transmit frequency is outside the KG-Q10H amateur bands"
-            )
+        if not self._tx_ok(number, tx_hz):
+            raise errors.InvalidValueError(self._tx_error)
         if mem.mode not in ("FM", "NFM", "AM"):
             raise errors.InvalidValueError(
                 "Mode must be FM, NFM, or AM"
@@ -519,14 +657,19 @@ class KGQ10HRadio(
             if level is mem.power or str(level) == str(mem.power):
                 power = index
                 break
-        current[12] = (
-            (current[12] & 0xF0)
-            | power
-            | (0x04 if mem.mode == "AM" else 0)
-        )
+        wide = mem.mode == "FM"
+        if self._limited(tx_hz):
+            power, wide = 0, False
+        # 1 is AM receive; the KG-Q10H also has 2, AM transmit and receive.
+        am_mode = 0
+        if mem.mode == "AM":
+            am_mode = (current[12] & 0x0C) or 0x04
+            # AM keeps its stored bandwidth bit; a new AM channel is wide.
+            wide = bool(current[13] & 0x01) if current[12] & 0x0C else True
+        current[12] = (current[12] & 0xF0) | power | am_mode
 
         flags = current[13] & ~0x21
-        if mem.mode in ("FM", "AM"):
+        if wide:
             flags |= 0x01
         if mem.skip != "S":
             flags |= 0x20
@@ -571,20 +714,154 @@ class KGQ10HRadio(
             messages.append(chirp_common.ValidationError(
                 "Airband receive requires AM mode"
             ))
-        if not _in_bands(int(mem.freq), (AIRBAND,)) and mem.mode == "AM":
+        if not _in_bands(int(mem.freq), self._am_bands) and mem.mode == "AM":
             messages.append(chirp_common.ValidationWarning(
-                "AM is intended for airband receive channels"
+                "AM is receive-only and is not intended for this band"
             ))
         try:
             tx_hz = _tx_frequency(mem)
         except errors.InvalidValueError as exc:
             messages.append(chirp_common.ValidationError(str(exc)))
         else:
-            if tx_hz and not _in_bands(tx_hz, TX_BANDS):
-                messages.append(chirp_common.ValidationError(
-                    "Transmit frequency is outside the KG-Q10H amateur bands"
+            if not self._tx_ok(mem.number, tx_hz):
+                messages.append(chirp_common.ValidationError(self._tx_error))
+            elif self._limited(tx_hz) and (
+                mem.mode == "FM" or str(mem.power or "Low") != "Low"
+            ):
+                messages.append(chirp_common.ValidationWarning(
+                    "GMRS channels 8-14 are stored as NFM and Low power"
                 ))
         return messages + super().validate_memory(mem)
+
+    @classmethod
+    def _limited(cls, tx_hz):
+        """True for a GMRS channel limited to 0.5 W and narrow FM."""
+        return False
+
+    def _tx_ok(self, number, tx_hz):
+        """Allow this model's bands, or the frequency already stored."""
+        if not tx_hz or self._tx_allowed(tx_hz):
+            return True
+        if self._mmap is None:
+            return False
+        raw = self._packed()
+        if raw[self._valid_offset(number)] != VALID_FLAG:
+            return False
+        stored = struct.unpack_from(
+            "<I", raw[self._record_offset(number):][:8], 4
+        )[0]
+        return stored * 10 == tx_hz
+
+    # -- settings --------------------------------------------------------
+
+    def get_settings(self):
+        raw = self._packed()
+        groups = []
+        for title, items in self._setting_groups():
+            group = RadioSettingGroup("g%i" % len(groups), title)
+            for name, label, offset, options, first in items:
+                value = raw[SETTINGS_BASE + offset] - first
+                if not 0 <= value < len(options):
+                    # Not a value the CPS offers: leave it alone.
+                    continue
+                group.append(RadioSetting(
+                    name, label, RadioSettingValueList(
+                        options, current_index=value
+                    )
+                ))
+            groups.append(group)
+        channel = struct.unpack_from(
+            "<H", raw[SETTINGS_BASE + PRIORITY_CHANNEL:][:2]
+        )[0]
+        if 1 <= channel <= CHANNEL_COUNT:
+            groups[0].append(RadioSetting(
+                "priority_channel", "Priority channel",
+                RadioSettingValueInteger(1, CHANNEL_COUNT, channel),
+            ))
+        for name, (label, offset) in TEXT_SETTINGS.items():
+            stored = self._stored_text(raw, offset)
+            if stored is not None:
+                groups[1].append(RadioSetting(
+                    name, label, RadioSettingValueString(
+                        0, TEXT_SIZE, stored, False, chirp_common.CHARSET_ASCII
+                    )
+                ))
+        return RadioSettings(*groups)
+
+    @staticmethod
+    def _stored_text(raw, offset):
+        start = SETTINGS_BASE + offset
+        stored = bytes(raw[start:start + TEXT_SIZE]).split(b"\x00", 1)[0]
+        try:
+            text = stored.decode("ascii")
+        except UnicodeDecodeError:
+            return None
+        return text if text.isprintable() or not text else None
+
+    def set_settings(self, settings):
+        raw = bytearray(self._packed())
+        known = {
+            item[0]: item
+            for _title, items in self._setting_groups() for item in items
+        }
+
+        def apply(element):
+            if not isinstance(element, RadioSetting):
+                for child in element:
+                    apply(child)
+                return
+            name = element.get_name()
+            if name in known:
+                _name, _label, offset, options, first = known[name]
+                raw[SETTINGS_BASE + offset] = (
+                    options.index(str(element.value)) + first
+                )
+            elif name == "priority_channel":
+                struct.pack_into(
+                    "<H", raw, SETTINGS_BASE + PRIORITY_CHANNEL,
+                    int(element.value),
+                )
+            elif name in TEXT_SETTINGS:
+                offset = TEXT_SETTINGS[name][1]
+                text = str(element.value).rstrip()
+                stored = self._stored_text(raw, offset)
+                if stored is None or stored.rstrip() != text:
+                    start = SETTINGS_BASE + offset
+                    raw[start:start + TEXT_SIZE] = text.encode(
+                        "ascii"
+                    ).ljust(TEXT_SIZE, b"\x00")
+
+        apply(settings)
+        self._mmap = memmap.MemoryMapBytes(bytes(raw))
+
+    @classmethod
+    def _setting_groups(cls):
+        ptt = [
+            "Area A", "Area B", "Main", "Secondary", "Low power",
+            cls._ptt2_high, "Call",
+        ]
+        groups = tuple(
+            (title, items + (
+                cls._repeater_items if title == "Scan and repeater" else ()
+            ))
+            for title, items in SETTING_GROUPS
+        )
+        return groups + ((
+            "Keys", (
+                ("ptt1", "PTT1", 105, ptt, 0),
+                ("ptt2", "PTT2", 106, ptt, 0),
+            ) + tuple(
+                (name, label, offset, cls._side_keys, 0)
+                for name, label, offset in (
+                    ("top_short", "Top key, short press", 103),
+                    ("top_long", "Top key, long press", 104),
+                    ("pf1_short", "PF1, short press", 107),
+                    ("pf1_long", "PF1, long press", 108),
+                    ("pf2_short", "PF2, short press", 109),
+                    ("pf2_long", "PF2, long press", 110),
+                )
+            ),
+        ),)
 
     def _packed(self):
         if self._mmap is None:
@@ -595,13 +872,13 @@ class KGQ10HRadio(
         image = self._packed()
         if len(image) != MEM_SIZE:
             raise errors.InvalidDataError(
-                "KG-Q10H image is %i bytes; expected %i"
-                % (len(image), MEM_SIZE)
+                "%s image is %i bytes; expected %i"
+                % (self.MODEL, len(image), MEM_SIZE)
             )
-        if not _identity_matches(image):
+        if _identity_model(image) != self.MODEL:
             raise errors.InvalidDataError(
-                "The KG-Q10H model marker is missing or unsupported (%s)"
-                % _identity_details(image)
+                "The %s model marker is missing or unsupported (%s)"
+                % (self.MODEL, _identity_details(image))
             )
         return image
 
@@ -734,15 +1011,30 @@ class KGQ10HRadio(
             time.sleep(RETRY_DELAY)
         raise last_error or errors.RadioNoResponse()
 
+    def _check_radio(self, identity):
+        model = _identity_model(identity)
+        if model == self.MODEL:
+            return
+        if model:
+            raise errors.RadioError(
+                "This radio is a Wouxun %s. Choose %s as the model and try "
+                "again" % (model, model)
+            )
+        raise errors.RadioError(
+            "Radio did not identify as a %s (%s)"
+            % (self.MODEL, _identity_details(identity))
+        )
+
     def sync_in(self):
         self._prepare_port()
         try:
-            image = self._read_ranges(READ_RANGES, "Cloning from radio")
-            if not _identity_matches(image):
-                raise errors.RadioError(
-                    "Radio did not identify as a supported KG-Q10H family "
-                    "model (%s)" % _identity_details(image)
-                )
+            identity = self._read_ranges(
+                (SERIAL_RANGE,), "Checking radio identity"
+            )
+            self._check_radio(identity)
+            image = self._read_ranges(PROGRAM_RANGES, "Cloning from radio")
+            start, end = SERIAL_RANGE
+            image[start:end] = identity[start:end]
             self._mmap = memmap.MemoryMapBytes(bytes(image))
         finally:
             try:
@@ -757,11 +1049,7 @@ class KGQ10HRadio(
             identity = self._read_ranges(
                 (SERIAL_RANGE,), "Checking radio identity"
             )
-            if not _identity_matches(identity):
-                raise errors.RadioError(
-                    "Connected radio does not identify as a KG-Q10H family "
-                    "model (%s)" % _identity_details(identity)
-                )
+            self._check_radio(identity)
             total = sum(end - start for start, end in PROGRAM_RANGES)
             completed = 0
             for start, end in PROGRAM_RANGES:
@@ -780,3 +1068,29 @@ class KGQ10HRadio(
                 self.pipe.write(end_frame())
             except Exception:
                 pass
+
+
+@directory.register
+class KGQ10GRadio(KGQ10HRadio):
+    """Wouxun KG-Q10G, the GMRS model of the same radio."""
+
+    MODEL = "KG-Q10G"
+
+    _rx_bands = GMRS_RX_BANDS
+    _am_bands = (AIRBAND, CB_BAND)
+    _tx_error = (
+        "The KG-Q10G can only transmit on GMRS channels. Set duplex to off "
+        "to receive only"
+    )
+    _cps = "V2.03.01 (20231115)"
+    _ptt2_high = "High power"
+    _side_keys = SIDE_KEYS_Q10G
+    _repeater_items = ()
+
+    @classmethod
+    def _tx_allowed(cls, tx_hz):
+        return tx_hz in GMRS_TX
+
+    @classmethod
+    def _limited(cls, tx_hz):
+        return tx_hz in GMRS_LOW

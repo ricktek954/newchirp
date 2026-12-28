@@ -1014,7 +1014,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV125D
 
-- **#w-20261219-e766 new_driver | open | low:** KSUN UV125D support question
+- **#w-20261219-e766 new_driver | closed | low:** KSUN UV125D support question
   Source: `mail` mailbox UID 1567
 - **#w-20261220-7e5e new_driver | open | normal:** KSUN UV125D support ('UV TD' CPS, UV-10F Setup v1.01)
   Source: `mail` mailbox UID 1581

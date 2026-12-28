@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 13:05:23",
+  "details": "",
+  "event_type": "implementation",
+  "external_ref": "drivers/newchirp_kgq10h.py",
+  "item": "w-20261227-2fdc",
+  "occurred_at": "2026-12-28",
+  "summary": "KG-Q10G model with settings on desktop and in the Web Programmer; AM transmit bit no longer lost on save. Offline-tested only"
+}

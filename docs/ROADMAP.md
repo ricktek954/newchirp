@@ -191,7 +191,6 @@ close it with `--type promise_kept` (done, user told) or
 - Icom IC-V3500 (#w-20261227-8b0f, open, low): IC-V3500 support request
 - Icom ID-5200 (#w-20261217-1ae2, fix_committed, normal): Icom ID-5200 support (owner sent .icf clone file)
 - Kenwood TK-3101 (#w-20261126-565d, awaiting_user, normal): Support the Kenwood TK-3101
-- KSUN UV125D (#w-20261219-e766, open, low): KSUN UV125D support question
 - KSUN UV125D (#w-20261220-7e5e, open, normal): KSUN UV125D support ('UV TD' CPS, UV-10F Setup v1.01)
 - Moonraker Metis (#w-20261203-e693, awaiting_user, normal): Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)
 - Motorola GR1225 (#w-20261219-86d4, open, low): Motorola GR1225 repeater support request

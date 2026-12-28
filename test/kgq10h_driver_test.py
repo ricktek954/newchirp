@@ -46,10 +46,45 @@ def _image():
         kg.INTERNAL_MODEL_OFFSET:
         kg.INTERNAL_MODEL_OFFSET + len(kg.INTERNAL_MODEL)
     ] = kg.INTERNAL_MODEL
-    image[
-        kg.SOFTWARE_OFFSET:
-        kg.SOFTWARE_OFFSET + len(kg.SOFTWARE_PREFIX)
-    ] = kg.SOFTWARE_PREFIX
+    image[kg.SOFTWARE_OFFSET:kg.SOFTWARE_OFFSET + 6] = b"VC1.04"
+    return image
+
+
+# The first 177 settings bytes of the KG-Q10G CPS (InitSystemSetData).
+Q10G_SETTINGS = bytes((
+    1, 0, 0, 4, 5, 0, 0, 0, 1, 1, 1, 0, 10, 8, 2, 0, 0, 3, 0, 8,
+    8, 5, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 3, 0, 0, 12,
+    0, 0, 0, 97, 9, 255, 255, 0, 248, 8, 67, 31, 0, 255, 255, 0, 248, 0,
+    1, 32, 251, 160, 0, 0, 6, 32, 251, 255, 255, 0, 0, 0, 6, 255, 255, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 1, 0, 1, 0, 1, 1, 5, 5, 0, 0,
+    1, 1, 0, 0, 5, 7, 2, 3, 10, 6, 4, 8, 0, 0, 0, 0, 1, 0, 1, 15, 15, 15,
+    0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 248, 2, 0, 0,
+)) + b"KG-Q10G".ljust(20, b"\0") * 2
+
+
+def _q10g_image():
+    """A KG-Q10G as its CPS leaves it, identified like an owner's radio."""
+    image = bytearray(kg.MEM_SIZE)
+    for offset, text in (
+        (kg.IDENT_OFFSET, b"KG-Q10G"),
+        (kg.INTERNAL_MODEL_OFFSET, b"KG-Q332"),
+        (kg.SOFTWARE_OFFSET, b"VD1.03"),
+    ):
+        image[offset:offset + len(text)] = text
+    image[0x0440:0x0440 + len(Q10G_SETTINGS)] = Q10G_SETTINGS
+    for number, rx, tx, tail, name in (
+        (1, 46256250, 46256250, "02210100", b"GMRS-01"),
+        (8, 46756250, 46756250, "00200100", b"GMRS-08"),
+        (23, 46255000, 46755000, "02210100", b"RPT-15"),
+        (101, 2696500, 0, "04010100", b"CB-01"),
+    ):
+        offset = kg.CHANNEL_BASE + number * 16
+        image[offset:offset + 16] = struct.pack(
+            "<IIHH", rx, tx, 0, 0
+        ) + bytes.fromhex(tail)
+        offset = kg.NAME_BASE + number * 12
+        image[offset:offset + 12] = name.ljust(12, b"\0")
+        image[kg.VALID_BASE + number] = kg.VALID_FLAG
     return image
 
 
@@ -372,6 +407,146 @@ class KGQ10HDriverTest(unittest.TestCase):
             radio.set_memory(_memory(1, name="TOO-LONG-NAME"))
         with self.assertRaises(errors.InvalidValueError):
             radio.set_memory(_memory(1000))
+
+    def test_transmit_and_receive_am_is_preserved(self):
+        image = _image()
+        offset = kg.CHANNEL_BASE + 5 * 16
+        image[offset:offset + 16] = struct.pack(
+            "<IIHH", 12_350_000, 0, 0, 0
+        ) + bytes.fromhex("0a200100")
+        image[kg.VALID_BASE + 5] = kg.VALID_FLAG
+        image[kg.NAME_BASE + 60:kg.NAME_BASE + 72] = bytes(12)
+        radio = self._radio(image)
+        radio.set_memory(radio.get_memory(5))
+        self.assertEqual(radio._packed(), bytes(image))
+
+
+class KGQ10GDriverTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.radio_class = directory.get_radio("Wouxun_KG-Q10G")
+        cls.q10h = directory.get_radio("Wouxun_KG-Q10H")
+
+    def _radio(self, image=None):
+        radio = self.radio_class(
+            memmap.MemoryMapBytes(bytes(image or _q10g_image()))
+        )
+        radio.status_fn = lambda _status: None
+        return radio
+
+    def test_reads_a_vd_radio_and_names_the_right_model(self):
+        image = _q10g_image()
+        radio = self.radio_class(FakeKGQ10Serial(image, True))
+        radio.status_fn = lambda _status: None
+        radio.sync_in()
+        self.assertEqual(
+            radio._packed()[0x0340:0x0508], bytes(image[0x0340:0x0508])
+        )
+        for number in (1, 8, 23, 101):
+            self.assertFalse(radio.get_memory(number).empty)
+
+        serial = FakeKGQ10Serial(image)
+        wrong = self.q10h(serial)
+        wrong.status_fn = lambda _status: None
+        with self.assertRaisesRegex(errors.RadioError, "Choose KG-Q10G"):
+            wrong.sync_in()
+        # The mismatch is found before the channels are read.
+        self.assertLess(max(serial.read_addresses), 0x0440)
+
+    def test_images_open_as_their_own_model_only(self):
+        self.assertTrue(self.radio_class.match_model(bytes(_q10g_image()), ""))
+        self.assertFalse(self.q10h.match_model(bytes(_q10g_image()), ""))
+        self.assertFalse(self.radio_class.match_model(bytes(_image()), ""))
+
+    def test_write_refuses_the_other_model(self):
+        radio = self._radio()
+        radio.pipe = FakeKGQ10Serial(_image())
+        with self.assertRaisesRegex(errors.RadioError, "Choose KG-Q10H"):
+            radio.sync_out()
+        self.assertEqual(radio.pipe.write_addresses, [])
+
+    def test_factory_channels_and_settings_round_trip(self):
+        image = _q10g_image()
+        radio = self._radio(image)
+        for number in range(1, 1000):
+            mem = radio.get_memory(number)
+            if not mem.empty:
+                self.assertEqual(
+                    [m for m in radio.validate_memory(mem)], [], number
+                )
+                radio.set_memory(mem)
+        radio.set_settings(radio.get_settings())
+        self.assertEqual(radio._packed(), bytes(image))
+        cb = radio.get_memory(101)
+        self.assertEqual((cb.freq, cb.mode, cb.duplex, cb.skip),
+                         (26_965_000, "AM", "off", "S"))
+        self.assertEqual(radio.get_memory(23).offset, 5_000_000)
+
+    def test_transmit_is_gmrs_only(self):
+        radio = self._radio()
+        with self.assertRaisesRegex(errors.InvalidValueError, "GMRS"):
+            radio.set_memory(_memory(50, freq=146_520_000))
+        radio.set_memory(_memory(50, freq=146_520_000, duplex="off"))
+        self.assertEqual(radio.get_memory(50).duplex, "off")
+        with self.assertRaises(errors.InvalidValueError):
+            radio.set_memory(_memory(50, freq=462_560_000))
+        # Channels 8-14 are always stored narrow and Low.
+        mem = _memory(51, freq=467_712_500, power=kg.POWER_LEVELS[3])
+        self.assertTrue(radio.validate_memory(mem))
+        radio.set_memory(mem)
+        self.assertEqual(radio.get_memory(51).mode, "NFM")
+        self.assertEqual(str(radio.get_memory(51).power), "Low")
+
+    def test_stored_transmit_frequency_survives_a_rename(self):
+        image = _q10g_image()
+        offset = kg.CHANNEL_BASE + 60 * 16
+        image[offset:offset + 16] = struct.pack(
+            "<IIHH", 14_652_000, 14_652_000, 0, 0
+        ) + bytes.fromhex("02210100")
+        image[kg.VALID_BASE + 60] = kg.VALID_FLAG
+        radio = self._radio(image)
+        mem = radio.get_memory(60)
+        mem.name = "STORED"
+        self.assertEqual(radio.validate_memory(mem), [])
+        radio.set_memory(mem)
+        self.assertEqual(radio.get_memory(60).name, "STORED")
+        mem.freq = 146_550_000
+        with self.assertRaises(errors.InvalidValueError):
+            radio.set_memory(mem)
+
+    def test_settings_change_only_their_own_bytes(self):
+        radio = self._radio()
+        settings = radio.get_settings()
+        found = {}
+
+        def walk(node):
+            for child in node:
+                if hasattr(child, "value"):
+                    found[child.get_name()] = child
+                else:
+                    walk(child)
+
+        walk(settings)
+        self.assertEqual(str(found["squelch_a"].value), "5")
+        self.assertEqual(str(found["tot"].value), "60 s")
+        self.assertEqual(str(found["bright_active"].value), "8")
+        self.assertEqual(str(found["time_zone"].value), "GMT")
+        self.assertEqual(str(found["pf1_short"].value), "Scan")
+        self.assertEqual(str(found["top_message"].value).strip(), "KG-Q10G")
+        self.assertNotIn("repeater_mode", found)
+        before = radio._packed()
+        found["squelch_a"].value = "3"
+        found["bright_active"].value = "10"
+        found["priority_channel"].value = 300
+        found["top_message"].value = "HELLO"
+        radio.set_settings(settings)
+        after = radio._packed()
+        changed = {i - 0x0440 for i in range(kg.MEM_SIZE)
+                   if before[i] != after[i]}
+        self.assertEqual(changed & set(range(137)), {13, 24, 25, 95})
+        self.assertEqual(after[0x0440 + 137:0x0440 + 157],
+                         b"HELLO".ljust(20, b"\0"))
+        self.assertTrue(changed <= {13, 24, 25, 95} | set(range(137, 157)))
 
 
 if __name__ == "__main__":

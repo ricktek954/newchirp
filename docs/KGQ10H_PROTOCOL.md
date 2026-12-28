@@ -1,4 +1,4 @@
-# Wouxun KG-Q10H protocol
+# Wouxun KG-Q10H and KG-Q10G protocol
 
 This note records the evidence behind `drivers/newchirp_kgq10h.py`.
 
@@ -24,6 +24,21 @@ This note records the evidence behind `drivers/newchirp_kgq10h.py`.
 The installer is a Setup Factory 6 package. It contains one .NET Framework
 4.0 managed executable and the language table. The executable identifies
 itself as `KG-Q332 Commander version 2.02.02(20231115)`.
+
+### KG-Q10G
+
+- `kg-q10g_setup_v2_1_.03.01_20231115_.zip` from the same dealer, SHA-256
+  `ef8979b2c5c8d392e79b51b8cd6f4b68a0cc656ad4df5bd31dadf8305d15c0bc`
+- Extracted `KG-Q10G` CPS V2.03.01, SHA-256
+  `9395abbe4647d2338da283c19ccbc55f0effb756a7c12f1fbe56eea40b0f6fee`
+- Compared method by method with the KG-Q10H CPS: the serial session, memory
+  ranges, channel records, tones and names are identical. Different are the
+  software version letters (VD, not enforced by the CPS), the default
+  channels, the key functions and a few menus.
+- One owner's radio identified as display `KG-Q10G`, internal `KG-Q332`,
+  software `VD1.03` (mailbox UID 1860).
+- The KG-Q10G transmits on GMRS channels only. The 467 MHz interstitials are
+  stored as narrow FM and low power, as in the CPS.
 
 ## Serial session
 
@@ -157,15 +172,19 @@ superset available in Python.
 - Frequencies, tones, FM/NFM/AM mode, four power levels, and skip state are
   implemented.
 - Unknown channel bits and the final unexposed byte are preserved.
-- Scan groups, call codes, system settings, VFO records, and FM presets are
-  preserved byte-for-byte but are not exposed as NewChirp settings yet.
+- System settings are editable. Their offsets and value lists come from the
+  CPS setting pages; a stored value the CPS does not offer is left alone.
+- Passwords, theme colours, the radio ID, scan groups, call codes, VFO records
+  and FM presets are preserved byte-for-byte but not shown.
+- The display name decides KG-Q10H or KG-Q10G. The other model is refused by
+  name before any channel is read or written.
 - The identity/calibration region is never sent to the radio.
 
 ## Validation status
 
 - Static: complete CPS transport and channel-memory evidence.
 - Offline: CPS frame vectors, fragmented receive frames, all nine upload
-  boundaries, identity matching, returned-address checks, tones, power,
+  boundaries, identity matching, KG-Q10G factory settings, returned-address checks, tones, power,
   modes, unknown-bit preservation, and no-write rejection tests.
 - Physical: pending. NewChirp still needs a hardware read comparison and a
   controlled write/read-back validation.
