@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations_fr/uiStaysInTheRadioTheName
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiStaysInTheRadioTheName(Object p0)
 ```
 
 ## Source
-Lines 1160–1160 in `l10n/app_localizations_fr.dart`
+Lines 1175–1175 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

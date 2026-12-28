@@ -1270,6 +1270,30 @@ abstract class AppLocalizations {
   /// **'Save as…'**
   String get saveAs;
 
+  /// No description provided for @saveRadioFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save radio file'**
+  String get saveRadioFile;
+
+  /// No description provided for @saveRadioFileMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Save radio file with zones and settings (.img)…'**
+  String get saveRadioFileMenu;
+
+  /// No description provided for @csvLeavesOutZones.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV files hold channels only. Banks, zones and settings are not in this file.'**
+  String get csvLeavesOutZones;
+
+  /// No description provided for @radioFileLeftOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some channels are not in the saved file'**
+  String get radioFileLeftOutTitle;
+
   /// No description provided for @printChannelList.
   ///
   /// In en, this message translates to:

@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations/repeatersNoneImportable
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{count, plural, =1{{source} returned 1 matching repeater, but none could be imported.} other{{source} returned {count} matching repeaters, but none could be imported.}}'**
 
 ## Source
-Lines 3837–3837 in `l10n/app_localizations.dart`
+Lines 3861–3861 in `l10n/app_localizations.dart`
 
 ## Relationships
 

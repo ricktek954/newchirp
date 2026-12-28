@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations/uiSource
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Source: {p0}'**
 
 ## Source
-Lines 2667–2667 in `l10n/app_localizations.dart`
+Lines 2691–2691 in `l10n/app_localizations.dart`
 
 ## Relationships
 

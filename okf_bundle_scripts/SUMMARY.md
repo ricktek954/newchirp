@@ -1,28 +1,28 @@
 ---
-description: 'Top-level OKF summary: 337 concepts across 16 domains and 16 modules'
+description: 'Top-level OKF summary: 339 concepts across 16 domains and 16 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-27T21:56:08Z'
+timestamp: '2026-12-28T01:13:33Z'
 title: okf_bundle_scripts — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle_scripts — Knowledge Summary
 
-> OKF v0.2 bundle | 337 concepts | 16 domains | 16 modules
+> OKF v0.2 bundle | 339 concepts | 16 domains | 16 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 302 |
+| Function | 304 |
 | Class | 19 |
 | Module | 16 |
 
 | Language | Concepts |
 |----------|----------|
-| python | 337 |
+| python | 339 |
 
 ## Domain Map
 
@@ -48,9 +48,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 
 - [check_website_catalog](check_website_catalog/index.md) (13 concepts) — Check that every radio a NewChirp driver registers is on the website list.
 
-### [chirp_bridge.py](chirp_bridge.py/index.md) — 123 concepts
+### [chirp_bridge.py](chirp_bridge.py/index.md) — 125 concepts
 
-- [chirp_bridge](chirp_bridge/index.md) (123 concepts) — Small JSON boundary between NewChirp and the audited CHIRP driver tree.
+- [chirp_bridge](chirp_bridge/index.md) (125 concepts) — Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 
 ### [driver_work.py](driver_work.py/index.md) — 35 concepts
 

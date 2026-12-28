@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations/chirpSource
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'CHIRP project and source: {url}'**
 
 ## Source
-Lines 1619–1619 in `l10n/app_localizations.dart`
+Lines 1643–1643 in `l10n/app_localizations.dart`
 
 ## Relationships
 

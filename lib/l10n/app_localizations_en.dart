@@ -686,6 +686,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saveAs => 'Save as…';
 
   @override
+  String get saveRadioFile => 'Save radio file';
+
+  @override
+  String get saveRadioFileMenu =>
+      'Save radio file with zones and settings (.img)…';
+
+  @override
+  String get csvLeavesOutZones =>
+      'CSV files hold channels only. Banks, zones and settings are not in this file.';
+
+  @override
+  String get radioFileLeftOutTitle => 'Some channels are not in the saved file';
+
+  @override
   String get printChannelList => 'Print channel list…';
 
   @override

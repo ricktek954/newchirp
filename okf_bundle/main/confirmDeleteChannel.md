@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T22:29:13Z"
+timestamp: "2026-12-28T01:29:58Z"
 concept_id: main/confirmDeleteChannel
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_confirmDeleteChannel_confirmDeleteChannel
 Asks before deleting a channel (Midland repeater rows are reset instead).
 
 ## Source
-Lines 6699–6699 in `main.dart`
+Lines 6832–6832 in `main.dart`
 
 ## Relationships
 

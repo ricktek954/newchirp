@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 01:25:43",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "",
+  "item": "w-20261227-2414",
+  "occurred_at": "2026-12-27",
+  "summary": "Not committed yet: Save menu gains 'Save radio file with zones and settings (.img)'; a CSV save now says banks and zones are not in the file. Offline: new zone survives save and reopen (Open FW), DM-32UV/FT-60/TD-H3 images round trip identically; 330 Flutter tests and 129 Python files pass. Not tried on hardware."
+}

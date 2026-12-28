@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T22:29:13Z"
+timestamp: "2026-12-28T01:29:58Z"
 concept_id: main/quickSetChoices
 language: dart
 ---
@@ -32,7 +32,7 @@ shows for this radio. Empty when the field cannot be set from the row
 (no power levels reported, or a radio whose duplex is fixed per channel).
 
 ## Source
-Lines 14016–14021 in `main.dart`
+Lines 14158–14163 in `main.dart`
 
 ## Relationships
 

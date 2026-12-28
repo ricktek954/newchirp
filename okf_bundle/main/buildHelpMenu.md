@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T22:29:13Z"
+timestamp: "2026-12-28T01:29:58Z"
 concept_id: main/buildHelpMenu
 language: dart
 ---
@@ -30,7 +30,7 @@ Widget_buildHelpMenu(BuildContext context, {required bool iconOnly})
 Help menu: abbreviation glossary, report a problem, check for updates.
 
 ## Source
-Lines 10038–10038 in `main.dart`
+Lines 10180–10180 in `main.dart`
 
 ## Relationships
 

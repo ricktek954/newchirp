@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations/uiNotAChannelFile
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'“{name}” is not a channel file NewChirp can open. Choose a CHIRP image (.img), a CHIRP CSV file (.csv), or another radio file listed in the Open dialog.'**
 
 ## Source
-Lines 2799–2799 in `l10n/app_localizations.dart`
+Lines 2823–2823 in `l10n/app_localizations.dart`
 
 ## Relationships
 

@@ -169,6 +169,7 @@
 - [_newLibrary](newLibrary.md) — Starts a new, empty channel list.
 - [_newTab](newTab.md) — Opens an empty document in a new tab; the cable port carries over.
 - [_nextChannelLocation](nextChannelLocation.md) — First free memory slot within the radio's range, or null when full.
+- [_noteCsvLeavesOutZones](noteCsvLeavesOutZones.md) — After a CSV save, says that banks and zones are not in the file.
 - [_noteRepeaterRowKept](noteRepeaterRowKept.md) — Explains that a Midland repeater row was kept because the radio needs it.
 - [_numericColumnFilter](numericColumnFilter.md) — Columns whose filter compares numbers (frequency) rather than text.
 - [_openDownloadPage](openDownloadPage.md) — Opens [url] in the browser and keeps the link reachable if that fails.
@@ -214,6 +215,7 @@
 - [_saveEditedChannel](saveEditedChannel.md) — Puts an edited channel into the list, applying the chosen location-conflict action.
 - [_savePreferencesNow](savePreferencesNow.md) — Saves the search settings now, queued after any save already running.
 - [_saveQuickWrite](saveQuickWrite.md)
+- [_saveRadioFile](saveRadioFile.md) — Saves channels, banks/zones and settings together as a CHIRP .img file.
 - [_saveRadioSelection](saveRadioSelection.md) — Remembers the chosen radio model and port. Errors are ignored.
 - [_saveTabImage](saveTabImage.md)
 - [_saveTabSession](saveTabSession.md)

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-28 01:25:43",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "UV-5R Mini (Open UV-5R Mini firmware)",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "forum",
+  "source_ref": "forum:open-uv5r-mini-thread 2026-12-27",
+  "status": "fix_committed",
+  "summary": "Owner read the radio, added a zone and wrote it successfully; the saved file had no zones when reopened. Save writes CHIRP CSV, which has no field for banks or zones, and desktop had no way to save the .img. Affects every radio with banks/zones.",
+  "title": "Zones missing after saving to a file and reopening it (desktop Save writes CSV only)",
+  "uid": "w-20261227-2414"
+}

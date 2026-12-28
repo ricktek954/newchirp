@@ -3451,6 +3451,121 @@ def radio_from_image(directory, model, image):
     return radio
 
 
+def apply_channel_edits(radio, channel_radio, args):
+    """Put the app's channels, deletions, banks and zones into the image.
+
+    Shared by a radio write and by saving a radio file, so both hold the
+    same data. Returns (skipped, adjusted, mappings).
+    """
+    with open(args.channels, encoding="utf-8") as handle:
+        items = json.load(handle)
+    def channel_progress(index, total):
+        if total and (index % 10 == 0 or index == total - 1):
+            emit_progress(
+                "Preparing channels...",
+                0.03 + 0.06 * (index + 1) / total,
+            )
+
+    # A live radio's zone is written from its snapshot by
+    # sync_out below. Edits made straight on the live zone were
+    # then overwritten with the snapshot's old values while the
+    # write reported success (IC-9700; found 2026-12-26 with a
+    # simulated IC-7110). Edit the snapshot instead.
+    edit_radio = (
+        radio
+        if getattr(radio, "_newchirp_zone_context", None)
+        is not None
+        else channel_radio
+    )
+    skipped, adjusted, written = prepare_upload_channels(
+        edit_radio,
+        items,
+        channel_progress,
+    )
+    if items and written == 0:
+        detail = (
+            " First incompatible channel: %s."
+            % skipped[0]["reason"]
+            if skipped
+            else ""
+        )
+        raise RuntimeError(
+            "None of the selected channels is compatible with "
+            "this radio.%s" % detail
+        )
+    cleared = [
+        int(part) for part in args.cleared.split(",") if part.strip()
+    ]
+    for location in cleared:
+        # Every unused slot arrives here; only a slot that still
+        # holds a channel needs the delete to succeed.
+        try:
+            current = edit_radio.get_memory(location)
+        except Exception:
+            current = None
+        try:
+            erase_memory_with_extras(edit_radio, location)
+        except Exception as exc:
+            if current is None or current.empty:
+                continue
+            # A driver that refuses deletes used to leave the
+            # channel in the radio without saying so (TK-359,
+            # mailbox UIDs 1196/1197).
+            skipped.append({
+                "location": location,
+                "name": str(current.name or "").strip(),
+                "reason": (str(exc).rstrip(".")
+                           or "the radio cannot delete it"),
+                "deleteRefused": True,
+                "skipped": True,
+            })
+    mappings = None
+    if args.mappings:
+        with open(args.mappings, encoding="utf-8") as handle:
+            requested_mappings = json.load(handle)
+        requested_mappings = drop_skipped_from_mappings(
+            channel_radio, requested_mappings, skipped
+        )
+        start, end = channel_radio.get_features().memory_bounds
+        active_locations = set()
+        for location in range(start, end + 1):
+            try:
+                if not channel_radio.get_memory(location).empty:
+                    active_locations.add(location)
+            except Exception:
+                continue
+        emit_progress("Preparing banks and zones...", 0.09)
+        mappings = apply_mapping_payload(
+            channel_radio,
+            requested_mappings,
+            active_locations,
+        )
+    return skipped, adjusted, mappings
+
+
+def save_image_copy(directory, args):
+    """Save the loaded image plus the app's edits as a new radio file.
+
+    No radio is contacted and ``args.image`` stays as it was: it records
+    what the radio held after its last read or write.
+    """
+    from chirp import chirp_common
+
+    if issubclass(get_radio_class(directory, args.model),
+                  chirp_common.LiveRadio):
+        raise RuntimeError(
+            "This radio is read one channel at a time, so there is no radio "
+            "file to save. Use Save to keep its channels as CSV.")
+    if os.path.abspath(args.output) == os.path.abspath(args.image):
+        raise RuntimeError("Choose a different file for the saved copy.")
+    radio = radio_from_image(directory, args.model, args.image)
+    channel_radio, _zones, _selected = channel_context(radio, args.zone)
+    skipped, adjusted, _mappings = apply_channel_edits(
+        radio, channel_radio, args)
+    radio.save_mmap(args.output)
+    return {"ok": True, "skipped": skipped, "adjusted": adjusted}
+
+
 def channel_context(radio, zone=None):
     """Return the selected channel owner plus available radio zones."""
     live_context = getattr(radio, "_newchirp_zone_context", None)
@@ -4308,6 +4423,14 @@ def main():
             command.add_argument("--channels", required=True)
             command.add_argument("--cleared", default="")
             command.add_argument("--mappings")
+    save_image = sub.add_parser("save-image")
+    save_image.add_argument("--model", required=True)
+    save_image.add_argument("--zone", type=int)
+    save_image.add_argument("--image", required=True)
+    save_image.add_argument("--output", required=True)
+    save_image.add_argument("--channels", required=True)
+    save_image.add_argument("--cleared", default="")
+    save_image.add_argument("--mappings")
     read_settings = sub.add_parser("read-settings")
     read_settings.add_argument("--model", required=True)
     settings_source = read_settings.add_mutually_exclusive_group(required=True)
@@ -4440,6 +4563,9 @@ def main():
                 "mappings": mapping_payload(channel_radio),
                 "features": features_json(channel_radio),
             }))
+            return
+        if args.command == "save-image":
+            print(json.dumps(save_image_copy(directory, args)))
             return
         if args.command == "read-settings":
             if args.port is not None:
@@ -4577,89 +4703,8 @@ def main():
                 channel_radio, zones, selected_zone = channel_context(
                     radio, args.zone
                 )
-                with open(args.channels, encoding="utf-8") as handle:
-                    items = json.load(handle)
-                def channel_progress(index, total):
-                    if total and (index % 10 == 0 or index == total - 1):
-                        emit_progress(
-                            "Preparing channels...",
-                            0.03 + 0.06 * (index + 1) / total,
-                        )
-
-                # A live radio's zone is written from its snapshot by
-                # sync_out below. Edits made straight on the live zone were
-                # then overwritten with the snapshot's old values while the
-                # write reported success (IC-9700; found 2026-12-26 with a
-                # simulated IC-7110). Edit the snapshot instead.
-                edit_radio = (
-                    radio
-                    if getattr(radio, "_newchirp_zone_context", None)
-                    is not None
-                    else channel_radio
-                )
-                skipped, adjusted, written = prepare_upload_channels(
-                    edit_radio,
-                    items,
-                    channel_progress,
-                )
-                if items and written == 0:
-                    detail = (
-                        " First incompatible channel: %s."
-                        % skipped[0]["reason"]
-                        if skipped
-                        else ""
-                    )
-                    raise RuntimeError(
-                        "None of the selected channels is compatible with "
-                        "this radio.%s" % detail
-                    )
-                cleared = [
-                    int(part) for part in args.cleared.split(",") if part.strip()
-                ]
-                for location in cleared:
-                    # Every unused slot arrives here; only a slot that still
-                    # holds a channel needs the delete to succeed.
-                    try:
-                        current = edit_radio.get_memory(location)
-                    except Exception:
-                        current = None
-                    try:
-                        erase_memory_with_extras(edit_radio, location)
-                    except Exception as exc:
-                        if current is None or current.empty:
-                            continue
-                        # A driver that refuses deletes used to leave the
-                        # channel in the radio without saying so (TK-359,
-                        # mailbox UIDs 1196/1197).
-                        skipped.append({
-                            "location": location,
-                            "name": str(current.name or "").strip(),
-                            "reason": (str(exc).rstrip(".")
-                                       or "the radio cannot delete it"),
-                            "deleteRefused": True,
-                            "skipped": True,
-                        })
-                mappings = None
-                if args.mappings:
-                    with open(args.mappings, encoding="utf-8") as handle:
-                        requested_mappings = json.load(handle)
-                    requested_mappings = drop_skipped_from_mappings(
-                        channel_radio, requested_mappings, skipped
-                    )
-                    start, end = channel_radio.get_features().memory_bounds
-                    active_locations = set()
-                    for location in range(start, end + 1):
-                        try:
-                            if not channel_radio.get_memory(location).empty:
-                                active_locations.add(location)
-                        except Exception:
-                            continue
-                    emit_progress("Preparing banks and zones...", 0.09)
-                    mappings = apply_mapping_payload(
-                        channel_radio,
-                        requested_mappings,
-                        active_locations,
-                    )
+                skipped, adjusted, mappings = apply_channel_edits(
+                    radio, channel_radio, args)
                 emit_progress("Writing the image to the radio...", 0.10)
                 watchdog = start_write_watchdog()
                 try:

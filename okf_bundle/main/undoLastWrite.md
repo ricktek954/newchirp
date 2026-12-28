@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T22:29:13Z"
+timestamp: "2026-12-28T01:29:58Z"
 concept_id: main/undoLastWrite
 language: dart
 ---
@@ -31,7 +31,7 @@ Writes back what the radio held before the last write (Quick write's
 safety net). The channel list keeps the person's edits.
 
 ## Source
-Lines 4962–4962 in `main.dart`
+Lines 5091–5091 in `main.dart`
 
 ## Relationships
 

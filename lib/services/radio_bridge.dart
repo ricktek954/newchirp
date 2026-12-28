@@ -984,6 +984,58 @@ class RadioBridge {
     }
   }
 
+  /// Saves [imagePath] with the given edits as a new radio file, [outputPath].
+  /// Holds channels, banks/zones and settings. No radio is contacted and
+  /// [imagePath] is not changed. Returns the channels skipped or adjusted.
+  Future<List<Map<String, dynamic>>> saveImage({
+    required String model,
+    required String imagePath,
+    required String outputPath,
+    required List<RadioChannel> channels,
+    required List<int> cleared,
+    List<RadioMappingModel>? mappings,
+    int? zone,
+  }) async {
+    final folder = await Directory.systemTemp.createTemp('newchirp-save-');
+    try {
+      final channelFile = File('${folder.path}/channels.json');
+      await channelFile.writeAsString(
+        jsonEncode(channels.map((e) => e.toJson()).toList()),
+      );
+      final mappingFile = File('${folder.path}/mappings.json');
+      if (mappings != null) {
+        await mappingFile.writeAsString(
+          jsonEncode(radioMappingsToJson(mappings)),
+        );
+      }
+      final output = File('${folder.path}/radio.img');
+      final data = await _run([
+        'save-image',
+        '--model',
+        model,
+        if (zone != null) ...['--zone', '$zone'],
+        '--image',
+        imagePath,
+        '--output',
+        output.path,
+        '--channels',
+        channelFile.path,
+        '--cleared',
+        cleared.join(','),
+        if (mappings != null) ...['--mappings', mappingFile.path],
+      ]);
+      // Written only once the whole file is ready.
+      await File(outputPath).writeAsBytes(await output.readAsBytes());
+      return [
+        for (final key in const ['skipped', 'adjusted'])
+          for (final entry in data[key] as List? ?? const [])
+            (entry as Map).cast<String, dynamic>(),
+      ];
+    } finally {
+      await folder.delete(recursive: true);
+    }
+  }
+
   /// Reads the radio's settings from an image or a port (exactly one of the two).
   Future<RadioSettings> readSettings({
     required String model,

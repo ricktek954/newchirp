@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations_en/uiNoMatchingRepeatersWereFoundCheck
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiNoMatchingRepeatersWereFoundCheck(Object p0, Object p1)
 ```
 
 ## Source
-Lines 2024–2024 in `l10n/app_localizations_en.dart`
+Lines 2038–2038 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

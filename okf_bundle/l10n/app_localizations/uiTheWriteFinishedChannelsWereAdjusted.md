@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations/uiTheWriteFinishedChannelsWereAdjusted
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'The write finished. {p0} channels were adjusted and {p1} could not be written.'**
 
 ## Source
-Lines 2949–2949 in `l10n/app_localizations.dart`
+Lines 2973–2973 in `l10n/app_localizations.dart`
 
 ## Relationships
 

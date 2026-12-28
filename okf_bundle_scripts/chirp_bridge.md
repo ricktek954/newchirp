@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:56:07Z"
+timestamp: "2026-12-28T01:13:32Z"
 concept_id: chirp_bridge
 language: python
 ---
@@ -102,6 +102,8 @@ Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 | related | [manual_send_ready_message](/chirp_bridge/manual_send_ready_message.md) |
 | related | [emit_read_ready](/chirp_bridge/emit_read_ready.md) |
 | related | [radio_from_image](/chirp_bridge/radio_from_image.md) |
+| related | [apply_channel_edits](/chirp_bridge/apply_channel_edits.md) |
+| related | [save_image_copy](/chirp_bridge/save_image_copy.md) |
 | related | [channel_context](/chirp_bridge/channel_context.md) |
 | related | [channel_radio_for](/chirp_bridge/channel_radio_for.md) |
 | related | [_mapping_index_key](/chirp_bridge/mapping_index_key.md) |

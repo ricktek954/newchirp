@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations_en/uiTheCompatibleChannelsWereWrittenBut
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiTheCompatibleChannelsWereWrittenBut(Object p0)
 ```
 
 ## Source
-Lines 1707–1707 in `l10n/app_localizations_en.dart`
+Lines 1721–1721 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T22:29:13Z"
+timestamp: "2026-12-28T01:29:58Z"
 concept_id: main/legendItem
 language: dart
 ---
@@ -30,7 +30,7 @@ WidgetlegendItem(Color color, String label)
 One color swatch with its label in the legend.
 
 ## Source
-Lines 8063–8063 in `main.dart`
+Lines 8196–8196 in `main.dart`
 
 ## Relationships
 

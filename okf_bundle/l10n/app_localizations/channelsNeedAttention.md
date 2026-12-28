@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations/channelsNeedAttention
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{count, plural, =1{1 channel needs attention before writing.} other{{count} channels need attention before writing.}}'**
 
 ## Source
-Lines 3825–3825 in `l10n/app_localizations.dart`
+Lines 3849–3849 in `l10n/app_localizations.dart`
 
 ## Relationships
 

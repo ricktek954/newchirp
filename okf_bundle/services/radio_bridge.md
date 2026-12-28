@@ -10,7 +10,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:28Z"
+timestamp: "2026-12-28T01:13:32Z"
 concept_id: services/radio_bridge
 language: dart
 ---
@@ -66,6 +66,7 @@ language: dart
 | related | [imageCapabilities](/services/radio_bridge/imageCapabilities.md) |
 | related | [download](/services/radio_bridge/download.md) |
 | related | [upload](/services/radio_bridge/upload.md) |
+| related | [saveImage](/services/radio_bridge/saveImage.md) |
 | related | [readSettings](/services/radio_bridge/readSettings.md) |
 | related | [writeSettings](/services/radio_bridge/writeSettings.md) |
 | related | [_run](/services/radio_bridge/run.md) |

@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:56:07Z"
+timestamp: "2026-12-28T01:13:32Z"
 concept_id: chirp_bridge/emit_progress
 language: python
 ---
@@ -46,6 +46,7 @@ Lines 613–626 in `chirp_bridge.py`
 |------|--------|
 | related | [chirp_bridge](/chirp_bridge.md) |
 | calls | [write](/chirp_bridge/write.md) |
+| called_by | [apply_channel_edits](/chirp_bridge/apply_channel_edits.md) |
 | called_by | [emit_read_ready](/chirp_bridge/emit_read_ready.md) |
 | called_by | [main](/chirp_bridge/main.md) |
 | called_by | [resolve_us_zip_code](/chirp_bridge/resolve_us_zip_code.md) |

@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations_es/uiDefaultsComeFromChannelOnlyFields
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiDefaultsComeFromChannelOnlyFields(Object p0)
 ```
 
 ## Source
-Lines 976–976 in `l10n/app_localizations_es.dart`
+Lines 991–991 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

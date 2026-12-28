@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations_en/uiChannelIsOccupied
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiChannelIsOccupied(Object p0)
 ```
 
 ## Source
-Lines 1243–1243 in `l10n/app_localizations_en.dart`
+Lines 1257–1257 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

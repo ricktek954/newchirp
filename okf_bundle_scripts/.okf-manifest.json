@@ -324,8 +324,8 @@
     },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1798408567664743707,
-      "hash": "5d4a08b9d9f71ec2f46c65087c0889c524b385570465416e86663badde58db6c",
+      "mtime_ns": 1798420412655306734,
+      "hash": "c5dd0b70167c1abf2542111de6d10bbbf42b3cb4458c367cfcff1d157d86c870",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -425,6 +425,8 @@
         "chirp_bridge/manual_send_ready_message",
         "chirp_bridge/emit_read_ready",
         "chirp_bridge/radio_from_image",
+        "chirp_bridge/apply_channel_edits",
+        "chirp_bridge/save_image_copy",
         "chirp_bridge/channel_context",
         "chirp_bridge/channel_radio_for",
         "chirp_bridge/mapping_index_key",
@@ -459,7 +461,7 @@
       "type": "Module",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "96738c7b98b1c7d4f51f02f5f6f8d670651e7c4b3cfedd37fce4d556e0415868",
+      "edge_hash": "884f7b0fa1a4edf70fee299001a8ffb837cc2fd665646630a1bedc7a85c5ad28",
       "enriched": false
     },
     "chirp_bridge/emit_progress": {
@@ -467,7 +469,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "a4c833758091d0451f0135913855a56df11d5b3e5ce6b47ae95fe1c96a5e3e28",
+      "edge_hash": "5cc221cf7337bb6f5d731fc05dcd98c9e442752125b735005c440c80e59ab838",
       "enriched": false
     },
     "chirp_bridge/status_progress": {
@@ -571,7 +573,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "126bd397849a56420f6b092105d88e00e69bdcb040b926734e459866540a6382",
+      "edge_hash": "3da1b549f433d74dae2529cc386ec187ca318eeaf4e4cff2c21d15ba43a15449",
       "enriched": false
     },
     "chirp_bridge/settings_payload": {
@@ -587,7 +589,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "6ee70946778418bfd06b3cd415e125d52283ba2e3ef1f208d196722a7c6f11ac",
+      "edge_hash": "eaa3663fe4160963881bb3a480cf29a6a1575eb38b5ada21c6b5d81782cddd20",
       "enriched": false
     },
     "build_macos_dmg": {
@@ -755,7 +757,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "55fbb6ad1f5437116e085ad31e7118c2834c26044d7f9bfae87c2d4e2f9f5e96",
+      "edge_hash": "3906646a64d5b06bc3fafd87f720354f9aa5e13b54fe0e2e63add2bc023a5f4b",
       "enriched": false
     },
     "chirp_bridge/load_module": {
@@ -1171,7 +1173,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "4160b5cc0260d58fc5f4ce4d9636f3c84e3e2b0835ed412859118c9c179e6fdd",
+      "edge_hash": "76ee5cb75da66cd18cf26d285028db7345e3e6ba30a1aeb8f17ab49a15e83a4b",
       "enriched": false
     },
     "chirp_bridge/external_memory_owner": {
@@ -1243,7 +1245,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "400c704a8310ce5e3103856984e963f6af49c8b7e291dd4a763e74bd1fe61b46",
+      "edge_hash": "7bfa38304da46e0dc89bd13311aec4df3f1309f18e6794c1fecf16d517ae1442",
       "enriched": false
     },
     "chirp_bridge/live_memory_matches": {
@@ -1643,7 +1645,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "2c0c87334c98d183035b74c723e1472f0d8c6449ab61a36296773b8703185180",
+      "edge_hash": "a4320525770adb812a3e71fbcdcc52311e106f88015c4a38342bec210f917525",
       "enriched": false
     },
     "generate_international_frequency_pdfs": {
@@ -2571,7 +2573,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "9ebd6f83d3a57a3d261cfc04fd88c3a04619365dfda8aa090888fc12631bdec2",
+      "edge_hash": "3ad562c4604014b44a0b61c4ce9d11b612af7691016294de73e37bcea6824447",
       "enriched": false
     },
     "chirp_bridge/valid_ctcss": {
@@ -3299,9 +3301,25 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "03f7d47fab4c5e055fc9cbe171f905280fc75adae34dbee13aaeb0a3f0f650a9",
+      "edge_hash": "6806425a46e1192fad3514a41af17dfc71355c36e9cd8515eb11706154da1868",
+      "enriched": false
+    },
+    "chirp_bridge/apply_channel_edits": {
+      "concept_id": "chirp_bridge/apply_channel_edits",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "307efaf306d181b2e318006110efce9ae95f734cb3a43a70a22e2cf77a596a2a",
+      "enriched": false
+    },
+    "chirp_bridge/save_image_copy": {
+      "concept_id": "chirp_bridge/save_image_copy",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "b731958e147f8c7f994b32001b07d9fb772d951033f88025bc0983bdfda25f27",
       "enriched": false
     }
   },
-  "generated_at": "2026-12-27T21:56:08Z"
+  "generated_at": "2026-12-28T01:13:33Z"
 }

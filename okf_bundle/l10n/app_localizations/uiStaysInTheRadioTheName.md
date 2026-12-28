@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations/uiStaysInTheRadioTheName
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{p0} stays in the radio. The name is cleared and the plain repeater frequency is back.'**
 
 ## Source
-Lines 2037–2037 in `l10n/app_localizations.dart`
+Lines 2061–2061 in `l10n/app_localizations.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T22:29:13Z"
+timestamp: "2026-12-28T01:29:58Z"
 concept_id: main/handleKey
 language: dart
 ---
@@ -30,7 +30,7 @@ KeyEventResult_handleKey(FocusNode node, KeyEvent event)
 Esc cancels; Tab / Shift+Tab commit and move.
 
 ## Source
-Lines 14150–14150 in `main.dart`
+Lines 14292–14292 in `main.dart`
 
 ## Relationships
 

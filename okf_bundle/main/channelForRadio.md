@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T22:29:13Z"
+timestamp: "2026-12-28T01:29:58Z"
 concept_id: main/channelForRadio
 language: dart
 ---
@@ -32,7 +32,7 @@ The channel as it would be added: a name longer than the radio allows
 is cut to fit instead of blocking the repeater.
 
 ## Source
-Lines 11444–11444 in `main.dart`
+Lines 11586–11586 in `main.dart`
 
 ## Relationships
 

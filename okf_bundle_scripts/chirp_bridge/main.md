@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:56:07Z"
+timestamp: "2026-12-28T01:13:32Z"
 concept_id: chirp_bridge/main
 language: python
 ---
@@ -23,7 +23,7 @@ def main()
 ```
 
 ## Source
-Lines 4267–4732 in `chirp_bridge.py`
+Lines 4382–4777 in `chirp_bridge.py`
 
 ## Relationships
 
@@ -46,14 +46,12 @@ Lines 4267–4732 in `chirp_bridge.py`
 | calls | [bridge_error_message](/chirp_bridge/bridge_error_message.md) |
 | calls | [search_repeaterbook](/chirp_bridge/search_repeaterbook.md) |
 | calls | [live_snapshot_radio](/chirp_bridge/live_snapshot_radio.md) |
-| calls | [prepare_upload_channels](/chirp_bridge/prepare_upload_channels.md) |
+| calls | [save_image_copy](/chirp_bridge/save_image_copy.md) |
+| calls | [apply_channel_edits](/chirp_bridge/apply_channel_edits.md) |
 | calls | [start_write_watchdog](/chirp_bridge/start_write_watchdog.md) |
 | calls | [preserve_unloadable_settings](/chirp_bridge/preserve_unloadable_settings.md) |
 | calls | [apply_setting_changes](/chirp_bridge/apply_setting_changes.md) |
 | calls | [mapping_payload](/chirp_bridge/mapping_payload.md) |
 | calls | [features_json](/chirp_bridge/features_json.md) |
 | calls | [has_global_settings](/chirp_bridge/has_global_settings.md) |
-| calls | [drop_skipped_from_mappings](/chirp_bridge/drop_skipped_from_mappings.md) |
-| calls | [apply_mapping_payload](/chirp_bridge/apply_mapping_payload.md) |
 | calls | [download_decode_error_message](/chirp_bridge/download_decode_error_message.md) |
-| calls | [erase_memory_with_extras](/chirp_bridge/erase_memory_with_extras.md) |

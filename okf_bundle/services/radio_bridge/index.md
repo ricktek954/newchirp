@@ -52,6 +52,7 @@
 - [readImage](readImage.md) — Channels, capabilities and zones/banks from a saved radio image (optionally
 - [readSettings](readSettings.md) — Reads the radio's settings from an image or a port (exactly one of the two).
 - [resolvePythonExecutable](resolvePythonExecutable.md)
+- [saveImage](saveImage.md) — Saves [imagePath] with the given edits as a new radio file, [outputPath].
 - [searchRepeaters](searchRepeaters.md) — RepeaterBook search through the bridge.
 - [serialPortDetails](serialPortDetails.md) — Serial ports (with device names where the OS gives them) plus USB mass-storage
 - [serialPorts](serialPorts.md) — Just the port names from [serialPortDetails].

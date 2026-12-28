@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:56:07Z"
+timestamp: "2026-12-28T01:13:32Z"
 concept_id: chirp_bridge/radio_from_image
 language: python
 ---
@@ -49,3 +49,4 @@ Lines 3447–3451 in `chirp_bridge.py`
 | related | [chirp_bridge](/chirp_bridge.md) |
 | calls | [get_radio_class](/chirp_bridge/get_radio_class.md) |
 | called_by | [main](/chirp_bridge/main.md) |
+| called_by | [save_image_copy](/chirp_bridge/save_image_copy.md) |

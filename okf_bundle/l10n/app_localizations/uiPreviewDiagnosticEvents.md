@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations/uiPreviewDiagnosticEvents
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Preview {p0} diagnostic events'**
 
 ## Source
-Lines 2367–2367 in `l10n/app_localizations.dart`
+Lines 2391–2391 in `l10n/app_localizations.dart`
 
 ## Relationships
 

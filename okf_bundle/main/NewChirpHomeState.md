@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T22:29:13Z"
+timestamp: "2026-12-28T01:29:58Z"
 concept_id: main/NewChirpHomeState
 language: dart
 ---
@@ -127,6 +127,8 @@ class _NewChirpHomeState
 - `_confirmFileSaveDoesNotWriteRadio`
 - `_saveCsv`
 - `_saveCsvNow`
+- `_noteCsvLeavesOutZones`
+- `_saveRadioFile`
 - `_confirmReplaceLibrary`
 - `_newLibrary`
 - `_useGmrsStarter`
@@ -210,7 +212,7 @@ class _NewChirpHomeState
 - `_buildRadio`
 
 ## Source
-Lines 538–8955 in `main.dart`
+Lines 538–9088 in `main.dart`
 
 ## Relationships
 

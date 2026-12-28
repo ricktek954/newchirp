@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:56:07Z"
+timestamp: "2026-12-28T01:13:32Z"
 concept_id: chirp_bridge/channel_context
 language: python
 ---
@@ -38,7 +38,7 @@ Return the selected channel owner plus available radio zones.
 | `zone` | `—` | `None` |
 
 ## Source
-Lines 3454–3487 in `chirp_bridge.py`
+Lines 3569–3602 in `chirp_bridge.py`
 
 ## Relationships
 
@@ -47,3 +47,4 @@ Lines 3454–3487 in `chirp_bridge.py`
 | related | [chirp_bridge](/chirp_bridge.md) |
 | called_by | [channel_radio_for](/chirp_bridge/channel_radio_for.md) |
 | called_by | [main](/chirp_bridge/main.md) |
+| called_by | [save_image_copy](/chirp_bridge/save_image_copy.md) |

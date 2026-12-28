@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T22:29:13Z"
+timestamp: "2026-12-28T01:29:58Z"
 concept_id: main/newChannelAt
 language: dart
 ---
@@ -31,7 +31,7 @@ A blank channel at [location] with the radio's defaults (Midland and GM-32
 radios get their fixed receive settings).
 
 ## Source
-Lines 4266–4266 in `main.dart`
+Lines 4395–4395 in `main.dart`
 
 ## Relationships
 

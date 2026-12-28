@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations/uiOnLinuxThisUsuallyMeansYour
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{p0}\n\nOn Linux, this usually means your user does not have permission to open the radio programming cable.\n\nFix it with:\n    sudo usermod -aG dialout \$USER\n\nThen log out and back in, reconnect the cable, and try again.\n\nFor the current terminal session only:\n    newgrp dialout'**
 
 ## Source
-Lines 2775–2775 in `l10n/app_localizations.dart`
+Lines 2799–2799 in `l10n/app_localizations.dart`
 
 ## Relationships
 

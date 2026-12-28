@@ -10,8 +10,11 @@ are source-derived tests only; they say nothing about a physical radio.
 import binascii
 from collections import deque
 import importlib.util
+import json
 from pathlib import Path
 import sys
+import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -206,6 +209,7 @@ class UV5RMiniOpenDriverTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         bridge = _load_bridge()
+        cls.bridge = bridge
         cls.directory = bridge.load_chirp(
             str(SOURCE), str(PYTHON_VENDOR), str(ROOT / "drivers"))
         cls.radio_class = cls.directory.get_radio(
@@ -311,6 +315,37 @@ class UV5RMiniOpenDriverTest(unittest.TestCase):
         self.assertEqual(
             self.module.parse_zone_table(fake.flash[0xC000:0xD000]),
             [("Local", {0}), ("UHF", {1}), ("Simplex", {0})])
+
+    def test_saved_radio_file_keeps_new_zone_when_reopened(self):
+        """Forum report 2026-12-27: zones were gone after saving to disk."""
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            image = folder / "radio.img"
+            self._sync_in(self._seeded()).save_mmap(str(image))
+            before = image.read_bytes()
+            radio = self.directory.get_radio_by_image(str(image))
+            channels, _undecoded = self.bridge.list_channels(radio)
+            channels[0]["name"] = "EDITED"
+            mappings = self.bridge.mapping_payload(radio)
+            mappings[0]["mappings"][2]["name"] = "Simplex"
+            mappings[0]["mappings"][2]["channelLocations"] = [1, 2]
+            (folder / "c.json").write_text(json.dumps(channels))
+            (folder / "m.json").write_text(json.dumps(mappings))
+            result = self.bridge.save_image_copy(
+                self.directory, SimpleNamespace(
+                    model="Baofeng_UV-5R_Mini_Open_FW", zone=None,
+                    image=str(image), output=str(folder / "saved.img"),
+                    channels=str(folder / "c.json"), cleared="3,4",
+                    mappings=str(folder / "m.json")))
+            self.assertEqual(result["skipped"], [])
+            self.assertEqual(image.read_bytes(), before)
+            reopened = self.directory.get_radio_by_image(
+                str(folder / "saved.img"))
+            self.assertIsInstance(reopened, self.radio_class)
+            self.assertEqual(reopened.get_memory(1).name.strip(), "EDITED")
+            self.assertEqual(
+                reopened.get_zones(),
+                [("Local", {0, 1}), ("UHF", {1}), ("Simplex", {0, 1})])
 
     def test_each_operation_ends_the_session(self):
         fake = self._seeded()

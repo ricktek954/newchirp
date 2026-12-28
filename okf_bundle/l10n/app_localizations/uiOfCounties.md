@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations/uiOfCounties
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{p0} of {p1} counties'**
 
 ## Source
-Lines 2385–2385 in `l10n/app_localizations.dart`
+Lines 2409–2409 in `l10n/app_localizations.dart`
 
 ## Relationships
 

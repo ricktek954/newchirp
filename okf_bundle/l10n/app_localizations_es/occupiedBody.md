@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations_es/occupiedBody
 language: dart
 ---
@@ -24,7 +24,7 @@ StringoccupiedBody(String occupant, Object channel, String moving)
 ```
 
 ## Source
-Lines 2275–2275 in `l10n/app_localizations_es.dart`
+Lines 2290–2290 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

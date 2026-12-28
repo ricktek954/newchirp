@@ -55,7 +55,7 @@ import 'widgets/radio_mapping_dialog.dart';
 
 const _menuChannel = MethodChannel('newchirp/menu');
 
-const String _newChirpVersion = '1.0.110';
+const String _newChirpVersion = '1.0.111';
 const bool _enableMyGmrsDirectory = true;
 
 /// True when a model is chosen and it exists in the loaded catalog.
@@ -3816,6 +3816,7 @@ class _NewChirpHomeState extends State<NewChirpHome> {
           _dirty = false;
           _status = 'Ready';
         });
+        _noteCsvLeavesOutZones();
       }
     } catch (error) {
       if (mounted) {
@@ -3824,6 +3825,134 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       }
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// After a CSV save, says that banks and zones are not in the file.
+  void _noteCsvLeavesOutZones() {
+    final hasMembers = _radioMappings.any(
+      (model) =>
+          model.editable &&
+          model.mappings.any((mapping) => mapping.channelLocations.isNotEmpty),
+    );
+    if (!hasMembers || _radioImage == null) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 12),
+          persist: false,
+          behavior: SnackBarBehavior.floating,
+          content: Text(context.l10n.csvLeavesOutZones),
+          action: SnackBarAction(
+            label: context.l10n.saveRadioFile,
+            onPressed: () => unawaited(_saveRadioFile()),
+          ),
+        ),
+      );
+  }
+
+  /// Saves channels, banks/zones and settings together as a CHIRP .img file.
+  Future<void> _saveRadioFile() async {
+    final image = _radioImage;
+    final model = _model;
+    if (_savingLibrary || _busy || image == null || model == null) return;
+    _savingLibrary = true;
+    try {
+      if (!await _confirmFileSaveDoesNotWriteRadio() || !mounted) return;
+      const type = XTypeGroup(label: 'CHIRP image', extensions: ['img']);
+      final location = await getSaveLocation(
+        initialDirectory: _libraryPath == null
+            ? null
+            : File(_libraryPath!).parent.path,
+        suggestedName: '${_libraryName.replaceAll(' ', '_')}.img',
+        acceptedTypeGroups: const [type],
+      );
+      if (location == null || !mounted) return;
+      final path = location.path.toLowerCase().endsWith('.img')
+          ? location.path
+          : '${location.path}.img';
+      final incompatible = [
+        for (final channel in _activeChannels)
+          if (_channelIssues(channel).isNotEmpty) channel,
+      ];
+      final invalid = {for (final channel in incompatible) channel.location};
+      final channels = _activeChannels
+          .where((channel) => !invalid.contains(channel.location))
+          .toList();
+      final saved = {for (final channel in channels) channel.location};
+      final mappingsChanged =
+          _radioMappings.isNotEmpty &&
+          radioMappingsSignature(_radioMappings) !=
+              (_channelImageBaseline?.mappingSignature ?? '');
+      final cleared = clearedLocationsForUpload(
+        channels: _activeChannels,
+        existingCleared: _clearedLocations,
+        minimum: _capabilities?.memoryStart,
+        maximum: _capabilities?.memoryEnd,
+      ).where((location) => !invalid.contains(location)).toList();
+      setState(() {
+        _busy = true;
+        _status = context.l10n.uiSavingChannelLibrary;
+      });
+      var leftOut = <String>[];
+      try {
+        final changes = await _bridge.saveImage(
+          model: model,
+          imagePath: image,
+          outputPath: path,
+          channels: channels,
+          cleared: cleared,
+          mappings: mappingsChanged
+              ? _radioMappings
+                    .map((entry) => entry.retainingChannels(saved))
+                    .toList()
+              : null,
+          zone: _selectedZone,
+        );
+        leftOut = [
+          for (final channel in incompatible)
+            '${channelNumberLabel(model, channel.location)} ${channel.name}: '
+                '${_channelIssues(channel).join(' ')}',
+          for (final entry in changes)
+            if (entry['skipped'] == true)
+              '${entry['location']} ${entry['name']}: ${entry['reason']}',
+        ];
+        if (!mounted) return;
+        setState(() {
+          _dirty = leftOut.isNotEmpty;
+          _status = 'Ready';
+        });
+      } catch (error) {
+        if (mounted) {
+          setState(() => _status = context.l10n.uiActionFailed);
+          await _showActionError(error);
+        }
+        return;
+      } finally {
+        if (mounted) setState(() => _busy = false);
+      }
+      if (leftOut.isEmpty || !mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(context.l10n.radioFileLeftOutTitle),
+          content: SingleChildScrollView(
+            child: Text(
+              '${leftOut.take(20).join('\n')}'
+              '${leftOut.length > 20 ? '\n${context.l10n.incompatibleMore(leftOut.length - 20)}' : ''}',
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(context.l10n.close),
+            ),
+          ],
+        ),
+      );
+    } finally {
+      _savingLibrary = false;
     }
   }
 
@@ -5765,6 +5894,10 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                                 onOpen: _openLibraryFile,
                                 onSave: () => _saveCsv(),
                                 onSaveAs: () => _saveCsv(saveAs: true),
+                                onSaveRadioFile:
+                                    _radioImage == null || _model == null
+                                    ? null
+                                    : () => unawaited(_saveRadioFile()),
                                 onPrintChannels: () =>
                                     unawaited(_printChannelList()),
                                 canSave: _libraryOpen,
@@ -9739,6 +9872,7 @@ class _TopBar extends StatelessWidget {
     required this.onOpen,
     required this.onSave,
     required this.onSaveAs,
+    required this.onSaveRadioFile,
     required this.onPrintChannels,
     required this.canSave,
     required this.minimalMode,
@@ -9766,6 +9900,9 @@ class _TopBar extends StatelessWidget {
   final VoidCallback onOpen;
   final VoidCallback onSave;
   final VoidCallback onSaveAs;
+
+  /// Null when no radio image is loaded.
+  final VoidCallback? onSaveRadioFile;
   final VoidCallback onPrintChannels;
   final bool canSave;
   final bool minimalMode;
@@ -10016,6 +10153,11 @@ class _TopBar extends StatelessWidget {
                   MenuItemButton(
                     onPressed: onSaveAs,
                     child: Text(context.l10n.saveAs),
+                  ),
+                  MenuItemButton(
+                    key: const ValueKey('save-radio-file'),
+                    onPressed: onSaveRadioFile,
+                    child: Text(context.l10n.saveRadioFileMenu),
                   ),
                   MenuItemButton(
                     key: const ValueKey('print-channel-list'),

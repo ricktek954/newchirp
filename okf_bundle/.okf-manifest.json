@@ -5,8 +5,8 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1798410555828811837,
-      "hash": "5f1e7ea3ce315ce0de3fa261619ac08df08208dc1a6e89f94274fb8e724a035c",
+      "mtime_ns": 1798421401261267452,
+      "hash": "b9f57f1e65fbd25ba9b3b10e7ae1bc310a4723ea47378fca1840672060940f38",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
         "l10n/app_localizations/AppLocalizationsDelegate",
@@ -155,8 +155,8 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1798410555784617282,
-      "hash": "e3a605b7330bac0460741cbe08f4ce9d0f9b96c55d50f543fa4a6085f6dd04a6",
+      "mtime_ns": 1798421401220517198,
+      "hash": "517878f30f6f6af267a8ff9578ff63e959a3d3fc97172ef9bbf226700223988b",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
         "l10n/app_localizations_en/aboutTagline",
@@ -302,8 +302,8 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1798410555798380725,
-      "hash": "1187c2e7b98222d3d8e8ae556da6e862b00f2647feba22e402e5ea62b22179a6",
+      "mtime_ns": 1798421401233164452,
+      "hash": "73914b9e0c852da47afde7150b6046647cfe4bab642e133b6e26dbe67b32cc4d",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
         "l10n/app_localizations_es/aboutTagline",
@@ -449,8 +449,8 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1798410555814956058,
-      "hash": "a1881989eec8b93d35cf712ffe202366120a3a2847425db53c0c3d415882ce52",
+      "mtime_ns": 1798421401249345988,
+      "hash": "39390bbc47ef6415b29389ca6845bc7e7c4cebb0dc31c2ea874ee7543ace7437",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
         "l10n/app_localizations_fr/aboutTagline",
@@ -1046,8 +1046,8 @@
     },
     "services/radio_bridge.dart": {
       "path": "services/radio_bridge.dart",
-      "mtime_ns": 1798051943033136339,
-      "hash": "a975b058439d2510560dfe324262c5303274dae2f18970a7c869fdb76c004f20",
+      "mtime_ns": 1798420412657029521,
+      "hash": "8e219e0d95e081dc395c0c3d6cf7e961d300383a70928b7d337974678db77a5c",
       "concept_ids": [
         "services/radio_bridge/RadioBridge",
         "services/radio_bridge/RadioBridgeException",
@@ -1094,6 +1094,7 @@
         "services/radio_bridge/resolvePythonExecutable",
         "services/radio_bridge/run",
         "services/radio_bridge/runWithRuntime",
+        "services/radio_bridge/saveImage",
         "services/radio_bridge/searchRepeaters",
         "services/radio_bridge/serialPortDetails",
         "services/radio_bridge/serialPorts",
@@ -1359,8 +1360,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1798410553187001646,
-      "hash": "b208d2ef63ec4d7774fc619ba34b34037b3a6b50b49e58e1d90c28ef832ec187",
+      "mtime_ns": 1798421398448169841,
+      "hash": "738917a75da2ad5c78d62392bfda823682d211e6f75988bf81cb9a27f7090be6",
       "concept_ids": [
         "main",
         "main/WindowCloseListener",
@@ -1568,6 +1569,8 @@
         "main/confirmFileSaveDoesNotWriteRadio",
         "main/saveCsv",
         "main/saveCsvNow",
+        "main/noteCsvLeavesOutZones",
+        "main/saveRadioFile",
         "main/confirmReplaceLibrary",
         "main/newLibrary",
         "main/useGmrsStarter",
@@ -1689,7 +1692,7 @@
       "type": "Module",
       "resource": "services/radio_bridge.dart",
       "render_hash": "stale",
-      "edge_hash": "133f5d540e13189e1aab0ece8350346abff7fb64f2447412f38e609a62bb2b4d",
+      "edge_hash": "2568a354ed65682f7459bb6ffcaf3a4994036feed9795389844c7e4562b4ea46",
       "enriched": false
     },
     "services/radio_bridge/RadioBridgeException": {
@@ -2329,7 +2332,7 @@
       "type": "Module",
       "resource": "main.dart",
       "render_hash": "stale",
-      "edge_hash": "6be2620a894ec00bf541400c3cb37d0f48ea37f4e3ebfba21938b87a04785d48",
+      "edge_hash": "f0c794bfc040df12285d5f98d71ea2831cf4fa78dbe6377e86bc2466f7a936b0",
       "enriched": false
     },
     "main/WindowStateManager": {
@@ -13123,7 +13126,31 @@
       "render_hash": "stale",
       "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
       "enriched": false
+    },
+    "services/radio_bridge/saveImage": {
+      "concept_id": "services/radio_bridge/saveImage",
+      "type": "Function",
+      "resource": "services/radio_bridge.dart",
+      "render_hash": "stale",
+      "edge_hash": "6833dfaf2aa53628ffbb361a89079471aa02a71f43c5a1916aedb0c89d6f478b",
+      "enriched": false
+    },
+    "main/noteCsvLeavesOutZones": {
+      "concept_id": "main/noteCsvLeavesOutZones",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
+    },
+    "main/saveRadioFile": {
+      "concept_id": "main/saveRadioFile",
+      "type": "Function",
+      "resource": "main.dart",
+      "render_hash": "stale",
+      "edge_hash": "0d6e4079e36703ebd37c00722f5891d28b0e2811dc114b129215123adcce3605",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-27T22:29:16Z"
+  "generated_at": "2026-12-28T01:30:01Z"
 }

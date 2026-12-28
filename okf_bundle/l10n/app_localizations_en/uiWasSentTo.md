@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations_en/uiWasSentTo
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiWasSentTo(Object p0, Object p1)
 ```
 
 ## Source
-Lines 1282–1282 in `l10n/app_localizations_en.dart`
+Lines 1296–1296 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

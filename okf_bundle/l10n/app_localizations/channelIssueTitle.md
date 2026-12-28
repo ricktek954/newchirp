@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations/channelIssueTitle
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{channel} — {name}'**
 
 ## Source
-Lines 4101–4101 in `l10n/app_localizations.dart`
+Lines 4125–4125 in `l10n/app_localizations.dart`
 
 ## Relationships
 

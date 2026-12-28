@@ -11,7 +11,7 @@ tags:
   - "domain:radio_bridge.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-24T21:44:28Z"
+timestamp: "2026-12-28T01:13:32Z"
 concept_id: services/radio_bridge/loadAssetBytes
 language: dart
 ---
@@ -31,7 +31,7 @@ Future_loadAssetBytes_loadAssetBytes
 Asset bytes, cached; falls back to reading the file from known install locations.
 
 ## Source
-Lines 1291–1291 in `services/radio_bridge.dart`
+Lines 1343–1343 in `services/radio_bridge.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations_es/uiFixedBankChannelRange
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiFixedBankChannelRange(String bank, int first, int last)
 ```
 
 ## Source
-Lines 1575–1575 in `l10n/app_localizations_es.dart`
+Lines 1590–1590 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

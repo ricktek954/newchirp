@@ -42,6 +42,7 @@
 - [_web_backup_key](web_backup_key.md)
 - [adopt_sandbox_serial_handle](adopt_sandbox_serial_handle.md) — Inside the Windows module sandbox, open the port from an inherited handle.
 - [alias_models](alias_models.md) — Rebadged radios CHIRP lists as aliases, mapped to their driver ID.
+- [apply_channel_edits](apply_channel_edits.md) — Put the app's channels, deletions, banks and zones into the image.
 - [apply_json](apply_json.md) — Apply a channel's JSON fields to a memory; return the locked fields.
 - [apply_mapping_payload](apply_mapping_payload.md) — Apply bank/zone names and memberships to an already loaded image.
 - [apply_setting_changes](apply_setting_changes.md)
@@ -110,6 +111,7 @@
 - [repeaterbook_tone](repeaterbook_tone.md)
 - [reported_model_choice](reported_model_choice.md) — Return (vendor, model) when a driver's ID check names a sibling model.
 - [resolve_us_zip_code](resolve_us_zip_code.md) — Resolve a US ZIP code to a representative latitude and longitude.
+- [save_image_copy](save_image_copy.md) — Save the loaded image plus the app's edits as a new radio file.
 - [search_repeaterbook](search_repeaterbook.md)
 - [serial_read_timeout](serial_read_timeout.md)
 - [set_memory_extra](set_memory_extra.md)

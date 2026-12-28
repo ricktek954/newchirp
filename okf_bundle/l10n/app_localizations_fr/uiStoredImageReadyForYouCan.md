@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations_fr/uiStoredImageReadyForYouCan
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiStoredImageReadyForYouCan(Object p0)
 ```
 
 ## Source
-Lines 1810–1810 in `l10n/app_localizations_fr.dart`
+Lines 1825–1825 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

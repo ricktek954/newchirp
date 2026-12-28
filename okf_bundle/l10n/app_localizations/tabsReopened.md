@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations/tabsReopened
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{count, plural, =1{Reopened 1 tab from your last session} other{Reopened {count} tabs from your last session}}. Read the radio again before writing.'**
 
 ## Source
-Lines 3963–3963 in `l10n/app_localizations.dart`
+Lines 3987–3987 in `l10n/app_localizations.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T22:29:13Z"
+timestamp: "2026-12-28T01:29:58Z"
 concept_id: main/shortenedName
 language: dart
 ---
@@ -30,7 +30,7 @@ String_shortenedName_shortenedName
 The shortened name when [_channelForRadio] cut it, otherwise null.
 
 ## Source
-Lines 11454–11454 in `main.dart`
+Lines 11596–11596 in `main.dart`
 
 ## Relationships
 

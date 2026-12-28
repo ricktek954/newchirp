@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations_es/uiIncludeTheRadioImage
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiIncludeTheRadioImage(Object p0)
 ```
 
 ## Source
-Lines 2405–2405 in `l10n/app_localizations_es.dart`
+Lines 2420–2420 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

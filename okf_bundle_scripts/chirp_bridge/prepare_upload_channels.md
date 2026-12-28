@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:56:07Z"
+timestamp: "2026-12-28T01:13:32Z"
 concept_id: chirp_bridge/prepare_upload_channels
 language: python
 ---
@@ -52,4 +52,4 @@ Lines 2573–2736 in `chirp_bridge.py`
 | calls | [memory_with_new_extras](/chirp_bridge/memory_with_new_extras.md) |
 | calls | [set_memory_with_extras](/chirp_bridge/set_memory_with_extras.md) |
 | calls | [channel_validation_message](/chirp_bridge/channel_validation_message.md) |
-| called_by | [main](/chirp_bridge/main.md) |
+| called_by | [apply_channel_edits](/chirp_bridge/apply_channel_edits.md) |

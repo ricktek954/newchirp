@@ -1,29 +1,29 @@
 ---
-description: 'Top-level OKF summary: 1371 concepts across 5 domains and 44 modules'
+description: 'Top-level OKF summary: 1374 concepts across 5 domains and 44 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-27T22:29:16Z'
+timestamp: '2026-12-28T01:30:01Z'
 title: okf_bundle — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle — Knowledge Summary
 
-> OKF v0.2 bundle | 1,371 concepts | 5 domains | 44 modules
+> OKF v0.2 bundle | 1,374 concepts | 5 domains | 44 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 1,201 |
+| Function | 1,204 |
 | Class | 115 |
 | Module | 44 |
 | Enum | 11 |
 
 | Language | Concepts |
 |----------|----------|
-| dart | 1,371 |
+| dart | 1,374 |
 
 ## Domain Map
 
@@ -37,9 +37,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 - [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (137 concepts)
 - [l10n/l10n](l10n/l10n/index.md) (1 concepts)
 
-### [main.dart](main.dart/index.md) — 318 concepts
+### [main.dart](main.dart/index.md) — 320 concepts
 
-- [main](main/index.md) (318 concepts)
+- [main](main/index.md) (320 concepts)
 
 ### [models](models/index.md) — 122 concepts
 
@@ -53,9 +53,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 - [models/channel_sort](models/channel_sort/index.md) (6 concepts)
 - *…and 2 more modules*
 
-### [services](services/index.md) — 304 concepts
+### [services](services/index.md) — 305 concepts
 
-- [services/radio_bridge](services/radio_bridge/index.md) (58 concepts)
+- [services/radio_bridge](services/radio_bridge/index.md) (59 concepts)
 - [services/module_sandbox](services/module_sandbox/index.md) (42 concepts)
 - [services/mygmrs_client](services/mygmrs_client/index.md) (22 concepts)
 - [services/chirp_csv](services/chirp_csv/index.md) (17 concepts)

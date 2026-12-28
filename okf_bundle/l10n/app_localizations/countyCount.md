@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-27T21:30:06Z"
+timestamp: "2026-12-28T01:13:33Z"
 concept_id: l10n/app_localizations/countyCount
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{count, plural, =1{1 county} other{{count} counties}}'**
 
 ## Source
-Lines 3843–3843 in `l10n/app_localizations.dart`
+Lines 3867–3867 in `l10n/app_localizations.dart`
 
 ## Relationships
 
