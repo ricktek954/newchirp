@@ -78,6 +78,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `youtube:reply-2026-12-26`
 - **2026-12-27** Baofeng DM-32UV (N2UGS firmware) (#w-20261227-9d14, new_driver, awaiting_user): Told the reporter N2UGS firmware is on the request list; asked for documentation
   Ref: `mail:179840832584.31633.7888147334552296458@newchirp.net`
+- **2026-12-27** Baofeng UV-5R Mini (Open UV-5R Mini firmware) (#w-20261227-2414, bug, fix_committed): Forum reply: full radio file save comes in the next desktop update; will post in the thread when it is out
+  Ref: `forum:topic-112-2026-12-27T20:34`
 - **2026-12-27** Icom IC-705 (#w-20261227-f6cb, new_driver, experimental): YouTube reply posted by the owner: IC-705 is in the Web Programmer now and comes to the desktop app in the next version; asked for a read report
   Ref: `youtube:reply-2026-12-27`
 - **2026-12-27** Icom IC-V3500 (#w-20261227-8b0f, new_driver, open): Told the reporter we will email if the IC-V3500 is added; asked whether they can test

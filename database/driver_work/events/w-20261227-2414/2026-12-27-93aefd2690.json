@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 01:35:42",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "artifact:sha256:0b034f8e2b91fec070e069c054c28420555448f57f7af19c00dd9954fbd8d038",
+  "item": "w-20261227-2414",
+  "occurred_at": "2026-12-27",
+  "summary": "Released in macOS 1.0.111; Windows and Linux pending"
+}

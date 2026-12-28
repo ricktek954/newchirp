@@ -1168,6 +1168,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `mailbox` 1775, 1807
 - **#w-20261227-16db release | released | normal:** macOS 1.0.110 published
   Universal signed, notarized and stapled DMG from 0530a5a1a: different-radio warning, bank/zone write fix, OpenGD77 refusal, old web backups open, RA89 graduated. 328 Flutter tests and 129 Python files pass; bundle check ok on both runtimes; SHA-256 e12d42726b8d8cc70a5ba4c222c53ea22b33bfe7811605d053785aded9cffb3f
+- **#w-20261227-aef9 release | released | normal:** macOS 1.0.111 published
+  Universal signed, notarized and stapled DMG from a5c3e2924: save a radio file with zones and settings; CSV saves say zones are left out. SHA-256 0b034f8e2b91fec070e069c054c28420555448f57f7af19c00dd9954fbd8d038
+  Source: `maintainer` 
 
 ### Linux arm64 (Raspberry Pi)
 

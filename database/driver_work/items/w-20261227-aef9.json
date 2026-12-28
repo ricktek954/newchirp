@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-28 01:35:43",
+  "kind": "release",
+  "manufacturer": "NewChirp",
+  "model": "Desktop app",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "maintainer",
+  "source_ref": "",
+  "status": "released",
+  "summary": "Universal signed, notarized and stapled DMG from a5c3e2924: save a radio file with zones and settings; CSV saves say zones are left out. SHA-256 0b034f8e2b91fec070e069c054c28420555448f57f7af19c00dd9954fbd8d038",
+  "title": "macOS 1.0.111 published",
+  "uid": "w-20261227-aef9"
+}
