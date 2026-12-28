@@ -32,7 +32,7 @@ Last updated: 2026-12-27
 | Retevis RT22 | `drivers/newchirp_retevis_rt22.py` | Stock CHIRP clone serial, 9600 | Any complete 8-byte ID accepted for the plain RT22, as Retevis's software does | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Retevis H777D (FRS) / H777D PMR | `drivers/newchirp_retevis_h777d.py` | UV-5R-style serial, 9600 8N1 with DTR/RTS, magic `50 BB FF 20 12 07 25` (Retevis CPS 0509) | 16 channels: tones, power, scan, BCL, PTT-ID, scramble, hop, 12-character names, 6.25 kHz steps; read hardware-confirmed (UID 1721) | The CPS frame list only (channel, settings and name rows, then `11 00`/`18 00` FF); offline-tested | Hidden (preserved) | Experimental; read hardware-confirmed, write pending |
 | Retevis RA87 | `drivers/newchirp_retevis_ra87.py` | Stock CHIRP clone serial, 9600, echoing cable | Download identifies by model byte 0x1F05 = A5 (OEM CPS rule) instead of two fixed 8-byte fingerprints | Stock CHIRP driver (already checks 0x1F05) | Stock CHIRP driver | Experimental compatibility override |
-| Baofeng UV-5R Mini | `drivers/newchirp_uv5r_mini.py`, `drivers/newchirp_uv5rm_plus.py` | Stock CHIRP UV-17Pro-family serial | CPS handshake (skip non-ACK bytes, resend up to five times); unanswered block requests resent up to five times (OEM CPS rules) | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
+| Baofeng UV-5R Mini | `drivers/newchirp_uv5r_mini.py`, `drivers/newchirp_uv5rm_plus.py` | Stock CHIRP UV-17Pro-family serial | CPS handshake (skip non-ACK bytes, resend up to five times); short `F` replies and unanswered or shifted blocks requested again up to five times (OEM CPS rules) | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Baofeng UV-5R family (`uv5r.py` radios with the settings block: UV-5R, BF-F8HP, UV-82, UV-5RX3 and others) | `drivers/newchirp_uv5r_aux_first.py` | Stock CHIRP UV-5R serial | Download reads the settings block 0x1EC0-0x1FFF right after the firmware-version read, then channels 0x0000-0x17FF; same blocks, block sizes and image layout as stock (a radio on the 50 BB FF 20 12 07 25 handshake refused the jump back to 0x1EC0 after the channels, INBOX:985; the UV-5RX CPS never makes that jump) | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override; offline-tested, not hardware-confirmed |
 | Baofeng UV-3R | `drivers/newchirp_uv3r_compat.py` | Stock CHIRP serial | Stock | Stock | Stock | Compatibility fix: after ten failed handshakes the real error is reported (stock raised a Python "cannot access local variable 'e'" error) |
 | Baofeng 5RX, UV-S9X3, BF-A58S and other `BaofengCommonHT` radios | `drivers/newchirp_baofeng_common_power.py` | Stock CHIRP serial | 5RX/UV-S9X3: power read from byte 14 bit 0 (set = Low), as the official Baofeng UV-5RX CPS 20231124 does (ZIP SHA-256 `4848128a68dcb0d2ddfa54c65ad43591718d8e9e3b62112691ff6cd60926590a`); other radios: an unrecognised value shows as High instead of failing the read (stock crashed logging a nonexistent `_mem.power`); a corrupt tone word (CTCSS not in the standard list, or a DCS index past the table, e.g. 5RX rxtone `0xFF30`) shows as no tone instead of failing the read | 5RX/UV-S9X3 write Low as 1 and High as 0 like the CPS (stock wrote Low as 2, which the CPS reads as High); a channel whose power or tones are not edited keeps its raw power and tone words | Stock CHIRP driver | Experimental compatibility override; CPS-derived, not hardware-confirmed |
@@ -1525,7 +1525,7 @@ Last updated: 2026-12-27
   `UV5RMini.download_function`. `UV-5G Mini` (a subclass) keeps the stock
   read.
 - Driver SHA-256:
-  `bc3014cf4509165cfe1dd4a10274ddc3bf2004cdebfc7260a5414b407785ba6c`
+  `241f80a303405a2201aeb001cfbd97dbb35ab43124908326729f549b82b8de89`
 - Field issue (ledger `w-20261122-e807`, INBOX:885/886): about 75 blocks read
   normally, then one block request got no reply and the read failed. A first
   attempt on another port got `P` (the handshake echoed), so that port was
@@ -1551,6 +1551,15 @@ Last updated: 2026-12-27
   says the plug is not fully in (or the radio is off) instead of
   "Unexpected response". This applies to every model in that module's
   `RETRY_MODELS` (UV-5RM Plus, UV-5RH, UV-32, UV-5R Mini).
+- Late reply bytes (2026-12-27, ledger `w-20261227-2eb5`, mailbox UIDs
+  1782/1787/1788): two macOS owners, after several good writes, got
+  `00 00 0e 06` for the code and 13 of 16 bytes for `F`, on every attempt.
+  The end of one `F` reply seems to arrive with the next command. CPS v1.0.7
+  keeps the bytes and resends `F` after 1 s, up to five times, and ignores
+  a block that does not start with 0x52. The Mini now does the same, clears
+  leftovers between steps, and after a slipped handshake must read one block
+  whole before any read or write continues; otherwise it stops with nothing
+  changed. Why the replies slip (radio, cable or macOS driver) is unknown.
 - Hardware validation: none.
 
 ### Yaesu VX-170 / VX-177

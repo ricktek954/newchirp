@@ -17,10 +17,11 @@ OEM evidence: Baofeng UV-5R Mini CPS v1.0.7
 ``BF-5RMini_CPS.exe``, ``KDH.Communication.Read``). The CPS sends
 ``52 <addr hi> <addr lo> 40``, waits for 68 bytes, and on a 1 s timer
 resends the same request up to five more times before failing
-(``timesOfRetry = 5``). Its address walk is 0x0000-0x803F, 0x9000-0x903F,
-0xA000-0xA1BF, the same as CHIRP's ``MEM_STARTS``/``MEM_SIZES``. Reads do
-not change the radio, so resending one is safe. The handshake and upload
-are unchanged.
+(``timesOfRetry = 5``). It ignores a reply that does not start
+with 0x52. Its address walk is 0x0000-0x803F, 0x9000-0x903F, 0xA000-0xA1BF,
+the same as CHIRP's ``MEM_STARTS``/``MEM_SIZES``. Reads do not change
+the radio, so resending one is safe. The upload is
+unchanged; the handshake retry is in ``newchirp_uv5rm_plus.py``.
 """
 
 import logging
@@ -41,7 +42,13 @@ def _read_block(radio, addr):
         radio.pipe.log("Sending request for 0x%04x" % addr)
         bfc._rawsend(radio, frame)
         try:
-            return bfc._rawrecv(radio, radio.BLOCK_SIZE + 4)
+            block = bfc._rawrecv(radio, radio.BLOCK_SIZE + 4)
+            if block[:1] != b"R":
+                # The CPS also ignores a reply without the 0x52 marker. A
+                # late byte would otherwise shift the whole block
+                # (ledger w-20261227-2eb5).
+                raise errors.RadioError("reply does not start with R")
+            return block
         except errors.RadioError as exc:
             if attempt == BLOCK_ATTEMPTS:
                 # Keep the stock text out of the message: the bridge's

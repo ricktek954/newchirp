@@ -5,7 +5,7 @@
   "files": {
     "l10n/app_localizations.dart": {
       "path": "l10n/app_localizations.dart",
-      "mtime_ns": 1798421401261267452,
+      "mtime_ns": 1798421487206550930,
       "hash": "b9f57f1e65fbd25ba9b3b10e7ae1bc310a4723ea47378fca1840672060940f38",
       "concept_ids": [
         "l10n/app_localizations/AppLocalizations",
@@ -155,7 +155,7 @@
     },
     "l10n/app_localizations_en.dart": {
       "path": "l10n/app_localizations_en.dart",
-      "mtime_ns": 1798421401220517198,
+      "mtime_ns": 1798421487159374783,
       "hash": "517878f30f6f6af267a8ff9578ff63e959a3d3fc97172ef9bbf226700223988b",
       "concept_ids": [
         "l10n/app_localizations_en/AppLocalizationsEn",
@@ -302,7 +302,7 @@
     },
     "l10n/app_localizations_es.dart": {
       "path": "l10n/app_localizations_es.dart",
-      "mtime_ns": 1798421401233164452,
+      "mtime_ns": 1798421487173350532,
       "hash": "73914b9e0c852da47afde7150b6046647cfe4bab642e133b6e26dbe67b32cc4d",
       "concept_ids": [
         "l10n/app_localizations_es/AppLocalizationsEs",
@@ -449,7 +449,7 @@
     },
     "l10n/app_localizations_fr.dart": {
       "path": "l10n/app_localizations_fr.dart",
-      "mtime_ns": 1798421401249345988,
+      "mtime_ns": 1798421487192578223,
       "hash": "39390bbc47ef6415b29389ca6845bc7e7c4cebb0dc31c2ea874ee7543ace7437",
       "concept_ids": [
         "l10n/app_localizations_fr/AppLocalizationsFr",
@@ -605,10 +605,10 @@
       "hash": "fa7c7c6ad4af59e3c4005631e97e55e5c13c2c6f3d5cbcb4fcdff7fe9e9f6ef8",
       "concept_ids": [
         "models/channel_image_baseline/ChannelImageBaseline",
+        "models/channel_image_baseline/ChannelImageMatch",
+        "models/channel_image_baseline/ChannelLibrarySnapshot",
         "models/channel_image_baseline/ChannelLibraryStatsCache",
-        "models/channel_image_baseline/channelImageMatch",
         "models/channel_image_baseline/channelImageStatusText",
-        "models/channel_image_baseline/channelLibrarySnapshot",
         "models/channel_image_baseline/channelLibraryWriteReady",
         "models/channel_image_baseline/channelListSignature",
         "models/channel_image_baseline/clearedLocationsAfterReplacement",
@@ -1360,8 +1360,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1798421398448169841,
-      "hash": "738917a75da2ad5c78d62392bfda823682d211e6f75988bf81cb9a27f7090be6",
+      "mtime_ns": 1798424195502606424,
+      "hash": "6faeb44dd4e0b87a8c99ec4f05e5eb1c277477efaf3832b1bb32c9d3012629a0",
       "concept_ids": [
         "main",
         "main/WindowCloseListener",
@@ -13152,5 +13152,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2026-12-28T01:30:01Z"
+  "generated_at": "2026-12-28T02:16:37Z"
 }

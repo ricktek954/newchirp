@@ -17,6 +17,7 @@ have shown the same startup mismatch.
 import time
 
 from chirp import errors
+from chirp.drivers import baofeng_common as bfc
 from chirp.drivers import baofeng_uv17Pro
 
 
@@ -190,6 +191,78 @@ def _scan_for_ack(radio, first, fingerprint):
     return bytes(seen)
 
 
+# UV-5R Mini, ledger w-20261227-2eb5 (mailbox UIDs 1782, 1787, 1788, macOS):
+# after several good writes the code was answered 00 00 0e 06 and F with 13
+# of 16 bytes, on every attempt for nine minutes and on both port names. Each
+# attempt adds up to the normal 1 + 16 bytes, so the end of one F reply seems
+# to arrive with the next command. NewChirp stopped at the short reply, which
+# left the same three bytes waiting for the next attempt. CPS v1.0.7
+# (Communication.HandShake) keeps the bytes it has, sends the command again
+# after 1 s up to five times, and skips anything before an ACK.
+def _drain(radio):
+    """Discard bytes until the line has been quiet for 50 ms."""
+    radio.pipe.timeout = 0.05
+    try:
+        for _ in range(20):
+            if not radio.pipe.read(256):
+                break
+    finally:
+        radio.pipe.timeout = bfc.STIMEOUT
+
+
+def _slipped_error():
+    return errors.RadioError(
+        "The UV-5R Mini answers, but parts of its replies arrive late or are "
+        "missing, so NewChirp stopped before reading or writing any channel. "
+        "Turn the radio off, unplug the cable from the computer and from the "
+        "radio, wait a few seconds, then connect both again, turn the radio "
+        "on and retry. The radio was not changed.")
+
+
+def _mini_query(radio, magic, length, slipped):
+    """Send a handshake command and collect its reply like the Mini CPS."""
+    fingerprint = bytes(radio._fingerprint)
+    data = b""
+    for attempt in range(1 + HANDSHAKE_RETRIES):
+        bfc._rawsend(radio, magic)
+        if length == 1:
+            data += radio.pipe.read(1)
+            if data and not slipped:
+                return data  # an ordinary session, as stock CHIRP reads it
+            if data and not data.endswith(fingerprint):
+                data = _scan_for_ack(radio, data, fingerprint)
+            done = data.endswith(fingerprint)
+        else:
+            data += radio.pipe.read(length - len(data))
+            done = len(data) >= length
+        if done:
+            if attempt or len(data) > length:
+                slipped.append(data)
+            if slipped:
+                _drain(radio)
+            return data[-length:]
+    if not data:
+        raise errors.RadioNoContactLikelyK1()
+    raise _slipped_error()
+
+
+def _check_block_alignment(radio):
+    """After a slipped handshake, prove one block arrives whole and alone.
+
+    Reading changes nothing. A write goes ahead only when this passes.
+    """
+    size = radio.BLOCK_SIZE + 4
+    bfc._rawsend(radio, radio._make_read_frame(0, radio.BLOCK_SIZE))
+    block = radio.pipe.read(size)
+    radio.pipe.timeout = 0.05
+    try:
+        extra = radio.pipe.read(256)
+    finally:
+        radio.pipe.timeout = bfc.STIMEOUT
+    if len(block) != size or block[:1] != b"R" or extra:
+        raise _slipped_error()
+
+
 def _do_ident(radio):
     if getattr(radio, "MODEL", "") not in RETRY_MODELS:
         return _ORIGINAL_DO_IDENT(radio)
@@ -202,10 +275,13 @@ def _do_ident(radio):
     garbled = []
     noise = []
     texts = []
+    slipped = []
     original_sendmagic = baofeng_uv17Pro._sendmagic
     fingerprint = bytes(radio._fingerprint)
 
     def recording_sendmagic(radio_, magic, response_len):
+        if radio_.MODEL == "UV-5R Mini" and magic not in radio_._idents:
+            return _mini_query(radio_, magic, response_len, slipped)
         reply = original_sendmagic(radio_, magic, response_len)
         replies.append(bytes(reply or b""))
         if (magic in radio_._idents and reply
@@ -213,6 +289,7 @@ def _do_ident(radio):
                 and len(fingerprint) == 1):
             seen = _scan_for_ack(radio_, reply, fingerprint)
             if seen.endswith(fingerprint):
+                slipped.append(seen)
                 return fingerprint
             if len(seen) >= ECHO_PREFIX and seen[:ECHO_PREFIX] == bytes(
                     magic[:ECHO_PREFIX]):
@@ -233,7 +310,10 @@ def _do_ident(radio):
     try:
         for attempt in range(HANDSHAKE_RETRIES):
             try:
-                return _ORIGINAL_DO_IDENT(radio)
+                result = _ORIGINAL_DO_IDENT(radio)
+                if slipped and radio.MODEL == "UV-5R Mini":
+                    _check_block_alignment(radio)
+                return result
             except errors.RadioNoResponse as exc:
                 last_error = exc
                 if radio.MODEL not in V2_MODELS or not any(

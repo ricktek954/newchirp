@@ -43,6 +43,9 @@ class FakeMiniSerial:
             if self.drops.get(addr, 0):
                 self.drops[addr] -= 1
                 return len(data)
+            if addr in getattr(self, "shift", ()):
+                self.shift.discard(addr)
+                self._rx.extend(b"\x00\x00\x0e")
             self._rx.extend(b"R" + data[1:4] + bytes([addr >> 8 & 0xFF]) * 64)
         return len(data)
 
@@ -95,6 +98,14 @@ class UV5RMiniDriverTest(unittest.TestCase):
 
         self.assertEqual(len(data), 0x8240)
         self.assertEqual(serial.requests.count(0x12C0), 3)
+
+    def test_shifted_block_is_requested_again(self):
+        serial = FakeMiniSerial()
+        serial.shift = {0x12C0}
+        data = self._download(serial)
+        self.assertEqual(serial.requests.count(0x12C0), 2)
+        self.assertEqual(data[0x12C0:0x1300], self._download(
+            FakeMiniSerial())[0x12C0:0x1300])
 
     def test_gives_up_after_the_cps_retry_limit_and_names_the_block(self):
         serial = FakeMiniSerial(drops={0x12C0: 99})

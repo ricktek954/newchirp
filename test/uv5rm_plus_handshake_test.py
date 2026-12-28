@@ -47,6 +47,55 @@ class _SequenceSerial:
         self.writes.append(bytes(data))
 
 
+class LateTailMini:
+    """UV-5R Mini whose F replies hold back ``late`` bytes.
+
+    The held bytes go out ahead of the next reply, which gives the traces in
+    mailbox UIDs 1782/1787/1788: 00 00 0e 06, then 13 of 16 bytes.
+    """
+
+    LIMITS = bytes.fromhex("01360174040005200220026003500390")[:13] + (
+        b"\x00\x00\x0e")
+
+    def __init__(self, late=3, held=b"", late_blocks=False):
+        self.late = late
+        self.late_blocks = late_blocks
+        self.held = held
+        self.rx = bytearray()
+        self.timeout = 1.5
+        self.writes = []
+
+    def write(self, data):
+        data = bytes(data)
+        self.writes.append(data)
+        keep = 0
+        if data == b"PROGRAMCOLORPROU":
+            reply = b"\x06"
+        elif data == b"F":
+            reply, keep = self.LIMITS, self.late
+        elif data == b"M":
+            reply = b"5RMINI  " + b"\x00" * 7
+        elif data[:4] == b"SEND":
+            reply = b"\x06"
+        elif data[:1] == b"R":
+            reply = data + b"\xff" * 64
+            keep = self.late if self.late_blocks else 0
+        else:
+            reply = b"\x06"
+        out = self.held + reply
+        self.held = out[len(out) - keep:] if keep else b""
+        self.rx += out[:len(out) - keep]
+        return len(data)
+
+    def read(self, size=1):
+        out = bytes(self.rx[:size])
+        del self.rx[:size]
+        return out
+
+    def log(self, _message):
+        pass
+
+
 class UV5RMPlusHandshakeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -126,8 +175,8 @@ class UV5RMPlusHandshakeTest(unittest.TestCase):
         # The CPS keeps reading after a non-ACK byte and accepts a later ACK.
         radio = self.radio_module.UV5RMini(None)
         replies = [b"\x40", b"\x06"] + [
-            b"\x00" * length for _magic, length in radio._magics
-        ]
+            b"\x06" * length for _magic, length in radio._magics
+        ] + [b"R\x00\x00\x40" + b"\xff" * 64]
         serial = _SequenceSerial(replies)
         radio = self.radio_module.UV5RMini(serial)
 
@@ -136,15 +185,72 @@ class UV5RMPlusHandshakeTest(unittest.TestCase):
 
         sleep.assert_not_called()
         self.assertEqual(serial.writes[0], b"PROGRAMCOLORPROU")
-        self.assertEqual(len(serial.writes), 1 + len(radio._magics))
+        # Code, queries, then one block read to prove replies line up.
+        self.assertEqual(len(serial.writes), 2 + len(radio._magics))
+
+    def test_mini_late_reply_tail_recovers(self):
+        """w-20261227-2eb5: 00 00 0e 06, then 13 of 16 bytes, every time."""
+        for held in (b"", b"\x00\x00\x0e"):
+            serial = LateTailMini(held=held)
+            radio = self.radio_module.UV5RMini(serial)
+            with mock.patch.object(self.compat.time, "sleep"):
+                self.assertTrue(self.radio_module._do_ident(radio))
+            self.assertEqual(serial.writes.count(b"F"), 2)
+            # Nothing stale is left for the first channel block, and only
+            # queries were sent.
+            self.assertEqual(bytes(serial.rx) + serial.held, b"")
+            self.assertFalse([w for w in serial.writes if w[:1] == b"W"])
+
+    def test_mini_reads_and_writes_fully_after_a_late_tail(self):
+        from chirp import memmap
+
+        serial = LateTailMini(held=b"\x00\x00\x0e")
+        radio = self.radio_module.UV5RMini(serial)
+        radio.status_fn = lambda _status: None
+        with mock.patch.object(self.compat.time, "sleep"):
+            data = radio.download_function()
+        self.assertEqual(data, b"\xff" * radio.MEM_TOTAL)
+
+        serial = LateTailMini(held=b"\x00\x00\x0e")
+        radio = self.radio_module.UV5RMini(serial)
+        radio.status_fn = lambda _status: None
+        radio._mmap = memmap.MemoryMapBytes(data)
+        with mock.patch.object(self.compat.time, "sleep"):
+            radio.upload_function()
+        written = [w for w in serial.writes if w[:1] == b"W"]
+        self.assertEqual(len(written), radio.MEM_TOTAL // radio.BLOCK_SIZE)
+
+    def test_mini_late_tail_matches_the_reported_trace(self):
+        serial = LateTailMini(held=b"\x00\x00\x0e")
+        serial.write(b"PROGRAMCOLORPROU")
+        self.assertEqual(serial.read(256), b"\x00\x00\x0e\x06")
+        serial.write(b"F")
+        self.assertEqual(len(serial.read(16)), 13)
+
+    def test_mini_with_late_blocks_is_refused_before_any_write(self):
+        serial = LateTailMini(late_blocks=True)
+        radio = self.radio_module.UV5RMini(serial)
+        with mock.patch.object(self.compat.time, "sleep"):
+            with self.assertRaisesRegex(Exception, "arrive late") as raised:
+                self.radio_module._do_ident(radio)
+        self.assertFalse([w for w in serial.writes if w[:1] == b"W"])
+        message = self.bridge.bridge_error_message(
+            raised.exception, command="upload", model="Baofeng_UV-5R_Mini")
+        self.assertIn("The radio was not changed", message)
+
+    def test_mini_normal_handshake_sends_each_command_once(self):
+        serial = LateTailMini(late=0)
+        radio = self.radio_module.UV5RMini(serial)
+        self.assertTrue(self.radio_module._do_ident(radio))
+        self.assertEqual(len(serial.writes), 4)
 
     def test_mini_echo_followed_by_ack_reads(self):
         """2026-11-24 INBOX:948/950: PROGRAMCOLORPROU answered "P"."""
         radio = self.radio_module.UV5RMini(None)
         magic = radio._idents[0]
         replies = [bytes((b,)) for b in magic] + [b"\x06"] + [
-            b"\x00" * length for _magic, length in radio._magics
-        ]
+            b"\x06" * length for _magic, length in radio._magics
+        ] + [b"R\x00\x00\x40" + b"\xff" * 64]
         serial = _SequenceSerial(replies)
         radio = self.radio_module.UV5RMini(serial)
 

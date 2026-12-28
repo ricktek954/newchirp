@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 02:05:33",
+  "details": "",
+  "event_type": "note",
+  "external_ref": "mailbox:INBOX:1813",
+  "item": "w-20261227-2eb5",
+  "occurred_at": "2026-12-27",
+  "summary": "Possibly related: another Mini owner says the radio stopped answering after a write (UID 1813). That trace is silence, not late bytes, so this fix does not cover it."
+}

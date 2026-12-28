@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 02:05:33",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "",
+  "item": "w-20261227-2eb5",
+  "occurred_at": "2026-12-27",
+  "summary": "Not committed yet: stock UV-5R Mini resends a short F, drains leftovers, proves one whole block before continuing, and rejects shifted blocks. Offline only: simulated fault reads and writes fully, late blocks are refused before any write, normal handshake unchanged; 129 Python files pass."
+}

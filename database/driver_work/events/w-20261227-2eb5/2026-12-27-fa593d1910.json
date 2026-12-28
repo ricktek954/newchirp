@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 02:05:32",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:f96977b15bd9859fc53d0fe432ea48d4c4994074de73555ce8615d3d9e38f607",
+  "item": "w-20261227-2eb5",
+  "occurred_at": "2026-12-27",
+  "summary": "UID 1788 shows 11 identical attempts over nine minutes, reads and writes, on cu. and tty. ports. 4+13 bytes equals the normal 1+16, so the last 3 bytes of each F reply seem to arrive with the next command; NewChirp stopped at the short reply each time. Mini CPS v1.0.7 HandShake keeps the bytes and resends F every 1 s up to 5 times; Read ignores blocks without 0x52. Root cause of the slip (radio, cable, macOS driver) not known."
+}
