@@ -873,6 +873,20 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.112` is uploaded from source commit `6ef48738e` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.111: the Baofeng UV-5R Mini driver recovers when the
+  radio's reply bytes arrive late, and stops before changing anything if it
+  cannot (`w-20261227-2eb5`). Offline evidence only; not confirmed on a
+  radio. Verification: analyzer clean; 330 Flutter tests and all 129 Python
+  test files passed; embedded `1.0.112` / `112`; `check_bundle_drivers.py -B`
+  ok on arm64 and x64 (106 NewChirp IDs, 77 vendors, 695 models); Gatekeeper
+  accepted the DMG; notarization `5676de3a-5e9b-4163-b28e-2ffc13014090`;
+  local, server and public SHA-256
+  `39777f6b0d405ce14e675040eb33f4dbcee64b381193bb653b85dbc8de5f1e8f`.
+  A signed but un-notarized build of the same version was public for about
+  ten seconds on 2026-12-27 and was pulled; the server log shows no outside
+  download. Windows and Linux are at `1.0.111` without this fix.
 - macOS `1.0.111` is uploaded from source commit `a5c3e2924` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.110: the Save menu can save a radio file (.img) with
@@ -3428,8 +3442,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.111+111` (macOS `1.0.111`; Windows
-  `1.0.110`; Linux `1.0.110`)
+- Checked-out source version: `1.0.112+112` (macOS `1.0.112`; Windows
+  `1.0.111`; Linux `1.0.111`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`

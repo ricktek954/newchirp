@@ -1171,6 +1171,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-aef9 release | released | normal:** macOS 1.0.111 published
   Universal signed, notarized and stapled DMG from a5c3e2924: save a radio file with zones and settings; CSV saves say zones are left out. SHA-256 0b034f8e2b91fec070e069c054c28420555448f57f7af19c00dd9954fbd8d038
   Source: `maintainer` 
+- **#w-20261228-9390 release | released | normal:** macOS 1.0.112 published
+  Universal signed, notarized and stapled DMG from 6ef48738e: UV-5R Mini recovers when reply bytes arrive late (not hardware-confirmed). SHA-256 39777f6b0d405ce14e675040eb33f4dbcee64b381193bb653b85dbc8de5f1e8f
+  Source: `maintainer` 
 
 ### Linux arm64 (Raspberry Pi)
 
