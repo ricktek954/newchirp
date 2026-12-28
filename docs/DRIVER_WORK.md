@@ -414,7 +414,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-32 (WaveX firmware)
 
-- **#w-20261217-1743 new_driver | fix_committed | normal:** Baofeng UV-32 (WaveX firmware)
+- **#w-20261217-1743 new_driver | pending_validation | normal:** Baofeng UV-32 (WaveX firmware)
   Source: `email` Sent:1023
 
 ### UV-3R
@@ -1881,7 +1881,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261224-26e3 bug | awaiting_user | normal:** Ferrite 0.9.17: no answer to wake bytes or HELLO (1.0.99, COM3)
   UID 1686: 03, 00 and HELLO unanswered. Ferrite docs: Cable port must be Auto/Link (MENU 0 9 2 3), KISS on cable or a speaker mic silences the cable.
   Source: `email` INBOX:1686
-- **#w-20261228-ea45 bug | fix_committed | normal:** File from another program refused as 'saved by an older NewChirp'
+- **#w-20261228-ea45 bug | awaiting_user | normal:** File from another program refused as 'saved by an older NewChirp'
   Windows 1.0.112: 0x8180-byte CHIRP-format file, never a NewChirp layout, opened as the stock model on a radio reported earlier (UID 1784) to run Ferrite. Settings bytes at 0x7800 shown as channels above 960.
   Source: `email` mailbox:1851,1853
 - **#w-20261120-36d6 enhancement | released | normal:** Stock-firmware RT-950 Pro over Bluetooth

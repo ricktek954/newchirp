@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 12:13:29",
+  "details": "",
+  "event_type": "status_change",
+  "external_ref": "",
+  "item": "w-20261217-1743",
+  "occurred_at": "2026-12-28",
+  "summary": "Status changed from fix_committed to pending_validation"
+}

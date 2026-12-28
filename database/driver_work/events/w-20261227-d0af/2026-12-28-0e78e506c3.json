@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 12:13:32",
+  "details": "",
+  "event_type": "promise",
+  "external_ref": "mail:179845994391.47881.122421571984684012@newchirp.net",
+  "item": "w-20261227-d0af",
+  "occurred_at": "2026-12-28",
+  "summary": "Will email the V2 owner when the Windows build with the new write path is ready; read only until then"
+}

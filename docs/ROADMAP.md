@@ -98,8 +98,10 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179840406552.99073.6989907339254469043@newchirp.net`
 - **2026-12-28** Baofeng 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2 (#w-20261228-01c9, enhancement, pending_validation): Told the forum requester middle power will be in the next desktop update; asked for a one-channel test
   Ref: `forum:topic-117-2026-12-28`
-- **2026-12-28** Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, new_driver, fix_committed): Told a WaveX 9.4 owner support is planned and we will email when it is ready
-  Ref: `mail:179845227707.71594.2172673563403831398@newchirp.net`
+- **2026-12-28** Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, new_driver, pending_validation): Said WaveX 9.4 will be in the next Windows update
+  Ref: `mail:179845993860.47881.14236505276952087077@newchirp.net`
+- **2026-12-28** Baofeng UV-9R Pro (#w-20261227-d0af, bug, fix_committed): Will email the V2 owner when the Windows build with the new write path is ready; read only until then
+  Ref: `mail:179845994391.47881.122421571984684012@newchirp.net`
 - **2026-12-28** NewChirp Port detection (#w-20261228-660b, enhancement, open): Told the owner the names will be used to help pick the USB cable
   Ref: `mail:179845225333.71594.529707114007903584@newchirp.net`
 - **2026-12-28** NewChirp Repeater search (#w-20261228-d7af, enhancement, open): Told the reporter filling blank slots and a free-slot count is on the list
@@ -108,8 +110,12 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `forum:topic-104-2026-12-28`
 - **2026-12-28** Radioddity GM-30 Pro (#w-20261228-b9c7, bug, fix_committed): Told the owner the 'Unexpected response' message will be made clearer; asked to reseat the plug
   Ref: `mail:179845227977.71594.9079202882681572512@newchirp.net`
+- **2026-12-28** Wouxun KG-Q10G (#w-20261227-2fdc, new_driver, open): Asked the second KG-Q10G owner for a read with the KG-Q10H model; a proper entry can follow if it looks right
+  Ref: `mail:179845995192.47881.3719586820991031105@newchirp.net`
 - **2026-12-28** Zastone D500 (#w-20261224-f8b1, new_driver, released): Told the owner we will work on D500 writing next (no date); asked for a clean reinstall of the latest Windows version
   Ref: `mail:179845224546.71594.17190259378448977427@newchirp.net`
+- **2026-12-28** Zastone D500 (#w-20261224-f8b1, new_driver, released): Will email the D500 owner when a version can write (no date)
+  Ref: `mail:179845994929.47881.15405886916972939824@newchirp.net`
 
 ## Requested radios and features
 
@@ -178,7 +184,7 @@ close it with `--type promise_kept` (done, user told) or
 - Baofeng DM-32UV (WaveX firmware) (#w-20261226-a806, experimental, normal): Baofeng DM-32UV (WaveX firmware)
 - Baofeng K67 Pro (#68, experimental, high): CPS-derived read-only driver and Web Programmer profile
 - Baofeng UV-25 Plus (#w-20261218-7e5d, experimental, normal): UV-25 Plus read as UV-25: PROGRAMBFNORMALU answered 00
-- Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, fix_committed, normal): Baofeng UV-32 (WaveX firmware)
+- Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, pending_validation, normal): Baofeng UV-32 (WaveX firmware)
 - Hiroyasu CQ7373 (#w-20261217-92f0, fix_committed, normal): Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
 - Hiroyasu IC-980Pro (#w-20261217-5d38, fix_committed, normal): Hiroyasu IC-980Pro (uses the Abbree AR-8118 software)
 - Icom IC-705 (#w-20261227-f6cb, experimental, normal): Icom IC-705 support over CI-V
