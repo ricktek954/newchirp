@@ -478,7 +478,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261218-00a3 bug | released | normal:** Fragment then all-00 handshake replies shown as 'Unexpected response'
   Firmware v0.05 / HW v1.7, FTDI cable, macOS 1.0.97: each PROGRAMCOLORPROU drew a 16-byte fragment then only 00 (line held low). Connection problem; message now explains plug/power. Mini CPS v1.0.7 unchanged.
   Source: `mail` mailbox UID 1563
-- **#w-20261227-2eb5 bug | fix_committed | high:** macOS: handshake answered 00 00 0e 06, then 13 of 16 bytes, after earlier writes worked
+- **#w-20261227-2eb5 bug | awaiting_user | high:** macOS: handshake answered 00 00 0e 06, then 13 of 16 bytes, after earlier writes worked
   Two owners (1.0.105, 1.0.106; CH340-style usbserial ports) got the identical reply. 3 extra bytes before the ack plus 13 after make 16, which suggests the last 3 bytes of an earlier reply stay queued; not confirmed. Asked for a power cycle and replug.
   Source: `email` mailbox UID 1782, 1787, 1788
 
