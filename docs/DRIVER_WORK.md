@@ -151,7 +151,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#84 bug | fix_committed | high:** Upload receives one-byte response after successful read
   NewChirp 1.0.57 read 21 channels from the radio, then the unchanged upload stopped on two 16-byte commands with incomplete one-byte responses.
   Source: `email` INBOX:718
-- **#w-20261228-01c9 enhancement | pending_validation | normal:** Middle transmit power
+- **#w-20261228-01c9 enhancement | released | normal:** Middle transmit power
   Forum request. The radio has Low, Middle and High; Baofeng's CPS shows two. NewChirp also turned a stored Middle into Low on edit.
   Source: `forum` forum:UV-5RH PRO Transmit Power 2026-12-27
 - **#27 maintenance | experimental | normal:** Current driver status
@@ -821,7 +821,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-91/92AD
 
-- **#w-20261228-b4f4 bug | fix_committed | high:** Every read stops: Unknown attribute mode in arrayDataElement
+- **#w-20261228-b4f4 bug | awaiting_user | high:** Every read stops: Unknown attribute mode in arrayDataElement
   CHIRP's ic9x_ll.py memory format ends in 'mem[1]', which bitwise now returns as an array, so get_memory always fails; set_memory silently leaves its template frame unchanged. Reproduced offline on the pinned CHIRP; changing it to 'mem' makes FM and DV memories round trip in both bands. Fix not written into NewChirp yet. Upstream master has the same line.
   Source: `email` mailbox:1872
 

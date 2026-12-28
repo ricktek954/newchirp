@@ -90,12 +90,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179840406552.99073.6989907339254469043@newchirp.net`
 - **2026-12-28** Alinco DJ-W70T (#w-20261228-a95c, new_driver, open): Told the owner the DJ-W70T is on the list and we will look into it; asked about a cable and testing
   Ref: `mail:179849151572.12670.17558572316362843320@newchirp.net`
-- **2026-12-28** Baofeng 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2 (#w-20261228-01c9, enhancement, pending_validation): Told the forum requester middle power will be in the next desktop update; asked for a one-channel test
-  Ref: `forum:topic-117-2026-12-28`
 - **2026-12-28** Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, new_driver, pending_validation): Said WaveX 9.4 will be in the next Windows update
   Ref: `mail:179845993860.47881.14236505276952087077@newchirp.net`
-- **2026-12-28** Icom IC-91/92AD (#w-20261228-b4f4, bug, fix_committed): Told the IC-92AD owner the read fix is coming and that we will email when it is ready
-  Ref: `mail:179849151036.12670.11378147383279713366@newchirp.net`
 - **2026-12-28** Icom IC-V3500 (#w-20261227-8b0f, new_driver, awaiting_user): Told the owner the desktop app gets the IC-V3500 in its next update, and that their file will be checked before they write
   Ref: `mail:179846681365.1006.9911185999767492431@newchirp.net`
 - **2026-12-28** NewChirp Port detection (#w-20261228-660b, enhancement, open): Told the owner the names will be used to help pick the USB cable
@@ -120,7 +116,6 @@ close it with `--type promise_kept` (done, user told) or
 ### Features and enhancements
 
 - Abbree AR8118 (#w-20261223-cf1f, pending_validation, normal): AR-8118 radio settings page
-- Baofeng 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2 (#w-20261228-01c9, pending_validation, normal): Middle transmit power
 - Baofeng BF-F8HP-PRO (#w-20261216-d04a, fix_committed, normal): Import RadioReference.com frequency CSV
 - BTECH UV-PRO (#w-20261214-36a3, open, low): Edit channel-group names; read/write every group in one operation
 - BTECH UV-PRO (#w-20261217-7026, open, normal): Copy channels from Frequency Reference lists into a channel group
