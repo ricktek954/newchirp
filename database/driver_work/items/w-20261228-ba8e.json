@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-28 20:57:06",
+  "kind": "bug",
+  "manufacturer": "Quansheng",
+  "model": "UV-K5",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:1882",
+  "status": "fix_committed",
+  "summary": "Radio reports 7.00.16. Stock UV-K1 accepts only 7.03.x; stock UV-K5 accepts 7.00.x. The hint should name the UV-K5 for firmware it accepts.",
+  "title": "F4HWN profile points stock 7.00.x firmware to the UV-K1 model",
+  "uid": "w-20261228-ba8e"
+}

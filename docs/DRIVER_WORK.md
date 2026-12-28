@@ -40,6 +40,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ## Alinco
 
+### DJ-W70T
+
+- **#w-20261228-a95c new_driver | open | normal:** DJ-W70T support
+  Owner request. Not in CHIRP or NewChirp. No programming software located yet.
+  Source: `email` mailbox:1878
+
 ### DR-735
 
 - **#94 bug | pending_validation | high:** DR-735T read fails after about one second on MX Linux
@@ -496,6 +502,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-2eb5 bug | awaiting_user | high:** macOS: handshake answered 00 00 0e 06, then 13 of 16 bytes, after earlier writes worked
   Two owners (1.0.105, 1.0.106; CH340-style usbserial ports) got the identical reply. 3 extra bytes before the ack plus 13 after make 16, which suggests the last 3 bytes of an earlier reply stay queued; not confirmed. Asked for a power cycle and replug.
   Source: `email` mailbox UID 1782, 1787, 1788
+- **#w-20261228-c14a bug | awaiting_user | normal:** One of two identical radios silent since a write
+  PROGRAMCOLOR unanswered on COM6 on 1.0.99 and 1.0.113, after battery removal, resets and two cables; the owner's second radio worked.
+  Source: `email` mailbox:1887
 
 ### UV-5R Mini (Open UV-5R Mini firmware)
 
@@ -809,6 +818,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261221-5356 bug | closed | normal:** CI-V replies mixed up: echo-only probes, short/long 1A 00 replies, None mode and index errors
   Windows 1.0.99 COM6 (CP210x), firmware 1.45. Three reads failed three different ways within seconds; likely CI-V Transceive or another program on the bus. Stock CHIRP icomciv driver.
   Source: `email` mailbox:UID 1611
+
+### IC-91/92AD
+
+- **#w-20261228-b4f4 bug | fix_committed | high:** Every read stops: Unknown attribute mode in arrayDataElement
+  CHIRP's ic9x_ll.py memory format ends in 'mem[1]', which bitwise now returns as an array, so get_memory always fails; set_memory silently leaves its template frame unchanged. Reproduced offline on the pinned CHIRP; changing it to 'mem' makes FM and DV memories round trip in both bands. Fix not written into NewChirp yet. Upstream master has the same line.
+  Source: `email` mailbox:1872
 
 ### IC-910
 
@@ -1622,6 +1637,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Transport: UV-K5 framed serial, 38400 8N1. Read: 1,024 channels + 14 VFOs, offline-tested. Write: Program/configuration region only, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:43
 
+### UV-K1 / UV-K5 V3 (F4HWN 8.0)
+
+- **#w-20261228-3e45 enhancement | open | normal:** F4HWN 8.0.0 profile for the UV-K1 / UV-K5 V3
+  Built-in profile accepts 6.3.x and 7.0.x only. An owner sent the K1/K5 V3 v8.0.0 CHIRP module earlier (mailbox UID 1682).
+  Source: `email` mailbox:1885
+
 ### UV-K10 Pro
 
 - **#w-20261221-794e bug | fix_committed | normal:** PMR 446.05625 MHz refused: 'Unable to find a supported tuning step'
@@ -1644,6 +1665,15 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261214-9b34 bug | awaiting_user | normal:** Linux 1.0.95: /dev/ttyUSB0 permission denied or in use
   Ubuntu 20.04 kernel 5.4; model Quansheng_UV-K5_unsupported; dialout/ModemManager/brltty.
   Source: `email` mailbox:UID 1464
+- **#w-20261228-ba8e bug | fix_committed | normal:** F4HWN profile points stock 7.00.x firmware to the UV-K1 model
+  Radio reports 7.00.16. Stock UV-K1 accepts only 7.03.x; stock UV-K5 accepts 7.00.x. The hint should name the UV-K5 for firmware it accepts.
+  Source: `email` mailbox:1882
+
+### UV-K5 (egzumer)
+
+- **#w-20261228-7d4f bug | awaiting_user | normal:** No reply on COM3; COM5 and COM6 could not be opened
+  Windows 1.0.113, first connection. Five hellos got 0 bytes on COM3, each taking about 21 s; probably not the cable's port.
+  Source: `email` mailbox:1875
 
 ### UV-K5 (F4HWN 4.x)
 
@@ -2323,7 +2353,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### KG-Q10G
 
-- **#w-20261227-2fdc new_driver | awaiting_user | normal:** KG-Q10G support
+- **#w-20261227-2fdc new_driver | hardware_tested | normal:** KG-Q10G support
   Owner offers to test. The KG-Q10H driver accepts the KG-Q10G identity but limits transmit to amateur bands. Ask for a read image first.
   Source: `email` mailbox UID 1749
 

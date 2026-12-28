@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 20:57:06",
+  "details": "Radio reports 7.00.16. Stock UV-K1 accepts only 7.03.x; stock UV-K5 accepts 7.00.x. The hint should name the UV-K5 for firmware it accepts.",
+  "event_type": "created",
+  "external_ref": "mailbox:1882",
+  "item": "w-20261228-ba8e",
+  "occurred_at": "2026-12-28",
+  "summary": "F4HWN profile points stock 7.00.x firmware to the UV-K1 model"
+}

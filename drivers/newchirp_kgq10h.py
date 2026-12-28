@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 
-"""Wouxun KG-Q10H and KG-Q10G experimental clone drivers.
+"""Wouxun KG-Q10H (experimental) and KG-Q10G clone drivers.
 
 The transport and memory layout were recovered from Wouxun's official
 KG-Q10H Programming Software V2.02.02 (20231115) and KG-Q10G Programming
@@ -1094,3 +1094,15 @@ class KGQ10GRadio(KGQ10HRadio):
     @classmethod
     def _limited(cls, tx_hz):
         return tx_hz in GMRS_LOW
+
+    @classmethod
+    def get_prompts(cls):
+        # An owner confirmed a read and a channel write that survived a
+        # power cycle on 2026-12-28 (mailbox UID 1871).
+        prompts = super().get_prompts()
+        prompts.experimental = None
+        prompts.info += (
+            " Save an unedited backup before writing. Editing the radio's "
+            "settings has not been tried on a real KG-Q10G yet."
+        )
+        return prompts

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-28 20:57:07",
+  "kind": "enhancement",
+  "manufacturer": "Quansheng",
+  "model": "UV-K1 / UV-K5 V3 (F4HWN 8.0)",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:1885",
+  "status": "open",
+  "summary": "Built-in profile accepts 6.3.x and 7.0.x only. An owner sent the K1/K5 V3 v8.0.0 CHIRP module earlier (mailbox UID 1682).",
+  "title": "F4HWN 8.0.0 profile for the UV-K1 / UV-K5 V3",
+  "uid": "w-20261228-3e45"
+}

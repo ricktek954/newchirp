@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 21:03:06",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "test/uvk5_driver_test.py",
+  "item": "w-20261228-ba8e",
+  "occurred_at": "2026-12-28",
+  "summary": "The F4HWN profile names the UV-K5 for factory firmware that model accepts; 7.03.x still points to the UV-K1"
+}

@@ -305,6 +305,10 @@ def _f4hwn_require_firmware(firmware):
                 "version's memory layout is not supported yet. Do not use the "
                 "stock UV-K1 model with F4HWN firmware."
             )
+        elif uvk5.UVK5Radio.k5_approve_firmware(reported):
+            # Quansheng firmware 7.00.x and older uses the original UV-K5
+            # layout; only 7.03.x is the UV-K1's (mailbox UID 1882).
+            hint = "Select \"Quansheng UV-K5\" for this firmware."
         else:
             hint = (
                 "Select the stock UV-K1 model for Quansheng firmware 7.03.x."

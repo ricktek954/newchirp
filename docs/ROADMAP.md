@@ -88,22 +88,30 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `youtube:kg905g-reply-2026-12-27`
 - **2026-12-27** Yaesu VX-8R (#w-20261227-cf93, bug, awaiting_user): Told reporter the corrected jack instructions will be in the next version
   Ref: `mail:179840406552.99073.6989907339254469043@newchirp.net`
+- **2026-12-28** Alinco DJ-W70T (#w-20261228-a95c, new_driver, open): Told the owner the DJ-W70T is on the list and we will look into it; asked about a cable and testing
+  Ref: `mail:179849151572.12670.17558572316362843320@newchirp.net`
 - **2026-12-28** Baofeng 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2 (#w-20261228-01c9, enhancement, pending_validation): Told the forum requester middle power will be in the next desktop update; asked for a one-channel test
   Ref: `forum:topic-117-2026-12-28`
 - **2026-12-28** Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, new_driver, pending_validation): Said WaveX 9.4 will be in the next Windows update
   Ref: `mail:179845993860.47881.14236505276952087077@newchirp.net`
+- **2026-12-28** Icom IC-91/92AD (#w-20261228-b4f4, bug, fix_committed): Told the IC-92AD owner the read fix is coming and that we will email when it is ready
+  Ref: `mail:179849151036.12670.11378147383279713366@newchirp.net`
 - **2026-12-28** Icom IC-V3500 (#w-20261227-8b0f, new_driver, awaiting_user): Told the owner the desktop app gets the IC-V3500 in its next update, and that their file will be checked before they write
   Ref: `mail:179846681365.1006.9911185999767492431@newchirp.net`
 - **2026-12-28** NewChirp Port detection (#w-20261228-660b, enhancement, open): Told the owner the names will be used to help pick the USB cable
   Ref: `mail:179845225333.71594.529707114007903584@newchirp.net`
 - **2026-12-28** NewChirp Repeater search (#w-20261228-d7af, enhancement, open): Told the reporter filling blank slots and a free-slot count is on the list
   Ref: `mail:179845224809.71594.11061005223916742718@newchirp.net`
+- **2026-12-28** NewChirp Windows desktop (#w-20261225-79d2, bug, investigating): Told the F4HWN 8 owner we will email when module loading works on Windows
+  Ref: `mail:179849152108.12670.14830721336684922887@newchirp.net`
 - **2026-12-28** NewChirp Windows installer (#w-20261228-9188, enhancement, open): Told the owner we will look into SignPath and Microsoft's false-positive form
   Ref: `mail:179846772947.6994.17825419791986895028@newchirp.net`
 - **2026-12-28** QYT KT-780 Plus (#w-20261228-c30f, bug, released): Asked for VHF and UHF backups; said we can start looking at writing to the KT-780 Plus once we have both
   Ref: `forum:topic-104-2026-12-28`
 - **2026-12-28** Radioddity GM-30 Pro (#w-20261228-b9c7, bug, fix_committed): Told the owner the 'Unexpected response' message will be made clearer; asked to reseat the plug
   Ref: `mail:179845227977.71594.9079202882681572512@newchirp.net`
+- **2026-12-28** Wouxun KG-Q10G (#w-20261227-2fdc, new_driver, hardware_tested): Told the owner the desktop app gets the KG-Q10G in its next update
+  Ref: `mail:179849150772.12670.16564209222948671914@newchirp.net`
 - **2026-12-28** Zastone D500 (#w-20261224-f8b1, new_driver, hardware_tested): Told the D500 owner the Windows app gets channel writing in a later update (no date)
   Ref: `mail:179846135281.60373.822183924012542315@newchirp.net`
 
@@ -151,6 +159,7 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Windows desktop (#w-20261223-3931, awaiting_user, normal): Load CHIRP modules on Windows inside an AppContainer sandbox
 - NewChirp Windows installer (#w-20261228-9188, open, normal): Installer is unsigned; Defender/SmartScreen blocks it by default
 - Pxton PX-999S (#w-20261201-7003, experimental, normal): Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed
+- Quansheng UV-K1 / UV-K5 V3 (F4HWN 8.0) (#w-20261228-3e45, open, normal): F4HWN 8.0.0 profile for the UV-K1 / UV-K5 V3
 - Quansheng UV-K10 Pro (#w-20261217-1158, fix_committed, normal): Import/export Quansheng CPS .dat backups
 - Quansheng UV-K10 Pro (#w-20261223-023b, open, normal): F4HWN v8.0.0 custom firmware for the UV-K10 Pro
 - Quansheng UV-K5 (F4HWN 4.x) (#w-20261201-726a, fix_committed, normal): F4HWN v4.3 on UV-K5 is read-only (no profile); egzumer profile refuses it
@@ -168,6 +177,7 @@ close it with `--type promise_kept` (done, user told) or
 ### New radios
 
 - Ailunce HD2 (#w-20261201-d219, fix_committed, normal): Ailunce HD2 stock-firmware driver from contributor's MIT open-source CPS
+- Alinco DJ-W70T (#w-20261228-a95c, open, normal): DJ-W70T support
 - AnyTone AT-D168UV (#w-20261205-b3b9, fix_committed, normal): Support the AT-D168UV (read-only first)
 - AnyTone AT-D878UVII Plus (#w-20261123-2772, experimental, normal): Support the AT-D878UVII Plus (read-only first)
 - Baofeng BF-888HD (#w-20261228-141f, awaiting_user, low): BF-888HD support request (digital radio)
@@ -201,5 +211,4 @@ close it with `--type promise_kept` (done, user told) or
 - Wouxun KG-689 (#93, awaiting_user, normal): Legacy KG-689E programming support
 - Wouxun KG-905G (#w-20261227-4930, experimental, normal): Original KG-905G support (not the Plus)
 - Wouxun KG-945G (#w-20261225-0bee, awaiting_user, normal): KG-945G not supported; read attempted as KG-935G Plus (no response)
-- Wouxun KG-Q10G (#w-20261227-2fdc, awaiting_user, normal): KG-Q10G support
 - Yaesu FT-991 (#w-20261205-0adf, experimental, normal): FT-991 (non-A, CAT ID 0570) live CAT driver

@@ -118,12 +118,13 @@ Last updated: 2026-12-27
 | Wouxun KG-905G | `drivers/newchirp_kg905g_original.py` | Wouxun challenge/rolling-key serial, 9600 8N1, DTR on, RTS on | Yes, offline-tested | Yes, offline-tested | Hidden | Experimental |
 | Wouxun KG-905G Plus | `drivers/newchirp_kg905g.py` | Wouxun clone serial, 19200 8N1, DTR on, RTS on | Yes, offline-tested | Yes, offline-tested | Hidden | Experimental |
 | Wouxun KG-Q10H | `drivers/newchirp_kgq10h.py` | Wouxun encrypted clone serial, 115200 8N1, DTR on, RTS on | Yes, offline-tested | Yes, offline-tested | System settings and keys, offline-tested | Experimental |
-| Wouxun KG-Q10G | `drivers/newchirp_kgq10h.py` (`KGQ10GRadio`) | Same as the KG-Q10H | 999 channels, offline-tested; one radio confirmed the identity block | Nine CPS ranges; GMRS transmit only; offline-tested | System settings and keys, offline-tested | Experimental; no full read from a radio yet |
+| Wouxun KG-Q10G | `drivers/newchirp_kgq10h.py` (`KGQ10GRadio`) | Same as the KG-Q10H | 999 channels, hardware-confirmed | Nine CPS ranges; GMRS transmit only; channel write hardware-confirmed after a power cycle | System settings and keys, offline-tested | Supported; core read/write hardware-confirmed 2026-12-28 (Web Programmer). Limitations: settings and keys not tried on a radio; the desktop driver has not itself been used on one |
 | Icom IC-F50V / IC-F60V | `drivers/newchirp_icom_f50v_capture.py` | Icom clone serial, 9600, model ID learned from the radio | Channel names and RX/TX from the image's section directory; tones and options not shown | Never | None | Experimental; read-only; one owner capture (Web Programmer) |
 | Icom IC-F50V / IC-F60V (capture) | `drivers/newchirp_icom_f50v_capture.py` | Icom clone serial, 9600, model ID learned from the radio | Raw memory capture only, no channels decoded | Never | None | Experimental capture tool |
 | Icom IC-9700 | `drivers/newchirp_icom9700.py` | Icom CI-V serial, auto-baud from 4800 to 115200 | Stock CHIRP driver | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Kenwood TK-280 / TK-380 / TK-780 / TK-880 | Pinned CHIRP `tk280.py` with `drivers/newchirp_tk280_mapping_compat.py` | Kenwood KPG-49D clone serial | Stock CHIRP driver | Refused with a clear message when the channel table at 0x0300 is not valid | Stock CHIRP driver | Compatibility override; offline-tested |
 | Icom CI-V live radios (IC-910, IC-7410, IC-7300, IC-7610, IC-9700 and others) | Pinned CHIRP `icomciv.py` with `drivers/newchirp_icomciv_tone_compat.py`, `drivers/newchirp_icomciv_template_compat.py` and `drivers/newchirp_icomciv_skip_compat.py` | Icom CI-V serial | Unset CTCSS tones read as 88.5 Hz instead of stopping the read | Writes no longer stop when the template memory (IC-7410: 99) is empty, or when a channel is marked Skip on a radio with no scan-skip field (IC-7300 `KeyError: 'skip'`) | Stock CHIRP driver | Compatibility override; offline-tested |
+| Icom IC-91/92AD | Pinned CHIRP `ic9x.py` with `drivers/newchirp_ic9x_compat.py` | Icom IC-9x serial, 4800 baud wake-up then 38400 | Bands A and B; simulator-tested. Every read failed before 2026-12-28 | Channels; simulator-tested | None | Compatibility override; simulator-tested; awaiting an owner. Bank names and call-sign lists not checked |
 | Icom IC-7200 | `drivers/newchirp_icom_ic7200.py` | Icom CI-V serial, 19200 8N1 | Corrected memory grammar | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Icom IC-7100 | `drivers/newchirp_icom_ic7100.py` | Icom CI-V serial, auto-baud | DV is mode 0x17 (manual p.20-11); memory replies of any length up to FD (90-121 bytes); reserved mode bytes read-only | DV and short records edited in place (call signs, DSQL, TX block kept); unknown modes blocked before I/O; CI-V NG reported | Stock IC-7100 settings | Experimental compatibility override |
 | Icom IC-705 | `drivers/newchirp_icom_ic7110.py` | Icom CI-V over USB (Serial Port A), address A4h | One of 100 groups or the Call channels per read; split, Tone/TSQL/DTCS, DTCS polarity, filter, data mode, Select, D-STAR call signs and squelch | Changed channels only; needs the radio's OK reply and a matching read-back; cross-tone channels are never rewritten | None | Experimental; simulator-tested only, no physical radio yet |
@@ -5053,7 +5054,7 @@ Last updated: 2026-12-27
 - Maintained driver: `drivers/newchirp_kgq10h.py`
 - Protocol notes: `docs/KGQ10H_PROTOCOL.md`
 - Driver SHA-256:
-  `a959baa328022dee5a7bfadd948d5417466536671c966f52acea072630dad955`
+  `5d69d74370775be4fbbdb396f603fed48340e1e38dc1ecb3d1340cddba7d51f1`
 - Official programming software:
   `kg-q10h_setup_v2_1_.02.02_20231115_.zip`, SHA-256
   `a83483f9393fc4ff794faa2c0a703017a0f3bec7f054f62767bb2548b60807e7`
@@ -5087,11 +5088,16 @@ Last updated: 2026-12-27
 - Offline validation: CPS frame vectors, fragmented responses, all checksum
   and address checks, all read/write boundaries, 1,000-slot bounds, tones,
   modes, power, unknown-bit preservation, and malformed-image no-write tests.
-- Hardware validation: pending. The upstream prototype claimed physical
+- Hardware validation, KG-Q10G: 2026-12-28, an owner read the radio in the
+  Web Programmer, changed power levels and tones, wrote and verified them,
+  power-cycled the radio and read back every change, then restored the
+  original values (mailbox UID 1871). Settings were not changed.
+- Hardware validation, KG-Q10H: pending. The upstream prototype claimed physical
   round trips, but its seed and checksum differed from the official CPS and
   do not validate this implementation.
-- Next milestone: complete a physical read on each model, compare channels with the CPS, then perform one controlled write/read-back.
-- Website catalog: add as experimental when this driver is released.
+- Next milestone: a physical read and one controlled write/read-back on a
+  KG-Q10H; one settings change on a KG-Q10G.
+- Website catalog: KG-Q10G listed as supported; KG-Q10H stays experimental.
 
 ### Motorola MOTOTRBO R7
 

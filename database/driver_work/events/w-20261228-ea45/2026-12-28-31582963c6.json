@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 20:57:04",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:1880",
+  "item": "w-20261228-ea45",
+  "occurred_at": "2026-12-28",
+  "summary": "Owner confirms the Ferrite model writes after re-selecting it; the model had gone back to RT-950 Pro while editing"
+}

@@ -18,6 +18,11 @@ Check `git status` and fetch the latest `origin/main` so the handoff is compared
 with the actual repository state. Keep any local user assets and unrelated
 changes out of commits.
 
+On the Windows machine, read `docs/WINDOWS_NEXT.md` first after pulling. It
+lists the open Windows-only work, how to test it, and what the next Windows
+version contains. Whichever machine finishes or finds Windows work updates
+that file in the same commit.
+
 ## Driver work ledger
 
 Before debugging or extending a radio driver, query the manufacturer/model

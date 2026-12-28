@@ -453,6 +453,11 @@ class KGQ10GDriverTest(unittest.TestCase):
         # The mismatch is found before the channels are read.
         self.assertLess(max(serial.read_addresses), 0x0440)
 
+    def test_only_the_confirmed_model_left_experimental(self):
+        self.assertIsNone(self.radio_class.get_prompts().experimental)
+        self.assertIn("settings", self.radio_class.get_prompts().info)
+        self.assertIn("experimental", self.q10h.get_prompts().experimental)
+
     def test_images_open_as_their_own_model_only(self):
         self.assertTrue(self.radio_class.match_model(bytes(_q10g_image()), ""))
         self.assertFalse(self.q10h.match_model(bytes(_q10g_image()), ""))

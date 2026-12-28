@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 20:57:06",
+  "details": "Windows 1.0.113, first connection. Five hellos got 0 bytes on COM3, each taking about 21 s; probably not the cable's port.",
+  "event_type": "created",
+  "external_ref": "mailbox:1875",
+  "item": "w-20261228-7d4f",
+  "occurred_at": "2026-12-28",
+  "summary": "No reply on COM3; COM5 and COM6 could not be opened"
+}

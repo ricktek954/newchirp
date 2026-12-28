@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 21:03:08",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/WINDOWS_NEXT.md",
+  "item": "w-20261225-79d2",
+  "occurred_at": "2026-12-28",
+  "summary": "Likely cause from code reading, untested: CREATE_NO_WINDOW makes console python.exe need conhost.exe, which the child-process policy and one-process job forbid. Steps in docs/WINDOWS_NEXT.md"
+}

@@ -85,6 +85,18 @@ class UVK5DriverTest(unittest.TestCase):
             getattr(self.uvk5._sayhello, "newchirp_hello_retry", False)
         )
 
+    def test_f4hwn_profile_names_the_model_for_factory_firmware(self):
+        def message(firmware):
+            with self.assertRaises(Exception) as caught:
+                self.retry_driver._f4hwn_require_firmware(firmware)
+            return str(caught.exception)
+
+        # Mailbox UID 1882: a new radio on Quansheng's 7.00.16.
+        self.assertIn('Select "Quansheng UV-K5"', message("7.00.16"))
+        self.assertNotIn("UV-K1", message("7.00.16"))
+        self.assertIn("UV-K1", message("7.03.01"))
+        self.assertIn("not supported yet", message("F4HWN v8.0.0"))
+
     def test_ksun_uvk60_is_a_uvk5_rebrand_profile(self):
         radio_class = self.directory.get_radio("KSUN_UV-K60")
 

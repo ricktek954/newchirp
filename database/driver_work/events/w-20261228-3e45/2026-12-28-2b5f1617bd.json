@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 20:57:07",
+  "details": "Built-in profile accepts 6.3.x and 7.0.x only. An owner sent the K1/K5 V3 v8.0.0 CHIRP module earlier (mailbox UID 1682).",
+  "event_type": "created",
+  "external_ref": "mailbox:1885",
+  "item": "w-20261228-3e45",
+  "occurred_at": "2026-12-28",
+  "summary": "F4HWN 8.0.0 profile for the UV-K1 / UV-K5 V3"
+}

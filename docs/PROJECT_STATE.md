@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,6 +8,13 @@ release requirements.
 
 ## Resume here
 
+- **On Windows:** read `docs/WINDOWS_NEXT.md`. Open work there: CHIRP module
+  loading fails in the sandbox (`w-20261225-79d2`).
+- 2026-12-28, not in any desktop build yet: IC-91/92AD reads fixed
+  (`w-20261228-b4f4`), Wouxun KG-Q10G hardware-confirmed and out of
+  Experimental (`w-20261227-2fdc`), factory 7.00.x Quansheng firmware pointed
+  to the UV-K5 model (`w-20261228-ba8e`), plus the IC-V3500, UV125D and D500
+  work before it. The next macOS version is 1.0.114, only when Rick asks.
 - Linux `1.0.107` is live from source commit `b95275c52` (before the later
   sidebar website-link change). Since `1.0.106`, it adds the experimental
   Icom IC-705 CI-V driver sharing the IC-7110 record, simulator-tested only

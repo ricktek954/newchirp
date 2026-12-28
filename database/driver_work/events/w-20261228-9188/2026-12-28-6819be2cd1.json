@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 20:57:03",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:1874",
+  "item": "w-20261228-9188",
+  "occurred_at": "2026-12-28",
+  "summary": "Owner's photo: User Account Control 'unknown publisher' prompt for 1.0.113, i.e. the normal unsigned-installer prompt; other security software finds nothing"
+}

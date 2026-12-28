@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-28 20:57:05",
+  "kind": "bug",
+  "manufacturer": "Icom",
+  "model": "IC-91/92AD",
+  "occurred_at": null,
+  "priority": "high",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:1872",
+  "status": "fix_committed",
+  "summary": "CHIRP's ic9x_ll.py memory format ends in 'mem[1]', which bitwise now returns as an array, so get_memory always fails; set_memory silently leaves its template frame unchanged. Reproduced offline on the pinned CHIRP; changing it to 'mem' makes FM and DV memories round trip in both bands. Fix not written into NewChirp yet. Upstream master has the same line.",
+  "title": "Every read stops: Unknown attribute mode in arrayDataElement",
+  "uid": "w-20261228-b4f4"
+}

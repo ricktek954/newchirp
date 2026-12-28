@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-28 20:57:06",
+  "kind": "bug",
+  "manufacturer": "Quansheng",
+  "model": "UV-K5 (egzumer)",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:1875",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.113, first connection. Five hellos got 0 bytes on COM3, each taking about 21 s; probably not the cable's port.",
+  "title": "No reply on COM3; COM5 and COM6 could not be opened",
+  "uid": "w-20261228-7d4f"
+}
