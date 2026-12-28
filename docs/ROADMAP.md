@@ -96,12 +96,16 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179840831517.31633.15933729845900917222@newchirp.net`
 - **2026-12-27** Yaesu VX-8R (#w-20261227-cf93, bug, awaiting_user): Told reporter the corrected jack instructions will be in the next version
   Ref: `mail:179840406552.99073.6989907339254469043@newchirp.net`
+- **2026-12-28** Baofeng 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2 (#w-20261228-01c9, enhancement, pending_validation): Told the forum requester middle power will be in the next desktop update; asked for a one-channel test
+  Ref: `forum:topic-117-2026-12-28`
 - **2026-12-28** Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, new_driver, fix_committed): Told a WaveX 9.4 owner support is planned and we will email when it is ready
   Ref: `mail:179845227707.71594.2172673563403831398@newchirp.net`
 - **2026-12-28** NewChirp Port detection (#w-20261228-660b, enhancement, open): Told the owner the names will be used to help pick the USB cable
   Ref: `mail:179845225333.71594.529707114007903584@newchirp.net`
 - **2026-12-28** NewChirp Repeater search (#w-20261228-d7af, enhancement, open): Told the reporter filling blank slots and a free-slot count is on the list
   Ref: `mail:179845224809.71594.11061005223916742718@newchirp.net`
+- **2026-12-28** QYT KT-780 Plus (#w-20261228-c30f, bug, released): Asked for VHF and UHF backups; said we can start looking at writing to the KT-780 Plus once we have both
+  Ref: `forum:topic-104-2026-12-28`
 - **2026-12-28** Radioddity GM-30 Pro (#w-20261228-b9c7, bug, fix_committed): Told the owner the 'Unexpected response' message will be made clearer; asked to reseat the plug
   Ref: `mail:179845227977.71594.9079202882681572512@newchirp.net`
 - **2026-12-28** Zastone D500 (#w-20261224-f8b1, new_driver, released): Told the owner we will work on D500 writing next (no date); asked for a clean reinstall of the latest Windows version
@@ -112,7 +116,7 @@ close it with `--type promise_kept` (done, user told) or
 ### Features and enhancements
 
 - Abbree AR8118 (#w-20261223-cf1f, pending_validation, normal): AR-8118 radio settings page
-- Baofeng 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2 (#w-20261228-01c9, fix_committed, normal): Middle transmit power
+- Baofeng 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2 (#w-20261228-01c9, pending_validation, normal): Middle transmit power
 - Baofeng BF-F8HP-PRO (#w-20261216-d04a, fix_committed, normal): Import RadioReference.com frequency CSV
 - BTECH UV-PRO (#w-20261214-36a3, open, low): Edit channel-group names; read/write every group in one operation
 - BTECH UV-PRO (#w-20261217-7026, open, normal): Copy channels from Frequency Reference lists into a channel group

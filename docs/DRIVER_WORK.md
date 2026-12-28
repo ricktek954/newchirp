@@ -145,7 +145,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#84 bug | fix_committed | high:** Upload receives one-byte response after successful read
   NewChirp 1.0.57 read 21 channels from the radio, then the unchanged upload stopped on two 16-byte commands with incomplete one-byte responses.
   Source: `email` INBOX:718
-- **#w-20261228-01c9 enhancement | fix_committed | normal:** Middle transmit power
+- **#w-20261228-01c9 enhancement | pending_validation | normal:** Middle transmit power
   Forum request. The radio has Low, Middle and High; Baofeng's CPS shows two. NewChirp also turned a stored Middle into Low on edit.
   Source: `forum` forum:UV-5RH PRO Transmit Power 2026-12-27
 - **#27 maintenance | experimental | normal:** Current driver status
@@ -1483,7 +1483,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### Website forum
 
-- **#w-20261228-ddc9 bug | fix_committed | high:** Forum refuses .img radio files, including our own backups
+- **#w-20261228-ddc9 bug | released | high:** Forum refuses .img radio files, including our own backups
   server.mjs parseForumFile requires the file to START with 'CHIRP', but CHIRP and NewChirp images start with radio memory and carry the 'chirp..img' marker in a trailer. Owner could not attach a KT-780 Plus backup.
   Source: `forum` forum:topic-104 post 259; mailbox UID 1823
 
@@ -1649,7 +1649,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-8e57 bug | investigating | normal:** Names cut at a space
   Owner read both VHF and UHF radios with the Web Programmer (first hardware reads). Names stop at a space, so the space is probably stored as 00 or FF; needs the backup file.
   Source: `email` mailbox UID 1765 (forum topic 104)
-- **#w-20261228-c30f bug | fix_committed | normal:** Web Programmer cuts names at a space
+- **#w-20261228-c30f bug | released | normal:** Web Programmer cuts names at a space
   lib/btech-mobile-web.ts decodeName stops at the first FF; this family stores a space inside a name as FF (upstream btech get_memory strips trailing FF and turns the rest into spaces). Desktop reads it correctly. Owner: 'MURS 1' shown short. Affects every model on that web module. Frequencies and tones on both radios match (owner).
   Source: `forum` forum:topic-104 post 259 screenshot
 - **#w-20261202-fece new_driver | awaiting_user | normal:** New driver for QYT KT-780 Plus (VHF 256ch / UHF 200ch)

@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "forum",
   "source_ref": "forum:topic-104 post 259; mailbox UID 1823",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "server.mjs parseForumFile requires the file to START with 'CHIRP', but CHIRP and NewChirp images start with radio memory and carry the 'chirp..img' marker in a trailer. Owner could not attach a KT-780 Plus backup.",
   "title": "Forum refuses .img radio files, including our own backups",
   "uid": "w-20261228-ddc9"
