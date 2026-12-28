@@ -2545,6 +2545,6 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### D500
 
-- **#w-20261224-f8b1 new_driver | released | normal:** Zastone D500 support (KT-5000 identification refused)
+- **#w-20261224-f8b1 new_driver | fix_committed | normal:** Zastone D500 support (KT-5000 identification refused)
   UID 1679: D500 answered the KT-5000 magic; CHIRP needs WP9114. Zastone D500 CPS V1 = QYT KT5500 rebuild accepting any ident ending 0x55. Read-only ZastoneD500 (Metis subclass) + Web Programmer profile.
   Source: `email` INBOX:1679

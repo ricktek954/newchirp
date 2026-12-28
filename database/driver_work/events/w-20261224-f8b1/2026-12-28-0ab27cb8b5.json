@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 12:30:17",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:55ad0926c7eef77ff9378fdfe4535d1e1800ca27a0792d325e1299b223c1b820",
+  "item": "w-20261224-f8b1",
+  "occurred_at": "2026-12-28",
+  "summary": "V1 CPS write dialog and channel decoder identical to the KT5500 (Metis) CPS with addresses masked; owner's reads hold WP4214 at 0x3F70 and in the identification; 105 channels re-encode byte for byte"
+}

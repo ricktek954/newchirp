@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 12:30:18",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:drivers/newchirp_qyt_kt780plus.py",
+  "item": "w-20261224-f8b1",
+  "occurred_at": "2026-12-28",
+  "summary": "D500 channel writing on desktop and Web Programmer (experimental, simulated radio only); not committed or released yet"
+}

@@ -112,9 +112,9 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179845227977.71594.9079202882681572512@newchirp.net`
 - **2026-12-28** Wouxun KG-Q10G (#w-20261227-2fdc, new_driver, open): Asked the second KG-Q10G owner for a read with the KG-Q10H model; a proper entry can follow if it looks right
   Ref: `mail:179845995192.47881.3719586820991031105@newchirp.net`
-- **2026-12-28** Zastone D500 (#w-20261224-f8b1, new_driver, released): Told the owner we will work on D500 writing next (no date); asked for a clean reinstall of the latest Windows version
+- **2026-12-28** Zastone D500 (#w-20261224-f8b1, new_driver, fix_committed): Told the owner we will work on D500 writing next (no date); asked for a clean reinstall of the latest Windows version
   Ref: `mail:179845224546.71594.17190259378448977427@newchirp.net`
-- **2026-12-28** Zastone D500 (#w-20261224-f8b1, new_driver, released): Will email the D500 owner when a version can write (no date)
+- **2026-12-28** Zastone D500 (#w-20261224-f8b1, new_driver, fix_committed): Will email the D500 owner when a version can write (no date)
   Ref: `mail:179845994929.47881.15405886916972939824@newchirp.net`
 
 ## Requested radios and features
@@ -212,3 +212,4 @@ close it with `--type promise_kept` (done, user told) or
 - Wouxun KG-945G (#w-20261225-0bee, awaiting_user, normal): KG-945G not supported; read attempted as KG-935G Plus (no response)
 - Wouxun KG-Q10G (#w-20261227-2fdc, open, normal): KG-Q10G support
 - Yaesu FT-991 (#w-20261205-0adf, experimental, normal): FT-991 (non-A, CAT ID 0570) live CAT driver
+- Zastone D500 (#w-20261224-f8b1, fix_committed, normal): Zastone D500 support (KT-5000 identification refused)

@@ -296,31 +296,88 @@ class MoonrakerMetisTest(unittest.TestCase):
 
 
 
+D500_IDENT = bytes.fromhex(
+    # An owner's radio (mailbox UID 1834); holds "D500" and "WP4214".
+    "01030001070930013030443530302020010300010709300130305750343231340400"
+    "000408003001040000040800300155")
+
+
+def _d500_image():
+    image = bytearray(_metis_image())
+    image[0x3F70:0x3F76] = b"WP4214"
+    return bytes(image)
+
+
+class FakeD500(FakeKT780):
+    def __init__(self, ident=D500_IDENT, **kwargs):
+        super().__init__(METIS_MAGIC, _d500_image(), **kwargs)
+        self.ident = ident
+
+    def write(self, data):
+        if bytes(data) == self.magic:
+            self.writes.append(bytes(data))
+            self.rx.extend(b"\x06" + self.ident)
+            return len(data)
+        return super().write(data)
+
+
 class ZastoneD500Test(unittest.TestCase):
     setUpClass = classmethod(KT780PlusTest.setUpClass.__func__)
     _read = KT780PlusTest._read
+    _write = MoonrakerMetisTest._write
 
-    def test_d500_reads_without_the_kt5000_fingerprint_and_is_read_only(self):
+    def test_d500_reads_without_the_kt5000_fingerprint(self):
         # Mailbox UID 1679: the D500 answered the KT-5000 magic with a
         # 50-byte identification that CHIRP rejected for lacking WP9114.
-        # Zastone's D500 CPS V1 accepts any identification ending in 0x55.
-        self.assertTrue(self.d500.NEWCHIRP_WRITE_DISABLED)
-        image = bytearray(_image())
-        image[0x3F70:0x3F76] = b"ZS0500"
-        serial = FakeKT780(METIS_MAGIC, bytes(image))
+        self.assertFalse(self.d500.NEWCHIRP_WRITE_DISABLED)
+        serial = FakeD500()
         radio = self._read(self.d500, serial)
         self.assertEqual(serial.writes[0], METIS_MAGIC)
-        self.assertIn("d500_ident", radio.metadata)
+        self.assertEqual(radio.metadata["d500_ident"], D500_IDENT.hex())
         self.assertEqual(radio.get_memory(0).freq, 146520000)
         self.assertEqual(radio.get_features().memory_bounds, (0, 199))
-        self.assertIn("read-only", self.d500.get_prompts().experimental)
-        with self.assertRaisesRegex(Exception, "read-only"):
-            radio.set_memory(radio.get_memory(0))
-        radio.set_pipe(FakeKT780(METIS_MAGIC, bytes(image)))
-        with self.assertRaisesRegex(Exception, "read-only"):
-            radio.sync_out()
         with self.assertRaisesRegex(Exception, "did not answer"):
             self._read(self.d500, FakeKT780(METIS_MAGIC, ident_last=0x00))
+
+    def test_d500_write_is_the_kt5500_write(self):
+        radio = self._read(self.d500, FakeD500())
+        before = radio.get_mmap().get_packed()
+        radio.set_memory(radio.get_memory(0))
+        self.assertEqual(radio.get_mmap().get_packed(), before)
+        memory = radio.get_memory(1)
+        memory.freq = 433500000
+        memory.name = "UHFSPX"
+        radio.set_memory(memory)
+        serial = FakeD500()
+        self._write(radio, serial)
+        frames = serial.writes[1:]
+        self.assertEqual(len(frames), 0x3100 // 0x10)
+        for index, frame in enumerate(frames):
+            self.assertEqual(frame[:5], b"\x06X" + struct.pack(
+                ">HB", index * 0x10, 0x10))
+        self.assertEqual(bytes(serial.written[:0x3100]),
+                         radio.get_mmap().get_packed()[:0x3100])
+        self.assertEqual(bytes(serial.written[0x3100:]),
+                         _d500_image()[0x3100:])
+
+    def test_d500_write_refuses_other_images_and_radios(self):
+        # A Metis image, before anything is sent.
+        radio = self._read(self.d500, FakeKT780(METIS_MAGIC, _metis_image()))
+        serial = FakeD500()
+        with self.assertRaisesRegex(Exception, "Zastone D500 read"):
+            self._write(radio, serial)
+        self.assertEqual(serial.writes, [])
+        # A D500 image into a radio that does not identify as one, also when
+        # the image carries no saved identification.
+        for saved in (True, False):
+            radio = self._read(self.d500, FakeD500())
+            if not saved:
+                radio.metadata = {}
+                radio._metadata = {}
+            other = FakeD500(ident=D500_IDENT.replace(b"WP4214", b"WP9114"))
+            with self.assertRaisesRegex(Exception, "nothing was written"):
+                self._write(radio, other)
+            self.assertEqual(other.writes, [METIS_MAGIC])
 
 
 if __name__ == "__main__":

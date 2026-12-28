@@ -845,14 +845,14 @@ class UploadHandshakeTest(unittest.TestCase):
             "Kenwood_TK-863G", "Kenwood_TM-V71_CloneMode",
             "Radioddity_DB35-G", "Radtel_RT-860",
             "Radtel_RT-1000_Pro", "Retevis_NR40", "Retevis_RT97L",
-            "Zastone_D500",
         ]))
         # Writable subclasses must not inherit the flag.
         for model in ("Radtel_RT-950_Pro_nicFW950", "Radtel_RT-950_Pro",
                       "Radioddity_TRIVOX",
                       "Radtel_RT-950",
                       "AnyTone_AT-D578UVIII_Plus", "AnyTone_AT-D168UV",
-                      "Baofeng_K67_Pro_CPS_V1.1.2", "Moonraker_Metis"):
+                      "Baofeng_K67_Pro_CPS_V1.1.2", "Moonraker_Metis",
+                      "Zastone_D500"):
             self.assertFalse(getattr(
                 directory.get_radio(model), "NEWCHIRP_WRITE_DISABLED", False))
 
