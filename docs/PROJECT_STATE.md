@@ -10,11 +10,12 @@ release requirements.
 
 - **On Windows:** read `docs/WINDOWS_NEXT.md`. Open work there: CHIRP module
   loading fails in the sandbox (`w-20261225-79d2`).
-- 2026-12-28, not in any desktop build yet: IC-91/92AD reads fixed
+- 2026-12-28, in macOS 1.0.114 but not yet in Windows or Linux (both
+  1.0.113): IC-91/92AD reads fixed
   (`w-20261228-b4f4`), Wouxun KG-Q10G hardware-confirmed and out of
   Experimental (`w-20261227-2fdc`), factory 7.00.x Quansheng firmware pointed
   to the UV-K5 model (`w-20261228-ba8e`), plus the IC-V3500, UV125D and D500
-  work before it. The next macOS version is 1.0.114, only when Rick asks.
+  work before it. The next macOS version is 1.0.115, only when Rick asks.
 - Linux `1.0.107` is live from source commit `b95275c52` (before the later
   sidebar website-link change). Since `1.0.106`, it adds the experimental
   Icom IC-705 CI-V driver sharing the IC-7110 record, simulator-tested only
@@ -880,6 +881,19 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.114` is uploaded from source commit `793aaf804` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.113: IC-91/92AD reads work again (simulator-tested);
+  Wouxun KG-Q10G added and out of Experimental (confirmed by an owner in the
+  Web Programmer); KG-Q10H settings; experimental Icom IC-V3500 and KSUN
+  UV125D; Zastone D500 channel writing (confirmed in the Web Programmer);
+  factory 7.00.x Quansheng firmware pointed to the UV-K5 model. Verification:
+  analyzer clean; 330 Flutter tests and all 132 Python test files passed;
+  embedded `1.0.114` / `114`; `check_bundle_drivers.py -B` ok on arm64 and
+  x64 (110 NewChirp IDs, 77 vendors, 698 models); Gatekeeper accepted the DMG
+  and app; notarization `a83a541f-2fbd-4cbb-884b-8b972264da31`; local, server
+  and public SHA-256
+  `469172dd20a0f78452491768c8bc4a15c8c007698834e83d41c11a107c58f283`.
 - macOS `1.0.113` is uploaded from source commit `28aaa43b1` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.112: UV-32 WaveX 9.2 to 9.4; Mid power on the 5RH Pro
@@ -3466,8 +3480,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.113+113` (macOS `1.0.113`; Windows
-  `1.0.112`; Linux `1.0.112`)
+- Checked-out source version: `1.0.114+114` (macOS `1.0.114`; Windows
+  `1.0.113`; Linux `1.0.113`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -3481,9 +3495,9 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.107 |
-| Windows | 1.0.107 |
-| Linux | 1.0.107 |
+| macOS | 1.0.114 |
+| Windows | 1.0.113 |
+| Linux | 1.0.113 |
 
 Windows `1.0.107` artifact:
 
