@@ -18,7 +18,7 @@ const Map<String, String> _modelPickerHints = {
   'Quansheng_UV-K1_F4HWN_6.3':
       'Also for F4HWN 7.0 firmware (same memory layout)',
   'Baofeng_UV-32_WaveX':
-      'For UV-32 radios running WaveX 9.0 firmware (wavexradio.com)',
+      'For UV-32 radios running WaveX 9 firmware (wavexradio.com)',
   'Baofeng_DM-32UV_WaveX':
       'For DM-32 radios running WaveX 1.7 or 1.8 firmware (wavexradio.com)',
   'Baofeng_DM-32UV_OpenDMR':

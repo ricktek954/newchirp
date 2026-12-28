@@ -37,7 +37,14 @@ UNEXPECTED_RESPONSE = "Unexpected response from radio"
 # Stock CHIRP reads exactly one byte. 2026-11-24 reports INBOX:948/950 (and
 # INBOX:885 earlier): PROGRAMCOLORPROU answered 0x50 ("P", the first byte
 # of the command itself) and the read stopped as "Unexpected response".
-RETRY_MODELS = {"UV-5RH", "UV-5RM Plus", "UV-32", "UV-5R Mini"}
+#
+# GM-30 Pro / GM-30 Plus: the same PROGRAMCOLORPROU handshake as the UV-32
+# (upstream UV17ProGPS). First replies 0x50, the echoed "P" (GM-30 Pro,
+# mailbox UID 1833), and 0x25 (GM-30 Plus, UID 1428) stopped the read as
+# "Unexpected response". Radioddity's own CPS was not checked for this.
+RETRY_MODELS = {
+    "UV-5RH", "UV-5RM Plus", "UV-32", "UV-5R Mini", "GM-30 Pro", "GM-30 Plus",
+}
 # After a non-ACK first byte, keep reading this many more bytes (enough for
 # a full echo of the 16-byte code plus the radio's ACK), as the CPS does.
 SCAN_LIMIT = 24

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 10:16:59",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "",
+  "item": "w-20261228-c30f",
+  "occurred_at": "2026-12-28",
+  "summary": "Web Programmer: FF inside a name is a space, trailing FF is padding, as in upstream btech. Not deployed"
+}

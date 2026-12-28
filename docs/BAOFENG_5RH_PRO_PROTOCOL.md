@@ -147,6 +147,13 @@ power and modulation flags, a 16-character GB2312 name, and preserved
 firmware/CPS fields. The driver exposes only fields with established
 semantics and preserves undecoded bytes when editing an existing channel.
 
+Power is byte 16 bits 6-7: 0 Low, 1 Middle, 2 High
+(`DataProtocol.ConvertChn` and its write counterpart). The CPS lists Middle
+only when `FormMain.HIGH_VALID` is 2; V1.17 ships with 1, so it shows a
+Middle channel as Low and writes it back as Low. NewChirp offers all three.
+Five owner images (609 channels) hold only 0 and 2, so Middle has not been
+seen in a radio's data yet.
+
 ## NewChirp read/write policy
 
 - The driver is registered as an Experimental model family.

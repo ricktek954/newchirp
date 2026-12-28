@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:32Z"
+timestamp: "2026-12-28T10:06:49Z"
 concept_id: chirp_bridge/live_snapshot_radio
 language: python
 ---
@@ -45,7 +45,7 @@ with "Unknown file format" (BTECH UV-PRO report, mailbox UID 1376).
 | `image_path` | `—` | `—` |
 
 ## Source
-Lines 3069–3106 in `chirp_bridge.py`
+Lines 3079–3116 in `chirp_bridge.py`
 
 ## Relationships
 

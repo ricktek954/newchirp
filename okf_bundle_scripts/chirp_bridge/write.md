@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:32Z"
+timestamp: "2026-12-28T10:06:49Z"
 concept_id: chirp_bridge/write
 language: python
 ---
@@ -31,7 +31,7 @@ def write(self, data)
 | `data` | `—` | `—` |
 
 ## Source
-Lines 564–581 in `chirp_bridge.py`
+Lines 566–586 in `chirp_bridge.py`
 
 ## Relationships
 

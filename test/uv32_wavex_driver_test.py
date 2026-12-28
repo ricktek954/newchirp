@@ -51,6 +51,7 @@ class FakeWaveX:
         self.chip = bytearray(b"\xff" * 0x200000)
         self.program = bytearray(b"\x00" * 0x1F000)
         self.version = version
+        self.caps = 3
         self.chip_id = chip_id
         self.on_home = on_home
         self.refuse_v = refuse_v
@@ -122,7 +123,7 @@ class FakeWaveX:
             if self.refuse_v:
                 self.rx += b"\x15F"
             else:
-                self.rx += bytes((6, self.version[0], self.version[1], 3,
+                self.rx += bytes((6, self.version[0], self.version[1], self.caps,
                                   0, 0, 0, 0))
         elif cmd == "Q":
             self.rx += b"\x06"
@@ -356,12 +357,33 @@ class UV32WaveXTest(unittest.TestCase):
         radio.sync_out()
         self.assertEqual(self._read(fake).get_memory(1).name, "W1AW RPT")
 
-    def test_refuses_other_versions(self):
-        for version in ((8, 5), (9, 1), (10, 0)):
+    def test_newer_checked_versions_read_and_write_like_9_0(self):
+        baseline = self._read(self._radio_with_list())
+        for version, caps in (((9, 2), 3), ((9, 3), 3), ((9, 4), 7)):
             with self.subTest(version=version):
                 fake = self._radio_with_list()
                 fake.version = version
-                with self.assertRaisesRegex(Exception, "9.0 only"):
+                fake.caps = caps
+                radio = self._read(fake)
+                self.assertEqual(radio.firmware_version, "%d.%d" % version)
+                for number in range(1, 20):
+                    self.assertEqual(str(radio.get_memory(number)),
+                                     str(baseline.get_memory(number)))
+                mem = radio.get_memory(1)
+                mem.name = "CHANGED"
+                radio.set_memory(mem)
+                radio.sync_out()
+                self.assertTrue(fake.restarted)
+                self.assertEqual(self._read(fake).get_memory(1).name,
+                                 "CHANGED")
+                self.assertFalse([f for f in fake.frames if f[0] in "TUP"])
+
+    def test_refuses_other_versions(self):
+        for version in ((8, 5), (9, 1), (9, 5), (10, 0)):
+            with self.subTest(version=version):
+                fake = self._radio_with_list()
+                fake.version = version
+                with self.assertRaisesRegex(Exception, "9.4 only"):
                     self._read(fake)
                 self.assertFalse(fake.linked)
         fake = self._radio_with_list()

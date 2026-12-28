@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-28 10:32:53",
+  "kind": "enhancement",
+  "manufacturer": "Baofeng",
+  "model": "5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "forum",
+  "source_ref": "forum:UV-5RH PRO Transmit Power 2026-12-27",
+  "status": "fix_committed",
+  "summary": "Forum request. The radio has Low, Middle and High; Baofeng's CPS shows two. NewChirp also turned a stored Middle into Low on edit.",
+  "title": "Middle transmit power",
+  "uid": "w-20261228-01c9"
+}

@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:32Z"
+timestamp: "2026-12-28T10:06:49Z"
 concept_id: chirp_bridge/erase_memory_extra
 language: python
 ---
@@ -31,7 +31,7 @@ def erase_memory_extra(self, number)
 | `number` | `—` | `—` |
 
 ## Source
-Lines 1759–1762 in `chirp_bridge.py`
+Lines 1769–1772 in `chirp_bridge.py`
 
 ## Relationships
 

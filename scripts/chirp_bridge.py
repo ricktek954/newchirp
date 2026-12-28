@@ -128,6 +128,8 @@ class RadioCommunicationTrace:
         self._entries = []
         self._pending = None
         self._protocol = "TYT"
+        # Set when the computer could not get a command into the cable.
+        self.cable_stall = None
 
     def set_radio_class(self, radio_class):
         self._protocol = (
@@ -574,9 +576,12 @@ class TracedSerial:
             if exc.__class__.__name__ != "SerialTimeoutException":
                 raise
             from chirp import errors as chirp_errors
-            raise chirp_errors.RadioError(cable_send_message(
+            message = cable_send_message(
                 size, getattr(self._serial_port, "write_timeout", None)
-                or SERIAL_WRITE_TIMEOUT)) from exc
+                or SERIAL_WRITE_TIMEOUT)
+            self._trace.cable_stall = message
+            raise chirp_errors.RadioError(message) from exc
+        self._trace.cable_stall = None
         _note_serial_activity("")
         return result
 
@@ -654,6 +659,11 @@ def bridge_error_message(exc, command=None, model=None, port=None):
         # KeyError(1) and similar print only their argument ("1"), which
         # tells the reporter and the maintainer nothing.
         message = "%s: %s" % (exc.__class__.__name__, message)
+    if RADIO_TRACE.cable_stall and RADIO_TRACE.cable_stall not in message:
+        # Stock drivers (btech, baofeng_common, ...) catch the bridge's error
+        # and raise their own "Error sending data to radio", which hides what
+        # to do (2026-12-28 KT8900D report, mailbox UID 1835).
+        message = RADIO_TRACE.cable_stall
     lowered_message = message.lower()
     if (
         "cannot configure port" in lowered_message

@@ -5,7 +5,7 @@
 # the Free Software Foundation, either version 3 of the License, or
 # (at your option) any later version.
 
-"""Experimental channel programmer for Baofeng UV-32 radios on WaveX 9.0.
+"""Experimental channel programmer for Baofeng UV-32 radios on WaveX 9.
 
 WaveX (wavexradio.com, GPL-3.0) replaces the UV-32's firmware. It does not
 answer the stock Baofeng programming protocol; instead it opens its own
@@ -14,6 +14,10 @@ WaveX 9.0 source (github.com/uv32-wavex/wavex-uv32 at 678ec87f, src/main.c
 lk_run / chx_init / ch_edit, docs/HARDWARE.md) and its own web programmer
 (wavexradio.com/assets/radio.js, channels.js, myradio.js). See
 docs/UV32_WAVEX_PROTOCOL.md.
+
+WaveX 9.2, 9.3 and 9.4 (tags v9.2 to v9.4) keep the same channel record,
+flags, addresses and H/V/R/E/W/Q commands. 9.4 adds a command that shows
+progress on the radio's screen; NewChirp does not send it.
 
 This is a memory programmer only. It never sends the firmware update
 commands (the loader's AA 42 frame or the Bluetooth U command), never
@@ -39,9 +43,11 @@ LOG = logging.getLogger(__name__)
 _sleep = time.sleep
 
 BAUD = 115200
-SUPPORTED_VERSIONS = {(9, 0)}
+# 9.1 was never released on its own. Check the source before adding a version.
+SUPPORTED_VERSIONS = {(9, 0), (9, 2), (9, 3), (9, 4)}
+SUPPORTED_TEXT = "WaveX 9.0, 9.2, 9.3 and 9.4"
 
-# The memory chip (SPI NOR, 2 MB) as WaveX 9.0 uses it.
+# The memory chip (SPI NOR, 2 MB) as WaveX 9 uses it.
 CHX_BASE = 0x1F0000          # channel list: "CHXB", count, 8 spare, records
 ZON_BASE = 0x1F8000          # zone names: "WXZN", 15 x 12 bytes
 JRN_SEC = 0x1EF000           # on-radio edit journal ("JRNL" + sector)
@@ -236,7 +242,7 @@ def _writable(addr, length):
 
 
 class WaveXLink(object):
-    """The WaveX 9.0 cable link (wavexradio.com's radio.js, in Python)."""
+    """The WaveX 9 cable link (wavexradio.com's radio.js, in Python)."""
 
     def __init__(self, pipe, status=None):
         self.pipe = pipe
@@ -284,7 +290,7 @@ class WaveXLink(object):
             raise errors.RadioNoResponse(
                 "No answer from a WaveX radio. Check the cable, switch the "
                 "radio on and leave it on its home screen. This profile is "
-                "only for UV-32 radios running WaveX 9.0 firmware; for "
+                "only for UV-32 radios running WaveX 9 firmware; for "
                 "Baofeng's own firmware choose Baofeng UV-32 instead.")
         self.chip = int.from_bytes(hello[:3], "big")
         _drain(pipe)
@@ -295,7 +301,7 @@ class WaveXLink(object):
                 self.close()
                 raise errors.RadioError(
                     "This radio runs WaveX 8.4 or older, which cannot "
-                    "read its channels back. Update it to WaveX 9.0 "
+                    "read its channels back. Update it to WaveX 9.4 "
                     "(wavexradio.com) and try again. Nothing was "
                     "changed.")
             raise
@@ -311,10 +317,10 @@ class WaveXLink(object):
             self.close()
             raise errors.RadioError(
                 "This radio runs WaveX %d.%d. NewChirp's Baofeng UV-32 "
-                "(WaveX) profile supports WaveX 9.0 only, the version whose "
-                "channel layout it was built from. Use wavexradio.com/"
-                "channels with this radio, or update it to 9.0. Nothing was "
-                "changed." % self.version)
+                "(WaveX) profile has been checked against %s only, so it "
+                "will not touch this one. Use wavexradio.com with this "
+                "radio, and send a report so the version can be added. "
+                "Nothing was changed." % (self.version + (SUPPORTED_TEXT,)))
         if not self.caps & 1:
             self.close()
             raise errors.RadioError(
@@ -426,7 +432,7 @@ def _empty(raw):
 @directory.register
 class BaofengUV32WaveX(chirp_common.CloneModeRadio,
                        chirp_common.ExperimentalRadio):
-    """Baofeng UV-32 running WaveX 9.0 firmware."""
+    """Baofeng UV-32 running WaveX 9 firmware."""
 
     VENDOR = "Baofeng"
     MODEL = "UV-32"
@@ -439,7 +445,7 @@ class BaofengUV32WaveX(chirp_common.CloneModeRadio,
     def get_prompts(cls):
         prompts = chirp_common.RadioPrompts()
         prompts.experimental = (
-            "Experimental profile for UV-32 radios running WaveX 9.0 "
+            "Experimental profile for UV-32 radios running WaveX 9 "
             "firmware (wavexradio.com). It was built from the WaveX source "
             "and its own web programmer and has not yet been checked on a "
             "real radio. Read first and keep the saved image. Radios on "
@@ -513,7 +519,7 @@ class BaofengUV32WaveX(chirp_common.CloneModeRadio,
         if version not in SUPPORTED_VERSIONS:
             raise errors.RadioError(
                 "This image was read from WaveX %d.%d; this profile "
-                "supports WaveX 9.0 only." % version)
+                "supports %s only." % (version + (SUPPORTED_TEXT,)))
 
     def _bytes(self, offset, length):
         data = self._mmap.get_packed()[offset:offset + length]

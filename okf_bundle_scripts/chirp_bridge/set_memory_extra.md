@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:32Z"
+timestamp: "2026-12-28T10:06:49Z"
 concept_id: chirp_bridge/set_memory_extra
 language: python
 ---
@@ -31,7 +31,7 @@ def set_memory_extra(self, memory)
 | `memory` | `—` | `—` |
 
 ## Source
-Lines 1750–1757 in `chirp_bridge.py`
+Lines 1760–1767 in `chirp_bridge.py`
 
 ## Relationships
 

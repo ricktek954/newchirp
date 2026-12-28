@@ -1026,6 +1026,43 @@ class UploadHandshakeTest(unittest.TestCase):
         self.assertIn("7-byte command", message)
         self.assertIn("faq#cable-driver", message)
 
+    def test_blocked_cable_is_explained_when_the_driver_hides_it(self):
+        # 2026-12-28 KT8900D report (mailbox UID 1835): btech._send turned
+        # the cable message into "Error sending data to radio".
+        import importlib
+        import serial
+
+        btech = importlib.import_module("chirp.drivers.btech")
+        bridge.RADIO_TRACE.__init__()
+        self.addCleanup(bridge.RADIO_TRACE.__init__)
+
+        class Port:
+            write_timeout = 20.0
+            blocked = True
+
+            def write(self, data):
+                if self.blocked:
+                    raise serial.SerialTimeoutException("Write timeout")
+                return len(data)
+
+        class Radio:
+            pipe = bridge.TracedSerial(Port(), bridge.RADIO_TRACE)
+
+        with self.assertRaisesRegex(
+                self.errors.RadioError, "Error sending data") as raised:
+            btech._send(Radio, bytes(8))
+        message = bridge.bridge_error_message(
+            raised.exception, command="download", model="QYT_KT8900D")
+        self.assertIn("8-byte command did not leave the computer", message)
+        self.assertIn("faq#cable-driver", message)
+
+        # A later command that does go out clears it.
+        Radio.pipe._serial_port.blocked = False
+        btech._send(Radio, bytes(8))
+        self.assertNotIn("did not leave", bridge.bridge_error_message(
+            self.errors.RadioError("Bad ack"), command="download",
+            model="QYT_KT8900D"))
+
     def test_empty_reads_do_not_keep_the_watchdog_quiet(self):
         import io
         import threading

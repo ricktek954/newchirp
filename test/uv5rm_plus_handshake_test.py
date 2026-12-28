@@ -259,6 +259,26 @@ class UV5RMPlusHandshakeTest(unittest.TestCase):
 
         self.assertEqual(serial.writes[0], magic)
 
+    def test_gm30_skips_the_echo_and_explains_it_when_alone(self):
+        for name in ("RadioddityGM30Pro", "RadioddityGM30Plus"):
+            with self.subTest(radio=name):
+                cls = getattr(self.radio_module, name)
+                ident = bytes(cls._idents[0])
+                # Echo, then the radio's ACK: carries on.
+                echo = [bytes((byte,)) for byte in ident]
+                replies = echo + [b"\x06"]
+                replies += [b"\x00" * n for _m, n in cls._magics]
+                radio = cls(None)
+                radio.pipe = _SequenceSerial(replies)
+                self.assertTrue(self.radio_module._do_ident(radio))
+                self.assertEqual(radio.pipe.writes.count(ident), 1)
+                # Echo only (mailbox UID 1833): five tries, then the plug.
+                radio.pipe = _SequenceSerial((echo + [b""]) * 5)
+                with mock.patch("time.sleep"):
+                    with self.assertRaisesRegex(Exception, "push the plug"):
+                        self.radio_module._do_ident(radio)
+                self.assertEqual(radio.pipe.writes, [ident] * 5)
+
     def test_uv32_status_text_is_explained(self):
         # 2026-12-15 report, mailbox UID 1481: every PROGRAMCOLOR attempt
         # got a status line, "#st m=0 f=00dda248 rssi=", not an ACK.

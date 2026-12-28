@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox:1835",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "Windows 1.0.110 COM4: 8-byte handshake did not leave the PC in 20 s. The btech driver hides the bridge's cable message.",
   "title": "Blocked cable shows only 'Error sending data to radio'",
   "uid": "w-20261228-6512"

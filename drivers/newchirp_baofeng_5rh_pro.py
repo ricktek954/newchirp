@@ -77,10 +77,27 @@ DEVICE_FEATURE_ZONES = 0x04
 TONES = chirp_common.TONES
 DTCS = chirp_common.ALL_DTCS_CODES
 
+# In the order the radio stores them. CPS V1.17 has Low, Middle and High
+# (DataProtocol.ConvertChn, byte 16 bits 6-7) but ships with Middle switched
+# off (FormMain.HIGH_VALID = 1): it then shows a Middle channel as Low and
+# writes it back as Low. The watts are nominal; only the order is used.
 POWER_LEVELS = [
     chirp_common.PowerLevel("Low", watts=0.5),
+    chirp_common.PowerLevel("Mid", watts=2),
     chirp_common.PowerLevel("High", watts=5),
 ]
+
+
+def _power_value(level):
+    """The stored power (0 Low, 1 Middle, 2 High) for a CHIRP level."""
+    if level is None:
+        return 0
+    # By name first: another radio's 1 W "Low" is nearer to Mid in dBm.
+    names = {"low": 0, "mid": 1, "middle": 1, "medium": 1, "high": 2}
+    if str(level).lower() in names:
+        return names[str(level).lower()]
+    return min(range(len(POWER_LEVELS)),
+               key=lambda i: abs(int(POWER_LEVELS[i]) - int(level)))
 
 DUPLEX = ["", "-", "+", "split"]
 MODES = ["FM", "NFM", "AM"]
@@ -593,7 +610,7 @@ struct {
   u16 rxtone;      // 8-9   (decode / receive sub-audio)
   u16 txtone;      // 10-11 (encode / transmit sub-audio)
   u8 unknown1[4];  // 12-15
-  u8 power:2,      // 16  2 == High, 0 == Low
+  u8 power:2,      // 16  0 == Low, 1 == Middle, 2 == High
      wideth:1,     //     set == 25K == FM
      unknown_f1:1,
      offsetdir:2,  //     0 == simplex, 1 == TX above RX, 2 == TX below
@@ -927,7 +944,7 @@ class Baofeng5RHPro(chirp_common.CloneModeRadio):
 
         self._tone_model.get_tone(_mem, mem)
 
-        mem.power = POWER_LEVELS[1] if _mem.power >= 2 else POWER_LEVELS[0]
+        mem.power = POWER_LEVELS[min(int(_mem.power), 2)]
         if int(_mem.modulation) == MODULATION_AM:
             mem.mode = "AM"
         else:
@@ -981,7 +998,7 @@ class Baofeng5RHPro(chirp_common.CloneModeRadio):
         # AM lives in its own byte; the radio leaves wideth set for it.
         _mem.modulation = MODULATION_AM if mem.mode == "AM" else 0
 
-        _mem.power = 2 if mem.power == POWER_LEVELS[1] else 0
+        _mem.power = _power_value(mem.power)
         _mem.wideth = mem.mode != "NFM"
         if tx_freq > mem.freq:
             _mem.offsetdir = 1

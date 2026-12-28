@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:32Z"
+timestamp: "2026-12-28T10:06:49Z"
 concept_id: chirp_bridge/setattr
 language: python
 ---
@@ -33,7 +33,7 @@ def __setattr__(self, name, value)
 | `value` | `—` | `—` |
 
 ## Source
-Lines 558–562 in `chirp_bridge.py`
+Lines 560–564 in `chirp_bridge.py`
 
 ## Relationships
 

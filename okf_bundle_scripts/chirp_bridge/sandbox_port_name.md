@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:32Z"
+timestamp: "2026-12-28T10:06:49Z"
 concept_id: chirp_bridge/sandbox_port_name
 language: python
 ---
@@ -36,7 +36,7 @@ COM3 for "COM3", "com3" or "\\.\COM3"; None for anything else.
 | `name` | `—` | `—` |
 
 ## Source
-Lines 1427–1432 in `chirp_bridge.py`
+Lines 1437–1442 in `chirp_bridge.py`
 
 ## Relationships
 

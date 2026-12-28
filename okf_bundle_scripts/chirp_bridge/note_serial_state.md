@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:32Z"
+timestamp: "2026-12-28T10:06:49Z"
 concept_id: chirp_bridge/note_serial_state
 language: python
 ---
@@ -36,7 +36,7 @@ Record what the bridge is doing without counting it as activity.
 | `state` | `—` | `—` |
 
 ## Source
-Lines 474–476 in `chirp_bridge.py`
+Lines 476–478 in `chirp_bridge.py`
 
 ## Relationships
 

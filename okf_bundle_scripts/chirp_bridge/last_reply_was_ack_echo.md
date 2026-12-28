@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:32Z"
+timestamp: "2026-12-28T10:06:49Z"
 concept_id: chirp_bridge/last_reply_was_ack_echo
 language: python
 ---
@@ -39,7 +39,7 @@ cable's echo. One-byte echoes are not labelled as such in general.
 | `self` | `—` | `—` |
 
 ## Source
-Lines 414–424 in `chirp_bridge.py`
+Lines 416–426 in `chirp_bridge.py`
 
 ## Relationships
 

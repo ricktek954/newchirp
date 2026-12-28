@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "forum",
   "source_ref": "forum:topic-104 post 259 screenshot",
-  "status": "open",
+  "status": "fix_committed",
   "summary": "lib/btech-mobile-web.ts decodeName stops at the first FF; this family stores a space inside a name as FF (upstream btech get_memory strips trailing FF and turns the rest into spaces). Desktop reads it correctly. Owner: 'MURS 1' shown short. Affects every model on that web module. Frequencies and tones on both radios match (owner).",
   "title": "Web Programmer cuts names at a space",
   "uid": "w-20261228-c30f"

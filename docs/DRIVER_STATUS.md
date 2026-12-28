@@ -74,7 +74,7 @@ Last updated: 2026-12-27
 | Connect Systems CS750 | `drivers/newchirp_cs750.py` | NewChirp raw SCSI/RAP; CPS `.rdb` import | Yes, untested hardware; Windows opens read-only | Disabled | Hidden | Experimental |
 | Baofeng DM-32UV (WaveX 1.7/1.8 firmware) | `drivers/newchirp_dm32_wavex.py` | WaveX PC link: `AB CD` frames with 8-bit sum, 115200 8N1, CRC-32 per sector | 4000 channels (FM, AM, SSB, DMR, P25, NXDN, dPMR, YSF, D-STAR, M17) + 128 zones, offline-tested; refuses other WaveX versions | Changed channel sectors only, zone list last, checked by CRC-32; receive lists kept; offline-tested | Hidden | Experimental; no physical radio yet |
 | Baofeng DM-32UV (OpenDMR firmware) | `drivers/newchirp_dm32_opendmr.py` | OpenDMR cable protocol: `R`/`X`/`D` requests, 115200 8N1, CRC-32 per sector | 1024 channels (FM, AM, SSB, DMR, P25, NXDN, YSF, D-STAR, M17, TETRA receive) + 68 zones; contact and TG list names shown; offline-tested | Changed channel and zone bytes only, checked by CRC-32, radio restarted at the end; offline-tested | Hidden (contacts read only) | Experimental; no physical radio yet |
-| Baofeng UV-32 (WaveX 9.0 firmware) | `drivers/newchirp_uv32_wavex.py` | WaveX cable link: FF knock, `5A A5` frames with CRC-16/XMODEM, 115200 8N1 | Channel list (1000) + built-in list fallback + zone names, offline-tested; refuses every WaveX version but 9.0 | Channel list `0x1F0000` and zone names `0x1F8000` only, head last, offline-tested | Zone names | Experimental |
+| Baofeng UV-32 (WaveX 9 firmware) | `drivers/newchirp_uv32_wavex.py` | WaveX cable link: FF knock, `5A A5` frames with CRC-16/XMODEM, 115200 8N1 | Channel list (1000) + built-in list fallback + zone names, offline-tested; accepts WaveX 9.0, 9.2, 9.3 and 9.4 only | Channel list `0x1F0000` and zone names `0x1F8000` only, head last, offline-tested | Zone names | Experimental |
 | Baofeng UV-5R Mini (Open UV-5R Mini firmware) | `drivers/newchirp_uv5r_mini_open.py` | Stock UV-5R Mini serial (`PROGRAMCOLORPROU`, `CO 7` scramble), 115200 8N1; requires the `M` reply `5RMINI  +L` | 999 channels, VFO, settings and DTMF (stock layout) + 24 MMZ1 zones, hardware-confirmed | Same blocks plus the zone sector 0xC000-0xCFFF (written whole, last), hardware-confirmed | Zone names and multi-zone membership | Supported; core read/write hardware-confirmed 2026-12-24 (16-character names and firmware-only settings not edited) |
 | Baofeng GM-32 | `drivers/newchirp_gm32.py` | UV-32 clone serial, 115200 8N1 | Yes | Yes | Yes, including bank names | Experimental |
 | Baofeng DM-32UV | `drivers/newchirp_dm32uv.py` | CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS | Stock CHIRP driver; receive-only airband accepted | Stock CHIRP driver | Stock CHIRP driver | Experimental |
@@ -212,6 +212,9 @@ Last updated: 2026-12-27
 - Next milestone: the 2026-11-06 UV-5RH Pro reporter completes a read,
   compares channels with the radio, edits one unused channel, uploads it,
   reads it back, and verifies it on the radio.
+- 2026-12-28: Middle power added for the whole family (stored value 1, from
+  the CPS V1.17 code, which hides it). Before this, NewChirp showed a Middle
+  channel as Low and saved it as Low when edited. Not tried on a radio.
 - 2026-12-08 (mailbox UIDs 1254, 1334, 1352): three 5RH Pro owners got
   `0xE0` to the 115200 announce, `A` at 19200, then `N` to both sync forms,
   exactly as the UV-5RM Pro did before it announced at 19200 first. When
@@ -297,25 +300,35 @@ Last updated: 2026-12-27
   tone from channel or the radio's Ch squelch setting) and the 15 zone
   names. A radio still on the list built into its firmware is read from
   the program (`CHTB`); an upload turns it into a sent list.
-- Read/write policy: WaveX 9.0 only (`V` reply 9.0); 8.4, 8.5 and later
-  versions are refused before any write. Upload refuses a pending `JRNL`
+- Read/write policy: WaveX 9.0, 9.2, 9.3 and 9.4 (`V` reply); 8.4, 8.5,
+  9.1 (never released) and later versions are refused before any write. Upload refuses a pending `JRNL`
   journal and foreign data in the list or zone area, erases and writes only
   `0x1F0000-0x1F6D6F` and `0x1F8000` (zone names only when changed), head
   last, then `Q` restarts the radio. Experimental prompt.
 - Stock UV-32 handshake: when the port answers with `#st ` text, the error
   now names this profile (`drivers/newchirp_uv5rm_plus.py`).
-- Driver SHA-256: `1eff81b0c27cb668b005cce5dda9c1b47d009e73395b0e248b3f10afbdaf17fd`
+- 2026-12-28: WaveX 9.4 owner refused (mailbox UID 1830). Tags v9.2, v9.3
+  and v9.4 (`0463390`) have the same `Chan` record, flags, `CHXB`/`WXZN`
+  addresses, 1000-channel limit and `H`/`V`/`R`/`E`/`W`/`Q` handling as 9.0.
+  9.4 adds `P` (progress on the radio's screen), which is not sent.
+- Driver SHA-256: `83d846adbbe0fd9edf1e24add0b4fd8874d248e87bec7fb4877a4d430b9da391`
 - Evidence: offline fake of the radio's `lk_run` (`test/uv32_wavex_driver_test.py`).
   Owner reports mailbox UIDs 1481, 1498, 1507 (WaveX 9.0 status text on
   the cable). Ledger `w-20261217-1743`, `w-20261216-8dc3`.
-- Hardware validation: none.
-- Next milestone: an owner on WaveX 9.0 reads, compares channels with the
+- Hardware validation: none. UID 1830 shows the link, `H` and `V` answered by
+  a real radio on 9.4; no channel data read yet.
+- Next milestone: an owner on WaveX 9.0 to 9.4 reads, compares channels with the
   radio, then changes one channel name, uploads, power-cycles and reads
   back.
 
 ### Baofeng UV-5RM Plus and UV-5RH
 
 - Maintained compatibility: `drivers/newchirp_uv5rm_plus.py`
+- 2026-12-28: the handshake retry also covers the Radioddity GM-30 Pro and
+  GM-30 Plus, which use the UV-32's `PROGRAMCOLORPROU` handshake. A cable's
+  echo (first byte 0x50, mailbox UID 1833) is skipped, a later 0x06 is
+  accepted, and an echo with no answer explains the plug. Offline-tested;
+  Radioddity's own CPS was not checked for its retry policy.
 - 2026-11-23: the handshake retry also covers the UV-32. Baofeng "BF-UVs Pro"
   CPS v1.4.7 (UV-17/18/19/21/25/28/29/32 Pro, 5RH Pro, AR-152; ZIP SHA-256
   `d2635bde922a66a182efd00a9c6aae9e79c057648429d3f937fc28051f73fbb2`)

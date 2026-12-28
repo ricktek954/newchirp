@@ -451,6 +451,35 @@ class Baofeng5RHProDriverTest(unittest.TestCase):
             self.driver._xor_seed(b"END\x00", serial.seed),
         )
 
+    def test_middle_power_is_shown_and_kept(self):
+        # CPS V1.17 stores 0 Low, 1 Middle, 2 High in byte 16 bits 6-7 but
+        # hides Middle. NewChirp used to show it as Low and save it as Low.
+        from chirp import chirp_common
+
+        radio = self._empty_radio()
+        radio._memobj.chn_unused[0] = 0
+        mem = chirp_common.Memory()
+        mem.number, mem.freq, mem.name = 1, 146_520_000, "CALL"
+        levels = radio.get_features().valid_power_levels
+        self.assertEqual([str(level) for level in levels],
+                         ["Low", "Mid", "High"])
+        for stored, level in enumerate(levels):
+            mem.power = level
+            radio.set_memory(mem)
+            self.assertEqual(int(radio._memobj.memory[0].power), stored)
+            self.assertEqual(str(radio.get_memory(1).power), str(level))
+        radio._memobj.memory[0].power = 1
+        edited = radio.get_memory(1)
+        edited.name = "RENAMED"
+        radio.set_memory(edited)
+        self.assertEqual(int(radio._memobj.memory[0].power), 1)
+        # Another radio's 1 W "Low" stays Low.
+        for label, watts, stored in (("Low", 1, 0), ("Medium", 5, 1),
+                                     ("High", 8, 2)):
+            edited.power = chirp_common.PowerLevel(label, watts=watts)
+            radio.set_memory(edited)
+            self.assertEqual(int(radio._memobj.memory[0].power), stored)
+
     def test_channel_and_zone_round_trip(self):
         from chirp import chirp_common
 
@@ -463,7 +492,7 @@ class Baofeng5RHProDriverTest(unittest.TestCase):
         channel.duplex = "+"
         channel.offset = 5_000_000
         channel.mode = "NFM"
-        channel.power = radio.get_features().valid_power_levels[1]
+        channel.power = radio.get_features().valid_power_levels[2]
         channel.tmode = "Tone"
         channel.rtone = 100.0
 

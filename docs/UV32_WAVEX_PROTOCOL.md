@@ -1,4 +1,4 @@
-# Baofeng UV-32 with WaveX 9.0 firmware
+# Baofeng UV-32 with WaveX 9 firmware
 
 `drivers/newchirp_uv32_wavex.py` (`Baofeng_UV-32_WaveX`, shown as
 "Baofeng UV-32 (WaveX)") programs the channel list of a UV-32 that runs
@@ -144,11 +144,18 @@ channel editor does.
 
 ## Version policy
 
-Only WaveX 9.0 (`V` = 9, 0) is accepted, for reading and writing. 8.4
+WaveX 9.0, 9.2, 9.3 and 9.4 are accepted, for reading and writing. The
+source tags v9.2, v9.3 and v9.4 (`0463390`) were compared with v9.0 on
+2026-12-28: the `Chan` record, its flags, `CHX_BASE`, `CHX_MAX`, `ZON_BASE`,
+`JRN_SEC` and the `H`/`V`/`R`/`E`/`W`/`Q` handling are unchanged. 9.2 uses a
+second spare sector (`0x1ED000`) and a longer `JRNL` note with the same
+first word, so the pending-note check still works. 9.4 adds `P` (progress
+on the radio's screen, capability bit 2) and an optional data byte on `Q`;
+NewChirp sends neither. 9.1 was never released on its own. 8.4
 (no `V`, no read-back) and 8.5 (no receive tones or polarity bits) are
 refused with a message to update, and any later version is refused until
 its source is checked. The NewChirp image stores the version and refuses
-images from other versions.
+images from versions it does not accept.
 
 ## NewChirp image (0x6E50 bytes)
 
