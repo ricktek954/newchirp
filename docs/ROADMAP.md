@@ -80,8 +80,6 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `forum:topic-112-2026-12-27T20:37`
 - **2026-12-27** Icom IC-705 (#w-20261227-f6cb, new_driver, experimental): YouTube reply posted by the owner: IC-705 is in the Web Programmer now and comes to the desktop app in the next version; asked for a read report
   Ref: `youtube:reply-2026-12-27`
-- **2026-12-27** Icom IC-V3500 (#w-20261227-8b0f, new_driver, experimental): Told the reporter we will email if the IC-V3500 is added; asked whether they can test
-  Ref: `mail:179840832311.31633.9129499092309522258@newchirp.net`
 - **2026-12-27** NewChirp Android app (#w-20261217-7519, enhancement, open): Told an owner we will email when the Android app is on Google Play
   Ref: `mail:179840832044.31633.15342048383575168725@newchirp.net`
 - **2026-12-27** NewChirp Desktop (#w-20261227-b8a6, enhancement, fix_committed): Forum reply posted by the owner: good idea, will add it
@@ -96,17 +94,19 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `forum:topic-117-2026-12-28`
 - **2026-12-28** Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, new_driver, pending_validation): Said WaveX 9.4 will be in the next Windows update
   Ref: `mail:179845993860.47881.14236505276952087077@newchirp.net`
-- **2026-12-28** Baofeng UV-9R Pro (#w-20261227-d0af, bug, fix_committed): Will email the V2 owner when the Windows build with the new write path is ready; read only until then
-  Ref: `mail:179845994391.47881.122421571984684012@newchirp.net`
+- **2026-12-28** Icom IC-V3500 (#w-20261227-8b0f, new_driver, awaiting_user): Told the owner the desktop app gets the IC-V3500 in its next update, and that their file will be checked before they write
+  Ref: `mail:179846681365.1006.9911185999767492431@newchirp.net`
 - **2026-12-28** NewChirp Port detection (#w-20261228-660b, enhancement, open): Told the owner the names will be used to help pick the USB cable
   Ref: `mail:179845225333.71594.529707114007903584@newchirp.net`
 - **2026-12-28** NewChirp Repeater search (#w-20261228-d7af, enhancement, open): Told the reporter filling blank slots and a free-slot count is on the list
   Ref: `mail:179845224809.71594.11061005223916742718@newchirp.net`
+- **2026-12-28** NewChirp Windows installer (#w-20261228-9188, enhancement, open): Told the owner we will look into SignPath and Microsoft's false-positive form
+  Ref: `mail:179846772947.6994.17825419791986895028@newchirp.net`
 - **2026-12-28** QYT KT-780 Plus (#w-20261228-c30f, bug, released): Asked for VHF and UHF backups; said we can start looking at writing to the KT-780 Plus once we have both
   Ref: `forum:topic-104-2026-12-28`
 - **2026-12-28** Radioddity GM-30 Pro (#w-20261228-b9c7, bug, fix_committed): Told the owner the 'Unexpected response' message will be made clearer; asked to reseat the plug
   Ref: `mail:179845227977.71594.9079202882681572512@newchirp.net`
-- **2026-12-28** Zastone D500 (#w-20261224-f8b1, new_driver, awaiting_user): Told the D500 owner the Windows app gets channel writing in a later update (no date)
+- **2026-12-28** Zastone D500 (#w-20261224-f8b1, new_driver, hardware_tested): Told the D500 owner the Windows app gets channel writing in a later update (no date)
   Ref: `mail:179846135281.60373.822183924012542315@newchirp.net`
 
 ## Requested radios and features
@@ -151,6 +151,7 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Repeater search (#w-20261228-d7af, open, normal): Insert search results into blank slots and show how many are left
 - NewChirp Web Programmer and desktop (#w-20261204-8025, fix_committed, normal): Expert mode: skip write confirmations, with a visible indicator
 - NewChirp Windows desktop (#w-20261223-3931, awaiting_user, normal): Load CHIRP modules on Windows inside an AppContainer sandbox
+- NewChirp Windows installer (#w-20261228-9188, open, normal): Installer is unsigned; Defender/SmartScreen blocks it by default
 - Pxton PX-999S (#w-20261201-7003, experimental, normal): Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed
 - Quansheng UV-K10 Pro (#w-20261217-1158, fix_committed, normal): Import/export Quansheng CPS .dat backups
 - Quansheng UV-K10 Pro (#w-20261223-023b, open, normal): F4HWN v8.0.0 custom firmware for the UV-K10 Pro
@@ -171,6 +172,7 @@ close it with `--type promise_kept` (done, user told) or
 - Ailunce HD2 (#w-20261201-d219, fix_committed, normal): Ailunce HD2 stock-firmware driver from contributor's MIT open-source CPS
 - AnyTone AT-D168UV (#w-20261205-b3b9, fix_committed, normal): Support the AT-D168UV (read-only first)
 - AnyTone AT-D878UVII Plus (#w-20261123-2772, experimental, normal): Support the AT-D878UVII Plus (read-only first)
+- Baofeng BF-888HD (#w-20261228-141f, awaiting_user, low): BF-888HD support request (digital radio)
 - Baofeng DM-32UV (N2UGS firmware) (#w-20261227-9d14, awaiting_user, low): N2UGS firmware support request
 - Baofeng DM-32UV (OpenDMR firmware) (#w-20261226-e0cd, experimental, normal): Baofeng DM-32UV (OpenDMR firmware)
 - Baofeng DM-32UV (WaveX firmware) (#w-20261226-a806, experimental, normal): Baofeng DM-32UV (WaveX firmware)
@@ -182,7 +184,7 @@ close it with `--type promise_kept` (done, user told) or
 - Icom IC-705 (#w-20261227-f6cb, experimental, normal): Icom IC-705 support over CI-V
 - Icom IC-7110 (#w-20261226-4267, experimental, normal): Icom IC-7110 support over CI-V
 - Icom IC-F60V (#w-20261119-dada, awaiting_user, normal): IC-F60V commercial VHF handheld support
-- Icom IC-V3500 (#w-20261227-8b0f, experimental, low): IC-V3500 support request
+- Icom IC-V3500 (#w-20261227-8b0f, awaiting_user, low): IC-V3500 support request
 - Icom ID-5200 (#w-20261217-1ae2, fix_committed, normal): Icom ID-5200 support (owner sent .icf clone file)
 - Kenwood TK-3101 (#w-20261126-565d, awaiting_user, normal): Support the Kenwood TK-3101
 - KSUN UV125D (#w-20261220-7e5e, awaiting_user, normal): KSUN UV125D support ('UV TD' CPS, UV-10F Setup v1.01)
@@ -203,4 +205,3 @@ close it with `--type promise_kept` (done, user told) or
 - Wouxun KG-945G (#w-20261225-0bee, awaiting_user, normal): KG-945G not supported; read attempted as KG-935G Plus (no response)
 - Wouxun KG-Q10G (#w-20261227-2fdc, awaiting_user, normal): KG-Q10G support
 - Yaesu FT-991 (#w-20261205-0adf, experimental, normal): FT-991 (non-A, CAT ID 0570) live CAT driver
-- Zastone D500 (#w-20261224-f8b1, awaiting_user, normal): Zastone D500 support (KT-5000 identification refused)

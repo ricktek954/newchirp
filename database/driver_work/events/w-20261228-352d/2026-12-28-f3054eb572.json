@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 14:14:01",
+  "details": "Owner tested the KD-C1 in 1.0.113 and says it works fine; read/write not described separately.",
+  "event_type": "created",
+  "external_ref": "mailbox:1867",
+  "item": "w-20261228-352d",
+  "occurred_at": "2026-12-28",
+  "summary": "KD-C1 confirmed working by an owner"
+}

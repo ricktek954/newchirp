@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-28 14:14:00",
+  "kind": "bug",
+  "manufacturer": "Baofeng",
+  "model": "DM-32UV",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:1862",
+  "status": "awaiting_user",
+  "summary": "Block 80 returned 4063 of 4102 bytes after 5 s; the rest of the read was clean. 1.0.56 predates the block retry (1.0.78) and the clearer handling (1.0.98).",
+  "title": "macOS 1.0.56, firmware DM36.NRFB.01.020: read stops on a short block at 010000",
+  "uid": "w-20261228-9d1c"
+}

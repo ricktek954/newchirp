@@ -193,6 +193,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Windows 11 (build 26340), 1.0.71, COM3: read completed (power fix working) then decode failed: '`6532.8' is not a valid value for `ctone''. Stock BaofengCommonHT decodes any tone word >= 0x0258 as CTCSS value/10. Settings also logged 'Failed to load scode value 0: Value for 15 is out of range' (non-fatal). No .img attached.
   Source: `email triage 2026-11-24` INBOX:969
 
+### BF-888HD
+
+- **#w-20261228-141f new_driver | awaiting_user | low:** BF-888HD support request (digital radio)
+  BF-888 driver gets no answer. Label: BF-888HD, 400-480 MHz, FCC ID 2AJGM-888HD; the FCC grant lists equipment class Digital Radio with 10K3G1D/10K3G1E and 9K94F3E. No programming software found online or in the CPS archive.
+  Source: `email` mailbox:1746,1865
+
 ### BF-F8HP
 
 - **#w-20261123-e801 bug | released | normal:** Write never completed, later attempts found the port reserved
@@ -279,6 +285,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261225-a656 bug | closed | normal:** Linux ttyUSB0 denied: user not in dialout group
   Linux 1.0.100 (UID 1706); reporter fixed it with usermod -aG dialout (UID 1709). Also asked whether baud must be set by hand (no: driver sets it).
   Source: `email` mailbox:UID 1706
+- **#w-20261228-9d1c bug | awaiting_user | normal:** macOS 1.0.56, firmware DM36.NRFB.01.020: read stops on a short block at 010000
+  Block 80 returned 4063 of 4102 bytes after 5 s; the rest of the read was clean. 1.0.56 predates the block retry (1.0.78) and the clearer handling (1.0.98).
+  Source: `email` mailbox:1862
 - **#24 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS. Read: Stock CHIRP driver; receive-only airband accepted. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:48
@@ -607,7 +616,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-9R Pro
 
-- **#w-20261227-d0af bug | fix_committed | normal:** V2 radios read but do not answer the first write block
+- **#w-20261227-d0af bug | awaiting_user | normal:** V2 radios read but do not answer the first write block
   1.0.106: identity and reads fine, first 20-byte write frame unanswered. UV-9R Pro is a CHIRP BF-A58 alias and does not use the retry in newchirp_uv9r.py. Need the V2 CPS.
   Source: `email` mailbox UID 1785
 
@@ -839,7 +848,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-V3500
 
-- **#w-20261227-8b0f new_driver | experimental | low:** IC-V3500 support request
+- **#w-20261227-8b0f new_driver | awaiting_user | low:** IC-V3500 support request
   Requested through a bug report.
   Source: `email` mailbox UID 1767
 
@@ -1556,6 +1565,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Unsigned Inno Setup installer built from desktop commit b95275c52 (version bump e30fb798e). Artifact SHA-256 e98cbe8b8228a0a8c3128fde004b908bdcea0d49ee78f79cc70bd57b300b63ed, size 51688605 bytes; server and public hashes matched; public HTTP 200; API reports Windows 1.0.107. Since Windows 1.0.106: new experimental Icom IC-705 CI-V driver sharing the IC-7110 record; new experimental driver for the original Wouxun KG-905G; and 1.0.107 is a version bump. Bundled Python 3.13.15; CHIRP f28d9202; 113 NewChirp driver files; driver gate ok with 106 IDs, 695 models across 77 vendors; five PDFs; libusb 1.0.30; no mixed or bytecode-cached driver files. App launch smoke passed. Known release issue remains: Windows CHIRP module loading still carries the AppContainer self-test failure because the sandbox code is unchanged; tracked by w-20261225-79d2.
   Source: `release` desktop:b95275c52
 
+### Windows installer
+
+- **#w-20261228-9188 enhancement | open | normal:** Installer is unsigned; Defender/SmartScreen blocks it by default
+  NewChirp-Installer-1.0.113.exe has no signature. Owner suggests SignPath Foundation and Microsoft's false-positive form. The build script already supports signing once a certificate exists.
+  Source: `email` mailbox:1867
+
 ## Puxing
 
 ### PX-888
@@ -1685,7 +1700,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261216-e267 bug | closed | normal:** No response on COM7; reporter address undeliverable
   Windows 1.0.94: one 8-byte command, no answer. Reply-To domain has no mail server, so no reply possible.
   Source: `email` mailbox:UID 1484
-- **#w-20261228-3bfd bug | awaiting_user | normal:** macOS: usbserial port vanished before the read
+- **#w-20261228-3bfd bug | closed | normal:** macOS: usbserial port vanished before the read
   macOS 1.0.111: no serial device at the chosen path.
   Source: `email` mailbox:1824
 
@@ -2242,6 +2257,14 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Windows 1.0.92 COM10 (one read on COM3): no byte back for any model. Owner calls it boroad70, FCC 'BLT-12'. Asked for label photo and full FCC ID.
   Source: `email` mailbox:UID 1404, 1406
 
+## WLN
+
+### KD-C1
+
+- **#w-20261228-352d hardware_validation | hardware_tested | low:** KD-C1 confirmed working by an owner
+  Owner tested the KD-C1 in 1.0.113 and says it works fine; read/write not described separately.
+  Source: `email` mailbox:1867
+
 ## Wouxun
 
 ### KG-1000G
@@ -2551,6 +2574,6 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### D500
 
-- **#w-20261224-f8b1 new_driver | awaiting_user | normal:** Zastone D500 support (KT-5000 identification refused)
+- **#w-20261224-f8b1 new_driver | hardware_tested | normal:** Zastone D500 support (KT-5000 identification refused)
   UID 1679: D500 answered the KT-5000 magic; CHIRP needs WP9114. Zastone D500 CPS V1 = QYT KT5500 rebuild accepting any ident ending 0x55. Read-only ZastoneD500 (Metis subclass) + Web Programmer profile.
   Source: `email` INBOX:1679

@@ -1,0 +1,8 @@
+{
+  "created_at": "2026-12-28 14:13:57",
+  "details": "Full read, one-channel write, restart, read-back (mailbox UID 1863/1864)",
+  "item": "w-20261224-f8b1",
+  "result": "pass",
+  "tested_at": "2026-12-28",
+  "tester": "reporter"
+}

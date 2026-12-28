@@ -409,7 +409,8 @@ class ZastoneD500(MoonrakerMetis):
     (compared 2026-12-28 with addresses masked), so the Metis write applies.
     An owner's reads matched a photo of the CPS (mailbox UIDs 1836/1837) and
     hold WP4214 at 0x3F70 and in the identification; both are required
-    before a write. The "V2 all-band" D500 software uses another magic
+    before a write; an owner's write was confirmed 2026-12-28 (UID 1863).
+    The "V2 all-band" D500 software uses another magic
     (55 20 25 07 06 FF DC 02) and is not covered.
     """
     VENDOR = "Zastone"
@@ -421,12 +422,11 @@ class ZastoneD500(MoonrakerMetis):
     @classmethod
     def get_prompts(cls):
         prompts = super().get_prompts()
-        prompts.experimental = (
-            "NewChirp's Zastone D500 support is new. Reading has been "
-            "confirmed on a real radio; writing channels is experimental. "
-            "The connection and the write follow Zastone's own D500 "
-            "software (V1, two-band). Radio settings are not editable yet. "
-            "Please report how a write goes.")
+        # An owner's channel write read back after a restart (UID 1863).
+        prompts.experimental = None
+        prompts.info = (
+            "NewChirp edits the channels of the two-band Zastone D500 "
+            "(software V1). Its settings are not editable yet.")
         prompts.pre_download = (
             "Connect the programming cable to the radio, turn it on, close "
             "the Zastone software and any other program using the port, "

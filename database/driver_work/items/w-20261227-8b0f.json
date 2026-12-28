@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox UID 1767",
-  "status": "experimental",
+  "status": "awaiting_user",
   "summary": "Requested through a bug report.",
   "title": "IC-V3500 support request",
   "uid": "w-20261227-8b0f"

@@ -64,7 +64,7 @@ Last updated: 2026-12-27
 | Kenwood TK-359 | `drivers/newchirp_kenwood_kpg23.py` | KPG-32D clone serial, 9600 8N2, BIOS INT 14h lines, `PROGRAM`, 8-byte identity checked like the CPS, `S`/`X` blocks at 0x03AC00+offset with sum8 and NAK retry, `Z` + one fill byte for uniform blocks, `E` exit (KPG-32D 1.00 QEMU trace 2026-11-26) | Owner's TK-359s read on hardware (two radios, 20-22 channels, names and frequencies match; TX flags 0x00 and 0x80 both transmit, UIDs 1162/1163); write not yet confirmed on hardware | Experimental (changed blocks only; since 2026-12-17 rename, TX off, QT/DQT, add/delete channels and the 0x050C/0x050D in-use range, from KPG-32D-saved files, not yet on a radio) | Hidden | Experimental; first owner write pending |
 | Kenwood TK-863G | `drivers/newchirp_kenwood_tk863g.py` | KPG-76D clone serial, 9600 8N2 with OEM baud fallback | 128 channels + full 32 KiB image, offline-tested | Disabled | Hidden | Experimental read-only |
 | Quansheng TK11 / TK11(8) | Pinned CHIRP `tk11.py` with `drivers/newchirp_tk11_upload.py` | Quansheng framed serial, 38400 8N1 | Stock CHIRP decode; owner read on firmware 5.00.18 | Upload opens its own session like the CPS, checks each block, reboots | Stock CHIRP policy | Stock driver with NewChirp upload fix; write not yet confirmed |
-| Zastone D500 | `drivers/newchirp_qyt_kt780plus.py` (`ZastoneD500`, a Metis subclass) | Zastone D500 CPS V1 (QYT KT5500 rebuild): KT-5000 magic, 9600 8N1, any 50-byte identification ending 0x55 | 200 channels, KT-5000 color-mobile layout; owner's reads matched a photo of the CPS (2026-12-28) | Channels, 0x0000-0x30FF, the Metis write; `WP4214` required in the image and the identification; offline-tested | Hidden | Experimental; write not yet tried on a radio |
+| Zastone D500 | `drivers/newchirp_qyt_kt780plus.py` (`ZastoneD500`, a Metis subclass) | Zastone D500 CPS V1 (QYT KT5500 rebuild): KT-5000 magic, 9600 8N1, any 50-byte identification ending 0x55 | 200 channels, KT-5000 color-mobile layout; owner's reads matched a photo of the CPS (2026-12-28) | Channels, 0x0000-0x30FF, the Metis write; `WP4214` required in the image and the identification; offline-tested | Hidden | Supported; core read/write hardware-confirmed 2026-12-28. Settings hidden; Mid power unconfirmed; V2 all-band model not covered |
 | Moonraker Metis | `drivers/newchirp_qyt_kt780plus.py` | QYT/btech mobile serial, 9600 8N1, KT-5000 handshake; KT5500 CPS write sequence | 200 channels via QYT KT-5000 layout; owner read matched the radio | Channels only, 0x0000-0x30FF in CPS 16-byte blocks, each with the leading 06 as CHIRP's KT-5000 upload (an owner's Metis answered 05 to the CPS's bare first block, UID 1583; 05 then 06 accepted), offline-tested | Hidden | Experimental (first hardware write stopped at block 0x0000; fix awaiting retest) |
 | Quansheng UV-K5 family | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Yes, firmware-ID retry | Stock CHIRP policy | Stock CHIRP policy | Experimental |
 | Quansheng UV-K5 with F4HWN firmware v4.x (also the UV-K1 / UV-K5 V3 v4.3.x port) | `drivers/newchirp_uvk5_f4hwn4.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read, 0x051D write), 38400 8N1 | 200 channels + 14 VFOs from F4HWN's own 4.x CHIRP module layout, offline-tested; two owners' F4HWN v4.3 reads decode cleanly | `0x0000-0x1CFF` only (never calibration or `0x1FF2` F4HWN settings), offline-tested | Hidden | Experimental; not hardware-confirmed |
@@ -3084,7 +3084,7 @@ Last updated: 2026-12-27
 
 - Maintained in `drivers/newchirp_qyt_kt780plus.py` as `ZastoneD500`
   (driver ID `Zastone_D500`), a subclass of the Moonraker Metis
-  driver. File SHA-256 `ea8b12f299bf53cf4b921f4b809e8aca2d1b75530b289952853a24ee2afb3438`.
+  driver. File SHA-256 `356ad775f17ff3baea69c9dadfdd7d43904942ae0fef0433a90380d1a2e234f2`.
 - Field report (mailbox UID 1679, Windows 1.0.99, COM9): with the QYT
   KT-5000 entry the D500 answered the KT-5000 magic with a 50-byte
   identification, and CHIRP's KT-5000 check stopped on the missing WP9114
@@ -3118,10 +3118,14 @@ Last updated: 2026-12-27
   saved with the image. Raw power 2 is shown as Mid as on the Metis, but the
   D500 CPS offers only High and Low.
 - Web Programmer: `zastone-d500`, same policy.
-- Hardware validation: read confirmed; the radio restarts after a read (it
-  does the same with Zastone's software). No write tried yet, and the Metis
-  write it shares is also unconfirmed. Next milestone: an owner's
-  one-channel write and read-back after a power cycle.
+- Hardware validation (mailbox UIDs 1863/1864, Web Programmer in Firefox):
+  the owner renamed one channel, wrote it, restarted the radio and read it
+  again. The name had changed, no other channel had, and the radio's own menu
+  agreed. The radio restarts after a read or write, as with Zastone's
+  software. The desktop write uses the same sequence but has not been tried on
+  a radio. This does not confirm the Moonraker Metis.
+- Known limitations: settings are hidden, Mid power is unconfirmed, and the
+  V2 all-band D500 is not covered.
 
 ### Quansheng UV-K5 family
 

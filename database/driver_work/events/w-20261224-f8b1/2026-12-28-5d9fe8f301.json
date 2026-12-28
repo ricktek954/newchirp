@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 14:13:57",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:1863,1864",
+  "item": "w-20261224-f8b1",
+  "occurred_at": "2026-12-28",
+  "summary": "Owner wrote one channel name from the Web Programmer (Firefox), restarted and re-read: name changed, other channels unchanged, both ways audio fine"
+}

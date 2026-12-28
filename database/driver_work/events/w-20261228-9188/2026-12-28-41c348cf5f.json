@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 14:14:02",
+  "details": "NewChirp-Installer-1.0.113.exe has no signature. Owner suggests SignPath Foundation and Microsoft's false-positive form. The build script already supports signing once a certificate exists.",
+  "event_type": "created",
+  "external_ref": "mailbox:1867",
+  "item": "w-20261228-9188",
+  "occurred_at": "2026-12-28",
+  "summary": "Installer is unsigned; Defender/SmartScreen blocks it by default"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 14:14:00",
+  "details": "BF-888 driver gets no answer. Label: BF-888HD, 400-480 MHz, FCC ID 2AJGM-888HD; the FCC grant lists equipment class Digital Radio with 10K3G1D/10K3G1E and 9K94F3E. No programming software found online or in the CPS archive.",
+  "event_type": "created",
+  "external_ref": "mailbox:1746,1865",
+  "item": "w-20261228-141f",
+  "occurred_at": "2026-12-28",
+  "summary": "BF-888HD support request (digital radio)"
+}
