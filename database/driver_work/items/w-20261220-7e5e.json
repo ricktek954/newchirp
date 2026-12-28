@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "mail",
   "source_ref": "mailbox UID 1581",
-  "status": "open",
+  "status": "awaiting_user",
   "summary": "",
   "title": "KSUN UV125D support ('UV TD' CPS, UV-10F Setup v1.01)",
   "uid": "w-20261220-7e5e"

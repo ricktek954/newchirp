@@ -50,8 +50,6 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:<179767474435.2498.8673829555980486990@newchirp.net>`
 - **2026-12-20** Kenwood TK-359 (#w-20261220-7a27, enhancement, open): Told TK-359 owner scan-list editing is on the list; will email when in
   Ref: `mail:<179777242906.28731.10031739897421702191@newchirp.net>`
-- **2026-12-20** KSUN UV125D (#w-20261220-7e5e, new_driver, open): Told reporter UV125D may be supported later; will email if added
-  Ref: `mail:<179777235281.28191.340847165074000161@newchirp.net>`
 - **2026-12-20** TIDRADIO TD-H9 (#w-20261220-f9c5, enhancement, open): Told reporter PF2 short/long, GNSS switch and APRS settings may come later; will email
   Ref: `mail:<179777242348.28710.4058874486831125455@newchirp.net>`
 - **2026-12-21** Ailunce HD2 (#w-20261201-d219, new_driver, fix_committed): Told owner HD2 writing will come later, sending only blocks that were read; zones decoded for both stock and 32-channel layouts
@@ -82,7 +80,7 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `forum:topic-112-2026-12-27T20:37`
 - **2026-12-27** Icom IC-705 (#w-20261227-f6cb, new_driver, experimental): YouTube reply posted by the owner: IC-705 is in the Web Programmer now and comes to the desktop app in the next version; asked for a read report
   Ref: `youtube:reply-2026-12-27`
-- **2026-12-27** Icom IC-V3500 (#w-20261227-8b0f, new_driver, open): Told the reporter we will email if the IC-V3500 is added; asked whether they can test
+- **2026-12-27** Icom IC-V3500 (#w-20261227-8b0f, new_driver, experimental): Told the reporter we will email if the IC-V3500 is added; asked whether they can test
   Ref: `mail:179840832311.31633.9129499092309522258@newchirp.net`
 - **2026-12-27** NewChirp Android app (#w-20261217-7519, enhancement, open): Told an owner we will email when the Android app is on Google Play
   Ref: `mail:179840832044.31633.15342048383575168725@newchirp.net`
@@ -92,8 +90,6 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179840831256.31633.1758499963182789207@newchirp.net`
 - **2026-12-27** Wouxun KG-905G (#w-20261227-4930, new_driver, experimental): Told the YouTube viewer the original KG-905G will be in the next desktop update
   Ref: `youtube:kg905g-reply-2026-12-27`
-- **2026-12-27** Wouxun KG-Q10G (#w-20261227-2fdc, new_driver, open): Told the owner a proper KG-Q10G entry could follow if a KG-Q10H-model read looks right; asked for the read image
-  Ref: `mail:179840831517.31633.15933729845900917222@newchirp.net`
 - **2026-12-27** Yaesu VX-8R (#w-20261227-cf93, bug, awaiting_user): Told reporter the corrected jack instructions will be in the next version
   Ref: `mail:179840406552.99073.6989907339254469043@newchirp.net`
 - **2026-12-28** Baofeng 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2 (#w-20261228-01c9, enhancement, pending_validation): Told the forum requester middle power will be in the next desktop update; asked for a one-channel test
@@ -110,8 +106,6 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `forum:topic-104-2026-12-28`
 - **2026-12-28** Radioddity GM-30 Pro (#w-20261228-b9c7, bug, fix_committed): Told the owner the 'Unexpected response' message will be made clearer; asked to reseat the plug
   Ref: `mail:179845227977.71594.9079202882681572512@newchirp.net`
-- **2026-12-28** Wouxun KG-Q10G (#w-20261227-2fdc, new_driver, open): Asked the second KG-Q10G owner for a read with the KG-Q10H model; a proper entry can follow if it looks right
-  Ref: `mail:179845995192.47881.3719586820991031105@newchirp.net`
 - **2026-12-28** Zastone D500 (#w-20261224-f8b1, new_driver, awaiting_user): Told the D500 owner the Windows app gets channel writing in a later update (no date)
   Ref: `mail:179846135281.60373.822183924012542315@newchirp.net`
 
@@ -188,10 +182,10 @@ close it with `--type promise_kept` (done, user told) or
 - Icom IC-705 (#w-20261227-f6cb, experimental, normal): Icom IC-705 support over CI-V
 - Icom IC-7110 (#w-20261226-4267, experimental, normal): Icom IC-7110 support over CI-V
 - Icom IC-F60V (#w-20261119-dada, awaiting_user, normal): IC-F60V commercial VHF handheld support
-- Icom IC-V3500 (#w-20261227-8b0f, open, low): IC-V3500 support request
+- Icom IC-V3500 (#w-20261227-8b0f, experimental, low): IC-V3500 support request
 - Icom ID-5200 (#w-20261217-1ae2, fix_committed, normal): Icom ID-5200 support (owner sent .icf clone file)
 - Kenwood TK-3101 (#w-20261126-565d, awaiting_user, normal): Support the Kenwood TK-3101
-- KSUN UV125D (#w-20261220-7e5e, open, normal): KSUN UV125D support ('UV TD' CPS, UV-10F Setup v1.01)
+- KSUN UV125D (#w-20261220-7e5e, awaiting_user, normal): KSUN UV125D support ('UV TD' CPS, UV-10F Setup v1.01)
 - Moonraker Metis (#w-20261203-e693, awaiting_user, normal): Moonraker Metis support (forum request, Linux user; QYT KT5500 CPS)
 - Motorola GR1225 (#w-20261219-86d4, open, low): Motorola GR1225 repeater support request
 - Puxing PX-888 (#w-20261227-f026, open, normal): Puxing PX-888 (not PX-888K) support
@@ -207,6 +201,6 @@ close it with `--type promise_kept` (done, user told) or
 - Wouxun KG-689 (#93, awaiting_user, normal): Legacy KG-689E programming support
 - Wouxun KG-905G (#w-20261227-4930, experimental, normal): Original KG-905G support (not the Plus)
 - Wouxun KG-945G (#w-20261225-0bee, awaiting_user, normal): KG-945G not supported; read attempted as KG-935G Plus (no response)
-- Wouxun KG-Q10G (#w-20261227-2fdc, open, normal): KG-Q10G support
+- Wouxun KG-Q10G (#w-20261227-2fdc, awaiting_user, normal): KG-Q10G support
 - Yaesu FT-991 (#w-20261205-0adf, experimental, normal): FT-991 (non-A, CAT ID 0570) live CAT driver
 - Zastone D500 (#w-20261224-f8b1, awaiting_user, normal): Zastone D500 support (KT-5000 identification refused)

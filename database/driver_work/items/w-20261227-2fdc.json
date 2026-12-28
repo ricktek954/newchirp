@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox UID 1749",
-  "status": "open",
+  "status": "awaiting_user",
   "summary": "Owner offers to test. The KG-Q10H driver accepts the KG-Q10G identity but limits transmit to amateur bands. Ask for a read image first.",
   "title": "KG-Q10G support",
   "uid": "w-20261227-2fdc"

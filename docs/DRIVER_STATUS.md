@@ -70,6 +70,7 @@ Last updated: 2026-12-27
 | Quansheng UV-K5 with F4HWN firmware v4.x (also the UV-K1 / UV-K5 V3 v4.3.x port) | `drivers/newchirp_uvk5_f4hwn4.py` | Stock UV-K5 serial (0x0514 hello, 0x051B read, 0x051D write), 38400 8N1 | 200 channels + 14 VFOs from F4HWN's own 4.x CHIRP module layout, offline-tested; two owners' F4HWN v4.3 reads decode cleanly | `0x0000-0x1CFF` only (never calibration or `0x1FF2` F4HWN settings), offline-tested | Hidden | Experimental; not hardware-confirmed |
 | Quansheng UV-K1 / UV-K5 V3 (F4HWN 6.3) | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | 1,024 channels + 14 VFOs, offline-tested | Program/configuration region only, offline-tested | Hidden | Experimental |
 | KSUN UV-K60 rebrand | `drivers/newchirp_uvk5.py` | UV-K5 framed serial, 38400 8N1 | Stock UV-K5-family profile | Stock UV-K5-family policy | Stock UV-K5-family policy | Experimental |
+| Icom IC-V3500 | `drivers/newchirp_icom_icv3500.py` | Icom clone frames, model `32510001` (shared with the IC-2300H), 9600 8N1 | 6304 bytes: 200 channels, scan edges, call channel; offline-tested | Whole image after identity and layout checks, offline-tested | Basic, display, keys, scan, DTMF, bank names; offline-tested | Experimental; no physical radio yet |
 | KSUN UV125D | `drivers/newchirp_ksun_uv125d.py` | UV-17 family serial with `PROGRUV` identity, 57,600 8N1 | 1000 channels, mapped 4 KiB pages, offline-tested | Every mapped page except tuning data, offline-tested | Basic, display, keys, zone names; offline-tested | Experimental; no physical radio yet |
 | KSUN UV-K60 Plus | `drivers/newchirp_uvk60plus.py` | MH-580 clone serial, 38400 8N1 | Sparse `0x2A00` image, 199 channels | Full-image MH-580 write, offline-tested only | Hidden | Experimental; write not yet hardware-tested |
 | Connect Systems CS750 | `drivers/newchirp_cs750.py` | NewChirp raw SCSI/RAP; CPS `.rdb` import | Yes, untested hardware; Windows opens read-only | Disabled | Hidden | Experimental |
@@ -3271,6 +3272,26 @@ Last updated: 2026-12-27
 - Next milestone: select `KSUN UV-K60`, download the full image, compare its
   channel and settings fields with the stock UV-K5 profile, then perform a
   controlled write and read-back before promoting it beyond experimental.
+
+### Icom IC-V3500
+
+- Maintained driver: `drivers/newchirp_icom_icv3500.py`, SHA-256
+  `35af286526dff64752d754c0f738bc2f3fce19b2bca3efa99e8d75bff24f5f9a`
+- Protocol notes and CPS hashes: `docs/ICV3500_PROTOCOL.md`
+- Implemented: 200 channels with 6-character names, scan edges, call channel,
+  tone/TSQL/DTCS and their reverse forms, FM/FM-N, four power levels, skip,
+  banks A-J, reverse duplex, transmit inhibit, DTMF; settings, bank link,
+  DTMF memories, bank names and comment.
+- Read policy: refuse a wrong size or an IC-2300H, which reports the same
+  model number but keeps its settings elsewhere.
+- Write policy: check image, model and map revision first; send all 197
+  blocks at 9600 baud; require the radio's OK. Nothing is retried.
+- Known limitations: marine channels, VFO records and the F-1/F-2 profiles are
+  preserved, not shown (DTMF speed and memory are copied to them, as CS-V3500
+  does). The Web Programmer edits channels 0-199 only.
+- Hardware validation: none.
+- Next milestone: the owner's full read compared with CS-V3500, then one
+  changed channel written and read back after a power cycle.
 
 ### KSUN UV125D
 

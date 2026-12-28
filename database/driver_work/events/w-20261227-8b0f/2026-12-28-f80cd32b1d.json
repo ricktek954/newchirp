@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 13:57:02",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "docs/ICV3500_PROTOCOL.md",
+  "item": "w-20261227-8b0f",
+  "occurred_at": "2026-12-28",
+  "summary": "CS-V3500 1.10 traced: same model number as the IC-2300H, but settings moved; channel table, transport and settings documented"
+}

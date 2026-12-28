@@ -694,6 +694,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ## Icom
 
+### IC-2300H
+
+- **#w-20261228-e471 bug | open | normal:** CHIRP IC-2300H driver may scale frequencies and label tone mode 3 wrongly
+  Unproven. CS-V3500 stores frequencies in 5/6.25 kHz units and uses tone mode 3 for transmit-only DTCS; CHIRP's IC-2300H driver multiplies by the tuning step and shows 3 as DTCS. Confirm with CS-2300H (Icom terms need the maintainer).
+  Source: `analysis` docs/ICV3500_PROTOCOL.md
+
 ### IC-41S
 
 - **#w-20261128-ac5c bug | fix_committed | normal:** First physical read: cable echoes the identify frame, radio silent
@@ -833,7 +839,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### IC-V3500
 
-- **#w-20261227-8b0f new_driver | open | low:** IC-V3500 support request
+- **#w-20261227-8b0f new_driver | experimental | low:** IC-V3500 support request
   Requested through a bug report.
   Source: `email` mailbox UID 1767
 
@@ -1016,7 +1022,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261219-e766 new_driver | closed | low:** KSUN UV125D support question
   Source: `mail` mailbox UID 1567
-- **#w-20261220-7e5e new_driver | open | normal:** KSUN UV125D support ('UV TD' CPS, UV-10F Setup v1.01)
+- **#w-20261220-7e5e new_driver | awaiting_user | normal:** KSUN UV125D support ('UV TD' CPS, UV-10F Setup v1.01)
   Source: `mail` mailbox UID 1581
 
 ## Midland
@@ -2294,7 +2300,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### KG-Q10G
 
-- **#w-20261227-2fdc new_driver | open | normal:** KG-Q10G support
+- **#w-20261227-2fdc new_driver | awaiting_user | normal:** KG-Q10G support
   Owner offers to test. The KG-Q10H driver accepts the KG-Q10G identity but limits transmit to amateur bands. Ask for a read image first.
   Source: `email` mailbox UID 1749
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 13:57:03",
+  "details": "",
+  "event_type": "implementation",
+  "external_ref": "drivers/newchirp_icom_icv3500.py",
+  "item": "w-20261227-8b0f",
+  "occurred_at": "2026-12-28",
+  "summary": "Desktop driver and Web Programmer profile written; offline-tested only, no radio yet"
+}
