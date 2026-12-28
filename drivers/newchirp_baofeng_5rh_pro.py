@@ -1188,3 +1188,11 @@ class BaofengUV5RMPlusV2(Baofeng5RHPro):
     # firmware, so the generation goes in VARIANT to keep the two apart.
     MODEL = "UV-5RM Plus"
     VARIANT = "v2"
+
+    @classmethod
+    def get_prompts(cls):
+        # Read, write and read-back after a power cycle confirmed by a
+        # UV-5RM Plus GPS owner on 2026-12-28 (mailbox UID 1848).
+        rp = super().get_prompts()
+        rp.experimental = None
+        return rp

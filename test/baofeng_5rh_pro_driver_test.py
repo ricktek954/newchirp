@@ -262,6 +262,12 @@ class Baofeng5RHProDriverTest(unittest.TestCase):
         sibling = self.directory.get_radio("Baofeng_UV-5RH_Pro")
         self.assertIsNotNone(sibling.get_prompts().experimental)
 
+    def test_uv5rm_plus_v2_graduated_without_experimental_prompt(self):
+        """2026-12-28 owner write, power cycle, read-back (UID 1848)."""
+        radio = self.directory.get_radio("Baofeng_UV-5RM_Plus_v2")
+        self.assertIsNone(radio.get_prompts().experimental)
+        self.assertIsNotNone(radio.get_prompts().pre_download)
+
     def test_stray_announce_reply_advises_a_power_cycle(self):
         """2026-11-19 report: after failed attempts with the older profile
         the radio sent a stray byte until it was power-cycled."""

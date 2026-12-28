@@ -192,10 +192,27 @@ class RT950ProRadio(_BASE.RT950Radio):
         return (self._mmap is not None
                 and len(self._mmap.get_packed()) == PRO_MEM_SIZE)
 
+    def _not_writable_message(self):
+        if len(self._mmap.get_packed()) == LEGACY_PRO_MEM_SIZE:
+            return (
+                "This %s image was saved by an older NewChirp that did not "
+                "read channels 961-990 or the zone names. Read the radio "
+                "again before editing or writing." % self._LABEL
+            )
+        return (
+            "This file was not saved by NewChirp from a stock %s. NewChirp "
+            "can show its channels, but can't write the file to a radio. "
+            "Save the channels as CSV, choose the model that matches the "
+            "radio's firmware (stock, Ferrite or nicFW950), read the radio, "
+            "then open the CSV, choose to replace the channels, and write."
+            % self._LABEL
+        )
+
     def get_memory(self, number):
         if (number > _BASE.CHANNEL_COUNT and self._mmap is not None
-                and len(self._mmap.get_packed()) == LEGACY_PRO_MEM_SIZE):
-            # Legacy images never read channels 961-990.
+                and not self._writable_image):
+            # Legacy images never read channels 961-990, and other programs'
+            # files keep settings there (2026-12-28, mailbox UID 1851).
             mem = chirp_common.Memory()
             mem.number = number
             mem.empty = True
@@ -212,11 +229,7 @@ class RT950ProRadio(_BASE.RT950Radio):
                 "Channel number must be between 1 and %i"
                 % self._channel_count)
         if not self._writable_image:
-            raise errors.RadioError(
-                "This %s image was saved by an older NewChirp that "
-                "did not read channels 961-990 or the zone names. Read the "
-                "radio again before editing or writing." % self._LABEL
-            )
+            raise errors.RadioError(self._not_writable_message())
         self._mmap.set((memory.number - 1) * 32, encode_channel(memory))
 
     # -- transport --------------------------------------------------------
@@ -370,10 +383,7 @@ class RT950ProRadio(_BASE.RT950Radio):
             raise errors.RadioError(self._BLE_WRITE_MESSAGE)
         if not self._writable_image:
             raise errors.RadioError(
-                "This %s image is incomplete (saved by an older "
-                "NewChirp). Read the radio again, then write. The radio was "
-                "not changed." % self._LABEL
-            )
+                self._not_writable_message() + " The radio was not changed.")
         image = self._mmap.get_packed()
         session_started = False
         try:

@@ -80,7 +80,7 @@ Last updated: 2026-12-27
 | Baofeng DM-32UV | `drivers/newchirp_dm32uv.py` | CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS | Stock CHIRP driver; receive-only airband accepted | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Baofeng BF-V12D | `drivers/newchirp_baofeng_bfv12d.py` | CPS-derived P3107 clone serial, 9600 8N1 | Original-firmware sequence traced; hardware pending | Stock image/upload path | Stock channel decoder | Experimental |
 | Baofeng K67 Pro | `drivers/newchirp_baofeng_k67pro.py` | Shared K6/K63 CPS serial, 115200 8N1 + DTR/RTS | 1,000 channels + sparse full image, offline-tested | Channel table only (`0x0000-0x7CFF`), offline-tested | Hidden | Experimental |
-| Baofeng 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2 / UV-5RM Pro | `drivers/newchirp_baofeng_5rh_pro.py` | UV-5RH v2 encrypted clone serial, 115200 then 19200 8N1; XORed (V1.17) then plain (v1.12) `PROGRAM` sync | 640 channels + 10 zones | Full image | Basic settings and zone names | UV-5RM Pro: Supported; core read/write hardware-confirmed 2026-11-27. Others: Experimental |
+| Baofeng 5RH Pro / UV-5RH Pro / UV-5RH Plus / UV-5RM Plus v2 / UV-5RM Pro | `drivers/newchirp_baofeng_5rh_pro.py` | UV-5RH v2 encrypted clone serial, 115200 then 19200 8N1; XORed (V1.17) then plain (v1.12) `PROGRAM` sync | 640 channels + 10 zones | Full image | Basic settings and zone names | UV-5RM Pro: Supported; core read/write hardware-confirmed 2026-11-27. UV-5RM Plus v2: Supported; core read/write hardware-confirmed 2026-12-28 on a UV-5RM Plus GPS (Known limitations: Mid power, settings and zone writes not yet confirmed by an owner). Others: Experimental |
 | Baofeng UV-5RM Plus | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_uv5rm_plus.py` | UV-17-family serial, 115200 8N1 + DTR/RTS | OEM-style handshake retry; stock channel decode | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Baofeng UV-5RH | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_uv5rm_plus.py` | UV-17-family serial, 115200 8N1 + DTR/RTS | OEM-style handshake retry; stock channel decode | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | Baofeng UV-17ProGPS | Pinned CHIRP `baofeng_uv17Pro.py` with `drivers/newchirp_uv17progps_compat.py` | UV-17-family serial, 115200 8N1 | Malformed CTCSS values no longer abort channel decode | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
@@ -97,7 +97,7 @@ Last updated: 2026-12-27
 | Abbree AR-8118 (alias Hiroyasu IC-980Pro) | `drivers/newchirp_abbree_ar8118.py` | USB HID raw reports, product `ASER-471` (`scripts/newchirp_usb_hid.py`) | 240 channels, radio settings page | Channel write from static CPS analysis, hardware-confirmed | Hidden | Supported; core read/write hardware-confirmed 2026-12-23 (settings page not confirmed on a radio; IC-980Pro not confirmed) |
 | Hiroyasu CQ-7373 | `drivers/newchirp_hiroyasu_cq7373.py` | USB-C, USB device 0483:5770 opened by the CPS like a serial port (inferred USB CDC virtual serial port); 32-byte block read/write, no checksum | 1000 channels; settings kept as read | Whole-image write from static CPS analysis, offline-tested | Hidden | Experimental; not tried on a radio |
 | Baofeng UV-9G | Pinned CHIRP `baofeng_wp970i.py` with `drivers/newchirp_uv9g.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Stock CHIRP driver | Invalid service calibration values are read-only and preserved | Experimental compatibility override |
-| Baofeng UV-9R | `drivers/newchirp_uv9r.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Retry for missing write ACK | Stock CHIRP driver | Experimental |
+| Baofeng UV-9R, UV-9R Pro (BF-A58, Rugged RH5X) | `drivers/newchirp_uv9r.py` | CHIRP WP970I clone serial, 9600 8N1 | Stock CHIRP driver | Stock; when the first block gets no answer, a new session with the OEM CPS framing (offline-tested). UV-9R also retries a missing ACK | Stock CHIRP driver | Experimental |
 | TIDRADIO TD-H3 family | `drivers/newchirp_tdh3.py` | OEM-verified TD-H3 clone serial, 38400 8N1 | Invalid brightness normalized; five-attempt identity probe | Stock CHIRP driver | Stock CHIRP driver | Experimental compatibility override |
 | TIDRADIO TD-H8 fourth-generation | `drivers/newchirp_tdh8_serial.py` | ODMaster-verified TD-H8 G4 clone serial, 38,400 8N1 | Normal, HAM, and GMRS G4 identities; 151-channel physical read | Official 170-page map, offline-tested | Stock CHIRP driver | Experimental |
 | TIDRADIO TD-H9 (Normal, HAM, GMRS) | `drivers/newchirp_tdh8_serial.py` | TD-H8 G4 clone serial, 38,400 8N1 (TIDRADIO templates identical apart from the identity) | Full `0x1FEF` image, G4 channel decode; per-channel RX modulation (AM/FM) from byte 15 bits 0-1 as the OEM CPS does | Official 170-page G4 map; AM writes the RX modulation bits on any band | Stock CHIRP TD-H8 settings | TD-H9-GMRS: Supported; core read/write hardware-confirmed 2026-12-12 (settings untested). Normal and HAM: Experimental |
@@ -3329,6 +3329,18 @@ Last updated: 2026-12-27
 - Next milestone: affected owner retests an unmodified read image. If writing
   still fails, upload that image and the vendor CPS installer so the changed
   chipset’s write command can be reverse engineered.
+- UV-9R Pro "V2" writes (2026-12-28, ledger `w-20261227-d0af`): the owner's
+  trace (mailbox UID 1785) shows the radio silent from the `06` after the
+  block at 0x1FC0 onward, so it seems to end the session once the end of
+  memory is read; stock CHIRP reads that block right before writing. Static
+  analysis of Baofeng's UV-9R CPS (`WP970I_ENG_CPS.exe`, download SHA-256
+  `9d0786e094c2e028febfb49ce19c8b7a1b0530657cb26298f36f0b5fd3587610`): the
+  OnComm handler at 0x4A9500 answers the radio's identity with the first
+  frame, `06 58 hi lo 10` + 16 bytes (21 bytes, length set at 0x4ABE2F),
+  sends every later frame the same way (0x4A9E37), and reads nothing first.
+  The owner says that software writes these radios and the change stays.
+  NewChirp follows it only after an unanswered first block. Offline-tested
+  against a simulated radio; not yet tried on a physical V2 radio.
 
 ### Kenwood TS-2000
 

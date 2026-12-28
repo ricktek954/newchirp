@@ -90,5 +90,110 @@ class UV9RDriverTest(unittest.TestCase):
             )
 
 
+class FakeRadio:
+    """A WP970I-family radio on the other end of the cable."""
+
+    def __init__(self, magic, ends_after_last_block, wants_ack_prefix):
+        self.magic = magic
+        self.ends = ends_after_last_block
+        self.prefix = wants_ack_prefix
+        self.memory = bytearray(b"\x11" * 0x2000)
+        self.open = False
+        self.last_read = None
+        self.sessions = 0
+        self.writes = []
+        self.out = bytearray()
+        self.timeout = 0
+        self.baudrate = 0
+        self.parity = "N"
+
+    def read(self, amount):
+        data = bytes(self.out[:amount])
+        del self.out[:amount]
+        return data
+
+    def write(self, data):
+        data = bytes(data)
+        if data == self.magic:
+            self.open, self.sessions, self.last_read = (
+                True, self.sessions + 1, None)
+            self.out += b"\x06"
+        elif not self.open:
+            return
+        elif data == b"\x02":
+            self.out += bytes.fromhex("aa307904000520dd")
+        elif data == b"\x06":
+            if self.ends and self.last_read == 0x1FC0:
+                self.open = False
+                return
+            self.out += b"\x06"
+        elif data[:1] == b"S":
+            address = int.from_bytes(data[1:3], "big")
+            self.last_read = address
+            self.out += b"X" + data[1:4] + self.memory[
+                address:address + data[3]]
+        elif data[:2] == b"\x06X" or data[:1] == b"X":
+            frame = data[1:] if data[:1] == b"\x06" else data
+            if self.prefix and data[:1] != b"\x06":
+                return
+            address = int.from_bytes(frame[1:3], "big")
+            self.memory[address:address + 16] = frame[4:20]
+            self.writes.append((address, data[:1] == b"\x06"))
+            self.out += b"\x06"
+
+
+class UV9RProUploadTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        bridge = _load_bridge()
+        cls.directory = bridge.load_chirp(
+            str(SOURCE), str(PYTHON_VENDOR), str(ROOT / "drivers"))
+        cls.bridge = bridge
+        cls.base = cls.directory.get_radio("Baofeng_BF-A58")
+        cls.driver = importlib.import_module(cls.base.__module__)
+        cls.driver.time = type("T", (), {"sleep": staticmethod(
+            lambda _s: None)})
+        cls.driver.baofeng_common.time = cls.driver.time
+
+    def _upload(self, model, **kwargs):
+        radio_class = self.directory.get_radio(model)
+        pipe = FakeRadio(radio_class._magic[0], **kwargs)
+        image = bytearray(b"\x11" * 0x2008)
+        image[0x20:0x30] = b"\x22" * 16
+        radio = radio_class(None)
+        radio._mmap = self.driver.baofeng_common.memmap.MemoryMapBytes(
+            bytes(image))
+        radio.pipe = pipe
+        radio.status_fn = lambda _status: None
+        radio.sync_out()
+        return pipe
+
+    def test_newchirp_owns_the_pro_and_its_aliases(self):
+        self.assertEqual(self.base.__module__,
+                         "newchirp.drivers.newchirp_uv9r")
+        aliases = self.bridge.alias_models(self.directory)
+        for model in ("Baofeng_UV-9R_Pro", "Rugged_RH5X"):
+            self.assertEqual(aliases[model][1], "Baofeng_BF-A58", model)
+
+    def test_radio_that_ends_the_session_is_written_like_the_cps(self):
+        for model in ("Baofeng_BF-A58", "Baofeng_UV-9R"):
+            pipe = self._upload(model, ends_after_last_block=True,
+                                wants_ack_prefix=True)
+            self.assertEqual(pipe.sessions, 2, model)
+            self.assertEqual(pipe.memory[0x20:0x30], b"\x22" * 16)
+            self.assertTrue(all(prefixed for _a, prefixed in pipe.writes))
+            addresses = [address for address, _p in pipe.writes]
+            self.assertEqual(addresses[0], 0)
+            self.assertEqual(len(addresses), len(set(addresses)))
+
+    def test_radio_that_answers_keeps_the_stock_upload(self):
+        for model in ("Baofeng_BF-A58", "Baofeng_UV-9R"):
+            pipe = self._upload(model, ends_after_last_block=False,
+                                wants_ack_prefix=False)
+            self.assertEqual(pipe.sessions, 1, model)
+            self.assertEqual(pipe.memory[0x20:0x30], b"\x22" * 16)
+            self.assertFalse(any(prefixed for _a, prefixed in pipe.writes))
+
+
 if __name__ == "__main__":
     unittest.main()

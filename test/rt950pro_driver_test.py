@@ -361,6 +361,27 @@ class RT950ProDriverTest(unittest.TestCase):
             legacy.set_memory(legacy.get_memory(1))
         self.assertTrue(legacy.get_memory(970).empty)
 
+    def test_file_from_another_program_is_named_as_such(self):
+        """2026-12-28, mailbox UID 1851: a 0x8180-byte file made elsewhere
+        was blamed on an older NewChirp, and its settings bytes at 0x7800
+        showed up as channels above 960."""
+        from chirp import errors, memmap
+        image = bytearray(b"\xff" * 0x8180)
+        image[0:32] = _record(146_520_000, 146_520_000)
+        image[970 * 32:971 * 32] = _record(146_520_000, 146_520_000)
+        serial = FakeRT950ProSerial()
+        radio = self._radio(serial)
+        radio._mmap = memmap.MemoryMapBytes(bytes(image))
+        self.assertEqual(radio.get_memory(1).freq, 146_520_000)
+        self.assertTrue(radio.get_memory(971).empty)
+        for action in (lambda: radio.set_memory(radio.get_memory(1)),
+                       radio.sync_out):
+            with self.assertRaisesRegex(errors.RadioError,
+                                        "not saved by NewChirp") as caught:
+                action()
+            self.assertIn("Ferrite", str(caught.exception))
+        self.assertFalse(serial.writes)
+
     def test_write_reads_the_channels_back(self):
         serial = FakeRT950ProSerial(self._radio_memory())
         radio = self._radio(serial)
