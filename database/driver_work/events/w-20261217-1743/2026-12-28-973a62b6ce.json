@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 10:01:25",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "git:uv32-wavex/wavex-uv32@0463390",
+  "item": "w-20261217-1743",
+  "occurred_at": "2026-12-28",
+  "summary": "WaveX 9.4 source (0463390): same Chan record, CHXB/WXZN addresses and R/E/W/Q commands as 9.0; adds P (screen progress), a capability bit and a two-sector JRNL note. Its authors' own CHIRP driver covers 9.0 and newer with one layout. 9.2-9.4 can be accepted after tests"
+}

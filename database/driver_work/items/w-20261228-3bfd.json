@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-28 10:05:31",
+  "kind": "bug",
+  "manufacturer": "QYT",
+  "model": "KT8900",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:1824",
+  "status": "awaiting_user",
+  "summary": "macOS 1.0.111: no serial device at the chosen path.",
+  "title": "macOS: usbserial port vanished before the read",
+  "uid": "w-20261228-3bfd"
+}

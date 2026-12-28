@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 10:01:26",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "artifact:sha256:9d0786e094c2e028febfb49ce19c8b7a1b0530657cb26298f36f0b5fd3587610",
+  "item": "w-20261227-d0af",
+  "occurred_at": "2026-12-28",
+  "summary": "Reporter writes with Baofeng's UV-9R CPS from its download page. Fetched and unpacked (WP970I_ENG_CPS.exe, VB6, 2015); write path not traced yet"
+}

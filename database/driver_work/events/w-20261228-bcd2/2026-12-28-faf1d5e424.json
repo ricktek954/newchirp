@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 10:05:29",
+  "details": "Windows 1.0.110: 14-byte command never left the PC; Bluetooth port or stuck cable driver suspected.",
+  "event_type": "created",
+  "external_ref": "mailbox:1822",
+  "item": "w-20261228-bcd2",
+  "occurred_at": "2026-12-28",
+  "summary": "COM4 accepted no data for 20 s"
+}

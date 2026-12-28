@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 10:01:24",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:1830",
+  "item": "w-20261217-1743",
+  "occurred_at": "2026-12-28",
+  "summary": "First owner on WaveX 9.4 (Windows 1.0.111): link, hello and version work; refused because only 9.0 is accepted"
+}

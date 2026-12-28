@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 10:01:28",
+  "details": "Windows 1.0.110 COM7: PROGRAMCOLOR answered 50 in 0.00 s, the echoed 'P'; radio silent. Earlier write had worked. Message should name the plug/cable.",
+  "event_type": "created",
+  "external_ref": "mailbox:1833",
+  "item": "w-20261228-b9c7",
+  "occurred_at": "2026-12-28",
+  "summary": "Cable echo shown as 'Unexpected response from radio'"
+}

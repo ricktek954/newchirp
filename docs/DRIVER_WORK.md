@@ -174,6 +174,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261225-0b16 bug | awaiting_user | normal:** macOS: only the cable's echo (0x50) to PROGRAMBFNOR; radio silent
   macOS 1.0.101 (UID 1723), reply in 0.00 s = cable echo. Advised seating the plug fully, radio on, volume up.
   Source: `email` mailbox:UID 1723
+- **#w-20261228-90d3 bug | awaiting_user | normal:** Windows error 31 opening COM3
+  Windows 1.0.106: the USB serial driver reports a device failure; radio never contacted.
+  Source: `email` mailbox:1817
 
 ### 5RX
 
@@ -568,6 +571,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261225-824f bug | fix_committed | normal:** Saving a channel at slot 93 'did nothing'
   Windows 1.0.101. Attached image already has ch 93 = SEA 16 156.800, and slot 8 saved fine; no error logged. Asked whether SEA 16 is the channel they added and whether it was written to the radio.
   Source: `email` mailbox:UID 1729
+- **#w-20261228-bf58 bug | awaiting_user | normal:** Second transfer gets no answer until the cable is reconnected
+  Windows 1.0.111 COM3: port opens and commands go out, radio silent on the second transfer; reconnecting the cable clears it.
+  Source: `email` mailbox:1831,1832
 
 ### UV-82HP
 
@@ -1434,6 +1440,18 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source 40f884b29; universal DMG notarized 2a2a02d7-5b03-42a9-b359-377f5ffbb82d, stapled; SHA-256 da6ff7d6471fd147182f801c931574cce5644e4449e8e4ac77cd3882c010dc3f
   Source: `build` downloads/NewChirp-1.0.103.dmg
 
+### Port detection
+
+- **#w-20261228-660b enhancement | open | normal:** Prefer USB-serial ports over COM ports named 'Communications Port'
+  Owner's Windows names: COM2 'Communications Port', COM3 'USB-SERIAL CH340' (the radio)
+  Source: `email` mailbox:1828
+
+### Repeater search
+
+- **#w-20261228-d7af enhancement | open | normal:** Insert search results into blank slots and show how many are left
+  Third choice beside Replace and Insert starting at channel, with a count of free slots
+  Source: `email` mailbox:1831
+
 ### Upstream CHIRP
 
 - **#w-20261128-d1f0 maintenance | released | normal:** Adopt upstream CHIRP f28d9202 (99 commits past pin 21e42e45)
@@ -1459,6 +1477,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `email triage 2026-11-25` INBOX:983
 - **#w-20261217-dad3 enhancement | closed | normal:** Public change log / release notes page
   Source: `email` Sent:868
+
+### Website forum
+
+- **#w-20261228-ddc9 bug | open | high:** Forum refuses .img radio files, including our own backups
+  server.mjs parseForumFile requires the file to START with 'CHIRP', but CHIRP and NewChirp images start with radio memory and carry the 'chirp..img' marker in a trailer. Owner could not attach a KT-780 Plus backup.
+  Source: `forum` forum:topic-104 post 259; mailbox UID 1823
 
 ### Windows desktop
 
@@ -1622,6 +1646,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-8e57 bug | investigating | normal:** Names cut at a space
   Owner read both VHF and UHF radios with the Web Programmer (first hardware reads). Names stop at a space, so the space is probably stored as 00 or FF; needs the backup file.
   Source: `email` mailbox UID 1765 (forum topic 104)
+- **#w-20261228-c30f bug | open | normal:** Web Programmer cuts names at a space
+  lib/btech-mobile-web.ts decodeName stops at the first FF; this family stores a space inside a name as FF (upstream btech get_memory strips trailing FF and turns the rest into spaces). Desktop reads it correctly. Owner: 'MURS 1' shown short. Affects every model on that web module. Frequencies and tones on both radios match (owner).
+  Source: `forum` forum:topic-104 post 259 screenshot
 - **#w-20261202-fece new_driver | awaiting_user | normal:** New driver for QYT KT-780 Plus (VHF 256ch / UHF 200ch)
   Forum request (KT-780 Plus VHF and UHF). OEM CPS downloaded from qytradio.com and statically analysed: Wouxun-built VB6, 9600 8N1, handshake 55 20 18 04 08 FF DC 02, 'S' AH AL 40 reads of 0x0000-0x103F plus 0x3DF0. Channel layout not yet recovered. See docs/QYT_KT780PLUS_PROTOCOL.md.
   Source: `forum` QYT KT-780 Plus VHF and UHF topic (2026-12-01)
@@ -1646,6 +1673,15 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261216-e267 bug | closed | normal:** No response on COM7; reporter address undeliverable
   Windows 1.0.94: one 8-byte command, no answer. Reply-To domain has no mail server, so no reply possible.
   Source: `email` mailbox:UID 1484
+- **#w-20261228-3bfd bug | awaiting_user | normal:** macOS: usbserial port vanished before the read
+  macOS 1.0.111: no serial device at the chosen path.
+  Source: `email` mailbox:1824
+
+### KT8900D
+
+- **#w-20261228-6512 bug | open | normal:** Blocked cable shows only 'Error sending data to radio'
+  Windows 1.0.110 COM4: 8-byte handshake did not leave the PC in 20 s. The btech driver hides the bridge's cable message.
+  Source: `email` mailbox:1835
 
 ## Radioddity
 
@@ -1714,6 +1750,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Zones are fixed 100-channel blocks (zone 2 = 101-200); owner thought zones 2-10 could not be written
   Source: `email` mailbox:UID 1740
 
+### GM-30 Pro
+
+- **#w-20261228-b9c7 bug | open | normal:** Cable echo shown as 'Unexpected response from radio'
+  Windows 1.0.110 COM7: PROGRAMCOLOR answered 50 in 0.00 s, the echoed 'P'; radio silent. Earlier write had worked. Message should name the plug/cable.
+  Source: `email` mailbox:1833
+
 ### GS-10B
 
 - **#w-20261121-c071 bug | awaiting_user | normal:** No response from radio on first read (Windows 1.0.65)
@@ -1734,6 +1776,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### TRIVOX
 
+- **#w-20261228-bcd2 bug | awaiting_user | normal:** COM4 accepted no data for 20 s
+  Windows 1.0.110: 14-byte command never left the PC; Bluetooth port or stuck cable driver suspected.
+  Source: `email` mailbox:1822
 - **#w-20261221-7638 new_driver | fix_committed | normal:** Radioddity TRIVOX support (reads as RT-950; 800 MHz channels flagged out of band)
   Owner read it with an RT-950 profile; 8 channels at 800 MHz flagged out of band (RT-950 Pro bands stop at 580 MHz; base RT-950 allows 18-1000). Zone starts in CPS All Channel Mode: 1, 100, 199, 397, 496. Asked which profile and for the TRIVOX CPS name/source
   Source: `email` mailbox:UID-1635
@@ -2210,6 +2255,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### KG-905G Plus
 
+- **#w-20261228-782b bug | awaiting_user | normal:** No answer on COM3 or COM4
+  Windows 1.0.111: three 8-byte commands unanswered on both ports.
+  Source: `email` mailbox:1826,1827
 - **#49 maintenance | experimental | normal:** Current driver status
   Transport: Wouxun clone serial, 19200 8N1, DTR on, RTS on. Read: Yes, offline-tested. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:73

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 10:05:23",
+  "details": "Owner's Windows names: COM2 'Communications Port', COM3 'USB-SERIAL CH340' (the radio)",
+  "event_type": "created",
+  "external_ref": "mailbox:1828",
+  "item": "w-20261228-660b",
+  "occurred_at": "2026-12-28",
+  "summary": "Prefer USB-serial ports over COM ports named 'Communications Port'"
+}

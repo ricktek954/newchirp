@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-28 10:05:32",
+  "kind": "bug",
+  "manufacturer": "Wouxun",
+  "model": "KG-905G Plus",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:1826,1827",
+  "status": "awaiting_user",
+  "summary": "Windows 1.0.111: three 8-byte commands unanswered on both ports.",
+  "title": "No answer on COM3 or COM4",
+  "uid": "w-20261228-782b"
+}

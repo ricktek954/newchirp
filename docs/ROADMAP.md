@@ -96,6 +96,16 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179840831517.31633.15933729845900917222@newchirp.net`
 - **2026-12-27** Yaesu VX-8R (#w-20261227-cf93, bug, awaiting_user): Told reporter the corrected jack instructions will be in the next version
   Ref: `mail:179840406552.99073.6989907339254469043@newchirp.net`
+- **2026-12-28** Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, new_driver, fix_committed): Told a WaveX 9.4 owner support is planned and we will email when it is ready
+  Ref: `mail:179845227707.71594.2172673563403831398@newchirp.net`
+- **2026-12-28** NewChirp Port detection (#w-20261228-660b, enhancement, open): Told the owner the names will be used to help pick the USB cable
+  Ref: `mail:179845225333.71594.529707114007903584@newchirp.net`
+- **2026-12-28** NewChirp Repeater search (#w-20261228-d7af, enhancement, open): Told the reporter filling blank slots and a free-slot count is on the list
+  Ref: `mail:179845224809.71594.11061005223916742718@newchirp.net`
+- **2026-12-28** Radioddity GM-30 Pro (#w-20261228-b9c7, bug, open): Told the owner the 'Unexpected response' message will be made clearer; asked to reseat the plug
+  Ref: `mail:179845227977.71594.9079202882681572512@newchirp.net`
+- **2026-12-28** Zastone D500 (#w-20261224-f8b1, new_driver, released): Told the owner we will work on D500 writing next (no date); asked for a clean reinstall of the latest Windows version
+  Ref: `mail:179845224546.71594.17190259378448977427@newchirp.net`
 
 ## Requested radios and features
 
@@ -134,6 +144,8 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261227-b8a6, fix_committed, normal): Visible link to newchirp.net in the apps
 - NewChirp Desktop app (#w-20261227-a6bc, open, normal): Hint when the port name suggests the wrong programming cable
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
+- NewChirp Port detection (#w-20261228-660b, open, normal): Prefer USB-serial ports over COM ports named 'Communications Port'
+- NewChirp Repeater search (#w-20261228-d7af, open, normal): Insert search results into blank slots and show how many are left
 - NewChirp Web Programmer and desktop (#w-20261204-8025, fix_committed, normal): Expert mode: skip write confirmations, with a visible indicator
 - NewChirp Windows desktop (#w-20261223-3931, awaiting_user, normal): Load CHIRP modules on Windows inside an AppContainer sandbox
 - Pxton PX-999S (#w-20261201-7003, experimental, normal): Pxton PX-999S reads as Baofeng BF-T20FRS (P3107 F7 00 00); list as alias once a write is confirmed
