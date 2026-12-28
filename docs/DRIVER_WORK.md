@@ -499,10 +499,10 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-5R Mini (Open UV-5R Mini firmware)
 
-- **#w-20261226-900f bug | fix_committed | normal:** iOS Bluetooth: 'does not expose a writable, notifying radio programming characteristic' on Open UV-5R Mini 1.0.26
+- **#w-20261226-900f bug | released | normal:** iOS Bluetooth: 'does not expose a writable, notifying radio programming characteristic' on Open UV-5R Mini 1.0.26
   Forum report: NewChirp iOS finds the radio (BT CPS 1.5) but refuses it. The firmware's Bluetooth link is a Nordic UART service with separate write and notify characteristics and needs a paired phone; the app only accepted one FFE1-style characteristic.
   Source: `forum` 
-- **#w-20261227-2414 bug | fix_committed | normal:** Zones missing after saving to a file and reopening it (desktop Save writes CSV only)
+- **#w-20261227-2414 bug | released | normal:** Zones missing after saving to a file and reopening it (desktop Save writes CSV only)
   Owner read the radio, added a zone and wrote it successfully; the saved file had no zones when reopened. Save writes CHIRP CSV, which has no field for banks or zones, and desktop had no way to save the .img. Affects every radio with banks/zones.
   Source: `forum` forum:open-uv5r-mini-thread 2026-12-27
 - **#w-20261224-6b61 new_driver | released | normal:** Baofeng UV-5R Mini on Open UV-5R Mini firmware (channels + MMZ1 zones)

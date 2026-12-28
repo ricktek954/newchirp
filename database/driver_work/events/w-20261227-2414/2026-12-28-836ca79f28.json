@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 17:05:29",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "forum:topic/112#post-266",
+  "item": "w-20261227-2414",
+  "occurred_at": "2026-12-28",
+  "summary": "Radio file save is in Windows and Linux 1.0.113 (option text found in the published Linux build; Windows judged by its embedded version and source history)"
+}
