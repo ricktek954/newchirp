@@ -873,6 +873,23 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.113` is uploaded from source commit `28aaa43b1` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.112: UV-32 WaveX 9.2 to 9.4; Mid power on the 5RH Pro
+  family; GM-30 Pro/Plus connection retry; clearer stuck-cable message;
+  UV-9R and UV-9R Pro writes open a new session with Baofeng's own framing
+  when the first block gets no answer (`w-20261227-d0af`); clearer message
+  for RT-950 Pro files from other programs; UV-5RM Plus v2 leaves
+  Experimental (owner-confirmed). The other changes are not confirmed on a
+  radio. Verification: analyzer clean; 330 Flutter tests passed; all 129
+  Python test files passed (the catalog test after a label fix); embedded
+  `1.0.113` / `113`; `check_bundle_drivers.py -B` ok on arm64 and x64
+  (107 NewChirp IDs, 77 vendors, 695 models); Gatekeeper accepted the DMG;
+  notarization `dfeac0fe-4862-4b65-af50-cffc33757fd3`; local, server and
+  public SHA-256
+  `7dbc7146ccfcbac8735ddfd6a1db66173bde1c67ea7c21910cbdb49e9cacd5ed`.
+  Windows and Linux are at `1.0.112`; what those builds contain was not
+  checked here.
 - macOS `1.0.112` is uploaded from source commit `6ef48738e` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.111: the Baofeng UV-5R Mini driver recovers when the
@@ -3442,8 +3459,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.112+112` (macOS `1.0.112`; Windows
-  `1.0.111`; Linux `1.0.111`)
+- Checked-out source version: `1.0.113+113` (macOS `1.0.113`; Windows
+  `1.0.112`; Linux `1.0.112`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`

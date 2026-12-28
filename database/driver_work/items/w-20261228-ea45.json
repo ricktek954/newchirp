@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-28 12:08:57",
+  "kind": "bug",
+  "manufacturer": "Radtel",
+  "model": "RT-950 Pro",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:1851,1853",
+  "status": "fix_committed",
+  "summary": "Windows 1.0.112: 0x8180-byte CHIRP-format file, never a NewChirp layout, opened as the stock model on a radio reported earlier (UID 1784) to run Ferrite. Settings bytes at 0x7800 shown as channels above 960.",
+  "title": "File from another program refused as 'saved by an older NewChirp'",
+  "uid": "w-20261228-ea45"
+}

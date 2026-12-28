@@ -607,7 +607,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-9R Pro
 
-- **#w-20261227-d0af bug | investigating | normal:** V2 radios read but do not answer the first write block
+- **#w-20261227-d0af bug | fix_committed | normal:** V2 radios read but do not answer the first write block
   1.0.106: identity and reads fine, first 20-byte write frame unanswered. UV-9R Pro is a CHIRP BF-A58 alias and does not use the retry in newchirp_uv9r.py. Need the V2 CPS.
   Source: `email` mailbox UID 1785
 
@@ -1182,6 +1182,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `maintainer` 
 - **#w-20261228-9390 release | released | normal:** macOS 1.0.112 published
   Universal signed, notarized and stapled DMG from 6ef48738e: UV-5R Mini recovers when reply bytes arrive late (not hardware-confirmed). SHA-256 39777f6b0d405ce14e675040eb33f4dbcee64b381193bb653b85dbc8de5f1e8f
+  Source: `maintainer` 
+- **#w-20261228-5cac release | released | normal:** macOS 1.0.113 published
+  Universal signed, notarized and stapled DMG from 28aaa43b1. SHA-256 7dbc7146ccfcbac8735ddfd6a1db66173bde1c67ea7c21910cbdb49e9cacd5ed
   Source: `maintainer` 
 
 ### Linux arm64 (Raspberry Pi)
@@ -1878,6 +1881,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261224-26e3 bug | awaiting_user | normal:** Ferrite 0.9.17: no answer to wake bytes or HELLO (1.0.99, COM3)
   UID 1686: 03, 00 and HELLO unanswered. Ferrite docs: Cable port must be Auto/Link (MENU 0 9 2 3), KISS on cable or a speaker mic silences the cable.
   Source: `email` INBOX:1686
+- **#w-20261228-ea45 bug | fix_committed | normal:** File from another program refused as 'saved by an older NewChirp'
+  Windows 1.0.112: 0x8180-byte CHIRP-format file, never a NewChirp layout, opened as the stock model on a radio reported earlier (UID 1784) to run Ferrite. Settings bytes at 0x7800 shown as channels above 960.
+  Source: `email` mailbox:1851,1853
 - **#w-20261120-36d6 enhancement | released | normal:** Stock-firmware RT-950 Pro over Bluetooth
   Add experimental read-only Android Bluetooth support for the stock RT-950 Pro. The stock CPS 1.3.3 exposes a BT Write switch at function-settings byte 29; iOS/Android programming is advertised but the exact BLE wire behavior still requires app or hardware evidence. Bluetooth writes remain disabled.
   Source: `email` INBOX:854

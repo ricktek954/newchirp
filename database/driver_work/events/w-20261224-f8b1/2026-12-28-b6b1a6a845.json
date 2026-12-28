@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-28 12:08:24",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:1849,1852,1854,1855,1856",
+  "item": "w-20261224-f8b1",
+  "occurred_at": "2026-12-28",
+  "summary": "Owner reads the D500 but it restarts after every read or write; sent photos of the CPS option and signal pages. The Windows install error was an open older copy"
+}
