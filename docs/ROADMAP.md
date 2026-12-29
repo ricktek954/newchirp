@@ -112,6 +112,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179846135281.60373.822183924012542315@newchirp.net`
 - **2026-12-29** AnyTone AT-D878UVII Plus (#w-20261123-2772, new_driver, experimental): Told the owner we will email if writing is ready to test
   Ref: `mail:179854038627.37478.496448638428883795@newchirp.net`
+- **2026-12-29** Baofeng TP-5 (#w-20261229-1c41, enhancement, awaiting_user): Asked for the TXP power levels (two: UV-5R, three: BF-F8HP); told the owner we will email when the TP-5 is listed
+  Ref: `mail:179854086599.43508.1540673245645984508@newchirp.net`
 - **2026-12-29** Icom IC-41S (#w-20261221-63a0, enhancement, awaiting_user): Told the owner priority channel, startup channel and repeater scan can be added
   Ref: `mail:179854036678.37478.11525096725706634485@newchirp.net`
 - **2026-12-29** NewChirp Desktop (#w-20261229-58e8, enhancement, open): Told the requester it is on the list and we will email if it is added
@@ -127,7 +129,7 @@ close it with `--type promise_kept` (done, user told) or
 
 - Abbree AR8118 (#w-20261223-cf1f, pending_validation, normal): AR-8118 radio settings page
 - Baofeng BF-F8HP-PRO (#w-20261216-d04a, fix_committed, normal): Import RadioReference.com frequency CSV
-- Baofeng TP-5 (#w-20261229-1c41, open, normal): List the TP-5 as a UV-5R variant
+- Baofeng TP-5 (#w-20261229-1c41, awaiting_user, normal): List the TP-5 as a UV-5R variant
 - BTECH UV-PRO (#w-20261214-36a3, open, low): Edit channel-group names; read/write every group in one operation
 - BTECH UV-PRO (#w-20261217-7026, open, normal): Copy channels from Frequency Reference lists into a channel group
 - BTECH UV-PRO (#w-20261217-9a3f, fix_committed, normal): Show UV-PRO channels as 1-30 to match the BTECH app

@@ -366,7 +366,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### TP-5
 
-- **#w-20261229-1c41 enhancement | open | normal:** List the TP-5 as a UV-5R variant
+- **#w-20261229-1c41 enhancement | awaiting_user | normal:** List the TP-5 as a UV-5R variant
   Owner programs TP-5 radios with CHIRP-next's UV-5R model; photo supplied. Not yet confirmed in NewChirp.
   Source: `email` mailbox:1893
 
