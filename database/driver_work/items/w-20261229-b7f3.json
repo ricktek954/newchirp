@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "email",
   "source_ref": "mailbox:1900",
-  "status": "investigating",
+  "status": "fix_committed",
   "summary": "Windows 1.0.114, COM3: ID; at 38400 answered ?; in 0.01 s, all other rates silent. The 115200 probe leaves garbage in the radio's command buffer, so the first ID; at the right rate is refused and detection moves on without a retry. Reproduced on a simulated radio at 38400 and 9600.",
   "title": "CAT detection gives up on '?;' at the correct baud rate",
   "uid": "w-20261229-b7f3"

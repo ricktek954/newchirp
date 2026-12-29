@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-29 10:33:53",
+  "kind": "enhancement",
+  "manufacturer": "NewChirp",
+  "model": "Desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:1896",
+  "status": "open",
+  "summary": "Owner had to rename the .img to .txt to attach it in Gmail",
+  "title": "Easier way to email radio files (Gmail blocks .img attachments)",
+  "uid": "w-20261229-ab28"
+}

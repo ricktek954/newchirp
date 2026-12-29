@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-29 10:33:53",
+  "details": "Owner had to rename the .img to .txt to attach it in Gmail",
+  "event_type": "created",
+  "external_ref": "mailbox:1896",
+  "item": "w-20261229-ab28",
+  "occurred_at": "2026-12-29",
+  "summary": "Easier way to email radio files (Gmail blocks .img attachments)"
+}

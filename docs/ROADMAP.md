@@ -110,6 +110,16 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179849150772.12670.16564209222948671914@newchirp.net`
 - **2026-12-28** Zastone D500 (#w-20261224-f8b1, new_driver, hardware_tested): Told the D500 owner the Windows app gets channel writing in a later update (no date)
   Ref: `mail:179846135281.60373.822183924012542315@newchirp.net`
+- **2026-12-29** AnyTone AT-D878UVII Plus (#w-20261123-2772, new_driver, experimental): Told the owner we will email if writing is ready to test
+  Ref: `mail:179854038627.37478.496448638428883795@newchirp.net`
+- **2026-12-29** Icom IC-41S (#w-20261221-63a0, enhancement, awaiting_user): Told the owner priority channel, startup channel and repeater scan can be added
+  Ref: `mail:179854036678.37478.11525096725706634485@newchirp.net`
+- **2026-12-29** NewChirp Desktop (#w-20261229-58e8, enhancement, open): Told the requester it is on the list and we will email if it is added
+  Ref: `mail:179854037737.37478.8574422984646224603@newchirp.net`
+- **2026-12-29** NewChirp Desktop (#w-20261229-ab28, enhancement, open): Told the owner we will look at making this easier
+  Ref: `mail:179854038627.37478.496448638428883795@newchirp.net`
+- **2026-12-29** Yaesu FTX-1 (#w-20261229-b7f3, bug, fix_committed): Told the owner the fix will be in the next Windows update; suggested the Web Programmer now
+  Ref: `mail:179854036141.37478.4345131353197349615@newchirp.net`
 
 ## Requested radios and features
 
@@ -148,6 +158,7 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261225-c357, open, normal): Repeater search: show distances and radius in miles (imperial option)
 - NewChirp Desktop (#w-20261227-b8a6, fix_committed, normal): Visible link to newchirp.net in the apps
 - NewChirp Desktop (#w-20261229-58e8, open, normal): Drag several selected channels up or down together
+- NewChirp Desktop (#w-20261229-ab28, open, normal): Easier way to email radio files (Gmail blocks .img attachments)
 - NewChirp Desktop app (#w-20261227-a6bc, open, normal): Hint when the port name suggests the wrong programming cable
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Port detection (#w-20261228-660b, open, normal): Prefer USB-serial ports over COM ports named 'Communications Port'

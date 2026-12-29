@@ -1185,6 +1185,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261229-58e8 enhancement | open | normal:** Drag several selected channels up or down together
   macOS 1.0.114 request. The drag handle carries one channel and dragging resets the selection to it.
   Source: `email` mailbox:1897
+- **#w-20261229-ab28 enhancement | open | normal:** Easier way to email radio files (Gmail blocks .img attachments)
+  Owner had to rename the .img to .txt to attach it in Gmail
+  Source: `email` mailbox:1896
 - **#w-20261217-9490 maintenance | open | normal:** Native C/C++ radio bridge without the Python runtime
   Source: `email` Sent:40
 
@@ -2569,7 +2572,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261217-e1b6 bug | fix_committed | normal:** 'Unknown file format' after a successful write with skipped channels
   Windows 1.0.94 COM8: 91- and 148-channel RepeaterBook writes completed and verified; post-write readImage of the CSV snapshot had no model and live_snapshot_radio could not build a port-less FTX-1.
   Source: `email` mailbox:UID 1529
-- **#w-20261229-b7f3 bug | investigating | high:** CAT detection gives up on '?;' at the correct baud rate
+- **#w-20261229-b7f3 bug | fix_committed | high:** CAT detection gives up on '?;' at the correct baud rate
   Windows 1.0.114, COM3: ID; at 38400 answered ?; in 0.01 s, all other rates silent. The 115200 probe leaves garbage in the radio's command buffer, so the first ID; at the right rate is refused and detection moves on without a retry. Reproduced on a simulated radio at 38400 and 9600.
   Source: `email` mailbox:1900
 - **#3 maintenance | experimental | normal:** Current driver status
