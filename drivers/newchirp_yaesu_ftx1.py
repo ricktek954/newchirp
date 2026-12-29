@@ -177,6 +177,12 @@ class YaesuFTX1Radio(
             pipe.baudrate = baud
             try:
                 response = _read_command(pipe, "ID;", timeout=0.5)
+                if not response:
+                    # "?;" is a clean refusal, so this rate is right: the
+                    # probe at the previous rate left garbage in the
+                    # radio's command buffer, and "?;" cleared it
+                    # (Windows 1.0.114 report, mailbox UID 1900).
+                    response = _read_command(pipe, "ID;", timeout=0.5)
             except errors.RadioError:
                 continue
             if response.endswith(IDENTIFICATION):

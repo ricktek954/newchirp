@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-29 10:23:39",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:1901",
+  "item": "w-20261221-63a0",
+  "occurred_at": "2026-12-29",
+  "summary": "Owner's three CS-41S backups: priority channel index is byte 0x0146 (08 to 03 = CB05 to CB-R02), startup channel index is byte 0x146D (03 to 12 hex = CB-R02 to channel 11). Zero-based positions. Power-cycle check still unanswered"
+}

@@ -117,6 +117,7 @@ close it with `--type promise_kept` (done, user told) or
 
 - Abbree AR8118 (#w-20261223-cf1f, pending_validation, normal): AR-8118 radio settings page
 - Baofeng BF-F8HP-PRO (#w-20261216-d04a, fix_committed, normal): Import RadioReference.com frequency CSV
+- Baofeng TP-5 (#w-20261229-1c41, open, normal): List the TP-5 as a UV-5R variant
 - BTECH UV-PRO (#w-20261214-36a3, open, low): Edit channel-group names; read/write every group in one operation
 - BTECH UV-PRO (#w-20261217-7026, open, normal): Copy channels from Frequency Reference lists into a channel group
 - BTECH UV-PRO (#w-20261217-9a3f, fix_committed, normal): Show UV-PRO channels as 1-30 to match the BTECH app
@@ -146,6 +147,7 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261225-4c31, awaiting_user, normal): Import Italian repeater list CSV (ponti-italia, columns QRG;TX, QRG;RX, Call, QTH...)
 - NewChirp Desktop (#w-20261225-c357, open, normal): Repeater search: show distances and radius in miles (imperial option)
 - NewChirp Desktop (#w-20261227-b8a6, fix_committed, normal): Visible link to newchirp.net in the apps
+- NewChirp Desktop (#w-20261229-58e8, open, normal): Drag several selected channels up or down together
 - NewChirp Desktop app (#w-20261227-a6bc, open, normal): Hint when the port name suggests the wrong programming cable
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Port detection (#w-20261228-660b, open, normal): Prefer USB-serial ports over COM ports named 'Communications Port'

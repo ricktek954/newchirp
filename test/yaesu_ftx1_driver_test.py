@@ -220,6 +220,33 @@ class YaesuFTX1Test(unittest.TestCase):
         self.radio_class(serial)
         self.assertEqual(serial.baudrate, 38400)
 
+    def test_detection_asks_again_after_garbage_from_the_previous_rate(self):
+        # Windows 1.0.114 (mailbox UID 1900): the 115200 probe left garbage
+        # in the radio's command buffer, so the first ID; at 38400 got "?;".
+        class BufferedCATSerial(FakeFTX1Serial):
+            rate = 38400
+            garbage = False
+
+            def write(self, data):
+                if self.baudrate != self.rate:
+                    self.garbage = True
+                    return len(data)
+                if self.garbage:
+                    self.garbage = False
+                    self._ack("?")
+                    return len(data)
+                return super().write(data)
+
+        saved = self.radio_class._detected_baud
+        self.addCleanup(setattr, self.radio_class, "_detected_baud", saved)
+        for rate in (38400, 9600):
+            with self.subTest(rate=rate):
+                self.radio_class._detected_baud = None
+                serial = BufferedCATSerial()
+                serial.rate = rate
+                self.radio_class.detect_from_serial(serial)
+                self.assertEqual(serial.baudrate, rate)
+
     def test_reads_frequencies_names_modes_and_tone(self):
         serial = FakeFTX1Serial()
         radio = self.radio_class(serial)

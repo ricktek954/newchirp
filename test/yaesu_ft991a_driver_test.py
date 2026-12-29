@@ -153,6 +153,29 @@ class YaesuFT991ADriverTest(unittest.TestCase):
         self.assertEqual(memory.duplex, "")
         self.assertEqual(memory.tmode, "")
 
+    def test_detection_asks_again_after_garbage_from_the_previous_rate(self):
+        # Same detection loop as the FTX-1 (mailbox UID 1900): the probe at
+        # the wrong rate made the radio refuse the first ID; at the right one.
+        class BufferedCATSerial(FakeFT991ASerial):
+            garbage = False
+
+            def write(self, data):
+                if self.baudrate != 9600:
+                    self.garbage = True
+                    return len(data)
+                if self.garbage:
+                    self.garbage = False
+                    self.responses.append(b"?;")
+                    return len(data)
+                return super().write(data)
+
+        saved = self.radio_class._detected_baud
+        self.addCleanup(setattr, self.radio_class, "_detected_baud", saved)
+        self.radio_class._detected_baud = None
+        serial = BufferedCATSerial(self._pairs())
+        self.radio_class.detect_from_serial(serial)
+        self.assertEqual(serial.baudrate, 9600)
+
     def test_write_session_finds_the_cat_baud_itself(self):
         # The bridge detects only on reads; a write opens a fresh session at
         # 38400. A radio set to 4800 answered ID; with 4 garbled bytes

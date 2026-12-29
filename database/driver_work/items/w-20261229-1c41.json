@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-29 10:23:39",
+  "kind": "enhancement",
+  "manufacturer": "Baofeng",
+  "model": "TP-5",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "email",
+  "source_ref": "mailbox:1893",
+  "status": "open",
+  "summary": "Owner programs TP-5 radios with CHIRP-next's UV-5R model; photo supplied. Not yet confirmed in NewChirp.",
+  "title": "List the TP-5 as a UV-5R variant",
+  "uid": "w-20261229-1c41"
+}

@@ -1203,7 +1203,7 @@ Last updated: 2026-12-27
 - Evidence: Yaesu FTX-1 CAT reference and public `cat-ftx1` commit
   `e77b599dbb27eff5b4bd49c01a689989cfcc9495`
 - Driver SHA-256:
-  `c3d15b3ce997ac2c49ae52672428e957d68c9d97433b07fea98e14bb18283461`
+  `17f3925287ccfe9e0257e0cd7708019de2fb964565ce234ad2bed6aa61feaadd`
 - Hardware validation: none
 - 1.0.48 field correction: active-channel selection now reads with `MC0;`
   and sends `MC0nnnnn;` without waiting for a nonexistent response.
@@ -1282,6 +1282,12 @@ Last updated: 2026-12-27
   when unedited (the tag is still written) and writes the shown mode when
   edited. Yaesu publishes no free FTX-1 programming software (RT Systems
   YPS-FTX1 is paid), so the CAT reference is the evidence. Offline-tested.
+- 2026-12-29 baud detection (field report, Windows 1.0.114, mailbox UID
+  1900): the read stopped with "CAT identification was not received". `ID;`
+  at 38400 was answered `?;` because the 115200 probe before it had left
+  garbage in the radio's command buffer, and detection moved on. A `?;` now
+  makes NewChirp ask again at the same rate. Also fixed in the FT-991/FT-991A
+  driver and the Web Programmer. Offline-tested; not confirmed on a radio.
 
 ### Yaesu FT-991
 
@@ -1357,7 +1363,7 @@ Last updated: 2026-12-27
   CW-LSB `CWR`, RTTY-LSB `RTTY`, RTTY-USB `RTTYR`, DATA-USB and DATA-LSB
   `DIG` (a write keeps the channel's existing DATA sideband; a new DIG
   channel is DATA-USB), DATA-FM `PKT`, C4FM `DN`. Offline-tested; driver
-  SHA-256 `452d5146b63144b3cdda1711f287827b8f06bdc7cb446d348ffeb2101177c7f9`.
+  SHA-256 `f3b16cf0d310eba18aef0b69a5a3c44ce12b9f4d47760ba14a6d488a45b74b97`.
 
 ### TYT MD-UV380
 

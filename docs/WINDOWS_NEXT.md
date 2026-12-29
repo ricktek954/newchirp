@@ -80,6 +80,12 @@ requirements" in `AGENTS.md`. New since 1.0.113:
   model instead of the UV-K1.
 - CHIRP module loading, if item 1 is finished.
 
+Windows 1.0.114 is live (checked 2026-12-29), so the version after it also
+gets:
+
+- Yaesu FTX-1, FT-991 and FT-991A: the read no longer gives up when the radio
+  answers `?;` at the right speed (`w-20261229-b7f3`).
+
 After publishing, run the live-version check and look at the download cards.
 René (D500) and the KG-Q10G and IC-92AD owners were told the desktop app would
 get these; `docs/ROADMAP.md` lists every promise. Emails need Rick's approval.

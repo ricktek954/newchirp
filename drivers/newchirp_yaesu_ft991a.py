@@ -255,6 +255,12 @@ class YaesuFT991ARadio(
             pipe.baudrate = baud
             try:
                 identity = _command(pipe, "ID;", timeout=0.5)
+                if not identity:
+                    # "?;" is a clean refusal, so this rate is right: the
+                    # probe at the previous rate left garbage in the
+                    # radio's command buffer (FTX-1 report, mailbox UID
+                    # 1900). Ask again before trying another rate.
+                    identity = _command(pipe, "ID;", timeout=0.5)
             except errors.RadioError:
                 continue
             if identity.endswith(cls.CAT_ID):
