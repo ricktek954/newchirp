@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-30 16:12:34",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "web:3240fd3",
+  "item": "w-20261221-7638",
+  "occurred_at": "2026-12-30",
+  "summary": "Website change deployed (Web Programmer and radio list); desktop build still to come"
+}

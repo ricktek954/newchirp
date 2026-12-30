@@ -122,6 +122,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179854038627.37478.496448638428883795@newchirp.net`
 - **2026-12-29** Yaesu FTX-1 (#w-20261229-b7f3, bug, fix_committed): Told the owner the fix will be in the next Windows update; suggested the Web Programmer now
   Ref: `mail:179854036141.37478.4345131353197349615@newchirp.net`
+- **2026-12-30** AnyTone AT-D890UV (#w-20261230-d2d7, new_driver, open): Told owner the AT-D890UV is not supported yet and is on the requested list
+  Ref: `mail:179864704116.15853.10871663186323399381@newchirp.net`
 
 ## Requested radios and features
 
