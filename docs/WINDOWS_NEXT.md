@@ -67,10 +67,9 @@ those replies, but send them only after Rick approves.
 
 ## 2. Next Windows version (only when Rick asks for a build)
 
-Windows is at 1.0.113, so the next one is 1.0.114. The version in
-`pubspec.yaml` and `lib/main.dart` is already 1.0.114 (macOS used it), so it
-needs no bump. Follow "Release artifact
-requirements" in `AGENTS.md`. New since 1.0.113:
+Windows is at 1.0.114, so the next one is 1.0.115 (see below). Follow "Release
+artifact requirements" in `AGENTS.md`. Already in 1.0.114, except CHIRP module
+loading, which was not checked here:
 
 - Icom IC-91/92AD: reading works again (every read used to fail).
 - New experimental radios: Icom IC-V3500, KSUN UV125D.
