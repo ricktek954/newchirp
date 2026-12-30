@@ -80,8 +80,9 @@ requirements" in `AGENTS.md`. New since 1.0.113:
   model instead of the UV-K1.
 - CHIRP module loading, if item 1 is finished.
 
-Windows 1.0.114 is live (checked 2026-12-29), so the version after it also
-gets:
+Windows 1.0.114 is live (checked 2026-12-29), so the next one is 1.0.115. The
+version in `pubspec.yaml` and `lib/main.dart` is already 1.0.115 (macOS used
+it, live 2026-12-30), so it needs no bump. It also gets:
 
 - Yaesu FTX-1, FT-991 and FT-991A: the read no longer gives up when the radio
   answers `?;` at the right speed (`w-20261229-b7f3`).
