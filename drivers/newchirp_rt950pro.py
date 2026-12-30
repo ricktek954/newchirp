@@ -538,17 +538,13 @@ class RadioddityTrivoxRadio(RT950ProRadio):
     @classmethod
     def get_prompts(cls):
         prompts = chirp_common.RadioPrompts()
-        prompts.experimental = (
-            "NewChirp TRIVOX support follows Radioddity's TRIVOX CPS 1.3.3, "
-            "which uses the same programming protocol as the Radtel RT-950 "
-            "Pro. Reading has been confirmed on a TRIVOX; writing has been "
-            "tested against the CPS protocol but not yet on a TRIVOX. Read "
-            "the radio and save the image as a backup before your first "
+        # Core read and write confirmed by an owner on 2026-12-29 (channels
+        # kept after a power cycle, mailbox UID 1903): no experimental prompt.
+        prompts.info = (
+            "Read the radio and save the image as a backup before your first "
             "write. Channel numbers are the CPS \"All CH Mode\" numbers: "
             "zone 1 is channels 1-99, zone 2 is 100-198, and so on. "
-            "Bluetooth is experimental and read-only."
-        )
-        prompts.info = (
+            "Bluetooth is experimental and read-only.\n"
             "Power the radio on normally and close the TRIVOX CPS or phone "
             "app before connecting. USB uses the TRIVOX programming cable "
             "at 115200 baud, 8N1, with RTS and DTR asserted and no hardware "

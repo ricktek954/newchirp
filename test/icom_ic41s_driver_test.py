@@ -477,7 +477,8 @@ class IcomIC41SDriverTest(unittest.TestCase):
         raw = radio._mmap[radio._channel_start:radio._channel_start + 22]
         self.assertEqual(struct.unpack(">I", raw[4:8])[0],
                          0x80000000 | 476950000)
-        self.assertEqual(struct.unpack("<H", raw[20:22])[0], 0x48)
+        # 0x20 shows the name "DATA"; it is not a duplex flag.
+        self.assertEqual(struct.unpack("<H", raw[20:22])[0], 0x68)
 
         # Transmit can be turned back on for an ordinary channel.
         memory.freq = 476425000
@@ -486,7 +487,49 @@ class IcomIC41SDriverTest(unittest.TestCase):
         radio.set_memory(memory)
         raw = radio._mmap[radio._channel_start:radio._channel_start + 22]
         self.assertEqual(struct.unpack(">I", raw[4:8])[0], 476425000)
-        self.assertEqual(struct.unpack("<H", raw[20:22])[0], 0x58)
+        self.assertEqual(struct.unpack("<H", raw[20:22])[0], 0x78)
+
+    def test_the_name_flag_follows_the_name(self):
+        """Mailbox UID 1934: a write cleared 0x20 on named simplex channels
+        and the radio stopped showing their names. The records are the ones
+        in the owner's CS-41S backup (UID 1904)."""
+        records = [
+            _record(476425000, 476425000, "CB01Si", flags=0x78),
+            _record(476425000, 477175000, "CB-R01", flags=0x70),
+            _record(476525000, 477275000, "CB-R05", flags=0x60),
+            _record(476500000, 476500000, "", flags=0x58),
+            _record(476950000, 0x80000000 | 476950000, "", flags=0x48),
+            _record(477400000, 477400000, "ROAD", flags=0x78),
+        ]
+        radio = self._radio(records)
+        before = radio._mmap.get_packed()
+        for number in range(1, len(records) + 1):
+            radio.set_memory(radio.get_memory(number))
+        after = radio._mmap.get_packed()
+        size = 22 * len(records)
+        start = radio._channel_start
+        self.assertEqual(after[start:start + size], before[start:start + size])
+
+        def flags(number):
+            at = start + 22 * (number - 1) + 20
+            return radio._mmap[at:at + 1][0]
+
+        # A radio an older version wrote to: the text is there, the flag not.
+        radio = self._radio([_record(476425000, 476425000, "CB01Si")])
+        memory = radio.get_memory(1)
+        self.assertEqual(memory.name, "CB01Si")
+        radio.set_memory(memory)
+        self.assertEqual(flags(1), 0x78)
+        memory.name = ""
+        radio.set_memory(memory)
+        self.assertEqual(flags(1), 0x58)
+
+        # An unnamed repeater is still a repeater.
+        radio = self._radio([_record(476425000, 477175000, "", flags=0x50)])
+        memory = radio.get_memory(1)
+        self.assertEqual((memory.duplex, memory.offset), ("split", 477175000))
+        radio.set_memory(memory)
+        self.assertEqual(flags(1), 0x50)
 
     def test_transmit_stays_inhibited_on_channels_22_23_and_61_to_63(self):
         from chirp import chirp_common

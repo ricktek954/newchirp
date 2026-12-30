@@ -49,6 +49,11 @@ MARKERS = (
     CHANNEL_MARKERS + NAME_MARKERS + (SETTINGS_MARKER,) + OPTIONAL_MARKERS
 )
 REQUIRED_MARKERS = CHANNEL_MARKERS + NAME_MARKERS + (SETTINGS_MARKER,)
+# A radio with few channels may not have its last channel or name pages yet:
+# an owner's radio with 33 channels had no 1A and 1B (2026-12-29, mailbox UID
+# 1905). Those channels are then left out. A gap before a page that exists
+# still stops the clone.
+GROWING_MARKERS = (CHANNEL_MARKERS, NAME_MARKERS)
 MEM_SIZE = len(MARKERS) * PAGE_SIZE
 MAX_PAGES = 0x100
 
@@ -198,6 +203,26 @@ def name_offset(number):
     """Name offset of channel 1-1000 in the image (CPS 0x426D70)."""
     index = number - 1
     return NAME_BASE + index * NAME_STRIDE + index // NAMES_PER_PAGE * 4
+
+
+def missing_markers(present):
+    """Markers that must be there, given the ones that are."""
+    missing = [] if SETTINGS_MARKER in present else [SETTINGS_MARKER]
+    for group in GROWING_MARKERS:
+        last = max((i for i, m in enumerate(group) if m in present), default=0)
+        missing += [m for m in group[:last + 1] if m not in present]
+    return sorted(missing)
+
+
+def usable_channels(present):
+    """Channels 1-N whose record and name page both exist."""
+    pages = sum(marker in present for marker in CHANNEL_MARKERS)
+    names = sum(marker in present for marker in NAME_MARKERS)
+    return min(
+        CHANNEL_COUNT,
+        FIRST_PAGE_CHANNELS + (pages - 1) * PAGE_CHANNELS,
+        names * NAMES_PER_PAGE,
+    )
 
 
 def decode_frequency(raw):
@@ -406,7 +431,7 @@ class _Session:
             marker = self.read(page * PAGE_SIZE + PAGE_SIZE - 1, 1)[0]
             if marker in MARKERS:
                 found.setdefault(marker, page)
-        missing = [m for m in REQUIRED_MARKERS if m not in found]
+        missing = missing_markers(found)
         if missing:
             raise errors.RadioError(
                 "The UV125D memory map is incomplete (missing %s). Write the "
@@ -457,11 +482,26 @@ class KSUNUV125D(
 
     @staticmethod
     def _valid(raw):
-        return len(raw) == MEM_SIZE and all(
-            raw[index * PAGE_SIZE + PAGE_SIZE - 1] == marker
+        if len(raw) != MEM_SIZE:
+            return False
+        # A page the radio did not have is stored blank, marker included.
+        return not missing_markers(KSUNUV125D._pages(raw)) and all(
+            raw[index * PAGE_SIZE + PAGE_SIZE - 1] in (marker, 0xFF)
             for index, marker in enumerate(MARKERS)
             if marker in REQUIRED_MARKERS
         )
+
+    @staticmethod
+    def _pages(raw):
+        return {
+            marker for index, marker in enumerate(MARKERS)
+            if raw[index * PAGE_SIZE + PAGE_SIZE - 1] == marker
+        }
+
+    def _channel_count(self):
+        if self._mmap is None:
+            return CHANNEL_COUNT
+        return usable_channels(self._pages(self._packed()))
 
     def process_mmap(self):
         if not self._valid(self._packed()):
@@ -481,7 +521,7 @@ class KSUNUV125D(
         rf.has_rx_dtcs = True
         rf.has_cross = True
         rf.can_odd_split = True
-        rf.memory_bounds = (1, CHANNEL_COUNT)
+        rf.memory_bounds = (1, self._channel_count())
         rf.valid_bands = [RX_BAND]
         rf.valid_modes = ["FM", "NFM"]
         rf.valid_duplexes = ["", "-", "+", "split", "off"]
@@ -501,9 +541,14 @@ class KSUNUV125D(
     # -- channels --------------------------------------------------------
 
     def _record(self, number):
-        if not 1 <= number <= CHANNEL_COUNT:
+        count = self._channel_count()
+        if not 1 <= number <= count:
             raise errors.InvalidValueError(
-                "Channel must be between 1 and %i" % CHANNEL_COUNT
+                "Channel must be between 1 and %i%s" % (
+                    count, "" if count == CHANNEL_COUNT else
+                    " on this radio. Its memory for the later channels has "
+                    "not been set up yet"
+                )
             )
         start = channel_offset(number)
         return bytes(self._packed()[start:start + RECORD_SIZE])
@@ -591,7 +636,8 @@ class KSUNUV125D(
 
     def _stored_as_is(self, mem, tx_hz):
         """True when the channel keeps the frequencies the radio holds."""
-        if self._mmap is None or not 1 <= int(mem.number) <= CHANNEL_COUNT:
+        if self._mmap is None or not (
+                1 <= int(mem.number) <= self._channel_count()):
             return False
         record = self._record(int(mem.number))
         return decode_frequency(record[0:4]) == int(mem.freq) and (
@@ -824,6 +870,17 @@ class KSUNUV125D(
         session.open(writing=True)
         # Every page is located before the first byte is written.
         found = session.locate()
+        absent = [
+            marker for marker in REQUIRED_MARKERS
+            if marker in self._pages(image) and marker not in found
+        ]
+        if absent:
+            raise errors.RadioError(
+                "This file holds channels this UV125D has no memory set up "
+                "for (missing %s). Read this radio and add the channels to "
+                "that file. Nothing was changed."
+                % ", ".join("%02X" % marker for marker in absent)
+            )
         plan = [
             (index, found[marker]) for index, marker in enumerate(MARKERS)
             if marker in found

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-30 16:02:19",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mailbox:1935",
+  "item": "w-20261227-d0af",
+  "occurred_at": "2026-12-30",
+  "summary": "Wait for a late second 06 after each CPS-framed block. Hypothesis from the owner's traces, not settled by the CPS analysis; offline-tested only"
+}

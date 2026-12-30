@@ -49,6 +49,7 @@ class FakeH777D:
         self._rx = deque()
         self._buf = b""
         self.state = "idle"
+        self.write_reply = b"\x06"
 
     def write(self, data):
         self._buf += bytes(data)
@@ -105,7 +106,7 @@ class FakeH777D:
                     self.mem[a:a + n] = self._buf[4:4 + n]
                     self._buf = self._buf[4 + n:]
                     self.requests.append(("X", a, n))
-                    self._rx.extend(b"\x06")
+                    self._rx.extend(self.write_reply)
                 else:
                     self._buf = self._buf[1:]
 
@@ -275,6 +276,25 @@ class RetevisH777DTest(unittest.TestCase):
             radio.sync_out()
         self.assertIn(("X", 0x0010, 1), fake.requests)
         self.assertEqual(fake.mem[0x10], 0xFF)
+
+    def test_00_reply_is_a_written_row(self):
+        """Retevis's SC_Send.SCsend1 takes 06 or 00; an owner's PMR radio
+        answered 00 to the second row (mailbox UID 1918)."""
+        for reply, accepted in ((b"\x00", True), (b"\x15", False),
+                                (b"", False)):
+            fake = self._fake()
+            radio = self._read(fake)
+            fake.requests.clear()
+            fake.write_reply = reply
+            with mock.patch("time.sleep", return_value=None):
+                if accepted:
+                    radio.sync_out()
+                    self.assertEqual(fake.requests[-1], ("X", 0x1800, 1))
+                else:
+                    with self.assertRaisesRegex(
+                            Exception, "refused|did not answer"):
+                        radio.sync_out()
+                    self.assertEqual(len(fake.requests), 1)
 
     def test_pmr_power_is_fixed(self):
         radio = self._read(self._fake(), self.pmr)

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-30 16:02:18",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mailbox:1927",
+  "item": "w-20261230-b5b7",
+  "occurred_at": "2026-12-30",
+  "summary": "Unknown types read as no tone and are kept on write; the owner's file now decodes. Web Programmer keeps the type too. Open question: what the radio calls type 8. Offline-tested only"
+}

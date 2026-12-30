@@ -116,6 +116,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Forum feature request (topic 'Can you configure a connection to Anytone AT-D878UVII PLUS', 2026-11-21). Owner tried the AT-D578UVIII Plus profile: the radio rebooted harmlessly (driver refuses non-D578 model IDs and leaves PC mode). Same AnyTone serial protocol; different memory map. Plan: official D878UVII Plus CPS REA cross-checked with QDMR's D878UV2 codeplug; read-only driver, website catalog entry and Web Programmer profile.
   Source: `forum` forum:878UVII-feature-request-2026-11-21
 
+### AT-D890UV
+
+- **#w-20261230-d2d7 new_driver | open | normal:** AT-D890UV support request
+  Identifies as D890UV, V100. The D878UVII driver refuses it and leaves PC mode; the restart afterwards is normal. CPS not analysed.
+  Source: `email` mailbox:1913
+
 ## Arcshell
 
 ### AR-5
@@ -729,6 +735,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261128-ac5c bug | fix_committed | normal:** First physical read: cable echoes the identify frame, radio silent
   Windows 1.0.77 COM3: "Icom identify (10 bytes) | echo only". The attached image is our CS-41S sample (SHA-256 eb3dd05b...), not the radio. CS-41S user manual: connect the cable to [SP] first, then power on with [VOL]; NewChirp prompts said the opposite order. Prompts fixed; ask the owner to retry in that order.
   Source: `email` mailbox:UID 1090
+- **#w-20261230-80a9 bug | fix_committed | high:** Writing hides the names of simplex channels
+  Windows 1.0.114: after a write the radio showed no channel names. Flag 0x20 is the show-name flag, not split; the driver cleared it on simplex channels. The name text stays in the radio.
+  Source: `email` mailbox:1934
 - **#w-20261216-037f enhancement | fix_committed | normal:** Scan skip, TX inhibit (ch 22/23) and narrowband from the CS-41S backup
   Owner compared CHIRP CSV with his ICF: skip blank, data channels 22/23 import as normal simplex, all channels FM. Backup: 0x10 = scan, TX bit 31 = inhibit; 0x08 tracks simplex, not bandwidth.
   Source: `email` mailbox:UID 1479
@@ -1848,7 +1857,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261228-bcd2 bug | awaiting_user | normal:** COM4 accepted no data for 20 s
   Windows 1.0.110: 14-byte command never left the PC; Bluetooth port or stuck cable driver suspected.
   Source: `email` mailbox:1822
-- **#w-20261221-7638 new_driver | fix_committed | normal:** Radioddity TRIVOX support (reads as RT-950; 800 MHz channels flagged out of band)
+- **#w-20261221-7638 new_driver | hardware_tested | normal:** Radioddity TRIVOX support (reads as RT-950; 800 MHz channels flagged out of band)
   Owner read it with an RT-950 profile; 8 channels at 800 MHz flagged out of band (RT-950 Pro bands stop at 580 MHz; base RT-950 allows 18-1000). Zone starts in CPS All Channel Mode: 1, 100, 199, 397, 496. Asked which profile and for the TRIVOX CPS name/source
   Source: `email` mailbox:UID-1635
 
@@ -1973,6 +1982,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261225-789c bug | fix_committed | normal:** PMR446 446.00625 refused: 'Unable to find a supported tuning step' (driver used CHIRP default 5 kHz+ steps)
   Windows 1.0.101: enabling TSQL on PMR ch 7 refused the write. Driver left valid_tuning_steps at CHIRP's default (5,10,15... kHz). Same gap in 10 other NewChirp drivers storing 10 Hz/1 Hz units; all given 2.5/6.25/12.5 kHz steps (K67 Pro: 12.5 only, 100 Hz BCD).
   Source: `email` mailbox:UID 1721
+- **#w-20261230-5e74 bug | fix_committed | normal:** Write stopped at 0x0010: radio answered 00
+  Windows 1.0.114, PMR radio: row 0 answered 06, row 1 answered 00. The CPS accepts 06 or 00 and pauses about 35 ms per row.
+  Source: `email` mailbox:1918
 - **#w-20261224-ba01 new_driver | released | normal:** Retevis H777D support request
   Requested in a YouTube comment on the NewChirp channel. Not in the pinned CHIRP catalog (H777, H777 Plus, H777S, H777H are). Need the radio's label/frequency range and Retevis's H777D CPS to check whether it matches an existing H777-family protocol.
   Source: `youtube` 
@@ -2528,6 +2540,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#4 maintenance | experimental | normal:** Current driver status
   Transport: Yaesu CAT serial, 4800-38400 auto-baud. Read: 117 live memories. Write: Known channel fields, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:28
+
+### FT5D
+
+- **#w-20261230-b5b7 bug | fix_committed | normal:** Channel with squelch type 8: list index out of range
+  Windows 1.0.114: one channel did not decode. The radio stores a 4-bit squelch type; the pinned CHIRP driver knows four values. FT2D and FT3D share the code.
+  Source: `email` mailbox:1927
 
 ### FTM-150R/E/ASP
 

@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-30 16:02:18",
+  "kind": "bug",
+  "manufacturer": "Yaesu",
+  "model": "FT5D",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox:1927",
+  "status": "fix_committed",
+  "summary": "Windows 1.0.114: one channel did not decode. The radio stores a 4-bit squelch type; the pinned CHIRP driver knows four values. FT2D and FT3D share the code.",
+  "title": "Channel with squelch type 8: list index out of range",
+  "uid": "w-20261230-b5b7"
+}

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-30 16:02:16",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mailbox:1918",
+  "item": "w-20261230-5e74",
+  "occurred_at": "2026-12-30",
+  "summary": "Accept 06 or 00 per row, clear the buffer and pause as the CPS does; desktop and Web Programmer. Offline-tested only"
+}

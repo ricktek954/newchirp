@@ -190,6 +190,7 @@ close it with `--type promise_kept` (done, user told) or
 - Alinco DJ-W70T (#w-20261228-a95c, open, normal): DJ-W70T support
 - AnyTone AT-D168UV (#w-20261205-b3b9, fix_committed, normal): Support the AT-D168UV (read-only first)
 - AnyTone AT-D878UVII Plus (#w-20261123-2772, experimental, normal): Support the AT-D878UVII Plus (read-only first)
+- AnyTone AT-D890UV (#w-20261230-d2d7, open, normal): AT-D890UV support request
 - Baofeng BF-888HD (#w-20261228-141f, awaiting_user, low): BF-888HD support request (digital radio)
 - Baofeng DM-32UV (N2UGS firmware) (#w-20261227-9d14, awaiting_user, low): N2UGS firmware support request
 - Baofeng DM-32UV (OpenDMR firmware) (#w-20261226-e0cd, experimental, normal): Baofeng DM-32UV (OpenDMR firmware)
@@ -211,7 +212,6 @@ close it with `--type promise_kept` (done, user told) or
 - Puxing PX-888 (#w-20261227-f026, open, normal): Puxing PX-888 (not PX-888K) support
 - Quansheng UV-K5 V1 (Robzyl RO-KO 512K) (#w-20261123-211e, experimental, normal): Read-only profile for Robzyl RO-KO firmware on a 512K-EEPROM UV-K5 V1
 - QYT KT-780 Plus (#w-20261202-fece, awaiting_user, normal): New driver for QYT KT-780 Plus (VHF 256ch / UHF 200ch)
-- Radioddity TRIVOX (#w-20261221-7638, fix_committed, normal): Radioddity TRIVOX support (reads as RT-950; 800 MHz channels flagged out of band)
 - Radtel RT-1000 Pro (#w-20261225-2d84, awaiting_user, normal): Radtel RT-1000 Pro driver from the Radtel CPS
 - Radtel RT-950 Pro (#w-20261124-4400, experimental, low): Ferrite firmware (FerriteFW 0.9.x) support
 - Retevis NR40 (#w-20261217-d31c, fix_committed, normal): Retevis NR40 support (owner sent codeplug and CPS link)

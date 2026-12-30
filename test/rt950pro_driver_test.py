@@ -527,7 +527,9 @@ class RadioddityTrivoxDriverTest(RT950ProDriverTest):
         self.assertFalse(self.radio_class.NEWCHIRP_WRITE_DISABLED)
         radio = self.radio_class(None)
         self.assertEqual(radio.get_features().memory_bounds, (1, 990))
-        self.assertIn("TRIVOX", self.radio_class.get_prompts().experimental)
+        prompts = self.radio_class.get_prompts()
+        self.assertFalse(prompts.experimental)  # confirmed, UID 1903
+        self.assertIn("TRIVOX", prompts.info)
 
     def test_trivox_bands_follow_the_manual(self):
         from chirp import chirp_common

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-30 16:02:22",
+  "details": "Second owner: channels written with NewChirp were still there after turning the radio off and on (about 70 channels in 4 zones); mailbox UID 1903",
+  "event_type": "hardware_test",
+  "external_ref": "",
+  "item": "w-20261221-7638",
+  "occurred_at": "2026-12-30",
+  "summary": "owner hardware test: pass"
+}

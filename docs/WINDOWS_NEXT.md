@@ -4,7 +4,7 @@ Read this first when you pull the latest code on the Windows machine. It
 lists only the open Windows work. When something is finished, delete it here
 and record it in the driver ledger.
 
-Last updated: 2026-12-28 (from the Mac)
+Last updated: 2026-12-30 (from the Mac)
 
 ## Start
 
@@ -85,6 +85,12 @@ gets:
 
 - Yaesu FTX-1, FT-991 and FT-991A: the read no longer gives up when the radio
   answers `?;` at the right speed (`w-20261229-b7f3`).
+- Icom IC-41S: writing no longer hides the names of simplex channels.
+- Retevis H777D: the write accepts `00` as well as `06`, as Retevis's does.
+- KSUN UV125D: radios without their last channel pages can be read.
+- Yaesu FT2D, FT3D, FT5D: a channel with an unknown squelch type now reads.
+- Baofeng UV-9R Pro V2: waits for a late second reply (unproven on a radio).
+- Radioddity TRIVOX is no longer experimental.
 
 After publishing, run the live-version check and look at the download cards.
 René (D500) and the KG-Q10G and IC-92AD owners were told the desktop app would

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-30 16:02:14",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:1904",
+  "item": "w-20261230-80a9",
+  "occurred_at": "2026-12-30",
+  "summary": "Three owner backups set 0x20 on every named channel and no unnamed one; replaying the owner's file through the old driver changed 0x78 to 0x58 on exactly the four named simplex channels"
+}

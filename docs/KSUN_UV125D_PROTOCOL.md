@@ -61,9 +61,13 @@ order, so image address = CPS image address - `0x3000`:
 Marker `02` holds tuning data. The CPS reads it but starts its normal write
 after it (`0x41BB70`). NewChirp neither reads nor writes it.
 
-The CPS gives a missing page a free one. NewChirp does not: if a channel, name
-or settings page is missing it stops before the first write. A missing `06`,
-`03` or `07` page is skipped.
+The CPS gives a missing page a free one. NewChirp does not. A radio may lack
+its last channel or name pages: one with 33 channels had no `1A` or `1B`
+(mailbox UID 1905). NewChirp then offers only the channels those pages can hold
+(1-677 there) and refuses, before the first write, a file that needs a page
+the radio lacks. A gap (`19` missing while `1A` is there) or a missing first
+page or settings page still stops the read and the write. A missing `06`, `03`
+or `07` page is skipped.
 
 ## Channel record
 
@@ -103,4 +107,5 @@ the designated start-up zone, DTMF, 2-tone, 5-tone and MDC1200 data.
 - Static: complete session, page map, channel codec and settings map.
 - Offline: simulated radio with shuffled pages, 64 and 128-byte blocks, locks,
   wrong identity, missing pages and a refused block.
-- Physical: none.
+- Physical: one radio identified itself and its page list was read (UID 1905);
+  no complete NewChirp read or write yet.

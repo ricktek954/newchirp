@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-30 16:02:23",
+  "details": "",
+  "event_type": "report",
+  "external_ref": "mailbox:1925",
+  "item": "w-20261228-c14a",
+  "occurred_at": "2026-12-30",
+  "summary": "A second owner sees the same on 1.0.114: one of two radios silent or echoing on the cable, both work over Bluetooth. Points to the plug"
+}

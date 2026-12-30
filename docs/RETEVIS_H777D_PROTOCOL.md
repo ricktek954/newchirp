@@ -41,8 +41,12 @@ The driver checks each header's address and length and the leading ACK.
 
 ## Write (`RW2_write.WriteWTdata`)
 
-Every frame is `58 hi lo 10` + 16 bytes, acknowledged with `06`, in this
-order (row = address / 16):
+Every frame is `58 hi lo 10` + 16 bytes. The CPS (`SC_Send.SCsend1`) takes
+`06` or `00` as success, clears its buffers and waits about 35 ms per row. An
+H777D PMR answered `06` to the first row and `00` to the second (mailbox UID
+1918); NewChirp stopped there until 2026-12-30 and now follows the CPS. Any
+other reply, or none, stops the write. Rows go in this order (row = address /
+16):
 
 1. Channel rows 0-15. A channel that is empty (number > 1 and first byte
    `FF`) is written as the one-byte frame `58 hi lo 01 FF`.

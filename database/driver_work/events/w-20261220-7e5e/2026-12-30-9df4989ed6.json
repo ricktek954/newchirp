@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-30 16:02:17",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mailbox:1905",
+  "item": "w-20261220-7e5e",
+  "occurred_at": "2026-12-30",
+  "summary": "Missing last channel or name pages now lower the channel limit (1-677 there) instead of stopping the read; a file needing absent pages is refused before the first write. Desktop and Web Programmer. Offline-tested only"
+}

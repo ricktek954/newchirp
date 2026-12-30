@@ -259,8 +259,14 @@ confirmed on a radio.
 | `0x0C` | 8 | Channel label, space padded |
 | `0x14` | 2 | Packed channel flags |
 
-The sample proves flag `0x40` marks an active channel and flag `0x20` requests
-the stored TX frequency (split/duplex). Other flag bits, the tone encoding,
+Flag `0x40` marks an active channel. Flag `0x20` makes the radio show the
+channel's name: three CS-41S backups from one owner set it on every named
+channel, simplex or repeater, and on no unnamed one. Until 2026-12-30 it was
+taken for a split flag, because the first sample named only its repeaters, so
+a NewChirp write hid the names of simplex channels (mailbox UID 1934). A split
+channel is simply one whose TX frequency differs from RX. Flag `0x08` is set
+on simplex records and clear on repeaters; its meaning is unproven and it is
+preserved, so a simplex channel changed to split keeps it. The tone encoding,
 radio settings, scan-list membership, and zone-record fields remain
 provisional and are preserved without modification.
 
@@ -274,7 +280,9 @@ Physical evidence so far: the owner's CS-41S backup (UID 1159), the
 2026-12-05 serial captures of CS-41S and CS-41S ADJ reading the radio and
 of CS-41S writing it (UID 1297), and a NewChirp read that matched a
 same-day CS-41S read byte for byte (UID 1383; error-free read on the
-Windows update, UID 1466). No NewChirp write has been tried on a radio.
+Windows update, UID 1466). A NewChirp 1.0.114 write reached the radio and hid
+its channel names (UID 1934, see flag `0x20`); a corrected write has not been
+tried.
 
 Next steps:
 

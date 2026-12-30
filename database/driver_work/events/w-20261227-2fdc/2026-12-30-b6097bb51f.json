@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-30 16:02:20",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:1906",
+  "item": "w-20261227-2fdc",
+  "occurred_at": "2026-12-30",
+  "summary": "Owner tested settings reads and writes for about an hour without a repeatable fault; not every option tried. Keypad lock was on once, not reproduced"
+}

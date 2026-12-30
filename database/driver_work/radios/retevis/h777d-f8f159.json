@@ -1,7 +1,7 @@
 {
   "aliases": "H-777D, H777 D",
   "created_at": "2026-12-24 20:51:22",
-  "driver_path": "",
+  "driver_path": "drivers/newchirp_retevis_h777d.py",
   "manufacturer": "Retevis",
   "model": "H777D",
   "notes": ""

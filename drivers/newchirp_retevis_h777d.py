@@ -45,6 +45,13 @@ LOG = logging.getLogger(__name__)
 
 MAGIC = b"\x50\xBB\xFF\x20\x12\x07\x25"
 ACK = b"\x06"
+# SC_Send.SCsend1 also takes a 00 reply as success ("ToDouble(reply) == 0"),
+# and an owner's PMR radio answers 00 to a written row (2026-12-29, mailbox
+# UID 1918).
+WRITE_OK = (ACK, b"\x00")
+# SCsend1 clears both buffers and waits RwLatency + 15 ms (20 + 15 to start
+# with) after each row before it looks for the reply.
+WRITE_PAUSE = 0.035
 BLOCK = 0x40
 READ_RANGES = [(0x0000, 0x0100), (0x0800, 0x1100)]
 IMAGE_SIZE = 0x1100
@@ -188,10 +195,15 @@ def do_download(radio):
 
 
 def _write_row(radio, addr, data):
+    _clean(radio)
     _send(radio, b"X" + bytes([addr >> 8, addr & 0xFF, len(data)]) + data)
-    if _read_exact(radio, 1) != ACK:
+    time.sleep(WRITE_PAUSE)
+    reply = _read_exact(radio, 1)
+    if reply not in WRITE_OK:
         raise errors.RadioError(
-            "The radio refused the write at 0x%04X." % addr)
+            "The radio %s the write at 0x%04X. Some channels may already be "
+            "written: turn the radio off and on and write again."
+            % ("refused" if reply else "did not answer", addr))
 
 
 def _channel_empty(raw):

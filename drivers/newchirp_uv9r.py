@@ -18,6 +18,11 @@ reads nothing before it writes: the reply to the radio's identity is the
 first write frame, and every frame is ``06 58 hi lo 10`` plus 16 bytes.
 When the first block gets no answer, this driver opens a new session and
 writes the same way. Radios that answer the first block are untouched.
+
+On 1.0.114 such a radio took block 0x0000 and then did not answer 0x0010
+(2026-12-30, mailbox UID 1935). Each CPS frame may get two 06 replies, so
+this driver now waits for a late second one before sending the next frame.
+That is an inference from the owner's traces, not yet tried on a radio.
 """
 
 import logging
@@ -33,6 +38,15 @@ LOG = logging.getLogger(__name__)
 ACK = b"\x06"
 WRITE_ATTEMPTS = 3
 SESSION_PAUSE = 1.0
+# In the CPS framing the 06 ahead of a frame may get its own 06, and the
+# radio sends it late: more than 50 ms after a lone 06 in the owner's trace
+# (mailbox UID 1785). Taking that one for the frame's reply sends the next
+# frame too early, which fits the V2 radio that went silent at block 0x0010
+# (mailbox UID 1935). Wait for a second 06 before going on; once a few frames
+# in a row had only one, a short pause is enough.
+SECOND_ACK_WAIT = 0.3
+SINGLE_ACK_PAUSE = 0.05
+SINGLE_ACKS_TO_TRUST = 4
 
 
 def _write_block_address(frame):
@@ -115,6 +129,7 @@ class _UploadSession:
         self._frame = b""
         self._acknowledged = False
         self._cps_frames = False
+        self._single_acks = 0
 
     def send(self, radio, data):
         self._frame = bytes(data)
@@ -151,7 +166,7 @@ class _UploadSession:
 
     def _cps_ack(self, radio, address):
         ack = radio.pipe.read(1)
-        if ack == ACK:
+        if ack == ACK and self._settle(radio):
             self._acknowledged = True
             return ack
         raise errors.RadioError(
@@ -161,6 +176,18 @@ class _UploadSession:
                "on and write again." if self._acknowledged else
                " Nothing was changed on the radio.")
         )
+
+    def _settle(self, radio):
+        """Let the radio finish; False when a second reply is not an 06."""
+        trusted = self._single_acks >= SINGLE_ACKS_TO_TRUST
+        timeout = radio.pipe.timeout
+        radio.pipe.timeout = SINGLE_ACK_PAUSE if trusted else SECOND_ACK_WAIT
+        try:
+            second = radio.pipe.read(1)
+        finally:
+            radio.pipe.timeout = timeout
+        self._single_acks = 0 if second else self._single_acks + 1
+        return second in (b"", ACK)
 
 
 def _sync_out(radio, upload, retry):

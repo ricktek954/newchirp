@@ -396,6 +396,40 @@ class CloneTest(unittest.TestCase):
                 getattr(self._radio(pipe, blank_image()), action)()
         self.assertEqual(pipe.writes, [])
 
+    def test_radio_without_its_last_channel_pages(self):
+        """An owner's radio with 33 channels had no 1A and 1B (UID 1905)."""
+        full = blank_image()
+        pipe = FakeRadio(full, skip=(0x1A, 0x1B))
+        radio = self._radio(pipe)
+        radio.sync_in()
+        self.assertEqual(radio.get_features().memory_bounds, (1, 677))
+        self.assertTrue(uv.KSUNUV125D.match_model(radio._packed(), "x"))
+        radio.set_memory(channel(677, 145_500_000, name="LAST"))
+        for number in (678, 1000):
+            with self.assertRaisesRegex(errors.InvalidValueError, "1 and 677"):
+                radio.set_memory(channel(number, 145_500_000))
+        radio.sync_out()
+        self.assertEqual(
+            {address >> 12 for address, _data in pipe.writes},
+            {pipe.where[m] for m in uv.MARKERS if m not in (0x1A, 0x1B)},
+        )
+        again = self._radio(pipe)
+        again.sync_in()
+        self.assertEqual(again.get_memory(677).name, "LAST")
+
+        # A file from a radio with every page is refused before a write.
+        pipe = FakeRadio(full, skip=(0x1A, 0x1B))
+        with self.assertRaisesRegex(errors.RadioError, "missing 1A, 1B"):
+            self._radio(pipe, full).sync_out()
+        self.assertEqual(pipe.writes, [])
+
+    def test_name_pages_limit_the_channels_too(self):
+        self.assertEqual(uv.usable_channels(uv.MARKERS), 1000)
+        self.assertEqual(
+            uv.usable_channels(set(uv.MARKERS) - {0x25, 0x26}), 372)
+        self.assertEqual(uv.missing_markers({0x16, 0x24, 0x04}), [])
+        self.assertEqual(uv.missing_markers({0x17, 0x24}), [0x04, 0x16])
+
     def test_password_lock_is_respected(self):
         # Reply byte 1 is the write lock, byte 2 the read lock.
         pipe = FakeRadio(blank_image(), locked=2)

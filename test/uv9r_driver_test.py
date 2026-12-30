@@ -93,8 +93,13 @@ class UV9RDriverTest(unittest.TestCase):
 class FakeRadio:
     """A WP970I-family radio on the other end of the cable."""
 
-    def __init__(self, magic, ends_after_last_block, wants_ack_prefix):
+    def __init__(self, magic, ends_after_last_block, wants_ack_prefix,
+                 answers_the_prefix=False):
         self.magic = magic
+        # The 06 ahead of a frame gets its own 06, the frame's comes late,
+        # and anything sent before that is lost.
+        self.double = answers_the_prefix
+        self.late = False
         self.ends = ends_after_last_block
         self.prefix = wants_ack_prefix
         self.memory = bytearray(b"\x11" * 0x2000)
@@ -108,12 +113,17 @@ class FakeRadio:
         self.parity = "N"
 
     def read(self, amount):
+        if self.late and not self.out and self.timeout >= 0.1:
+            self.late = False
+            return b"\x06"
         data = bytes(self.out[:amount])
         del self.out[:amount]
         return data
 
     def write(self, data):
         data = bytes(data)
+        if self.late:
+            return
         if data == self.magic:
             self.open, self.sessions, self.last_read = (
                 True, self.sessions + 1, None)
@@ -140,6 +150,7 @@ class FakeRadio:
             self.memory[address:address + 16] = frame[4:20]
             self.writes.append((address, data[:1] == b"\x06"))
             self.out += b"\x06"
+            self.late = self.double
 
 
 class UV9RProUploadTest(unittest.TestCase):
@@ -185,6 +196,16 @@ class UV9RProUploadTest(unittest.TestCase):
             addresses = [address for address, _p in pipe.writes]
             self.assertEqual(addresses[0], 0)
             self.assertEqual(len(addresses), len(set(addresses)))
+
+    def test_radio_that_answers_the_prefix_and_the_frame(self):
+        """An owner's V2 radio took block 0x0000 and was silent at 0x0010
+        (mailbox UID 1935)."""
+        pipe = self._upload("Baofeng_BF-A58", ends_after_last_block=True,
+                            wants_ack_prefix=True, answers_the_prefix=True)
+        self.assertEqual(pipe.memory[0x20:0x30], b"\x22" * 16)
+        addresses = [address for address, _p in pipe.writes]
+        self.assertEqual(addresses[:3], [0x0000, 0x0010, 0x0020])
+        self.assertEqual(len(addresses), len(set(addresses)))
 
     def test_radio_that_answers_keeps_the_stock_upload(self):
         for model in ("Baofeng_BF-A58", "Baofeng_UV-9R"):

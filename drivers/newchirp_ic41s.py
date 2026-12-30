@@ -68,7 +68,13 @@ SETTINGS_SIGNATURE = bytes.fromhex("500f0102464543100000000000000000")
 SETTINGS_MAGIC_OFFSET = 4
 
 FLAG_ACTIVE = 0x40
-FLAG_DUPLEX = 0x20
+# The radio shows the channel's name only when this bit is set. In all three of
+# the owner's CS-41S backups (2026-12-21 and 2026-12-29) it is set on every
+# named channel, simplex or repeater, and on no unnamed one. It was first
+# taken for a duplex flag because the first sample named only its repeaters;
+# clearing it on simplex channels hid their names (2026-12-30, mailbox UID
+# 1934). A split channel is one whose TX frequency differs from RX.
+FLAG_NAME = 0x20
 # From the owner's CS-41S backup (2026-12-15, mailbox UID 1479), read with
 # the owner's account of the CPS settings:
 # - 0x10 is scan inclusion. It is clear only on the emergency pair (channel
@@ -707,8 +713,7 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
             mem.duplex = "off"
             mem.offset = 0
         elif (
-            flags & FLAG_DUPLEX
-            and _valid_frequency(tx_freq)
+            _valid_frequency(tx_freq)
             and tx_freq != rx_freq
         ):
             mem.duplex = "split"
@@ -732,7 +737,7 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
             updated[8:10] = TONE_OFF_BYTES
             updated[10:12] = TONE_OFF_BYTES
             updated[12:20] = b" " * 8
-            flags &= ~(FLAG_ACTIVE | FLAG_DUPLEX)
+            flags &= ~(FLAG_ACTIVE | FLAG_NAME)
         else:
             if not _valid_frequency(mem.freq):
                 raise errors.RadioError(
@@ -748,7 +753,6 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
             tx_freq = mem.freq
             if mem.duplex == "off":
                 tx_freq = mem.freq | TX_INHIBIT
-                flags &= ~FLAG_DUPLEX
             elif mem.duplex == "split":
                 tx_freq = mem.offset
                 if not _valid_frequency(tx_freq):
@@ -756,19 +760,19 @@ class IcomIC41SRadio(icf.IcomCloneModeRadio, chirp_common.ExperimentalRadio):
                         "IC-41S transmit frequency must be between 450 and "
                         "520 MHz"
                     )
-                flags |= FLAG_DUPLEX
-            else:
-                flags &= ~FLAG_DUPLEX
             if tx_freq in TX_FORBIDDEN_HZ:
                 # Never enable transmit on 22/23 or 61-63. Write the
                 # channel exactly as TX off (CS-41S's own encoding); the
                 # receive side and the rest of the channel are kept.
                 tx_freq = mem.freq | TX_INHIBIT
-                flags &= ~FLAG_DUPLEX
 
             updated[0:4] = _pack_u32(mem.freq)
             updated[4:8] = _pack_u32(tx_freq)
             updated[12:20] = _encode_name(mem.name or "")
+            if updated[12:20].strip():
+                flags |= FLAG_NAME
+            else:
+                flags &= ~FLAG_NAME
             # A channel with no scan-group values (a new one) joins all
             # three groups, as CS-41S's own default image does.
             self._set_scan_groups(mem)

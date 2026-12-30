@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-30 16:02:13",
+  "details": "Windows 1.0.114: after a write the radio showed no channel names. Flag 0x20 is the show-name flag, not split; the driver cleared it on simplex channels. The name text stays in the radio.",
+  "event_type": "created",
+  "external_ref": "mailbox:1934",
+  "item": "w-20261230-80a9",
+  "occurred_at": "2026-12-30",
+  "summary": "Writing hides the names of simplex channels"
+}
