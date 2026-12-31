@@ -3,7 +3,7 @@ description: 'Top-level OKF summary: 1425 concepts across 5 domains and 46 modul
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-31T21:33:25Z'
+timestamp: '2026-12-31T21:47:35Z'
 title: okf_bundle — Knowledge Summary
 type: Index
 ---
@@ -33,8 +33,8 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 
 - [l10n/app_localizations](l10n/app_localizations/index.md) (152 concepts)
 - [l10n/app_localizations_en](l10n/app_localizations_en/index.md) (146 concepts)
-- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (146 concepts)
 - [l10n/app_localizations_es](l10n/app_localizations_es/index.md) (146 concepts)
+- [l10n/app_localizations_fr](l10n/app_localizations_fr/index.md) (146 concepts)
 - [l10n/l10n](l10n/l10n/index.md) (1 concepts)
 
 ### [main.dart](main.dart/index.md) — 324 concepts
@@ -93,14 +93,14 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [_australianUhfNote](/models/frequency_reference/australianUhfNote.md) | Function | `models/frequency_reference.dart` | Usage note for an Australian UHF CB channel (repeater output… |
 | [repeaterCountiesForRegion](/models/repeater_regions/repeaterCountiesForRegion.md) | Function | `models/repeater_regions.dart` | Counties to offer for [region]: the built-in list plus any c… |
 | [currentUpdatePlatform](/services/update_checker/currentUpdatePlatform.md) | Function | `services/update_checker.dart` | Platform name used by the release API: windows, macos, linux… |
-| [_settingsMessage](/main/settingsMessage.md) | Function | `main.dart` | Centered icon, title, text and optional button for the setti… |
 | [normalizeRepeaterCounty](/models/repeater_regions/normalizeRepeaterCounty.md) | Function | `models/repeater_regions.dart` | County name without suffixes like " County" or " census area… |
 | [check](/services/update_checker/check.md) | Function | `services/update_checker.dart` | Asks the website for this platform's latest release and comp… |
+| [_settingsMessage](/main/settingsMessage.md) | Function | `main.dart` | Centered icon, title, text and optional button for the setti… |
 | [load](/services/app_language/load.md) | Function | `services/app_language.dart` | Reads the saved choice; returns "system" when nothing is sav… |
 | [_postJson](/services/mygmrs_client/postJson.md) | Function | `services/mygmrs_client.dart` | POSTs [payload] as JSON to the website and returns the JSON … |
-| [_loadChirpModule](/main/loadChirpModule.md) | Function | `main.dart` | Loads a user-supplied CHIRP driver module (after a warning),… |
 | [_remapLocations](/models/radio_mapping/remapLocations.md) | Function | `models/radio_mapping.dart` | Applies [locations] to a list of channel numbers, dropping d… |
 | [load](/services/column_layout_store/load.md) | Function | `services/column_layout_store.dart` | Reads the saved channel-table column order and widths; null … |
+| [_loadChirpModule](/main/loadChirpModule.md) | Function | `main.dart` | Loads a user-supplied CHIRP driver module (after a warning),… |
 
 ## Usage with OpenCode
 

@@ -4,7 +4,7 @@ Read this first when you pull the latest code on the Windows machine. It
 lists only the open Windows work. When something is finished, delete it here
 and record it in the driver ledger.
 
-Last updated: 2026-12-30 (from the Mac)
+Last updated: 2026-12-31 (from the Mac)
 
 ## Start
 
@@ -65,32 +65,20 @@ Then record the result on `w-20261225-79d2` and `w-20261223-3931`. Two people
 are waiting to hear: the owner in mailbox UID 1885 and forum topic 111. Draft
 those replies, but send them only after Rick approves.
 
-## 2. Next Windows version (only when Rick asks for a build)
+## 2. Next Windows version: 1.0.116 (Rick asked for it 2026-12-31)
 
-Windows is at 1.0.114, so the next one is 1.0.115 (see below). Follow "Release
-artifact requirements" in `AGENTS.md`. Already in 1.0.114, except CHIRP module
-loading, which was not checked here:
+Windows 1.0.115 is live (checked 2026-12-31), but its release record was not in
+Git when the Mac wrote this; if this machine has it uncommitted, push it. The
+version in `pubspec.yaml` and `lib/main.dart` is already 1.0.116, so it needs no
+bump. Follow "Release artifact requirements" in `AGENTS.md`. New since 1.0.115:
 
-- Icom IC-91/92AD: reading works again (every read used to fail).
-- New experimental radios: Icom IC-V3500, KSUN UV125D.
-- Wouxun KG-Q10G, confirmed on a radio; KG-Q10H settings (experimental).
-- Zastone D500: channel writing, confirmed on a radio.
-- UV-K1 F4HWN profile: factory firmware 7.00.x is now sent to the UV-K5
-  model instead of the UV-K1.
-- CHIRP module loading, if item 1 is finished.
-
-Windows 1.0.114 is live (checked 2026-12-29), so the next one is 1.0.115. The
-version in `pubspec.yaml` and `lib/main.dart` is already 1.0.115 (macOS used
-it, live 2026-12-30), so it needs no bump. It also gets:
-
-- Yaesu FTX-1, FT-991 and FT-991A: the read no longer gives up when the radio
-  answers `?;` at the right speed (`w-20261229-b7f3`).
-- Icom IC-41S: writing no longer hides the names of simplex channels.
-- Retevis H777D: the write accepts `00` as well as `06`, as Retevis's does.
-- KSUN UV125D: radios without their last channel pages can be read.
-- Yaesu FT2D, FT3D, FT5D: a channel with an unknown squelch type now reads.
-- Baofeng UV-9R Pro V2: waits for a late second reply (unproven on a radio).
-- Radioddity TRIVOX is no longer experimental.
+- Paste list into: right-click a Name, RX frequency or Offset cell to paste a
+  copied list down the column, with a preview first (`w-20261231-c421`). Check
+  it by hand with text copied from Notepad and from Excel.
+- The update window has Cancel, a slow-download notice and resume
+  (`w-20261231-ad50`). Windows still installs updates by hand while the
+  installer is unsigned, so this window may not appear there.
+- CHIRP module loading, only if item 1 is finished. Do not hold 1.0.116 for it.
 
 After publishing, run the live-version check and look at the download cards.
 René (D500) and the KG-Q10G and IC-92AD owners were told the desktop app would

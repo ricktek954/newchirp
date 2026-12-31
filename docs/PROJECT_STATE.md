@@ -8,11 +8,12 @@ release requirements.
 
 ## Resume here
 
-- 2026-12-31, on main and not yet in any release: the in-app update window can
+- 2026-12-31, version 1.0.116 on every desktop platform, each built on its own
+  machine from `main` (Rick asked for all three): the in-app update window can
   be cancelled, says when a download is slow and resumes a dropped connection
   (`w-20261231-ad50`, forum topic 113), and Paste list into fills the Name, RX
   frequency or Offset column from copied text (`w-20261231-c421`, forum topic
-  118). Tests pass; not yet tried by hand in a built app.
+  118). Rick tried the paste in a Mac test copy and it works.
 - **On Windows:** read `docs/WINDOWS_NEXT.md`. Open work there: CHIRP module
   loading fails in the sandbox (`w-20261225-79d2`).
 - 2026-12-28, in macOS 1.0.114 but not yet in Windows or Linux (both
