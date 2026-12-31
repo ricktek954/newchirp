@@ -38,6 +38,12 @@
 - [newchirpSource](newchirpSource.md) — No description provided for @newchirpSource.
 - [occupiedBody](occupiedBody.md) — No description provided for @occupiedBody.
 - [of](of.md)
+- [pasteListApply](pasteListApply.md) — No description provided for @pasteListApply.
+- [pasteListInto](pasteListInto.md) — No description provided for @pasteListInto.
+- [pasteListNewFrequency](pasteListNewFrequency.md) — No description provided for @pasteListNewFrequency.
+- [pasteListProblems](pasteListProblems.md) — No description provided for @pasteListProblems.
+- [pasteListSummary](pasteListSummary.md) — No description provided for @pasteListSummary.
+- [pasteListWas](pasteListWas.md) — No description provided for @pasteListWas.
 - [pickerCount](pickerCount.md) — No description provided for @pickerCount.
 - [pickerHint](pickerHint.md) — No description provided for @pickerHint.
 - [pickerSemanticsSelected](pickerSemanticsSelected.md) — No description provided for @pickerSemanticsSelected.

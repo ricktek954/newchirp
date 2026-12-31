@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/ChannelSelectionMode
 language: dart
 ---
@@ -32,7 +32,7 @@ enum _ChannelSelectionMode
 - `range`
 
 ## Source
-Lines 12801–12801 in `main.dart`
+Lines 13039–13039 in `main.dart`
 
 ## Relationships
 

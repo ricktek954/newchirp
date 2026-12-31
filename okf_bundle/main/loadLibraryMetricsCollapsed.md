@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/loadLibraryMetricsCollapsed
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_loadLibraryMetricsCollapsed_loadLibraryMetricsCollapsed
 Restores whether the library metrics panel was collapsed.
 
 ## Source
-Lines 6878–6878 in `main.dart`
+Lines 7105–7105 in `main.dart`
 
 ## Relationships
 

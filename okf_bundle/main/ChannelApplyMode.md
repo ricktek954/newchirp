@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/ChannelApplyMode
 language: dart
 ---
@@ -23,7 +23,7 @@ class _ChannelApplyMode
 ```
 
 ## Source
-Lines 10232–10237 in `main.dart`
+Lines 10470–10475 in `main.dart`
 
 ## Relationships
 

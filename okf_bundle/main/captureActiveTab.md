@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/captureActiveTab
 language: dart
 ---
@@ -30,7 +30,7 @@ _DocumentTab_captureActiveTab()
 Parks the active document's state in a tab record.
 
 ## Source
-Lines 1778–1778 in `main.dart`
+Lines 1950–1950 in `main.dart`
 
 ## Relationships
 

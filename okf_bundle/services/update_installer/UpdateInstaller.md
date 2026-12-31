@@ -11,7 +11,7 @@ tags:
   - "domain:update_installer.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-31T20:49:54Z"
 concept_id: services/update_installer/UpdateInstaller
 language: dart
 ---
@@ -36,13 +36,14 @@ replaces the application, and relaunches NewChirp.
 ## Methods
 
 - `download`
+- `fetchToFile`
 - `install`
 - `_installMacUpdate`
 - `_installWindowsUpdate`
 - `_installLinuxUpdate`
 
 ## Source
-Lines 51–305 in `services/update_installer.dart`
+Lines 104–448 in `services/update_installer.dart`
 
 ## Relationships
 

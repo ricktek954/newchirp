@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-31 20:57:38",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "",
+  "item": "w-20261231-ad50",
+  "occurred_at": "2026-12-31",
+  "summary": "App fix written, not yet committed or released: Cancel, slow-download notice with download-page button, and up to three resumed attempts. test/update_installer_test.dart passes; not run in a built app."
+}

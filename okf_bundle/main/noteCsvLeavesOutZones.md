@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/noteCsvLeavesOutZones
 language: dart
 ---
@@ -30,7 +30,7 @@ void_noteCsvLeavesOutZones()
 After a CSV save, says that banks and zones are not in the file.
 
 ## Source
-Lines 3832–3832 in `main.dart`
+Lines 4004–4004 in `main.dart`
 
 ## Relationships
 

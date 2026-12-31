@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/confirmRadioInstructions
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_confirmRadioInstructions_confirmRadioInstructions
 Shows the driver's instructions before a read or write; true when the user continues.
 
 ## Source
-Lines 5180–5183 in `main.dart`
+Lines 5352–5355 in `main.dart`
 
 ## Relationships
 

@@ -11,7 +11,7 @@ tags:
   - "domain:update_installer.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-31T20:49:54Z"
 concept_id: services/update_installer/UpdateInstallException
 language: dart
 ---
@@ -35,7 +35,7 @@ Raised when an update cannot be downloaded, verified, or started.
 - `toString`
 
 ## Source
-Lines 36–43 in `services/update_installer.dart`
+Lines 37–44 in `services/update_installer.dart`
 
 ## Relationships
 

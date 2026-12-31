@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/quickSetSelectedChannels
 language: dart
 ---
@@ -30,7 +30,7 @@ void_quickSetSelectedChannels(_QuickSetField field, String value)
 Row menu quick set: puts [value] in [field] on every selected channel.
 
 ## Source
-Lines 1012–1012 in `main.dart`
+Lines 1014–1014 in `main.dart`
 
 ## Relationships
 

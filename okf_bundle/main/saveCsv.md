@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/saveCsv
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_saveCsv_saveCsv
 Saves the channel list as CSV (one save at a time).
 
 ## Source
-Lines 3728–3728 in `main.dart`
+Lines 3900–3900 in `main.dart`
 
 ## Relationships
 

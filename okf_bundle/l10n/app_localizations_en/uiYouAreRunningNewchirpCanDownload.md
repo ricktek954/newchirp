@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:33Z"
+timestamp: "2026-12-31T21:33:23Z"
 concept_id: l10n/app_localizations_en/uiYouAreRunningNewchirpCanDownload
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiYouAreRunningNewchirpCanDownload(Object p0, Object p1)
 ```
 
 ## Source
-Lines 1761–1761 in `l10n/app_localizations_en.dart`
+Lines 1765–1765 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/showChannelEditorAtLocation
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_showChannelEditorAtLocation_showChannelEditorAtLocation
 Opens the channel editor for [location] (an empty slot creates a new channel).
 
 ## Source
-Lines 6571–6571 in `main.dart`
+Lines 6798–6798 in `main.dart`
 
 ## Relationships
 

@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main
 language: dart
 ---
@@ -116,6 +116,8 @@ language: dart
 | related | [_quickSetLabel](/main/quickSetLabel.md) |
 | related | [_quickSetValue](/main/quickSetValue.md) |
 | related | [_applyQuickSetValue](/main/applyQuickSetValue.md) |
+| related | [_hasFixedChannelPlan](/main/hasFixedChannelPlan.md) |
+| related | [_pasteColumnLabel](/main/pasteColumnLabel.md) |
 | related | [_canEditInRow](/main/canEditInRow.md) |
 | related | [_inlineEditText](/main/inlineEditText.md) |
 | related | [choices](/main/choices.md) |
@@ -145,6 +147,8 @@ language: dart
 | related | [_applyChannelFieldEdit](/main/applyChannelFieldEdit.md) |
 | related | [_quickSetSelectedChannels](/main/quickSetSelectedChannels.md) |
 | related | [_editChannelCellInRow](/main/editChannelCellInRow.md) |
+| related | [_pasteListIntoColumn](/main/pasteListIntoColumn.md) |
+| related | [_pastedChannel](/main/pastedChannel.md) |
 | related | [_showSortChannelsDialog](/main/showSortChannelsDialog.md) |
 | related | [_sortChannels](/main/sortChannels.md) |
 | related | [_showBulkChannelEditor](/main/showBulkChannelEditor.md) |

@@ -11,7 +11,7 @@ tags:
   - "domain:update_installer.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-31T20:49:54Z"
 concept_id: services/update_installer/DownloadedUpdate
 language: dart
 ---
@@ -31,7 +31,7 @@ class DownloadedUpdate
 A downloaded installer ready for the platform-specific update helper.
 
 ## Source
-Lines 23–33 in `services/update_installer.dart`
+Lines 24–34 in `services/update_installer.dart`
 
 ## Relationships
 

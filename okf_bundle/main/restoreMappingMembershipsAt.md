@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/restoreMappingMembershipsAt
 language: dart
 ---
@@ -33,7 +33,7 @@ void_restoreMappingMembershipsAt(
 Puts channel [location] back into the given zones/banks.
 
 ## Source
-Lines 1498–1501 in `main.dart`
+Lines 1670–1673 in `main.dart`
 
 ## Relationships
 

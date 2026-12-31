@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/saveRadioFile
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_saveRadioFile_saveRadioFile
 Saves channels, banks/zones and settings together as a CHIRP .img file.
 
 ## Source
-Lines 3856–3856 in `main.dart`
+Lines 4028–4028 in `main.dart`
 
 ## Relationships
 

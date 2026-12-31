@@ -11,7 +11,7 @@ tags:
   - "domain:update_installer.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-31T20:49:54Z"
 concept_id: services/update_installer/install
 language: dart
 ---
@@ -31,7 +31,7 @@ Futureinstallinstall
 Starts the detached native helper that will install after the app exits.
 
 ## Source
-Lines 191–191 in `services/update_installer.dart`
+Lines 334–334 in `services/update_installer.dart`
 
 ## Relationships
 

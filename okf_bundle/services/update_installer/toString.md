@@ -11,7 +11,7 @@ tags:
   - "domain:update_installer.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-31T20:49:54Z"
 concept_id: services/update_installer/toString
 language: dart
 ---
@@ -31,7 +31,7 @@ StringtoString()
 Installs the downloaded .deb/.rpm/etc. through a small helper script run with /bin/sh; output goes to a log file.
 
 ## Source
-Lines 42–42 in `services/update_installer.dart`
+Lines 43–43 in `services/update_installer.dart`
 
 ## Relationships
 

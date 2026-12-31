@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/markRadioSettingsChanged
 language: dart
 ---
@@ -30,7 +30,7 @@ void_markRadioSettingsChanged(RadioSettingNode node)
 Marks a setting as changed so it is included in the next write.
 
 ## Source
-Lines 4250–4250 in `main.dart`
+Lines 4422–4422 in `main.dart`
 
 ## Relationships
 

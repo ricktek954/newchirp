@@ -1239,6 +1239,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Installation de la mise à jour de NewChirp';
 
   @override
+  String get updateDownloadSlow =>
+      'Le téléchargement est lent. Vous pouvez patienter, ou annuler et récupérer le programme d’installation sur la page de téléchargement.';
+
+  @override
   String get uiNewchirpWillCloseAndReopenAutomatically =>
       'NewChirp se fermera et se rouvrira automatiquement quand le programme d\'installation sera prêt.';
 
@@ -1302,7 +1306,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get uiAddLetsYouPlaceANew =>
-      'Ajouter permet de placer un nouveau canal à la fin, avant le canal sélectionné ou après. Avant et Après décalent les canaux suivants dans les emplacements mémoire de la radio. Dupliquer copie la ligne sélectionnée, et Supprimer la retire après confirmation. Double-cliquez sur une ligne pour modifier tous ses champs. Faites un clic droit sur une ligne pour la copier, la couper, la coller, la dupliquer ou la vider. Copier ou couper une sélection de plusieurs lignes copie les canaux actifs en bloc ; le collage place le bloc à la ligne cible. Un clic sélectionne une ligne. Maj+clic sélectionne une plage, et Cmd/Ctrl+clic ajoute ou retire des lignes. Utilisez la modification groupée pour changer les propriétés de toutes les lignes sélectionnées ; seuls les champs modifiés sont appliqués. Faites un clic droit et choisissez Propriétés pour ouvrir le même éditeur. Faites glisser la poignée au bord gauche d\'une ligne pour la déplacer ; les canaux intermédiaires se décalent dans les mêmes emplacements mémoire. Afficher les emplacements vides garde visible la disposition de la mémoire de la radio ; double-cliquez sur un emplacement vide pour y créer un canal. Vider retire de la radio la ligne sélectionnée, ou toutes les lignes sélectionnées, à la prochaine écriture. Utilisez Cmd/Ctrl+Z pour annuler et Cmd/Ctrl+Maj+Z pour rétablir.';
+      'Ajouter permet de placer un nouveau canal à la fin, avant le canal sélectionné ou après. Avant et Après décalent les canaux suivants dans les emplacements mémoire de la radio. Dupliquer copie la ligne sélectionnée, et Supprimer la retire après confirmation. Double-cliquez sur une ligne pour modifier tous ses champs. Faites un clic droit sur une ligne pour la copier, la couper, la coller, la dupliquer ou la vider. Pour remplir une colonne depuis un fichier texte ou un tableur, copiez la liste, faites un clic droit sur la première cellule et choisissez Coller la liste dans. Copier ou couper une sélection de plusieurs lignes copie les canaux actifs en bloc ; le collage place le bloc à la ligne cible. Un clic sélectionne une ligne. Maj+clic sélectionne une plage, et Cmd/Ctrl+clic ajoute ou retire des lignes. Utilisez la modification groupée pour changer les propriétés de toutes les lignes sélectionnées ; seuls les champs modifiés sont appliqués. Faites un clic droit et choisissez Propriétés pour ouvrir le même éditeur. Faites glisser la poignée au bord gauche d\'une ligne pour la déplacer ; les canaux intermédiaires se décalent dans les mêmes emplacements mémoire. Afficher les emplacements vides garde visible la disposition de la mémoire de la radio ; double-cliquez sur un emplacement vide pour y créer un canal. Vider retire de la radio la ligne sélectionnée, ou toutes les lignes sélectionnées, à la prochaine écriture. Utilisez Cmd/Ctrl+Z pour annuler et Cmd/Ctrl+Maj+Z pour rétablir.';
 
   @override
   String get uiChooseAPrinter => 'Choisissez une imprimante';
@@ -2645,6 +2649,84 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get inlineEditOffset =>
       'Modifier le décalage / la fréquence TX dans la ligne';
+
+  @override
+  String pasteListInto(String column) {
+    return 'Coller la liste dans $column';
+  }
+
+  @override
+  String get pasteColumnName => 'Nom';
+
+  @override
+  String get pasteColumnFrequency => 'Fréquence RX';
+
+  @override
+  String get pasteColumnOffset => 'Décalage / fréquence TX';
+
+  @override
+  String get pasteListNothing =>
+      'Copiez d’abord une liste de texte, avec une valeur par ligne.';
+
+  @override
+  String pasteListSummary(String first, String last, int changed, int created) {
+    return 'Canaux $first à $last : $changed modifiés, $created nouveaux.';
+  }
+
+  @override
+  String pasteListProblems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes sont inutilisables et seront ignorées.',
+      one: '1 ligne est inutilisable et sera ignorée.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pasteListFirstColumnOnly =>
+      'Le texte copié contient plusieurs colonnes. Seule la première est utilisée.';
+
+  @override
+  String pasteListNewFrequency(String frequency) {
+    return 'Les nouveaux canaux démarrent à $frequency MHz. Réglez leurs fréquences avant de les écrire dans une radio.';
+  }
+
+  @override
+  String get pasteListNewChannel => 'Nouveau canal';
+
+  @override
+  String get pasteListSame => 'Aucun changement';
+
+  @override
+  String get pasteListBlank => 'Ligne vide, laissée telle quelle';
+
+  @override
+  String pasteListWas(String value) {
+    return 'Avant : $value';
+  }
+
+  @override
+  String get pasteListPastEnd => 'Hors de la plage de canaux de cette radio.';
+
+  @override
+  String get pasteListEmptySlot =>
+      'Emplacement vide. Ajoutez d’abord le canal.';
+
+  @override
+  String get pasteListNeedsDuplex => 'Réglez d’abord le duplex de ce canal.';
+
+  @override
+  String pasteListApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Coller $count canaux',
+      one: 'Coller 1 canal',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get inlineEditNumber =>

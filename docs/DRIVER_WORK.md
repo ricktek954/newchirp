@@ -1217,6 +1217,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-a679 bug | awaiting_user | low:** Automatic port choice picked COM2 when the cable was COM3
   K6 owner on Windows had to choose COM3 by hand; NewChirp preselected COM2. Port details not known.
   Source: `mailbox` 1808
+- **#w-20261231-ad50 bug | investigating | normal:** In-app update looks frozen on a slow download
+  macOS 1.0.100 to 1.0.101: the update window sat at 36.1 MB of about 80 MB with no total, no speed warning and no Cancel, and the reporter force quit. The installed app was not touched.
+  Source: `forum` forum topic 113, post 273
 - **#w-20261122-685e enhancement | released | low:** Print the channel list
   5RH Pro owner asked to print channels. The Print button only prints the GMRS/FRS reference; workaround: Save as... CSV and print from a spreadsheet.
   Source: `email` INBOX:889
@@ -1226,6 +1229,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-a6bc enhancement | open | normal:** Hint when the port name suggests the wrong programming cable
   An owner read an AnyTone with a Baofeng cable by mistake and suggested using the port name as a clue. We said we would look at a warning.
   Source: `mailbox` 1775, 1807
+- **#w-20261231-c421 enhancement | investigating | normal:** Paste a column of text into consecutive channels
+  Forum request: copy a list of names or frequencies from a text file or spreadsheet and paste it down one column from the chosen channel. Paste currently handles only whole channels copied inside NewChirp.
+  Source: `forum` forum topic 118
 - **#w-20261227-16db release | released | normal:** macOS 1.0.110 published
   Universal signed, notarized and stapled DMG from 0530a5a1a: different-radio warning, bank/zone write fix, OpenGD77 refusal, old web backups open, RA89 graduated. 328 Flutter tests and 129 Python files pass; bundle check ok on both runtimes; SHA-256 e12d42726b8d8cc70a5ba4c222c53ea22b33bfe7811605d053785aded9cffb3f
 - **#w-20261227-aef9 release | released | normal:** macOS 1.0.111 published

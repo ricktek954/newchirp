@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:33Z"
+timestamp: "2026-12-31T21:33:23Z"
 concept_id: l10n/app_localizations/uiPasteChannels
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Paste {p0} channels'**
 
 ## Source
-Lines 3585–3585 in `l10n/app_localizations.dart`
+Lines 3591–3591 in `l10n/app_localizations.dart`
 
 ## Relationships
 

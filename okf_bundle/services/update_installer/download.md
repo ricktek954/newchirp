@@ -11,7 +11,7 @@ tags:
   - "domain:update_installer.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-31T20:49:54Z"
 concept_id: services/update_installer/download
 language: dart
 ---
@@ -30,10 +30,11 @@ Futuredownloaddownload
 
 Downloads this platform's installer for [update] into a temp folder.
 Only trusted newchirp.net URLs are used; the size is capped and the
-SHA-256 is checked when the release publishes one.
+SHA-256 is checked when the release publishes one. [canceller] stops the
+download with an [UpdateCancelledException].
 
 ## Source
-Lines 59–62 in `services/update_installer.dart`
+Lines 114–118 in `services/update_installer.dart`
 
 ## Relationships
 

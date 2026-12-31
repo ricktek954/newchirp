@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/handleFocusChange
 language: dart
 ---
@@ -30,7 +30,7 @@ void_handleFocusChange()
 On leaving the box, puts back the formatted value if the text isn't that number.
 
 ## Source
-Lines 15129–15129 in `main.dart`
+Lines 15403–15403 in `main.dart`
 
 ## Relationships
 

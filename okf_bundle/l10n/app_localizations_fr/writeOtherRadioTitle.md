@@ -1,0 +1,33 @@
+---
+okf_version: "0.2"
+type: Function
+title: writeOtherRadioTitle
+resource: l10n/app_localizations_fr.dart
+tags:
+  - "lang:dart"
+  - "type:Function"
+  - "module:l10n"
+  - "domain:app_localizations_fr.dart"
+  - "git:branch:main"
+  - "git:repo:newchirp"
+timestamp: "2026-12-31T21:33:23Z"
+concept_id: l10n/app_localizations_fr/writeOtherRadioTitle
+language: dart
+---
+
+# writeOtherRadioTitle
+
+## Signature
+
+```dart
+StringwriteOtherRadioTitle(String model)
+```
+
+## Source
+Lines 107–107 in `l10n/app_localizations_fr.dart`
+
+## Relationships
+
+| Type | Target |
+|------|--------|
+| related | [app_localizations_fr](/l10n/app_localizations_fr.md) |

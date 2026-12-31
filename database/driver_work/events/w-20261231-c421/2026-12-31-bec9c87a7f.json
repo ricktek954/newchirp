@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-31 21:33:08",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "",
+  "item": "w-20261231-c421",
+  "occurred_at": "2026-12-31",
+  "summary": "Paste list into Name, RX frequency or Offset from the row menu: one line per channel, preview first, empty slots become channels, one undo step. Tests pass; not yet committed, released or tried in a built app. Several columns at once is not included."
+}

@@ -1234,6 +1234,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Instalando la actualización de NewChirp';
 
   @override
+  String get updateDownloadSlow =>
+      'La descarga va lenta. Puede seguir esperando, o cancelar y obtener el instalador desde la página de descargas.';
+
+  @override
   String get uiNewchirpWillCloseAndReopenAutomatically =>
       'NewChirp se cerrará y se volverá a abrir automáticamente cuando el instalador esté listo.';
 
@@ -1296,7 +1300,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get uiAddLetsYouPlaceANew =>
-      'Añadir le permite colocar un canal nuevo al final, antes del canal seleccionado o después. Antes y Después desplazan los canales siguientes por las posiciones de memoria de la radio. Duplicar copia la fila seleccionada, y Eliminar la quita tras confirmarlo. Haga doble clic en cualquier fila para editar todos sus campos. Haga clic derecho en una fila para copiarla, cortarla, pegarla, duplicarla o vaciarla. Al copiar o cortar una selección de varias filas se copian los canales activos como un bloque; al pegar, el bloque se coloca en la fila de destino. Un clic selecciona una fila. Mayús+clic selecciona un intervalo, y Cmd/Ctrl+clic marca o desmarca filas sueltas. Use Edición múltiple para cambiar propiedades en todas las filas seleccionadas; solo se aplican los campos que modifique. Haga clic derecho y elija Propiedades para abrir el mismo editor. Arrastre el asa del borde izquierdo de una fila para moverla; los canales intermedios se desplazan por las mismas posiciones de memoria. Mostrar posiciones vacías mantiene visible la distribución de la memoria de la radio; haga doble clic en una posición vacía para crear un canal en ella. Vaciar quita de la radio la fila seleccionada, o todas las filas seleccionadas, en la próxima escritura. Use Cmd/Ctrl+Z para deshacer y Cmd/Ctrl+Mayús+Z para rehacer.';
+      'Añadir le permite colocar un canal nuevo al final, antes del canal seleccionado o después. Antes y Después desplazan los canales siguientes por las posiciones de memoria de la radio. Duplicar copia la fila seleccionada, y Eliminar la quita tras confirmarlo. Haga doble clic en cualquier fila para editar todos sus campos. Haga clic derecho en una fila para copiarla, cortarla, pegarla, duplicarla o vaciarla. Para rellenar una columna desde un archivo de texto o una hoja de cálculo, copie la lista, haga clic derecho en la primera celda y elija Pegar lista en. Al copiar o cortar una selección de varias filas se copian los canales activos como un bloque; al pegar, el bloque se coloca en la fila de destino. Un clic selecciona una fila. Mayús+clic selecciona un intervalo, y Cmd/Ctrl+clic marca o desmarca filas sueltas. Use Edición múltiple para cambiar propiedades en todas las filas seleccionadas; solo se aplican los campos que modifique. Haga clic derecho y elija Propiedades para abrir el mismo editor. Arrastre el asa del borde izquierdo de una fila para moverla; los canales intermedios se desplazan por las mismas posiciones de memoria. Mostrar posiciones vacías mantiene visible la distribución de la memoria de la radio; haga doble clic en una posición vacía para crear un canal en ella. Vaciar quita de la radio la fila seleccionada, o todas las filas seleccionadas, en la próxima escritura. Use Cmd/Ctrl+Z para deshacer y Cmd/Ctrl+Mayús+Z para rehacer.';
 
   @override
   String get uiChooseAPrinter => 'Elija una impresora';
@@ -2636,6 +2640,84 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get inlineEditOffset =>
       'Editar desplazamiento / frecuencia TX en la fila';
+
+  @override
+  String pasteListInto(String column) {
+    return 'Pegar lista en $column';
+  }
+
+  @override
+  String get pasteColumnName => 'Nombre';
+
+  @override
+  String get pasteColumnFrequency => 'Frecuencia RX';
+
+  @override
+  String get pasteColumnOffset => 'Desplazamiento / frecuencia TX';
+
+  @override
+  String get pasteListNothing =>
+      'Copie primero una lista de texto, con un valor en cada línea.';
+
+  @override
+  String pasteListSummary(String first, String last, int changed, int created) {
+    return 'Canales $first a $last: $changed modificados, $created nuevos.';
+  }
+
+  @override
+  String pasteListProblems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas no se pueden usar y se omitirán.',
+      one: '1 línea no se puede usar y se omitirá.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pasteListFirstColumnOnly =>
+      'El texto copiado tiene varias columnas. Solo se usa la primera.';
+
+  @override
+  String pasteListNewFrequency(String frequency) {
+    return 'Los canales nuevos empiezan en $frequency MHz. Ajuste sus frecuencias antes de escribirlos en una radio.';
+  }
+
+  @override
+  String get pasteListNewChannel => 'Canal nuevo';
+
+  @override
+  String get pasteListSame => 'Sin cambios';
+
+  @override
+  String get pasteListBlank => 'Línea en blanco, se deja como está';
+
+  @override
+  String pasteListWas(String value) {
+    return 'Antes: $value';
+  }
+
+  @override
+  String get pasteListPastEnd => 'Fuera del rango de canales de esta radio.';
+
+  @override
+  String get pasteListEmptySlot => 'Posición vacía. Añada primero el canal.';
+
+  @override
+  String get pasteListNeedsDuplex =>
+      'Configure primero el dúplex de este canal.';
+
+  @override
+  String pasteListApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pegar $count canales',
+      one: 'Pegar 1 canal',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get inlineEditNumber =>

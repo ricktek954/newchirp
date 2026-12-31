@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:33Z"
+timestamp: "2026-12-31T21:33:23Z"
 concept_id: l10n/app_localizations/uiMacosBlockedNewchirpFromWritingTo
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{p0}\n\nmacOS blocked NewChirp from writing to that folder. Choose a different save location, or allow NewChirp access under:\n\nSystem Settings > Privacy & Security > Files and Folders > NewChirp\n\nGrant access to Documents, then retry Save.'**
 
 ## Source
-Lines 2793–2793 in `l10n/app_localizations.dart`
+Lines 2799–2799 in `l10n/app_localizations.dart`
 
 ## Relationships
 

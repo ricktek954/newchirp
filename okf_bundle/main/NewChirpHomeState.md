@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/NewChirpHomeState
 language: dart
 ---
@@ -36,6 +36,8 @@ class _NewChirpHomeState
 - `_applyChannelFieldEdit`
 - `_quickSetSelectedChannels`
 - `_editChannelCellInRow`
+- `_pasteListIntoColumn`
+- `_pastedChannel`
 - `_showSortChannelsDialog`
 - `_sortChannels`
 - `_showBulkChannelEditor`
@@ -212,7 +214,7 @@ class _NewChirpHomeState
 - `_buildRadio`
 
 ## Source
-Lines 538–9088 in `main.dart`
+Lines 540–9326 in `main.dart`
 
 ## Relationships
 

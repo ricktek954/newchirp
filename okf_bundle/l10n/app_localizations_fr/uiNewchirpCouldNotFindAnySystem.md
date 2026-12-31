@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:33Z"
+timestamp: "2026-12-31T21:33:23Z"
 concept_id: l10n/app_localizations_fr/uiNewchirpCouldNotFindAnySystem
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiNewchirpCouldNotFindAnySystem(Object p0)
 ```
 
 ## Source
-Lines 1875–1875 in `l10n/app_localizations_fr.dart`
+Lines 1879–1879 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-31 20:57:27",
+  "details": "Forum request: copy a list of names or frequencies from a text file or spreadsheet and paste it down one column from the chosen channel. Paste currently handles only whole channels copied inside NewChirp.",
+  "event_type": "created",
+  "external_ref": "forum topic 118",
+  "item": "w-20261231-c421",
+  "occurred_at": "2026-12-31",
+  "summary": "Paste a column of text into consecutive channels"
+}

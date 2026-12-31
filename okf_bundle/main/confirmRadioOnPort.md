@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/confirmRadioOnPort
 language: dart
 ---
@@ -34,7 +34,7 @@ mailbox UID 1800). Quick write does not skip this. Returns true when the
 write may continue.
 
 ## Source
-Lines 4281–4281 in `main.dart`
+Lines 4453–4453 in `main.dart`
 
 ## Relationships
 

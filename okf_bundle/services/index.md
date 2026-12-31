@@ -4,6 +4,7 @@
 
 - [app_language](app_language/index.md)
 - [channel_file_types](channel_file_types/index.md)
+- [channel_list_paste](channel_list_paste/index.md)
 - [channel_list_pdf](channel_list_pdf/index.md)
 - [chirp_csv](chirp_csv/index.md)
 - [column_layout_store](column_layout_store/index.md)
@@ -29,6 +30,7 @@
 
 - [app_language](app_language.md)
 - [channel_file_types](channel_file_types.md)
+- [channel_list_paste](channel_list_paste.md)
 - [channel_list_pdf](channel_list_pdf.md)
 - [chirp_csv](chirp_csv.md)
 - [column_layout_store](column_layout_store.md)

@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:33Z"
+timestamp: "2026-12-31T21:33:23Z"
 concept_id: l10n/app_localizations/uiRadioReadAsNewerFirmwareModel
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'This radio has newer firmware, so NewChirp read it as {model} and selected that model.'**
 
 ## Source
-Lines 2943–2943 in `l10n/app_localizations.dart`
+Lines 2949–2949 in `l10n/app_localizations.dart`
 
 ## Relationships
 

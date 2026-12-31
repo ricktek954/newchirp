@@ -199,10 +199,7 @@ void main() {
     expect(find.text('Set mode'), findsOneWidget);
     await tester.tap(find.text('Set power'));
     await tester.pumpAndSettle();
-    expect(
-      find.byKey(const ValueKey('quick-set-power-High')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const ValueKey('quick-set-power-High')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('quick-set-power-Low')));
     await tester.pumpAndSettle();
     expect(_inRow(1, 'Low'), findsOneWidget);
@@ -319,5 +316,85 @@ void main() {
     await tester.pumpAndSettle();
     expect(editor, findsNothing);
     expect(_inRow(1, '147.000000'), findsOneWidget);
+  });
+
+  void copyText(WidgetTester tester, String text) {
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async =>
+          call.method == 'Clipboard.getData' ? {'text': text} : null,
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+  }
+
+  Future<void> pasteList(WidgetTester tester, Finder cell) async {
+    await _rightClick(tester, cell);
+    await tester.tap(find.byKey(const ValueKey('row-menu-paste-list')));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('a pasted list of names fills channels and creates new ones', (
+    tester,
+  ) async {
+    await _openRadioImage(tester);
+    copyText(tester, 'Alpha\r\nBravo\r\nTOO LONG NAME\r\nDelta\r\n');
+    await pasteList(tester, _inRow(2, 'CH2'));
+
+    // 2 and 3 exist, 4 (too long) is left out, 5 is new.
+    expect(find.text('Channels 2 to 5: 2 changed, 1 new.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('paste-list-problems')), findsOneWidget);
+    expect(find.textContaining('146.520 MHz'), findsOneWidget);
+    expect(_inRow(2, 'CH2'), findsOneWidget, reason: 'nothing changed yet');
+
+    await tester.tap(find.text('Paste 3 channels'));
+    await tester.pumpAndSettle();
+    expect(_inRow(2, 'Alpha'), findsOneWidget);
+    expect(_inRow(3, 'Bravo'), findsOneWidget);
+    expect(_inRow(5, 'Delta'), findsOneWidget);
+    expect(find.text('TOO LONG NAME'), findsNothing);
+
+    // One undo step takes back the edits and the new channel.
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyZ);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pumpAndSettle();
+    expect(_inRow(2, 'CH2'), findsOneWidget);
+    expect(_inRow(3, 'CH3'), findsOneWidget);
+    expect(find.text('Delta'), findsNothing);
+  });
+
+  testWidgets('pasted frequencies are checked and Cancel changes nothing', (
+    tester,
+  ) async {
+    await _openRadioImage(tester);
+    copyText(tester, '147,000\n\n446.000 MHz\nabc\n147.500 MHz');
+    final cell = _inRow(1, '146.600000');
+    await pasteList(tester, cell);
+    // Line 3 is out of band and line 4 is not a number; line 2 is blank.
+    expect(find.text('Channels 1 to 5: 1 changed, 1 new.'), findsOneWidget);
+    expect(find.text('Blank line, left as it is'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(cell, findsOneWidget);
+
+    await pasteList(tester, cell);
+    await tester.tap(find.text('Paste 2 channels'));
+    await tester.pumpAndSettle();
+    expect(_inRow(1, '147.000000'), findsOneWidget);
+    expect(_inRow(2, '146.700000'), findsOneWidget);
+    expect(_inRow(3, '146.800000'), findsOneWidget);
+    expect(_inRow(5, '147.500000'), findsOneWidget);
+  });
+
+  testWidgets('an empty clipboard says what to copy', (tester) async {
+    await _openRadioImage(tester);
+    copyText(tester, '\n');
+    await pasteList(tester, _inRow(1, 'CH1'));
+    expect(find.textContaining('Copy a list of text first'), findsOneWidget);
   });
 }

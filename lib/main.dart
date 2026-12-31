@@ -27,6 +27,7 @@ import 'models/repeater_regions.dart';
 import 'models/repeater_search.dart';
 import 'services/channel_file_types.dart';
 import 'services/app_language.dart';
+import 'services/channel_list_paste.dart';
 import 'services/channel_list_pdf.dart';
 import 'services/chirp_csv.dart';
 import 'services/column_layout_store.dart';
@@ -51,6 +52,7 @@ import 'widgets/file_save_warning_dialog.dart';
 import 'widgets/error_report_dialog.dart';
 import 'widgets/marine_template_dialog.dart';
 import 'widgets/radio_model_picker.dart';
+import 'widgets/paste_list_dialog.dart';
 import 'widgets/radio_mapping_dialog.dart';
 
 const _menuChannel = MethodChannel('newchirp/menu');
@@ -1057,6 +1059,176 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     }
     final problems = _applyChannelFieldEdit({location}, change);
     return problems.isEmpty ? null : problems.join('\n');
+  }
+
+  /// Pastes a list copied from a text file or spreadsheet down [columnId], one
+  /// line per channel from [location], after showing what will change. Empty
+  /// slots become new channels; lines with a problem are left out. The whole
+  /// paste is one undo step.
+  Future<void> _pasteListIntoColumn(int location, String columnId) async {
+    final l10n = context.l10n;
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    if (!mounted) return;
+    final list = parsePastedList(data?.text ?? '');
+    if (list.isEmpty) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(l10n.pasteListNothing),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      return;
+    }
+
+    final byLocation = {
+      for (final channel in _channels)
+        if (!channel.cleared) channel.location: channel,
+    };
+    final rows = <PasteListRow>[];
+    final changed = <int, RadioChannel>{};
+    final created = <int, RadioChannel>{};
+    for (var index = 0; index < list.values.length; index++) {
+      final target = location + index;
+      final text = list.values[index];
+      final before = byLocation[target];
+      final label = channelNumberLabel(_model, target);
+      if (text.isEmpty) {
+        rows.add(PasteListRow(channel: label, action: PasteListAction.blank));
+        continue;
+      }
+      final (after, problem) = _pastedChannel(target, before, columnId, text);
+      if (after == null) {
+        rows.add(
+          PasteListRow(
+            channel: label,
+            action: PasteListAction.problem,
+            after: text,
+            problem: problem,
+          ),
+        );
+        continue;
+      }
+      final same = before != null && !_bulkChannelDraftChanged(before, after);
+      rows.add(
+        PasteListRow(
+          channel: label,
+          action: before == null
+              ? PasteListAction.create
+              : same
+              ? PasteListAction.same
+              : PasteListAction.change,
+          before: before == null ? '' : _inlineEditText(before, columnId),
+          after: _inlineEditText(after, columnId),
+        ),
+      );
+      if (before == null) {
+        created[target] = after;
+      } else if (!same) {
+        changed[target] = after;
+      }
+    }
+
+    final apply = await showDialog<bool>(
+      context: context,
+      builder: (context) => PasteListDialog(
+        column: _pasteColumnLabel(l10n, columnId),
+        rows: rows,
+        notes: [
+          if (list.hasMoreColumns) l10n.pasteListFirstColumnOnly,
+          if (created.isNotEmpty && columnId != 'RX FREQUENCY')
+            l10n.pasteListNewFrequency(
+              created.values.first.frequency.toStringAsFixed(3),
+            ),
+        ],
+      ),
+    );
+    if (apply != true || !mounted) return;
+    if (changed.isEmpty && created.isEmpty) return;
+
+    _recordHistory();
+    setState(() {
+      _channels.removeWhere(
+        (channel) => channel.cleared && created.containsKey(channel.location),
+      );
+      for (var index = 0; index < _channels.length; index++) {
+        final after = changed[_channels[index].location];
+        if (after != null) _channels[index] = after;
+      }
+      if (created.isNotEmpty) {
+        // A slot that was emptied may still be listed in a bank or zone.
+        _remapRadioMappingChannels({
+          for (final slot in created.keys) slot: null,
+        });
+        _clearedLocations.removeAll(created.keys);
+        _channels.addAll(created.values);
+        _sortChannelsByLocation();
+      }
+      final touched = [...changed.keys, ...created.keys]..sort();
+      _selected = _channels.indexWhere(
+        (channel) => channel.location == touched.first,
+      );
+      _selectionAnchorLocation = touched.first;
+      _extraSelectedLocations.addAll(touched.skip(1));
+      _dirty = true;
+      _markChannelLibraryDirty();
+    });
+    _diagnosticLog.record(
+      'library',
+      'Pasted a list into a column',
+      context: {
+        'column': columnId,
+        'changed': changed.length,
+        'created': created.length,
+        'radio': _model ?? '',
+      },
+    );
+  }
+
+  /// The channel at [location] after [text] is pasted into [columnId], or null
+  /// and the reason it can't be. [before] is null for an empty slot.
+  (RadioChannel?, String) _pastedChannel(
+    int location,
+    RadioChannel? before,
+    String columnId,
+    String text,
+  ) {
+    final l10n = context.l10n;
+    final minimum = _capabilities?.memoryStart;
+    final maximum = _capabilities?.memoryEnd;
+    if ((minimum != null && location < minimum) ||
+        (maximum != null && location > maximum)) {
+      return (null, l10n.pasteListPastEnd);
+    }
+    // These radios have fixed channel plans, so slots are not filled in.
+    if (before == null && _hasFixedChannelPlan(_model)) {
+      return (null, l10n.pasteListEmptySlot);
+    }
+    final base = before ?? _newChannelAt(location);
+    if (!_canEditInRow(_model, base, columnId)) {
+      return (null, l10n.pasteListNeedsDuplex);
+    }
+    final after = base.copy()..location = location;
+    if (columnId == 'NAME') {
+      after.name = text;
+    } else {
+      final value = parsePastedMegahertz(text);
+      if (value == null) return (null, l10n.inlineEditNumber);
+      if (columnId == 'RX FREQUENCY') {
+        after.frequency = value;
+      } else {
+        after.offset = value;
+      }
+    }
+    if (isBaofengGm32(_model)) applyGm32Rules(after);
+    // As with other table edits, problems the channel already had stay
+    // flagged in the table but do not block the change.
+    final existing = _fieldEditIssues(base).toSet();
+    final added = _fieldEditIssues(
+      after,
+    ).where((issue) => !existing.contains(issue)).toList();
+    return added.isEmpty ? (after, '') : (null, added.join(' '));
   }
 
   /// Whether this radio's channels can be renumbered by Sort channels.
@@ -6205,6 +6377,15 @@ class _NewChirpHomeState extends State<NewChirpHome> {
     final progress = ValueNotifier<UpdateDownloadProgress>(
       const UpdateDownloadProgress(receivedBytes: 0),
     );
+    final canceller = UpdateDownloadCanceller();
+    // Cancel is offered only while downloading, never once installing starts.
+    final downloading = ValueNotifier<bool>(true);
+    final slow = ValueNotifier<bool>(false);
+    final speed = UpdateSpeedMonitor();
+    final elapsed = Stopwatch()..start();
+    final speedTimer = Timer.periodic(const Duration(seconds: 1), (_) {
+      slow.value = speed.isSlow(elapsed.elapsed, progress.value.receivedBytes);
+    });
     NavigatorState? progressNavigator;
     final progressDialog = showDialog<void>(
       context: context,
@@ -6247,9 +6428,43 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                   l10n.uiNewchirpWillCloseAndReopenAutomatically,
                   style: TextStyle(color: Colors.black54),
                 ),
+                ValueListenableBuilder<bool>(
+                  valueListenable: slow,
+                  builder: (context, isSlow, _) => isSlow
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: 16),
+                          child: Text(l10n.updateDownloadSlow),
+                        )
+                      : const SizedBox.shrink(),
+                ),
               ],
             ),
           ),
+          actions: [
+            ValueListenableBuilder<bool>(
+              valueListenable: slow,
+              builder: (context, isSlow, _) => isSlow
+                  ? TextButton(
+                      onPressed: () {
+                        canceller.cancel();
+                        unawaited(
+                          _openDownloadPage(
+                            trustedDownloadUrl(result.releaseUrl),
+                          ),
+                        );
+                      },
+                      child: Text(l10n.uiOpenDownloadPage),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+            ValueListenableBuilder<bool>(
+              valueListenable: downloading,
+              builder: (context, isDownloading, _) => TextButton(
+                onPressed: isDownloading ? canceller.cancel : null,
+                child: Text(l10n.cancel),
+              ),
+            ),
+          ],
         );
       },
     );
@@ -6262,7 +6477,12 @@ class _NewChirpHomeState extends State<NewChirpHome> {
           progress.value = value;
           status.value = l10n.uiDownloadingNewchirp(result.latestVersion);
         },
+        canceller: canceller,
       );
+      if (canceller.isCancelled) throw const UpdateCancelledException();
+      speedTimer.cancel();
+      slow.value = false;
+      downloading.value = false;
       status.value = l10n.uiVerifiedStartingTheInstallerAndRestarting;
       await _updateInstaller.install(downloaded);
       progressNavigator?.pop();
@@ -6270,7 +6490,11 @@ class _NewChirpHomeState extends State<NewChirpHome> {
       await _saveTabSession();
       await (widget.exitForUpdate ?? _exitForUpdate)();
       await progressDialog;
+    } on UpdateCancelledException {
+      progressNavigator?.pop();
+      await progressDialog;
     } catch (error) {
+      speedTimer.cancel();
       progressNavigator?.pop();
       await progressDialog;
       final message = error is UpdateInstallException
@@ -6300,8 +6524,11 @@ class _NewChirpHomeState extends State<NewChirpHome> {
         ),
       );
     } finally {
+      speedTimer.cancel();
       status.dispose();
       progress.dispose();
+      downloading.dispose();
+      slow.dispose();
     }
   }
 
@@ -7487,6 +7714,17 @@ class _NewChirpHomeState extends State<NewChirpHome> {
                             onBulkEdit: _showBulkChannelEditor,
                             onQuickSet: _quickSetSelectedChannels,
                             onInlineEdit: _editChannelCellInRow,
+                            onPasteList: (location, columnId) {
+                              // Like Paste, a selected block is filled from
+                              // its first row.
+                              final block = _selectedChannelLocations;
+                              return _pasteListIntoColumn(
+                                block.length > 1 && block.contains(location)
+                                    ? block.reduce(math.min)
+                                    : location,
+                                columnId,
+                              );
+                            },
                             reorderEnabled:
                                 _query.isEmpty &&
                                 !_columnFilters.values.any(
@@ -12927,6 +13165,7 @@ class _ChannelTable extends StatefulWidget {
     required this.onBulkEdit,
     required this.onQuickSet,
     required this.onInlineEdit,
+    required this.onPasteList,
     required this.reorderEnabled,
     required this.reorderDisabledMessage,
     required this.onOpen,
@@ -12963,6 +13202,9 @@ class _ChannelTable extends StatefulWidget {
   /// Applies text typed into a cell; returns a problem (nothing changed) or null.
   final String? Function(int location, String columnId, String text)
   onInlineEdit;
+
+  /// Pastes a copied list down a column, starting at a channel.
+  final Future<void> Function(int location, String columnId) onPasteList;
   final bool reorderEnabled;
   final String reorderDisabledMessage;
   final ValueChanged<int> onOpen;
@@ -13208,6 +13450,14 @@ class _ChannelTableState extends State<_ChannelTable> {
             _canEditInRow(widget.radioModel, rowChannel, columnId)
         ? columnId
         : null;
+    // A list can also start on an empty slot, which becomes a channel.
+    final pasteColumn =
+        inlineColumn ??
+        (isCleared &&
+                !_hasFixedChannelPlan(widget.radioModel) &&
+                (columnId == 'NAME' || columnId == 'RX FREQUENCY')
+            ? columnId
+            : null);
     if (!widget.selectedLocations.contains(index)) {
       widget.onSelect(index, _ChannelSelectionMode.replace);
     }
@@ -13293,6 +13543,14 @@ class _ChannelTableState extends State<_ChannelTable> {
                 : 'Paste',
           ),
         ),
+        if (pasteColumn != null)
+          PopupMenuItem(
+            key: const ValueKey('row-menu-paste-list'),
+            value: 31,
+            child: Text(
+              l10n.pasteListInto(_pasteColumnLabel(l10n, pasteColumn)),
+            ),
+          ),
         PopupMenuItem(
           value: 3,
           enabled: !isCleared,
@@ -13333,6 +13591,11 @@ class _ChannelTableState extends State<_ChannelTable> {
       switch (value) {
         case 30:
           if (inlineColumn != null) startInlineEdit(index, inlineColumn);
+          break;
+        case 31:
+          if (pasteColumn != null) {
+            unawaited(widget.onPasteList(index, pasteColumn));
+          }
           break;
         case 7:
           if (multiSelected) {
@@ -14217,13 +14480,24 @@ void _applyQuickSetValue(
 /// Column ids that can be typed into in the row (F2 / right-click), in Tab order.
 const _inlineEditableColumns = ['NAME', 'RX FREQUENCY', 'OFFSET / TX FREQ'];
 
+/// Whether the radio derives frequencies from channel numbers.
+bool _hasFixedChannelPlan(String? radioModel) =>
+    showsMidlandChannelNumbers(radioModel) || isBaofengGm32(radioModel);
+
+/// Name of a column a list can be pasted into, as the menu shows it.
+String _pasteColumnLabel(AppLocalizations l10n, String columnId) =>
+    switch (columnId) {
+      'NAME' => l10n.pasteColumnName,
+      'RX FREQUENCY' => l10n.pasteColumnFrequency,
+      _ => l10n.pasteColumnOffset,
+    };
+
 /// Whether [columnId] of [channel] can be typed into directly in the table.
 /// Midland and GM-32 radios derive frequencies from channel numbers, so only
 /// their names are edited in the row; the offset needs an active duplex.
 bool _canEditInRow(String? radioModel, RadioChannel channel, String columnId) {
   if (channel.cleared) return false;
-  final fixedFrequencies =
-      showsMidlandChannelNumbers(radioModel) || isBaofengGm32(radioModel);
+  final fixedFrequencies = _hasFixedChannelPlan(radioModel);
   return switch (columnId) {
     'NAME' => true,
     'RX FREQUENCY' => !fixedFrequencies,

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import 'update_checker.dart';
 
@@ -42,6 +43,58 @@ class UpdateInstallException implements Exception {
   String toString() => message;
 }
 
+/// Raised when the user cancels the download.
+class UpdateCancelledException extends UpdateInstallException {
+  const UpdateCancelledException() : super('The update was cancelled.');
+}
+
+/// Lets the update window stop a download that is still running.
+class UpdateDownloadCanceller {
+  final _cancelled = Completer<void>();
+
+  bool get isCancelled => _cancelled.isCompleted;
+
+  /// Completes when [cancel] is called.
+  Future<void> get whenCancelled => _cancelled.future;
+
+  void cancel() {
+    if (!_cancelled.isCompleted) _cancelled.complete();
+  }
+}
+
+/// Watches a download's progress and says when it is too slow to be useful.
+class UpdateSpeedMonitor {
+  UpdateSpeedMonitor({
+    this.window = const Duration(seconds: 20),
+    this.minimumBytesPerSecond = 100 * 1024,
+  });
+
+  /// How far back the speed is measured.
+  final Duration window;
+
+  /// Below this an 80 MB installer takes more than 13 minutes.
+  final int minimumBytesPerSecond;
+
+  final _samples = <(Duration, int)>[];
+
+  /// Records [receivedBytes] at [elapsed] and returns true when less than
+  /// [minimumBytesPerSecond] arrived over the last [window].
+  bool isSlow(Duration elapsed, int receivedBytes) {
+    _samples.add((elapsed, receivedBytes));
+    while (_samples.length > 2 && elapsed - _samples[1].$1 >= window) {
+      _samples.removeAt(0);
+    }
+    final (start, bytes) = _samples.first;
+    final span = elapsed - start;
+    if (span < window) return false;
+    final speed =
+        (receivedBytes - bytes) *
+        Duration.microsecondsPerSecond /
+        span.inMicroseconds;
+    return speed < minimumBytesPerSecond;
+  }
+}
+
 typedef UpdateProgressCallback = void Function(UpdateDownloadProgress progress);
 
 /// Downloads a direct NewChirp installer and starts the native update helper.
@@ -51,14 +104,17 @@ typedef UpdateProgressCallback = void Function(UpdateDownloadProgress progress);
 class UpdateInstaller {
   const UpdateInstaller();
 
-  static const _maxDownloadBytes = 1024 * 1024 * 1024; // 1 GB upper bound for a download
+  static const _maxDownloadBytes =
+      1024 * 1024 * 1024; // 1 GB upper bound for a download
 
   /// Downloads this platform's installer for [update] into a temp folder.
   /// Only trusted newchirp.net URLs are used; the size is capped and the
-  /// SHA-256 is checked when the release publishes one.
+  /// SHA-256 is checked when the release publishes one. [canceller] stops the
+  /// download with an [UpdateCancelledException].
   Future<DownloadedUpdate> download(
     UpdateCheckResult update, {
     UpdateProgressCallback? onProgress,
+    UpdateDownloadCanceller? canceller,
   }) async {
     final platform = currentUpdatePlatform();
     final extension = updateArtifactExtension(platform);
@@ -72,76 +128,21 @@ class UpdateInstaller {
       );
     }
 
-    final client = HttpClient()
-      ..connectionTimeout = const Duration(seconds: 20);
     Directory? directory;
     var keepDirectory = false;
     try {
-      final request = await client
-          .getUrl(Uri.parse(url))
-          .timeout(const Duration(seconds: 20));
-      request.followRedirects = false;
-      request.headers.set(HttpHeaders.acceptHeader, 'application/octet-stream');
-      final response = await request.close().timeout(
-        const Duration(seconds: 20),
-      );
-      if (response.statusCode != HttpStatus.ok) {
-        throw UpdateInstallException(
-          'The update download returned status ${response.statusCode}.',
-        );
-      }
-
-      final declaredLength = response.contentLength;
-      if (declaredLength > _maxDownloadBytes) {
-        throw UpdateInstallException(
-          'The update download is unexpectedly large.',
-        );
-      }
-
       directory = await Directory.systemTemp.createTemp('newchirp-update-');
       final safeVersion = update.latestVersion.replaceAll(
         RegExp(r'[^A-Za-z0-9._-]'),
         '_',
       );
       final file = File('${directory.path}/NewChirp-$safeVersion$extension');
-      final sink = file.openWrite();
-      var received = 0;
-      onProgress?.call(
-        UpdateDownloadProgress(
-          receivedBytes: received,
-          totalBytes: declaredLength > 0 ? declaredLength : null,
-        ),
+      await fetchToFile(
+        Uri.parse(url),
+        file,
+        onProgress: onProgress,
+        canceller: canceller,
       );
-      try {
-        await for (final chunk in response.timeout(
-          const Duration(seconds: 30),
-        )) {
-          received += chunk.length;
-          if (received > _maxDownloadBytes) {
-            throw UpdateInstallException(
-              'The update download is unexpectedly large.',
-            );
-          }
-          sink.add(chunk);
-          onProgress?.call(
-            UpdateDownloadProgress(
-              receivedBytes: received,
-              totalBytes: declaredLength > 0 ? declaredLength : null,
-            ),
-          );
-        }
-      } finally {
-        await sink.close();
-      }
-
-      if (declaredLength > 0 && received != declaredLength) {
-        throw UpdateInstallException(
-          'The update download was incomplete. Try again.',
-        );
-      }
-      if (received == 0) {
-        throw const UpdateInstallException('The update download was empty.');
-      }
 
       final expectedHash = update.sha256?.trim().toLowerCase();
       if (expectedHash != null && expectedHash.isNotEmpty) {
@@ -158,6 +159,9 @@ class UpdateInstaller {
           );
         }
       }
+      if (canceller?.isCancelled ?? false) {
+        throw const UpdateCancelledException();
+      }
 
       keepDirectory = true;
       return DownloadedUpdate(
@@ -165,18 +169,11 @@ class UpdateInstaller {
         platform: platform,
         version: update.latestVersion,
       );
-    } on UpdateInstallException {
-      rethrow;
-    } on TimeoutException {
-      throw const UpdateInstallException('The update download timed out.');
-    } on SocketException {
-      throw const UpdateInstallException('Could not reach the update server.');
     } on FileSystemException {
       throw const UpdateInstallException(
         'Could not save the downloaded update.',
       );
     } finally {
-      client.close(force: true);
       if (!keepDirectory && directory != null) {
         try {
           await directory.delete(recursive: true);
@@ -184,6 +181,152 @@ class UpdateInstaller {
           // A failed download should not mask the original error.
         }
       }
+    }
+  }
+
+  /// Saves [url] to [file]. A connection that drops, or sends nothing for
+  /// [stallTimeout], is opened again and continues where it stopped; after
+  /// [maxFailures] failures in a row without new data the download gives up.
+  @visibleForTesting
+  Future<void> fetchToFile(
+    Uri url,
+    File file, {
+    UpdateProgressCallback? onProgress,
+    UpdateDownloadCanceller? canceller,
+    Duration stallTimeout = const Duration(seconds: 30),
+    Duration retryDelay = const Duration(seconds: 2),
+    int maxFailures = 3,
+  }) async {
+    var received = 0;
+    int? total;
+    var failures = 0;
+    final output = await file.open(mode: FileMode.write);
+    try {
+      while (true) {
+        if (canceller?.isCancelled ?? false) {
+          throw const UpdateCancelledException();
+        }
+        final startedAt = received;
+        final client = HttpClient()
+          ..connectionTimeout = const Duration(seconds: 20);
+        // Closing the client ends the request that is running.
+        var finished = false;
+        unawaited(
+          canceller?.whenCancelled.then((_) {
+            if (!finished) client.close(force: true);
+          }),
+        );
+        UpdateInstallException failure;
+        try {
+          final request = await client
+              .getUrl(url)
+              .timeout(const Duration(seconds: 20));
+          request.followRedirects = false;
+          request.headers.set(
+            HttpHeaders.acceptHeader,
+            'application/octet-stream',
+          );
+          if (received > 0) {
+            request.headers.set(HttpHeaders.rangeHeader, 'bytes=$received-');
+          }
+          final response = await request.close().timeout(
+            const Duration(seconds: 20),
+          );
+          final resumed =
+              received > 0 && response.statusCode == HttpStatus.partialContent;
+          if (response.statusCode != HttpStatus.ok && !resumed) {
+            throw UpdateInstallException(
+              'The update download returned status ${response.statusCode}.',
+            );
+          }
+          if (resumed) {
+            // Only continue the same file from the same place.
+            final range = RegExp(r'^bytes (\d+)-\d+/(\d+)$').firstMatch(
+              response.headers.value(HttpHeaders.contentRangeHeader) ?? '',
+            );
+            final size = int.tryParse(range?.group(2) ?? '');
+            if (range?.group(1) != '$received' ||
+                size == null ||
+                (total != null && size != total)) {
+              throw const UpdateInstallException(
+                'The update changed while it was downloading. Try again.',
+              );
+            }
+            total = size;
+          } else {
+            // The server sent the whole file, so start over.
+            received = 0;
+            await output.setPosition(0);
+            await output.truncate(0);
+            total = response.contentLength > 0 ? response.contentLength : null;
+          }
+          if ((total ?? 0) > _maxDownloadBytes) {
+            throw const UpdateInstallException(
+              'The update download is unexpectedly large.',
+            );
+          }
+          onProgress?.call(
+            UpdateDownloadProgress(receivedBytes: received, totalBytes: total),
+          );
+          await for (final chunk in response.timeout(stallTimeout)) {
+            if (canceller?.isCancelled ?? false) {
+              throw const UpdateCancelledException();
+            }
+            if (received + chunk.length > _maxDownloadBytes) {
+              throw const UpdateInstallException(
+                'The update download is unexpectedly large.',
+              );
+            }
+            await output.writeFrom(chunk);
+            received += chunk.length;
+            onProgress?.call(
+              UpdateDownloadProgress(
+                receivedBytes: received,
+                totalBytes: total,
+              ),
+            );
+          }
+          if (received == 0) {
+            throw const UpdateInstallException(
+              'The update download was empty.',
+            );
+          }
+          if (total == null || received == total) return;
+          failure = const UpdateInstallException(
+            'The update download was incomplete. Try again.',
+          );
+        } on TimeoutException {
+          failure = const UpdateInstallException(
+            'The update download timed out.',
+          );
+        } on SocketException {
+          failure = const UpdateInstallException(
+            'Could not reach the update server.',
+          );
+        } on HttpException {
+          failure = const UpdateInstallException(
+            'The update download was interrupted.',
+          );
+        } on StateError {
+          // The client was closed by a cancel between two calls.
+          if (!(canceller?.isCancelled ?? false)) rethrow;
+          throw const UpdateCancelledException();
+        } finally {
+          finished = true;
+          client.close(force: true);
+        }
+        if (canceller?.isCancelled ?? false) {
+          throw const UpdateCancelledException();
+        }
+        failures = received > startedAt ? 1 : failures + 1;
+        if (failures >= maxFailures) throw failure;
+        await Future.any([
+          Future<void>.delayed(retryDelay),
+          if (canceller != null) canceller.whenCancelled,
+        ]);
+      }
+    } finally {
+      await output.close();
     }
   }
 

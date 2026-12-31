@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:33Z"
+timestamp: "2026-12-31T21:33:23Z"
 concept_id: l10n/app_localizations/uiMappedTapAPinToSelect
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{p0} mapped • tap a pin to select'**
 
 ## Source
-Lines 2433–2433 in `l10n/app_localizations.dart`
+Lines 2439–2439 in `l10n/app_localizations.dart`
 
 ## Relationships
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-31 20:57:38",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "web:0f978fc",
+  "item": "w-20261231-ad50",
+  "occurred_at": "2026-12-31",
+  "summary": "Website: installers send their size and accept byte ranges; live"
+}

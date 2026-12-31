@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:33Z"
+timestamp: "2026-12-31T21:33:23Z"
 concept_id: l10n/app_localizations
 language: dart
 ---
@@ -159,6 +159,12 @@ language: dart
 | related | [repeaterNameShortened](/l10n/app_localizations/repeaterNameShortened.md) |
 | related | [repeaterNotCompatible](/l10n/app_localizations/repeaterNotCompatible.md) |
 | related | [quickSetSelected](/l10n/app_localizations/quickSetSelected.md) |
+| related | [pasteListInto](/l10n/app_localizations/pasteListInto.md) |
+| related | [pasteListSummary](/l10n/app_localizations/pasteListSummary.md) |
+| related | [pasteListProblems](/l10n/app_localizations/pasteListProblems.md) |
+| related | [pasteListNewFrequency](/l10n/app_localizations/pasteListNewFrequency.md) |
+| related | [pasteListWas](/l10n/app_localizations/pasteListWas.md) |
+| related | [pasteListApply](/l10n/app_localizations/pasteListApply.md) |
 | related | [sortScopeSelected](/l10n/app_localizations/sortScopeSelected.md) |
 | related | [sortedChannels](/l10n/app_localizations/sortedChannels.md) |
 | related | [lookupAppLocalizations](/l10n/app_localizations/lookupAppLocalizations.md) |
@@ -299,6 +305,12 @@ language: dart
 | related | [repeaterNameShortened](/l10n/app_localizations/repeaterNameShortened.md) |
 | related | [repeaterNotCompatible](/l10n/app_localizations/repeaterNotCompatible.md) |
 | related | [quickSetSelected](/l10n/app_localizations/quickSetSelected.md) |
+| related | [pasteListInto](/l10n/app_localizations/pasteListInto.md) |
+| related | [pasteListSummary](/l10n/app_localizations/pasteListSummary.md) |
+| related | [pasteListProblems](/l10n/app_localizations/pasteListProblems.md) |
+| related | [pasteListNewFrequency](/l10n/app_localizations/pasteListNewFrequency.md) |
+| related | [pasteListWas](/l10n/app_localizations/pasteListWas.md) |
+| related | [pasteListApply](/l10n/app_localizations/pasteListApply.md) |
 | related | [sortScopeSelected](/l10n/app_localizations/sortScopeSelected.md) |
 | related | [sortedChannels](/l10n/app_localizations/sortedChannels.md) |
 | related | [AppLocalizations](/l10n/app_localizations/AppLocalizations.md) |

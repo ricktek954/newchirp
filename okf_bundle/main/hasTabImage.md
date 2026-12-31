@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/hasTabImage
 language: dart
 ---
@@ -23,7 +23,7 @@ bool_hasTabImage(String model)
 ```
 
 ## Source
-Lines 1768–1768 in `main.dart`
+Lines 1940–1940 in `main.dart`
 
 ## Relationships
 

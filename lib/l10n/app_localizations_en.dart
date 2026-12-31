@@ -1223,6 +1223,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiInstallingNewchirpUpdate => 'Installing NewChirp update';
 
   @override
+  String get updateDownloadSlow =>
+      'The download is slow. You can keep waiting, or cancel and get the installer from the download page.';
+
+  @override
   String get uiNewchirpWillCloseAndReopenAutomatically =>
       'NewChirp will close and reopen automatically when the installer is ready.';
 
@@ -1284,7 +1288,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uiAddLetsYouPlaceANew =>
-      'Add lets you place a new channel at the end, before the selected channel, or after it. Before and after shift following channels through the radio memory slots. Duplicate copies the selected row, and Delete removes it after confirmation. Double-click any row to edit all of its fields. Right-click a row to copy, cut, paste, duplicate, or clear it. Copying or cutting a multi-row selection copies the active channels as a block; paste places the block at the target row. Click selects one row. Shift-click selects a range, and Cmd/Ctrl-click toggles individual rows. Use Bulk edit to change channel properties on all selected rows; only fields you modify are applied. Right-click and choose Properties for the same editor. Drag the handle at the left edge of a row to move it; intervening channels shift through the same memory slots. Show empty slots keeps the radio memory layout visible; double-click an empty slot to create a channel there. Clear removes the selected row or all selected rows from the radio on the next write. Use Cmd/Ctrl+Z to undo and Cmd/Ctrl+Shift+Z to redo.';
+      'Add lets you place a new channel at the end, before the selected channel, or after it. Before and after shift following channels through the radio memory slots. Duplicate copies the selected row, and Delete removes it after confirmation. Double-click any row to edit all of its fields. Right-click a row to copy, cut, paste, duplicate, or clear it. To fill a column from a text file or spreadsheet, copy the list, right-click the first cell, and choose Paste list into. Copying or cutting a multi-row selection copies the active channels as a block; paste places the block at the target row. Click selects one row. Shift-click selects a range, and Cmd/Ctrl-click toggles individual rows. Use Bulk edit to change channel properties on all selected rows; only fields you modify are applied. Right-click and choose Properties for the same editor. Drag the handle at the left edge of a row to move it; intervening channels shift through the same memory slots. Show empty slots keeps the radio memory layout visible; double-click an empty slot to create a channel there. Clear removes the selected row or all selected rows from the radio on the next write. Use Cmd/Ctrl+Z to undo and Cmd/Ctrl+Shift+Z to redo.';
 
   @override
   String get uiChooseAPrinter => 'Choose a printer';
@@ -2604,6 +2608,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inlineEditOffset => 'Edit offset / TX frequency in row';
+
+  @override
+  String pasteListInto(String column) {
+    return 'Paste list into $column';
+  }
+
+  @override
+  String get pasteColumnName => 'Name';
+
+  @override
+  String get pasteColumnFrequency => 'RX frequency';
+
+  @override
+  String get pasteColumnOffset => 'Offset / TX frequency';
+
+  @override
+  String get pasteListNothing =>
+      'Copy a list of text first, with one value on each line.';
+
+  @override
+  String pasteListSummary(String first, String last, int changed, int created) {
+    return 'Channels $first to $last: $changed changed, $created new.';
+  }
+
+  @override
+  String pasteListProblems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines can’t be used and will be left out.',
+      one: '1 line can’t be used and will be left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pasteListFirstColumnOnly =>
+      'The copied text has several columns. Only the first one is used.';
+
+  @override
+  String pasteListNewFrequency(String frequency) {
+    return 'New channels start at $frequency MHz. Set their frequencies before you write them to a radio.';
+  }
+
+  @override
+  String get pasteListNewChannel => 'New channel';
+
+  @override
+  String get pasteListSame => 'No change';
+
+  @override
+  String get pasteListBlank => 'Blank line, left as it is';
+
+  @override
+  String pasteListWas(String value) {
+    return 'Was $value';
+  }
+
+  @override
+  String get pasteListPastEnd => 'Outside this radio’s channel range.';
+
+  @override
+  String get pasteListEmptySlot => 'Empty slot. Add the channel first.';
+
+  @override
+  String get pasteListNeedsDuplex => 'Set this channel’s duplex first.';
+
+  @override
+  String pasteListApply(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Paste $count channels',
+      one: 'Paste 1 channel',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get inlineEditNumber =>

@@ -2162,6 +2162,12 @@ abstract class AppLocalizations {
   /// **'Installing NewChirp update'**
   String get uiInstallingNewchirpUpdate;
 
+  /// No description provided for @updateDownloadSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'The download is slow. You can keep waiting, or cancel and get the installer from the download page.'**
+  String get updateDownloadSlow;
+
   /// No description provided for @uiNewchirpWillCloseAndReopenAutomatically.
   ///
   /// In en, this message translates to:
@@ -2261,7 +2267,7 @@ abstract class AppLocalizations {
   /// No description provided for @uiAddLetsYouPlaceANew.
   ///
   /// In en, this message translates to:
-  /// **'Add lets you place a new channel at the end, before the selected channel, or after it. Before and after shift following channels through the radio memory slots. Duplicate copies the selected row, and Delete removes it after confirmation. Double-click any row to edit all of its fields. Right-click a row to copy, cut, paste, duplicate, or clear it. Copying or cutting a multi-row selection copies the active channels as a block; paste places the block at the target row. Click selects one row. Shift-click selects a range, and Cmd/Ctrl-click toggles individual rows. Use Bulk edit to change channel properties on all selected rows; only fields you modify are applied. Right-click and choose Properties for the same editor. Drag the handle at the left edge of a row to move it; intervening channels shift through the same memory slots. Show empty slots keeps the radio memory layout visible; double-click an empty slot to create a channel there. Clear removes the selected row or all selected rows from the radio on the next write. Use Cmd/Ctrl+Z to undo and Cmd/Ctrl+Shift+Z to redo.'**
+  /// **'Add lets you place a new channel at the end, before the selected channel, or after it. Before and after shift following channels through the radio memory slots. Duplicate copies the selected row, and Delete removes it after confirmation. Double-click any row to edit all of its fields. Right-click a row to copy, cut, paste, duplicate, or clear it. To fill a column from a text file or spreadsheet, copy the list, right-click the first cell, and choose Paste list into. Copying or cutting a multi-row selection copies the active channels as a block; paste places the block at the target row. Click selects one row. Shift-click selects a range, and Cmd/Ctrl-click toggles individual rows. Use Bulk edit to change channel properties on all selected rows; only fields you modify are applied. Right-click and choose Properties for the same editor. Drag the handle at the left edge of a row to move it; intervening channels shift through the same memory slots. Show empty slots keeps the radio memory layout visible; double-click an empty slot to create a channel there. Clear removes the selected row or all selected rows from the radio on the next write. Use Cmd/Ctrl+Z to undo and Cmd/Ctrl+Shift+Z to redo.'**
   String get uiAddLetsYouPlaceANew;
 
   /// No description provided for @uiChooseAPrinter.
@@ -4243,6 +4249,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit offset / TX frequency in row'**
   String get inlineEditOffset;
+
+  /// No description provided for @pasteListInto.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste list into {column}'**
+  String pasteListInto(String column);
+
+  /// No description provided for @pasteColumnName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get pasteColumnName;
+
+  /// No description provided for @pasteColumnFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'RX frequency'**
+  String get pasteColumnFrequency;
+
+  /// No description provided for @pasteColumnOffset.
+  ///
+  /// In en, this message translates to:
+  /// **'Offset / TX frequency'**
+  String get pasteColumnOffset;
+
+  /// No description provided for @pasteListNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy a list of text first, with one value on each line.'**
+  String get pasteListNothing;
+
+  /// No description provided for @pasteListSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Channels {first} to {last}: {changed} changed, {created} new.'**
+  String pasteListSummary(String first, String last, int changed, int created);
+
+  /// No description provided for @pasteListProblems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 line can’t be used and will be left out.} other{{count} lines can’t be used and will be left out.}}'**
+  String pasteListProblems(int count);
+
+  /// No description provided for @pasteListFirstColumnOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'The copied text has several columns. Only the first one is used.'**
+  String get pasteListFirstColumnOnly;
+
+  /// No description provided for @pasteListNewFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'New channels start at {frequency} MHz. Set their frequencies before you write them to a radio.'**
+  String pasteListNewFrequency(String frequency);
+
+  /// No description provided for @pasteListNewChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'New channel'**
+  String get pasteListNewChannel;
+
+  /// No description provided for @pasteListSame.
+  ///
+  /// In en, this message translates to:
+  /// **'No change'**
+  String get pasteListSame;
+
+  /// No description provided for @pasteListBlank.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank line, left as it is'**
+  String get pasteListBlank;
+
+  /// No description provided for @pasteListWas.
+  ///
+  /// In en, this message translates to:
+  /// **'Was {value}'**
+  String pasteListWas(String value);
+
+  /// No description provided for @pasteListPastEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside this radio’s channel range.'**
+  String get pasteListPastEnd;
+
+  /// No description provided for @pasteListEmptySlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty slot. Add the channel first.'**
+  String get pasteListEmptySlot;
+
+  /// No description provided for @pasteListNeedsDuplex.
+  ///
+  /// In en, this message translates to:
+  /// **'Set this channel’s duplex first.'**
+  String get pasteListNeedsDuplex;
+
+  /// No description provided for @pasteListApply.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Paste 1 channel} other{Paste {count} channels}}'**
+  String pasteListApply(int count);
 
   /// No description provided for @inlineEditNumber.
   ///

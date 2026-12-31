@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:33Z"
+timestamp: "2026-12-31T21:33:23Z"
 concept_id: l10n/app_localizations_en/repeatersNoneImportable
 language: dart
 ---
@@ -24,7 +24,7 @@ StringrepeatersNoneImportable(int count, String source)
 ```
 
 ## Source
-Lines 2295–2295 in `l10n/app_localizations_en.dart`
+Lines 2299–2299 in `l10n/app_localizations_en.dart`
 
 ## Relationships
 

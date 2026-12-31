@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/applyChannels
 language: dart
 ---
@@ -37,7 +37,7 @@ Puts [incoming] channels into the list, replacing everything or adding them
 to free slots, and records the change for undo.
 
 ## Source
-Lines 3109–3115 in `main.dart`
+Lines 3281–3287 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/setReopenTabs
 language: dart
 ---
@@ -30,7 +30,7 @@ void_setReopenTabs(bool reopen)
 Turns reopening tabs at startup on or off.
 
 ## Source
-Lines 2267–2267 in `main.dart`
+Lines 2439–2439 in `main.dart`
 
 ## Relationships
 

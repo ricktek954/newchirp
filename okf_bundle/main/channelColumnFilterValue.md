@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/channelColumnFilterValue
 language: dart
 ---
@@ -30,7 +30,7 @@ String_channelColumnFilterValue(RadioChannel channel, String columnId)
 The text a column filter compares against for [channel] in column [columnId].
 
 ## Source
-Lines 794–794 in `main.dart`
+Lines 796–796 in `main.dart`
 
 ## Relationships
 

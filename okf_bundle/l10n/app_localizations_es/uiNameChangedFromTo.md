@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:33Z"
+timestamp: "2026-12-31T21:33:23Z"
 concept_id: l10n/app_localizations_es/uiNameChangedFromTo
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiNameChangedFromTo(Object p0, Object p1)
 ```
 
 ## Source
-Lines 1750–1750 in `l10n/app_localizations_es.dart`
+Lines 1754–1754 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/editChannelCellInRow
 language: dart
 ---
@@ -31,7 +31,7 @@ A cell typed into in the table: name, receive frequency or offset.
 Returns why the text was refused, or null once it is applied.
 
 ## Source
-Lines 1040–1040 in `main.dart`
+Lines 1042–1042 in `main.dart`
 
 ## Relationships
 

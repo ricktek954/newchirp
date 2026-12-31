@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:33Z"
+timestamp: "2026-12-31T21:33:23Z"
 concept_id: l10n/app_localizations/uiMove
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Move {p0}'**
 
 ## Source
-Lines 2625–2625 in `l10n/app_localizations.dart`
+Lines 2631–2631 in `l10n/app_localizations.dart`
 
 ## Relationships
 

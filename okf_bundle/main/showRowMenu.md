@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/showRowMenu
 language: dart
 ---
@@ -36,7 +36,7 @@ Right-click menu for a row (quick set, edit in row, copy, cut, paste,
 insert, delete...). [columnId] is the column under the pointer.
 
 ## Source
-Lines 13181–13186 in `main.dart`
+Lines 13423–13428 in `main.dart`
 
 ## Relationships
 

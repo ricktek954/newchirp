@@ -95,6 +95,7 @@ class _FakeUpdateInstaller extends UpdateInstaller {
   Future<DownloadedUpdate> download(
     UpdateCheckResult update, {
     UpdateProgressCallback? onProgress,
+    UpdateDownloadCanceller? canceller,
   }) async {
     downloadCount++;
     downloaded = update;
@@ -113,6 +114,29 @@ class _FakeUpdateInstaller extends UpdateInstaller {
     installCount++;
     installed = update;
   }
+}
+
+/// Starts a download that never delivers more data until it is cancelled.
+class _StalledUpdateInstaller extends UpdateInstaller {
+  bool cancelled = false;
+  int installCount = 0;
+
+  @override
+  Future<DownloadedUpdate> download(
+    UpdateCheckResult update, {
+    UpdateProgressCallback? onProgress,
+    UpdateDownloadCanceller? canceller,
+  }) async {
+    onProgress?.call(
+      const UpdateDownloadProgress(receivedBytes: 50, totalBytes: 100),
+    );
+    await canceller!.whenCancelled;
+    cancelled = true;
+    throw const UpdateCancelledException();
+  }
+
+  @override
+  Future<void> install(DownloadedUpdate update) async => installCount++;
 }
 
 class _FakeRepeaterBridge extends RadioBridge {
@@ -1571,6 +1595,49 @@ void main() {
     expect(installer.installed?.version, '9.9.9');
     expect(exited, isTrue);
     expect(find.text('Update available'), findsNothing);
+  });
+
+  testWidgets('a slow update download says so and can be cancelled', (
+    tester,
+  ) async {
+    final extension = updateArtifactExtension();
+    if (extension == null) return;
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final installer = _StalledUpdateInstaller();
+    var exited = false;
+    await tester.pumpWidget(
+      testApp(
+        updateChecker: _FakeUpdateChecker(
+          UpdateCheckResult(
+            currentVersion: '1.0.3',
+            latestVersion: '9.9.9',
+            releaseUrl: 'https://newchirp.net/#download',
+            downloadUrl:
+                'https://newchirp.net/downloads/NewChirp-9.9.9$extension',
+          ),
+        ),
+        updateInstaller: installer,
+        exitForUpdate: () async => exited = true,
+        checkForUpdatesOnStartup: true,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Download and install'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Installing NewChirp update'), findsOneWidget);
+    expect(find.text('50 B of 100 B'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    expect(installer.cancelled, isTrue);
+    expect(installer.installCount, 0);
+    expect(exited, isFalse);
+    expect(find.text('Installing NewChirp update'), findsNothing);
+    expect(find.text('Update could not be installed'), findsNothing);
   });
 
   testWidgets('startup update check hides an off-site download link', (

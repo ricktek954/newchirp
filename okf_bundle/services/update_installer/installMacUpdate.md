@@ -11,7 +11,7 @@ tags:
   - "domain:update_installer.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-11-27T09:31:49Z"
+timestamp: "2026-12-31T20:49:54Z"
 concept_id: services/update_installer/installMacUpdate
 language: dart
 ---
@@ -32,7 +32,7 @@ Finds the running .app bundle and starts a detached helper script that
 waits for this process ([pid]) to quit, then installs the app from [dmg].
 
 ## Source
-Lines 224–224 in `services/update_installer.dart`
+Lines 367–367 in `services/update_installer.dart`
 
 ## Relationships
 

@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-30T16:13:55Z"
+timestamp: "2026-12-31T21:31:31Z"
 concept_id: main/WindowCloseListener
 language: dart
 ---
@@ -23,7 +23,7 @@ _WindowCloseListener(this.onClose)
 ```
 
 ## Source
-Lines 274–274 in `main.dart`
+Lines 276–276 in `main.dart`
 
 ## Relationships
 

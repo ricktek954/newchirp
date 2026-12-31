@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-28
+Last updated: 2026-12-31
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,6 +8,11 @@ release requirements.
 
 ## Resume here
 
+- 2026-12-31, on main and not yet in any release: the in-app update window can
+  be cancelled, says when a download is slow and resumes a dropped connection
+  (`w-20261231-ad50`, forum topic 113), and Paste list into fills the Name, RX
+  frequency or Offset column from copied text (`w-20261231-c421`, forum topic
+  118). Tests pass; not yet tried by hand in a built app.
 - **On Windows:** read `docs/WINDOWS_NEXT.md`. Open work there: CHIRP module
   loading fails in the sandbox (`w-20261225-79d2`).
 - 2026-12-28, in macOS 1.0.114 but not yet in Windows or Linux (both

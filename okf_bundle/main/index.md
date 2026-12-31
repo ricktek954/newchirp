@@ -140,6 +140,7 @@
 - [_handleKey](handleKey.md) — Esc cancels; Tab / Shift+Tab commit and move.
 - [_handleNewTabKey](handleNewTabKey.md) — Cmd+T (Ctrl+T off macOS) opens a new tab wherever keyboard focus is.
 - [_handleTableKey](handleTableKey.md) — F2 or Enter on the table starts editing the selected channel's name.
+- [_hasFixedChannelPlan](hasFixedChannelPlan.md) — Whether the radio derives frequencies from channel numbers.
 - [_hasTabImage](hasTabImage.md)
 - [_headerCell](headerCell.md) — Header cell: draggable label, filter box and resize handle.
 - [_importChirpImage](importChirpImage.md) — Imports channels from a CHIRP .img file and stores it as the model's radio image.
@@ -178,6 +179,9 @@
 - [_openRadioSettings](openRadioSettings.md) — Opens Radio Settings and loads them from the stored image.
 - [_parkActiveTab](parkActiveTab.md) — Stores the active document in [_tabs] (adding the first tab if needed).
 - [_pasteChannelsAtLocation](pasteChannelsAtLocation.md) — Pastes the clipboard starting at [location], asking before overwriting
+- [_pasteColumnLabel](pasteColumnLabel.md) — Name of a column a list can be pasted into, as the menu shows it.
+- [_pastedChannel](pastedChannel.md) — The channel at [location] after [text] is pasted into [columnId], or null
+- [_pasteListIntoColumn](pasteListIntoColumn.md) — Pastes a list copied from a text file or spreadsheet down [columnId], one
 - [_preferencesChanged](preferencesChanged.md) — Saves the search settings 250 ms after the last change.
 - [_prepareRestoredRadio](prepareRestoredRadio.md) — After a restored selection: refreshes ports and loads that model's details.
 - [_printChannelList](printChannelList.md) — Builds a PDF of the channel list and sends it to the printer (or a PDF viewer).

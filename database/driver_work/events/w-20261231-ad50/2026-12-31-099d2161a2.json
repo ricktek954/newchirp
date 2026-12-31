@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-31 20:57:27",
+  "details": "macOS 1.0.100 to 1.0.101: the update window sat at 36.1 MB of about 80 MB with no total, no speed warning and no Cancel, and the reporter force quit. The installed app was not touched.",
+  "event_type": "created",
+  "external_ref": "forum topic 113, post 273",
+  "item": "w-20261231-ad50",
+  "occurred_at": "2026-12-31",
+  "summary": "In-app update looks frozen on a slow download"
+}

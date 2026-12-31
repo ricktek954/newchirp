@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:33Z"
+timestamp: "2026-12-31T21:33:23Z"
 concept_id: l10n/app_localizations/uiNewchirpIsReady
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'NewChirp {p0} is ready'**
 
 ## Source
-Lines 3021–3021 in `l10n/app_localizations.dart`
+Lines 3027–3027 in `l10n/app_localizations.dart`
 
 ## Relationships
 

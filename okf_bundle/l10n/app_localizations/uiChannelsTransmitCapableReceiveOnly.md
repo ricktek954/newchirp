@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:33Z"
+timestamp: "2026-12-31T21:33:23Z"
 concept_id: l10n/app_localizations/uiChannelsTransmitCapableReceiveOnly
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{p0} channels: {p1} transmit-capable, {p2} receive-only.'**
 
 ## Source
-Lines 2721–2721 in `l10n/app_localizations.dart`
+Lines 2727–2727 in `l10n/app_localizations.dart`
 
 ## Relationships
 

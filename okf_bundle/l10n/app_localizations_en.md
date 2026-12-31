@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_en.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T01:13:33Z"
+timestamp: "2026-12-31T21:33:23Z"
 concept_id: l10n/app_localizations_en
 language: dart
 ---
@@ -158,6 +158,12 @@ language: dart
 | related | [repeaterNameShortened](/l10n/app_localizations_en/repeaterNameShortened.md) |
 | related | [repeaterNotCompatible](/l10n/app_localizations_en/repeaterNotCompatible.md) |
 | related | [quickSetSelected](/l10n/app_localizations_en/quickSetSelected.md) |
+| related | [pasteListInto](/l10n/app_localizations_en/pasteListInto.md) |
+| related | [pasteListSummary](/l10n/app_localizations_en/pasteListSummary.md) |
+| related | [pasteListProblems](/l10n/app_localizations_en/pasteListProblems.md) |
+| related | [pasteListNewFrequency](/l10n/app_localizations_en/pasteListNewFrequency.md) |
+| related | [pasteListWas](/l10n/app_localizations_en/pasteListWas.md) |
+| related | [pasteListApply](/l10n/app_localizations_en/pasteListApply.md) |
 | related | [sortScopeSelected](/l10n/app_localizations_en/sortScopeSelected.md) |
 | related | [sortedChannels](/l10n/app_localizations_en/sortedChannels.md) |
 | related | [AppLocalizationsEn](/l10n/app_localizations_en/AppLocalizationsEn.md) |

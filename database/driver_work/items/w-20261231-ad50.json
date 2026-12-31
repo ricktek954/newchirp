@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-31 20:57:27",
+  "kind": "bug",
+  "manufacturer": "NewChirp",
+  "model": "Desktop app",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "reporter",
+  "source": "forum",
+  "source_ref": "forum topic 113, post 273",
+  "status": "investigating",
+  "summary": "macOS 1.0.100 to 1.0.101: the update window sat at 36.1 MB of about 80 MB with no total, no speed warning and no Cancel, and the reporter force quit. The installed app was not touched.",
+  "title": "In-app update looks frozen on a slow download",
+  "uid": "w-20261231-ad50"
+}
