@@ -124,7 +124,7 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179854036141.37478.4345131353197349615@newchirp.net`
 - **2026-12-30** AnyTone AT-D890UV (#w-20261230-d2d7, new_driver, open): Told owner the AT-D890UV is not supported yet and is on the requested list
   Ref: `mail:179864704116.15853.10871663186323399381@newchirp.net`
-- **2026-12-31** NewChirp Desktop app (#w-20261231-ad50, bug, investigating): Told the reporter we will work on showing the total size and adding Cancel to the update window
+- **2026-12-31** NewChirp Desktop app (#w-20261231-ad50, bug, released): Told the reporter we will work on showing the total size and adding Cancel to the update window
   Ref: `forum:topic 113`
 
 ## Requested radios and features
@@ -166,7 +166,6 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261229-58e8, open, normal): Drag several selected channels up or down together
 - NewChirp Desktop (#w-20261229-ab28, open, normal): Easier way to email radio files (Gmail blocks .img attachments)
 - NewChirp Desktop app (#w-20261227-a6bc, open, normal): Hint when the port name suggests the wrong programming cable
-- NewChirp Desktop app (#w-20261231-c421, investigating, normal): Paste a column of text into consecutive channels
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Port detection (#w-20261228-660b, open, normal): Prefer USB-serial ports over COM ports named 'Communications Port'
 - NewChirp Repeater search (#w-20261228-d7af, open, normal): Insert search results into blank slots and show how many are left

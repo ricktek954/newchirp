@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-31 22:01:53",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "desktop:e65a04cfc",
+  "item": "w-20261231-ad50",
+  "occurred_at": "2026-12-31",
+  "summary": "Published in macOS 1.0.116; Windows and Linux 1.0.116 to be built on their machines"
+}

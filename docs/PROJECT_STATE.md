@@ -21,7 +21,7 @@ release requirements.
   (`w-20261228-b4f4`), Wouxun KG-Q10G hardware-confirmed and out of
   Experimental (`w-20261227-2fdc`), factory 7.00.x Quansheng firmware pointed
   to the UV-K5 model (`w-20261228-ba8e`), plus the IC-V3500, UV125D and D500
-  work before it. The next macOS version is 1.0.116, only when Rick asks.
+  work before it. The next macOS version is 1.0.117, only when Rick asks.
 - Linux `1.0.107` is live from source commit `b95275c52` (before the later
   sidebar website-link change). Since `1.0.106`, it adds the experimental
   Icom IC-705 CI-V driver sharing the IC-7110 record, simulator-tested only
@@ -887,6 +887,16 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.116` is uploaded from source commit `e65a04cfc` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.115: Paste list into (`w-20261231-c421`, tried by Rick
+  in a test copy) and the update window's Cancel, slow notice and resume
+  (`w-20261231-ad50`, automated tests only). Verification: analyzer clean; 343
+  Flutter tests and all 133 Python test files passed; embedded `1.0.116` /
+  `116`; `check_bundle_drivers.py -B` ok on arm64 and x64 (110 NewChirp IDs, 77
+  vendors, 698 models); Gatekeeper accepted the DMG and app; notarization
+  `db767723-04d6-4133-a743-79fa6813e6e0`; local, server and public SHA-256
+  `bc4b1168dbd4bdf08cecd24bc135f12f552872db964e9e94064d61c5937c680e`.
 - macOS `1.0.115` is uploaded from source commit `9242e3196` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.114: IC-41S writes keep simplex channel names
@@ -3502,8 +3512,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.115+115` (macOS `1.0.115`; Windows
-  `1.0.114`; Linux `1.0.114`)
+- Checked-out source version: `1.0.116+116` (macOS `1.0.116`; Windows
+  `1.0.115`; Linux `1.0.115`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -3517,9 +3527,9 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.115 |
-| Windows | 1.0.114 |
-| Linux | 1.0.114 |
+| macOS | 1.0.116 |
+| Windows | 1.0.115 |
+| Linux | 1.0.115 |
 
 Windows `1.0.107` artifact:
 

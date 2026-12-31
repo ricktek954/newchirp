@@ -8,7 +8,7 @@
   "reporter": "reporter",
   "source": "forum",
   "source_ref": "forum topic 118",
-  "status": "investigating",
+  "status": "released",
   "summary": "Forum request: copy a list of names or frequencies from a text file or spreadsheet and paste it down one column from the chosen channel. Paste currently handles only whole channels copied inside NewChirp.",
   "title": "Paste a column of text into consecutive channels",
   "uid": "w-20261231-c421"
