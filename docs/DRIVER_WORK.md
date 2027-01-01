@@ -526,7 +526,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-2414 bug | released | normal:** Zones missing after saving to a file and reopening it (desktop Save writes CSV only)
   Owner read the radio, added a zone and wrote it successfully; the saved file had no zones when reopened. Save writes CHIRP CSV, which has no field for banks or zones, and desktop had no way to save the .img. Affects every radio with banks/zones.
   Source: `forum` forum:open-uv5r-mini-thread 2026-12-27
-- **#w-20270101-32a0 bug | investigating | high:** Open FW profile accepted a stock UV-5R Mini
+- **#w-20270101-32a0 bug | fix_committed | high:** Open FW profile accepted a stock UV-5R Mini
   A stock NRF V0.27 radio answers M with 5RMINI  +L like the replacement firmware, so the profile would have written its zone sector to a stock radio.
   Source: `maintainer` 
 - **#w-20261224-6b61 new_driver | released | normal:** Baofeng UV-5R Mini on Open UV-5R Mini firmware (channels + MMZ1 zones)
