@@ -200,6 +200,7 @@ close it with `--type promise_kept` (done, user told) or
 - Baofeng K67 Pro (#68, experimental, high): CPS-derived read-only driver and Web Programmer profile
 - Baofeng UV-25 Plus (#w-20261218-7e5d, experimental, normal): UV-25 Plus read as UV-25: PROGRAMBFNORMALU answered 00
 - Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, pending_validation, normal): Baofeng UV-32 (WaveX firmware)
+- Baofeng UV-5R Mini (WaveX firmware) (#w-20270101-8613, experimental, normal): UV-5R Mini WaveX Mini 1.0.7 profile
 - Hiroyasu CQ7373 (#w-20261217-92f0, fix_committed, normal): Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
 - Hiroyasu IC-980Pro (#w-20261217-5d38, fix_committed, normal): Hiroyasu IC-980Pro (uses the Abbree AR-8118 software)
 - Icom IC-705 (#w-20261227-f6cb, experimental, normal): Icom IC-705 support over CI-V

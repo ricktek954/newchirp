@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,6 +8,14 @@ release requirements.
 
 ## Resume here
 
+- 2027-01-01, on `main`, not released or deployed: experimental Baofeng UV-5R
+  Mini (WaveX) driver and Web Programmer profile (`w-20270101-8613`), tested
+  against WaveX 1.0.7's compiled cable code only. The UV-5R Mini (Open FW)
+  profile no longer accepts a stock radio (`w-20270101-32a0`); versions up to
+  1.0.116 and the live Web Programmer still do. Before release, run one Open
+  FW read and write on a radio with Open UV-5R Mini: the new checks have only
+  run on a stock one. Rick's radio is NRF V0.27; WaveX 1.0.7 is NRFB V0.05
+  only, so never flash WaveX on it.
 - 2026-12-31, version 1.0.116 on every desktop platform, each built on its own
   machine from `main` (Rick asked for all three): the in-app update window can
   be cancelled, says when a download is slow and resumes a dropped connection

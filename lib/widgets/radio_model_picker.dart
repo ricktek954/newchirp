@@ -23,6 +23,8 @@ const Map<String, String> _modelPickerHints = {
       'For DM-32 radios running WaveX 1.7 or 1.8 firmware (wavexradio.com)',
   'Baofeng_DM-32UV_OpenDMR':
       'For DM-32 radios running OpenDMR firmware (github.com/va3bpf/OpenDMR)',
+  'Baofeng_UV-5R_Mini_WaveX':
+      'For UV-5R Mini radios running WaveX firmware (wavexradio.com); zones included',
   'Baofeng_UV-5R_Mini_Open_FW':
       'For UV-5R Mini radios running Open UV-5R Mini firmware; zones included',
   'Quansheng_UV-K5_IJV_N3':
@@ -57,6 +59,7 @@ const Map<String, String> officialRadioModelNames = {
   'Baofeng_DM-32UV_WaveX': 'Baofeng DM-32UV (WaveX)',
   'Baofeng_DM-32UV_OpenDMR': 'Baofeng DM-32UV (OpenDMR)',
   'Baofeng_UV-5R_Mini_Open_FW': 'Baofeng UV-5R Mini (Open FW)',
+  'Baofeng_UV-5R_Mini_WaveX': 'Baofeng UV-5R Mini (WaveX)',
 };
 
 /// Name shown to people: the manufacturer's official spelling (e.g. "DR-735T")

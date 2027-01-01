@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-01 12:04:10",
+  "details": "A stock NRF V0.27 radio answers M with 5RMINI  +L like the replacement firmware, so the profile would have written its zone sector to a stock radio.",
+  "event_type": "created",
+  "external_ref": "maintainer",
+  "item": "w-20270101-32a0",
+  "occurred_at": "2027-01-01",
+  "summary": "Open FW profile accepted a stock UV-5R Mini"
+}

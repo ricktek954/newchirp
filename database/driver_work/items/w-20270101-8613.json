@@ -1,0 +1,15 @@
+{
+  "created_at": "2027-01-01 12:04:08",
+  "kind": "new_driver",
+  "manufacturer": "Baofeng",
+  "model": "UV-5R Mini (WaveX firmware)",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "maintainer",
+  "source_ref": "",
+  "status": "experimental",
+  "summary": "Channels, settings, DTMF and zones for UV-5R Mini radios on WaveX firmware. WaveX 1.0.7 installs only on NRFB V0.05 hardware V1.7; the maintainer's radio is NRF V0.27, so no physical test yet.",
+  "title": "UV-5R Mini WaveX Mini 1.0.7 profile",
+  "uid": "w-20270101-8613"
+}

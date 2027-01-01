@@ -11,7 +11,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T10:06:49Z"
+timestamp: "2027-01-01T12:03:30Z"
 concept_id: widgets/radio_model_picker/selectVendor
 language: dart
 ---
@@ -31,7 +31,7 @@ void_selectVendor(String? vendor)
 Filters the catalog to one vendor (null = all) and clears the search.
 
 ## Source
-Lines 373–373 in `widgets/radio_model_picker.dart`
+Lines 376–376 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

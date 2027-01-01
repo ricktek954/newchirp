@@ -78,7 +78,8 @@ Last updated: 2026-12-27
 | Baofeng DM-32UV (WaveX 1.7/1.8 firmware) | `drivers/newchirp_dm32_wavex.py` | WaveX PC link: `AB CD` frames with 8-bit sum, 115200 8N1, CRC-32 per sector | 4000 channels (FM, AM, SSB, DMR, P25, NXDN, dPMR, YSF, D-STAR, M17) + 128 zones, offline-tested; refuses other WaveX versions | Changed channel sectors only, zone list last, checked by CRC-32; receive lists kept; offline-tested | Hidden | Experimental; no physical radio yet |
 | Baofeng DM-32UV (OpenDMR firmware) | `drivers/newchirp_dm32_opendmr.py` | OpenDMR cable protocol: `R`/`X`/`D` requests, 115200 8N1, CRC-32 per sector | 1024 channels (FM, AM, SSB, DMR, P25, NXDN, YSF, D-STAR, M17, TETRA receive) + 68 zones; contact and TG list names shown; offline-tested | Changed channel and zone bytes only, checked by CRC-32, radio restarted at the end; offline-tested | Hidden (contacts read only) | Experimental; no physical radio yet |
 | Baofeng UV-32 (WaveX 9 firmware) | `drivers/newchirp_uv32_wavex.py` | WaveX cable link: FF knock, `5A A5` frames with CRC-16/XMODEM, 115200 8N1 | Channel list (1000) + built-in list fallback + zone names, offline-tested; accepts WaveX 9.0, 9.2, 9.3 and 9.4 only | Channel list `0x1F0000` and zone names `0x1F8000` only, head last, offline-tested | Zone names | Experimental |
-| Baofeng UV-5R Mini (Open UV-5R Mini firmware) | `drivers/newchirp_uv5r_mini_open.py` | Stock UV-5R Mini serial (`PROGRAMCOLORPROU`, `CO 7` scramble), 115200 8N1; requires the `M` reply `5RMINI  +L` | 999 channels, VFO, settings and DTMF (stock layout) + 24 MMZ1 zones, hardware-confirmed | Same blocks plus the zone sector 0xC000-0xCFFF (written whole, last), hardware-confirmed | Zone names and multi-zone membership | Supported; core read/write hardware-confirmed 2026-12-24 (16-character names and firmware-only settings not edited) |
+| Baofeng UV-5R Mini (Open UV-5R Mini firmware) | `drivers/newchirp_uv5r_mini_open.py` | Stock UV-5R Mini serial (`PROGRAMCOLORPROU`, `CO 7` scramble), 115200 8N1; requires the `M` reply `5RMINI  +L`, an answered read before `SEND!` and no WaveX | 999 channels, VFO, settings and DTMF (stock layout) + 24 MMZ1 zones, hardware-confirmed | Same blocks plus the zone sector 0xC000-0xCFFF (written whole, last), hardware-confirmed | Zone names and multi-zone membership | Supported; core read/write hardware-confirmed 2026-12-24 (16-character names and firmware-only settings not edited) |
+| Baofeng UV-5R Mini (WaveX firmware) | `drivers/newchirp_uv5r_mini_wavex.py` | Stock UV-5R Mini serial for channels, VFO, settings and DTMF; WaveX `X` commands (CRC-16/XMODEM) for zones, 115200 8N1; requires the `WXM2` info reply | 999 channels, VFO, settings, DTMF + 24 MMZ1 zones, tested against WaveX 1.0.7's compiled cable code | Same blocks, then the zone table through its checked, journaled commit, only when changed; read back | Zone names and multi-zone membership | Experimental; no physical radio yet |
 | Baofeng GM-32 | `drivers/newchirp_gm32.py` | UV-32 clone serial, 115200 8N1 | Yes | Yes | Yes, including bank names | Experimental |
 | Baofeng DM-32UV | `drivers/newchirp_dm32uv.py` | CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS | Stock CHIRP driver; receive-only airband accepted | Stock CHIRP driver | Stock CHIRP driver | Experimental |
 | Baofeng BF-V12D | `drivers/newchirp_baofeng_bfv12d.py` | CPS-derived P3107 clone serial, 9600 8N1 | Original-firmware sequence traced; hardware pending | Stock image/upload path | Stock channel decoder | Experimental |
@@ -254,8 +255,12 @@ Last updated: 2026-12-27
   firmware zones (MMZ1 v1: names of 12 characters, a channel may be in
   several zones) as banks.
 - Read/write policy: refuses any radio whose `M` reply does not start
-  with `5RMINI  +L` before the first block, so the zone sector is never
-  written to a radio on Baofeng's firmware. Reads 0x0000-0x803F,
+  with `5RMINI  +L`, that does not answer a read before `SEND!`, or that
+  answers WaveX's info command, so the zone sector is never written to a
+  radio on Baofeng's firmware. Versions up to 1.0.116 checked only the
+  `M` text, which a stock NRF V0.27 radio also sends, so they accept a
+  stock radio (`w-20270101-32a0`). The fix refused that stock radio
+  2027-01-01. Reads 0x0000-0x803F,
   0x9000-0x903F, 0xA000-0xA1BF and 0xC000-0xCFFF; writes the same blocks
   in order, the zone sector last and whole. The zone table is rebuilt
   only after a zone edit. Every read and write ends with `E`, so the
@@ -264,7 +269,8 @@ Last updated: 2026-12-27
   retries once. No experimental prompt (graduated 2026-12-24).
 - Known limitations: 16-character channel names (`CHANNEL_NAMES16`
   builds) and any firmware-only settings are not edited.
-- Driver SHA-256: `52cce79231f7ca89801a93eaea005c87e7ea8db8c7e22a4413c29e7f91aaefee`
+- Driver SHA-256: `50227319ce1d614f96bb67b30734784df87cf125cb97783da4d116f2379b5bb8`
+  (the 2027-01-01 checks have not run on a radio with Open UV-5R Mini)
 - Evidence: offline emulation of `program.c` with an independent
   CRC-16/XMODEM (`test/uv5r_mini_open_driver_test.py`) and Web Programmer
   tests (`scripts/test-web-programmer.mjs`).
@@ -279,7 +285,35 @@ Last updated: 2026-12-27
   2026-12-24.
 - Known limitations: Bluetooth programming and the Web Programmer
   profile are untested on hardware.
-- Next milestone: a Bluetooth read and write.
+- Next milestone: a read and write with the 2027-01-01 checks on a radio
+  running Open UV-5R Mini, then Bluetooth.
+
+### Baofeng UV-5R Mini with WaveX firmware
+
+- Maintained driver: `drivers/newchirp_uv5r_mini_wavex.py`
+  (`Baofeng_UV-5R_Mini_WaveX`), shown as "Baofeng UV-5R Mini (WaveX)".
+  Protocol and hashes: `docs/BAOFENG_UV5R_MINI_WAVEX_PROTOCOL.md`. Web
+  Programmer profile `baofeng-uv-5r-mini-wavex`.
+- Source: WaveX Mini 1.0.7 (github.com/uv32-wavex/wavex-uv5r-mini,
+  `c7329e57`). It installs only on 5RMINI NRFB, firmware V0.05, hardware
+  V1.7.
+- Implemented: everything the Open FW profile edits. Codeplug Studio scan
+  sets in the zone table are rebuilt after a zone edit.
+- Read/write policy: refuses stock and Open UV-5R Mini radios before any
+  write. Checks battery (10%), memory chip and zone data first. Zones are
+  written only when changed; a file without zone data keeps the radio's.
+  Zones and the last stock block are read back. Calibration is out of
+  reach.
+- Driver SHA-256: `738472e749e4f4876b7ffeec02d400058e2edcb3a3c7f921506ac9a282b90c1f`
+- Evidence: `test/uv5r_mini_wavex_driver_test.py`, also run against
+  WaveX's own `prog.c`/`proglink.c` compiled for the Mac
+  (`NEWCHIRP_WAVEX_HOST`), and 150 random zone tables checked by its
+  `zone.c`. On 2027-01-01 the profile refused a physical stock NRF V0.27
+  radio without a write. No radio with WaveX has been tested.
+- Known limitations: WaveX's own settings, pictures, texts and APRS are
+  not edited; Bluetooth is untested.
+- Next milestone: an owner's full read, and a channel and zone write that
+  reads back after a power cycle.
 
 ### Baofeng UV-32 with WaveX firmware
 

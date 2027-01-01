@@ -23,11 +23,16 @@ memory format is used unchanged. See docs/BAOFENG_UV5R_MINI_OPEN_PROTOCOL.md.
 
 Two things differ from the stock profile:
 
-* The radio must identify as Open UV-5R Mini. Its ``M`` reply starts
-  with ``5RMINI  +L`` (program.c: "ours name the radio instead"); stock
-  firmware sends other bytes there. Reads and writes stop before any
-  channel data moves when that text is missing, so this profile never
-  writes the zone sector to a radio on Baofeng's firmware.
+* The radio must run replacement firmware. Its ``M`` reply starts with
+  ``5RMINI  +L``, but that alone does not prove it: a stock NRF V0.27
+  radio sends the same text (maintainer's radio, 2027-01-01). Stock
+  firmware does not answer ``R`` before the ``SEND!`` packet, while
+  program.c answers it at once, so one block is requested there. WaveX
+  Mini (built on this firmware) also passes both checks but refuses the
+  zone sector, so it is asked for its own ``info`` and sent to its own
+  profile. Reads and writes stop before any channel data is kept or
+  written when a check fails, so this profile never writes the zone
+  sector to a radio on Baofeng's firmware.
 * The zone table at 0xC000-0xCFFF (src/store/zones.h, MM9PDY's ``MMZ1``
   version 1 layout) is read and written as one 4 KB sector. A write that
   starts at 0xC000 makes the firmware empty the whole sector first, and
@@ -37,6 +42,7 @@ Two things differ from the stock profile:
 """
 
 import logging
+import struct
 import time
 
 from chirp import chirp_common, directory, errors
@@ -212,7 +218,7 @@ def _do_ident_open(radio):
     try:
         return _ident_once(radio)
     except errors.RadioError as exc:
-        if "not running Open" in str(exc):
+        if isinstance(exc, WrongFirmware):
             raise
         LOG.info("No hello ACK (%s); waiting for the radio's session to "
                  "end", exc)
@@ -221,8 +227,44 @@ def _do_ident_open(radio):
         return _ident_once(radio)
 
 
+class WrongFirmware(errors.RadioError):
+    """The radio answered, but this profile is not for its firmware."""
+
+
+def _answers_read_before_send(radio):
+    """Whether ``R`` is answered before ``SEND!`` (never by stock)."""
+    frame = radio._make_read_frame(0x0000, radio.BLOCK_SIZE)
+    bfc._rawsend(radio, frame)
+    reply = radio.pipe.read(radio.BLOCK_SIZE + 4)
+    return len(reply) == radio.BLOCK_SIZE + 4 and reply[:4] == frame
+
+
+def wavex_info(radio):
+    """WaveX Mini's ``info`` data, or None when the radio is not WaveX.
+
+    WaveX docs/CPS-LINK.md: ``X`` op area off(4) len(2) crc(2). Open
+    UV-5R Mini drops each of these 11 bytes as unknown (program.c
+    needed() returns 0 for all of them). Only sent after the radio has
+    shown that it does not run stock firmware.
+    """
+    request = b"X" + b"\x00" * 8
+    bfc._rawsend(radio, request + struct.pack("<H", crc16_xmodem(request)))
+    old_timeout = radio.pipe.timeout
+    radio.pipe.timeout = 0.5
+    try:
+        reply = radio.pipe.read(9 + 32 + 2)
+    finally:
+        radio.pipe.timeout = old_timeout
+    if (len(reply) != 43 or reply[:9] != b"X" + b"\x00" * 6 + b"\x20\x00"
+            or crc16_xmodem(reply[:-2]) != struct.unpack("<H", reply[-2:])[0]
+            or reply[9:13] != b"WXM2"):
+        bfc._clean_buffer(radio)
+        return None
+    return reply[9:-2]
+
+
 def _ident_once(radio):
-    """Stock UV-17Pro hello, then require the Open UV-5R Mini reply."""
+    """Stock UV-17Pro hello, then the replacement-firmware checks."""
     saw_data = False
     for ident in radio._idents:
         bfc._clean_buffer(radio)
@@ -236,12 +278,16 @@ def _ident_once(radio):
             continue
         for magic, resplen in radio._magics:
             reply = uv17._sendmagic(radio, magic, resplen)
-            if magic == b"\x4d" and not reply.startswith(OPEN_FW_SIGNATURE):
-                LOG.info("M reply %r is not Open UV-5R Mini", reply)
-                raise errors.RadioError(
-                    "This UV-5R Mini is not running Open UV-5R Mini "
-                    "firmware, so nothing was read or written. Choose the "
-                    "Baofeng UV-5R Mini profile for Baofeng's own firmware.")
+            if magic == b"\x4d" and not (
+                    reply.startswith(OPEN_FW_SIGNATURE)
+                    and _answers_read_before_send(radio)):
+                LOG.info("Not replacement firmware; M reply %r", reply)
+                raise WrongFirmware(
+                    "This UV-5R Mini is not running %s firmware, so "
+                    "nothing was written. Choose the Baofeng UV-5R Mini "
+                    "profile for Baofeng's own firmware." %
+                    radio.FIRMWARE_NAME)
+        radio._check_firmware(wavex_info(radio))
         return True
     if saw_data:
         raise errors.RadioError("Unexpected response from radio")
@@ -430,8 +476,17 @@ class UV5RMiniOpenFirmware(uv17.UV5RMini):
     _mem_size = MEM_TOTAL
     _memsize = MEM_TOTAL
 
+    FIRMWARE_NAME = "Open UV-5R Mini"
+
     download_function = _download
     upload_function = _upload
+
+    def _check_firmware(self, wavex):
+        if wavex is not None:
+            _end_session(self)
+            raise WrongFirmware(
+                "This UV-5R Mini is running WaveX firmware, so nothing was "
+                "written. Choose the Baofeng UV-5R Mini (WaveX) profile.")
 
     @classmethod
     def get_prompts(cls):

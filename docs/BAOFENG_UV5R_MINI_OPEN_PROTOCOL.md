@@ -44,6 +44,14 @@ The `M` reply is the identification this profile relies on. `program.c`:
 the radio instead." The profile stops before the first block when the
 reply does not start with `5RMINI  +L`.
 
+That text is not proof. On 2027-01-01 a stock NRF V0.27 (hardware V1.7)
+radio answered `M` with `5RMINI  +L00000`. Stock firmware did not answer
+`R` between `M` and `SEND!`, while `program.c` answers it at any time, so
+the profile now requires an answer to one `R` there. It then sends WaveX's
+11-byte info request (`58`, eight `00`, `D8 25`): every byte is unknown to
+`program.c` and dropped, and a WaveX radio is sent to its own profile.
+Only NRF V0.27 stock firmware has been checked; NRFB stock is not known.
+
 Scramble: XOR with `C`, `O`, ` `, `7` by byte index within the block; a
 byte is left as is when the key byte is a space or the data byte is 0x00,
 0xFF, the key byte or its inverse. This is CHIRP's UV-17Pro symbol index 1

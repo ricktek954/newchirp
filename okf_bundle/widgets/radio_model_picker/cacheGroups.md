@@ -11,7 +11,7 @@ tags:
   - "domain:radio_model_picker.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T10:06:49Z"
+timestamp: "2027-01-01T12:03:30Z"
 concept_id: widgets/radio_model_picker/cacheGroups
 language: dart
 ---
@@ -31,7 +31,7 @@ List_cacheGroups_cacheGroups
 Stores [groups] as the cached result for [query] and the current vendor.
 
 ## Source
-Lines 365–365 in `widgets/radio_model_picker.dart`
+Lines 368–368 in `widgets/radio_model_picker.dart`
 
 ## Relationships
 

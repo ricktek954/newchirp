@@ -59,12 +59,17 @@ class FakeOpenMini:
 
     SECTOR = 0x1000
 
-    def __init__(self, open_firmware=True, refuse_writes=False):
+    def __init__(self, open_firmware=True, refuse_writes=False,
+                 stock=False):
         self.timeout = 1
         self.port = "/dev/cu.fake"
         self.flash = bytearray(b"\xFF" * 0x10000)
         self.open_firmware = open_firmware
         self.refuse_writes = refuse_writes
+        # Stock NRF V0.27 (radio read 2027-01-01): the same M text as the
+        # replacement firmware, but R is not answered before SEND!.
+        self.stock = stock
+        self.sent = False
         self.writes = []
         self.reads = []
         self._rx = deque()
@@ -98,6 +103,7 @@ class FakeOpenMini:
                 if IDENT in self._buf:
                     self._buf = self._buf.split(IDENT, 1)[1]
                     self._session = True
+                    self.sent = False
                     self._reply(b"\x06")
                     continue
                 return
@@ -115,6 +121,7 @@ class FakeOpenMini:
                     self._reply(b"\xA5\x5A\x10\x20\x30\x40" + b"\x00" * 9)
             elif self._buf.startswith(SEND):
                 self._buf = self._buf[len(SEND):]
+                self.sent = True
                 self._reply(b"\x06")
             elif cmd == b"R":
                 if len(self._buf) < 4:
@@ -122,6 +129,8 @@ class FakeOpenMini:
                 a = self._buf[1] << 8 | self._buf[2]
                 n = self._buf[3]
                 self._buf = self._buf[4:]
+                if self.stock and not self.sent:
+                    continue
                 self.reads.append(a)
                 if self.readable(a, n):
                     data = bytes(self.flash[a:a + n])
@@ -280,6 +289,18 @@ class UV5RMiniOpenDriverTest(unittest.TestCase):
             with self.assertRaisesRegex(Exception, "not running Open"):
                 radio.sync_out()
         self.assertFalse(fake.writes)
+
+    def test_stock_radio_with_the_same_model_text_is_refused(self):
+        """A stock NRF V0.27 radio also answers M with 5RMINI  +L."""
+        for direction in ("in", "out"):
+            fake = self._seeded(stock=True)
+            radio = self._sync_in(self._seeded())
+            radio.pipe = fake
+            with mock.patch("time.sleep", return_value=None):
+                with self.assertRaisesRegex(Exception, "not running Open"):
+                    getattr(radio, "sync_" + direction)()
+            self.assertFalse(fake.reads)
+            self.assertFalse(fake.writes)
 
     def test_unchanged_upload_writes_back_identical_flash(self):
         fake = self._seeded()
