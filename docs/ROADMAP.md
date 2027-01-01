@@ -124,8 +124,6 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179854036141.37478.4345131353197349615@newchirp.net`
 - **2026-12-30** AnyTone AT-D890UV (#w-20261230-d2d7, new_driver, open): Told owner the AT-D890UV is not supported yet and is on the requested list
   Ref: `mail:179864704116.15853.10871663186323399381@newchirp.net`
-- **2026-12-31** NewChirp Desktop app (#w-20261231-c421, enhancement, released): Told the reporter Paste list into is in macOS and Linux 1.0.116 and that Windows is next
-  Ref: `forum:topic 118`
 
 ## Requested radios and features
 

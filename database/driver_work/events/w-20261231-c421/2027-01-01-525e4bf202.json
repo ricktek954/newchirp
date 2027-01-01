@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-01 08:59:15",
+  "details": "",
+  "event_type": "note",
+  "external_ref": "forum:topic 118 post 279",
+  "item": "w-20261231-c421",
+  "occurred_at": "2027-01-01",
+  "summary": "Reporter could not see Paste list into; their screenshot shows the row menu from before 1.0.116 (Edit name in row present, paste item absent). Asked them to save, update to 1.0.116 and retry; awaiting their answer"
+}
