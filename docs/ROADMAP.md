@@ -128,6 +128,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179888245507.67037.3113507163568485563@newchirp.net`
 - **2027-01-02** Hiroyasu IC-980Pro MAX (#w-20270102-0588, new_driver, awaiting_user): Told owner the MAX is on the requested list; asked for its programming software
   Ref: `mail:179888241304.67037.5720085556006019716@newchirp.net`
+- **2027-01-02** NewChirp Desktop (#w-20270102-0a7e, enhancement, open): Told the requester in the forum that shift-click ranges in the zone editor are on the list
+  Ref: `forum:topic/118`
 - **2027-01-02** Quansheng UV-K1 / UV-K5 V3 (F4HWN 8.0) (#w-20261228-3e45, enhancement, open): Told an F4HWN 8.0.0 owner it is not supported yet and is on the requested list
   Ref: `mail:179888238025.67037.1751117762941510583@newchirp.net`
 
