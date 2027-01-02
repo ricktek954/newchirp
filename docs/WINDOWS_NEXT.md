@@ -70,7 +70,9 @@ those replies, but send them only after Rick approves.
 Windows 1.0.116 is live (checked 2027-01-02). The version in `pubspec.yaml` and
 `lib/main.dart` is already 1.0.117, so it needs no bump. Follow "Release
 artifact requirements" in `AGENTS.md`. New since 1.0.116, all shared code: see
-the macOS `1.0.117` entry in `docs/PROJECT_STATE.md`. CHIRP module loading goes
+the macOS `1.0.117` entry in `docs/PROJECT_STATE.md`. Also new, and not in
+macOS 1.0.117: Shift-click selects a range of channels in the zone editor
+(`w-20270102-0a7e`); try it by hand. CHIRP module loading goes
 in only if item 1 is finished; do not hold the release for it.
 
 After publishing, run the live-version check and look at the download cards.

@@ -10,7 +10,7 @@ tags:
   - "domain:radio_mapping_dialog.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2027-01-02T09:41:03Z"
 concept_id: widgets/radio_mapping_dialog/RadioMappingDialog
 language: dart
 ---
@@ -28,7 +28,7 @@ class RadioMappingDialog
 - `createState`
 
 ## Source
-Lines 7–21 in `widgets/radio_mapping_dialog.dart`
+Lines 8–22 in `widgets/radio_mapping_dialog.dart`
 
 ## Relationships
 

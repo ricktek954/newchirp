@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_es.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:33:23Z"
+timestamp: "2027-01-02T09:41:03Z"
 concept_id: l10n/app_localizations_es/uiCopyChannels
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiCopyChannels(Object p0)
 ```
 
 ## Source
-Lines 2119–2119 in `l10n/app_localizations_es.dart`
+Lines 2123–2123 in `l10n/app_localizations_es.dart`
 
 ## Relationships
 

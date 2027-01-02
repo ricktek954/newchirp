@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:newchirp/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:newchirp/models/radio_channel.dart';
@@ -39,6 +40,7 @@ class _DialogResult {
 Future<_DialogResult> _showDialog(
   WidgetTester tester, {
   RadioMappingModel model = _dm32Zones,
+  List<RadioChannel>? channels,
 }) async {
   final result = _DialogResult();
   await tester.binding.setSurfaceSize(const Size(1200, 900));
@@ -55,15 +57,21 @@ Future<_DialogResult> _showDialog(
                 context: context,
                 builder: (context) => RadioMappingDialog(
                   models: [model],
-                  channels: [
-                    RadioChannel(location: 1, name: 'Local', frequency: 146.52),
-                    RadioChannel(
-                      location: 10,
-                      name: 'DMR',
-                      frequency: 444.0,
-                      mode: 'DMR',
-                    ),
-                  ],
+                  channels:
+                      channels ??
+                      [
+                        RadioChannel(
+                          location: 1,
+                          name: 'Local',
+                          frequency: 146.52,
+                        ),
+                        RadioChannel(
+                          location: 10,
+                          name: 'DMR',
+                          frequency: 444.0,
+                          mode: 'DMR',
+                        ),
+                      ],
                   radioName: 'Baofeng DM-32UV',
                 ),
               );
@@ -149,5 +157,141 @@ void main() {
     await tester.tap(find.text('Zone 2').first);
     await tester.pumpAndSettle();
     expect(find.textContaining('it holds channels 101–200'), findsOneWidget);
+  });
+
+  group('Shift-click', () {
+    RadioMappingModel zones({
+      bool multiple = true,
+      List<int> first = const [],
+      List<int> second = const [],
+    }) => RadioMappingModel(
+      index: 0,
+      name: 'Zones',
+      editable: true,
+      multiple: multiple,
+      mappings: [
+        RadioMappingEntry(
+          index: '1',
+          name: 'One',
+          channelLocations: first,
+          nameEditable: true,
+        ),
+        RadioMappingEntry(
+          index: '2',
+          name: 'Two',
+          channelLocations: second,
+          nameEditable: true,
+        ),
+      ],
+    );
+    final channels = [
+      for (var n = 1; n <= 8; n++)
+        RadioChannel(
+          location: n,
+          name: n.isEven ? 'EVEN$n' : 'ODD$n',
+          frequency: 146.0 + n / 100,
+        ),
+    ];
+    Future<void> click(
+      WidgetTester tester,
+      int n, {
+      bool shift = false,
+      bool up = false,
+    }) async {
+      if (shift) await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      final row = find.byKey(ValueKey('radio-mapping-channel-$n'));
+      if (row.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(
+          row,
+          up ? -40 : 40,
+          scrollable: find.descendant(
+            of: find.byType(Card),
+            matching: find.byType(Scrollable),
+          ),
+        );
+      }
+      await tester.ensureVisible(row);
+      await tester.pump();
+      await tester.tap(row);
+      await tester.pump();
+      if (shift) await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    }
+
+    Future<List<List<int>>> apply(WidgetTester tester, _DialogResult r) async {
+      await tester.tap(find.byKey(const ValueKey('apply-radio-mappings')));
+      await tester.pumpAndSettle();
+      return [for (final m in r.value!.single.mappings) m.channelLocations];
+    }
+
+    testWidgets('adds every channel in between', (tester) async {
+      final r = await _showDialog(tester, model: zones(), channels: channels);
+      await click(tester, 2);
+      await click(tester, 6, shift: true);
+      expect((await apply(tester, r))[0], [2, 3, 4, 5, 6]);
+    });
+
+    testWidgets('works upwards and keeps channels already in the zone', (
+      tester,
+    ) async {
+      final r = await _showDialog(
+        tester,
+        model: zones(first: [4]),
+        channels: channels,
+      );
+      await click(tester, 6);
+      await click(tester, 3, shift: true, up: true);
+      expect((await apply(tester, r))[0].toSet(), {3, 4, 5, 6});
+    });
+
+    testWidgets('clears a range after the first is unticked', (tester) async {
+      final r = await _showDialog(
+        tester,
+        model: zones(first: [1, 2, 3, 4, 5]),
+        channels: channels,
+      );
+      await click(tester, 2);
+      await click(tester, 4, shift: true);
+      expect((await apply(tester, r))[0], [1, 5]);
+    });
+
+    testWidgets('leaves channels hidden by the search alone', (tester) async {
+      final r = await _showDialog(tester, model: zones(), channels: channels);
+      await tester.enterText(
+        find.byKey(const ValueKey('radio-mapping-channel-search')),
+        'even',
+      );
+      await tester.pump();
+      await click(tester, 2);
+      await click(tester, 6, shift: true);
+      expect((await apply(tester, r))[0], [2, 4, 6]);
+    });
+
+    testWidgets('moves channels when a radio allows one zone each', (
+      tester,
+    ) async {
+      final r = await _showDialog(
+        tester,
+        model: zones(multiple: false, second: [3, 4, 8]),
+        channels: channels,
+      );
+      await click(tester, 2);
+      await click(tester, 5, shift: true);
+      expect(await apply(tester, r), [
+        [2, 3, 4, 5],
+        [8],
+      ]);
+    });
+
+    testWidgets('does not carry over to another zone', (tester) async {
+      final r = await _showDialog(tester, model: zones(), channels: channels);
+      await click(tester, 2);
+      await tester.tap(find.text('Two'));
+      await tester.pump();
+      await click(tester, 6, shift: true);
+      expect(await apply(tester, r), [
+        [2],
+        [6],
+      ]);
+    });
   });
 }

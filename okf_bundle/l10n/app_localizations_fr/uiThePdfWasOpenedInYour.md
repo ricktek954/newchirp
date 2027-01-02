@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:33:23Z"
+timestamp: "2027-01-02T09:41:03Z"
 concept_id: l10n/app_localizations_fr/uiThePdfWasOpenedInYour
 language: dart
 ---
@@ -24,7 +24,7 @@ StringuiThePdfWasOpenedInYour(Object p0)
 ```
 
 ## Source
-Lines 1884–1884 in `l10n/app_localizations_fr.dart`
+Lines 1888–1888 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

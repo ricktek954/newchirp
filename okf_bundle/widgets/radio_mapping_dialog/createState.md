@@ -11,7 +11,7 @@ tags:
   - "domain:radio_mapping_dialog.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2027-01-02T09:41:03Z"
 concept_id: widgets/radio_mapping_dialog/createState
 language: dart
 ---
@@ -31,7 +31,7 @@ StatecreateStatecreateState
 Right pane: name field, channel search and a checkbox per channel.
 
 ## Source
-Lines 20–20 in `widgets/radio_mapping_dialog.dart`
+Lines 21–21 in `widgets/radio_mapping_dialog.dart`
 
 ## Relationships
 

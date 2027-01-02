@@ -445,6 +445,7 @@
   "uiFixedBankChannelRange": "{bank} est fixé par la radio : il contient les canaux {first}–{last}. Pour le modifier, modifiez ces canaux dans la liste des canaux.",
   "uiUseTheseChanges": "Utiliser ces modifications",
   "uiFindAChannel": "Trouver un canal",
+  "uiShiftClickSelectsARange": "Cliquez sur un canal, puis Maj+clic sur un autre pour sélectionner tous les canaux entre les deux.",
   "uiChannel": "Canal {p0}",
   "glossFrs": "Family Radio Service. Service UHF des États-Unis sans licence.",
   "glossGmrs": "General Mobile Radio Service. Service UHF des États-Unis soumis à licence.",

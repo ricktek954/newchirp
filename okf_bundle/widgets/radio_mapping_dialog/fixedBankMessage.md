@@ -11,7 +11,7 @@ tags:
   - "domain:radio_mapping_dialog.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2027-01-02T09:41:03Z"
 concept_id: widgets/radio_mapping_dialog/fixedBankMessage
 language: dart
 ---
@@ -34,7 +34,7 @@ A GM-30 Plus owner read "fixed by the radio" as "zones 2-10 cannot be
 written" (mailbox UID 1740); those zones are channels 101-1000.
 
 ## Source
-Lines 80–80 in `widgets/radio_mapping_dialog.dart`
+Lines 84–84 in `widgets/radio_mapping_dialog.dart`
 
 ## Relationships
 

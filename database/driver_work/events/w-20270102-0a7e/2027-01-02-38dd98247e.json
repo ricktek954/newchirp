@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 09:44:56",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "test/radio_mapping_dialog_test.dart",
+  "item": "w-20270102-0a7e",
+  "occurred_at": "2027-01-02",
+  "summary": "Zone editor: Shift-click gives every shown channel between two clicks the first one's state; hint under the search box. Automated tests only; ships after 1.0.117"
+}

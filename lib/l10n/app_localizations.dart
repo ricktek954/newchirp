@@ -2774,6 +2774,12 @@ abstract class AppLocalizations {
   /// **'Find a channel'**
   String get uiFindAChannel;
 
+  /// No description provided for @uiShiftClickSelectsARange.
+  ///
+  /// In en, this message translates to:
+  /// **'Click one channel, then Shift-click another to select every channel between them.'**
+  String get uiShiftClickSelectsARange;
+
   /// No description provided for @uiChannel.
   ///
   /// In en, this message translates to:

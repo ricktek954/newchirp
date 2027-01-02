@@ -1588,6 +1588,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uiFindAChannel => 'Find a channel';
 
   @override
+  String get uiShiftClickSelectsARange =>
+      'Click one channel, then Shift-click another to select every channel between them.';
+
+  @override
   String uiChannel(Object p0) {
     return 'Channel $p0';
   }

@@ -11,7 +11,7 @@ tags:
   - "domain:radio_mapping_dialog.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2027-01-02T09:41:03Z"
 concept_id: widgets/radio_mapping_dialog/renameMapping
 language: dart
 ---
@@ -31,7 +31,7 @@ void_renameMapping(String value)
 Renames the selected zone/bank.
 
 ## Source
-Lines 133–133 in `widgets/radio_mapping_dialog.dart`
+Lines 139–139 in `widgets/radio_mapping_dialog.dart`
 
 ## Relationships
 

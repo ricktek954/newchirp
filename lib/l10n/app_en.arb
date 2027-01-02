@@ -949,6 +949,7 @@
   },
   "uiUseTheseChanges": "Use these changes",
   "uiFindAChannel": "Find a channel",
+  "uiShiftClickSelectsARange": "Click one channel, then Shift-click another to select every channel between them.",
   "uiChannel": "Channel {p0}",
   "@uiChannel": {
     "placeholders": {

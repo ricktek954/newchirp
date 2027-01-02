@@ -8,6 +8,10 @@ release requirements.
 
 ## Resume here
 
+- 2027-01-02, on `main`, after macOS 1.0.117: Shift-click selects a range of
+  channels in the zone editor (`w-20270102-0a7e`, forum topic 118). Automated
+  tests only. Any Windows or Linux 1.0.117 built from `main` includes it; the
+  Mac gets it in 1.0.118. Tell the requester once it ships.
 - 2027-01-01, in macOS 1.0.117 and on the Web Programmer, not in Windows or
   Linux (both 1.0.116): experimental Baofeng UV-5R
   Mini (WaveX) driver and Web Programmer profile (`w-20270101-8613`), tested

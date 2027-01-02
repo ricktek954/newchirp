@@ -1,5 +1,6 @@
 import '../l10n/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../models/radio_channel.dart';
 import '../models/radio_mapping.dart';
@@ -25,6 +26,9 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
   int _modelIndex = 0;
   int _mappingIndex = 0;
   String _query = '';
+
+  /// Channel last clicked in this zone/bank; Shift-click extends from it.
+  int? _anchorLocation;
   String? _error;
   final _nameController = TextEditingController();
   final _searchController = TextEditingController();
@@ -99,6 +103,7 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
     setState(() {
       _modelIndex = index;
       _mappingIndex = 0;
+      _anchorLocation = null;
       _error = null;
       _query = '';
       _searchController.clear();
@@ -111,6 +116,7 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
   void _selectMapping(int index) {
     setState(() {
       _mappingIndex = index;
+      _anchorLocation = null;
       _error = null;
       final mapping = _mapping;
       _nameController.text = mapping?.name ?? '';
@@ -136,26 +142,46 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
     _replaceMapping(mapping.copyWith(name: value));
   }
 
-  /// Adds or removes channel [location] from the selected zone/bank (editable types only).
-  void _setMembership(int location, bool selected) {
+  /// Handles a click on channel [location] in the [shown] list.
+  ///
+  /// With Shift held, every shown channel from the last clicked one to this one
+  /// gets the last clicked one's state. Channels hidden by the search are left
+  /// alone.
+  void _clickChannel(List<RadioChannel> shown, int location, bool selected) {
+    final order = [for (final channel in shown) channel.location];
+    final anchor = _anchorLocation;
+    final from = anchor == null ? -1 : order.indexOf(anchor);
+    final to = order.indexOf(location);
+    _anchorLocation = location;
+    if (!HardwareKeyboard.instance.isShiftPressed || from < 0 || from == to) {
+      _setMembership([location], selected);
+      return;
+    }
+    _setMembership(
+      order.sublist(from < to ? from : to, (from < to ? to : from) + 1),
+      _mapping?.channelLocations.contains(anchor) ?? selected,
+    );
+  }
+
+  /// Adds or removes [changed] channels from the selected zone/bank (editable types only).
+  void _setMembership(List<int> changed, bool selected) {
     final mapping = _mapping;
     if (mapping == null || !_model.editable) return;
-    final locations = List<int>.of(mapping.channelLocations);
-    if (selected) {
-      if (!locations.contains(location)) locations.add(location);
-    } else {
-      locations.remove(location);
-    }
+    final affected = changed.toSet();
+    final current = mapping.channelLocations;
+    final locations = selected
+        ? [...current, ...changed.where((value) => !current.contains(value))]
+        : current.where((value) => !affected.contains(value)).toList();
 
-    var mappings = List<RadioMappingEntry>.of(_model.mappings);
+    final mappings = List<RadioMappingEntry>.of(_model.mappings);
     if (selected && !_model.multiple) {
       for (var index = 0; index < mappings.length; index++) {
         if (index == _mappingIndex) continue;
         final other = mappings[index];
-        if (other.channelLocations.contains(location)) {
+        if (other.channelLocations.any(affected.contains)) {
           mappings[index] = other.copyWith(
             channelLocations: other.channelLocations
-                .where((value) => value != location)
+                .where((value) => !affected.contains(value))
                 .toList(),
           );
         }
@@ -417,6 +443,9 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
             decoration: InputDecoration(
               prefixIcon: Icon(Icons.search),
               labelText: context.l10n.uiFindAChannel,
+              helperText: _model.editable
+                  ? context.l10n.uiShiftClickSelectsARange
+                  : null,
               isDense: true,
             ),
           ),
@@ -444,7 +473,8 @@ class _RadioMappingDialogState extends State<RadioMappingDialog> {
                           dense: true,
                           value: selected,
                           onChanged: _model.editable
-                              ? (value) => _setMembership(
+                              ? (value) => _clickChannel(
+                                  filtered,
                                   channel.location,
                                   value ?? false,
                                 )

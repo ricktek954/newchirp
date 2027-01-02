@@ -11,7 +11,7 @@ tags:
   - "domain:radio_mapping_dialog.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2027-01-02T09:41:03Z"
 concept_id: widgets/radio_mapping_dialog/replaceMapping
 language: dart
 ---
@@ -31,7 +31,7 @@ void_replaceMapping(RadioMappingEntry updated)
 Replaces the selected zone/bank with [updated] in the working copy.
 
 ## Source
-Lines 121–121 in `widgets/radio_mapping_dialog.dart`
+Lines 127–127 in `widgets/radio_mapping_dialog.dart`
 
 ## Relationships
 

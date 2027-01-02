@@ -2,7 +2,7 @@
 okf_version: "0.2"
 type: Function
 title: _setMembership
-description: "Adds or removes channel [location] from the selected zone/bank (editable types only)."
+description: "Adds or removes [changed] channels from the selected zone/bank (editable types only)."
 resource: widgets/radio_mapping_dialog.dart
 tags:
   - "lang:dart"
@@ -11,27 +11,27 @@ tags:
   - "domain:radio_mapping_dialog.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-26T10:01:58Z"
+timestamp: "2027-01-02T09:41:03Z"
 concept_id: widgets/radio_mapping_dialog/setMembership
 language: dart
 ---
 
 # _setMembership
 
-Adds or removes channel [location] from the selected zone/bank (editable types only).
+Adds or removes [changed] channels from the selected zone/bank (editable types only).
 
 ## Signature
 
 ```dart
-void_setMembership(int location, bool selected)
+void_setMembership(List<int> changed, bool selected)
 ```
 
 ## Docstring
 
-Adds or removes channel [location] from the selected zone/bank (editable types only).
+Adds or removes [changed] channels from the selected zone/bank (editable types only).
 
 ## Source
-Lines 140–140 in `widgets/radio_mapping_dialog.dart`
+Lines 167–167 in `widgets/radio_mapping_dialog.dart`
 
 ## Relationships
 

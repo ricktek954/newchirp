@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:33:23Z"
+timestamp: "2027-01-02T09:41:03Z"
 concept_id: l10n/app_localizations/pasteListSummary
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Channels {first} to {last}: {changed} changed, {created} new.'**
 
 ## Source
-Lines 4287–4287 in `l10n/app_localizations.dart`
+Lines 4293–4293 in `l10n/app_localizations.dart`
 
 ## Relationships
 

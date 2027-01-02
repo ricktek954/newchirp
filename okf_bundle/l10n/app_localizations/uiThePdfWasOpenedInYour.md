@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:33:23Z"
+timestamp: "2027-01-02T09:41:03Z"
 concept_id: l10n/app_localizations/uiThePdfWasOpenedInYour
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'The {p0} PDF was opened in your default PDF viewer. Use the viewer’s Print command to print it.'**
 
 ## Source
-Lines 3183–3183 in `l10n/app_localizations.dart`
+Lines 3189–3189 in `l10n/app_localizations.dart`
 
 ## Relationships
 

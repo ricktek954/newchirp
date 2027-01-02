@@ -10,7 +10,7 @@ tags:
   - "domain:app_localizations_fr.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:33:23Z"
+timestamp: "2027-01-02T09:41:03Z"
 concept_id: l10n/app_localizations_fr/shortenNamesAction
 language: dart
 ---
@@ -24,7 +24,7 @@ StringshortenNamesAction(int count)
 ```
 
 ## Source
-Lines 2414–2414 in `l10n/app_localizations_fr.dart`
+Lines 2418–2418 in `l10n/app_localizations_fr.dart`
 
 ## Relationships
 

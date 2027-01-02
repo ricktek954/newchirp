@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:33:23Z"
+timestamp: "2027-01-02T09:41:03Z"
 concept_id: l10n/app_localizations/channelLibraryNeedsAttention
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'{count, plural, =1{1 channel needs attention.} other{{count} channels need attention.}} Review the issues before writing; incompatible channels cannot be programmed.'**
 
 ## Source
-Lines 4155–4155 in `l10n/app_localizations.dart`
+Lines 4161–4161 in `l10n/app_localizations.dart`
 
 ## Relationships
 

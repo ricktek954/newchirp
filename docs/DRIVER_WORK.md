@@ -1233,7 +1233,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261229-ab28 enhancement | open | normal:** Easier way to email radio files (Gmail blocks .img attachments)
   Owner had to rename the .img to .txt to attach it in Gmail
   Source: `email` mailbox:1896
-- **#w-20270102-0a7e enhancement | open | normal:** Zones: shift-click to select a range of channels
+- **#w-20270102-0a7e enhancement | fix_committed | normal:** Zones: shift-click to select a range of channels
   Forum topic 118 request. Not answered yet.
   Source: `forum` mailbox UID 1995
 - **#w-20261217-9490 maintenance | open | normal:** Native C/C++ radio bridge without the Python runtime

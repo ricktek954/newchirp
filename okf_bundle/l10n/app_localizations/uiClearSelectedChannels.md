@@ -11,7 +11,7 @@ tags:
   - "domain:app_localizations.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:33:23Z"
+timestamp: "2027-01-02T09:41:03Z"
 concept_id: l10n/app_localizations/uiClearSelectedChannels
 language: dart
 ---
@@ -34,7 +34,7 @@ In en, this message translates to:
 **'Clear {p0} selected channels'**
 
 ## Source
-Lines 3597–3597 in `l10n/app_localizations.dart`
+Lines 3603–3603 in `l10n/app_localizations.dart`
 
 ## Relationships
 
