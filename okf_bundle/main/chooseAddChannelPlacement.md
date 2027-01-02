@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/chooseAddChannelPlacement
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_chooseAddChannelPlacement_chooseAddChannelPlacement
 Asks where a new channel goes: at the end, or before/after the selected one.
 
 ## Source
-Lines 4597–4597 in `main.dart`
+Lines 4603–4603 in `main.dart`
 
 ## Relationships
 

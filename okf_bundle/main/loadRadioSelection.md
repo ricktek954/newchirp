@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/loadRadioSelection
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_loadRadioSelection_loadRadioSelection
 Restores the last radio model and port, and that model's stored image if any.
 
 ## Source
-Lines 2184–2184 in `main.dart`
+Lines 2185–2185 in `main.dart`
 
 ## Relationships
 

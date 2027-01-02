@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T10:06:49Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: chirp_bridge/web_backup_class
 language: python
 ---
@@ -48,7 +48,7 @@ those names, so the desktop refused the file with "Unsupported model"
 | `filename` | `—` | `—` |
 
 ## Source
-Lines 1335–1392 in `chirp_bridge.py`
+Lines 1355–1412 in `chirp_bridge.py`
 
 ## Relationships
 

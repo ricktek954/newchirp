@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T10:06:49Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: chirp_bridge
 language: python
 ---
@@ -112,6 +112,7 @@ Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 | related | [mapping_model_allows_multiple](/chirp_bridge/mapping_model_allows_multiple.md) |
 | related | [_mapping_models_by_index](/chirp_bridge/mapping_models_by_index.md) |
 | related | [_mapping_entries_by_index](/chirp_bridge/mapping_entries_by_index.md) |
+| related | [_recreate_empty_zones_before](/chirp_bridge/recreate_empty_zones_before.md) |
 | related | [drop_skipped_from_mappings](/chirp_bridge/drop_skipped_from_mappings.md) |
 | related | [apply_mapping_payload](/chirp_bridge/apply_mapping_payload.md) |
 | related | [fetch_repeaterbook_search](/chirp_bridge/fetch_repeaterbook_search.md) |

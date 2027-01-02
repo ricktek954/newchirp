@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T10:06:49Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: chirp_bridge/manual_send_ready_message
 language: python
 ---
@@ -36,7 +36,7 @@ Ready cue for a radio that starts the clone from its own key.
 | `key` | `—` | `—` |
 
 ## Source
-Lines 3429–3433 in `chirp_bridge.py`
+Lines 3449–3453 in `chirp_bridge.py`
 
 ## Relationships
 

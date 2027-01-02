@@ -227,10 +227,12 @@ def band_limits_plausible(image):
 
     This only tells a radio read from a blank image. Radios with opened
     limits are normal: an owner's stores 110-299.9999 and 300-590 MHz
-    (mailbox UID 1789).
+    (mailbox UID 1789). A GMRS radio stores 462.55-467.725 MHz for both
+    bands (mailbox UID 1971), so the pairs are checked on their own.
     """
     vlo, vhi, ulo, uhi = struct.unpack_from("<IIII", image, BAND_LIMITS)
-    return 10000000 <= vlo < vhi <= ulo < uhi <= 1300000000
+    return (10000000 <= vlo < vhi <= 1300000000
+            and 10000000 <= ulo < uhi <= 1300000000)
 
 
 def stamp_write_time(image, now):

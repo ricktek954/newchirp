@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/channelsAtLocations
 language: dart
 ---
@@ -30,7 +30,7 @@ List_channelsAtLocations_channelsAtLocations
 Non-empty channels at the given locations.
 
 ## Source
-Lines 4792–4792 in `main.dart`
+Lines 4798–4798 in `main.dart`
 
 ## Relationships
 

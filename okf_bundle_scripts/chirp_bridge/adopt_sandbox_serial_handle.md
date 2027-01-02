@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T10:06:49Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: chirp_bridge/adopt_sandbox_serial_handle
 language: python
 ---
@@ -46,7 +46,7 @@ Returns True when the patch was installed.
 | `kernel32` | `—` | `None` |
 
 ## Source
-Lines 1445–1497 in `chirp_bridge.py`
+Lines 1465–1517 in `chirp_bridge.py`
 
 ## Relationships
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 08:59:23",
+  "details": "Channel 36: rxtone FFFF, txtone 0000. Zero now means no tone. Owner's file decodes offline.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1974",
+  "item": "w-20270102-a203",
+  "occurred_at": "2027-01-02",
+  "summary": "Channel with a stored tone of 0 cannot be decoded"
+}

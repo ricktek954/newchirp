@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 08:59:20",
+  "details": "",
+  "event_type": "hardware_report",
+  "external_ref": "mailbox:1996",
+  "item": "w-20261227-d0af",
+  "occurred_at": "2027-01-02",
+  "summary": "1.0.116: V2 write still stops at block 0x0010; the longer wait did not help"
+}

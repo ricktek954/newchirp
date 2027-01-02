@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/downloadRadio
 language: dart
 ---
@@ -31,7 +31,7 @@ Reads the radio (optionally one zone of a live radio), asking before replacing
 an open channel list.
 
 ## Source
-Lines 5145–5145 in `main.dart`
+Lines 5151–5151 in `main.dart`
 
 ## Relationships
 

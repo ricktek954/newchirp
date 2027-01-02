@@ -1,0 +1,15 @@
+{
+  "created_at": "2027-01-02 08:59:25",
+  "kind": "bug",
+  "manufacturer": "NewChirp",
+  "model": "Desktop",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox UIDs 1976, 2002",
+  "status": "pending_validation",
+  "summary": "UID 2002 missing driver, UID 1976 missing PDF. Exact sequence not proven. Now says to quit, reopen or reinstall.",
+  "title": "Missing app file error after an update replaced a running NewChirp",
+  "uid": "w-20270102-44b4"
+}

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/systemPrinters
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_systemPrinters_systemPrinters
 Printer names from `lpstat -p` (macOS/Linux CUPS); empty if none or on error.
 
 ## Source
-Lines 7992–7992 in `main.dart`
+Lines 7998–7998 in `main.dart`
 
 ## Relationships
 

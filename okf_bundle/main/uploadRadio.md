@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/uploadRadio
 language: dart
 ---
@@ -31,7 +31,7 @@ Writes the channel list to the radio after checks (invalid channels, long
 names, receive-only channels, driver instructions).
 
 ## Source
-Lines 5497–5497 in `main.dart`
+Lines 5503–5503 in `main.dart`
 
 ## Relationships
 

@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 08:59:24",
+  "details": "The radio keeps a channel list per zone; the owner's read had channels 66 and 67 in three. HA1G and HA2 now allow it. Reproduced with the owner's file.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1973",
+  "item": "w-20270102-d446",
+  "occurred_at": "2027-01-02",
+  "summary": "Channel 68 can be in only one banks"
+}

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/reportImagePath
 language: dart
 ---
@@ -31,7 +31,7 @@ The radio image a report should offer: the one a failed read saved
 (its path is in the error text), else the current radio's stored image.
 
 ## Source
-Lines 3000–3000 in `main.dart`
+Lines 3006–3006 in `main.dart`
 
 ## Relationships
 

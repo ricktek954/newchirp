@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/noteRepeaterRowKept
 language: dart
 ---
@@ -30,7 +30,7 @@ void_noteRepeaterRowKept(RadioChannel channel)
 Explains that a Midland repeater row was kept because the radio needs it.
 
 ## Source
-Lines 5130–5130 in `main.dart`
+Lines 5136–5136 in `main.dart`
 
 ## Relationships
 

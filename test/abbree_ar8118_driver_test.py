@@ -347,6 +347,17 @@ class AR8118Test(unittest.TestCase):
             image[0xB048:0xB058] = bad
             self.assertFalse(plausible(image), bad)
 
+    def test_gmrs_radio_with_equal_band_limits_can_be_written(self):
+        """A GMRS radio stores 462.55-467.725 MHz twice (UID 1971)."""
+        memory = _radio_memory()
+        limits = struct.pack("<IIII", 462550000, 467725000,
+                             462550000, 467725000)
+        memory[0xB048:0xB058] = limits
+        radio, fake = self._read(FakeRadio(memory))
+        radio.sync_out()
+        self.assertTrue(fake.writes)
+        self.assertEqual(bytes(fake.memory[0xB048:0xB058]), limits)
+
     def test_silent_radio_retries_three_times(self):
         from chirp import errors
 

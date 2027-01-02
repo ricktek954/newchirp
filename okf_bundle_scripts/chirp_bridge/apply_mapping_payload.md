@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T10:06:49Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: chirp_bridge/apply_mapping_payload
 language: python
 ---
@@ -45,7 +45,7 @@ one-bank-per-channel models when a channel moves between banks.
 | `active_locations` | `—` | `—` |
 
 ## Source
-Lines 3751–3954 in `chirp_bridge.py`
+Lines 3804–4021 in `chirp_bridge.py`
 
 ## Relationships
 
@@ -56,5 +56,6 @@ Lines 3751–3954 in `chirp_bridge.py`
 | calls | [mapping_payload](/chirp_bridge/mapping_payload.md) |
 | calls | [_mapping_entries_by_index](/chirp_bridge/mapping_entries_by_index.md) |
 | calls | [_mapping_index_key](/chirp_bridge/mapping_index_key.md) |
+| calls | [_recreate_empty_zones_before](/chirp_bridge/recreate_empty_zones_before.md) |
 | calls | [display_mapping_name](/chirp_bridge/display_mapping_name.md) |
 | called_by | [apply_channel_edits](/chirp_bridge/apply_channel_edits.md) |

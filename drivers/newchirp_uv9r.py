@@ -13,23 +13,31 @@ answer the 06 after that last block, nor the first write frame: it appears
 to end the session once the end of memory has been read.
 
 Baofeng's own UV-9R software (WP970I_ENG_CPS.exe, SHA-256 of the download
-9d0786e0...7610, OnComm handler at 0x4A9500) writes that owner's radios. It
-reads nothing before it writes: the reply to the radio's identity is the
-first write frame, and every frame is ``06 58 hi lo 10`` plus 16 bytes.
-When the first block gets no answer, this driver opens a new session and
-writes the same way. Radios that answer the first block are untouched.
+9d0786e0...7610, channel window's OnComm handler at 0x4A9500) writes that
+owner's radios, and not in memory order:
 
-On 1.0.114 such a radio took block 0x0000 and then did not answer 0x0010
-(2026-12-30, mailbox UID 1935). Each CPS frame may get two 06 replies, so
-this driver now waits for a late second one before sending the next frame.
-That is an inference from the owner's traces, not yet tried on a radio.
+- It reads nothing first. The reply to the radio's identity is the first
+  frame. Every frame is ``06 58 hi lo 10`` plus 16 bytes, answered by one 06.
+- It sends channel block 0x0000, then its name block 0x1000, then 0x0010,
+  0x1010 and so on for 128 channels (0x4AA133 adds 0x10 to the page; the flag
+  at 0x5F121E alternates). Settings belong to other windows, each with a
+  session of its own, and are not part of this one.
+- A block that starts with FF (an empty channel or name) is sent as one byte:
+  ``06 58 hi lo 01 FF`` (0x4AA108 and 0x4AA426).
+
+NewChirp 1.0.113 to 1.0.116 used the prefix but wrote whole blocks in memory
+order. The radio took 0x0000 and went silent at 0x0010 (mailbox UIDs 1935,
+1996; waiting longer did not help). This driver now sends the channel
+window's frames exactly. It has not been tried on a radio yet.
+
+Radios that answer the first stock block are untouched.
 """
 
 import logging
 import struct
 import time
 
-from chirp import directory, errors
+from chirp import chirp_common, directory, errors
 from chirp.drivers import baofeng_common, baofeng_wp970i
 
 
@@ -38,15 +46,15 @@ LOG = logging.getLogger(__name__)
 ACK = b"\x06"
 WRITE_ATTEMPTS = 3
 SESSION_PAUSE = 1.0
-# In the CPS framing the 06 ahead of a frame may get its own 06, and the
-# radio sends it late: more than 50 ms after a lone 06 in the owner's trace
-# (mailbox UID 1785). Taking that one for the frame's reply sends the next
-# frame too early, which fits the V2 radio that went silent at block 0x0010
-# (mailbox UID 1935). Wait for a second 06 before going on; once a few frames
-# in a row had only one, a short pause is enough.
-SECOND_ACK_WAIT = 0.3
-SINGLE_ACK_PAUSE = 0.05
-SINGLE_ACKS_TO_TRUST = 4
+CPS_CHANNELS = 128
+CPS_NAMES = 0x1000
+SETTINGS = (0x0E20, 0x0E60)
+
+
+class _CpsUploadDone(errors.RadioError):
+    """The channel write is complete; leave CHIRP's own upload loop.
+
+    A RadioError because CHIRP's sync_out replaces any other exception."""
 
 
 def _write_block_address(frame):
@@ -118,6 +126,67 @@ def _start_cps_session(radio, attempts=3):
     )
 
 
+def _cps_frames(image):
+    """The frames of the CPS channel window, in its order."""
+    for channel in range(CPS_CHANNELS):
+        for address in (channel * 16, CPS_NAMES + channel * 16):
+            data = bytes(image[address:address + 16])
+            if data[:1] == b"\xff":
+                data = b"\xff"
+            yield address, (ACK + struct.pack(
+                ">BHB", ord("X"), address, len(data)) + data)
+
+
+def _write_like_cps(radio):
+    """Write channels and names the way Baofeng's software does."""
+    image = radio.get_mmap().get_byte_compatible()
+    frames = list(_cps_frames(image))
+    _start_cps_session(radio)
+    status = chirp_common.Status()
+    status.msg = "Cloning to radio..."
+    status.max = len(frames)
+    for count, (address, frame) in enumerate(frames):
+        radio.pipe.write(frame)
+        ack = radio.pipe.read(1)
+        if ack != ACK:
+            raise errors.RadioError(
+                "Radio did not acknowledge write block 0x%04x (%s).%s"
+                % (address, "reply %s" % ack.hex() if ack else "no response",
+                   " Some channels may already be written: turn the radio off "
+                   "and on and write again." if count else
+                   " Nothing was changed on the radio."))
+        status.cur = count + 1
+        radio.status_fn(status)
+    try:
+        settings = _read_settings(radio)
+    except Exception:
+        LOG.exception("Could not read the settings after the write")
+        raise errors.RadioError(
+            "The channels and names were written. NewChirp cannot write "
+            "settings to this newer radio version yet, and could not check "
+            "whether they differ. Turn the radio off and on and read it "
+            "again.")
+    if settings != bytes(image[SETTINGS[0]:SETTINGS[1]]):
+        raise errors.RadioError(
+            "The channels and names were written. The settings were not: "
+            "NewChirp cannot write settings to this newer radio version yet. "
+            "Change them on the radio, then read it again.")
+
+
+def _read_settings(radio):
+    """The settings now in the radio, read in the blocks CHIRP reads."""
+    _start_cps_session(radio, attempts=1)
+    radio.pipe.write(ACK)
+    if radio.pipe.read(1) != ACK:
+        raise errors.RadioError("Radio refused clone")
+    first = SETTINGS[0] & ~0x3F
+    data = b""
+    for address in range(first, SETTINGS[1], 0x40):
+        data += baofeng_common._read_block(
+            radio, address, 0x40, address == first)
+    return data[SETTINGS[0] - first:SETTINGS[1] - first]
+
+
 class _UploadSession:
     """Watches CHIRP's upload and takes over a session the radio ended."""
 
@@ -128,32 +197,23 @@ class _UploadSession:
         self._retry = retry
         self._frame = b""
         self._acknowledged = False
-        self._cps_frames = False
-        self._single_acks = 0
 
     def send(self, radio, data):
         self._frame = bytes(data)
-        if self._cps_frames and _write_block_address(self._frame) is not None:
-            baofeng_common._clean_buffer(radio)
-            return self._send(radio, ACK + self._frame)
         return self._send(radio, data)
 
     def receive(self, radio, amount):
         address = _write_block_address(self._frame)
         if amount != 1 or address is None:
             return self._receive(radio, amount)
-        if self._cps_frames:
-            return self._cps_ack(radio, address)
         if not self._acknowledged:
             try:
                 ack = self._receive(radio, 1)
             except (errors.RadioNoContactLikelyK1, errors.RadioNoResponse):
-                LOG.info("First write block unanswered; starting a new "
-                         "session as Baofeng's software does")
-                _start_cps_session(radio)
-                self._cps_frames = True
-                self._send(radio, ACK + self._frame)
-                return self._cps_ack(radio, address)
+                LOG.info("First write block unanswered; writing as "
+                         "Baofeng's software does")
+                _write_like_cps(radio)
+                raise _CpsUploadDone()
             self._acknowledged = ack == ACK
             if self._acknowledged or not self._retry:
                 return ack
@@ -164,31 +224,6 @@ class _UploadSession:
                 radio, self._frame, self._send, self._receive)
         return self._receive(radio, 1)
 
-    def _cps_ack(self, radio, address):
-        ack = radio.pipe.read(1)
-        if ack == ACK and self._settle(radio):
-            self._acknowledged = True
-            return ack
-        raise errors.RadioError(
-            "Radio did not acknowledge write block 0x%04x (%s).%s"
-            % (address, "reply %s" % ack.hex() if ack else "no response",
-               " Some channels may already be written: turn the radio off and "
-               "on and write again." if self._acknowledged else
-               " Nothing was changed on the radio.")
-        )
-
-    def _settle(self, radio):
-        """Let the radio finish; False when a second reply is not an 06."""
-        trusted = self._single_acks >= SINGLE_ACKS_TO_TRUST
-        timeout = radio.pipe.timeout
-        radio.pipe.timeout = SINGLE_ACK_PAUSE if trusted else SECOND_ACK_WAIT
-        try:
-            second = radio.pipe.read(1)
-        finally:
-            radio.pipe.timeout = timeout
-        self._single_acks = 0 if second else self._single_acks + 1
-        return second in (b"", ACK)
-
 
 def _sync_out(radio, upload, retry):
     original_send = baofeng_common._rawsend
@@ -198,6 +233,8 @@ def _sync_out(radio, upload, retry):
     baofeng_common._rawrecv = session.receive
     try:
         return upload()
+    except _CpsUploadDone:
+        return None
     finally:
         baofeng_common._rawsend = original_send
         baofeng_common._rawrecv = original_receive

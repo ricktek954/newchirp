@@ -1,28 +1,28 @@
 ---
-description: 'Top-level OKF summary: 339 concepts across 16 domains and 16 modules'
+description: 'Top-level OKF summary: 340 concepts across 16 domains and 16 modules'
 git_branch: main
 git_repo: newchirp
 okf_version: '0.2'
-timestamp: '2026-12-28T10:06:50Z'
+timestamp: '2027-01-02T08:42:32Z'
 title: okf_bundle_scripts — Knowledge Summary
 type: Index
 ---
 
 # okf_bundle_scripts — Knowledge Summary
 
-> OKF v0.2 bundle | 339 concepts | 16 domains | 16 modules
+> OKF v0.2 bundle | 340 concepts | 16 domains | 16 modules
 
 ## Stats
 
 | Type | Count |
 |------|-------|
-| Function | 304 |
+| Function | 305 |
 | Class | 19 |
 | Module | 16 |
 
 | Language | Concepts |
 |----------|----------|
-| python | 339 |
+| python | 340 |
 
 ## Domain Map
 
@@ -48,9 +48,9 @@ Use these links to navigate the bundle or prime an AI agent with focused context
 
 - [check_website_catalog](check_website_catalog/index.md) (13 concepts) — Check that every radio a NewChirp driver registers is on the website list.
 
-### [chirp_bridge.py](chirp_bridge.py/index.md) — 125 concepts
+### [chirp_bridge.py](chirp_bridge.py/index.md) — 126 concepts
 
-- [chirp_bridge](chirp_bridge/index.md) (125 concepts) — Small JSON boundary between NewChirp and the audited CHIRP driver tree.
+- [chirp_bridge](chirp_bridge/index.md) (126 concepts) — Small JSON boundary between NewChirp and the audited CHIRP driver tree.
 
 ### [driver_work.py](driver_work.py/index.md) — 35 concepts
 
@@ -103,6 +103,7 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [reported_model_choice](/chirp_bridge/reported_model_choice.md) | Function | `chirp_bridge.py` | Return (vendor, model) when a driver's ID check names a sibl… |
 | [live_models_by_vendor](/chirp_bridge/live_models_by_vendor.md) | Function | `chirp_bridge.py` | Return selectable serial/transport radios, excluding file-on… |
 | [set_memory_with_extras](/chirp_bridge/set_memory_with_extras.md) | Function | `chirp_bridge.py` | Write a channel and persist fields CHIRP stores outside radi… |
+| [_recreate_empty_zones_before](/chirp_bridge/recreate_empty_zones_before.md) | Function | `chirp_bridge.py` | Bring back the empty zones a growing list lost ahead of zone… |
 | [website_catalog_from_models](/check_website_catalog/website_catalog_from_models.md) | Function | `check_website_catalog.py` | Index {vendor: [website model names]} by name and experiment… |
 | [external_memory_owner](/chirp_bridge/external_memory_owner.md) | Function | `chirp_bridge.py` | Return the object that loads and stores a channel's metadata… |
 | [memory_with_extras](/chirp_bridge/memory_with_extras.md) | Function | `chirp_bridge.py` | Load a channel plus CHIRP's metadata-backed fields such as c… |
@@ -117,7 +118,6 @@ Highest-value concepts across all domains (Classes and Functions with rich descr
 | [download_decode_error_message](/chirp_bridge/download_decode_error_message.md) | Function | `chirp_bridge.py` | Explain a post-download map failure without losing the saved… |
 | [drop_skipped_from_mappings](/chirp_bridge/drop_skipped_from_mappings.md) | Function | `chirp_bridge.py` | Leave channels the radio could not take out of its banks and… |
 | [child_environment](/newchirp_win_sandbox/child_environment.md) | Function | `newchirp_win_sandbox.py` | Environment for the sandboxed helper; nothing from the user'… |
-| [exposes_profile](/newchirp_win_sandbox/exposes_profile.md) | Function | `newchirp_win_sandbox.py` | True when root is the user's profile folder or one of its pa… |
 
 ## Usage with OpenCode
 

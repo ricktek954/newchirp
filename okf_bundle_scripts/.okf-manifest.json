@@ -324,8 +324,8 @@
     },
     "chirp_bridge.py": {
       "path": "chirp_bridge.py",
-      "mtime_ns": 1798452409219044431,
-      "hash": "b9ee18736e584248bef3a82150c52231ea081b75fd3eeecbcf43b6854b1da240",
+      "mtime_ns": 1798879350998272684,
+      "hash": "0bc171f25eedb915062e6e4d24824f973a4284788403643f6cc6431fe73809c3",
       "concept_ids": [
         "chirp_bridge",
         "chirp_bridge/uvk5_firmware_from_hello",
@@ -435,6 +435,7 @@
         "chirp_bridge/mapping_model_allows_multiple",
         "chirp_bridge/mapping_models_by_index",
         "chirp_bridge/mapping_entries_by_index",
+        "chirp_bridge/recreate_empty_zones_before",
         "chirp_bridge/drop_skipped_from_mappings",
         "chirp_bridge/apply_mapping_payload",
         "chirp_bridge/fetch_repeaterbook_search",
@@ -461,7 +462,7 @@
       "type": "Module",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "884f7b0fa1a4edf70fee299001a8ffb837cc2fd665646630a1bedc7a85c5ad28",
+      "edge_hash": "ab2dba01ea7b8a4af5b1618ceb6c10ee12aeefa2d6f9217c10551f3673d8a1e2",
       "enriched": false
     },
     "chirp_bridge/emit_progress": {
@@ -1245,7 +1246,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "7bfa38304da46e0dc89bd13311aec4df3f1309f18e6794c1fecf16d517ae1442",
+      "edge_hash": "65056ea99e34f6496d0528ca103542389ca1dba24bdb64ad66f4d4a39b26a606",
       "enriched": false
     },
     "chirp_bridge/live_memory_matches": {
@@ -1269,7 +1270,7 @@
       "type": "Function",
       "resource": "chirp_bridge.py",
       "render_hash": "stale",
-      "edge_hash": "b02ae7c61b59ece337e3f40eee11fea0147e358e6d9fc8202d04ed60a35f1ecf",
+      "edge_hash": "b47677462efd4ddc5f6d74b9c0c396ecab26f1a4c1ec6ed44cc3f08d90412d8c",
       "enriched": false
     },
     "chirp_bridge/mapping_models_by_index": {
@@ -3319,7 +3320,15 @@
       "render_hash": "stale",
       "edge_hash": "b731958e147f8c7f994b32001b07d9fb772d951033f88025bc0983bdfda25f27",
       "enriched": false
+    },
+    "chirp_bridge/recreate_empty_zones_before": {
+      "concept_id": "chirp_bridge/recreate_empty_zones_before",
+      "type": "Function",
+      "resource": "chirp_bridge.py",
+      "render_hash": "stale",
+      "edge_hash": "701a3ad81164411364ce24960144a9b877c0b5c47a2cc5e68edf623d70ca527e",
+      "enriched": false
     }
   },
-  "generated_at": "2026-12-28T10:06:50Z"
+  "generated_at": "2027-01-02T08:42:32Z"
 }

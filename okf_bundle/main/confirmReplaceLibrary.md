@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/confirmReplaceLibrary
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_confirmReplaceLibrary_confirmReplaceLibrary
 Asks before replacing an edited channel list; true when it may be replaced.
 
 ## Source
-Lines 4132–4132 in `main.dart`
+Lines 4138–4138 in `main.dart`
 
 ## Relationships
 

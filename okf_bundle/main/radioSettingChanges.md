@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/radioSettingChanges
 language: dart
 ---
@@ -30,7 +30,7 @@ List_radioSettingChanges_radioSettingChanges
 The changed settings as {name, value} entries for the bridge.
 
 ## Source
-Lines 4428–4428 in `main.dart`
+Lines 4434–4434 in `main.dart`
 
 ## Relationships
 

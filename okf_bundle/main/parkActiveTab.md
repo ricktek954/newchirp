@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/parkActiveTab
 language: dart
 ---
@@ -30,7 +30,7 @@ void_parkActiveTab()
 Stores the active document in [_tabs] (adding the first tab if needed).
 
 ## Source
-Lines 2023–2023 in `main.dart`
+Lines 2024–2024 in `main.dart`
 
 ## Relationships
 

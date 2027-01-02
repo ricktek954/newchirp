@@ -33,6 +33,7 @@
 - [_note_serial_activity](note_serial_activity.md) — Bytes moved (or progress was made); record what happens next.
 - [_note_serial_state](note_serial_state.md) — Record what the bridge is doing without counting it as activity.
 - [_prefer_newchirp_drivers](prefer_newchirp_drivers.md)
+- [_recreate_empty_zones_before](recreate_empty_zones_before.md) — Bring back the empty zones a growing list lost ahead of zone ``key``.
 - [_sandbox_port_name](sandbox_port_name.md) — COM3 for "COM3", "com3" or "\\.\COM3"; None for anything else.
 - [_selectable_radio](selectable_radio.md)
 - [_subdevice_index](subdevice_index.md) — Position of [radio] among [parent]'s subdevices (0 if not found).

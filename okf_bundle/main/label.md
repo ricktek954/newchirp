@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/label
 language: dart
 ---
@@ -30,7 +30,7 @@ Widgetlabel({Color? color})
 The header label.
 
 ## Source
-Lines 13840–13840 in `main.dart`
+Lines 13846–13846 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/insertChannelAt
 language: dart
 ---
@@ -30,7 +30,7 @@ void_insertChannelAt(int location)
 Inserts a new channel at [location], shifting later channels down if needed.
 
 ## Source
-Lines 4662–4662 in `main.dart`
+Lines 4668–4668 in `main.dart`
 
 ## Relationships
 

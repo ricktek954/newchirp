@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/applyChannelFieldEdit
 language: dart
 ---
@@ -37,7 +37,7 @@ problems are returned. Problems a channel already had do not block the
 edit (they stay flagged in the table, as after the full editor).
 
 ## Source
-Lines 968–971 in `main.dart`
+Lines 969–972 in `main.dart`
 
 ## Relationships
 

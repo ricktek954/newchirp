@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/prepareRestoredRadio
 language: dart
 ---
@@ -30,7 +30,7 @@ Future_prepareRestoredRadio_prepareRestoredRadio
 After a restored selection: refreshes ports and loads that model's details.
 
 ## Source
-Lines 2748–2748 in `main.dart`
+Lines 2749–2749 in `main.dart`
 
 ## Relationships
 

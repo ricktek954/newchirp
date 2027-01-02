@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/selectChannelAtLocation
 language: dart
 ---
@@ -31,7 +31,7 @@ Handles a click on a channel row: single select, Ctrl/Cmd toggle, or
 Shift range from the anchor row (in the table's visible order).
 
 ## Source
-Lines 882–882 in `main.dart`
+Lines 883–883 in `main.dart`
 
 ## Relationships
 

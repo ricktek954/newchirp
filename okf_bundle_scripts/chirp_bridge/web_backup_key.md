@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T10:06:49Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: chirp_bridge/web_backup_key
 language: python
 ---
@@ -23,7 +23,7 @@ def _web_backup_key()
 ```
 
 ## Source
-Lines 1331–1332 in `chirp_bridge.py`
+Lines 1351–1352 in `chirp_bridge.py`
 
 ## Relationships
 

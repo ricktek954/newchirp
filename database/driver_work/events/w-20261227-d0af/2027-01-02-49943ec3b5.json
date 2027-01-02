@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 08:59:20",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mailbox:1996",
+  "item": "w-20261227-d0af",
+  "occurred_at": "2027-01-02",
+  "summary": "CPS writes each channel block then its name block at +0x1000, and cuts FF blocks to one byte. Driver now sends the same 256 frames; settings not written to V2 radios, user is told when they differ. Static + simulated radio only, not committed yet"
+}

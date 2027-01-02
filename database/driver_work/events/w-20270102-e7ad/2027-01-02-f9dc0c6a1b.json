@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 08:59:26",
+  "details": "USB adapter stopped taking requests. Now explained as a cable/USB port problem; cause on this computer not confirmed.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1983",
+  "item": "w-20270102-e7ad",
+  "occurred_at": "2027-01-02",
+  "summary": "Linux read ends with [Errno 32] Broken pipe"
+}

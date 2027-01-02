@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/quickSetLabel
 language: dart
 ---
@@ -30,7 +30,7 @@ String_quickSetLabel(AppLocalizations l10n, _QuickSetField field)
 Row-menu label for a quick-set [field].
 
 ## Source
-Lines 14441–14441 in `main.dart`
+Lines 14447–14447 in `main.dart`
 
 ## Relationships
 

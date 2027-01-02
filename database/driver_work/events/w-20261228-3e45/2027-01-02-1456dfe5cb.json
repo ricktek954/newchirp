@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 08:59:26",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "mailbox:1976",
+  "item": "w-20261228-3e45",
+  "occurred_at": "2027-01-02",
+  "summary": "F4HWN 8.0 users are no longer sent to the 6.3 profile, which refuses 8.0. Profile itself still open"
+}

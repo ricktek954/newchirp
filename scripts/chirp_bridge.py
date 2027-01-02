@@ -743,6 +743,18 @@ def bridge_error_message(exc, command=None, model=None, port=None):
                 "COM100 if it did not newly appear when the cable was connected."
                 % port
             )
+    elif "[errno 32] broken pipe" in lowered_message and command in (
+        "download", "upload", "read-settings", "write-settings"
+    ):
+        # Linux reports EPIPE when the USB adapter stops taking requests
+        # (UV-K5 on /dev/ttyUSB4, mailbox UID 1983).
+        message = (
+            "The USB programming cable stopped working while NewChirp was "
+            "using %s. Unplug the cable from the computer, wait a few "
+            "seconds, plug it into a different USB port (not a hub), refresh "
+            "the interface list and select the port that appears. If it "
+            "happens again, try another cable." % (port or "the serial port")
+        )
     elif (
         "filenotfounderror" in lowered_message
         or "could not open port" in lowered_message
@@ -1095,12 +1107,20 @@ def bridge_error_message(exc, command=None, model=None, port=None):
         elif reported and int(reported.group(2)) >= 5:
             message = (
                 "This radio runs %s, firmware for the UV-K1 / UV-K5 V3 with "
-                "its own memory layout. Select \"Quansheng UV-K1 (F4HWN "
-                "6.3)\" instead of %s. That profile reads F4HWN 6.3 now and "
-                "F4HWN 7.0 from the next NewChirp release; the stock UV-K5 "
-                "profiles cannot read it." % (
-                    reported.group(1), model or "this model")
+                "its own memory layout. " % reported.group(1)
             )
+            if reported.group(1).startswith(("F4HWN v6.3.", "F4HWN v7.0.")):
+                message += (
+                    "Select \"Quansheng UV-K1 (F4HWN 6.3)\" instead of %s. "
+                    "That profile reads and writes F4HWN 6.3 and 7.0; the "
+                    "stock UV-K5 profiles cannot read it."
+                    % (model or "this model")
+                )
+            else:
+                message += (
+                    "NewChirp can read and write F4HWN 6.3 and 7.0, not this "
+                    "version. Nothing was changed on the radio."
+                )
     if (
         command in ("download", "upload", "read-settings", "write-settings")
         and model
@@ -3674,7 +3694,9 @@ def mapping_payload(radio):
 # a separate channel list per bank, so one channel can sit in several banks.
 # VX-3: a read from the radio had 27 channels in a band bank and in a
 # favourites bank (mailbox UID 1321).
-MULTI_MEMBERSHIP_BANK_MODELS = {"VX3BankModel"}
+# HA1G and HA2: a read from the radio had channels 66 and 67 in three zones
+# (mailbox UID 1973).
+MULTI_MEMBERSHIP_BANK_MODELS = {"VX3BankModel", "HA1GBankModel"}
 
 # Bank models whose list grows and shrinks with the zones in use: zones are
 # numbered without gaps, one empty spare follows the last, and emptying the
@@ -3704,6 +3726,37 @@ def _mapping_entries_by_index(model):
         _mapping_index_key(mapping.get_index()): mapping
         for mapping in model.get_mappings()
     }
+
+
+def _recreate_empty_zones_before(radio, model, key, requested, location):
+    """Bring back the empty zones a growing list lost ahead of zone ``key``.
+
+    Clearing unused slots empties zones, and the radio drops empty zones from
+    the end. A zone with channels can then not be made while an empty zone
+    before it is gone (DM-32UV, mailbox UID 1993). Each lost zone is made with
+    a channel in it, which the caller takes out once the zones after it exist.
+    Returns the ``(mapping, location)`` pairs to take out.
+    """
+    held = []
+    for earlier, entry in requested.items():
+        if earlier == key:
+            break
+        if entry.get("channelLocations"):
+            continue
+        current = model.get_mappings()
+        mapping = next(
+            (item for item in current
+             if _mapping_index_key(item.get_index()) == earlier), None)
+        if mapping is None:
+            break
+        if mapping is not current[-1]:
+            continue
+        name = str(entry.get("name", ""))
+        model.add_memory_to_mapping(radio.get_memory(location), mapping)
+        if name and callable(getattr(mapping, "set_name", None)):
+            mapping.set_name(name)
+        held.append((mapping, location))
+    return held
 
 
 def drop_skipped_from_mappings(radio, requested_models, skipped):
@@ -3877,7 +3930,9 @@ def apply_mapping_payload(radio, requested_models, active_locations):
                 if overlap:
                     location = sorted(overlap)[0]
                     raise RuntimeError(
-                        "Channel %i can be in only one %s."
+                        "Channel %i is in more than one of the %s. This "
+                        "radio keeps a channel in one at a time: leave it in "
+                        "one and try again."
                         % (location, current_state["name"].lower())
                     )
                 seen_locations.update(entry["locations"])
@@ -3896,10 +3951,18 @@ def apply_mapping_payload(radio, requested_models, active_locations):
                     radio.get_memory(location), mapping
                 )
 
+        growing = type(model).__name__ in GROWING_MAPPING_MODELS
+        held_open = []
         for key, entry in desired.items():
             mapping = entry["mapping"]
             if mapping is None:
                 mapping = _mapping_entries_by_index(model).get(key)
+                if mapping is None and growing and entry["locations"]:
+                    held_open += _recreate_empty_zones_before(
+                        radio, model, key, requested_by_index,
+                        entry["locations"][0],
+                    )
+                    mapping = _mapping_entries_by_index(model).get(key)
                 if mapping is None:
                     raise RuntimeError(
                         "Bank %s is no longer available; reopen the radio "
@@ -3937,7 +4000,11 @@ def apply_mapping_payload(radio, requested_models, active_locations):
                             % (name, limit)
                         ) from exc
 
-        growing = type(model).__name__ in GROWING_MAPPING_MODELS
+        for mapping, location in held_open:
+            model.remove_memory_from_mapping(
+                radio.get_memory(location), mapping
+            )
+
         for key, entry in desired.items():
             mapping = entry["mapping"]
             if growing and not entry["locations"]:

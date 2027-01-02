@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/saveTabSession
 language: dart
 ---
@@ -23,7 +23,7 @@ Future_saveTabSession_saveTabSession
 ```
 
 ## Source
-Lines 2427–2427 in `main.dart`
+Lines 2428–2428 in `main.dart`
 
 ## Relationships
 

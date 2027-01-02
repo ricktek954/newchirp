@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/commit
 language: dart
 ---
@@ -30,7 +30,7 @@ void_commit({int move = 0, bool blur = false})
 Sends the text to the table; keeps the box open if it was rejected.
 
 ## Source
-Lines 14586–14586 in `main.dart`
+Lines 14592–14592 in `main.dart`
 
 ## Relationships
 

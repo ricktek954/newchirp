@@ -107,5 +107,9 @@ the designated start-up zone, DTMF, 2-tone, 5-tone and MDC1200 data.
 - Static: complete session, page map, channel codec and settings map.
 - Offline: simulated radio with shuffled pages, 64 and 128-byte blocks, locks,
   wrong identity, missing pages and a refused block.
-- Physical: one radio identified itself and its page list was read (UID 1905);
-  no complete NewChirp read or write yet.
+- Physical: one radio (mailbox UIDs 1997, 1998) was read in full with macOS
+  1.0.115 and the owner says it writes back; no test yet of a changed channel
+  read back after a power cycle.
+- Channels 100-102, 200-202, ... 600-602 on that radio are stored in the
+  radio: KSUN's own file of it holds the same records, without names. They are
+  not added by NewChirp.

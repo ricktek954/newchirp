@@ -283,6 +283,93 @@ class UploadHandshakeTest(unittest.TestCase):
             ],
         )
 
+    def test_dm32uv_zone_after_an_emptied_zone_is_written(self):
+        # Mailbox UID 1993: clearing unused slots emptied the last two zones
+        # and the radio dropped both. The write kept the first of them empty
+        # and put channels in the second: "Bank 3 is no longer available".
+        radio = self.directory.get_radio_by_image(str(DM32UV_IMAGE))
+        models = bridge.mapping_payload(radio)
+        third = models[0]["mappings"][2]
+        third["name"] = "Third"
+        third["channelLocations"] = [13]
+        models = bridge.apply_mapping_payload(
+            radio, [models[0]], self._dm32uv_active(radio))
+        self.assertEqual(radio._zone_count(), 3)
+
+        memory = radio.get_memory(13)
+        memory.number = 20
+        radio.set_memory(memory)
+        for location in (10, 11, 12, 13):
+            bridge.erase_memory_with_extras(radio, location)
+        for location in range(10, 20):
+            bridge.erase_memory_with_extras(radio, location)
+        active = self._dm32uv_active(radio)
+        zones = models[0]["mappings"]
+        zones[0]["channelLocations"] = [
+            n for n in zones[0]["channelLocations"] if n in active]
+        zones[1]["channelLocations"] = []
+        zones[2]["channelLocations"] = [20]
+        radio._memobj.zone_hdr.count = 1
+        radio._forget()
+
+        updated = bridge.apply_mapping_payload(radio, [models[0]], active)
+
+        self.assertEqual(
+            [(entry["index"], entry["name"], entry["channelLocations"])
+             for entry in updated[0]["mappings"][1:]],
+            [("2", "Digital", []), ("3", "Third", [20]),
+             ("4", "New zone", [])],
+        )
+
+    def test_broken_pipe_points_at_the_usb_cable(self):
+        message = bridge.bridge_error_message(
+            BrokenPipeError(32, "Broken pipe"), "download",
+            "Quansheng_UV-K5", "/dev/ttyUSB4")
+        self.assertIn("/dev/ttyUSB4", message)
+        self.assertIn("USB programming cable stopped", message)
+
+    def test_newer_f4hwn_is_not_sent_to_a_profile_that_refuses_it(self):
+        # Mailbox UID 1976: F4HWN 8.0.0 was told to use the 6.3 profile.
+        for version, expected in (("8.0.0", "not this version"),
+                                  ("7.0.0", "Quansheng UV-K1 (F4HWN 6.3)")):
+            with mock.patch.object(
+                bridge.RADIO_TRACE, "format",
+                return_value="UV-K5 hello | firmware=F4HWN v%s | x" % version,
+            ):
+                message = bridge.bridge_error_message(
+                    Exception("Firmware version is not supported by this "
+                              "driver"), "download", "Quansheng_UV-K1")
+            self.assertIn(expected, message)
+            self.assertNotIn("next NewChirp release", message)
+
+    def test_ha1g_keeps_a_channel_in_two_zones(self):
+        # Mailbox UID 1973: a read had channels 66 and 67 in three zones.
+        for name in ("Retevis_HA1G.img", "Retevis_HA2.img"):
+            radio = self.directory.get_radio_by_image(
+                str(SOURCE / "tests/images" / name))
+            models = bridge.mapping_payload(radio)
+            self.assertTrue(models[0]["multiple"], name)
+            first, second = models[0]["mappings"][:2]
+            # The HA1G sample lists a channel 0 in its banks; the bridge
+            # would refuse to place it, so leave it as it is.
+            location = next(n for n in first["channelLocations"] if n)
+            if location not in second["channelLocations"]:
+                second["channelLocations"].append(location)
+            second["name"] = "BOTH"
+            start, end = radio.get_features().memory_bounds
+            active = {n for n in range(start, end + 1)
+                      if not radio.get_memory(n).empty}
+            real = bridge.mapping_model_allows_multiple
+            self.assertTrue(real(radio.get_bank_model()), name)
+            if 0 in first["channelLocations"]:
+                continue
+            updated = bridge.apply_mapping_payload(
+                radio, [models[0]], active)
+            holders = [entry["index"] for entry in updated[0]["mappings"]
+                       if location in entry["channelLocations"]]
+            self.assertIn(first["index"], holders, name)
+            self.assertIn(second["index"], holders, name)
+
     def test_dm32uv_deleting_last_zones_channels_removes_the_zone(self):
         radio = self.directory.get_radio_by_image(str(DM32UV_IMAGE))
         models = bridge.mapping_payload(radio)
@@ -596,7 +683,7 @@ class UploadHandshakeTest(unittest.TestCase):
                 if other not in mapping["channelLocations"]:
                     mapping["channelLocations"].append(other)
             with self.assertRaisesRegex(
-                RuntimeError, "Channel %i can be in only one" % other
+                RuntimeError, "Channel %i is in more than one" % other
             ):
                 bridge.apply_mapping_payload(
                     radio, [models[0]], active | {other}

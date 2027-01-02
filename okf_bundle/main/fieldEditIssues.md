@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/fieldEditIssues
 language: dart
 ---
@@ -33,7 +33,7 @@ Everything the channel editors check before saving [channel]: the
 radio's limits plus the Midland and GM-32 rules their editors enforce.
 
 ## Source
-Lines 953–953 in `main.dart`
+Lines 954–954 in `main.dart`
 
 ## Relationships
 

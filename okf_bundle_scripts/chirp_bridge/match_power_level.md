@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T10:06:49Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: chirp_bridge/match_power_level
 language: python
 ---
@@ -44,7 +44,7 @@ CSV with watts left every new channel at the driver's default Low
 | `text` | `—` | `—` |
 
 ## Source
-Lines 2309–2352 in `chirp_bridge.py`
+Lines 2329–2372 in `chirp_bridge.py`
 
 ## Relationships
 

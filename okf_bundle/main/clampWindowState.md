@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/clampWindowState
 language: dart
 ---
@@ -31,7 +31,7 @@ Keeps a saved window position on a display that still exists (screens may
 have been unplugged since the last run).
 
 ## Source
-Lines 245–245 in `main.dart`
+Lines 246–246 in `main.dart`
 
 ## Relationships
 

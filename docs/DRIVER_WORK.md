@@ -23,6 +23,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-4e88 bug | pending_validation | normal:** Web Programmer reads but cannot reopen the radio to write
   The radio restarts when a session ends, so the browser's HIDDevice is dead and open() fails before the write or before the read-back. Separately, a deleted channel's leftover bytes caused a false read-back mismatch.
   Source: `email` mailbox UID 1798
+- **#w-20270102-81e4 bug | pending_validation | high:** GMRS radio with equal VHF/UHF limits refused on write
+  462.55-467.725 MHz in both bands failed the blank-image check. Each pair is now checked on its own, desktop and web. Owner's file passes offline.
+  Source: `email` mailbox UID 1971
 - **#w-20261223-cf1f enhancement | pending_validation | normal:** AR-8118 radio settings page
   Owner asked for a settings tab like the UV-5R's (UID 1655). Driver exposes channels only (has_settings False); settings live at 0xB000+ per docs/ABBREE_AR8118_PROTOCOL.md
   Source: `email` mailbox:UID-1655
@@ -300,6 +303,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261228-9d1c bug | awaiting_user | normal:** macOS 1.0.56, firmware DM36.NRFB.01.020: read stops on a short block at 010000
   Block 80 returned 4063 of 4102 bytes after 5 s; the rest of the read was clean. 1.0.56 predates the block retry (1.0.78) and the clearer handling (1.0.98).
   Source: `email` mailbox:1862
+- **#w-20270102-7acc bug | pending_validation | normal:** Bank 3 is no longer available when an earlier zone is left empty
+  Clearing unused slots empties zones 2 and 3 and the radio drops both; zone 3 then cannot be made while zone 2 stays empty. The bridge now recreates the empty zones first (also WaveX and OpenDMR). Reproduced with the owner's file.
+  Source: `email` mailbox UID 1993
 - **#24 maintenance | experimental | normal:** Current driver status
   Transport: CHIRP DM-32UV serial protocol, 115200 8N1 + DTR/RTS. Read: Stock CHIRP driver; receive-only airband accepted. Write: Stock CHIRP driver. Settings: Stock CHIRP driver. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:48
@@ -1150,6 +1156,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `mail` mailbox UID 1562
 - **#w-20261221-74ca bug | fix_committed | normal:** New channel defaults to FM on NFM-only radios (IC-41S) and is flagged until NFM is picked
   Source: `email` mailbox:UID 1624
+- **#w-20270102-44b4 bug | pending_validation | normal:** Missing app file error after an update replaced a running NewChirp
+  UID 2002 missing driver, UID 1976 missing PDF. Exact sequence not proven. Now says to quit, reopen or reinstall.
+  Source: `email` mailbox UIDs 1976, 2002
 - **#w-20261120-393e enhancement | fix_committed | normal:** Collapsible Channel Library summary cards
   UV-32 owner asked to collapse the Channels / Scan enabled / Needs attention cards to see more channels.
   Source: `email` INBOX:834
@@ -1704,6 +1713,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261228-ba8e bug | fix_committed | normal:** F4HWN profile points stock 7.00.x firmware to the UV-K1 model
   Radio reports 7.00.16. Stock UV-K1 accepts only 7.03.x; stock UV-K5 accepts 7.00.x. The hint should name the UV-K5 for firmware it accepts.
   Source: `email` mailbox:1882
+- **#w-20270102-e7ad bug | pending_validation | normal:** Linux read ends with [Errno 32] Broken pipe
+  USB adapter stopped taking requests. Now explained as a cable/USB port problem; cause on this computer not confirmed.
+  Source: `email` mailbox UID 1983
 
 ### UV-K5 (egzumer)
 
@@ -1797,6 +1809,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#43 maintenance | experimental | normal:** Current driver status
   Transport: OEM clone serial, 115200 8N1. Read: 80 channels + settings. Write: Disabled pending hardware validation. Settings: Basic radio settings. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:67
+
+### DB40-G
+
+- **#w-20270102-a203 bug | pending_validation | normal:** Channel with a stored tone of 0 cannot be decoded
+  Channel 36: rxtone FFFF, txtone 0000. Zero now means no tone. Owner's file decodes offline.
+  Source: `email` mailbox UID 1974
 
 ### GA-510
 
@@ -2009,6 +2027,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261224-bc02 bug | awaiting_user | normal:** 4th radio: no answer to the write handshake
   Same image written to three HA1G radios (firmware v01.01.14.002); the fourth never answered the 15 handshake tries, so nothing was written. Cable seating / radio state suspected.
   Source: `email` INBOX:1699
+- **#w-20270102-d446 bug | pending_validation | normal:** Channel 68 can be in only one banks
+  The radio keeps a channel list per zone; the owner's read had channels 66 and 67 in three. HA1G and HA2 now allow it. Reproduced with the owner's file.
+  Source: `email` mailbox UID 1973
 
 ### MA1
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/stopInlineEdit
 language: dart
 ---
@@ -30,7 +30,7 @@ void_stopInlineEdit()
 Ends the cell edit and gives focus back to the table.
 
 ## Source
-Lines 13244–13244 in `main.dart`
+Lines 13250–13250 in `main.dart`
 
 ## Relationships
 

@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/toneModeChoices
 language: dart
 ---
@@ -30,7 +30,7 @@ Map_toneModeChoices_toneModeChoices
 Tone modes the radio allows (shared by the editor and the row menu).
 
 ## Source
-Lines 14380–14383 in `main.dart`
+Lines 14386–14389 in `main.dart`
 
 ## Relationships
 

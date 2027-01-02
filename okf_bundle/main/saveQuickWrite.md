@@ -9,7 +9,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/saveQuickWrite
 language: dart
 ---
@@ -23,7 +23,7 @@ Future_saveQuickWrite_saveQuickWrite
 ```
 
 ## Source
-Lines 3830–3830 in `main.dart`
+Lines 3836–3836 in `main.dart`
 
 ## Relationships
 

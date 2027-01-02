@@ -34,6 +34,7 @@ import 'services/column_layout_store.dart';
 import 'services/diagnostic_log.dart';
 import 'services/file_save_warning_store.dart';
 import 'services/quick_write_store.dart';
+import 'services/missing_app_file.dart';
 import 'services/local_file_opener.dart';
 import 'services/radio_image_store.dart';
 import 'services/repeater_search_preferences_store.dart';
@@ -2812,6 +2813,11 @@ class _NewChirpHomeState extends State<NewChirpHome> {
   /// folder, or Linux serial-port permission (dialout group).
   String _friendlyActionError(Object error) {
     final message = error.toString();
+    final missing = missingAppFileMessage(
+      message,
+      resourcesPath: File(Platform.resolvedExecutable).parent.parent.path,
+    );
+    if (missing != null) return '$missing\n\n$message';
     if (Platform.isMacOS &&
         error is FileSystemException &&
         (error.osError?.errorCode == 1 ||

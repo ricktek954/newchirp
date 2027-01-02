@@ -10,7 +10,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T10:06:49Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: chirp_bridge/drop_skipped_from_mappings
 language: python
 ---
@@ -46,7 +46,7 @@ A slot that still holds an older channel keeps its place.
 | `skipped` | `—` | `—` |
 
 ## Source
-Lines 3709–3748 in `chirp_bridge.py`
+Lines 3762–3801 in `chirp_bridge.py`
 
 ## Relationships
 

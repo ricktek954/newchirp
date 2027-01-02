@@ -10,7 +10,7 @@ tags:
   - "module:main.dart"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-31T21:47:27Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: main/pasteColumnLabel
 language: dart
 ---
@@ -30,7 +30,7 @@ String_pasteColumnLabel(AppLocalizations l10n, String columnId)
 Name of a column a list can be pasted into, as the menu shows it.
 
 ## Source
-Lines 14488–14488 in `main.dart`
+Lines 14494–14494 in `main.dart`
 
 ## Relationships
 

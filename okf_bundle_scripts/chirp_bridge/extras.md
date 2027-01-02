@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T10:06:49Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: chirp_bridge/extras
 language: python
 ---
@@ -29,7 +29,7 @@ def _extras(self)
 | `self` | `—` | `—` |
 
 ## Source
-Lines 1748–1749 in `chirp_bridge.py`
+Lines 1768–1769 in `chirp_bridge.py`
 
 ## Relationships
 

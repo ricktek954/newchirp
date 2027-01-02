@@ -1,0 +1,15 @@
+{
+  "created_at": "2027-01-02 08:59:23",
+  "kind": "bug",
+  "manufacturer": "Radioddity",
+  "model": "DB40-G",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox UID 1974",
+  "status": "pending_validation",
+  "summary": "Channel 36: rxtone FFFF, txtone 0000. Zero now means no tone. Owner's file decodes offline.",
+  "title": "Channel with a stored tone of 0 cannot be decoded",
+  "uid": "w-20270102-a203"
+}

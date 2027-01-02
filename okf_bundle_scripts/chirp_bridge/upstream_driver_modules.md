@@ -9,7 +9,7 @@ tags:
   - "module:chirp_bridge.py"
   - "git:branch:main"
   - "git:repo:newchirp"
-timestamp: "2026-12-28T10:06:49Z"
+timestamp: "2027-01-02T08:42:30Z"
 concept_id: chirp_bridge/upstream_driver_modules
 language: python
 ---
@@ -31,7 +31,7 @@ def _upstream_driver_modules(source, newchirp_driver_dir)
 | `newchirp_driver_dir` | `—` | `—` |
 
 ## Source
-Lines 1310–1320 in `chirp_bridge.py`
+Lines 1330–1340 in `chirp_bridge.py`
 
 ## Relationships
 
