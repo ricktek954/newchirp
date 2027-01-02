@@ -132,6 +132,8 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `forum:topic/118`
 - **2027-01-02** Quansheng UV-K1 / UV-K5 V3 (F4HWN 8.0) (#w-20261228-3e45, enhancement, open): Told an F4HWN 8.0.0 owner it is not supported yet and is on the requested list
   Ref: `mail:179888238025.67037.1751117762941510583@newchirp.net`
+- **2027-01-02** TIDRADIO TD-BL-1 (#w-20261221-9c04, enhancement, awaiting_user): Told reporter (UIDs 1963, 1966) that iOS 1.0.29 shows UV-5R channels as 0-127 and that we will email when it is in the App Store
+  Ref: `mail:<179888590857.95422.18411280948062188648@newchirp.net>`
 
 ## Requested radios and features
 
