@@ -65,20 +65,13 @@ Then record the result on `w-20261225-79d2` and `w-20261223-3931`. Two people
 are waiting to hear: the owner in mailbox UID 1885 and forum topic 111. Draft
 those replies, but send them only after Rick approves.
 
-## 2. Next Windows version: 1.0.116 (Rick asked for it 2026-12-31)
+## 2. Next Windows version: 1.0.117 (when Rick asks)
 
-Windows 1.0.115 is live (checked 2026-12-31), but its release record was not in
-Git when the Mac wrote this; if this machine has it uncommitted, push it. The
-version in `pubspec.yaml` and `lib/main.dart` is already 1.0.116, so it needs no
-bump. Follow "Release artifact requirements" in `AGENTS.md`. New since 1.0.115:
-
-- Paste list into: right-click a Name, RX frequency or Offset cell to paste a
-  copied list down the column, with a preview first (`w-20261231-c421`). Check
-  it by hand with text copied from Notepad and from Excel.
-- The update window has Cancel, a slow-download notice and resume
-  (`w-20261231-ad50`). Windows still installs updates by hand while the
-  installer is unsigned, so this window may not appear there.
-- CHIRP module loading, only if item 1 is finished. Do not hold 1.0.116 for it.
+Windows 1.0.116 is live (checked 2027-01-02). The version in `pubspec.yaml` and
+`lib/main.dart` is already 1.0.117, so it needs no bump. Follow "Release
+artifact requirements" in `AGENTS.md`. New since 1.0.116, all shared code: see
+the macOS `1.0.117` entry in `docs/PROJECT_STATE.md`. CHIRP module loading goes
+in only if item 1 is finished; do not hold the release for it.
 
 After publishing, run the live-version check and look at the download cards.
 René (D500) and the KG-Q10G and IC-92AD owners were told the desktop app would

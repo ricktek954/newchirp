@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox UID 1993",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "Clearing unused slots empties zones 2 and 3 and the radio drops both; zone 3 then cannot be made while zone 2 stays empty. The bridge now recreates the empty zones first (also WaveX and OpenDMR). Reproduced with the owner's file.",
   "title": "Bank 3 is no longer available when an earlier zone is left empty",
   "uid": "w-20270102-7acc"

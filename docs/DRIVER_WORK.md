@@ -23,7 +23,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-4e88 bug | pending_validation | normal:** Web Programmer reads but cannot reopen the radio to write
   The radio restarts when a session ends, so the browser's HIDDevice is dead and open() fails before the write or before the read-back. Separately, a deleted channel's leftover bytes caused a false read-back mismatch.
   Source: `email` mailbox UID 1798
-- **#w-20270102-81e4 bug | fix_committed | high:** GMRS radio with equal VHF/UHF limits refused on write
+- **#w-20270102-81e4 bug | released | high:** GMRS radio with equal VHF/UHF limits refused on write
   462.55-467.725 MHz in both bands failed the blank-image check. Each pair is now checked on its own, desktop and web. Owner's file passes offline.
   Source: `email` mailbox UID 1971
 - **#w-20261223-cf1f enhancement | pending_validation | normal:** AR-8118 radio settings page
@@ -303,7 +303,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261228-9d1c bug | awaiting_user | normal:** macOS 1.0.56, firmware DM36.NRFB.01.020: read stops on a short block at 010000
   Block 80 returned 4063 of 4102 bytes after 5 s; the rest of the read was clean. 1.0.56 predates the block retry (1.0.78) and the clearer handling (1.0.98).
   Source: `email` mailbox:1862
-- **#w-20270102-7acc bug | fix_committed | normal:** Bank 3 is no longer available when an earlier zone is left empty
+- **#w-20270102-7acc bug | released | normal:** Bank 3 is no longer available when an earlier zone is left empty
   Clearing unused slots empties zones 2 and 3 and the radio drops both; zone 3 then cannot be made while zone 2 stays empty. The bridge now recreates the empty zones first (also WaveX and OpenDMR). Reproduced with the owner's file.
   Source: `email` mailbox UID 1993
 - **#24 maintenance | experimental | normal:** Current driver status
@@ -538,7 +538,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261227-2414 bug | released | normal:** Zones missing after saving to a file and reopening it (desktop Save writes CSV only)
   Owner read the radio, added a zone and wrote it successfully; the saved file had no zones when reopened. Save writes CHIRP CSV, which has no field for banks or zones, and desktop had no way to save the .img. Affects every radio with banks/zones.
   Source: `forum` forum:open-uv5r-mini-thread 2026-12-27
-- **#w-20270101-32a0 bug | fix_committed | high:** Open FW profile accepted a stock UV-5R Mini
+- **#w-20270101-32a0 bug | released | high:** Open FW profile accepted a stock UV-5R Mini
   A stock NRF V0.27 radio answers M with 5RMINI  +L like the replacement firmware, so the profile would have written its zone sector to a stock radio.
   Source: `maintainer` 
 - **#w-20261224-6b61 new_driver | released | normal:** Baofeng UV-5R Mini on Open UV-5R Mini firmware (channels + MMZ1 zones)
@@ -1162,7 +1162,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Source: `mail` mailbox UID 1562
 - **#w-20261221-74ca bug | fix_committed | normal:** New channel defaults to FM on NFM-only radios (IC-41S) and is flagged until NFM is picked
   Source: `email` mailbox:UID 1624
-- **#w-20270102-44b4 bug | fix_committed | normal:** Missing app file error after an update replaced a running NewChirp
+- **#w-20270102-44b4 bug | released | normal:** Missing app file error after an update replaced a running NewChirp
   UID 2002 missing driver, UID 1976 missing PDF. Exact sequence not proven. Now says to quit, reopen or reinstall.
   Source: `email` mailbox UIDs 1976, 2002
 - **#w-20261120-393e enhancement | fix_committed | normal:** Collapsible Channel Library summary cards
@@ -1719,7 +1719,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261228-ba8e bug | fix_committed | normal:** F4HWN profile points stock 7.00.x firmware to the UV-K1 model
   Radio reports 7.00.16. Stock UV-K1 accepts only 7.03.x; stock UV-K5 accepts 7.00.x. The hint should name the UV-K5 for firmware it accepts.
   Source: `email` mailbox:1882
-- **#w-20270102-e7ad bug | fix_committed | normal:** Linux read ends with [Errno 32] Broken pipe
+- **#w-20270102-e7ad bug | released | normal:** Linux read ends with [Errno 32] Broken pipe
   USB adapter stopped taking requests. Now explained as a cable/USB port problem; cause on this computer not confirmed.
   Source: `email` mailbox UID 1983
 
@@ -1818,7 +1818,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### DB40-G
 
-- **#w-20270102-a203 bug | fix_committed | normal:** Channel with a stored tone of 0 cannot be decoded
+- **#w-20270102-a203 bug | released | normal:** Channel with a stored tone of 0 cannot be decoded
   Channel 36: rxtone FFFF, txtone 0000. Zero now means no tone. Owner's file decodes offline.
   Source: `email` mailbox UID 1974
 
@@ -2033,7 +2033,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261224-bc02 bug | awaiting_user | normal:** 4th radio: no answer to the write handshake
   Same image written to three HA1G radios (firmware v01.01.14.002); the fourth never answered the 15 handshake tries, so nothing was written. Cable seating / radio state suspected.
   Source: `email` INBOX:1699
-- **#w-20270102-d446 bug | fix_committed | normal:** Channel 68 can be in only one banks
+- **#w-20270102-d446 bug | released | normal:** Channel 68 can be in only one banks
   The radio keeps a channel list per zone; the owner's read had channels 66 and 67 in three. HA1G and HA2 now allow it. Reproduced with the owner's file.
   Source: `email` mailbox UID 1973
 

@@ -971,6 +971,15 @@
         "services/local_file_opener"
       ]
     },
+    "services/missing_app_file.dart": {
+      "path": "services/missing_app_file.dart",
+      "mtime_ns": 1798879350914189894,
+      "hash": "2dc549e2a45a6d0cfeab2b4b13e2f478140293a30a5cd98534f7d816739f9e31",
+      "concept_ids": [
+        "services/missing_app_file/missingAppFileMessage",
+        "services/missing_app_file"
+      ]
+    },
     "services/module_sandbox.dart": {
       "path": "services/module_sandbox.dart",
       "mtime_ns": 1798051960693050798,
@@ -1421,8 +1430,8 @@
     },
     "main.dart": {
       "path": "main.dart",
-      "mtime_ns": 1798879350997542770,
-      "hash": "208cdfd92d7355cfc033541de9913acd3319b5722161070bd7a2afbb6372fdfd",
+      "mtime_ns": 1798881256815304712,
+      "hash": "3a2f94ad560f1361e59d4ad09dd37d03f7094980b6337a7d2414a663c3b9b99a",
       "concept_ids": [
         "main",
         "main/WindowCloseListener",
@@ -1748,15 +1757,6 @@
         "main/handleFocusChange",
         "main/commit",
         "main/replaceText"
-      ]
-    },
-    "services/missing_app_file.dart": {
-      "path": "services/missing_app_file.dart",
-      "mtime_ns": 1798879350914189894,
-      "hash": "2dc549e2a45a6d0cfeab2b4b13e2f478140293a30a5cd98534f7d816739f9e31",
-      "concept_ids": [
-        "services/missing_app_file",
-        "services/missing_app_file/missingAppFileMessage"
       ]
     }
   },
@@ -13602,5 +13602,5 @@
       "enriched": false
     }
   },
-  "generated_at": "2027-01-02T08:42:35Z"
+  "generated_at": "2027-01-02T09:14:19Z"
 }

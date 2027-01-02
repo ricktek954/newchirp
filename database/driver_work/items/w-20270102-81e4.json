@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox UID 1971",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "462.55-467.725 MHz in both bands failed the blank-image check. Each pair is now checked on its own, desktop and web. Owner's file passes offline.",
   "title": "GMRS radio with equal VHF/UHF limits refused on write",
   "uid": "w-20270102-81e4"

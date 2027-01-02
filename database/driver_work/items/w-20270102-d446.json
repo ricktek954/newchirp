@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox UID 1973",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "The radio keeps a channel list per zone; the owner's read had channels 66 and 67 in three. HA1G and HA2 now allow it. Reproduced with the owner's file.",
   "title": "Channel 68 can be in only one banks",
   "uid": "w-20270102-d446"

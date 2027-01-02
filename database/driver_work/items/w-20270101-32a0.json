@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "maintainer",
   "source_ref": "",
-  "status": "fix_committed",
+  "status": "released",
   "summary": "A stock NRF V0.27 radio answers M with 5RMINI  +L like the replacement firmware, so the profile would have written its zone sector to a stock radio.",
   "title": "Open FW profile accepted a stock UV-5R Mini",
   "uid": "w-20270101-32a0"

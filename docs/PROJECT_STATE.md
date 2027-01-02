@@ -1,6 +1,6 @@
 # NewChirp Project State
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 This is the short operational handoff for restarting work with no conversation
 history. `README.md` and `AGENTS.md` remain authoritative for build rules and
@@ -8,11 +8,12 @@ release requirements.
 
 ## Resume here
 
-- 2027-01-01, on `main`, not released or deployed: experimental Baofeng UV-5R
+- 2027-01-01, in macOS 1.0.117, not in Windows or Linux (both 1.0.116) or on
+  the Web Programmer: experimental Baofeng UV-5R
   Mini (WaveX) driver and Web Programmer profile (`w-20270101-8613`), tested
   against WaveX 1.0.7's compiled cable code only. The UV-5R Mini (Open FW)
   profile no longer accepts a stock radio (`w-20270101-32a0`); versions up to
-  1.0.116 and the live Web Programmer still do. Before release, run one Open
+  1.0.116 and the live Web Programmer still do. Still to do: run one Open
   FW read and write on a radio with Open UV-5R Mini: the new checks have only
   run on a stock one. Rick's radio is NRF V0.27; WaveX 1.0.7 is NRFB V0.05
   only, so never flash WaveX on it.
@@ -29,7 +30,7 @@ release requirements.
   (`w-20261228-b4f4`), Wouxun KG-Q10G hardware-confirmed and out of
   Experimental (`w-20261227-2fdc`), factory 7.00.x Quansheng firmware pointed
   to the UV-K5 model (`w-20261228-ba8e`), plus the IC-V3500, UV125D and D500
-  work before it. The next macOS version is 1.0.117, only when Rick asks.
+  work before it. The next macOS version is 1.0.118, only when Rick asks.
 - Linux `1.0.107` is live from source commit `b95275c52` (before the later
   sidebar website-link change). Since `1.0.106`, it adds the experimental
   Icom IC-705 CI-V driver sharing the IC-7110 record, simulator-tested only
@@ -895,6 +896,23 @@ release requirements.
   `adf144ec0da2a6449f84d4bf977776eb15af74fd9c4e7dea995827546a6cf841`,
   `23f29ddc336d6c9d31587eb733cf647054329b9eab8bfda38e1c37620706bc56`,
   and `3b75ff67b4f63aef26a80c2b2f4cb12e4e09051e08d29f381684cfdd22d04738`.
+- macOS `1.0.117` is uploaded from source commit `fbf25d0af` as a universal,
+  signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
+  reports it. Since 1.0.116: AR-8118 band limits (`w-20270102-81e4`), DB40-G
+  tone 0 (`w-20270102-a203`), DM-32UV zones past an empty one
+  (`w-20270102-7acc`), HA1G channels in several zones (`w-20270102-d446`), the
+  CPS write order for UV-9R Pro V2 (`w-20261227-d0af`, static analysis),
+  clearer missing-file and broken-pipe messages (`w-20270102-44b4`,
+  `w-20270102-e7ad`), experimental UV-5R Mini (WaveX) (`w-20270101-8613`), and
+  the UV-5R Mini (Open FW) profile refuses a stock radio (`w-20270101-32a0`).
+  None of it is confirmed on an owner's radio, and the Open FW read and write
+  on a radio with that firmware was not run before release. Verification:
+  analyzer clean; 346 Flutter tests and all 135 Python test files passed (run
+  per file); embedded `1.0.117` / `117`; `check_bundle_drivers.py -B` ok on
+  arm64 and x64 (111 NewChirp IDs, 77 vendors, 699 models); Gatekeeper accepted
+  the DMG and app; notarization `afce3fce-2f63-4060-b4e3-28f81e45a07d`; local,
+  server and public SHA-256
+  `0fd22dacd2474251d1b8de22dd41275c0c1f2c0f0c7ebb45c9d536c69c34204a`.
 - macOS `1.0.116` is uploaded from source commit `e65a04cfc` as a universal,
   signed, notarized and stapled DMG; `/api/releases/latest?platform=macos`
   reports it. Since 1.0.115: Paste list into (`w-20261231-c421`, tried by Rick
@@ -3520,8 +3538,8 @@ Session tools:
 - Linux `1.0.69` artifact source commit: `5dd9aa67`
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
-- Checked-out source version: `1.0.116+116` (macOS `1.0.116`; Windows
-  `1.0.115`; Linux `1.0.115`)
+- Checked-out source version: `1.0.117+117` (macOS `1.0.117`; Windows
+  `1.0.116`; Linux `1.0.116`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -3535,9 +3553,9 @@ Latest public artifacts reported by
 
 | Platform | Version |
 |---|---:|
-| macOS | 1.0.116 |
-| Windows | 1.0.115 |
-| Linux | 1.0.115 |
+| macOS | 1.0.117 |
+| Windows | 1.0.116 |
+| Linux | 1.0.116 |
 
 Windows `1.0.107` artifact:
 
