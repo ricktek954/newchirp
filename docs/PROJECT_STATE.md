@@ -8,12 +8,12 @@ release requirements.
 
 ## Resume here
 
-- 2027-01-01, in macOS 1.0.117, not in Windows or Linux (both 1.0.116) or on
-  the Web Programmer: experimental Baofeng UV-5R
+- 2027-01-01, in macOS 1.0.117 and on the Web Programmer, not in Windows or
+  Linux (both 1.0.116): experimental Baofeng UV-5R
   Mini (WaveX) driver and Web Programmer profile (`w-20270101-8613`), tested
   against WaveX 1.0.7's compiled cable code only. The UV-5R Mini (Open FW)
-  profile no longer accepts a stock radio (`w-20270101-32a0`); versions up to
-  1.0.116 and the live Web Programmer still do. Still to do: run one Open
+  profile no longer accepts a stock radio (`w-20270101-32a0`); desktop versions
+  up to 1.0.116 still do. Still to do: run one Open
   FW read and write on a radio with Open UV-5R Mini: the new checks have only
   run on a stock one. Rick's radio is NRF V0.27; WaveX 1.0.7 is NRFB V0.05
   only, so never flash WaveX on it.
