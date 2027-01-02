@@ -8,12 +8,16 @@ release requirements.
 
 ## Resume here
 
+- 2027-01-02: 1.0.117 is live on Windows, Linux and macOS. Windows and Linux
+  were uploaded before Shift-click in the zone editor was pushed, so no live
+  version has it. The Linux package was checked against the source; the Windows
+  installer was not unpacked. Both machines still owe their release record
+  (source commit, hashes, tests).
 - 2027-01-02, on `main`, after macOS 1.0.117: Shift-click selects a range of
   channels in the zone editor (`w-20270102-0a7e`, forum topic 118). Automated
-  tests only. Any Windows or Linux 1.0.117 built from `main` includes it; the
-  Mac gets it in 1.0.118. Tell the requester once it ships.
-- 2027-01-01, in macOS 1.0.117 and on the Web Programmer, not in Windows or
-  Linux (both 1.0.116): experimental Baofeng UV-5R
+  tests only. In no released version; ships in 1.0.118. Tell the requester
+  once it does.
+- 2027-01-01, in desktop 1.0.117 and on the Web Programmer: experimental Baofeng UV-5R
   Mini (WaveX) driver and Web Programmer profile (`w-20270101-8613`), tested
   against WaveX 1.0.7's compiled cable code only. The UV-5R Mini (Open FW)
   profile no longer accepts a stock radio (`w-20270101-32a0`); desktop versions
@@ -3543,7 +3547,7 @@ Session tools:
 - Linux `1.0.68` artifact source commit: `360773be`
 - Open pull requests: none
 - Checked-out source version: `1.0.117+117` (macOS `1.0.117`; Windows
-  `1.0.116`; Linux `1.0.116`)
+  `1.0.117`; Linux `1.0.117`)
 - macOS builds are pinned to CocoaPods with
   `flutter.config.enable-swift-package-manager: false`.
 - Intended untracked file: `tshirt - i chirp often.png`
@@ -3558,8 +3562,8 @@ Latest public artifacts reported by
 | Platform | Version |
 |---|---:|
 | macOS | 1.0.117 |
-| Windows | 1.0.116 |
-| Linux | 1.0.116 |
+| Windows | 1.0.117 |
+| Linux | 1.0.117 |
 
 Windows `1.0.107` artifact:
 

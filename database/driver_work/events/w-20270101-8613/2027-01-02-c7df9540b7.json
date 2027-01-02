@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 09:47:18",
+  "details": "",
+  "event_type": "release",
+  "external_ref": "website:api/releases/latest",
+  "item": "w-20270101-8613",
+  "occurred_at": "2027-01-02",
+  "summary": "1.0.117 live on Windows and Linux too; not confirmed on an owner's radio"
+}

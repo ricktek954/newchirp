@@ -65,15 +65,13 @@ Then record the result on `w-20261225-79d2` and `w-20261223-3931`. Two people
 are waiting to hear: the owner in mailbox UID 1885 and forum topic 111. Draft
 those replies, but send them only after Rick approves.
 
-## 2. Next Windows version: 1.0.117 (when Rick asks)
+## 2. Next Windows version: 1.0.118 (when Rick asks)
 
-Windows 1.0.116 is live (checked 2027-01-02). The version in `pubspec.yaml` and
-`lib/main.dart` is already 1.0.117, so it needs no bump. Follow "Release
-artifact requirements" in `AGENTS.md`. New since 1.0.116, all shared code: see
-the macOS `1.0.117` entry in `docs/PROJECT_STATE.md`. Also new, and not in
-macOS 1.0.117: Shift-click selects a range of channels in the zone editor
-(`w-20270102-0a7e`); try it by hand. CHIRP module loading goes
-in only if item 1 is finished; do not hold the release for it.
+Windows 1.0.117 is live (checked 2027-01-02), but its release record is not in
+Git; if this machine has it uncommitted, push it. The version must be bumped to
+1.0.118 in `pubspec.yaml` and `lib/main.dart`. New since 1.0.117: Shift-click
+selects a range of channels in the zone editor (`w-20270102-0a7e`); try it by
+hand. CHIRP module loading goes in only if item 1 is finished.
 
 After publishing, run the live-version check and look at the download cards.
 René (D500) and the KG-Q10G and IC-92AD owners were told the desktop app would
