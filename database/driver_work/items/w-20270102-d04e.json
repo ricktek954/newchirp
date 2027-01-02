@@ -1,0 +1,15 @@
+{
+  "created_at": "2027-01-02 09:35:02",
+  "kind": "bug",
+  "manufacturer": "Radtel",
+  "model": "RT-950 Pro (Ferrite)",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox UID 2008",
+  "status": "open",
+  "summary": "Owner opened a CSV and wrote without reading first. The message should say to read the radio first.",
+  "title": "Write without a read says 'changed on the radio since it was read'",
+  "uid": "w-20270102-d04e"
+}

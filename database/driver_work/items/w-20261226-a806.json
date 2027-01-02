@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "youtube",
   "source_ref": "",
-  "status": "experimental",
+  "status": "awaiting_user",
   "summary": "Asked about in a YouTube comment. Experimental channel and zone driver for WaveX 1.7/1.8, built from the WaveX 1.8 source; offline-tested only.",
   "title": "Baofeng DM-32UV (WaveX firmware)",
   "uid": "w-20261226-a806"

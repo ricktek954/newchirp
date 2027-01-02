@@ -124,6 +124,12 @@ close it with `--type promise_kept` (done, user told) or
   Ref: `mail:179854036141.37478.4345131353197349615@newchirp.net`
 - **2026-12-30** AnyTone AT-D890UV (#w-20261230-d2d7, new_driver, open): Told owner the AT-D890UV is not supported yet and is on the requested list
   Ref: `mail:179864704116.15853.10871663186323399381@newchirp.net`
+- **2027-01-02** Baofeng UV-5R Mini (MEGA firmware) (#w-20270102-3f27, enhancement, awaiting_user): Told reporter this is on the list; asked which frequencies and model
+  Ref: `mail:179888245507.67037.3113507163568485563@newchirp.net`
+- **2027-01-02** Hiroyasu IC-980Pro MAX (#w-20270102-0588, new_driver, awaiting_user): Told owner the MAX is on the requested list; asked for its programming software
+  Ref: `mail:179888241304.67037.5720085556006019716@newchirp.net`
+- **2027-01-02** Quansheng UV-K1 / UV-K5 V3 (F4HWN 8.0) (#w-20261228-3e45, enhancement, open): Told an F4HWN 8.0.0 owner it is not supported yet and is on the requested list
+  Ref: `mail:179888238025.67037.1751117762941510583@newchirp.net`
 
 ## Requested radios and features
 
@@ -132,6 +138,7 @@ close it with `--type promise_kept` (done, user told) or
 - Abbree AR8118 (#w-20261223-cf1f, pending_validation, normal): AR-8118 radio settings page
 - Baofeng BF-F8HP-PRO (#w-20261216-d04a, fix_committed, normal): Import RadioReference.com frequency CSV
 - Baofeng TP-5 (#w-20261229-1c41, awaiting_user, normal): List the TP-5 as a UV-5R variant
+- Baofeng UV-5R Mini (MEGA firmware) (#w-20270102-3f27, awaiting_user, normal): Allow receive frequencies outside the stock range on MEGA firmware
 - BTECH UV-PRO (#w-20261214-36a3, open, low): Edit channel-group names; read/write every group in one operation
 - BTECH UV-PRO (#w-20261217-7026, open, normal): Copy channels from Frequency Reference lists into a channel group
 - BTECH UV-PRO (#w-20261217-9a3f, fix_committed, normal): Show UV-PRO channels as 1-30 to match the BTECH app
@@ -163,6 +170,7 @@ close it with `--type promise_kept` (done, user told) or
 - NewChirp Desktop (#w-20261227-b8a6, fix_committed, normal): Visible link to newchirp.net in the apps
 - NewChirp Desktop (#w-20261229-58e8, open, normal): Drag several selected channels up or down together
 - NewChirp Desktop (#w-20261229-ab28, open, normal): Easier way to email radio files (Gmail blocks .img attachments)
+- NewChirp Desktop (#w-20270102-0a7e, open, normal): Zones: shift-click to select a range of channels
 - NewChirp Desktop app (#w-20261227-a6bc, open, normal): Hint when the port name suggests the wrong programming cable
 - NewChirp Linux arm64 (Raspberry Pi) (#w-20261209-5c8c, open, low): Linux arm64 build for Raspberry Pi OS (Trixie)
 - NewChirp Port detection (#w-20261228-660b, open, normal): Prefer USB-serial ports over COM ports named 'Communications Port'
@@ -196,13 +204,14 @@ close it with `--type promise_kept` (done, user told) or
 - Baofeng BF-888HD (#w-20261228-141f, awaiting_user, low): BF-888HD support request (digital radio)
 - Baofeng DM-32UV (N2UGS firmware) (#w-20261227-9d14, awaiting_user, low): N2UGS firmware support request
 - Baofeng DM-32UV (OpenDMR firmware) (#w-20261226-e0cd, experimental, normal): Baofeng DM-32UV (OpenDMR firmware)
-- Baofeng DM-32UV (WaveX firmware) (#w-20261226-a806, experimental, normal): Baofeng DM-32UV (WaveX firmware)
+- Baofeng DM-32UV (WaveX firmware) (#w-20261226-a806, awaiting_user, normal): Baofeng DM-32UV (WaveX firmware)
 - Baofeng K67 Pro (#68, experimental, high): CPS-derived read-only driver and Web Programmer profile
 - Baofeng UV-25 Plus (#w-20261218-7e5d, experimental, normal): UV-25 Plus read as UV-25: PROGRAMBFNORMALU answered 00
 - Baofeng UV-32 (WaveX firmware) (#w-20261217-1743, pending_validation, normal): Baofeng UV-32 (WaveX firmware)
 - Baofeng UV-5R Mini (WaveX firmware) (#w-20270101-8613, experimental, normal): UV-5R Mini WaveX Mini 1.0.7 profile
 - Hiroyasu CQ7373 (#w-20261217-92f0, fix_committed, normal): Hiroyasu CQ7373 support (possible USB HID/mass-storage protocol)
 - Hiroyasu IC-980Pro (#w-20261217-5d38, fix_committed, normal): Hiroyasu IC-980Pro (uses the Abbree AR-8118 software)
+- Hiroyasu IC-980Pro MAX (#w-20270102-0588, awaiting_user, normal): IC-980Pro MAX support request
 - Icom IC-705 (#w-20261227-f6cb, experimental, normal): Icom IC-705 support over CI-V
 - Icom IC-7110 (#w-20261226-4267, experimental, normal): Icom IC-7110 support over CI-V
 - Icom IC-F60V (#w-20261119-dada, awaiting_user, normal): IC-F60V commercial VHF handheld support

@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 09:35:01",
+  "details": "1.0.114 on Windows: libusb 'Operation not supported' opening 0483:DF11. Windows has another driver on the device. NewChirp needs WinUSB, and the message should say so.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 1982",
+  "item": "w-20270102-d620",
+  "occurred_at": "2027-01-02",
+  "summary": "Windows: USB DFU interface cannot be opened (WinUSB driver not bound)"
+}

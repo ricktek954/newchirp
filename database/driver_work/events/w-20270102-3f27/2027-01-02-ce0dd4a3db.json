@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 09:35:00",
+  "details": "NewChirp rejects frequencies the firmware can receive. Only for radios on that firmware, receive only.",
+  "event_type": "created",
+  "external_ref": "mailbox UID 2011",
+  "item": "w-20270102-3f27",
+  "occurred_at": "2027-01-02",
+  "summary": "Allow receive frequencies outside the stock range on MEGA firmware"
+}

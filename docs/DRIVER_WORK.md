@@ -327,7 +327,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### DM-32UV (WaveX firmware)
 
-- **#w-20261226-a806 new_driver | experimental | normal:** Baofeng DM-32UV (WaveX firmware)
+- **#w-20261226-a806 new_driver | awaiting_user | normal:** Baofeng DM-32UV (WaveX firmware)
   Asked about in a YouTube comment. Experimental channel and zone driver for WaveX 1.7/1.8, built from the WaveX 1.8 source; offline-tested only.
   Source: `youtube` 
 
@@ -529,6 +529,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261228-c14a bug | awaiting_user | normal:** One of two identical radios silent since a write
   PROGRAMCOLOR unanswered on COM6 on 1.0.99 and 1.0.113, after battery removal, resets and two cables; the owner's second radio worked.
   Source: `email` mailbox:1887
+
+### UV-5R Mini (MEGA firmware)
+
+- **#w-20270102-3f27 enhancement | awaiting_user | normal:** Allow receive frequencies outside the stock range on MEGA firmware
+  NewChirp rejects frequencies the firmware can receive. Only for radios on that firmware, receive only.
+  Source: `email` mailbox UID 2011
 
 ### UV-5R Mini (Open UV-5R Mini firmware)
 
@@ -742,6 +748,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 - **#w-20261217-5d38 new_driver | fix_committed | normal:** Hiroyasu IC-980Pro (uses the Abbree AR-8118 software)
   Source: `email` Sent:781
+
+### IC-980Pro MAX
+
+- **#w-20270102-0588 new_driver | awaiting_user | normal:** IC-980Pro MAX support request
+  Shows the same USB HID entry, but does not answer the AR-8118 program request. Owner says 100-600 MHz. Needs its CPS.
+  Source: `email` mailbox UID 1991
 
 ## Icom
 
@@ -1221,6 +1233,9 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#w-20261229-ab28 enhancement | open | normal:** Easier way to email radio files (Gmail blocks .img attachments)
   Owner had to rename the .img to .txt to attach it in Gmail
   Source: `email` mailbox:1896
+- **#w-20270102-0a7e enhancement | open | normal:** Zones: shift-click to select a range of channels
+  Forum topic 118 request. Not answered yet.
+  Source: `forum` mailbox UID 1995
 - **#w-20261217-9490 maintenance | open | normal:** Native C/C++ radio bridge without the Python runtime
   Source: `email` Sent:40
 
@@ -2005,6 +2020,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   Open-source RT-950 Pro firmware, PolyForm Noncommercial; programmed only by Ferrite Console over the cable; protocol spec in github.com/FerriteFW/docs. Channel layout differs from nicFW950.
   Source: `forum` topic86-post211
 
+### RT-950 Pro (Ferrite)
+
+- **#w-20270102-d04e bug | open | normal:** Write without a read says 'changed on the radio since it was read'
+  Owner opened a CSV and wrote without reading first. The message should say to read the radio first.
+  Source: `email` mailbox UID 2008
+
 ### RT-950 Pro, Bajeton BJ-9000 with nicFW950
 
 - **#w-20261120-0a9e bug | awaiting_user | normal:** Android Bluetooth read: no reply to nicFW950 block read
@@ -2288,6 +2309,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 - **#36 maintenance | experimental | normal:** Current driver status
   Transport: ST DfuSe USB 0483:DF11 + libusb. Read: 3000 channels + zones. Write: Yes, offline-tested. Settings: Hidden. Ledger status: Experimental.
   Source: `docs/DRIVER_STATUS.md` docs/DRIVER_STATUS.md:60
+
+### MD-UV390
+
+- **#w-20270102-d620 bug | awaiting_user | normal:** Windows: USB DFU interface cannot be opened (WinUSB driver not bound)
+  1.0.114 on Windows: libusb 'Operation not supported' opening 0483:DF11. Windows has another driver on the device. NewChirp needs WinUSB, and the message should say so.
+  Source: `email` mailbox UID 1982
 
 ### TH-350
 

@@ -1,0 +1,15 @@
+{
+  "created_at": "2027-01-02 09:35:01",
+  "kind": "bug",
+  "manufacturer": "TYT",
+  "model": "MD-UV390",
+  "occurred_at": null,
+  "priority": "normal",
+  "reporter": "",
+  "source": "email",
+  "source_ref": "mailbox UID 1982",
+  "status": "awaiting_user",
+  "summary": "1.0.114 on Windows: libusb 'Operation not supported' opening 0483:DF11. Windows has another driver on the device. NewChirp needs WinUSB, and the message should say so.",
+  "title": "Windows: USB DFU interface cannot be opened (WinUSB driver not bound)",
+  "uid": "w-20270102-d620"
+}
