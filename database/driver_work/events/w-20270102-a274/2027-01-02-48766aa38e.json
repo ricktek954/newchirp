@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 10:50:12",
+  "details": "CHIRP retevis_rt98 accepts AT-779V/U/W (W = 66-88 MHz) at 9600 baud and handles command echo. After the owner confirms, list AT-779 under AnyTone in the picker and on the website.",
+  "event_type": "created",
+  "external_ref": "mailbox:UID 2014",
+  "item": "w-20270102-a274",
+  "occurred_at": "2027-01-02",
+  "summary": "4 m AT-779 is only reachable as Retevis RT98; owner picked 779UV and the read failed"
+}

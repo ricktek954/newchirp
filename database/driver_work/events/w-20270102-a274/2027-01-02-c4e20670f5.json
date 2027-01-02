@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 10:50:12",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:UID 1979",
+  "item": "w-20270102-a274",
+  "occurred_at": "2027-01-02",
+  "summary": "Reports UID 1979/1980: 779UV profile (115200 baud) sent PROGRAM and read back 0x50, its own echo. Offline analysis only; RT98 profile not yet tried on an AT-779"
+}

@@ -140,6 +140,7 @@ close it with `--type promise_kept` (done, user told) or
 ### Features and enhancements
 
 - Abbree AR8118 (#w-20261223-cf1f, pending_validation, normal): AR-8118 radio settings page
+- AnyTone AT-779 (#w-20270102-a274, awaiting_user, normal): 4 m AT-779 is only reachable as Retevis RT98; owner picked 779UV and the read failed
 - Baofeng BF-F8HP-PRO (#w-20261216-d04a, fix_committed, normal): Import RadioReference.com frequency CSV
 - Baofeng TP-5 (#w-20261229-1c41, awaiting_user, normal): List the TP-5 as a UV-5R variant
 - Baofeng UV-5R Mini (MEGA firmware) (#w-20270102-3f27, awaiting_user, normal): Allow receive frequencies outside the stock range on MEGA firmware

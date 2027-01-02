@@ -84,6 +84,12 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
   1.0.97 Debian: caret noise + echoed PROGRAM, no QX 06 (1576); read stopped mid-way at block 0x3030 (1577); radio stuck in PC mode, echo only (1578). Trace mislabelled good 26-byte blocks (4 echo + 22) as incomplete.
   Source: `mail` mailbox UIDs 1576-1578
 
+### AT-779
+
+- **#w-20270102-a274 enhancement | awaiting_user | normal:** 4 m AT-779 is only reachable as Retevis RT98; owner picked 779UV and the read failed
+  CHIRP retevis_rt98 accepts AT-779V/U/W (W = 66-88 MHz) at 9600 baud and handles command echo. After the owner confirms, list AT-779 under AnyTone in the picker and on the website.
+  Source: `email` mailbox:UID 2014
+
 ### AT-779UV
 
 - **#w-20261221-ef99 new_driver | closed | normal:** AnyTone AT-779UV support (owner tried the 778UV profile; PROGRAM unanswered)
