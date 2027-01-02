@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 09:05:06",
+  "details": "",
+  "event_type": "analysis",
+  "external_ref": "mailbox:1966",
+  "item": "w-20261221-9c04",
+  "occurred_at": "2027-01-02",
+  "summary": "Correction: the mobile app reads and writes the same slots. It numbered UV-5R channels 1-128 while the radio shows 0-127, so every channel looked one off. Fixed in the mobile working tree (0-127), 95 tests pass; not committed, released or tested on a radio"
+}

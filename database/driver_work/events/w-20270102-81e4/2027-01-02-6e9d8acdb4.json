@@ -1,0 +1,9 @@
+{
+  "created_at": "2027-01-02 09:04:59",
+  "details": "",
+  "event_type": "fix",
+  "external_ref": "desktop:65bf4daf2",
+  "item": "w-20270102-81e4",
+  "occurred_at": "2027-01-02",
+  "summary": "Committed and pushed; not in a desktop build yet, not tested on a radio"
+}

@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox UID 1983",
-  "status": "pending_validation",
+  "status": "fix_committed",
   "summary": "USB adapter stopped taking requests. Now explained as a cable/USB port problem; cause on this computer not confirmed.",
   "title": "Linux read ends with [Errno 32] Broken pipe",
   "uid": "w-20270102-e7ad"
