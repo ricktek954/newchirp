@@ -8,7 +8,7 @@
   "reporter": "",
   "source": "email",
   "source_ref": "mailbox UID 2005",
-  "status": "pending_validation",
+  "status": "fix_committed",
   "summary": "WaveX sends its own status lines on Bluetooth and hunts for the serial speed; it never accepts Baofeng's handshake there. The app now asks WaveX for its version after a failed handshake and explains to use a cable. Programming over its L link (docs/BLUETOOTH.md) is not built. Offline-tested, not committed or released.",
   "title": "iPhone: WaveX 9.4 over Bluetooth reported as not answering",
   "uid": "w-20270102-ccc8"

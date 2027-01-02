@@ -452,7 +452,7 @@ Use `python3 scripts/driver_work.py show <id>` for event history.
 
 ### UV-32 (WaveX)
 
-- **#w-20270102-ccc8 bug | pending_validation | normal:** iPhone: WaveX 9.4 over Bluetooth reported as not answering
+- **#w-20270102-ccc8 bug | fix_committed | normal:** iPhone: WaveX 9.4 over Bluetooth reported as not answering
   WaveX sends its own status lines on Bluetooth and hunts for the serial speed; it never accepts Baofeng's handshake there. The app now asks WaveX for its version after a failed handshake and explains to use a cable. Programming over its L link (docs/BLUETOOTH.md) is not built. Offline-tested, not committed or released.
   Source: `email` mailbox UID 2005
 
